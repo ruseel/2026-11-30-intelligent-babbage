@@ -5,20 +5,53 @@
  *   PI_PROVIDER=openai PI_MODEL_ID=<model id> OPENAI_API_KEY=... npm run bench -- --adapter pi-durable
  *   PI_PROVIDER=faux  (offline wiring check: the model just replies PI_FAUX_TEXT, no tools)
  *
+ *   PI_PROVIDER=upstage PI_MODEL_ID=solar-mini-4-5-preview PI_BASE_URL=https://api.upstage.ai/v1 PI_API_KEY_ENV=UPSTAGE_API_KEY
+ *     (any OpenAI-compatible chat/completions endpoint: PI_BASE_URL set => a custom provider named PI_PROVIDER is built from
+ *      pi-ai's openai-completions api; optional PI_CONTEXT_WINDOW, PI_MAX_TOKENS, PI_REASONING=1, PI_COST_IN/PI_COST_OUT in USD per 1M tokens)
+ *
+ * Codemode prompt: pi-durable lists tool declarations in a `codemode` section within a token budget (default 3000, which dropped
+ * samsung_get_product); the bench raises it with PI_CODEMODE_BUDGET (default 12000). Usage and "print only needed fields" guidance
+ * live on the samsung extension (SAMSUNG_CODEMODE_TIPS prompt section), not in this preamble. PI_DUMP_REQUESTS=<dir> dumps the real model requests.
+ *
+ * PI_TOOL_MODE=codemode (default): the model is offered ONLY the `codemode` tool; the samsung_* tools stay callable from its
+ * scripts (`await tools.samsung_get_product(...)`) via root.configure({ modelTools: [codemode] }). PI_TOOL_MODE=direct: the model
+ * is also offered every samsung_* tool as a direct tool call.
+ *
+ * A single module-level SamsungService is reused across tasks so its 10-minute page cache and 1-hour doc cache are shared.
+ *
  * Env: PI_SAMSUNG_DIR (default packages/pi-durable-samsung in the workspace), PI_PROVIDER, PI_MODEL_ID, PI_SYSTEM (preamble override).
  * Provider modules come from @earendil-works/pi-ai/providers/<PI_PROVIDER> (export `<name>Provider`); API keys are
  * read by pi-ai from the provider's usual env var (e.g. OPENAI_API_KEY, ANTHROPIC_API_KEY).
  */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Adapter } from "../types.ts";
 import { importSamsungLib, piImport } from "./pi-import.ts";
 
 const PREAMBLE =
   "You answer shopping questions about Samsung products on samsung.com/us. Use code mode and the samsung_* tools to look things up; never guess prices or specs. Prices live on /buy/ pages. Quote prices in USD with the fetchedAt time, cite the samsung.com URLs you used, and say when something could not be verified.";
 
+/** PI_DUMP_REQUESTS=<dir>: write every model request body (system prompt, tools, messages) sent to PI_BASE_URL as JSON files. */
+function installRequestDump() {
+  const dir = process.env.PI_DUMP_REQUESTS;
+  const base = process.env.PI_BASE_URL;
+  if (!dir || !base || (globalThis as any).__piDumpInstalled) return;
+  (globalThis as any).__piDumpInstalled = true;
+  mkdirSync(dir, { recursive: true });
+  const orig = globalThis.fetch;
+  let n = 0;
+  globalThis.fetch = (async (input: any, init?: any) => {
+    const url = typeof input === "string" ? input : input?.url ?? String(input);
+    if (url.startsWith(base) && typeof init?.body === "string") writeFileSync(join(dir, `req-${String(++n).padStart(2, "0")}.json`), init.body);
+    return orig(input, init);
+  }) as typeof fetch;
+}
+
 export async function createPiDurableAdapter(): Promise<Adapter> {
   const provider = process.env.PI_PROVIDER;
   const modelId = process.env.PI_MODEL_ID ?? (provider === "faux" ? "faux-1" : undefined);
   if (!provider || !modelId) throw new Error("pi-durable adapter needs PI_PROVIDER and PI_MODEL_ID (or PI_PROVIDER=faux)");
+  installRequestDump();
   const durable = await piImport("@earendil-works/pi-durable");
   const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
   const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");
@@ -27,13 +60,43 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
   const { createSamsungExtension } = await importSamsungLib();
 
   return {
-    name: `pi-durable:${provider}/${modelId}`,
+    name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
     async ask(req, { signal }) {
       const models = ai.createModels();
       if (provider === "faux") {
         const faux = ai.fauxProvider();
         models.setProvider(faux.provider);
         faux.setResponses([ai.fauxAssistantMessage([ai.fauxText(process.env.PI_FAUX_TEXT ?? `faux answer to: ${req.question}`)])]);
+      } else if (process.env.PI_BASE_URL) {
+        const { createProvider } = await piImport("@earendil-works/pi-ai", "./models");
+        const { openAICompletionsApi } = await piImport("@earendil-works/pi-ai", "./api/openai-completions.lazy");
+        const baseUrl = process.env.PI_BASE_URL.replace(/\/+$/, "");
+        const keyEnv = process.env.PI_API_KEY_ENV ?? `${provider.toUpperCase().replace(/[^A-Z0-9]/g, "_")}_API_KEY`;
+        const num = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) ? Number(v) : d);
+        models.setProvider(createProvider({
+          id: provider,
+          name: provider,
+          baseUrl,
+          auth: {
+            apiKey: {
+              name: `${provider} API key`,
+              login: async () => { throw new Error(`set ${keyEnv}`); },
+              resolve: async ({ ctx, credential }: any) => {
+                const v = credential?.key ?? (await ctx.env(keyEnv)) ?? process.env[keyEnv];
+                return v ? { auth: { apiKey: v }, source: keyEnv } : undefined;
+              },
+            },
+          },
+          models: [{
+            id: modelId, name: modelId, api: "openai-completions", provider, baseUrl,
+            reasoning: process.env.PI_REASONING === "1", input: ["text"],
+            cost: { input: num(process.env.PI_COST_IN, 0), output: num(process.env.PI_COST_OUT, 0), cacheRead: 0, cacheWrite: 0 },
+            contextWindow: num(process.env.PI_CONTEXT_WINDOW, 131072), maxTokens: num(process.env.PI_MAX_TOKENS, 8192),
+            compat: { supportsStore: false, supportsReasoningEffort: false, maxTokensField: "max_tokens", supportsLongCacheRetention: false, supportsStrictMode: false, supportsDeveloperRole: false },
+            type: "chat",
+          }],
+          api: openAICompletionsApi(),
+        }));
       } else {
         const mod = await piImport("@earendil-works/pi-ai", `./providers/${provider}`);
         const factory = mod[`${provider.replace(/-([a-z])/g, (_: string, c: string) => c.toUpperCase())}Provider`];
@@ -42,12 +105,19 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
       }
       const sandbox = new CodemodeSandbox({ memoryLimitBytes: 64 * 1024 * 1024 });
       const registry = durable.createRegistry();
-      registry.install(createCodemodeExtension({ sandbox, models: false }));
+      registry.install(createCodemodeExtension({ sandbox, models: false, inlineBudget: Number(process.env.PI_CODEMODE_BUDGET ?? 12000) }));
       registry.install(createSamsungExtension({}));
       registry.install(durable.defineExtension({ name: "bench-persona", sections: [durable.section("preamble", () => process.env.PI_SYSTEM ?? PREAMBLE, { tag: false })] }));
       const harness = await durable.Harness.open(new durable.MemoryStorage(), { models, registry }, context);
       try {
         const root = await harness.root(context, { agent: { model: { provider, modelId } } });
+        const toolMode = process.env.PI_TOOL_MODE ?? "codemode";
+        if (toolMode === "codemode") {
+          const agent = await root.agent(context);
+          const cm = (agent.tools as any[]).find((t) => t.name === "codemode");
+          if (!cm) throw new Error("codemode tool not found among agent tools");
+          await root.configure({ modelTools: [cm] }, context);
+        } else if (toolMode !== "direct") throw new Error(`PI_TOOL_MODE must be codemode or direct, got ${toolMode}`);
         const submission = await root.submit({ type: "input", content: req.question }, context);
         const done = submission.wait(context);
         const aborted = new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason ?? new Error("aborted")), { once: true }));
@@ -62,7 +132,10 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
         const answer = textOf(newestFirst ? assistant[0] : assistant[assistant.length - 1]);
         const trace = messages.map((m: any) => ({ role: m.role, content: JSON.stringify(m.content).slice(0, 4000) }));
         if (outcome?.status && outcome.status !== "done") trace.push({ submissionStatus: outcome.status });
-        return { answer, trace };
+        const usage = messages.filter((m: any) => m.role === "assistant" && m.usage).reduce(
+          (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),
+          { inputTokens: 0, outputTokens: 0, costUsd: 0 });
+        return { answer, trace, usage };
       } finally {
         await harness.close(context).catch(() => {});
         await sandbox.close().catch(() => {});
