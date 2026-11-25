@@ -1,28 +1,38 @@
 /**
  * samsung-bench CLI.
- *   node --experimental-strip-types src/cli.ts <run|grade|report|all> [options]
+ *   node --experimental-strip-types src/cli.ts <run|grade|report|compare|all> [options]
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
- *   --run-id <id>         default: <adapter>-<timestamp>
+ *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
  *   --suite us|kr|all     task suite: us = tasks/ (default), kr = tasks-kr/, all = both
  *   --tasks q01,q05       task id prefixes (default all in the suite)
+ *   --repeats <n>         ask every task n times (default 1); grading reports mean, sd, 95% interval, per-task pass rate
  *   --timeout-ms <n>      per task (default 180000)
- *   --concurrency <n>     default 2
+ *   --concurrency <n>     tasks in flight (default 4, max 8)
+ *   --cache-scope task|repeat|run   where the Samsung page/doc caches live (default task = cold per task); recorded in meta.json
+ *   --max-turns <n>       tool rounds one task may take before it is cut off as an error (default 12, env PI_MAX_TURNS)
+ *   --samsung-rps <n> --samsung-burst <n> --samsung-concurrency <n> --samsung-retries <n>
+ *                         shared samsung.com limits (defaults 4 req/s, burst 12, 4 in flight, 2 retries with backoff)
+ *   --overwrite           wipe an existing run id's transcripts/meta/grades instead of refusing
  *   --no-judge            skip the LLM judge even if a key is set
  *   --max-age-days <n>    volatile facts older than this are skipped (default 3, env GT_MAX_AGE_DAYS)
  *   --strict-stale        grade volatile facts even when stale
  *   --now <iso>           grading clock (tests / replays)
+ * compare --a <runId> --b <runId>: paired bootstrap of the score / pass-rate difference over tasks (95% interval).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAdapter } from "./adapters/index.ts";
-import { gradeTranscript } from "./grader.ts";
+import { CACHE_SCOPES } from "./adapters/samsung-scope.ts";
+import { gradeRun } from "./gradeRun.ts";
 import { judgeConfigFromEnv } from "./judge.ts";
-import { summarize, writeReports } from "./report.ts";
-import { runTasks } from "./runner.ts";
+import { readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
+import { summarize, writeReports, type RunSummary } from "./report.ts";
+import { prepareRunDir, runTasks } from "./runner.ts";
+import { pairedBootstrap } from "./stats.ts";
 import { loadSuite } from "./tasks.ts";
-import type { Transcript } from "./types.ts";
+import type { CacheScope, Transcript } from "./types.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TASKS = join(ROOT, "tasks"), RUNS = join(ROOT, "runs"), RESULTS = join(ROOT, "results");
@@ -31,64 +41,109 @@ const argv = process.argv.slice(2);
 const cmd = argv[0] ?? "all";
 const flag = (k: string) => argv.includes(k);
 const opt = (k: string, d?: string) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+const num = (k: string, d: number) => { const v = Number(opt(k, String(d))); if (!Number.isFinite(v)) throw new Error(`${k} needs a number`); return v; };
 
 const adapterSpec = opt("--adapter", process.env.BENCH_ADAPTER ?? "mock:oracle")!;
 const runId = opt("--run-id") ?? `${adapterSpec.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 40)}-${new Date().toISOString().replace(/[:.]/g, "").slice(0, 15)}`;
 const suite = opt("--suite", process.env.BENCH_SUITE ?? "us")!;
-const tasks = loadSuite(ROOT, suite, opt("--tasks")?.split(","));
 
 async function doRun() {
-  console.log(`run ${runId}: ${tasks.length} tasks (suite ${suite}) via ${adapterSpec}`);
-  const adapter = await createAdapter(adapterSpec, TASKS);
+  const tasks = loadSuite(ROOT, suite, opt("--tasks")?.split(","));
+  const repeats = Math.max(1, Math.floor(num("--repeats", 1)));
+  const requested = Math.max(1, Math.floor(num("--concurrency", 4)));
+  const concurrency = Math.min(requested, 8); // samsung.com is behind Akamai: more parallel tasks only queue on the shared limiter
+  if (requested > 8) console.warn(`  note: --concurrency ${requested} capped at 8`);
+  const cacheScope = opt("--cache-scope", "task") as CacheScope;
+  if (!CACHE_SCOPES.includes(cacheScope)) throw new Error(`--cache-scope must be one of ${CACHE_SCOPES.join(", ")}`);
+  if (cacheScope === "run" && concurrency > 1) console.warn("  note: --cache-scope run with concurrency > 1: which task hits the warm cache depends on timing, so tasks are not independent");
+  const timeoutMs = num("--timeout-ms", 180000);
+  const config: NonNullable<RunMeta["config"]> = {
+    concurrency, timeoutMs, cacheScope, maxTurns: num("--max-turns", Number(process.env.PI_MAX_TURNS ?? 12)),
+    samsung: { ratePerSec: num("--samsung-rps", 4), burst: num("--samsung-burst", 12), maxConcurrent: num("--samsung-concurrency", 4), retries: num("--samsung-retries", 2) },
+    env: recordableEnv(),
+  };
+  console.log(`run ${runId}: ${tasks.length} tasks x ${repeats} repeat(s) (suite ${suite}) via ${adapterSpec}; concurrency ${concurrency}, cache ${cacheScope}, maxTurns ${config.maxTurns}`);
+  prepareRunDir(RUNS, runId, flag("--overwrite")); // refuse a reused id before anything is created or called
+  const adapter = await createAdapter(adapterSpec, TASKS, { cacheScope, maxTurns: config.maxTurns, samsung: config.samsung });
+  const meta: RunMeta = { runId, adapter: adapter.name, suite, tasks: tasks.map((t) => t.id), repeats, createdAt: new Date().toISOString(), status: "running", config };
+  writeMeta(RUNS, meta); // written first: a run that dies still leaves its plan behind, so grading cannot lose tasks
+  const t0 = Date.now();
   try {
-    await runTasks(tasks, adapter, { runId, runsDir: RUNS, timeoutMs: Number(opt("--timeout-ms", "180000")), concurrency: Number(opt("--concurrency", "2")) });
-  } finally { await adapter.close?.(); }
-  writeFileSync(join(RUNS, runId, "meta.json"), JSON.stringify({ runId, adapter: adapter.name, suite, createdAt: new Date().toISOString(), tasks: tasks.map((t) => t.id) }, null, 2));
+    await runTasks(tasks, adapter, { runId, runsDir: RUNS, timeoutMs, concurrency, repeats, prepared: true });
+  } finally {
+    const summary = adapter.summary?.();
+    await adapter.close?.();
+    writeMeta(RUNS, { ...meta, status: "complete", finishedAt: new Date().toISOString(), wallMs: Date.now() - t0, ...(summary ? { adapterSummary: summary } : {}) });
+  }
 }
 
 async function doGrade(id: string) {
-  const dir = join(RUNS, id, "transcripts");
-  if (!existsSync(dir)) throw new Error(`no transcripts in ${dir}`);
   const jc = judgeConfigFromEnv();
   const useJudge = !flag("--no-judge") && !!jc.apiKey;
-  const meta = existsSync(join(RUNS, id, "meta.json")) ? JSON.parse(readFileSync(join(RUNS, id, "meta.json"), "utf8")) : { adapter: "?" };
-  const all = loadSuite(ROOT, "all");
-  const results = [];
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
-    const t = JSON.parse(readFileSync(join(dir, f), "utf8")) as Transcript;
-    const task = all.find((x) => x.id === t.taskId);
-    if (!task) { console.warn(`  skip ${t.taskId}: task file missing`); continue; }
-    const r = await gradeTranscript(task, t, {
-      judge: useJudge ? jc : null,
-      maxAgeDays: Number(opt("--max-age-days", process.env.GT_MAX_AGE_DAYS ?? "3")),
-      strictStale: flag("--strict-stale"),
-      now: new Date(opt("--now") ?? Date.now()),
-      detWeight: Number(process.env.BENCH_DET_WEIGHT ?? 0.6),
-      passThreshold: Number(process.env.BENCH_PASS_THRESHOLD ?? 0.7),
-      maxAnswerChars: Number(process.env.BENCH_MAX_ANSWER_CHARS ?? 6000),
-    });
-    console.log(`  ${r.pass ? "PASS" : "FAIL"} ${r.taskId} score=${r.score.toFixed(2)} det=${r.deterministic.score?.toFixed(2) ?? "n/a"} (${r.deterministic.passed}/${r.deterministic.graded}) judge=${r.judge.status === "ok" ? r.judge.score!.toFixed(2) : r.judge.status}`);
-    results.push(r);
+  const { results, meta } = await gradeRun(RUNS, id, loadSuite(ROOT, "all"), {
+    judge: useJudge ? jc : null,
+    maxAgeDays: Number(opt("--max-age-days", process.env.GT_MAX_AGE_DAYS ?? "3")),
+    strictStale: flag("--strict-stale"),
+    now: new Date(opt("--now") ?? Date.now()),
+    detWeight: Number(process.env.BENCH_DET_WEIGHT ?? 0.6),
+    passThreshold: Number(process.env.BENCH_PASS_THRESHOLD ?? 0.7),
+    maxAnswerChars: Number(process.env.BENCH_MAX_ANSWER_CHARS ?? 6000),
+  });
+  const usage = { inputTokens: 0, outputTokens: 0, costUsd: 0 };
+  const tdir = join(RUNS, id, "transcripts");
+  for (const f of readdirSync(tdir).filter((x) => x.endsWith(".json"))) {
+    try {
+      const u = (JSON.parse(readFileSync(join(tdir, f), "utf8")) as Transcript).response?.usage;
+      usage.inputTokens += u?.inputTokens ?? 0; usage.outputTokens += u?.outputTokens ?? 0; usage.costUsd += u?.costUsd ?? 0;
+    } catch { /* unreadable transcripts already became failed results */ }
   }
-  const s = { ...summarize(id, meta.adapter, useJudge ? `${jc.model}` : "off", results), suite: meta.suite ?? "us" };
+  const s = {
+    ...summarize(id, meta.adapter, useJudge ? `${jc.model}` : "off", results, {
+      usage, ...(meta.wallMs ? { wallMs: meta.wallMs } : {}), ...(meta.config ? { cacheScope: meta.config.cacheScope, concurrency: meta.config.concurrency, maxTurns: meta.config.maxTurns } : {}),
+    }),
+    suite: meta.suite ?? "us",
+  };
   mkdirSync(join(RUNS, id), { recursive: true });
   writeFileSync(join(RUNS, id, "grades.json"), JSON.stringify(s, null, 2));
-  console.log(`graded ${id}: pass ${s.passed}/${s.tasks}, mean score ${(s.meanScore * 100).toFixed(1)}%`);
+  console.log(`graded ${id}: pass ${s.passed}/${s.tasks}, mean score ${(s.meanScore * 100).toFixed(1)}%${s.stats ? ` (${s.stats.repeats} repeats; ${describe(s)})` : ""}`);
+}
+
+const describe = (s: RunSummary) => {
+  const st = s.stats!;
+  const p = st.passedPerRepeat, m = st.scorePerRepeat;
+  return `passed/repeat ${p ? `${p.mean.toFixed(2)} ± ${p.sd.toFixed(2)} (95% ${p.low.toFixed(1)}–${p.high.toFixed(1)})` : "n/a"}, score ${m ? `${(m.mean * 100).toFixed(1)}% ± ${(m.sd * 100).toFixed(1)} (95% ${(m.low * 100).toFixed(1)}–${(m.high * 100).toFixed(1)})` : "n/a"}, flaky tasks ${st.stable.flaky}`;
+};
+
+function doCompare() {
+  const load = (k: string) => {
+    const id = opt(k); if (!id) throw new Error(`compare needs ${k} <runId>`);
+    const f = join(RUNS, id, "grades.json"); if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
+    return { id, s: JSON.parse(readFileSync(f, "utf8")) as RunSummary, meta: readMeta(RUNS, id) };
+  };
+  const a = load("--a"), b = load("--b");
+  const score = pairedBootstrap(a.s.results, b.s.results, (r) => r.score), pass = pairedBootstrap(a.s.results, b.s.results, (r) => (r.pass ? 1 : 0));
+  const like = (x: string, y: string, name: string) => (x === y ? "" : `  WARNING: ${name} differs (${x} vs ${y}): not like-for-like`);
+  console.log(`A ${a.id}  vs  B ${b.id}`);
+  for (const w of [like(String(a.meta?.config?.cacheScope), String(b.meta?.config?.cacheScope), "cache scope"), like(String(a.meta?.repeats ?? 1), String(b.meta?.repeats ?? 1), "repeats")]) if (w) console.log(w);
+  const f = (d: typeof score, scale: number, unit: string) => (d ? `${(d.diff * scale).toFixed(1)}${unit} (95% ${(d.low * scale).toFixed(1)} to ${(d.high * scale).toFixed(1)}${unit}, ${d.tasks} tasks) ${d.significant ? "-> differs" : "-> not distinguishable from noise"}` : "n/a (fewer than 2 shared tasks)");
+  console.log(`  mean score A-B: ${f(score, 100, " pts")}`);
+  console.log(`  pass rate  A-B: ${f(pass, 100, " pts")}`);
 }
 
 async function main() {
   if (cmd === "run") await doRun();
   else if (cmd === "grade") await doGrade(opt("--run-id") ?? latestRun());
   else if (cmd === "report") { writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); console.log(`wrote ${join(RESULTS, "report.md")}`); }
+  else if (cmd === "compare") doCompare();
   else if (cmd === "all") { await doRun(); await doGrade(runId); writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); console.log(`wrote ${join(RESULTS, "report.md")}`); }
   else { console.error(`unknown command ${cmd}`); process.exit(2); }
 }
 
 function latestRun(): string {
   const ids = existsSync(RUNS) ? readdirSync(RUNS).filter((d) => existsSync(join(RUNS, d, "meta.json"))) : [];
-  const sorted = ids.map((d) => ({ d, t: JSON.parse(readFileSync(join(RUNS, d, "meta.json"), "utf8")).createdAt })).sort((a, b) => a.t.localeCompare(b.t));
+  const sorted = ids.map((d) => ({ d, t: readMeta(RUNS, d)?.createdAt ?? "" })).sort((a, b) => a.t.localeCompare(b.t));
   if (!sorted.length) throw new Error("no runs yet");
   return sorted[sorted.length - 1]!.d;
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

@@ -48,9 +48,36 @@ PI_PROVIDER=openai PI_MODEL_ID=<model> OPENAI_API_KEY=... \
 cat results/report.md
 ```
 
-CLI: `src/cli.ts <run|grade|report|all> [--adapter X] [--run-id ID] [--tasks q01,q05] [--timeout-ms 180000]
-[--concurrency 2] [--no-judge] [--max-age-days 3] [--strict-stale] [--now ISO]`. `grade` can re-grade old transcripts
-(e.g. after changing the judge), `report` rebuilds the leaderboard from every `runs/*/grades.json`.
+CLI: `src/cli.ts <run|grade|report|compare|all> [--adapter X] [--run-id ID] [--tasks q01,q05] [--repeats N] [--timeout-ms 180000]
+[--concurrency 4] [--cache-scope task|repeat|run] [--max-turns 12] [--samsung-rps 4 --samsung-burst 12 --samsung-concurrency 4
+--samsung-retries 2] [--overwrite] [--no-judge] [--max-age-days 3] [--strict-stale] [--now ISO]`. `grade` can re-grade old transcripts
+(e.g. after changing the judge), `report` rebuilds the leaderboard from every `runs/*/grades.json`, `compare --a RUN --b RUN` gives
+the paired-bootstrap difference between two graded runs.
+
+### Running it fast and comparably
+
+- **Repeats.** One pass per task cannot separate 9/10 from 7/10 (their 95% Wilson intervals overlap). `--repeats 3` asks every task three
+  times (transcripts `<task>.r1.json` …) and grading reports, per run: passed-per-repeat mean ± sd with a 95% t-interval, mean score the
+  same way, the pooled pass rate with a Wilson interval, and which tasks always pass, always fail or flip (`flaky`). `compare` bootstraps
+  the A−B difference over tasks and says "not distinguishable from noise" when the interval contains 0. Scoring of each task-run is unchanged;
+  `passed`/`tasks` in `grades.json` pool all task-runs (identical to before at one repeat).
+- **Cache scope** (`--cache-scope`, default `task`) decides where the SamsungService page/doc caches live: `task` = a fresh service per task
+  (cold, order-independent, safe to run in parallel), `repeat` = one per repeat round, `run` = one for the whole run (warm; with
+  concurrency > 1 which task hits the warm cache depends on timing). It is recorded in `runs/<id>/meta.json` next to concurrency, repeats,
+  max turns, the samsung.com limits and the model settings, so two runs can be checked for like-for-like (`compare` warns when they differ).
+  The sitemap list is shared in every scope (it is the same for every task). Comparing a `run`-scoped result with a `task`-scoped one is
+  what confounded the first US and KR runs.
+- **fetchedAt** is the time the data was really fetched: a cache hit reports the original fetch time, not the time of the call.
+- **Parallelism within Akamai's limits.** `--concurrency` (default 4, capped at 8) runs tasks side by side, but every samsung.com request of
+  the process goes through ONE limiter (token bucket 4 req/s, burst 12, 4 in flight; a 403/429 pauses everyone) and transient failures are
+  retried with exponential backoff and jitter (`--samsung-retries`, honors Retry-After; 404 and caller aborts are not retried). Request,
+  retry and limiter-wait counts end up in `meta.json`.
+- **Honest outcomes.** An empty answer, a last model turn that ended with `finish_reason=length` (or anything but `stop`), or a run that ended
+  unanswered (e.g. the `--max-turns` cap) is recorded as `error`, not `ok`; the partial text stays in the transcript. A run id is used once:
+  reusing it is refused unless `--overwrite` (which wipes that id's transcripts, meta and grades). `meta.json` is written when the run starts
+  (`status: running`) and completed at the end; `grade` uses it to know which tasks and repeats to expect, records a missing transcript or
+  unknown task as a failed result instead of dropping it, ignores transcripts it does not list, and without a `meta.json` infers tasks, repeats
+  and suite from the transcripts.
 
 ## Korean suite (`--suite kr`)
 
@@ -208,3 +235,19 @@ data: price gaps (k10, k25), picking the cheapest of four (k14), and inferring "
   `npm run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
 - `runs/` is git-ignored; `results/` keeps the summary reports from the runs made while building the benchmark.
 - `PI_SAMSUNG_DIR` can point the `pi-retrieval` / `pi-durable` adapters at another checkout of the library; by default they use `../pi-durable-samsung`.
+
+### Measured: before and after (Upstage solar-mini-4-5-preview, 2026-11-25)
+
+Same model, same tasks and ground truth, `--no-judge`. "before" is the runner at b314f03 (sequential, one cache shared by the whole run).
+
+| run | tasks | wall | tokens (in+out) | pass | mean score |
+|---|---|---|---|---|---|
+| before, US | 10 | 314.4 s | 441,535 | 9/10 | 94.9% |
+| after, US, concurrency 1, cache `run` | 10 | 236.8 s | 330,637 | 8/10 (1 unanswered, recorded as error) | 82.0% |
+| after, US, concurrency 4, cache `task` | 10 | 75.0 s | 272,531 | 9/10 | 94.9% |
+| before, KR | 30 | 574.7 s | 757,490 | 28/30 | 96.4% |
+| after, KR, concurrency 4, cache `task` | 30 | 126.3 s | 750,179 | 28/30 | 97.2% |
+| after, US x3 repeats | 30 | 160.3 s | 957,227 | 24/30 | 84.0% (95% 58.9-100), per-repeat 82.2 / 94.9 / 74.9 |
+| after, KR x3 repeats | 90 | 342.8 s | 2,391,155 | 86/90 | 96.6% (95% 92.6-100), per-repeat 94.7 / 97.5 / 97.5 |
+
+What it shows: wall time drops 4.2x (US) and 4.5x (KR) at the same accuracy; a single US run swings from 74.9% to 94.9% between repeats, so "9/10 vs 8/10" from one run is noise. Token totals differ between runs because the model's tool loops differ, not because of the harness. Samsung requests peaked at 4 in flight with no 403/429 penalty.
