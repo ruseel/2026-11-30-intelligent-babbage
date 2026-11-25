@@ -12,11 +12,13 @@ export function createCliAdapter(cmd: string, cwd?: string): Adapter {
     ask(req, { signal }) {
       return new Promise<AgentResponse>((resolve, reject) => {
         const body = JSON.stringify(req);
-        const child = spawn(cmd, { shell: true, cwd, env: { ...process.env, BENCH_QUESTION: req.question, BENCH_TASK_ID: req.taskId, BENCH_REQUEST: body }, stdio: ["pipe", "pipe", "pipe"] });
+        // detached = its own process group, so a timeout can kill the whole tree (`sh -c "sleep 5"` leaves `sleep` holding our pipes open otherwise)
+        const child = spawn(cmd, { shell: true, cwd, detached: true, env: { ...process.env, BENCH_QUESTION: req.question, BENCH_TASK_ID: req.taskId, BENCH_REQUEST: body }, stdio: ["pipe", "pipe", "pipe"] });
+        const killTree = () => { try { process.kill(-child.pid!, "SIGKILL"); } catch { child.kill("SIGKILL"); } };
         let out = "", err = "";
         child.stdout.on("data", (d) => (out += d));
         child.stderr.on("data", (d) => (err += d));
-        const onAbort = () => { child.kill("SIGKILL"); reject(signal.reason ?? new Error("aborted")); };
+        const onAbort = () => { killTree(); child.stdout.destroy(); child.stderr.destroy(); reject(signal.reason ?? new Error("aborted")); };
         signal.addEventListener("abort", onAbort, { once: true });
         child.on("error", (e) => { signal.removeEventListener("abort", onAbort); reject(e); });
         child.on("close", (code) => {
