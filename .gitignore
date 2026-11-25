@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+runs/
+*.tgz
+dist/
+build/
+coverage/
+.DS_Store
+
+# Samsung-owned raw captures / dumps: regenerate locally, never commit
+packages/pi-durable-samsung/research/*
+!packages/pi-durable-samsung/research/ANALYSIS.md
+!packages/pi-durable-samsung/research/FILTERING.md
+!packages/pi-durable-samsung/research/codemode-declarations.md
+packages/samsung-bench/ground-truth/raw/
+packages/samsung-bench/ground-truth/raw-kr/

@@ -1,0 +1,76 @@
+/** Schema + sanity checks per suite (default all):
+ *   us: tasks/ has exactly 10 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
+ *   kr: tasks-kr/ has exactly 30 tasks, personas in personas/sampled-kr.json (Nemotron-Personas-Korea), Korean questions
+ *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on samsung.com/us, fetch
+ *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
+ *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|all] */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { checkFact } from "../src/checks.ts";
+import { loadTasks, SUITES, SUITE_NAMES, type SuiteName } from "../src/tasks.ts";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+// The raw evidence dumps (ground-truth/raw, raw-kr) are Samsung content and not committed; regenerate with `npm run refresh -- --write` / `npm run snapshot:kr`.
+const HAVE_RAW = existsSync(join(ROOT, "ground-truth", "raw")) || existsSync(join(ROOT, "ground-truth", "raw-kr"));
+if (!HAVE_RAW) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
+const SPEC: Record<SuiteName, { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" }> = {
+  us: { count: 10, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
+  kr: { count: 30, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko" },
+};
+const si = process.argv.indexOf("--suite");
+const arg = si >= 0 ? process.argv[si + 1]! : "all";
+const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];
+const errors: string[] = [];
+const allIds = new Set<string>();
+for (const suite of suites) {
+  const spec = SPEC[suite];
+  if (!spec) { errors.push(`unknown suite ${suite}`); continue; }
+  const dir = join(ROOT, SUITES[suite]);
+  if (!existsSync(dir)) { errors.push(`${suite}: ${dir} missing`); continue; }
+  const tasks = loadTasks(dir);
+  const pfile = JSON.parse(readFileSync(join(ROOT, "personas", spec.personas), "utf8"));
+  if (pfile.dataset !== spec.dataset) errors.push(`${suite}: personas/${spec.personas} is from ${pfile.dataset}, expected ${spec.dataset}`);
+  const personas = new Map<string, any>(pfile.personas.map((p: any) => [p.uuid, p]));
+  const fxPath = join(ROOT, "test", "fixtures", spec.fixtures);
+  const ref = existsSync(fxPath) ? JSON.parse(readFileSync(fxPath, "utf8")) : {};
+  if (tasks.length !== spec.count) errors.push(`${suite}: expected ${spec.count} tasks, found ${tasks.length}`);
+  for (const t of tasks) {
+    if (allIds.has(t.id)) errors.push(`duplicate id ${t.id}`); allIds.add(t.id);
+    const p = personas.get(t.persona.uuid);
+    if (!p) errors.push(`${t.id}: persona ${t.persona.uuid} not in personas/${spec.personas}`);
+    else {
+      if (t.persona.dataset !== spec.dataset) errors.push(`${t.id}: persona.dataset ${t.persona.dataset} != ${spec.dataset}`);
+      if (p.age !== t.persona.age || p.row_offset !== t.persona.row_offset || p.persona !== t.persona.persona) errors.push(`${t.id}: persona fields differ from personas/${spec.personas}`);
+    }
+    if (t.persona.age < 18) errors.push(`${t.id}: persona is a minor`);
+    if (!t.question?.trim()) errors.push(`${t.id}: empty question`);
+    if (spec.lang === "ko" && !/[\uac00-\ud7a3]/.test(t.question)) errors.push(`${t.id}: kr suite question has no Korean text`);
+    if (spec.lang === "ko" && t.lang !== "ko") errors.push(`${t.id}: kr suite task needs lang "ko"`);
+    if (!t.rubric?.length) errors.push(`${t.id}: empty rubric`);
+    if (!t.rubric?.some((r) => r.id === "persona_fit")) errors.push(`${t.id}: rubric lacks persona_fit`);
+    if (!t.rubric?.some((r) => r.id === "grounded")) errors.push(`${t.id}: rubric lacks grounded`);
+    if (spec.lang === "ko" && typeof ref[t.id] !== "string") errors.push(`${t.id}: no reference answer in test/fixtures/${spec.fixtures}`);
+    const fids = new Set<string>();
+    for (const f of t.expected_facts) {
+      if (fids.has(f.id)) errors.push(`${t.id}/${f.id}: duplicate fact id`); fids.add(f.id);
+      if (f.kind === "regex") try { new RegExp(f.pattern, f.flags); } catch (e) { errors.push(`${t.id}/${f.id}: bad regex ${e}`); }
+      if (f.verified) {
+        // samsung.com/us pages, or the US buy pages' Compare-section data on Samsung's asset CDN
+        if (!/^https:\/\/(?:www\.samsung\.com\/us\/|asset\.ecom\.samsung\.com\/public\/configurator-pdp\/)/.test(f.source_url)) errors.push(`${t.id}/${f.id}: source_url not samsung.com/us`);
+        if (Number.isNaN(Date.parse(f.fetched_at))) errors.push(`${t.id}/${f.id}: bad fetched_at`);
+        if (!f.evidence) errors.push(`${t.id}/${f.id}: verified fact without evidence`);
+        if (HAVE_RAW && f.evidence_file && !existsSync(join(ROOT, "ground-truth", f.evidence_file)) && !existsSync(join(ROOT, "ground-truth", "raw", f.evidence_file))) errors.push(`${t.id}/${f.id}: evidence_file ${f.evidence_file} missing`);
+        if (typeof ref[t.id] === "string" && !checkFact(f, ref[t.id]).pass) errors.push(`${t.id}/${f.id}: reference answer fails this check (too strict?)`);
+      }
+    }
+    const crit = t.expected_facts.filter((f) => f.critical);
+    if (!crit.length) errors.push(`${t.id}: no critical fact`);
+    if (t.verified !== crit.every((f) => f.verified)) errors.push(`${t.id}: verified flag inconsistent with critical facts`);
+  }
+  const pids = tasks.map((t) => t.persona.uuid);
+  if (new Set(pids).size !== pids.length) errors.push(`${suite}: a persona is used by more than one task`);
+  const n = (pred: (f: any) => boolean) => tasks.reduce((k, t) => k + t.expected_facts.filter(pred).length, 0);
+  console.log(`${suite}: ${tasks.length} tasks, ${n(() => true)} facts (${n((f) => f.verified)} verified, ${n((f) => !f.verified)} unverified, ${n((f) => f.volatile)} volatile), ${new Set(pids).size} personas`);
+}
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+console.log("ok");

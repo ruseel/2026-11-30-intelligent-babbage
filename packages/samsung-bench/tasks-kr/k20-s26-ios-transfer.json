@@ -1,0 +1,125 @@
+{
+  "id": "k20-s26-ios-transfer",
+  "title": "Moving data from iPhone to Galaxy S26",
+  "category": "faq",
+  "lang": "ko",
+  "question": "지금 아이폰 쓰는데 갤럭시 S26으로 바꾸고 싶어요. 아이폰에 있는 사진이랑 연락처 같은 거 옮길 수 있어요? 어떻게 옮기는 거예요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "d7ce943fa0454f5fa5e23355385d7a87",
+    "row_offset": 502557,
+    "age": 19,
+    "sex": "여자",
+    "occupation": "무직",
+    "city": "광주-동구",
+    "state": "광주",
+    "country": "대한민국",
+    "persona": "고근령 씨는 광주 동명동의 감성을 사랑하며, 화려한 꿈과 나태한 일상 사이에서 방황하는 19세의 감각적인 몽상가입니다.",
+    "motivation": "아이폰으로 풍경 사진을 찍는 19세. 갤럭시로 바꾸면 사진을 잃을까 걱정한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26"
+  ],
+  "expected_facts": [
+    {
+      "kind": "contains",
+      "any_of": [
+        "Smart Switch",
+        "스마트 스위치",
+        "스마트스위치"
+      ],
+      "id": "smart_switch",
+      "description": "Use Samsung Smart Switch",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/",
+      "fetched_at": "2026-11-25T10:17:59.609Z",
+      "evidence": "Yes, Smart Switch makes it easy to move your data from iOS to Galaxy S26 and S26+. Contacts, photos, videos, notes and calendar events can all be easily transferred. Our Smart Switch app lets you connect your new device to your old device wirelessly or use a cable for faster transfer. The simple setup process means you can start using your new device with your previous data right away.",
+      "evidence_file": "raw-kr/lib_galaxy-s26_faq.json"
+    },
+    {
+      "kind": "set",
+      "values": [
+        "contacts",
+        "photos",
+        "videos",
+        "notes",
+        "calendar"
+      ],
+      "id": "data_types",
+      "description": "Transfers contacts, photos, videos, notes, calendar events",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/",
+      "fetched_at": "2026-11-25T10:17:59.609Z",
+      "evidence": "Yes, Smart Switch makes it easy to move your data from iOS to Galaxy S26 and S26+. Contacts, photos, videos, notes and calendar events can all be easily transferred. Our Smart Switch app lets you connect your new device to your old device wirelessly or use a cable for faster transfer. The simple setup process means you can start using your new device with your previous data right away.",
+      "evidence_file": "raw-kr/lib_galaxy-s26_faq.json",
+      "aliases": {
+        "contacts": [
+          "연락처"
+        ],
+        "photos": [
+          "사진"
+        ],
+        "videos": [
+          "동영상",
+          "영상",
+          "비디오"
+        ],
+        "notes": [
+          "메모",
+          "노트"
+        ],
+        "calendar": [
+          "캘린더",
+          "일정",
+          "달력"
+        ]
+      },
+      "min": 4
+    },
+    {
+      "kind": "regex",
+      "pattern": "(무선|wireless|wirelessly)[^\\n]{0,60}(케이블|cable|유선)|(케이블|cable|유선)[^\\n]{0,60}(무선|wireless)",
+      "flags": "i",
+      "id": "wireless_or_cable",
+      "description": "Wirelessly or with a cable",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/",
+      "fetched_at": "2026-11-25T10:17:59.609Z",
+      "evidence": "Yes, Smart Switch makes it easy to move your data from iOS to Galaxy S26 and S26+. Contacts, photos, videos, notes and calendar events can all be easily transferred. Our Smart Switch app lets you connect your new device to your old device wirelessly or use a cable for faster transfer. The simple setup process means you can start using your new device with your previous data right away.",
+      "evidence_file": "raw-kr/lib_galaxy-s26_faq.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "reassurance",
+      "description": "Reassures in a friendly tone suited to a 19-year-old and keeps steps simple.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

@@ -1,0 +1,120 @@
+{
+  "id": "k04-s26fe-camera",
+  "title": "S26 FE rear cameras and optical zoom",
+  "category": "specs",
+  "lang": "ko",
+  "question": "일본 소도시 여행 가면 숲길이랑 돌담 사진을 많이 찍거든요. 미국 삼성닷컴에서 파는 갤럭시 S26 FE는 후면 카메라가 몇 화소짜리로 구성돼 있고, 광학 줌은 몇 배까지 돼요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "edccfbe377114d1e891fae2708efce58",
+    "row_offset": 222339,
+    "age": 39,
+    "sex": "여자",
+    "occupation": "보험 설계사",
+    "city": "경기-수원시 영통구",
+    "state": "경기",
+    "country": "대한민국",
+    "persona": "전윤선 씨는 이른 사회생활로 경제적 자립을 이룬 후, 성실함과 세심한 공감 능력을 바탕으로 안정적인 삶의 궤도를 구축한 영통구의 전문 보험 설계사입니다.",
+    "motivation": "일본 소도시 숲길 사진 여행을 즐기는 39세 보험 설계사. 풍경 사진에 쓸 카메라 사양을 확인한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "expected_facts": [
+    {
+      "kind": "set",
+      "values": [
+        "50MP",
+        "12MP",
+        "8MP"
+      ],
+      "id": "rear_cams",
+      "description": "S26 FE rear cameras 50 MP + 12 MP + 8 MP",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741ulgexaa",
+      "fetched_at": "2026-11-25T10:23:01.182Z",
+      "evidence": "Specs (SM-S741ULGEXAA): Rear Camera - Resolution (Multiple) = 50.0 MP + 12.0 MP + 8.0 MP",
+      "evidence_file": "raw-kr/lib_galaxy-s26-fe-256_specs.json",
+      "aliases": {
+        "50MP": [
+          "50 MP",
+          "50.0 MP",
+          "50MP 화소"
+        ],
+        "12MP": [
+          "12 MP",
+          "12.0 MP",
+          "12MP 화소"
+        ],
+        "8MP": [
+          "8 MP",
+          "8.0 MP",
+          "8MP 화소"
+        ]
+      }
+    },
+    {
+      "kind": "regex",
+      "pattern": "(광학|optical)[^\\n]{0,30}3\\s?(x|배)|3\\s?(x|배)[^\\n]{0,20}(광학|optical)",
+      "flags": "i",
+      "id": "optical_3x",
+      "description": "Optical zoom up to 3x",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741ulgexaa",
+      "fetched_at": "2026-11-25T10:23:01.182Z",
+      "evidence": "Specs: Rear Camera - Zoom = Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+      "evidence_file": "raw-kr/lib_galaxy-s26-fe-256_specs.json"
+    },
+    {
+      "kind": "number",
+      "value": 30,
+      "id": "digital_30x",
+      "description": "Digital zoom up to 30x",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741ulgexaa",
+      "fetched_at": "2026-11-25T10:23:01.182Z",
+      "evidence": "Specs: Rear Camera - Zoom = Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+      "evidence_file": "raw-kr/lib_galaxy-s26-fe-256_specs.json",
+      "near": [
+        "x",
+        "배",
+        "digital",
+        "디지털"
+      ],
+      "window": 20
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "zoom_explained",
+      "description": "Separates true optical zoom (3x) from 2x optical-quality crop and 30x digital zoom, relating it to landscape shots.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741ulgexaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

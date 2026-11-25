@@ -1,0 +1,109 @@
+{
+  "id": "k29-s26u-storage-ram",
+  "title": "S26 Ultra storage options and RAM per tier",
+  "category": "options",
+  "lang": "ko",
+  "question": "갤럭시 S26 울트라 살 때 저장 용량은 뭐뭐 있어요? 용량마다 RAM도 달라지나요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "723a65bef47949e59c3f8df68b8ce3ce",
+    "row_offset": 391981,
+    "age": 21,
+    "sex": "남자",
+    "occupation": "국가행정 사무원",
+    "city": "대전-유성구",
+    "state": "대전",
+    "country": "대한민국",
+    "persona": "김채운 씨는 대전 유성구의 국가행정 사무원으로 근무하며, 깔끔한 업무 처리 능력과 정적인 취미, 그리고 세심한 자기 관리를 즐기는 21세 청년입니다.",
+    "motivation": "깔끔한 업무 처리를 좋아하는 21세 국가행정 사무원. 용량별 RAM 차이까지 정리해서 알고 싶다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "kind": "set",
+      "values": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "id": "storage",
+      "description": "256GB, 512GB, 1TB",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-11-25T10:18:39Z",
+      "evidence": "Buy page Storage options ['256GB', '512GB', '1TB']",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_product.json",
+      "aliases": {
+        "256GB": [
+          "256 GB"
+        ],
+        "512GB": [
+          "512 GB"
+        ],
+        "1TB": [
+          "1 TB"
+        ]
+      }
+    },
+    {
+      "kind": "regex",
+      "pattern": "1\\s?TB[^\\n]{0,50}16\\s?GB|16\\s?GB[^\\n]{0,50}1\\s?TB",
+      "flags": "i",
+      "id": "tb_16gb",
+      "description": "1TB comes with 16GB RAM",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T10:18:57.266Z",
+      "evidence": "Galaxy S26 Ultra has three storage options available: 1 TB, 512 GB and 256 GB. 1 TB comes with 16 GB of memory. 512 GB and 256 GB come with 12 GB of memory.",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_faq.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "(256|512)\\s?GB[^\\n]{0,60}12\\s?GB|12\\s?GB[^\\n]{0,60}(256|512)\\s?GB",
+      "flags": "i",
+      "id": "others_12gb",
+      "description": "256GB and 512GB come with 12GB RAM",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T10:18:57.266Z",
+      "evidence": "Galaxy S26 Ultra has three storage options available: 1 TB, 512 GB and 256 GB. 1 TB comes with 16 GB of memory. 512 GB and 256 GB come with 12 GB of memory.",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_faq.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "tidy_summary",
+      "description": "Presents storage→RAM as a tidy list/table.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

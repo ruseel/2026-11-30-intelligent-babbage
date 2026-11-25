@@ -1,0 +1,76 @@
+{
+ "data": [
+  {
+   "sku": "SM-F776ULGAXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "TRADE_IN",
+     "INSURANCE",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": false
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Nov. 27 ",
+    "earliest_delivery_date": "2026-11-27T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 739,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 1199.99,
+    "current_price": 999.99,
+    "currency": "USD",
+    "monthly_price": 41.67,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  }
+ ]
+}

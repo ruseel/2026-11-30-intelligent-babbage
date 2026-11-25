@@ -1,0 +1,133 @@
+{
+  "id": "q02-s26-256gb-price",
+  "title": "Galaxy S26 256GB unlocked current price and discount",
+  "category": "price_deals",
+  "question": "I'm a pastor on a tight budget. What does the unlocked Galaxy S26 with 256GB cost on Samsung.com right now, and how much is that off the regular price?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "2508aeb3750844ff8ae562aa1ea3d027",
+    "row_offset": 340192,
+    "age": 30,
+    "sex": "Male",
+    "occupation": "clergy",
+    "city": "Brockton",
+    "state": "MA",
+    "persona": "Virgil Fortune, a structured yet worry‑prone pastor, channels meticulous organization into community service while secretly binge‑watching true‑crime documentaries to unwind.",
+    "motivation": "30-year-old pastor in Brockton MA, structured and worry-prone, on a clergy budget: wants the exact current price and the real savings."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "price_256gb",
+      "kind": "number",
+      "value": 849.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "critical": true,
+      "description": "Current price of Galaxy S26 256GB (unlocked) is $849.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): currentPrice=849.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-11-25T00:09:20Z",
+      "evidence_file": "next-data_galaxy-s26_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26",
+        "family": "Galaxy S26",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "currentPrice"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "list_price_256gb",
+      "kind": "number",
+      "value": 999.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "description": "Regular (struck-through) price is $999.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): msrpPrice=999.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-11-25T00:09:20Z",
+      "evidence_file": "next-data_galaxy-s26_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26",
+        "family": "Galaxy S26",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "msrpPrice"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "savings_256gb",
+      "kind": "number",
+      "value": 150,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "save",
+        "saving",
+        "off",
+        "discount",
+        "less",
+        "lower",
+        "cut"
+      ],
+      "window": 40,
+      "description": "Savings of $150 (derived: 999.99 - 849.99)",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): savings=150",
+      "note": "Derived value.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-11-25T00:09:20Z",
+      "evidence_file": "next-data_galaxy-s26_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26",
+        "family": "Galaxy S26",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "savings"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promos/stock/ratings are as of a date or can change, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "budget_help",
+      "description": "Bonus: points out a cheaper alternative shown on the same page (Galaxy S26 FE at $499.99, was $699.99) or that the price is a Black Friday promotion.",
+      "weight": 0.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Page shows a BLACK FRIDAY badge; Samsung's promo windows nearby run 11/16/26-11/26/26 (trade-in page footnotes). Expect this price to change after Black Friday / Cyber Monday."
+}

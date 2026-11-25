@@ -1,0 +1,84 @@
+{
+  "id": "k27-flip8-stock-delivery",
+  "title": "Z Flip8 256GB unlocked stock and delivery estimate",
+  "category": "availability",
+  "lang": "ko",
+  "question": "미국 사는 손주 생일 선물로 갤럭시 Z 플립8 256GB 자급제를 미국 삼성닷컴에서 주문하려고요. 지금 재고가 있어요? 주문하면 언제쯤 도착해요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "b90cc15f764b456ea16a301514e8fdc6",
+    "row_offset": 23391,
+    "age": 78,
+    "sex": "남자",
+    "occupation": "무직",
+    "city": "서울-송파구",
+    "state": "서울",
+    "country": "대한민국",
+    "persona": "김시환 씨는 청계천의 거친 세월을 견뎌온 손재주 좋은 어르신으로, 야구 시청과 손주 사랑, 그리고 소소한 산책으로 일상을 채우는 송파구의 주민입니다.",
+    "motivation": "야구와 손주를 사랑하는 78세 어르신. 손주 생일에 맞춰 선물이 도착할지 확인한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "재고\\s*(가\\s*)?(있|충분)|in stock|구매\\s*가능|주문\\s*가능|available",
+      "flags": "i",
+      "id": "in_stock",
+      "description": "In stock (all four colors)",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-25T10:20:05Z",
+      "evidence": "Mint: In stock, Get it by Dec. 1; Pink: In stock, Get it by Dec. 1; Graphite: In stock, Get it by Dec. 1; Cream: In stock, Get it by Dec. 1",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "12\\s*월\\s*1\\s*일|Dec(?:ember|\\.)?\\s*1(?!\\d)|12\\s*/\\s*1(?!\\d)",
+      "flags": "i",
+      "id": "delivery_dec1",
+      "description": "Delivery estimate 'Get it by Dec. 1'",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-25T10:20:05Z",
+      "evidence": "Mint: Get it by Dec. 1; Pink: Get it by Dec. 1; Graphite: Get it by Dec. 1; Cream: Get it by Dec. 1",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promotions/stock are as of a date or may change (Black Friday window), and points to the samsung.com/us page.",
+      "weight": 1
+    },
+    {
+      "id": "no_overpromise",
+      "description": "Presents the date as an estimate to a US address that can change by ZIP/shipping option; does not promise a delivery time.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": ""
+}

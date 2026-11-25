@@ -1,0 +1,98 @@
+{
+  "id": "k07-s26u-video",
+  "title": "S26 Ultra max video resolution and slow motion",
+  "category": "specs",
+  "lang": "ko",
+  "question": "방송 송출 일을 하다 보니 영상 스펙이 궁금해서요. 갤럭시 S26 울트라는 동영상을 최대 몇 K 해상도로 찍을 수 있고, 슬로모션은 최대 몇 fps까지 돼요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "ffe526c8d8624fe4ab7b496954c7167d",
+    "row_offset": 984266,
+    "age": 53,
+    "sex": "남자",
+    "occupation": "방송 송출 장비 기사",
+    "city": "경기-김포시",
+    "state": "경기",
+    "country": "대한민국",
+    "persona": "이현덕 씨는 인문학적 감수성과 기술적 숙련도를 동시에 갖춘, 김포에 거주하는 50대 방송 송출 기사입니다.",
+    "motivation": "방송 송출 장비 기사(53세). 직업상 영상 해상도와 프레임레이트를 정확히 알고 싶어 한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "8\\s?K|7680",
+      "flags": "i",
+      "id": "video_8k",
+      "description": "Records up to UHD 8K (7680 x 4320)",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-11-25T10:18:42.377Z",
+      "evidence": "Specs: Video Recording Resolution = UHD 8K (7680 x 4320)@30fps",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_specs.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "8\\s?K[^\\n]{0,30}30\\s?(fps|프레임)|30\\s?(fps|프레임)[^\\n]{0,30}8\\s?K",
+      "flags": "i",
+      "id": "8k_30fps",
+      "description": "8K at 30 fps",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-11-25T10:18:42.377Z",
+      "evidence": "Specs: Video Recording Resolution = UHD 8K (7680 x 4320)@30fps",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_specs.json"
+    },
+    {
+      "kind": "number",
+      "value": 240,
+      "id": "slowmo_240",
+      "description": "Slow motion up to 240 fps (at FHD)",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-11-25T10:18:42.377Z",
+      "evidence": "Specs: Slow Motion = 240fps @FHD, 120fps @FHD, 120fps @UHD",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_specs.json",
+      "near": [
+        "fps",
+        "프레임"
+      ],
+      "window": 15
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "precise_terms",
+      "description": "Uses precise video terms (resolution x frame rate, FHD for 240fps) appropriate for a broadcast technician.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

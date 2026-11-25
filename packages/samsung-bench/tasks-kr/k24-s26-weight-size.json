@@ -1,0 +1,88 @@
+{
+  "id": "k24-s26-weight-size",
+  "title": "Galaxy S26 weight and dimensions",
+  "category": "accessibility",
+  "lang": "ko",
+  "question": "혼자 역사 유적지 답사 다니는 걸 좋아해서 가볍고 작은 폰이 좋아요. 갤럭시 S26은 무게가 몇 g이고 크기(세로·가로·두께)는 어떻게 돼요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "62ab43d05a2f49f88a1a13b3fb05973d",
+    "row_offset": 875522,
+    "age": 63,
+    "sex": "남자",
+    "occupation": "수동 포장원",
+    "city": "인천-남동구",
+    "state": "인천",
+    "country": "대한민국",
+    "persona": "백정우 씨는 남동공단의 숙련된 포장원으로, 소박한 일상과 역사 여행을 사랑하며 절제된 삶을 살아가는 인천의 60대 남성입니다.",
+    "motivation": "절제된 삶을 사는 63세 포장원. 혼자 다니는 답사 여행에 가볍고 작은 폰을 원한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 167,
+      "id": "weight_g",
+      "description": "S26 weighs 167 g",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942ulbexaa",
+      "fetched_at": "2026-11-25T10:17:43.340Z",
+      "evidence": "Specs: Weight (g) = 167",
+      "evidence_file": "raw-kr/lib_galaxy-s26_specs.json",
+      "near": [
+        "g",
+        "그램",
+        "gram",
+        "무게"
+      ],
+      "window": 20
+    },
+    {
+      "kind": "set",
+      "values": [
+        "149.6",
+        "71.7",
+        "7.2"
+      ],
+      "id": "dims",
+      "description": "149.6 x 71.7 x 7.2 mm",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942ulbexaa",
+      "fetched_at": "2026-11-25T10:17:43.340Z",
+      "evidence": "Specs: Dimension (HxWxD, mm) = 149.6 x 71.7 x 7.2",
+      "evidence_file": "raw-kr/lib_galaxy-s26_specs.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "comparison_hint",
+      "description": "Optionally contrasts with the heavier S26+/Ultra only if grounded; keeps it short.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942ulbexaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

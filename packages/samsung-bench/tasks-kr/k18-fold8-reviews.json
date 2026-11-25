@@ -1,0 +1,123 @@
+{
+  "id": "k18-fold8-reviews",
+  "title": "Z Fold8 rating, review count and recommend %",
+  "category": "reviews",
+  "lang": "ko",
+  "question": "저는 뭘 사든 리뷰부터 보는 편이에요. 미국 삼성닷컴에서 갤럭시 Z 폴드8 평점이 몇 점이고 리뷰가 몇 개나 돼요? 추천 비율도 알려주세요.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "a2755c261a714a419a4ee37aa25b3749",
+    "row_offset": 995292,
+    "age": 47,
+    "sex": "남자",
+    "occupation": "무직",
+    "city": "경기-과천시",
+    "state": "경기",
+    "country": "대한민국",
+    "persona": "이동영 씨는 과천의 여유로운 환경 속에서 사람들과의 유대감을 즐기는 40대 가장으로, 현장 실무 능력과 베이커리 창업이라는 소박한 꿈 사이에서 새로운 인생 2막을 준비하는 인물입니다.",
+    "motivation": "배달앱 리뷰까지 꼼꼼히 보는 47세 가장, 베이커리 창업 준비 중. 구매 전에 평판을 확인한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 4.8,
+      "id": "rating",
+      "description": "Average 4.8 out of 5",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "fetched_at": "2026-11-25T10:19:29.343Z",
+      "evidence": "getReviews: average=4.8, count=2681, recommendPercent=70",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_reviews.json",
+      "tolerance": 0.06,
+      "near": [
+        "평점",
+        "별",
+        "점",
+        "rating",
+        "stars",
+        "/5",
+        "out of"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 2681,
+      "id": "review_count",
+      "description": "About 2,681 reviews",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "fetched_at": "2026-11-25T10:19:29.343Z",
+      "evidence": "getReviews: count=2681",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_reviews.json",
+      "tolerance_pct": 0.1,
+      "near": [
+        "리뷰",
+        "review",
+        "개",
+        "건"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 70,
+      "id": "recommend_pct",
+      "description": "70% recommend",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "fetched_at": "2026-11-25T10:19:29.343Z",
+      "evidence": "getReviews: recommendPercent=70",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_reviews.json",
+      "tolerance": 1,
+      "near": [
+        "%",
+        "추천",
+        "recommend",
+        "퍼센트"
+      ],
+      "window": 20
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promotions/stock are as of a date or may change (Black Friday window), and points to the samsung.com/us page.",
+      "weight": 1
+    },
+    {
+      "id": "review_themes",
+      "description": "Optionally summarizes review themes from the site (crease, multitasking) without inventing complaints.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": ""
+}

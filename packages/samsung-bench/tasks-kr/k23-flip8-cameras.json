@@ -1,0 +1,116 @@
+{
+  "id": "k23-flip8-cameras",
+  "title": "Z Flip8 rear and selfie camera resolution",
+  "category": "specs",
+  "lang": "ko",
+  "question": "반려견이랑 섬진강 산책하면서 사진을 많이 찍는데요, 갤럭시 Z 플립8 카메라는 몇 화소예요? 셀카 카메라도 알려주세요.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "cafe3f4b99754a81b9a486ea940b588f",
+    "row_offset": 829719,
+    "age": 39,
+    "sex": "여자",
+    "occupation": "소규모 상점 일선 관리 종사원",
+    "city": "전라남-광양시",
+    "state": "전라남",
+    "country": "대한민국",
+    "persona": "이혜진 씨는 광양에서 소규모 상점을 운영하며 이웃과 정을 나누고, 가족과 반려견을 사랑하는 따뜻하고 책임감 강한 30대 후반의 여성입니다.",
+    "motivation": "반려견과 산책하며 풍경 사진을 찍는 39세 상점 관리자. 일상 사진용 카메라 사양이 궁금하다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 50,
+      "id": "main_mp",
+      "description": "Main camera 50 MP",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/galaxy-z-flip8-256gb-unlocked-sku-sm-f776ulgaxaa",
+      "fetched_at": "2026-11-25T10:20:09.210Z",
+      "evidence": "Specs: Rear Camera - Resolution (Multiple) = 50.0 MP + 12.0 MP",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_specs.json",
+      "near": [
+        "mp",
+        "화소",
+        "메인",
+        "main",
+        "광각",
+        "wide"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 12,
+      "id": "ultrawide_mp",
+      "description": "Ultra-wide 12 MP",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/galaxy-z-flip8-256gb-unlocked-sku-sm-f776ulgaxaa",
+      "fetched_at": "2026-11-25T10:20:09.210Z",
+      "evidence": "Specs: Rear Camera - Resolution (Multiple) = 50.0 MP + 12.0 MP",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_specs.json",
+      "near": [
+        "mp",
+        "화소",
+        "초광각",
+        "ultra"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 10,
+      "id": "front_mp",
+      "description": "Front (selfie) camera 10 MP",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/galaxy-z-flip8-256gb-unlocked-sku-sm-f776ulgaxaa",
+      "fetched_at": "2026-11-25T10:20:09.210Z",
+      "evidence": "Specs: Front Camera - Resolution = 10.0 MP",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_specs.json",
+      "near": [
+        "셀카",
+        "전면",
+        "front",
+        "selfie",
+        "mp",
+        "화소"
+      ],
+      "window": 25
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "flip_selfie",
+      "description": "May mention the cover screen lets you use the main camera for selfies (FlexCam) if grounded; no invented specs.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/galaxy-z-flip8-256gb-unlocked-sku-sm-f776ulgaxaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

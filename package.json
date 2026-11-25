@@ -1,0 +1,21 @@
+{
+  "name": "pi-durable-samsung-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "pi-durable codemode library for Samsung US product data, plus a persona-grounded QA benchmark for it",
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "workspaces": ["packages/pi-durable-samsung", "packages/samsung-bench"],
+  "scripts": {
+    "build": "npm run typecheck",
+    "typecheck": "npm run check --workspaces --if-present",
+    "check": "npm run typecheck",
+    "test": "npm test --workspaces --if-present",
+    "validate": "npm run validate -w samsung-bench",
+    "live": "npm run live -w pi-durable-samsung",
+    "bench:us": "npm run bench -w samsung-bench -- --suite us",
+    "bench:kr": "npm run bench -w samsung-bench -- --suite kr",
+    "bench:mock": "npm run bench:mock -w samsung-bench && npm run bench:kr:mock -w samsung-bench",
+    "refresh": "npm run refresh -w samsung-bench"
+  }
+}

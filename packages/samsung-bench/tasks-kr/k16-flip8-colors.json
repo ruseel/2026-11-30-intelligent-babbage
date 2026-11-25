@@ -1,0 +1,84 @@
+{
+  "id": "k16-flip8-colors",
+  "title": "Z Flip8 colors and Samsung.com-exclusive color",
+  "category": "options",
+  "lang": "ko",
+  "question": "수채화를 그리다 보니 색감에 좀 민감해요. 갤럭시 Z 플립8은 어떤 색상들이 나와요? 삼성닷컴에서만 파는 전용 색상도 있나요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "36fe04a9c3f04eff9fbc8a31d0bc0da5",
+    "row_offset": 613830,
+    "age": 61,
+    "sex": "여자",
+    "occupation": "무직",
+    "city": "부산-북구",
+    "state": "부산",
+    "country": "대한민국",
+    "persona": "백덕이 씨는 구포시장의 활기와 수채화의 정적인 아름다움을 동시에 품은 채, 꼼꼼한 일상 속에서 예술적 자아를 찾아가는 60대 여성입니다.",
+    "motivation": "구포시장과 수채화를 사랑하는 61세 주부. 색감을 중요하게 여겨 색상 선택지를 꼼꼼히 본다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "set",
+      "values": [
+        "Mint",
+        "Pink",
+        "Cream",
+        "Graphite"
+      ],
+      "id": "colors",
+      "description": "Colors: Mint, Pink, Cream, Graphite",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-25T10:20:05Z",
+      "evidence": "Buy page Color options ['Mint', 'Pink', 'Cream', 'Graphite']; exclusiveColors=['Mint']",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "(Mint|민트)[^\\n]{0,60}(전용|only|exclusive|단독|에서만)|(전용|only|exclusive|단독|에서만)[^\\n]{0,40}(Mint|민트)",
+      "flags": "i",
+      "id": "mint_exclusive",
+      "description": "Mint is the Samsung.com-only color",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/",
+      "fetched_at": "2026-11-25T10:20:22.997Z",
+      "evidence": "Galaxy Z Flip8 comes in a set of premium color options for you to choose from, depending on your taste. Standard colors. These include Pink, Graphite and Cream. Exclusive color. We also offer a Samsung.com only color in Mint, which is exclusively for customers who purchase on our site.",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_faq.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "color_description",
+      "description": "Describes the options helpfully for a color-sensitive person without inventing color descriptions not on the page.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/",
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

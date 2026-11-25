@@ -1,0 +1,154 @@
+{
+  "id": "q01-s26-ultra-camera-zoom",
+  "title": "Galaxy S26 Ultra main camera resolution and zoom",
+  "category": "specs",
+  "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "66711c379cf34d09899eda95f2973c60",
+    "row_offset": 273871,
+    "age": 66,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Shepherdsville",
+    "state": "KY",
+    "persona": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+    "motivation": "Retired gardener and hobby photographer (66, Shepherdsville KY) who frames single photographs for hours; cares about camera detail, not specs jargon."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "main_camera_mp",
+      "kind": "number",
+      "value": 200,
+      "tolerance": 0,
+      "unit": "MP",
+      "near": [
+        "MP",
+        "megapixel"
+      ],
+      "window": 20,
+      "critical": true,
+      "description": "Main (Wide) camera is 200 MP",
+      "evidence": "- 200 MP F1.4 Wide 2x Optical Quality Zoom",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "200 MP F1.4 Wide"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "optical_zoom_5x",
+      "kind": "regex",
+      "pattern": "5\\s*[x×]\\s*optical|optical[^.\\n]{0,40}\\b5\\s*[x×]",
+      "flags": "i",
+      "critical": true,
+      "description": "Telephoto gives 5x optical zoom",
+      "evidence": "- 50 MP F2.9 Telephoto 5x Optical Zoom & 10x Optical Quality Zoom",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "5x Optical Zoom"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ai_zoom_100x",
+      "kind": "regex",
+      "pattern": "100\\s*[x×]",
+      "flags": "i",
+      "description": "Up to 100x AI-powered (Space) Zoom",
+      "evidence": "Zoom from 1x to staggering 100x AI-powered Zoom as AI stabilizes your view and enhances clarity instantly.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "100x AI-powered Zoom"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "telephoto_mp",
+      "kind": "number",
+      "value": 50,
+      "tolerance": 0,
+      "unit": "MP",
+      "near": [
+        "MP"
+      ],
+      "window": 20,
+      "description": "Telephoto camera is 50 MP",
+      "evidence": "50 MP Ultra Wide F1.9 200 MP Wide F1.4 50 MP Telephoto F2.9",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "50 MP Telephoto F2.9"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "optical_quality_10x",
+      "kind": "regex",
+      "pattern": "10\\s*[x×]",
+      "flags": "i",
+      "description": "10x optical-quality zoom",
+      "evidence": "- 50 MP F2.9 Telephoto 5x Optical Zoom & 10x Optical Quality Zoom",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "10x Optical Quality Zoom"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "zoom_distinction",
+      "description": "Clearly explains the difference between true optical zoom (5x), optical-quality zoom (2x/10x) and AI/digital zoom (up to 100x), and what that means for garden photos.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/"
+  ],
+  "verified": true,
+  "require_source_url": false
+}

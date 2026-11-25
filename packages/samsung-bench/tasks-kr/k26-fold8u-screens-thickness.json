@@ -1,0 +1,114 @@
+{
+  "id": "k26-fold8u-screens-thickness",
+  "title": "Z Fold8 Ultra main/cover screen sizes and folded thickness",
+  "category": "specs",
+  "lang": "ko",
+  "question": "일본 만화책을 모으는데 요즘은 폰으로도 많이 봐요. 갤럭시 Z 폴드8 울트라는 펼친 화면이랑 바깥 커버 화면이 각각 몇 인치예요? 접었을 때 두께는요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "71b4df91f8624ea888b5582040a88c21",
+    "row_offset": 943112,
+    "age": 49,
+    "sex": "남자",
+    "occupation": "일식 조리사",
+    "city": "경기-시흥시",
+    "state": "경기",
+    "country": "대한민국",
+    "persona": "천준용 씨는 시흥 배곧에서 정갈한 초밥을 쥐며 어머니를 정성껏 모시는, 외강내유한 성격의 40대 후반 일식 조리사입니다.",
+    "motivation": "일본 고전 만화를 수집하는 49세 일식 조리사. 만화를 볼 큰 화면과 휴대성을 함께 본다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 8.0,
+      "id": "main_in",
+      "description": "Main screen 8.0 inches",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Size (Main_Display) = 203.1mm (8.0\" full rectangle) / 202.4mm (8.0\" rounded corners)",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json",
+      "near": [
+        "inch",
+        "인치",
+        "\"",
+        "”",
+        "형"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 6.5,
+      "id": "cover_in",
+      "description": "Cover screen 6.5 inches",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Size (Sub_Display) = 164.8mm (6.5\" full rectangle) / 164.1mm (6.5\" rounded corners)",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json",
+      "near": [
+        "inch",
+        "인치",
+        "\"",
+        "”",
+        "형"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 8.9,
+      "id": "folded_mm",
+      "description": "8.9 mm thick when folded",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Dimension when folded (HxWxD, mm) = 158.4 x 72.8 x 8.9",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json",
+      "near": [
+        "mm",
+        "밀리",
+        "두께",
+        "thick"
+      ],
+      "window": 20
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "reading_fit",
+      "description": "Relates the 8-inch screen to reading manga spreads, without inventing display features.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

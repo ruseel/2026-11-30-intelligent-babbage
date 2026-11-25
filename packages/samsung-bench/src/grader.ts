@@ -1,0 +1,45 @@
+/** Grades transcripts: deterministic fact checks first, then the optional LLM judge, then the combined score. */
+import { findSamsungUrls, gradeFacts } from "./checks.ts";
+import { judge, type JudgeConfig } from "./judge.ts";
+import type { JudgeResult, Task, TaskResult, Transcript } from "./types.ts";
+
+export type GradeOptions = {
+  judge: JudgeConfig | null;
+  maxAgeDays: number;
+  strictStale: boolean;
+  now: Date;
+  /** Weight of the deterministic part when the judge ran (default 0.6). */
+  detWeight: number;
+  passThreshold: number;
+  /** Only the first N chars of an answer are graded, so dumping text cannot buy facts (default 6000). */
+  maxAnswerChars: number;
+  fetchImpl?: typeof fetch;
+};
+
+export async function gradeTranscript(task: Task, t: Transcript, o: GradeOptions): Promise<TaskResult> {
+  const failReasons: string[] = [];
+  const answerFull = t.response?.answer ?? "";
+  const answer = answerFull.slice(0, o.maxAnswerChars);
+  if (answerFull.length > o.maxAnswerChars) failReasons.push(`answer truncated to ${o.maxAnswerChars} chars for grading (was ${answerFull.length})`);
+  const det = gradeFacts(task.expected_facts, answer, { maxAgeDays: o.maxAgeDays, strictStale: o.strictStale, now: o.now });
+  const found = findSamsungUrls(answer, t.response?.citations ?? []);
+  const citation = { required: task.require_source_url === true, found, ok: task.require_source_url !== true || found.length > 0 };
+
+  let jr: JudgeResult = { status: "skipped", comment: "judge disabled" };
+  if (t.status !== "ok") jr = { status: "skipped", comment: `agent ${t.status}` };
+  else if (o.judge) jr = await judge(task, answer, o.judge, o.fetchImpl);
+  else if (o.judge === null) jr = { status: "skipped", comment: "judge disabled (--no-judge or no key)" };
+
+  let score: number;
+  if (t.status !== "ok") { score = 0; failReasons.push(`agent ${t.status}: ${t.error ?? ""}`.trim()); }
+  else if (jr.status === "ok" && det.score !== null) score = o.detWeight * det.score + (1 - o.detWeight) * jr.score!;
+  else if (jr.status === "ok") score = jr.score!;
+  else score = det.score ?? 0;
+  if (!citation.ok) { score = Math.max(0, score - 0.1); failReasons.push("no samsung.com source URL cited (-0.1)"); }
+
+  const criticalFails = det.facts.filter((f) => f.critical && f.status === "fail");
+  for (const f of criticalFails) failReasons.push(`critical fact failed: ${f.id}`);
+  if (score < o.passThreshold) failReasons.push(`score ${score.toFixed(2)} < ${o.passThreshold}`);
+  const pass = t.status === "ok" && criticalFails.length === 0 && score >= o.passThreshold && citation.ok;
+  return { taskId: task.id, category: task.category, status: t.status, latencyMs: t.latencyMs, deterministic: det, citation, judge: jr, score, pass, failReasons: pass ? [] : failReasons };
+}

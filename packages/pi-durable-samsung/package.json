@@ -1,0 +1,39 @@
+{
+  "name": "pi-durable-samsung",
+  "version": "0.1.0",
+  "description": "Samsung US product data (variants, live price/stock, full specs, offers, reviews) for pi-durable agents, as tools and codemode (tools.samsung_*)",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./api": "./src/api/client.ts",
+    "./service": "./src/service.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "tsc -p .",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "fixtures": "python3 scripts/make-fixtures.py",
+    "declarations": "node --experimental-strip-types scripts/declarations.ts",
+    "live": "node --experimental-strip-types scripts/live-check.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-durable": ">=1.6.0",
+    "@earendil-works/pi-schema": ">=1.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251101.0",
+    "@earendil-works/pi-durable": "1.6.0",
+    "@earendil-works/pi-schema": "1.6.0",
+    "@earendil-works/pi-ai": "1.6.0",
+    "@earendil-works/chord": "1.6.0",
+    "@earendil-works/pi-codemode": "1.6.0",
+    "typescript": "^5.9.0",
+    "@types/node": "^22.0.0"
+  },
+  "license": "MIT"
+}

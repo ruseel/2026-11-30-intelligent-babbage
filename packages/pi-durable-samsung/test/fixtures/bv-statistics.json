@@ -1,0 +1,112 @@
+{
+ "productId": "SM-L715UZKAXAA",
+ "averageRating": 4.9,
+ "totalReviewCount": 2290,
+ "notRecommendedCount": 8,
+ "recommendationPercentage": 69,
+ "ratingDistribution": [
+  {
+   "RatingValue": 5,
+   "Count": 2067,
+   "Percent": 90
+  },
+  {
+   "RatingValue": 4,
+   "Count": 183,
+   "Percent": 8
+  },
+  {
+   "RatingValue": 3,
+   "Count": 25,
+   "Percent": 1
+  },
+  {
+   "RatingValue": 2,
+   "Count": 8,
+   "Percent": 0
+  },
+  {
+   "RatingValue": 1,
+   "Count": 7,
+   "Percent": 0
+  }
+ ],
+ "secondaryRatings": [
+  {
+   "Id": "AiFunctionality",
+   "Label": "AI Functionality",
+   "AverageRating": 3.7714285714285714,
+   "MinLabel": null
+  },
+  {
+   "Id": "Value",
+   "Label": "Value",
+   "AverageRating": 4.8790004384042085,
+   "MinLabel": null
+  },
+  {
+   "Id": "Performance",
+   "Label": "Performance",
+   "AverageRating": 4.111111111111111,
+   "MinLabel": null
+  },
+  {
+   "Id": "Design",
+   "Label": "Design",
+   "AverageRating": 3.6666666666666665,
+   "MinLabel": null
+  },
+  {
+   "Id": "Features",
+   "Label": "Features",
+   "AverageRating": 4.166666666666667,
+   "MinLabel": null
+  }
+ ],
+ "secondaryRatingsAveragesOrder": [
+  "Features",
+  "Performance",
+  "Design",
+  "Value",
+  "AiFunctionality"
+ ],
+ "contextDataDistribution": {
+  "IncentivizedReview": {
+   "Id": "IncentivizedReview",
+   "Values": [
+    {
+     "Count": 37,
+     "Value": "false",
+     "ValueLabel": "No"
+    },
+    {
+     "Count": 2253,
+     "Value": "True",
+     "ValueLabel": "Yes"
+    }
+   ],
+   "Label": "Did you receive an incentive in exchange for your review (e.g., a free or discounted product, compensation, or an entry into a sweepstakes)?"
+  },
+  "Employee": {
+   "Id": "Employee",
+   "Values": [
+    {
+     "Count": 1,
+     "Value": "True",
+     "ValueLabel": "Yes"
+    },
+    {
+     "Count": 32,
+     "Value": "False",
+     "ValueLabel": "No"
+    }
+   ],
+   "Label": "Samsung Employee"
+  }
+ },
+ "aiSummary": {
+  "summary": "* Customers consistently highlight 3-4 day battery life as a major improvement, eliminating daily charging and enabling extended outdoor activities\n* Most praise the premium titanium build, reduced weight, and exceptionally comfortable band design for all-day wearability\n* Reviewers highly value comprehensive health monitoring including sleep analysis, heart rate tracking, and AI-powered wellness insights\n* Customers describe the bright, sunlight-readable display and lightning-fast performance as standout features compared to older models\n* Long-time users express strong loyalty, citing seamless pairing with smartphones and ecosystem integration as decisive purchase factors",
+  "disclaimer": "AI-generated from customer ratings & reviews, and may include incentivized reviews.",
+  "createdAt": "2026-08-30T07:22:28.699000+00:00"
+ }
+}

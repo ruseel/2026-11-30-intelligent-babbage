@@ -1,0 +1,136 @@
+{
+  "id": "q08-s-pen-cheapest",
+  "title": "Which Galaxy S26 has a built-in S Pen, and its lowest price",
+  "category": "price_deals",
+  "question": "I'm saving up and I draw a lot. Which Galaxy S26 phone comes with an S Pen built in, and what's the lowest price for it on Samsung.com right now?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "2453720d18384d8d862a2a81a5ff8a3d",
+    "row_offset": 442079,
+    "age": 22,
+    "sex": "Male",
+    "occupation": "stocker_or_order_filler",
+    "city": "Houston",
+    "state": "TX",
+    "persona": "Manuel Cedeno, a 22‑year‑old warehouse worker turned budding visual storyteller, they thrive on solitary creativity, occasional disorganization, and a constant juggle between practical responsibilities and artistic dreams.",
+    "motivation": "22-year-old warehouse worker in Houston TX who sketches murals and draws digitally, saving for community college: wants a stylus phone at the lowest price."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ultra_has_spen",
+      "kind": "regex",
+      "pattern": "Ultra[^\\n]{0,200}S[ -]?Pen|S[ -]?Pen[^\\n]{0,200}Ultra",
+      "flags": "i",
+      "critical": true,
+      "description": "Galaxy S26 Ultra is the S26 model with the S Pen",
+      "evidence": "Galaxy S26 Ultra in Cobalt Violet is seen from the side. ... S Pen slides into view. / buy page review summary: 'Premium build quality and S Pen functionality are widely celebrated'",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "S Pen"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "lowest_price",
+      "kind": "number",
+      "value": 1049.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "critical": true,
+      "description": "Lowest current price: 256GB at $1,049.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Unlocked, Storage=256GB (6 SKUs): currentPrice=1049.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-11-25T00:09:25Z",
+      "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26-ultra",
+        "family": "Galaxy S26 Ultra",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "currentPrice"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "list_price",
+      "kind": "number",
+      "value": 1399.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "description": "Regular price $1,399.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Unlocked, Storage=256GB (6 SKUs): msrpPrice=1399.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-11-25T00:09:25Z",
+      "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26-ultra",
+        "family": "Galaxy S26 Ultra",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "msrpPrice"
+      }
+    },
+    {
+      "verified": false,
+      "volatile": false,
+      "weight": 1,
+      "id": "others_no_spen",
+      "kind": "contains",
+      "any_of": [
+        "S26+ does not",
+        "S26 and S26+ don't"
+      ],
+      "description": "Galaxy S26 and S26+ have no built-in S Pen / S Pen support",
+      "evidence": "",
+      "note": "Not stated explicitly on the pages fetched; the S Pen is only shown with the Ultra. Excluded from deterministic grading.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-24T23:56:19Z",
+      "evidence_file": "webfetch_galaxy-s26-ultra_landing.md"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promos/stock/ratings are as of a date or can change, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "savings_path",
+      "description": "Bonus: mentions verifiable ways to pay less (Black Friday price, trade-in credit offers on samsung.com) without inventing amounts.",
+      "weight": 0.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

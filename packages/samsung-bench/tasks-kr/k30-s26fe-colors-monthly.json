@@ -1,0 +1,127 @@
+{
+  "id": "k30-s26fe-colors-monthly",
+  "title": "S26 FE 256GB colors and 24-month installment",
+  "category": "options",
+  "lang": "ko",
+  "question": "동생 폰을 바꿔주려고 하는데요, 갤럭시 S26 FE 256GB는 무슨 색이 있어요? 미국 삼성닷컴에서 24개월 할부로 사면 한 달에 얼마예요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "b9ead058b0ec41b4ab9ccf58abf48569",
+    "row_offset": 430027,
+    "age": 20,
+    "sex": "여자",
+    "occupation": "무직",
+    "city": "충청남-아산시",
+    "state": "충청남",
+    "country": "대한민국",
+    "persona": "전나은 씨는 책임감이라는 무거운 짐을 지고 있지만, 피부미용 전공자로서의 섬세한 기술과 전문성을 통해 자신의 자리를 찾아가려는 스무 살 청년입니다.",
+    "motivation": "동생들을 챙기는 20세 가장(피부미용 전공). 동생 폰을 할부로 부담 없이 사 주려 한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "expected_facts": [
+    {
+      "kind": "set",
+      "values": [
+        "Pistachio",
+        "Graphite",
+        "Blueberry"
+      ],
+      "id": "colors",
+      "description": "Pistachio, Graphite, Blueberry",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/",
+      "fetched_at": "2026-11-25T10:18:27.438Z",
+      "evidence": "Galaxy S26 FE is available in three stunning colors: Pistachio, Graphite, and Blueberry.",
+      "evidence_file": "raw-kr/lib_galaxy-s26-fe_faq.json",
+      "aliases": {
+        "Pistachio": [
+          "피스타치오"
+        ],
+        "Blueberry": [
+          "블루베리"
+        ]
+      }
+    },
+    {
+      "kind": "number",
+      "value": 25,
+      "id": "monthly",
+      "description": "$25/mo for 24 months (256GB unlocked)",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-11-25T10:17:39Z",
+      "evidence": "Galaxy S26 FE 256GB (Unlocked) Pistachio: price 599.99, monthlyPrice 25 x 24 MONTHLY; Galaxy S26 FE 256GB (Unlocked) Graphite: price 599.99, monthlyPrice 25 x 24 MONTHLY; Galaxy S26 FE 256GB (Unlocked) Blueberry: price 599.99, monthlyPrice 25 x 24 MONTHLY",
+      "evidence_file": "raw-kr/lib_galaxy-s26_product.json",
+      "unit": "USD",
+      "near": [
+        "월",
+        "month",
+        "/mo",
+        "할부",
+        "개월"
+      ],
+      "window": 30
+    },
+    {
+      "kind": "number",
+      "value": 599.99,
+      "id": "fe_price",
+      "description": "S26 FE 256GB unlocked price $599.99",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-11-25T10:17:39Z",
+      "evidence": "Galaxy S26 FE 256GB (Unlocked) price=599.99",
+      "evidence_file": "raw-kr/lib_galaxy-s26_product.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26",
+        "family": "Galaxy S26 FE",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "currentPrice"
+      },
+      "unit": "USD"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promotions/stock are as of a date or may change (Black Friday window), and points to the samsung.com/us page.",
+      "weight": 1
+    },
+    {
+      "id": "financing_caveat",
+      "description": "Notes financing needs US credit approval/terms on samsung.com/us and the monthly figure is as shown, without inventing APR.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-fe/",
+    "https://www.samsung.com/us/smartphones/galaxy-s26/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": ""
+}

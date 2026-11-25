@@ -1,0 +1,78 @@
+// Real pi-durable Harness + real codemode tool (QuickJS) + this library on offline fixtures + scripted (faux) model.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { CodemodeSandbox } from "@earendil-works/pi-codemode";
+import { createModels, fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import { createRegistry, Harness, MemoryStorage, ToolResultEntry } from "@earendil-works/pi-durable";
+import { createCodemodeExtension } from "@earendil-works/pi-durable/codemode";
+import { createSamsungExtension } from "../src/index.ts";
+import { fakeFetch } from "./fake-samsung.ts";
+
+/** Runs `code` as a codemode tool call from a scripted model and returns the tool result text. */
+async function runCodemode(code: string, question: string): Promise<string> {
+  const faux = fauxProvider();
+  const models = createModels();
+  models.setProvider(faux.provider);
+  const registry = createRegistry();
+  const sandbox = new CodemodeSandbox({ memoryLimitBytes: 64 * 1024 * 1024 });
+  registry.install(createCodemodeExtension({ sandbox, models: false }));
+  registry.install(createSamsungExtension({ fetch: fakeFetch, now: () => new Date("2026-11-25T00:00:00Z") }));
+  faux.setResponses([
+    fauxAssistantMessage([fauxToolCall("codemode", { code }, { id: "s1" })], { stopReason: "toolUse" }),
+    fauxAssistantMessage([fauxText("done")]),
+  ]);
+  const harness = await Harness.open(new MemoryStorage(), { models, registry }, context);
+  const root = await harness.root(context, { agent: { model: { provider: "faux", modelId: "faux-1" } } });
+  const sub = await root.submit({ type: "input", content: question }, context);
+  assert.equal((await sub.wait(context)).status, "done");
+  const page = await root.entries({}, 100, undefined, context);
+  const msg = page.items.find((e) => ToolResultEntry.is(e))!.model![0]!;
+  const out = msg.role === "toolResult" ? msg.content.map((c) => (c.type === "text" ? c.text : "")).join("") : "";
+  console.log(out);
+  assert.ok(msg.role === "toolResult" && !msg.isError, out);
+  await harness.close(context);
+  await sandbox.close();
+  return out;
+}
+
+test("a codemode script uses tools.samsung_* to answer a comparison question", async () => {
+  const out = await runCodemode(
+    `
+    const [hit] = await tools.samsung_search({ query: "galaxy s26 ultra" });
+    const p = await tools.samsung_get_product({ family: hit.family });
+    const unlocked = p.variants.filter(v => v.carrier === "Unlocked").sort((a, b) => a.price - b.price)[0];
+    const cmp = await tools.samsung_compare({ products: [{ family: hit.family, sku: unlocked.sku }, { family: "galaxy-z-flip8" }], specGroups: ["Battery"] });
+    return { cheapestUnlocked: unlocked.title, price: unlocked.price, rows: cmp.rows.length, battery: cmp.rows.find(r => /Battery \\/ .*Capacity/.test(r.field)) };`,
+    "cheapest unlocked S26 Ultra vs Flip8 battery?",
+  );
+  assert.match(out, /"cheapestUnlocked":"Galaxy S26 Ultra/);
+  assert.match(out, /mAh/);
+});
+
+test("codemode: the new tools answer the facts the spec table lacks (S Pen, exclusive color, IP rating, trade-in)", async () => {
+  const out = await runCodemode(
+    `
+    const fold = await tools.samsung_get_product({ family: "galaxy-z-fold8-ultra" });
+    const faq = await tools.samsung_get_faq({ family: "galaxy-z-fold8-ultra", query: "s pen" });
+    const facts = await tools.samsung_get_device_facts({ family: "galaxy-a57-5g" });
+    const a57 = await tools.samsung_get_product({ family: "galaxy-a57-5g", live: false });
+    const ti = await tools.samsung_get_trade_in({});
+    return {
+      exclusive: fold.exclusiveColors,
+      storages: fold.options.Storage,
+      sPen: faq.faq[0].answer,
+      ip: facts.ipRating,
+      depth: a57.waterResistance.depthMeters,
+      maxInstant: ti.promos[0].maxInstantCredit,
+      shipBackDays: ti.shipBackWindowDays,
+    };`,
+    "Fold8 Ultra exclusive color / S Pen, A57 water resistance, trade-in?",
+  );
+  assert.match(out, /"exclusive":\["Green Shadow"\]/);
+  assert.match(out, /does not support S Pen/);
+  assert.match(out, /"ip":"IP68"/);
+  assert.match(out, /"depth":1\.5/);
+  assert.match(out, /"maxInstant":800/);
+  assert.match(out, /"shipBackDays":15/);
+});

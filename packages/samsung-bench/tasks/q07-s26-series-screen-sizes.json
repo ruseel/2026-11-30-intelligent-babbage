@@ -1,0 +1,169 @@
+{
+  "id": "q07-s26-series-screen-sizes",
+  "title": "Galaxy S26 / S26+ / S26 Ultra screen sizes",
+  "category": "spec_comparison",
+  "question": "My eyes aren't what they used to be, but I still love taking photos for my watercolors. How big are the screens on the Galaxy S26, S26+ and S26 Ultra, and which one has the biggest?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "bb83b894093247c482e26f8411c18e13",
+    "row_offset": 906671,
+    "age": 82,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Rio Grande",
+    "state": "PR",
+    "persona": "Elias Figueroa, an 82‑year‑old perpetual learner, blends disciplined business acumen with whimsical art, habitually doodles in the margins of spreadsheets, and they refuse to skip their evening domino session even when the sun sets early.",
+    "motivation": "82-year-old retired businessman in Rio Grande PR who paints abstract watercolors and does digital photography: wants the largest readable screen."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26",
+    "Galaxy S26+",
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "s26_6_3",
+      "kind": "number",
+      "value": 6.3,
+      "tolerance": 0,
+      "near": [
+        "inch",
+        "\"",
+        "”",
+        "in.",
+        "-in"
+      ],
+      "window": 12,
+      "critical": true,
+      "description": "Galaxy S26: 6.3-inch display",
+      "evidence": "- Galaxy S26\n6.3” display built into a sleek design",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "6.3” display"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "s26plus_6_7",
+      "kind": "number",
+      "value": 6.7,
+      "tolerance": 0,
+      "near": [
+        "inch",
+        "\"",
+        "”",
+        "in.",
+        "-in"
+      ],
+      "window": 12,
+      "critical": true,
+      "description": "Galaxy S26+: 6.7-inch display",
+      "evidence": "- Galaxy S26+\n6.7” display built into a sleek design",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "6.7” display"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ultra_6_9",
+      "kind": "number",
+      "value": 6.9,
+      "tolerance": 0,
+      "near": [
+        "inch",
+        "\"",
+        "”",
+        "in.",
+        "-in"
+      ],
+      "window": 12,
+      "critical": true,
+      "description": "Galaxy S26 Ultra: 6.9-inch display",
+      "evidence": "- Galaxy S26 Ultra\n6.9” display with built-in Privacy Display,",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "6.9” display"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ultra_biggest",
+      "kind": "regex",
+      "pattern": "Ultra[^.\\n]{0,100}(largest|biggest|most screen)|(largest|biggest)[^.\\n]{0,100}Ultra",
+      "flags": "i",
+      "description": "Names the S26 Ultra as the biggest",
+      "evidence": "6.9” display (largest of 6.3 / 6.7 / 6.9)",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-24T23:56:19Z",
+      "evidence_file": "webfetch_galaxy-s26-ultra_landing.md"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "weights",
+      "kind": "set",
+      "values": [
+        "167",
+        "190",
+        "214"
+      ],
+      "min": 1,
+      "description": "Bonus: weights 167 g / 190 g / 214 g (handling for an older user)",
+      "evidence": "7.2 mm thickness 167 g weight / 7.3 mm thickness 190 g weight / 7.9 mm thickness 214 g weight",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "167 g weight"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "tradeoffs",
+      "description": "Mentions practical trade-offs for an older user (e.g., the Ultra is biggest but heaviest at 214 g; the S26+ is a middle ground), in clear, friendly language.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/"
+  ],
+  "verified": true,
+  "require_source_url": false
+}

@@ -1,0 +1,199 @@
+{
+  "id": "q09-s26plus-vs-ultra-camera-battery",
+  "title": "Galaxy S26+ vs S26 Ultra cameras and battery",
+  "category": "spec_comparison",
+  "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "58c0772d6a944c42aa75e07d3e522613",
+    "row_offset": 771406,
+    "age": 57,
+    "sex": "Male",
+    "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+    "city": "Cincinnati",
+    "state": "OH",
+    "persona": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over\u2011spicing dinner, and a tendency to procrastinate on dental appointments.",
+    "motivation": "57-year-old sales supervisor in Cincinnati OH who does street photography and reads about tech: wants a spec-level camera and battery comparison."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26+",
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ultra_wide_200",
+      "kind": "number",
+      "value": 200,
+      "tolerance": 0,
+      "near": [
+        "MP"
+      ],
+      "window": 15,
+      "critical": true,
+      "description": "S26 Ultra Wide: 200 MP",
+      "evidence": "50 MP Ultra Wide F1.9 200 MP Wide F1.4 50 MP Telephoto F2.9",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "200 MP Wide F1.4"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "plus_uw_12",
+      "kind": "number",
+      "value": 12,
+      "tolerance": 0,
+      "near": [
+        "MP"
+      ],
+      "window": 15,
+      "description": "S26+ Ultra Wide: 12 MP",
+      "evidence": "12 MP Ultra Wide F2.2 50 MP Wide F1.8 10 MP Telephoto F2.4",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "12 MP Ultra Wide F2.2"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "plus_tele_10",
+      "kind": "number",
+      "value": 10,
+      "tolerance": 0,
+      "near": [
+        "MP"
+      ],
+      "window": 15,
+      "description": "S26+ Telephoto: 10 MP",
+      "evidence": "12 MP Ultra Wide F2.2 50 MP Wide F1.8 10 MP Telephoto F2.4",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "10 MP Telephoto F2.4"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "wide_50",
+      "kind": "number",
+      "value": 50,
+      "tolerance": 0,
+      "near": [
+        "MP"
+      ],
+      "window": 15,
+      "description": "50 MP appears (S26+ Wide / Ultra UW and Tele)",
+      "evidence": "12 MP Ultra Wide F2.2 50 MP Wide F1.8 10 MP Telephoto F2.4",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "50 MP Wide F1.8"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ultra_batt_5000",
+      "kind": "regex",
+      "pattern": "5,?000\\s*mAh|mAh[^\\d\\n]{0,25}5,?000\\b",
+      "flags": "i",
+      "critical": true,
+      "description": "S26 Ultra battery 5000 mAh",
+      "evidence": "5000 mAh ultra-long lasting battery for all-day performance",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "5000 mAh"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "plus_batt_4900",
+      "kind": "regex",
+      "pattern": "4,?900\\s*mAh|mAh[^\\d\\n]{0,25}4,?900\\b",
+      "flags": "i",
+      "critical": true,
+      "description": "S26+ battery 4900 mAh",
+      "evidence": "4900 mAh long-lasting battery for more hours of watching videos",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "4900 mAh"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "ultra_5x",
+      "kind": "regex",
+      "pattern": "5\\s*[x\u00d7]",
+      "flags": "i",
+      "description": "Ultra telephoto 5x optical zoom",
+      "evidence": "- 50 MP F2.9 Telephoto 5x Optical Zoom & 10x Optical Quality Zoom",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T00:09:19Z",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "5x Optical Zoom"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "photo_relevance",
+      "description": "Interprets the specs for street photography (e.g., Ultra's 200 MP/5x telephoto and brighter F1.4 vs S26+'s 50 MP F1.8 and 10 MP tele; battery difference is small: 5000 vs 4900 mAh).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/"
+  ],
+  "verified": true,
+  "require_source_url": false
+}

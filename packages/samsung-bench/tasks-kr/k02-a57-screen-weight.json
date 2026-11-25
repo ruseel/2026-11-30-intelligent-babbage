@@ -1,0 +1,92 @@
+{
+  "id": "k02-a57-screen-weight",
+  "title": "A57 5G screen size and weight for an older user",
+  "category": "accessibility",
+  "lang": "ko",
+  "question": "미국 사는 손주가 저한테 갤럭시 A57 5G를 써보라고 하더라고요. 눈이 침침해서 화면이 큰 게 좋은데, 이 폰 화면이 몇 인치고 무게는 얼마나 나가요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "b2bce396c2864e71beb5d2f8dfa00614",
+    "row_offset": 340192,
+    "age": 77,
+    "sex": "여자",
+    "occupation": "무직",
+    "city": "경상남-사천시",
+    "state": "경상남",
+    "country": "대한민국",
+    "persona": "김영순 씨는 사천의 짠 바람 속에서 삶을 배운 강인함과 타인의 시선에 민감한 여린 마음을 동시에 가진 경로당의 꼼꼼한 총무입니다.",
+    "motivation": "77세 할머니. 손주와 이모티콘을 주고받고 유튜브 건강 채널을 보는데 눈이 침침해 큰 화면과 들기 편한 무게가 중요하다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 6.7,
+      "id": "screen_in",
+      "description": "A57 5G main display 6.7 inches (full rectangle)",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa",
+      "fetched_at": "2026-11-25T10:20:37.383Z",
+      "evidence": "Specs: Size (Main_Display) = 171.1mm (6.7\" full rectangle) / 166.4mm (6.6\" rounded corners)",
+      "evidence_file": "raw-kr/lib_galaxy-a57-5g_specs.json",
+      "near": [
+        "inch",
+        "인치",
+        "\"",
+        "”",
+        "형"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 179,
+      "id": "weight_g",
+      "description": "A57 5G weighs 179 g",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa",
+      "fetched_at": "2026-11-25T10:20:37.383Z",
+      "evidence": "Specs: Weight (g) = 179",
+      "evidence_file": "raw-kr/lib_galaxy-a57-5g_specs.json",
+      "near": [
+        "g",
+        "그램",
+        "gram",
+        "무게"
+      ],
+      "window": 25
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "plain_language",
+      "description": "Explains the size/weight in plain, reassuring terms an older reader understands (e.g. compared with a typical phone), without jargon.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

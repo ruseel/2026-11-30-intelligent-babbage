@@ -1,0 +1,84 @@
+{
+  "id": "k05-flip8-water",
+  "title": "Z Flip8 water-resistance rating (IP48)",
+  "category": "water_resistance",
+  "lang": "ko",
+  "question": "주방에서 일하다 보니 폰에 물이 자주 튀어요. 갤럭시 Z 플립8은 방수가 되나요? 방수 등급이 정확히 뭐예요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "20f809709ff4478f8eae2e2139365ef0",
+    "row_offset": 70027,
+    "age": 31,
+    "sex": "여자",
+    "occupation": "한식 조리사",
+    "city": "대전-중구",
+    "state": "대전",
+    "country": "대한민국",
+    "persona": "김혜민 씨는 대전 중구의 정겨운 분위기를 닮은 31세 한식 조리사로, 사람에 대한 다정함과 삶의 여유를 소중히 여기며 소박한 미래를 꿈꾸는 인물입니다.",
+    "motivation": "물과 기름이 튀는 주방에서 일하는 31세 한식 조리사. 폴더블폰이 물에 약할까 걱정한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "enum",
+      "value": "IP48",
+      "id": "ip_rating",
+      "description": "Z Flip8 is rated IP48",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/",
+      "fetched_at": "2026-11-25T10:20:22.997Z",
+      "evidence": "FAQ \"How durable is Galaxy Z Flip8?\": \"...IP48-rated for water resistance. This helps protect your device against accidental spills and everyday mishaps.\"",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_faq.json",
+      "aliases": [
+        "IP 48",
+        "IP-48"
+      ]
+    },
+    {
+      "kind": "contains",
+      "any_of": [
+        "IP48"
+      ],
+      "id": "compare_ip48",
+      "description": "Compare table Build row lists IP48 water resistance",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json",
+      "fetched_at": "2026-11-25T10:20:18.432Z",
+      "evidence": "Compare JSON Build: Corning® Gorilla® Glass Victus® 2 (front) | Glass Fiber-reinforced Polymer (back) | Armor Aluminum frame | IP48 water resistance",
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_deviceFacts.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "practical_limits",
+      "description": "Explains IP48 means splash/water protection but not dust-proofing or a license to submerge; suggests care in a kitchen, without inventing depth/time figures.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json",
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

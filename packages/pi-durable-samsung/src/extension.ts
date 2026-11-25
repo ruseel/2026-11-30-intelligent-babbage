@@ -1,0 +1,173 @@
+/**
+ * pi-durable integration: one Extension, eleven tools, a `samsung` code-mode namespace.
+ * Codemode scripts cannot import modules or fetch (packages/codemode/README.md), so the library is exposed as host-side
+ * tools with `structuredOutputSchema`; scripts call `await tools.samsung_get_specs({...})` and get typed objects.
+ */
+import { defineExtension, defineTool, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
+import { arr, bool, int, obj, opt, str } from "@earendil-works/pi-schema";
+import { SamsungService, type ProductRef, type SamsungServiceOptions } from "./service.ts";
+import {
+  comparisonSchema,
+  deviceFactsSchema,
+  familyHitSchema,
+  faqSheetSchema,
+  featureSheetSchema,
+  footnoteSheetSchema,
+  offerSummarySchema,
+  productSchema,
+  reviewSummarySchema,
+  specSheetSchema,
+  tradeInInfoSchema,
+} from "./schemas.ts";
+
+export const SAMSUNG_NAMESPACE = {
+  name: "samsung",
+  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare.",
+  instructions: [
+    "Products are identified by { family, category?, sku? }: family = URL slug like 'galaxy-s26-ultra', category defaults to 'smartphones'.",
+    "Flow: samsung_search({ query }) -> samsung_get_product({ family }) (variants: color/storage/carrier, price, savings, availability) -> pick a sku ->",
+    "samsung_get_specs / samsung_get_offers / samsung_get_reviews({ family, sku }). samsung_compare({ products: [...] }).",
+    "The spec table (samsung_get_specs) has NO water-resistance row and no S Pen row. For those use samsung_get_device_facts (IP rating, S Pen, storage/RAM options),",
+    "samsung_get_product.waterResistance (legal footnote: depth, minutes, 'not for beach or pool'), and samsung_get_faq({ family, query: 's pen' }) (product Q&A from the landing page).",
+    "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxTradeInCredit is the highest credit for that SKU.",
+    "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
+    "variant.samsungComExclusive / product.exclusiveColors = colors sold only at Samsung.com and Samsung Experience Stores.",
+    "Offers with public=false are gated (campaign, carrier plan, tier, coupon): say 'available with…', never quote them as the public price.",
+    "Specs are per SKU (storage/RAM differ by SKU). Prices are USD and change: quote fetchedAt.",
+    "Requests to samsung.com are rate-limited by Akamai: prefer one samsung_compare over many separate calls, and avoid loops over many families.",
+  ].join("\n"),
+} as const;
+
+const ref = {
+  family: str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "Family slug from the URL, e.g. galaxy-s26-ultra, galaxy-z-flip8, galaxy-a37-5g" }),
+  category: opt(str({ pattern: "^[a-z0-9-]+$", description: "URL category, default smartphones (also tablets, watches, …)" })),
+  sku: opt(str({ description: "Model code, e.g. SM-S948UZVEXAA. Default: the family's default SKU" })),
+};
+const toRef = (a: { family: string; category?: string | undefined; sku?: string | undefined }): ProductRef => ({
+  family: a.family,
+  ...(a.category ? { category: a.category } : {}),
+  ...(a.sku ? { sku: a.sku } : {}),
+});
+const result = <T>(value: T) => ({ output: [{ type: "text" as const, text: JSON.stringify(value) }], structuredOutput: value as never });
+
+export function createSamsungTools(service: SamsungService) {
+  return [
+    defineTool({
+      name: "samsung_search",
+      description: "Find Samsung US product families by name keywords (e.g. 'galaxy s26 ultra', 'z flip'). Slug match only; returns family ids.",
+      parameters: obj({ query: str({ minLength: 1, maxLength: 120 }), category: opt(str()), limit: opt(int({ minimum: 1, maximum: 20 })) }),
+      structuredOutputSchema: arr(familyHitSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        result(await service.search(a.query, { ...(a.category ? { category: a.category } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: "samsung_get_product",
+      description: "Family overview: option axes, every variant (SKU, color, storage, carrier, price, list price, savings, availability incl. 'Out of Stock', exclusive color, delivery), IP rating footnote, rating and review AI summary.",
+      parameters: obj({ ...ref, live: opt(bool({ description: "Refresh price/stock from ecom-data (default true)" })) }),
+      structuredOutputSchema: productSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) => result(await service.getProduct(toRef(a), { ...(a.live === false ? { live: false } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: "samsung_get_specs",
+      description: "Full spec sheet of one SKU (groups like Processor, Display, Camera, Battery, Physical specification) plus 2 highlights.",
+      parameters: obj(ref),
+      structuredOutputSchema: specSheetSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) => result(await service.getSpecs(toRef(a), ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_features",
+      description: "What's in the box, the product FAQ, and key-feature image URLs for one SKU (feature copy is in images; use samsung_get_product keySummary for text).",
+      parameters: obj(ref),
+      structuredOutputSchema: featureSheetSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) => result(await service.getFeatures(toRef(a), ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_offers",
+      description: "Offers for one SKU on samsung.com/us after the page's rules: gifts/bundles, trade-in and discounts with start/end dates. Gated offers (campaign/carrier/tier/coupon) are marked public=false. Includes the highest trade-in credit and trade-in brands.",
+      parameters: obj({
+        ...ref,
+        campaigns: opt(arr(str(), { description: "Active campaign ids (offerCID) of the visitor; default none = anonymous" })),
+        includeGated: opt(bool({ description: "Default true; false drops gated offers" })),
+      }),
+      structuredOutputSchema: offerSummarySchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        result(
+          await service.getOffers(toRef(a), {
+            ...(a.campaigns ? { campaigns: a.campaigns } : {}),
+            ...(a.includeGated === false ? { includeGated: false } : {}),
+            ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}),
+          }),
+        ),
+    }),
+    defineTool({
+      name: "samsung_get_reviews",
+      description: "Rating statistics, AI review summary, secondary ratings and a page of customer reviews (BazaarVoice).",
+      parameters: obj({ ...ref, page: opt(int({ minimum: 1, maximum: 50 })), limit: opt(int({ minimum: 1, maximum: 20 })) }),
+      structuredOutputSchema: reviewSummarySchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        result(await service.getReviews(toRef(a), { ...(a.page ? { page: a.page } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: "samsung_get_faq",
+      description: "Product-specific Q&A from the product landing page (FAQPage): S Pen support, colors and exclusivity, storage options, water resistance, battery, … Use `query` keywords (e.g. 's pen', 'storage') to keep only matching Q&As.",
+      parameters: obj({ family: ref.family, category: ref.category, query: opt(str({ maxLength: 120, description: "Keywords; matches question or answer" })) }),
+      structuredOutputSchema: faqSheetSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) => result(await service.getFaq(toRef(a), { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: "samsung_get_device_facts",
+      description: "Curated Compare-table facts for the SKU's device: IP rating, S Pen support, colors, storage and RAM options, display, build, dimensions, camera, battery. Source of IP rating and S Pen yes/no.",
+      parameters: obj(ref),
+      structuredOutputSchema: deviceFactsSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) => result(await service.getDeviceFacts(toRef(a), ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_footnotes",
+      description: "Legal footnotes the buy page prints for one SKU (water-resistance depth/time, battery and screen-size claims, offer terms). `query` filters by keywords, e.g. 'water' or 'IP68'.",
+      parameters: obj({ ...ref, query: opt(str({ maxLength: 120 })) }),
+      structuredOutputSchema: footnoteSheetSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) => result(await service.getFootnotes(toRef(a), { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: "samsung_get_trade_in",
+      description: "Samsung Trade-In program (samsung.com/us/trade-in): headline credits per device ('up to $800 instant credit or $350 without trade-in') with promo dates, the days to ship the old device before a charge-back, the deduction for a rejected device, and the program FAQ.",
+      parameters: obj({}),
+      structuredOutputSchema: tradeInInfoSchema,
+      replay: "safe",
+      execute: async (_a, _api, ctx) => result(await service.getTradeInInfo(ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_compare",
+      description: "Compare 2-4 SKUs side by side: price, rating and every spec row (optionally only some spec groups).",
+      parameters: obj({
+        products: arr(obj(ref), { minItems: 2, maxItems: 4 }),
+        specGroups: opt(arr(str(), { description: "e.g. [\"Display\",\"Camera\",\"Battery\"]" })),
+      }),
+      structuredOutputSchema: comparisonSchema,
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        result(await service.compare(a.products.map(toRef), { ...(a.specGroups ? { specGroups: a.specGroups } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+  ] as const;
+}
+
+export type SamsungExtensionOptions = SamsungServiceOptions & { service?: SamsungService };
+
+/** `registry.install(createSamsungExtension())` */
+export function createSamsungExtension(options: SamsungExtensionOptions = {}): Extension {
+  const service = options.service ?? new SamsungService(options);
+  return defineExtension({
+    name: "samsung",
+    namespace: SAMSUNG_NAMESPACE,
+    tools: createSamsungTools(service) as unknown as readonly ToolRegistration[],
+  });
+}

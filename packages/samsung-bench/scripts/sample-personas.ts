@@ -1,0 +1,68 @@
+/**
+ * Deterministically sample personas from an NVIDIA Nemotron-Personas dataset (1,000,000 rows, CC BY 4.0) through the
+ * Hugging Face datasets-server /rows API (no auth, no multi-GB download).
+ *
+ *   node scripts/sample-personas.ts [--dataset usa|kr|<hf id>] [--seed 20261125] [--n 10] [--out personas/sampled.json]
+ *
+ * Defaults reproduce the original US sample (nvidia/Nemotron-Personas-USA, seed 20261125, n 10, personas/sampled.json).
+ * `--dataset kr` = nvidia/Nemotron-Personas-Korea, default out personas/sampled-kr.json.
+ * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
+ * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
+ * next offset from the same PRNG stream, so the selection stays deterministic.
+ */
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+
+const args = process.argv.slice(2);
+const opt = (k: string, d: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1]! : d; };
+
+type DatasetProfile = { id: string; total: number; keep: string[]; out: string; line: (r: any) => string };
+const US_KEEP = ["uuid", "persona", "professional_persona", "occupation", "age", "sex", "marital_status", "education_level", "city", "state", "zipcode", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
+// Korea has district ("서울-강남구") / province ("서울") instead of city / state / zipcode, plus extra persona facets.
+const KR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "family_persona", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "family_type", "education_level", "district", "province", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
+const PROFILES: Record<string, DatasetProfile> = {
+  usa: { id: "nvidia/Nemotron-Personas-USA", total: 1_000_000, keep: US_KEEP, out: "personas/sampled.json", line: (r) => `${r.city}, ${r.state}` },
+  kr: { id: "nvidia/Nemotron-Personas-Korea", total: 1_000_000, keep: KR_KEEP, out: "personas/sampled-kr.json", line: (r) => `${r.district}` },
+};
+const dsArg = opt("--dataset", "usa");
+const profile = PROFILES[dsArg] ?? Object.values(PROFILES).find((p) => p.id === dsArg);
+if (!profile) throw new Error(`unknown --dataset ${dsArg} (use ${Object.keys(PROFILES).join(" | ")} or a known HF id)`);
+const SEED = Number(opt("--seed", "20261125"));
+const N = Number(opt("--n", "10"));
+const MIN_AGE = Number(opt("--min-age", "18"));
+const OUT = opt("--out", profile.out);
+const TOTAL = Number(opt("--total", String(profile.total)));
+const DATASET = profile.id;
+
+function mulberry32(a: number) {
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const rnd = mulberry32(SEED);
+const seen = new Set<number>();
+
+async function fetchRow(offset: number): Promise<any> {
+  const url = `https://datasets-server.huggingface.co/rows?dataset=${encodeURIComponent(DATASET)}&config=default&split=train&offset=${offset}&length=1`;
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url);
+    if (res.ok) return (await res.json()).rows[0].row;
+    if (attempt >= 3 || (res.status !== 429 && res.status < 500)) throw new Error(`HF ${res.status} for offset ${offset}`);
+    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+  }
+}
+
+const out = [];
+const skipped: { row_offset: number; uuid: string; age: number; reason: string }[] = [];
+while (out.length < N) {
+  const offset = Math.floor(rnd() * TOTAL);
+  if (seen.has(offset)) continue;
+  seen.add(offset);
+  const row = await fetchRow(offset);
+  if (row.age < MIN_AGE) { skipped.push({ row_offset: offset, uuid: row.uuid, age: row.age, reason: `age < ${MIN_AGE}` }); continue; }
+  const rec: Record<string, unknown> = { row_offset: offset };
+  for (const k of profile.keep) rec[k] = row[k];
+  out.push(rec);
+  console.log(offset, row.uuid, row.age, row.sex, row.occupation, profile.line(row));
+}
+mkdirSync(dirname(OUT), { recursive: true });
+writeFileSync(OUT, JSON.stringify({ dataset: DATASET, split: "train", seed: SEED, n: N, min_age: MIN_AGE, prng: "mulberry32", sampledAt: new Date().toISOString(), personas: out, skipped }, null, 2));
+console.log(`wrote ${OUT}: ${out.length} personas, ${skipped.length} skipped`);

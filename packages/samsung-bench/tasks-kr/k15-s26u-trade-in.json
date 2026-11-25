@@ -1,0 +1,116 @@
+{
+  "id": "k15-s26u-trade-in",
+  "title": "S26 Ultra max trade-in vs no-trade-in discount",
+  "category": "trade_in",
+  "lang": "ko",
+  "question": "내 집 마련하려고 한 푼이라도 아끼는 중인데요, 갤럭시 S26 울트라로 바꾸면서 미국 삼성닷컴에서 쓰던 폰을 보상판매하면 최대 얼마까지 받을 수 있어요? 보상판매 안 하면 따로 할인해 주는 금액도 있나요? 둘 다 받을 수 있어요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "35b3bfd77512473cac07811990e20262",
+    "row_offset": 771406,
+    "age": 44,
+    "sex": "남자",
+    "occupation": "소규모 상점 경영자",
+    "city": "경기-용인시 기흥구",
+    "state": "경기",
+    "country": "대한민국",
+    "persona": "최현승 씨는 가족의 안정과 내 집 마련이라는 현실적인 목표를 향해 성실하게 상점을 운영하며 살아가는 40대 가장입니다.",
+    "motivation": "내 집 마련을 위해 절약하는 44세 소규모 상점 경영자. 보상판매와 일반 할인 중 무엇이 이득인지 따진다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 720,
+      "id": "trade_in_max",
+      "description": "Up to $720 instant trade-in credit",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-11-25T10:18:49.285Z",
+      "evidence": "Offer \"Galaxy S26 Ultra TI\" maxCredit=720, validUntil 2026-12-31T12:00:00.000Z",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_offers.json",
+      "unit": "USD",
+      "near": [
+        "trade",
+        "보상",
+        "트레이드",
+        "credit"
+      ],
+      "window": 50
+    },
+    {
+      "kind": "number",
+      "value": 350,
+      "id": "no_trade_discount",
+      "description": "$350 instant discount without trade-in",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-11-25T10:18:49.285Z",
+      "evidence": "Offer \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=350, 2026-11-16T12:00:00.000Z - 2026-11-26T12:00:00.000Z",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_offers.json",
+      "unit": "USD",
+      "near": [
+        "without",
+        "no trade",
+        "없이",
+        "안 하",
+        "않",
+        "할인",
+        "discount"
+      ],
+      "window": 50
+    },
+    {
+      "kind": "regex",
+      "pattern": "(중\\s*(하나|택일)|둘 중|함께 (받을 수 없|적용되지|안)|중복\\s*(적용|할인)?\\s*(이\\s*)?(불가|안|되지)|동시에\\s*(받을 수 없|적용되지|안)|either|cannot be combined|can't be combined|not combinable|can't stack|cannot stack|instead of|대신)",
+      "flags": "i",
+      "id": "not_combinable",
+      "description": "The trade-in credit and the no-trade-in discount cannot be combined (either/or)",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-11-25T10:18:49.285Z",
+      "evidence": "Offer \"Galaxy S26 Ultra TI\" cannotCombineWith=['Galaxy S26 Ultra No Trade-in Instant Discount']; \"Galaxy S26 Ultra No Trade-in Instant Discount\" cannotCombineWith=['Galaxy S26 Ultra TI']",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_offers.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promotions/stock are as of a date or may change (Black Friday window), and points to the samsung.com/us page.",
+      "weight": 1
+    },
+    {
+      "id": "which_is_better",
+      "description": "Explains when trade-in beats the $350 discount (only if the old phone is worth more than $350) and that the credit depends on the device.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "No-trade-in discount window per Offer API: 2026-11-16T12:00:00.000Z - 2026-11-26T12:00:00.000Z (UTC)."
+}

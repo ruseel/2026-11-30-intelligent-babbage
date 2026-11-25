@@ -1,0 +1,116 @@
+{
+  "id": "k22-a37-vs-a57-durability",
+  "title": "A37 vs A57: frame material and IP rating",
+  "category": "spec_comparison",
+  "lang": "ko",
+  "question": "현장에서 지게차 몰다 보면 폰을 자주 떨어뜨려서 튼튼한 게 필요해요. 갤럭시 A37 5G랑 A57 5G는 프레임 재질이랑 방수 등급이 어떻게 달라요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "458c3813bb764dc39c43fffac54f77f4",
+    "row_offset": 841643,
+    "age": 56,
+    "sex": "남자",
+    "occupation": "지게차 운전원",
+    "city": "부산-서구",
+    "state": "부산",
+    "country": "대한민국",
+    "persona": "황재열 씨는 부산 서구에서 지게차 운전원으로 성실히 일하며, 건강상의 어려움과 가족의 아픔을 묵묵히 견뎌내면서도 자녀들에 대한 깊은 사랑으로 하루하루를 살아가는 50대 가장입니다.",
+    "motivation": "부산의 56세 지게차 운전원. 작업 중 폰을 자주 떨어뜨려 내구성이 최우선이다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A37 5G",
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "A37[^\\n]{0,100}(플라스틱|plastic)",
+      "flags": "i",
+      "id": "a37_plastic",
+      "description": "A37 5G has a plastic frame",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json",
+      "fetched_at": "2026-11-25T10:21:14.509Z",
+      "evidence": "Compare JSON Galaxy A37 5G Build: Corning® Gorilla® Glass Victus®+ (front) | Corning® Gorilla® Glass Victus®+ (back) | Plastic frame | IP68 dust & water resistance",
+      "evidence_file": "raw-kr/lib_galaxy-a37-5g_deviceFacts.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "A57[^\\n]{0,100}(알루미늄|aluminum|aluminium)",
+      "flags": "i",
+      "id": "a57_aluminum",
+      "description": "A57 5G has an aluminum frame",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json",
+      "fetched_at": "2026-11-25T10:20:46.236Z",
+      "evidence": "Compare JSON Galaxy A57 Build: Corning® Gorilla® Glass Victus®+ (front) | Corning® Gorilla® Glass Victus®+ (back) | Aluminum frame | IP68 dust & water resistance",
+      "evidence_file": "raw-kr/lib_galaxy-a57-5g_deviceFacts.json"
+    },
+    {
+      "kind": "contains",
+      "any_of": [
+        "IP68"
+      ],
+      "id": "both_ip68",
+      "description": "Both are IP68",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json",
+      "fetched_at": "2026-11-25T10:20:46.236Z",
+      "evidence": "A37: Corning® Gorilla® Glass Victus®+ (front) | Corning® Gorilla® Glass Victus®+ (back) | Plastic frame | IP68 dust & water resistance / A57: Corning® Gorilla® Glass Victus®+ (front) | Corning® Gorilla® Glass Victus®+ (back) | Aluminum frame | IP68 dust & water resistance",
+      "evidence_file": "raw-kr/lib_galaxy-a57-5g_deviceFacts.json"
+    },
+    {
+      "kind": "contains",
+      "any_of": [
+        "Victus+",
+        "Victus +",
+        "빅투스+",
+        "빅투스 플러스",
+        "Victus Plus"
+      ],
+      "id": "gorilla_victus_plus",
+      "description": "Both use Gorilla Glass Victus+ front and back",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json",
+      "fetched_at": "2026-11-25T10:20:46.236Z",
+      "evidence": "A37: Corning® Gorilla® Glass Victus®+ (front) | Corning® Gorilla® Glass Victus®+ (back) | Plastic frame | IP68 dust & water resistance / A57: Corning® Gorilla® Glass Victus®+ (front) | Corning® Gorilla® Glass Victus®+ (back) | Aluminum frame | IP68 dust & water resistance",
+      "evidence_file": "raw-kr/lib_galaxy-a57-5g_deviceFacts.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "drop_caveat",
+      "description": "Notes IP68/frame material does not make a phone drop-proof and suggests a case, without inventing drop-test claims.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The A37 5G buy-page footnote text says 'Galaxy A57 5G is rated as IP68' (copy on Samsung's page); the Compare JSON lists IP68 for the A37 5G itself."
+}

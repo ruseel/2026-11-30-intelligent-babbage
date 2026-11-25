@@ -1,0 +1,134 @@
+{
+  "id": "q03-a57-water-battery",
+  "title": "Galaxy A57 5G water resistance and battery",
+  "category": "specs",
+  "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "e7f47eba45324e9e92e0e33fef86981e",
+    "row_offset": 222339,
+    "age": 32,
+    "sex": "Female",
+    "occupation": "aircraft_mechanic_or_service_technician",
+    "city": "Newport News",
+    "state": "VA",
+    "persona": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist\u2019s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late\u2011night crosswords, and occasional neglect of flossing.",
+    "motivation": "32-year-old aircraft mechanic in Newport News VA who fishes and hikes and keeps a steady savings plan: wants a durable mid-range phone."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ip68",
+      "kind": "regex",
+      "pattern": "IP\\s?68",
+      "flags": "i",
+      "critical": true,
+      "description": "Rated IP68",
+      "evidence": "4 Galaxy A57 5G is rated as IP68.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+      "fetched_at": "2026-11-25T00:09:21Z",
+      "evidence_file": "page-text_smartphones_galaxy-a57-5g.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+        "contains": "rated as IP68"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "depth_1_5m",
+      "kind": "regex",
+      "pattern": "1\\.5\\s*(m\\b|meters?|metres?)",
+      "flags": "i",
+      "description": "Tested to 1.5 m freshwater for 30 minutes",
+      "evidence": "Based on lab test conditions for submersion in up to 1.5 meters of freshwater for up to 30 minutes.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+      "fetched_at": "2026-11-25T00:09:21Z",
+      "evidence_file": "page-text_smartphones_galaxy-a57-5g.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+        "contains": "1.5 meters of freshwater"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "not_beach_pool",
+      "kind": "contains",
+      "any_of": [
+        "beach",
+        "pool",
+        "salt water",
+        "saltwater",
+        "salt-water",
+        "seawater",
+        "sea water",
+        "freshwater",
+        "fresh water"
+      ],
+      "description": "Caveat: freshwater lab test, not recommended for beach/pool (relevant to pier fishing)",
+      "evidence": "Not recommended for beach or pool use.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+      "fetched_at": "2026-11-25T00:09:21Z",
+      "evidence_file": "page-text_smartphones_galaxy-a57-5g.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+        "contains": "Not recommended for beach or pool use"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "battery_5000",
+      "kind": "regex",
+      "pattern": "5,?000\\s*mAh|mAh[^\\d\\n]{0,25}5,?000\\b",
+      "flags": "i",
+      "critical": true,
+      "description": "5,000 mAh (typical) battery",
+      "evidence": "Keep going with the long-lasting 5,000 mAh (typical) battery of Galaxy A57 5G.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+      "fetched_at": "2026-11-25T00:09:21Z",
+      "evidence_file": "page-text_smartphones_galaxy-a57-5g.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+        "contains": "5,000 mAh (typical)"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "practical_caveat",
+      "description": "Translates IP68 into practical advice for saltwater pier fishing (e.g., freshwater test only, rinse, resistance not permanent) without overclaiming 'waterproof'.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+    "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false
+}

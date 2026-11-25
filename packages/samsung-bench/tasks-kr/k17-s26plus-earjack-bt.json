@@ -1,0 +1,94 @@
+{
+  "id": "k17-s26plus-earjack-bt",
+  "title": "S26+ headphone jack and Bluetooth version",
+  "category": "specs",
+  "lang": "ko",
+  "question": "재즈 들을 때 유선 이어폰을 즐겨 쓰는데요, 갤럭시 S26+에 3.5mm 이어폰 단자가 있어요? 무선으로 쓰면 블루투스 버전은 몇이에요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "7a34673947bb4e7eaa01be79f2e92751",
+    "row_offset": 945342,
+    "age": 35,
+    "sex": "남자",
+    "occupation": "중식 조리사",
+    "city": "제주-제주시",
+    "state": "제주",
+    "country": "대한민국",
+    "persona": "김경현 씨는 제주에서 중식 조리사로 일하며 기술적 자부심과 소박한 미래를 꿈꾸는, 무심한 듯 다정한 30대 남성입니다.",
+    "motivation": "클래식·재즈 공연을 즐기는 35세 중식 조리사. 유선 이어폰을 계속 쓸 수 있는지 궁금하다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26+"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "USB[ -]?(Type[ -]?)?C|C\\s?타입|타입\\s?C",
+      "flags": "i",
+      "id": "usbc_audio",
+      "description": "Audio jack is USB Type-C (no 3.5 mm jack)",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947ulbaxaa",
+      "fetched_at": "2026-11-25T10:22:54.617Z",
+      "evidence": "Specs (SM-S947ULBAXAA): Earjack = USB Type-C",
+      "evidence_file": "raw-kr/lib_galaxy-s26-plus_specs.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "3\\.5\\s?mm[^\\n]{0,40}(없|않|no\\b|not|isn't|doesn't|lacks)|(no|without|없는|없이)[^\\n]{0,15}3\\.5\\s?mm|(이어폰|헤드폰)\\s*(단자|잭)[은는이가]?\\s*(따로\\s*)?없",
+      "flags": "i",
+      "id": "no_35mm",
+      "description": "Says there is no 3.5 mm jack",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947ulbaxaa",
+      "fetched_at": "2026-11-25T10:22:54.617Z",
+      "evidence": "Specs: Earjack = USB Type-C (no separate 3.5 mm earjack listed)",
+      "evidence_file": "raw-kr/lib_galaxy-s26-plus_specs.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "(bluetooth|블루투스|\\bBT)[^\\n]{0,25}6\\.0|v6\\.0",
+      "flags": "i",
+      "id": "bt_version",
+      "description": "Bluetooth v6.0",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947ulbaxaa",
+      "fetched_at": "2026-11-25T10:22:54.617Z",
+      "evidence": "Specs: Bluetooth Version = Bluetooth v6.0",
+      "evidence_file": "raw-kr/lib_galaxy-s26-plus_specs.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "adapter_tip",
+      "description": "Suggests a USB-C to 3.5 mm adapter or USB-C earphones (generic, no invented product prices).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947ulbaxaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

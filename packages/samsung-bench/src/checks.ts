@@ -1,0 +1,160 @@
+/** Deterministic fact checks. Pure functions over the answer text; no network, no model. */
+import type { ExpectedFact, FactResult, NumberFact } from "./types.ts";
+
+/** Normalize typography so "6.9”", "1,049.99", "IP-68", non-breaking spaces etc. compare predictably.
+ *  Korean answers: unit words become their symbols ("256기가" -> "256GB", "1테라" -> "1TB"), Korean pixel counts become MP
+ *  ("2억 화소" -> "200MP", "5천만 화소" -> "50MP", "1,200만 화소" -> "12MP"), and "5천" before mAh/달러 becomes 5000. */
+export function normalize(text: string): string {
+  return text
+    .replace(/[\u00a0\u2007\u202f]/g, " ")
+    .replace(/[\u2010-\u2015]/g, "-")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\uff10-\uff19]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0)) // full-width digits
+    .replace(/\*\*|__/g, "") // markdown bold
+    .replace(/(\d)\s*(?:기가바이트|기가)/g, "$1GB")
+    .replace(/(\d)\s*(?:테라바이트|테라)/g, "$1TB")
+    .replace(/(\d)\s*(?:메가픽셀|메가 픽셀)/g, "$1MP")
+    .replace(/(\d)\s*(?:밀리암페어시|밀리암페어)/g, "$1mAh")
+    .replace(/(\d+(?:\.\d+)?)\s*억\s*(?:(\d+)\s*천\s*)?(?:(\d+)\s*백\s*)?(?:(\d+)\s*)?만?\s*화소/g, (_m, eok: string, cheon?: string, baek?: string, man?: string) =>
+      `${+eok * 100 + (cheon ? +cheon * 10 : 0) + (baek ? +baek : 0) + (man ? +man / 100 : 0)}MP 화소`)
+    .replace(/(\d+(?:\.\d+)?)\s*천\s*(?:(\d+)\s*백\s*)?만\s*화소/g, (_m, cheon: string, baek?: string) => `${+cheon * 10 + (baek ? +baek : 0)}MP 화소`)
+    .replace(/(\d{1,3}(?:,\d{3})*|\d+)\s*만\s*화소/g, (_m, n: string) => `${+n.replace(/,/g, "") / 100}MP 화소`)
+    .replace(/(\d+(?:\.\d+)?)\s*천\s*(?=mAh|달러|\$)/g, (_m, n: string) => `${+n * 1000}`);
+}
+
+/** English -> Korean spellings used to accept Korean phrasing of set/enum/contains values and `near` words
+ *  ("Silver Shadow" also matches "실버 섀도우"/"실버섀도우", near "trade" also matches "보상"). */
+const KO: Record<string, string[]> = {
+  black: ["블랙"], white: ["화이트"], silver: ["실버"], shadow: ["섀도우", "쉐도우", "섀도"], blue: ["블루"], icy: ["아이시"], icyblue: ["아이시 블루", "아이시블루"],
+  navy: ["네이비"], mint: ["민트"], gray: ["그레이"], grey: ["그레이"], pink: ["핑크"], gold: ["골드"], green: ["그린"], red: ["레드"], coral: ["코랄", "코럴"],
+  coralred: ["코랄레드", "코랄 레드"], violet: ["바이올렛"], cobalt: ["코발트"], jet: ["제트"], jetblack: ["제트블랙", "제트 블랙"], titanium: ["티타늄"],
+  lavender: ["라벤더"], yellow: ["옐로우", "옐로"], orange: ["오렌지"], purple: ["퍼플"], sky: ["스카이"], light: ["라이트"], dark: ["다크"], cream: ["크림"],
+  peach: ["피치"], lime: ["라임"], olive: ["올리브"], sand: ["샌드"], midnight: ["미드나잇", "미드나이트"], onyx: ["오닉스"], awesome: ["어썸"], iceblue: ["아이스블루", "아이스 블루"],
+  ice: ["아이스"], pistachio: ["피스타치오"], blueberry: ["블루베리"], lilac: ["라일락"], charcoal: ["차콜"], graphite: ["그래파이트"], platinum: ["플래티넘"], copper: ["코퍼"], bronze: ["브론즈"], rose: ["로즈"],
+  pinkgold: ["핑크골드", "핑크 골드"], blueshadow: ["블루섀도우", "블루 섀도우", "블루쉐도우"], greenshadow: ["그린섀도우", "그린 섀도우", "그린쉐도우"],
+  unlocked: ["자급제", "언락", "공기계"], yes: ["예", "네", "지원"], no: ["아니요", "아니오", "미지원"],
+  trade: ["보상", "트레이드인", "트레이드 인"], "trade-in": ["보상판매", "보상 판매", "트레이드인"], battery: ["배터리"], zoom: ["줌"], screen: ["화면"], display: ["디스플레이", "화면"],
+  save: ["할인", "절약", "아끼", "저렴"], off: ["할인", "인하"], price: ["가격"], rating: ["평점", "별점"], stars: ["별점", "점"], review: ["리뷰", "후기"], reviews: ["리뷰", "후기"],
+  credit: ["크레딧", "할인", "보상"], storage: ["저장", "용량"], ram: ["램", "메모리"], camera: ["카메라"], main: ["메인", "기본", "광각"], wide: ["광각"], telephoto: ["망원"],
+  ultrawide: ["초광각"], optical: ["광학"], weight: ["무게"], charging: ["충전"], wireless: ["무선"], water: ["방수", "물"], dust: ["방진", "먼지"], meters: ["미터", "m"],
+  minutes: ["분"], days: ["일"], inch: ["인치"], inches: ["인치"], recommend: ["추천"], exclusive: ["전용", "단독"], free: ["무료", "증정"], delivery: ["배송", "도착"],
+  stock: ["재고"], warranty: ["보증"], memory: ["메모리", "램"], processor: ["프로세서", "칩"], months: ["개월", "달"], year: ["년"], years: ["년"], updates: ["업데이트"],
+};
+const koVariants = (v: string): string[] => {
+  const words = v.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const whole = KO[words.join("")];
+  const opts = words.map((w) => (KO[w] ?? (/^[\d.,$%+x/-]+[a-z]*$/i.test(w) ? [w] : null)));
+  const out = new Set<string>(whole ?? []);
+  if (opts.every(Boolean)) {
+    let acc = [""];
+    for (const o of opts as string[][]) acc = acc.flatMap((a) => o.map((x) => (a ? `${a} ${x}` : x))).slice(0, 32);
+    for (const a of acc) { out.add(a); out.add(a.replace(/ /g, "")); }
+  }
+  out.delete(v.toLowerCase());
+  return [...out];
+};
+/** A value plus its explicit aliases plus automatic Korean spellings. */
+export const spellings = (v: string, aliases: string[] = []): string[] => [...new Set([v, ...aliases, ...[v, ...aliases].flatMap(koVariants)])];
+
+export type NumberHit = { value: number; index: number; raw: string };
+
+/** All numbers in the text: "$1,049.99" -> 1049.99, "4.8" -> 4.8, "5,000" -> 5000. Skips digits glued to letters before them (S26, A57). */
+export function extractNumbers(text: string): NumberHit[] {
+  const out: NumberHit[] = [];
+  const re = /(?<![A-Za-z0-9.,])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
+  for (const m of text.matchAll(re)) {
+    // model numbers written with a space or in Hangul: "Fold 8", "Z 폴드8", "플립 8"
+    if (/(?:폴드|플립|Fold|Flip)\s?$/i.test(text.slice(Math.max(0, m.index! - 6), m.index!))) continue;
+    const value = Number(m[1]!.replace(/,/g, "") + (m[2] ?? ""));
+    if (Number.isFinite(value)) out.push({ value, index: m.index!, raw: m[0] });
+  }
+  return out;
+}
+
+function within(f: NumberFact, v: number): boolean {
+  const tol = Math.max(f.tolerance ?? 0.01, (f.tolerance_pct ?? 0) * Math.abs(f.value));
+  return Math.abs(v - f.value) <= tol + 1e-9;
+}
+
+function nearOk(text: string, hit: NumberHit, near: string[] | undefined, window: number): boolean {
+  if (!near || near.length === 0) return true;
+  const lo = Math.max(0, hit.index - window);
+  const hi = Math.min(text.length, hit.index + hit.raw.length + window);
+  const ctx = text.slice(lo, hi).toLowerCase();
+  return near.flatMap((w) => spellings(w)).some((w) => ctx.includes(w.toLowerCase()));
+}
+
+const has = (hay: string, needle: string) => hay.toLowerCase().includes(needle.toLowerCase());
+
+export function checkFact(fact: ExpectedFact, answerRaw: string): { pass: boolean; detail: string } {
+  const answer = normalize(answerRaw);
+  switch (fact.kind) {
+    case "number": {
+      const hits = extractNumbers(answer).filter((h) => within(fact, h.value));
+      const ok = hits.filter((h) => nearOk(answer, h, fact.near, fact.window ?? 40));
+      if (ok.length > 0) return { pass: true, detail: `found ${ok[0]!.raw.trim()}` };
+      if (hits.length > 0) return { pass: false, detail: `found ${hits[0]!.raw.trim()} but not near any of [${fact.near?.join(", ")}]` };
+      return { pass: false, detail: `no number within tolerance of ${fact.value}${fact.unit ? " " + fact.unit : ""}` };
+    }
+    case "set": {
+      const found = fact.values.filter((v) => spellings(v, fact.aliases?.[v]).some((a) => has(answer, a)));
+      const need = fact.min ?? fact.values.length;
+      const missing = fact.values.filter((v) => !found.includes(v));
+      return { pass: found.length >= need, detail: `${found.length}/${fact.values.length} found (need ${need})${missing.length ? `; missing: ${missing.join(", ")}` : ""}` };
+    }
+    case "enum": {
+      const ok = spellings(fact.value, fact.aliases).some((a) => has(answer, a));
+      const bad = (fact.forbidden ?? []).filter((x) => spellings(x).some((a) => has(answer, a)));
+      if (!ok) return { pass: false, detail: `"${fact.value}" not stated` };
+      if (bad.length) return { pass: false, detail: `states forbidden value(s): ${bad.join(", ")}` };
+      return { pass: true, detail: `states "${fact.value}"` };
+    }
+    case "regex": {
+      const m = new RegExp(fact.pattern, fact.flags ?? "").exec(answer);
+      if (fact.negate) return m ? { pass: false, detail: `forbidden match "${m[0]}"` } : { pass: true, detail: "no forbidden match" };
+      return m ? { pass: true, detail: `matched "${m[0].slice(0, 80)}"` } : { pass: false, detail: `no match for /${fact.pattern}/${fact.flags ?? ""}` };
+    }
+    case "contains": {
+      const hit = fact.any_of.find((s) => spellings(s).some((a) => has(answer, a)));
+      return hit ? { pass: true, detail: `contains "${hit}"` } : { pass: false, detail: `none of [${fact.any_of.join(", ")}]` };
+    }
+  }
+}
+
+export type DeterministicOptions = {
+  /** Volatile facts fetched longer ago than this are skipped as stale (unless strictStale). */
+  maxAgeDays: number;
+  strictStale: boolean;
+  now: Date;
+};
+
+export function gradeFacts(facts: ExpectedFact[], answer: string, opts: DeterministicOptions): { score: number | null; passed: number; graded: number; facts: FactResult[] } {
+  const results: FactResult[] = [];
+  let num = 0, den = 0, passed = 0, graded = 0;
+  for (const fact of facts) {
+    const weight = fact.weight ?? 1;
+    const base = { id: fact.id, kind: fact.kind, description: fact.description, weight, critical: fact.critical === true };
+    if (!fact.verified) {
+      results.push({ ...base, status: "skipped_unverified", detail: fact.note ?? "unverified ground truth" });
+      continue;
+    }
+    const ageDays = (opts.now.getTime() - new Date(fact.fetched_at).getTime()) / 86_400_000;
+    if (fact.volatile && !opts.strictStale && ageDays > opts.maxAgeDays) {
+      results.push({ ...base, status: "skipped_stale", detail: `volatile fact is ${ageDays.toFixed(1)} days old (> ${opts.maxAgeDays}); run npm run refresh` });
+      continue;
+    }
+    const r = checkFact(fact, answer);
+    results.push({ ...base, status: r.pass ? "pass" : "fail", detail: r.detail });
+    den += weight;
+    graded++;
+    if (r.pass) { num += weight; passed++; }
+  }
+  return { score: den > 0 ? num / den : null, passed, graded, facts: results };
+}
+
+/** samsung.com URLs in the answer or the adapter's citations. */
+export function findSamsungUrls(answer: string, citations: string[] = []): string[] {
+  const urls = [...answer.matchAll(/https?:\/\/(?:www\.)?samsung\.com\/[^\s)\]>"'`]+/g)].map((m) => m[0].replace(/[.,;:]+$/, ""));
+  return [...new Set([...urls, ...citations.filter((c) => /samsung\.com/.test(c))])];
+}

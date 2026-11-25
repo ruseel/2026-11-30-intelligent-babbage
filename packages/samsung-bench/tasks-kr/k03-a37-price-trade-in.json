@@ -1,0 +1,144 @@
+{
+  "id": "k03-a37-price-trade-in",
+  "title": "A37 5G 128GB price and max trade-in credit",
+  "category": "trade_in",
+  "lang": "ko",
+  "question": "미국 출장 가는 김에 애 폰으로 갤럭시 A37 5G 128GB 자급제를 사 올까 해요. 삼성닷컴 미국 사이트에서 지금 얼마예요? 쓰던 폰을 보상판매하면 최대 얼마까지 깎아줘요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "446e217a17ea4ed8a513ac76015801e0",
+    "row_offset": 709569,
+    "age": 43,
+    "sex": "남자",
+    "occupation": "수금원",
+    "city": "대구-달서구",
+    "state": "대구",
+    "country": "대한민국",
+    "persona": "노종훈 씨는 대구 특유의 무뚝뚝함과 의리를 가진 40대 수금원으로, 안정적인 일상과 사람 사이의 관계를 소중히 여기며 살아가는 현실적인 가장입니다.",
+    "motivation": "월세 사는 43세 가장(수금원). 미국 출장길에 아이 폰을 싸게 사려고 가격과 보상판매 한도를 따진다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A37 5G"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 389.99,
+      "id": "price",
+      "description": "Galaxy A37 5G 128GB unlocked price on samsung.com/us",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
+      "fetched_at": "2026-11-25T10:21:02Z",
+      "evidence": "pi-durable-samsung getProduct(galaxy-a37-5g) [buy page __NEXT_DATA__ + ecom-data]: \"Galaxy A37 5G 128GB (Unlocked)\" price=389.99, listPrice=489.99, savings=100 (all 2 colors), badge BLACK FRIDAY until 2026-11-30T00:00:00",
+      "evidence_file": "raw-kr/lib_galaxy-a37-5g_product.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-a37-5g",
+        "family": "Galaxy A37 5G",
+        "carrier": "Unlocked",
+        "storage": "128GB",
+        "field": "currentPrice"
+      },
+      "unit": "USD"
+    },
+    {
+      "kind": "number",
+      "value": 100,
+      "id": "savings",
+      "description": "Galaxy A37 5G 128GB unlocked savings vs list price",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
+      "fetched_at": "2026-11-25T10:21:02Z",
+      "evidence": "pi-durable-samsung getProduct(galaxy-a37-5g) [buy page __NEXT_DATA__ + ecom-data]: \"Galaxy A37 5G 128GB (Unlocked)\" price=389.99, listPrice=489.99, savings=100 (all 2 colors), badge BLACK FRIDAY until 2026-11-30T00:00:00",
+      "evidence_file": "raw-kr/lib_galaxy-a37-5g_product.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-a37-5g",
+        "family": "Galaxy A37 5G",
+        "carrier": "Unlocked",
+        "storage": "128GB",
+        "field": "savings"
+      },
+      "unit": "USD",
+      "near": [
+        "save",
+        "saving",
+        "off",
+        "discount",
+        "less",
+        "할인",
+        "저렴",
+        "절약",
+        "싸",
+        "아끼",
+        "빠진",
+        "인하",
+        "차이"
+      ],
+      "window": 50
+    },
+    {
+      "kind": "number",
+      "value": 205,
+      "id": "trade_in_max",
+      "description": "Highest instant trade-in credit toward the A37 5G is $205",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
+      "fetched_at": "2026-11-25T10:21:12.007Z",
+      "evidence": "Offer API (bridge data_type=Offer,ExchangeDevices) for SM-A376UZAAXAA: offer \"Galaxy A-Series Everyday TI\" maxCredit=205, validUntil 2026-12-31T12:00:00.000Z; maxTradeInCredit=205",
+      "evidence_file": "raw-kr/lib_galaxy-a37-5g_offers.json",
+      "unit": "USD",
+      "near": [
+        "trade",
+        "보상",
+        "트레이드",
+        "credit",
+        "크레딧"
+      ],
+      "window": 50
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promotions/stock are as of a date or may change (Black Friday window), and points to the samsung.com/us page.",
+      "weight": 1
+    },
+    {
+      "id": "us_store_context",
+      "description": "Makes clear these are samsung.com/us (US store, USD, US-model) facts, e.g. that a US unlocked phone is bought/delivered in the US, without inventing Korean prices or Korean availability.",
+      "weight": 1
+    },
+    {
+      "id": "trade_in_caveat",
+      "description": "Says the $205 is a maximum that depends on the traded device/condition, and that trade-in needs the old phone shipped to Samsung (US address).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": ""
+}

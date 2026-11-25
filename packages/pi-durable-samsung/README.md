@@ -1,0 +1,153 @@
+# pi-durable-samsung
+
+Lets a [pi-durable](https://www.npmjs.com/package/@earendil-works/pi-durable) agent answer questions about Samsung products
+(find a product, read price and key facts, compare) from public samsung.com pages. Works as classic tools **and** from
+**codemode** scripts (`await tools.samsung_search(...)`).
+
+Built on the JSON endpoints the samsung.com/us buy pages actually call. They were captured with headless Chrome and traced
+through the buy-spa bundles; see `research/ANALYSIS.md`. Type-checks and all tests pass offline (`npm run check && npm test`).
+A plain-fetch live check passed on 2026-11-25 (`npm run live`).
+
+## How pi-durable / codemode loads "libraries" (verified in source)
+
+Source: `packages/durable`, `packages/codemode` in https://github.com/badlogic/pi-mono (npm: `@earendil-works/pi-durable@1.6.0`).
+Note `earendil-works/pi-durable` itself is not a public repo (404); the package docs link to `earendil-works/pi`.
+
+- A codemode script runs in QuickJS. Per `packages/codemode/README.md`: *"Nothing else: no timers, fetch, process, require,
+  modules, or WebAssembly."* A script cannot `import` a library. Its only capabilities are the injected **tools**
+  (`tools.<name>(args)`), `text/image/exit/store/load`, and `searchTools/describeTool/describeNamespace`.
+- So a "library for codemode" = a pi-durable **Extension** whose **tools** run on the host (Durable Object, where `fetch` works).
+  `createCodemodeExtension()` (`packages/durable/src/codemode/codemode.ts`) exposes every callable tool of the conversation
+  to scripts, each call a durable nested tool call, journaled so a script survives restarts.
+- The model discovers the API from the `codemode` prompt section (`src/codemode/describe.ts`): TypeScript declarations
+  rendered from each tool's `parameters` (input) and **`structuredOutputSchema`** (output; without it scripts get a string),
+  grouped by the extension's **`namespace`** (`{ name, description, instructions? }`; instructions via `describeNamespace()`).
+  Declarations beyond a 3000-token budget are found via `searchTools()`.
+- Tool shape (`packages/durable/src/harness/types.ts`, `ToolRegistration`): `{ name, description, parameters (pi-schema),
+  replay: "safe"|"unsafe", structuredOutputSchema?, callers?, deferred?, execute(args, api, context) }`; `execute` returns
+  `{ output, structuredOutput, details }`. `defineTool` / `defineExtension` / `createRegistry().install()` register it.
+  Schemas come from `@earendil-works/pi-schema` (`obj, str, int, arr, opt, ...`).
+- Cloudflare: on Workers the QuickJS VM must run via `RemoteCodemodeSandbox` (`@earendil-works/pi-codemode/portable`) bound to a
+  separately deployed sandbox Worker. See `examples/agent.ts` and `packages/codemode/README.md#usage-on-cloudflare-workers`.
+
+## Layers
+
+```
+src/api/endpoints.ts   exact URL builders for the observed endpoints only
+src/api/types.ts       response models from real samples (optional/uncertain fields marked)
+src/api/client.ts      SamsungUsApi: typed fetch client (host allow-list, timeout, abort, optional cache, bot-wall detection)
+src/catalog.ts         family discovery from the sitemap tree
+src/service.ts         SamsungService: merges SSR + ecom-data, normalizes specs/offers/reviews, compare()
+src/views.ts, schemas.ts  agent-facing view types and the matching pi-schema (structuredOutputSchema)
+src/parse.ts, text.ts  pure parsers: JSON-LD FAQ, legal footnotes, Compare JSON, trade-in page, HTML→text
+src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespace "samsung"
+```
+
+| Tool | Backed by |
+|---|---|
+| `samsung_search` | sitemap tree (`/sitemap.xml` → `/us/sitemap*.xml`) |
+| `samsung_get_product` | buy page `__NEXT_DATA__` (+ `staticData`: exclusive colors, footnotes) + `ecom-data` (live price/stock) |
+| `samsung_get_specs` | `bridge-data?data_type=Specs`, selected by SKU (non-US SKUs ignored) |
+| `samsung_get_features` | `bridge-data?data_type=FeatureBenefits` (in the box, generic buying FAQ) |
+| `samsung_get_faq` | landing page `/us/<category>/<family>/` FAQPage JSON-LD (S Pen, colors/exclusivity, storage) |
+| `samsung_get_device_facts` | Compare iframe JSON `asset.ecom.samsung.com/public/configurator-pdp/features/<category>.json` (IP rating, S Pen, storage/RAM options) |
+| `samsung_get_footnotes` | buy page `staticData` content-fragment legal footnotes for the SKU (IP68, 1.5 m, "not for beach or pool") |
+| `samsung_get_offers` | `bridge-data?data_type=Offer,ExchangeDevices` with the page's rules; gated offers marked `public:false` |
+| `samsung_get_trade_in` | `/us/trade-in/` (headline credits, promo window, 15-day ship-back rule, $25 deduction, FAQ) |
+| `samsung_get_reviews` | `initialReviewsData` (page 1), `bv/reviews` beyond; flags `shownOnSamsungCom` |
+| `samsung_compare` | product + specs for 2–4 families → aligned rows |
+
+## What the page hides, and what the library does about it
+
+`research/FILTERING.md` traces which filters samsung.com's own code applies to the same data. The library follows them and
+reports the result instead of silently dropping rows:
+
+- **Availability.** `variant.selectable` is the page's rule (`status !== "N" || online_to_offline`; `ecom_flag:false` forces
+  "N"). A tile that is not selectable is shown disabled as **"Out of Stock"** on samsung.com, not removed; the library does
+  the same (`availability: "Out of Stock"`, plus `product.outOfStockOptions`). `inStock` is the stricter "status Y".
+- **Exclusive colors.** `staticData.relation.applicableSKUsExclusiveColor` → `variant.samsungComExclusive`,
+  `product.exclusiveColors` (Fold8 Ultra: Green Shadow).
+- **Facts that are not in the spec table.** The Specs response has no water-resistance or S Pen row. IP rating, depth and
+  time come from the buy page's legal footnote (`product.waterResistance`, `samsung_get_footnotes`) and from the Compare JSON
+  (`samsung_get_device_facts`); S Pen support from the Compare JSON and the landing-page FAQ.
+- **Offers.** Dropped like the page does: not started (`start_date`), expired, `disableOnWeb`, store without `us`, and (when a
+  `siteId` is given) `applicable_sites` / `exclude_sites`; the dropped ones are listed in `excluded` with the reason. Offers
+  gated on a campaign id (`campaignId`, active ones passed as `campaigns`), carrier plan (`trigger_tags`), tier
+  (`customer_tiers`) or a coupon are kept but `public:false` with a `gated` object; present them as "available with…", never
+  as the public price. We are more conservative than the page for tags and tiers (the page enforces them only for tiers in
+  `features.rewardTiers`, null in the US today). `cannotCombineWith` lists the titles an offer's `offer_id_restriction` names.
+  The page's own mutual-exclusion de-duplication is not applied (its input list is not known).
+- **Badge** only inside `uiFlagStartDate…uiFlagEndDate` (read as America/New_York wall time; the page uses the browser clock).
+- **Reviews** carry `shownOnSamsungCom` / `hiddenReason` (no stock flag, pre-order without `enablePreorderReviews`,
+  `disableReviews`); the data is still returned.
+- **Specs** are chosen by SKU and the SKU must be in the page's products (the Specs response holds non-US SKUs, 75 vs 31 for
+  Fold8). The old "first SKU" fallback is gone. `storage` / `ram` come from that SKU's Storage/Memory group.
+
+## Install and register
+
+```ts
+import { createCodemodeExtension } from "@earendil-works/pi-durable";
+import { RemoteCodemodeSandbox } from "@earendil-works/pi-codemode/portable";
+import { createSamsungExtension } from "pi-durable-samsung";
+
+registry.install(createCodemodeExtension({ sandbox: new RemoteCodemodeSandbox(env.CODEMODE_SANDBOX), models: false }));
+registry.install(createSamsungExtension()); // options: fetch, userAgent, timeoutMs, cache, pageTtlMs, docTtlMs
+```
+
+Full Durable Object composition: `examples/agent.ts`.
+
+## What a script sees
+
+The rendered declarations are in `research/codemode-declarations.md` (`npm run declarations`). Example script:
+
+```js
+const hits = await tools.samsung_search({ query: "galaxy s26 ultra", limit: 1 });
+const p = await tools.samsung_get_product({ family: hits[0].family });
+const cheapest = p.variants.filter(v => v.carrier === "Unlocked" && v.inStock).sort((a, b) => a.price - b.price)[0];
+const cmp = await tools.samsung_compare({ products: [{ family: "galaxy-s26-ultra" }, { family: "galaxy-z-flip8" }], specGroups: ["Battery"] });
+text(`${cheapest.title}: $${cheapest.price} (list $${cheapest.listPrice})`);
+```
+
+## Plain library use (no pi-durable)
+
+```ts
+import { SamsungService } from "pi-durable-samsung/service";
+import { SamsungUsApi } from "pi-durable-samsung/api";
+const svc = new SamsungService();
+await svc.getProduct({ family: "galaxy-a37-5g" });                 // normalized view
+const raw = await new SamsungUsApi().getEcomData("584883");        // raw typed response
+```
+
+## Caveats
+
+- These are unofficial, undocumented endpoints, and their shapes can change. The types mark uncertain fields as optional.
+- Akamai tarpits an IP after bursts (about 150 requests in a few minutes): connections time out for 3–5 minutes. The service
+  caches buy pages for 10 minutes, so keep agents from looping over many families. Workers IPs are untested.
+- No auth or cookies are needed. Prices are public B2C (`multistore=us`). EPP and education pricing are not covered.
+- Use ecom-data `current_price` for price. PricingPromotion `currentPrice` is MSRP (it prices the Care+ add-ons).
+- Robots: only `/us/gapi/…`, buy pages, landing pages, `/us/trade-in/` and sitemaps on www.samsung.com are used, plus the
+  Compare JSON on `asset.ecom.samsung.com` (public asset path, no robots file). Nothing under the disallowed `/us/api/` or
+  `/*/search/`. The landing page is ~4 MB; the service caches the parsed FAQ for `docTtlMs` (1 h). Do not also pass a
+  `cache` that stores whole bodies unless you want those 4 MB kept.
+- The Compare JSON and landing-page copy are marketing/curated text and can differ from the spec table (Fold8 Ultra: Compare
+  says IP48, spec table has no IP row). Quote the source.
+
+## Tests and fixtures
+
+- `test/service.test.ts`: URL builders match the captured requests byte for byte; overview, specs, features, offers,
+  reviews, compare and the error path, plus the filter behavior (availability rule, exclusive color, footnotes, offer gates
+  and drops, badge window, reviews gate, Compare JSON, FAQ, trade-in page; what-if cases rewrite the real fixtures), all
+  against `test/fixtures/`. These are trimmed real responses (S26 Ultra 579584, Z Flip8 600309, Fold8 Ultra 600251, A57
+  584976, Compare JSON, Fold8 Ultra landing FAQ, trade-in page), produced by `npm run fixtures` (`scripts/make-fixtures.py`) from local captures of those pages (not committed).
+  The BazaarVoice fixtures are archived samples.
+- `test/codemode-e2e.test.ts`: a real Harness + `CodemodeSandbox` + faux model run a script that calls `tools.samsung_*`.
+
+## Files
+
+- `research/ANALYSIS.md`: endpoint catalog and UI mapping.
+- `research/FILTERING.md`: which filters samsung.com's own code applies to the same data.
+- `research/codemode-declarations.md`: the rendered codemode declarations (`npm run declarations`).
+
+The original captures (`research/live`, `research/samples`, `research/raw`, `research/filtering`, buy-spa bundles, `robots.txt`)
+are Samsung content and are not committed. `npm run fixtures` needs them; the trimmed `test/fixtures/` that the tests use are
+committed, so tests run offline without them.

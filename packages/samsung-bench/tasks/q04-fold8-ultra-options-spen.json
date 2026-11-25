@@ -1,0 +1,148 @@
+{
+  "id": "q04-fold8-ultra-options-spen",
+  "title": "Galaxy Z Fold8 Ultra colors, storage, exclusive color, S Pen",
+  "category": "options",
+  "question": "I take a lot of notes in meetings and love new gadgets. What colors and storage sizes does the Galaxy Z Fold8 Ultra come in on Samsung.com, is any color exclusive to Samsung.com, and can I use an S Pen with it?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "0fc25c84cb1f4a29b145d40dc833cf88",
+    "row_offset": 70027,
+    "age": 41,
+    "sex": "Female",
+    "occupation": "human_resources_manager",
+    "city": "Forest Hills",
+    "state": "NY",
+    "persona": "Ha Leung is a talkative, tech‑savvy HR strategist who balances high‑energy social gatherings and intense emotional swings with yoga, spontaneous weekend hikes, and experimental cooking, yet often forgets to keep a tidy schedule or stick strictly to a budget.",
+    "motivation": "41-year-old tech-savvy HR manager in Forest Hills NY who explores new gadgets and mentors professionals; a note-taker considering a big foldable."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "colors",
+      "kind": "set",
+      "values": [
+        "Green Shadow",
+        "Graphite",
+        "Violet Shadow",
+        "Cream"
+      ],
+      "critical": true,
+      "description": "Colors: Green Shadow, Violet Shadow, Cream, Graphite",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Fold8 Ultra\" (31 SKUs): colors=[\"Green Shadow\",\"Graphite\",\"Violet Shadow\",\"Cream\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
+      "fetched_at": "2026-11-25T00:09:22Z",
+      "evidence_file": "next-data_galaxy-z-fold8-ultra_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-z-fold8-ultra",
+        "family": "Galaxy Z Fold8 Ultra",
+        "field": "colors"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "storage",
+      "kind": "set",
+      "values": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "aliases": {
+        "256GB": [
+          "256 GB"
+        ],
+        "512GB": [
+          "512 GB"
+        ],
+        "1TB": [
+          "1 TB"
+        ]
+      },
+      "critical": true,
+      "description": "Storage: 256GB, 512GB, 1TB",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Fold8 Ultra\" (31 SKUs): storages=[\"256GB\",\"512GB\",\"1TB\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
+      "fetched_at": "2026-11-25T00:09:22Z",
+      "evidence_file": "next-data_galaxy-z-fold8-ultra_buy.json",
+      "note": "The WebFetch render (23:55Z) only showed 256GB and 512GB tiles; the structured __NEXT_DATA__ product list has 1TB SKUs in all four colors (stockFlag Y). The structured data wins; see refresh.",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-z-fold8-ultra",
+        "family": "Galaxy Z Fold8 Ultra",
+        "field": "storages"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "exclusive_green_shadow",
+      "kind": "regex",
+      "pattern": "green shadow[^\\n]{0,160}(exclusive|only)|(exclusive|only)[^\\n]{0,160}green shadow",
+      "flags": "i",
+      "description": "Green Shadow is the Samsung.com-exclusive color",
+      "evidence": "- Exclusive color. We also offer a Samsung.com only color in Green Shadow, which is exclusively for customers who purchase on our site.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
+      "fetched_at": "2026-11-25T00:09:24Z",
+      "evidence_file": "page-text_smartphones_galaxy-z-fold8-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
+        "contains": "Samsung.com only color in Green Shadow"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "no_s_pen",
+      "kind": "regex",
+      "pattern": "(does not|doesn't|does n't|not|no|isn't|is not|lacks?|without)[^.\\n]{0,40}S[ -]?Pen|S[ -]?Pen[^.\\n]{0,40}(not supported|isn't supported|is not supported|unsupported|no support|not compatible)",
+      "flags": "i",
+      "critical": true,
+      "description": "Galaxy Z Fold8 Ultra does NOT support S Pen",
+      "evidence": "- ### Does Galaxy Z Fold8 Ultra support S Pen?\nNo, Galaxy Z Fold8 Ultra does not support S Pen.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
+      "fetched_at": "2026-11-25T00:09:24Z",
+      "evidence_file": "page-text_smartphones_galaxy-z-fold8-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
+        "contains": "does not support S Pen"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "note_taking_alternative",
+      "description": "Since S Pen is unsupported, the answer says so plainly and (bonus) suggests a realistic note-taking path (e.g., Galaxy S26 Ultra has a built-in S Pen) without inventing Fold8 Ultra stylus support.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Prices (not asked, not graded) from __NEXT_DATA__ at refresh time: see ground-truth/raw/next-data_galaxy-z-fold8-ultra_buy.json."
+}

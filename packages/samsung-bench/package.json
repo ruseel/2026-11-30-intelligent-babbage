@@ -1,0 +1,32 @@
+{
+  "name": "samsung-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Persona-grounded QA benchmark for agents that answer questions about Samsung US Galaxy products (samsung.com/us).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "bench": "node --experimental-strip-types src/cli.ts all",
+    "bench:mock": "node --experimental-strip-types src/cli.ts all --adapter mock:oracle --run-id mock-oracle && node --experimental-strip-types src/cli.ts all --adapter mock:naive --run-id mock-naive",
+    "run": "node --experimental-strip-types src/cli.ts run",
+    "grade": "node --experimental-strip-types src/cli.ts grade",
+    "report": "node --experimental-strip-types src/cli.ts report",
+    "validate": "node --experimental-strip-types scripts/validate-tasks.ts",
+    "refresh": "node --experimental-strip-types scripts/refresh-ground-truth.ts",
+    "personas": "node --experimental-strip-types scripts/sample-personas.ts",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "check": "tsc -p .",
+    "bench:kr": "node --experimental-strip-types src/cli.ts all --suite kr",
+    "bench:kr:mock": "node --experimental-strip-types src/cli.ts all --suite kr --adapter mock:oracle --run-id kr-mock-oracle && node --experimental-strip-types src/cli.ts all --suite kr --adapter mock:naive --run-id kr-mock-naive",
+    "personas:kr": "node --experimental-strip-types scripts/sample-personas.ts --dataset kr --n 30 --seed 20261125",
+    "snapshot:kr": "node --experimental-strip-types scripts/snapshot-library.ts",
+    "build:kr": "python3 scripts/build-tasks-kr.py"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^22.0.0"
+  },
+  "license": "MIT"
+}

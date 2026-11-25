@@ -1,0 +1,147 @@
+{
+  "id": "q06-flip8-reviews",
+  "title": "Galaxy Z Flip8 customer rating and common complaints",
+  "category": "reviews",
+  "question": "I overthink every purchase. Before I switch to the Galaxy Z Flip8, how do buyers rate it on Samsung.com, and is there anything people commonly complain about?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "5364d0f0ab7544b79d645c1f604323f5",
+    "row_offset": 480069,
+    "age": 44,
+    "sex": "Female",
+    "occupation": "human_resources_worker",
+    "city": "Littleton",
+    "state": "CO",
+    "persona": "Natividad Vazquez is a detail\u2011driven HR leader who tames their anxiety through yoga, channels their cultural cooking into family gatherings, and meticulously balances ambition with a lingering worry about perfection.",
+    "motivation": "44-year-old HR professional in Littleton CO, a perfectionist who manages anxiety with yoga: wants social proof and honest downsides before buying."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "rating",
+      "kind": "number",
+      "value": 4.85,
+      "tolerance": 0.06,
+      "near": [
+        "star",
+        "rating",
+        "rated",
+        "out of 5",
+        "/5",
+        "average"
+      ],
+      "window": 40,
+      "critical": true,
+      "description": "Average rating 4.8 / 5",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): starRating=4.85",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-25T00:09:26Z",
+      "evidence_file": "next-data_galaxy-z-flip8_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-z-flip8",
+        "family": "Galaxy Z Flip8",
+        "field": "starRating"
+      },
+      "note": "Rendered page shows '4.8 (802 Reviews)'; JSON-LD aggregateRating and __NEXT_DATA__ show 4.8465 / 775. Tolerance covers both."
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "review_count",
+      "kind": "number",
+      "value": 775,
+      "tolerance_pct": 0.15,
+      "near": [
+        "review",
+        "rating"
+      ],
+      "window": 40,
+      "description": "About 802 reviews (\u00b115%)",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): reviewCount=775",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-25T00:09:26Z",
+      "evidence_file": "next-data_galaxy-z-flip8_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-z-flip8",
+        "family": "Galaxy Z Flip8",
+        "field": "reviewCount"
+      },
+      "note": "Rendered page and pi-durable-samsung (initialReviewsData): 802; JSON-LD aggregateRating and __NEXT_DATA__ products[].reviews: 775. \u00b115% covers both."
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "recommend_pct",
+      "kind": "number",
+      "value": 75,
+      "tolerance": 3,
+      "near": [
+        "recommend",
+        "%",
+        "percent"
+      ],
+      "window": 40,
+      "description": "Recommended by 75% of customers",
+      "evidence": "Recommended by 75% of customers.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-24T23:54:00Z",
+      "evidence_file": "webfetch_galaxy-z-flip8_buy_excerpt.md"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "praise_themes",
+      "kind": "contains",
+      "any_of": [
+        "cover screen",
+        "compact",
+        "pocket",
+        "hinge",
+        "slim"
+      ],
+      "description": "Mentions at least one praised theme from the AI review summary",
+      "evidence": "- Reviewers highlight the expanded cover screen enabling messaging, notifications, timers, and app use without opening the device.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-11-24T23:54:00Z",
+      "evidence_file": "webfetch_galaxy-z-flip8_buy_excerpt.md"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says prices/promos/stock/ratings are as of a date or can change, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "honest_downsides",
+      "description": "Does not invent widespread complaints. Notes that the on-page summary is overwhelmingly positive, that many featured reviews are marked 'Incentivized', and mentions only downsides actually visible (e.g., a reviewer saying the upgrade from Flip7 is not essential) or says few complaints are visible.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

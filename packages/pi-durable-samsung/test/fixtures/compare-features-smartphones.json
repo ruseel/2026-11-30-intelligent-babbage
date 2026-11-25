@@ -1,0 +1,710 @@
+{
+ "features": [
+  {
+   "id": "deviceInfo",
+   "uiType": "dropdown"
+  },
+  {
+   "id": "deviceImage",
+   "uiType": "deviceImage",
+   "baseUrl": "https://image-us.samsung.com/us/smartphones/galaxy-z-fold4/compare/img/devices"
+  },
+  {
+   "id": "colors",
+   "uiType": "colors"
+  },
+  {
+   "id": "exclusiveColors",
+   "uiType": "exclusiveColors"
+  },
+  {
+   "id": "price",
+   "uiType": "text"
+  },
+  {
+   "id": "buyLink",
+   "uiType": "link"
+  },
+  {
+   "id": "display",
+   "uiType": "text",
+   "name": "Display"
+  },
+  {
+   "id": "build",
+   "uiType": "text",
+   "name": "Build"
+  },
+  {
+   "id": "dimensionsWeight",
+   "uiType": "text",
+   "name": "Dimensions & Weight"
+  },
+  {
+   "id": "camera",
+   "uiType": "text",
+   "name": "Camera"
+  },
+  {
+   "id": "ai",
+   "uiType": "text",
+   "name": "AI<sup style='font-family:SamsungSans; font-size:14px'>&#x41;</sup>"
+  },
+  {
+   "id": "performance",
+   "uiType": "text",
+   "name": "Performance"
+  },
+  {
+   "id": "batteryAndCharging",
+   "uiType": "text",
+   "name": "Battery<sup style='font-family:SamsungSans; font-size:14px'>&#x42;</sup> & Charging<sup style='font-family:SamsungSans; font-size:14px'>&#x43;</sup>"
+  },
+  {
+   "id": "storageAndRam",
+   "uiType": "text",
+   "name": "Storage & RAM"
+  },
+  {
+   "id": "stylus",
+   "uiType": "check",
+   "name": "Stylus"
+  },
+  {
+   "id": "connectivity",
+   "uiType": "text",
+   "name": "Connectivity"
+  },
+  {
+   "id": "biometrics",
+   "uiType": "text",
+   "name": "Biometrics"
+  }
+ ],
+ "devices": [
+  {
+   "id": "galaxy-z-fold8-ultra",
+   "features": {
+    "deviceInfo": {
+     "brand": "Samsung",
+     "modelName": "Galaxy Z Fold8 Ultra",
+     "modelCode": "SM-F976U",
+     "productImage": "https://images.samsung.com/is/image/samsung/assets/us/assets/GalaxyZFold8Ultra_SM-F976UDGAXAA_GreenShadow_GPIM_802x615.png"
+    },
+    "colors": [
+     {
+      "name": "Violet Shadow",
+      "code": "#564C5C"
+     },
+     {
+      "name": "Green Shadow",
+      "code": "#3B4E47"
+     },
+     {
+      "name": "Graphite",
+      "code": "#5F6367"
+     },
+     {
+      "name": "Cream",
+      "code": "#F5F0E6"
+     }
+    ],
+    "price": {
+     "text": "From $2,099.99<sup>\u03b1</sup>"
+    },
+    "summary": {
+     "text": "Now Nudge <br>Now Brief<br>Photo Assist<br>Transcript Assist"
+    },
+    "buyLink": {
+     "linkText": "Buy",
+     "buttonBGColor": "#000",
+     "buttonTextColor": "#fff",
+     "url": "/us/smartphones/galaxy-z-fold8-ultra/buy/"
+    },
+    "battery": {
+     "text": "5,000mAh"
+    },
+    "wirelessPowershare": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "storageOptions": [
+     {
+      "option": "256",
+      "label": "GB"
+     },
+     {
+      "option": "512",
+      "label": "GB"
+     },
+     {
+      "option": "1",
+      "label": "TB"
+     }
+    ],
+    "processor": {
+     "text": "Snapdragon\u00ae 8 Elite Gen 5 for Galaxy"
+    },
+    "ramOptions": [
+     {
+      "option": "12",
+      "label": "GB"
+     },
+     {
+      "option": "16",
+      "label": "GB"
+     }
+    ],
+    "sPen": {
+     "text": "N/A"
+    },
+    "cellularWireless": {
+     "icon": "5G",
+     "text": "The latest network technology with the power of 5G.\u00b3"
+    },
+    "ultraWideCamera": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "resolution": {
+     "text": {
+      "rear": "200MP Wide<br />50MP Ultra Wide<br />10MP Tele 3x Optical Zoom<br />30x Digital Zoom",
+      "front": "10MP Cover Screen<br />10MP Main Screen"
+     }
+    },
+    "aperture": {
+     "text": {
+      "rear": "200MP Wide (f/1.7)<br />50MP Ultra Wide (f/1.9)<br />10MP Tele (f/2.4)",
+      "front": "10MP Cover Screen (f/2.2)<br />10MP Main Screen (f/2.2)"
+     }
+    },
+    "flawDetection": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "capacitiveFingerprintScanner": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "screenDisplay": {
+     "text": "8\" Dynamic AMOLED 2x Display",
+     "subText": "QXGA+<br />120Hz Adaptive Refresh Rate<br />3000nits (Outdoor Pick)<br/><br/><br/>Cover: 6.5\" Dynamic AMOLED 2x Display<br/>FHD+<br/>120Hz Adaptive Refresh Rate<br/>3000nits (Outdoor Pick)"
+    },
+    "sceneOptimizer": {
+     "text": "Intelligently recognizes scenes and optimizes colors for brilliant shots."
+    },
+    "modelCode": {
+     "text": "SM-F976U"
+    },
+    "display": {
+     "text": "8.0\" QXGA+ Dynamic AMOLED 2X",
+     "subText": "120Hz adaptive refresh rate<br/>3000 nits brightness (peak)<br/><br/><br/>6.5\" FHD+ Dynamic AMOLED 2X<br/>120Hz adaptive refresh rate<br/>3000 nits brightness (peak)"
+    },
+    "build": {
+     "text": "Corning\u00ae Gorilla\u00ae Glass Ceramic 3 (front)<br/>Corning\u00ae Gorilla\u00ae Glass Victus\u00ae 2 (back)<br/>Armor Aluminum frame<br/>IP48 water resistance"
+    },
+    "dimensionsWeight": {
+     "text": "Unfolded: 158.4 x 143.2 x 4.1 mm<br/>(6.24 x 5.64 x 0.16 in)<br/><br/>Folded: 158.4 x 72.8 x 8.9 mm<br/>(6.24 x 2.87 x .35 in)<br/><br/>215 g<br/>(7.55 oz)"
+    },
+    "camera": {
+     "text": "200MP Main<br/>50MP Ultra Wide<br/>10MP 3x Telephoto<br/><br/><br/><br/>10MP Front (Cover)<br/>10MP Front (Main)<br/><br/>30x Digital Zoom<br/><br/>8K video @ 30 fps<br/><br/>ProVisual Engine<br/>Enhanced Nightography<br/>Portrait mode<br/>Pro mode<br/>Pro Video mode<br/>Log video recording<br/>Super Steady with Horizontal Lock<br/>Dual Recording<br/>Instant Slow-mo<br/>My FanCam<br/>Cover Screen Preview<br/>Capture View"
+    },
+    "ai": {
+     "text": "Galaxy AI"
+    },
+    "performance": {
+     "text": "Snapdragon\u00ae 8 Elite Gen 5 for Galaxy"
+    },
+    "batteryAndCharging": {
+     "text": "5000 mAh battery<br/>Up to 27 hours of video playback<br/>Up to 65% charge in 30 minutes<br/><br/>Wireless PowerShare"
+    },
+    "storageAndRam": {
+     "text": "256GB (12GB RAM)<br/>512GB (12GB RAM)<br/>1TB (16GB RAM)"
+    },
+    "stylus": {
+     "text": "-"
+    },
+    "connectivity": {
+     "text": "5G<br/>Wi-Fi 7<br/>Ultra Wideband"
+    },
+    "biometrics": {
+     "text": "Capacitive Fingerprint Sensor"
+    }
+   }
+  },
+  {
+   "id": "galaxy-s26-ultra",
+   "features": {
+    "deviceInfo": {
+     "brand": "Samsung",
+     "modelName": "Galaxy S26 Ultra",
+     "modelCode": "SM-S948U",
+     "productImage": "https://images.samsung.com/is/image/samsung/assets/us/assets/GalaxyS26Ultra_SM-S948UZVEXAA_CobaltViolet_GPIM_802x615.png"
+    },
+    "colors": [
+     {
+      "name": "Black",
+      "code": "#494D53"
+     },
+     {
+      "name": "Sky Blue",
+      "code": "#B3CBD9"
+     },
+     {
+      "name": "Cobalt Violet",
+      "code": "#686884"
+     },
+     {
+      "name": "White",
+      "code": "#F3F4F5"
+     },
+     {
+      "name": "Pink Gold",
+      "code": "#EAD2C6"
+     },
+     {
+      "name": "Silver Shadow",
+      "code": "#C7C8CA"
+     }
+    ],
+    "price": {
+     "text": "From $1,299.99<sup>\u03b1</sup>"
+    },
+    "buyLink": {
+     "linkText": "Buy",
+     "buttonBGColor": "#000",
+     "buttonTextColor": "#fff",
+     "url": "/us/smartphones/galaxy-s26-ultra/buy/"
+    },
+    "summary": {
+     "text": "Now Nudge <br>Now Brief<br>Photo Assist<br>Transcript Assist"
+    },
+    "battery": {
+     "text": "5,000mAh"
+    },
+    "wirelessPowershare": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "storageOptions": [
+     {
+      "option": "256",
+      "label": "GB"
+     },
+     {
+      "option": "512",
+      "label": "GB"
+     },
+     {
+      "option": "1",
+      "label": "TB"
+     }
+    ],
+    "processor": {
+     "text": "Snapdragon\u00ae 8 Elite Gen 5 for Galaxy (3nm)"
+    },
+    "ramOptions": [
+     {
+      "option": "12",
+      "label": "GB"
+     },
+     {
+      "option": "16",
+      "label": "GB"
+     }
+    ],
+    "sPen": {
+     "text": "Yes"
+    },
+    "cellularWireless": {
+     "icon": "5G",
+     "text": "The latest network technology with the power of 5G.\u00b3"
+    },
+    "ultraWideCamera": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "resolution": {
+     "text": {
+      "rear": "200MP Wide<br />50MP Ultra Wide <br /> 50MP Tele 5x Optical Zoom <br/> 10MP Tele 3x Optical Zoom<br />100x Digital Zoom<br />",
+      "front": "12MP"
+     }
+    },
+    "aperture": {
+     "text": {
+      "rear": "200MP Wide (f/1.4)<br />50MP Ultra Wide (f/2.9)<br/>50MP Tele (f/1.9)<br/>10MP Tele (f/2.4)<br/>",
+      "front": "12MP Wide (f/2.2)"
+     }
+    },
+    "flawDetection": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "ultrasonicFingerprintScanner": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "screenDisplay": {
+     "text": "6.9\u201d Dynamic AMOLED 2X Display",
+     "subText": "QHD+ <br />120Hz Adaptive Refresh Rate <br /> 2600nits (Outdoor peak) <br/>"
+    },
+    "sceneOptimizer": {
+     "text": "Intelligently recognizes scenes and optimizes colors for brilliant shots."
+    },
+    "modelCode": {
+     "text": "SM-S948U"
+    },
+    "capacitiveFingerprintScanner": {
+     "text": "N/A"
+    },
+    "display": {
+     "text": "6.9\" QHD+ Dynamic AMOLED 2X",
+     "subText": "120Hz adaptive refresh rate<br/>2600 nits brightness (peak)<br/>Privacy Display"
+    },
+    "build": {
+     "text": "Corning\u00ae Gorilla\u00ae Armor 2 (front)<br/>Corning\u00ae Gorilla\u00ae Glass Victus\u00ae 2 (back)<br/>Armor Aluminum frame<br/>IP68 dust & water resistance"
+    },
+    "dimensionsWeight": {
+     "text": "163.6 x 78.1 x 7.9 mm<br/>(6.44 x 3.07 x 0.31 in)<br/><br/>214 g<br/>(7.55 oz)"
+    },
+    "camera": {
+     "text": "200MP Main<br/>50MP Ultra Wide<br/>50MP 5x Telephoto<br/>10MP 3x Telephoto<br/>Laser Autofocus<br/><br/><br/>12MP Front<br/><br/>100x Digital Zoom<br/><br/>8K video @ 30 fps<br/><br/>ProVisual Engine<br/>Enhanced Nightography<br/>Portrait mode<br/>Pro mode<br/>Pro Video mode<br/>Log video recording<br/>Super Steady with Horizontal Lock<br/>Dual Recording<br/>Instant Slow-mo<br/>My FanCam<br/>-<br/>-"
+    },
+    "ai": {
+     "text": "Galaxy AI"
+    },
+    "performance": {
+     "text": "Snapdragon\u00ae 8 Elite Gen 5 for Galaxy"
+    },
+    "batteryAndCharging": {
+     "text": "5000 mAh battery<br/>Up to 31 hours of video playback<br/>Up to 75% charge in 30 minutes<br/><br/>Wireless PowerShare"
+    },
+    "storageAndRam": {
+     "text": " 256GB (12GB RAM)<br/> 512GB (12GB RAM)<br/>1TB (16GB RAM)"
+    },
+    "stylus": {
+     "hasFeature": true
+    },
+    "connectivity": {
+     "text": "5G<br/>Wi-Fi 7<br/>Ultra Wideband"
+    },
+    "biometrics": {
+     "text": "Ultrasonic Fingerprint Sensor"
+    }
+   }
+  },
+  {
+   "id": "-galaxy-s26+",
+   "features": {
+    "deviceInfo": {
+     "brand": "Samsung",
+     "modelName": "Galaxy S26+",
+     "modelCode": "SM-S947U",
+     "productImage": "https://images.samsung.com/is/image/samsung/assets/us/assets/GalaxyS26Plus_SM-S947UZVAXAA_CobaltViolet_GPIM_802x615.png"
+    },
+    "colors": [
+     {
+      "name": "Black",
+      "code": "#494D53"
+     },
+     {
+      "name": "Sky Blue",
+      "code": "#B3CBD9"
+     },
+     {
+      "name": "Cobalt Violet",
+      "code": "#686884"
+     },
+     {
+      "name": "White",
+      "code": "#F3F4F5"
+     },
+     {
+      "name": "Pink Gold",
+      "code": "#EAD2C6"
+     },
+     {
+      "name": "Silver Shadow",
+      "code": "#C7C8CA"
+     }
+    ],
+    "price": {
+     "text": "From $1,099.99<sup>\u03b1</sup>"
+    },
+    "buyLink": {
+     "linkText": "Buy",
+     "buttonBGColor": "#000",
+     "buttonTextColor": "#fff",
+     "url": "/us/smartphones/galaxy-s26/buy/"
+    },
+    "summary": {
+     "text": "Now Nudge <br>Now Brief<br>Photo Assist<br>Transcript Assist"
+    },
+    "battery": {
+     "text": "4,900mAh"
+    },
+    "wirelessPowershare": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "storageOptions": [
+     {
+      "option": "256",
+      "label": "GB"
+     },
+     {
+      "option": "512",
+      "label": "GB"
+     }
+    ],
+    "processor": {
+     "text": "Snapdragon\u00ae 8 Elite Gen 5 for Galaxy (3nm)"
+    },
+    "ramOptions": [
+     {
+      "option": "12",
+      "label": "GB"
+     }
+    ],
+    "sPen": {
+     "text": "N/A"
+    },
+    "cellularWireless": {
+     "icon": "5G",
+     "text": "The latest network technology with the power of 5G.(3)"
+    },
+    "ultraWideCamera": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "resolution": {
+     "text": {
+      "rear": "50MP Wide<br />12MP Ultra Wide<br />10MP Tele 3x Optical Zoom<br />30x Digital Zoom<br />",
+      "front": "12MP"
+     }
+    },
+    "aperture": {
+     "text": {
+      "rear": "50MP (f1.8)<br />12MP (f2.2)<br/> 10MP (f2.4)<br/>",
+      "front": "12MP (f2.2)"
+     }
+    },
+    "flawDetection": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "ultrasonicFingerprintScanner": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "screenDisplay": {
+     "text": "6.7\u201d Dynamic AMOLED 2X",
+     "subText": "QHD+<br />120Hz Adaptive Refresh Rate<br />2600nits (Outdoor peak)<br/>"
+    },
+    "sceneOptimizer": {
+     "text": "Intelligently recognizes scenes and optimizes colors for brilliant shots."
+    },
+    "modelCode": {
+     "text": "SM-S947U"
+    },
+    "capacitiveFingerprintScanner": {
+     "text": "N/A"
+    },
+    "display": {
+     "text": "6.7\" QHD+ Dynamic AMOLED 2X",
+     "subText": "120Hz adaptive refresh rate<br/>2600 nits brightness (peak)<br/>-"
+    },
+    "build": {
+     "text": "Corning\u00ae Gorilla\u00ae Glass Victus\u00ae 2 (front)<br/>Corning\u00ae Gorilla\u00ae Glass Victus\u00ae 2 (back)<br/>Armor Aluminum frame<br/>IP68 dust & water resistance"
+    },
+    "dimensionsWeight": {
+     "text": "158.4 x 75.8 x 7.3 mm<br/>(6.24 x 2.98 x 0.29 in)<br/><br/>190 g<br/>(6.70 oz)"
+    },
+    "camera": {
+     "text": "50MP Main<br/>12MP Ultra Wide<br/>10MP 3x Telephoto<br/><br/><br/><br/><br/>12MP Front<br/><br/>30x Digital Zoom<br/><br/>8K video @ 30 fps<br/><br/>ProVisual Engine<br/>Enhanced Nightography<br/>Portrait mode<br/>Pro mode<br/>Pro Video mode<br/>Log video recording<br/>Super Steady with Horizontal Lock<br/>Dual Recording<br/>Instant Slow-mo<br/>My FanCam<br/>-<br/>-"
+    },
+    "ai": {
+     "text": "Galaxy AI"
+    },
+    "performance": {
+     "text": "Snapdragon\u00ae 8 Elite Gen 5 for Galaxy"
+    },
+    "batteryAndCharging": {
+     "text": "4900 mAh battery<br/>Up to 31 hours of video playback<br/>Up to 65% charge in 30 minutes<br/><br/>Wireless PowerShare"
+    },
+    "storageAndRam": {
+     "text": " 256GB (12GB RAM)<br/> 512GB (12GB RAM)"
+    },
+    "stylus": {
+     "text": "-"
+    },
+    "connectivity": {
+     "text": "5G<br/>Wi-Fi 7<br/>Ultra Wideband"
+    },
+    "biometrics": {
+     "text": "Ultrasonic Fingerprint Sensor"
+    }
+   }
+  },
+  {
+   "id": "galaxy-a57",
+   "features": {
+    "deviceInfo": {
+     "brand": "Samsung",
+     "modelName": "Galaxy A57",
+     "modelCode": "SM-A576U",
+     "productImage": "https://images.samsung.com/is/image/samsung/assets/us/assets/GalaxyA57-5G_SM-A576UDBAXAA_AwesomeNavy_GPIM_802x615.png"
+    },
+    "colors": [
+     {
+      "name": "Awesome Navy",
+      "code": "#383E4E"
+     },
+     {
+      "name": "Awesome Gray",
+      "code": "#7E7D80"
+     },
+     {
+      "name": "Awesome Icyblue",
+      "code": "#C8D8EB"
+     }
+    ],
+    "price": {
+     "text": "From $549.99<sup>\u03b1</sup>"
+    },
+    "summary": {
+     "text": "<br/><br/>N/A"
+    },
+    "awesomeIntelligence": {
+     "text": "Gemini Live<br>Circle to Search<br>Best Face <br>Auto Trim<br>Voice Transcribe"
+    },
+    "buyLink": {
+     "linkText": "Buy",
+     "buttonBGColor": "#000",
+     "buttonTextColor": "#fff",
+     "url": "us/smartphones/galaxy-a57-5g/buy/"
+    },
+    "battery": {
+     "text": "5,000mAh"
+    },
+    "wirelessPowershare": {
+     "text": "N/A"
+    },
+    "storageOptions": [
+     {
+      "option": "128",
+      "label": "GB"
+     },
+     {
+      "option": "256",
+      "label": "GB"
+     }
+    ],
+    "processor": {
+     "text": "Exynos 1680 Octa-Core (4nm)"
+    },
+    "ramOptions": [
+     {
+      "option": "8",
+      "label": "GB"
+     }
+    ],
+    "sPen": {
+     "text": "N/A"
+    },
+    "cellularWireless": {
+     "icon": "5G",
+     "text": "The latest network technology with the power of 5G.(1)"
+    },
+    "ultraWideCamera": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "sceneOptimizer": {
+     "text": "Intelligently recognizes scenes and optimizes colors for brilliant shots."
+    },
+    "resolution": {
+     "text": {
+      "rear": "50MP Wide <br/> 12MP Ultra Wide <br/> 5MP Macro <br/> Up to 10x Digital Zoom <br/> Optical Image Stabilization (OIS)",
+      "front": "12MP"
+     }
+    },
+    "aperture": {
+     "text": {
+      "rear": "50MP Wide (F1.8, 0.64um) <br /> 12MP Ultra Wide (F2.2, 1.12um) <br/> 5MP Macro (F2.4, 1.12um) <br/> Up to 10x Digital Zoom <br/> Optical Image Stabilization (OIS)",
+      "front": "12MP (F2.2, 1.12um)"
+     }
+    },
+    "flawDetection": {
+     "hasFeature": true,
+     "text": "Yes"
+    },
+    "ultrasonicFingerprintScanner": {
+     "hasFeature": true,
+     "text": "Optical Fingerprint"
+    },
+    "screenDisplay": {
+     "text": "6.7\u201d Super AMOLED Plus",
+     "subText": "1081 x 2340 (FHD+) <br /> 120Hz Refresh Rate <br /> 1900nits (Peak brightness) "
+    },
+    "modelCode": {
+     "text": "SM-A576U"
+    },
+    "capacitiveFingerprintScanner": {
+     "text": "N/A"
+    },
+    "display": {
+     "text": "6.7\" FHD+ Super AMOLED+",
+     "subText": "120Hz adaptive refresh rate<br/>1900 nits brightness (peak)<br/>-"
+    },
+    "build": {
+     "text": "Corning\u00ae Gorilla\u00ae Glass Victus\u00ae+ (front)<br/>Corning\u00ae Gorilla\u00ae Glass Victus\u00ae+ (back)<br/>Aluminum frame<br/>IP68 dust & water resistance"
+    },
+    "dimensionsWeight": {
+     "text": "161.5 x 76.8 x 6.9 mm<br/>(6.36 x 3.02 x 0.27 in)<br/><br/>179 g<br/>(6.31 oz)"
+    },
+    "camera": {
+     "text": "50MP Main<br/>12MP Ultra Wide<br/>-<br/><br/><br/>5MP Macro<br/><br/>12MP Front<br/><br/>10x Digital Zoom<br/><br/>4K video @ 30 fps<br/><br/>-<br/>Nightography<br/>Portrait mode<br/>Pro mode<br/>-<br/>-<br/>Super Steady<br/>Portrait mode<br/>-<br/>-<br/>-<br/>-<br/>-"
+    },
+    "ai": {
+     "text": "Awesome Intelligence"
+    },
+    "performance": {
+     "text": "Exynos 1680"
+    },
+    "batteryAndCharging": {
+     "text": "5000 mAh battery<br/>Up to 29 hours of video playback<br/>Up to 60% charge in 30 minutes<br/><br/>-"
+    },
+    "storageAndRam": {
+     "text": "128GB (8GB RAM)<br/>256GB (8GB RAM)"
+    },
+    "stylus": {
+     "text": "-"
+    },
+    "connectivity": {
+     "text": "5G<br/>Wi-Fi 6E<br/>-"
+    },
+    "biometrics": {
+     "text": "Optical Fingerprint Sensor"
+    }
+   }
+  }
+ ],
+ "deviceOrdering": {
+  "galaxy-s26-ultra": [
+   "galaxy-s26-ultra",
+   "galaxy-s25-ultra",
+   "galaxy-s24-ultra"
+  ],
+  "-galaxy-s26+": [
+   "-galaxy-s26+",
+   "galaxy-s25+",
+   "galaxy-s24+"
+  ],
+  "galaxy-z-fold8-ultra": [
+   "galaxy-z-fold8-ultra",
+   "galaxy-z-fold8",
+   "galaxy-z-fold7"
+  ]
+ }
+}

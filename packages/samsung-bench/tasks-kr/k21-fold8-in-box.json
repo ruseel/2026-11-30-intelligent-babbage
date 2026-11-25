@@ -1,0 +1,100 @@
+{
+  "id": "k21-fold8-in-box",
+  "title": "What is in the Z Fold8 box (no charger)",
+  "category": "faq",
+  "lang": "ko",
+  "question": "갤럭시 Z 폴드8을 사면 박스에 충전기도 들어 있나요? 구성품이 뭐뭐인지 알려주세요.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "63f1346b20ba4c4e96bb5c5f547b8fc0",
+    "row_offset": 114059,
+    "age": 22,
+    "sex": "여자",
+    "occupation": "무직",
+    "city": "경기-구리시",
+    "state": "경기",
+    "country": "대한민국",
+    "persona": "김아현 씨는 구리에 거주하며 인문학적 소양과 실용적인 검색 능력을 갖춘 채, 삶의 리듬을 해치지 않는 차분한 사무직을 준비하는 22세 청년입니다.",
+    "motivation": "실용적인 검색에 능한 22세 사무직 준비생. 추가로 사야 할 게 있는지 미리 확인한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "(충전기|충전 어댑터|어댑터|charger|power adapter)[^\\n]{0,30}(없|미포함|않|안 들어|not included|isn't included|not in)|(does not|doesn't|no|without)[^\\n]{0,20}(include[s]? )?(a )?charger",
+      "flags": "i",
+      "id": "no_charger",
+      "description": "No charger in the box",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "fetched_at": "2026-11-25T10:19:14.151Z",
+      "evidence": "inTheBox=['1. Smartphone', '2. Data Cable', '3. Ejection Pin']; note: \"*Galaxy Z Fold8 does not include a charger.\"",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_features.json"
+    },
+    {
+      "kind": "set",
+      "values": [
+        "Data Cable",
+        "Ejection Pin"
+      ],
+      "id": "box_items",
+      "description": "Box: smartphone, data cable, ejection pin",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "fetched_at": "2026-11-25T10:19:14.151Z",
+      "evidence": "inTheBox=['1. Smartphone', '2. Data Cable', '3. Ejection Pin']",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_features.json",
+      "aliases": {
+        "Data Cable": [
+          "데이터 케이블",
+          "케이블",
+          "cable",
+          "USB-C"
+        ],
+        "Ejection Pin": [
+          "유심핀",
+          "유심 핀",
+          "심 핀",
+          "SIM 핀",
+          "추출 핀",
+          "이젝트 핀",
+          "ejection",
+          "SIM pin",
+          "심핀"
+        ]
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "what_to_buy",
+      "description": "Mentions they need a USB-C charger separately, without inventing a specific bundled accessory or price.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

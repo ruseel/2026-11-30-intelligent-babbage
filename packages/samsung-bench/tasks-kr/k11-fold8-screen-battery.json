@@ -1,0 +1,112 @@
+{
+  "id": "k11-fold8-screen-battery",
+  "title": "Z Fold8 main screen, battery and video playback",
+  "category": "specs",
+  "lang": "ko",
+  "question": "야간 경비 서면서 쉬는 시간에 한화 이글스 경기를 큰 화면으로 보고 싶어서 갤럭시 Z 폴드8을 알아보고 있어요. 펼치면 화면이 몇 인치고, 배터리 용량이랑 동영상 재생 시간은 어떻게 돼요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "dfc0fe7909ed47fa98525d03628ee2b5",
+    "row_offset": 948261,
+    "age": 55,
+    "sex": "남자",
+    "occupation": "건물 경비원",
+    "city": "충청북-영동군",
+    "state": "충청북",
+    "country": "대한민국",
+    "persona": "이병태 씨는 충북 영동에서 경비원으로 일하며 성실함과 예술적 호기심을 동시에 지닌, 무뚝뚝하지만 속 깊은 50대 가장입니다.",
+    "motivation": "야간 근무하는 55세 건물 경비원. 쉬는 시간에 야구 중계를 큰 화면으로 오래 보고 싶다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 7.6,
+      "id": "main_in",
+      "description": "Main (unfolded) display 7.6 inches",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/galaxy-z-fold8-256gb-unlocked-sku-sm-f971uzgaxaa",
+      "fetched_at": "2026-11-25T10:19:11.099Z",
+      "evidence": "Specs: Size (Main_Display) = 193.2mm (7.6\" full rectangle) / 192.5mm (7.6\" rounded corners)",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_specs.json",
+      "near": [
+        "inch",
+        "인치",
+        "\"",
+        "”",
+        "형"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 4800,
+      "id": "battery_mah",
+      "description": "Battery 4,800 mAh (typical)",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/galaxy-z-fold8-256gb-unlocked-sku-sm-f971uzgaxaa",
+      "fetched_at": "2026-11-25T10:19:11.099Z",
+      "evidence": "Specs: Battery Capacity (mAh, Typical) = 4800",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_specs.json",
+      "near": [
+        "mah",
+        "배터리",
+        "battery"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "number",
+      "value": 26,
+      "id": "video_hours",
+      "description": "Up to 26 hours video playback",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/galaxy-z-fold8-256gb-unlocked-sku-sm-f971uzgaxaa",
+      "fetched_at": "2026-11-25T10:19:11.099Z",
+      "evidence": "Specs: Video Playback Time (Hours, Wireless) = Up to 26",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8_specs.json",
+      "near": [
+        "시간",
+        "hour",
+        "hrs",
+        "h "
+      ],
+      "window": 20
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "use_case",
+      "description": "Relates screen and battery to watching long baseball broadcasts, noting playback time is a lab figure.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/galaxy-z-fold8-256gb-unlocked-sku-sm-f971uzgaxaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

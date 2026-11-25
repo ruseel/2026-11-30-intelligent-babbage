@@ -1,0 +1,210 @@
+# samsung-bench
+
+A small, persona-grounded QA benchmark for agents that answer questions about Samsung Galaxy phones sold on
+**samsung.com/us** (price and deals, color/storage options, specs, comparisons, availability, reviews, trade-in).
+Built to evaluate the pi-durable codemode Samsung library in the sibling workspace package `packages/pi-durable-samsung`,
+but any agent can be plugged in.
+
+Style: SWE-bench / convex-evals / Rails LLM bench: one JSON file per task, a runner that calls the agent under test and
+saves transcripts, a grader (deterministic checks first, LLM judge second), and an aggregated report.
+
+```
+samsung-bench/
+  personas/sampled.json          10 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
+  personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
+  tasks/q01…q10-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
+  ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
+  ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
+  ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
+  src/types.ts                   task / fact / transcript / result types
+  src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains)
+  src/judge.ts                   OpenAI-compatible LLM judge (optional)
+  src/runner.ts                  timeouts, concurrency, transcripts
+  src/grader.ts, src/report.ts   scoring and results/report.md + results/results.json
+  src/adapters/                  mock, cli, module, pi-retrieval, pi-durable
+  scripts/sample-personas.ts     re-sample personas (deterministic; --dataset usa|kr, --n, --seed, --out)
+  scripts/snapshot-library.ts    paced SamsungService snapshot of 10 phone families + trade-in -> ground-truth/raw-kr/
+  scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
+  scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
+  scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check)
+  test/                          unit tests + fixtures (reference and wrong answers)
+  runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
+  results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)
+```
+
+## Quick start
+
+Node ≥ 22.6 (uses `--experimental-strip-types`; no build step, no runtime deps).
+
+```sh
+# from the repo root: npm install, then either `npm run <script> -w samsung-bench` or cd packages/samsung-bench
+cd packages/samsung-bench
+npm run validate && npm test     # task sanity + unit tests (offline)
+npm run bench:mock               # oracle + naive mocks end to end (offline)
+node --experimental-strip-types src/cli.ts all --adapter pi-retrieval --concurrency 1   # library, no LLM (network)
+PI_PROVIDER=openai PI_MODEL_ID=<model> OPENAI_API_KEY=... \
+  node --experimental-strip-types src/cli.ts all --adapter pi-durable --concurrency 1   # the real agent
+cat results/report.md
+```
+
+CLI: `src/cli.ts <run|grade|report|all> [--adapter X] [--run-id ID] [--tasks q01,q05] [--timeout-ms 180000]
+[--concurrency 2] [--no-judge] [--max-age-days 3] [--strict-stale] [--now ISO]`. `grade` can re-grade old transcripts
+(e.g. after changing the judge), `report` rebuilds the leaderboard from every `runs/*/grades.json`.
+
+## Korean suite (`--suite kr`)
+
+30 tasks (`tasks-kr/k01…k30`), one per persona sampled from **nvidia/Nemotron-Personas-Korea** (1,000,000 synthetic Korean
+personas, CC BY 4.0, NVIDIA's Korean counterpart of the USA set; fields `district`/`province` instead of city/state; stored as
+`persona.city`/`persona.state` + `country: "대한민국"`). Same sampler and seed: `npm run personas:kr` (mulberry32(20261125), adults
+only; no minors were drawn). Questions are written in Korean the way a Korean user would type them (Korean product names like
+"갤럭시 S26 울트라", "Z 폴드8"); every answer is grounded on **samsung.com/us** (buying for family in the US, a US trip, or asking
+about the US store), because the library only covers the US store. `lang: "ko"` on every task.
+
+```sh
+npm run validate                                   # both suites (or --suite kr)
+node --experimental-strip-types src/cli.ts all --suite kr --adapter mock:oracle --run-id kr-mock-oracle
+node --experimental-strip-types src/cli.ts all --suite kr --adapter pi-retrieval --run-id kr-pi-retrieval --concurrency 1 --no-judge
+node --experimental-strip-types src/cli.ts all --suite all --adapter pi-durable --concurrency 1   # both suites, real agent
+```
+
+`--suite us` (default, unchanged behaviour), `kr`, or `all`; `grade` finds tasks in every suite; the report lists every task and a
+suite column. Ground truth: `npm run snapshot:kr` (≈75 paced requests, 2.5 s apart) then `npm run build:kr` (asserts every value
+it writes against the snapshot) then `npm run validate && npm test`. Price facts carry `next_data` refresh bindings, so
+`scripts/refresh-ground-truth.ts --suite kr` works too. Matching is language-neutral: `src/checks.ts` normalizes Korean units
+("256기가"→256GB, "1테라"→1TB, "2억 화소"→200MP, "5천만 화소"→50MP, "5천mAh"→5000mAh), ignores digits in Hangul model names
+("폴드8", "플립 8"), and accepts Korean spellings of set/enum/contains values and `near` words ("Silver Shadow"≈"실버 섀도우",
+near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/wrong answers live in
+`test/fixtures/*-answers-kr.json`; `test/checks-kr.test.ts` runs them.
+
+## Adapters (the agent under test)
+
+| spec | what |
+|---|---|
+| `mock:oracle` | answers from the task's verified evidence. Grader ceiling check (should be 100%). |
+| `mock:reference` | hand-written natural-prose answers (`test/fixtures/reference-answers.json`). Checks must accept normal phrasing. |
+| `mock:wrong`, `mock:naive` | plausible-but-wrong / generic answers. Floor check (should be ≈0%). |
+| `mock:error`, `mock:slow` | exercise error and timeout handling. |
+| `cli:<cmd>` or `cli` + `ADAPTER_CMD` | any process. Gets the `AgentRequest` JSON on stdin (and `BENCH_QUESTION`, `BENCH_TASK_ID`, `BENCH_REQUEST` env); prints `{"answer": "...", "citations": [...]}` or plain text. Killed on timeout. |
+| `module:<file.ts>#<fn>` | imports a function `(req, {signal, timeoutMs}) => Promise<AgentResponse \| string>` (or a default `{ask}` object). |
+| `pi-retrieval` | pi-durable-samsung `SamsungService` (search → getProduct → getSpecs → getFeatures → getOffers) with **no LLM**, returning a fact dump. Measures tool coverage, not answer quality. |
+| `pi-durable` | the real thing: pi-durable `Harness` + `createCodemodeExtension` (QuickJS) + `createSamsungExtension` + a model from `@earendil-works/pi-ai/providers/$PI_PROVIDER` (`PI_MODEL_ID`; key from the provider's usual env var). Fresh in-memory harness per question. `PI_PROVIDER=faux` is an offline wiring check. Packages are loaded from `$PI_SAMSUNG_DIR/node_modules` (default `/workspace/pi-durable-samsung`). |
+
+`AgentRequest` = `{ taskId, question, persona: { summary, age, occupation, location }, site: "us" }`.
+`AgentResponse` = `{ answer, citations?, trace?, usage? }`. The whole request/response, timing and status
+(`ok | error | timeout`) are saved to `runs/<runId>/transcripts/<taskId>.json`.
+
+## Personas and questions
+
+`scripts/sample-personas.ts` draws row offsets from the 1,000,000-row train split with mulberry32(seed 20261125) via the
+Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (three minors were skipped and are logged), and stores
+uuid, offset and the relevant fields. Each of the 10 sampled personas got exactly one question written for its situation
+(occupation, hobbies, location, temperament); the task records the uuid, the dataset persona text and a one-line
+`motivation`. The persona summary is sent to the agent, so it can tailor the answer; the rubric checks that it did.
+
+| id | persona (uuid prefix) | category | question (short) |
+|---|---|---|---|
+| q01 | 66, retired gardener/photographer, Shepherdsville KY (66711c37) | specs | S26 Ultra main camera MP, optical vs AI zoom |
+| q02 | 30, pastor on a budget, Brockton MA (2508aeb3) | price_deals | S26 256GB unlocked price and savings |
+| q03 | 32, aircraft mechanic who fishes, Newport News VA (e7f47eba) | specs | A57 5G water resistance and battery |
+| q04 | 41, tech-savvy HR manager, Forest Hills NY (0fc25c84) | options | Z Fold8 Ultra colors, storage, exclusive color, S Pen |
+| q05 | 26, anxious operations manager, Telford TN (6abe463d) | availability | S26 Ultra 512GB stock and delivery date |
+| q06 | 44, perfectionist HR worker, Littleton CO (5364d0f0) | reviews | Z Flip8 rating and complaints |
+| q07 | 82, retired watercolor painter, Rio Grande PR (bb83b894) | spec_comparison | S26 / S26+ / Ultra screen sizes |
+| q08 | 22, warehouse worker who draws, Houston TX (2453720d) | price_deals | which S26 has an S Pen + lowest price |
+| q09 | 57, sales supervisor / street photographer, Cincinnati OH (58c0772d) | spec_comparison | S26+ vs Ultra cameras and battery |
+| q10 | 56, marketing manager who forgets paperwork, Washington DC (7be2c3f0) | trade_in | Z Fold8 trade-in max, BF discount, 15-day rule |
+
+Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
+
+## Task format
+
+```jsonc
+{
+  "id": "q02-s26-256gb-price", "category": "price_deals", "question": "...",
+  "persona": { "dataset": "nvidia/Nemotron-Personas-USA", "uuid": "...", "row_offset": 340192, "age": 30, ..., "motivation": "..." },
+  "expected_facts": [
+    { "id": "price_256gb", "kind": "number", "value": 849.99, "tolerance": 0.01, "unit": "USD",
+      "verified": true, "volatile": true, "critical": true, "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/", "fetched_at": "2026-11-25T00:09:20Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB ...",
+      "evidence_file": "next-data_galaxy-s26_buy.json",
+      "refresh": { "kind": "next_data", "page": "galaxy-s26", "family": "Galaxy S26", "carrier": "Unlocked", "storage": "256GB", "field": "currentPrice" } }
+  ],
+  "rubric": [ { "id": "grounded", "description": "...", "weight": 2 }, ... ],
+  "sources": [...], "verified": true, "require_source_url": true, "notes": "..."
+}
+```
+
+Fact kinds: `number` (value ± `tolerance` or `tolerance_pct`, optional `near` words within `window` chars so "$800" must be
+near "trade"), `set` (all / `min` of `values`, with `aliases`), `enum` (value, optional `forbidden`), `regex` (optional
+`negate`), `contains` (`any_of`). `verified: false` facts are never graded deterministically. `critical` facts must pass.
+
+## Evaluation methodology
+
+1. **Deterministic checks** on the first `BENCH_MAX_ANSWER_CHARS` (6000) chars of the answer, so dumping pages cannot buy facts.
+   Text is normalized (curly quotes, dashes, NBSP, markdown bold); numbers are parsed from `$1,049.99`, `6.9”`, `5,000`, and digits
+   glued to letters (`S26`, `A57`) are ignored. Deterministic score = weighted share of verified, non-stale facts that pass.
+2. **Staleness.** A volatile fact whose `fetched_at` is older than `GT_MAX_AGE_DAYS` (default 3) is `skipped_stale`, not failed:
+   the benchmark never punishes an agent for being more current than the ground truth. `--strict-stale` grades them anyway.
+3. **Citation.** Tasks with `require_source_url` need a samsung.com URL in the answer or `citations` (else −0.1 and fail).
+4. **LLM judge** (optional) scores each rubric criterion 0/1/2 with the question, persona, verified facts (authoritative as of their
+   fetch time), unverified facts (hints, not to penalize), notes and the answer. Every task has `grounded` (weight 2, no invented
+   values) and `persona_fit`; volatile tasks add `freshness` (dates/caveats/URL); plus task-specific criteria such as
+   "explains optical vs AI zoom", "doesn't overpromise delivery", "doesn't claim the two discounts stack".
+   Env: `JUDGE_API_KEY` (or `OPENAI_API_KEY`), `JUDGE_BASE_URL` (default `https://api.openai.com/v1`, any OpenAI-compatible
+   `/chat/completions`), `JUDGE_MODEL` (default `gpt-4.1-mini`), `JUDGE_TIMEOUT_MS`, `JUDGE_TEMPERATURE`. No key → skipped.
+5. **Score** = `0.6 × deterministic + 0.4 × judge` when the judge ran (`BENCH_DET_WEIGHT`), else deterministic only.
+   **Pass** = status ok, no critical fact failed, citation ok, score ≥ `BENCH_PASS_THRESHOLD` (0.7).
+6. **Report**: `results/report.md` (leaderboard across all runs, per-task matrix, ground-truth status), `results/<runId>.md`
+   (per-fact results, judge reasons, fail reasons), `results/results.json` (machine-readable).
+
+Grader self-tests: `npm test` runs every reference answer (natural prose) through every check (all must pass) and every
+wrong answer (old model numbers, wrong prices, invented S Pen support) (all critical facts must fail), plus judge parsing
+against a fake OpenAI server, runner timeout/error handling, the CLI adapter, and the pi-durable faux wiring.
+
+## Refreshing the ground truth
+
+```sh
+node --experimental-strip-types scripts/refresh-ground-truth.ts           # dry run: per-fact same / CHANGED / EVIDENCE MISSING
+node --experimental-strip-types scripts/refresh-ground-truth.ts --write   # update values, fetched_at, evidence, raw files
+npm run validate && npm test
+```
+
+Facts with a `refresh` binding are re-derived: `next_data` bindings read the buy page's `__NEXT_DATA__` product list
+(per SKU `currentPrice`, `msrpPrice`, `stockFlag`, `deliveryDate`, `attributes.Color/Storage/Carrier`, `reviews`);
+`page_text` bindings require the evidence string to still be on the page, else the fact is set `verified: false`.
+A fetch/parse failure leaves the fact unchanged and is reported; values are never guessed. Regex facts that embed a value
+(the "Nov 27" delivery date, the "11/26" promo end) and the 5 facts without bindings are reported for a manual edit.
+After Black Friday (promo window 11/16–11/26/26, badge until 11/29/26) expect q02, q05, q08 and q10 to change.
+
+Network: samsung.com is behind Akamai. From this box it tarpitted all `*.samsung.com` traffic for minutes after bursts
+(also seen by the pi-durable-samsung author); the refresh makes ~8 requests with retries. Use `--concurrency 1` for live
+adapters. `robots.txt` disallows `/us/api/` and `/*/search/`; nothing here uses them.
+
+To re-sample personas: `npm run personas -- --seed <n> --n 10` (then rewrite questions; the validator checks every task's
+persona uuid is in `personas/sampled.json` and that no persona is reused).
+
+## Results so far (2026-11-25)
+
+See `results/report.md`. Mock oracle/reference 10/10 (100%), mock wrong 0/10 (0.8%), naive 0/10, and the no-LLM
+`pi-retrieval` baseline 4/10 (57.4% deterministic). Its misses show where an agent needs reasoning or where the library
+lacks coverage: only the first "Galaxy …" name in a question gets looked up; the IP68 / 1.5 m freshwater claim, the
+"Samsung.com only" Green Shadow color and the "does not support S Pen" FAQ were not in its dump; the trade-in maximum and the
+15-day rule live on `/us/trade-in/`, which none of the library's tools read. The judge and the `pi-durable` run with a real model
+were not run here (no model API key on the box).
+
+Korean suite (2026-11-25, 19:2x–19:4x KST): mock oracle / reference 30/30 (100%), wrong 0/30 (1.1%), naive 0/30. No-LLM `pi-retrieval`:
+`kr-pi-retrieval` 15/30 (69.4%, 61/85 facts) with only Korean product-name extraction; `kr-pi-retrieval-v3` 26/30 (94.2%, 80/85) after
+generic adapter fixes (specs fetched for the asked SKU instead of the buy page's default SKU, so S26+/S26 FE questions no longer get
+S26 specs; question-term routing for Korean words; in-the-box, monthly price and badge dates in the dump; trade-in/discount offers
+listed before accessory combos). The same adapter on the US suite: 7/10, 86.7% (was 82.5%). Remaining kr misses need reasoning, not
+data: price gaps (k10, k25), picking the cheapest of four (k14), and inferring "no 3.5 mm jack" from "Earjack: USB Type-C" (k17).
+
+## Repository notes
+
+- `ground-truth/raw/` and `ground-truth/raw-kr/` are git-ignored because they are verbatim Samsung page content. `npm run validate`
+  skips the `evidence_file` existence check when they are absent. Regenerate them with `npm run refresh -- --write` (us) and
+  `npm run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
+- `runs/` is git-ignored; `results/` keeps the summary reports from the runs made while building the benchmark.
+- `PI_SAMSUNG_DIR` can point the `pi-retrieval` / `pi-durable` adapters at another checkout of the library; by default they use `../pi-durable-samsung`.

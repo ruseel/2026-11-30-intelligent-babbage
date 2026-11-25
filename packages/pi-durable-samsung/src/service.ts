@@ -1,0 +1,475 @@
+/**
+ * High-level Samsung US product service: turns the raw endpoint responses into compact views (src/views.ts).
+ * Rendering map this follows (from the buy-spa bundles, see research/ANALYSIS.md):
+ *   title/options/gallery/badge ← __NEXT_DATA__.productData ; price/stock/delivery ← ecom-data (overrides SSR) ;
+ *   spec table ← bridge-data Specs ; key features / in-box / FAQ ← FeatureBenefits ; offers & trade-in ← Offer,ExchangeDevices ;
+ *   rating / reviews ← initialReviewsData (SSR) then bv/* for more pages.
+ */
+import { SamsungUsApi, type SamsungApiOptions } from "./api/client.ts";
+import { endpoints, ORIGIN } from "./api/endpoints.ts";
+import type { BuyPageProps, CompareFeatures, EcomSku, NextData, Offer, RelationOption, SsrProduct } from "./api/types.ts";
+import { Catalog } from "./catalog.ts";
+import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
+import { stripHtml } from "./text.ts";
+import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+
+export type ProductRef = { family: string; category?: string; sku?: string };
+export type SamsungServiceOptions = SamsungApiOptions & {
+  api?: SamsungUsApi;
+  now?: () => Date;
+  pageTtlMs?: number;
+  /** TTL for the big non-API documents (Compare JSON, landing pages, trade-in page). Default 1 h. */
+  docTtlMs?: number;
+};
+
+export type OfferOptions = {
+  /** Campaign ids that are active for the visitor (`?offerCID=…`). Offers gated on other campaigns are marked, not public. */
+  campaigns?: string[];
+  /** Samsung store site id; `applicable_sites` / `exclude_sites` are only enforced by the page when it has one. */
+  siteId?: string | number;
+  /** Default true: gated offers are returned with `public:false` and a `gated` reason. false drops them. */
+  includeGated?: boolean;
+  signal?: AbortSignal;
+};
+
+export class SamsungService {
+  readonly api: SamsungUsApi;
+  readonly catalog: Catalog;
+  readonly #now: () => Date;
+  readonly #pageTtl: number;
+  readonly #docTtl: number;
+  #pages = new Map<string, { at: number; data: NextData }>();
+  #docs = new Map<string, { at: number; value: unknown }>();
+
+  constructor(options: SamsungServiceOptions = {}) {
+    this.api = options.api ?? new SamsungUsApi(options);
+    this.catalog = new Catalog(this.api);
+    this.#now = options.now ?? (() => new Date());
+    this.#pageTtl = options.pageTtlMs ?? 10 * 60_000;
+    this.#docTtl = options.docTtlMs ?? 60 * 60_000;
+  }
+
+  /** Cached fetch+parse of a big document, keyed by name. */
+  async #doc<T>(key: string, load: () => Promise<T>): Promise<T> {
+    const hit = this.#docs.get(key);
+    if (hit && this.#now().getTime() - hit.at < this.#docTtl) return hit.value as T;
+    const value = await load();
+    this.#docs.set(key, { at: this.#now().getTime(), value });
+    return value;
+  }
+
+  search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<FamilyHit[]> {
+    return this.catalog.search(query, opts);
+  }
+
+  async #page(ref: ProductRef, signal?: AbortSignal): Promise<BuyPageProps> {
+    const category = ref.category ?? "smartphones";
+    const key = `${category}/${ref.family}`;
+    const hit = this.#pages.get(key);
+    if (hit && this.#now().getTime() - hit.at < this.#pageTtl) return hit.data.props.pageProps;
+    const data = await this.api.getBuyPage(category, ref.family, signal);
+    this.#pages.set(key, { at: this.#now().getTime(), data });
+    return data.props.pageProps;
+  }
+
+  #sku(pp: BuyPageProps, sku?: string): SsrProduct {
+    const products = pp.productData.products;
+    if (sku) {
+      const p = products.find((x) => x.modelCode.toUpperCase() === sku.toUpperCase());
+      if (!p) throw new Error(`SKU ${sku} is not in ${pp.family}. Known: ${products.map((x) => x.modelCode).join(", ")}`);
+      return p;
+    }
+    return products.find((x) => x.modelCode === pp.productData.defaultModelCode) ?? products[0]!;
+  }
+
+  async getProduct(ref: ProductRef, opts: { live?: boolean; signal?: AbortSignal } = {}): Promise<ProductOverview> {
+    const pp = await this.#page(ref, opts.signal);
+    const pd = pp.productData;
+    let ecom: Map<string, EcomSku> | undefined;
+    if (opts.live !== false) {
+      const res = await this.api.getEcomData(pp.groupId, opts.signal);
+      ecom = new Map(res.data.map((d) => [d.sku, d]));
+    }
+    const exclusive = new Set(pp.staticData?.relation?.applicableSKUsExclusiveColor ?? []);
+    const now = this.#now().getTime();
+    const variants = pd.products.map((p) => toVariant(p, ecom?.get(p.modelCode), { exclusive, now }));
+    const prices = variants.map((v) => v.price).filter((n): n is number => typeof n === "number");
+    const first = this.#sku(pp);
+    const selected = this.#sku(pp, ref.sku);
+    const stats = pp.initialReviewsData?.statistics;
+    const out: ProductOverview = {
+      family: pp.family,
+      category: ref.category ?? "smartphones",
+      name: first.familyMktName ?? pd.bizProductFamily ?? pp.family,
+      groupId: pp.groupId,
+      defaultSku: pd.defaultModelCode,
+      options: optionAxes(pd.relation[0]?.options ?? []),
+      variants,
+      exclusiveColors: [...new Set(variants.filter((v) => v.samsungComExclusive && v.color).map((v) => v.color!))],
+      outOfStockOptions: outOfStockOptions(optionAxes(pd.relation[0]?.options ?? []), variants),
+      priceSource: ecom ? "ecom-data" : "buy-page-ssr",
+      url: `${ORIGIN}${pp.buySpaUrl}`,
+      fetchedAt: this.#now().toISOString(),
+    };
+    if (first.schemaId) out.schemaId = first.schemaId;
+    if (prices.length) out.priceRange = { min: Math.min(...prices), max: Math.max(...prices), currency: "USD" };
+    const wr = waterResistanceFromFootnotes(this.#footnotes(pp, selected.modelCode));
+    if (wr) out.waterResistance = wr;
+    if (typeof pp.treatment === "string") out.treatment = pp.treatment;
+    if (stats) {
+      out.rating = { average: stats.averageRating, count: stats.totalReviewCount };
+      if (stats.recommendationPercentage !== undefined) out.rating.recommendPercent = stats.recommendationPercentage;
+      if (stats.aiSummary?.summary) out.reviewAiSummary = stats.aiSummary.summary;
+    } else if (first.reviews) {
+      out.rating = { average: Number(first.reviews.starRating), count: Number(first.reviews.reviewCount) };
+    }
+    if (pp.initialReviewsData?.keywordsData) out.reviewKeywords = pp.initialReviewsData.keywordsData;
+    if (first.keySummary?.length) out.keySummary = first.keySummary.map((k) => k.desc);
+    return out;
+  }
+
+  #footnotes(pp: BuyPageProps, sku: string): Footnote[] {
+    const text = contentFragmentFor(pp.staticData, sku)?.disclaimer?.description?.plaintext;
+    return text ? parseFootnotes(text) : [];
+  }
+
+  /** The legal footnotes the buy page prints for this SKU (IP rating, battery, screen-size, offer terms…), optionally filtered by keywords. */
+  async getFootnotes(ref: ProductRef, opts: { query?: string; signal?: AbortSignal } = {}): Promise<FootnoteSheet> {
+    const pp = await this.#page(ref, opts.signal);
+    const p = this.#sku(pp, ref.sku);
+    const all = this.#footnotes(pp, p.modelCode);
+    const out: FootnoteSheet = { sku: p.modelCode, footnotes: matchBy(all, opts.query, (f) => f.text), total: all.length, url: `${ORIGIN}${p.pagePath}`, fetchedAt: this.#now().toISOString() };
+    const wr = waterResistanceFromFootnotes(all);
+    if (wr) out.waterResistance = wr;
+    return out;
+  }
+
+  async getSpecs(ref: ProductRef, signal?: AbortSignal): Promise<SpecSheet> {
+    const pp = await this.#page(ref, signal);
+    const p = this.#sku(pp, ref.sku);
+    const all = await this.api.getSpecs(pp.groupId, p.modelCode, signal);
+    // The Specs response covers every region's SKUs of the family (Fold8: 75 vs 31 on the US page). Use the SKU, never a fallback.
+    const known = new Set(pp.productData.products.map((x) => x.modelCode));
+    const us = all.filter((x) => known.has(x.modelCode));
+    const s = us.find((x) => x.modelCode === p.modelCode);
+    if (!s) throw new Error(`No specs returned for ${p.modelCode} (${all.length} SKUs in the response, ${all.length - us.length} non-US ignored)`);
+    const groups = s.fullSpecs.map((g) => ({ group: g.groupName, specs: g.specList.map((x) => ({ name: x.name, value: x.value })) }));
+    const out: SpecSheet = {
+      sku: s.modelCode,
+      highlights: (s.specHighlights ?? []).map((h) => ({ name: h.name ?? h.desc ?? "", value: h.value })),
+      groups,
+      url: `${ORIGIN}${p.pagePath}`,
+      fetchedAt: this.#now().toISOString(),
+    };
+    const mem = groups.find((g) => /storage\/memory|memory/i.test(g.group))?.specs ?? [];
+    const size = (re: RegExp) => {
+      const r = mem.find((x) => re.test(x.name));
+      if (!r) return undefined;
+      const unit = /\((GB|TB)\)/i.exec(r.name)?.[1]?.toUpperCase();
+      return unit ? `${r.value}${unit}` : r.value;
+    };
+    const storage = size(/^storage\b(?!.*available)/i);
+    const ram = size(/^(memory|ram)(?![a-z])/i);
+    if (storage) out.storage = storage;
+    if (ram) out.ram = ram;
+    return out;
+  }
+
+  /** Product-specific Q&A from the landing page's FAQPage JSON-LD (S Pen support, colors, storage options…). `query` keeps matching Q&As. */
+  async getFaq(ref: ProductRef, opts: { query?: string; signal?: AbortSignal } = {}): Promise<FaqSheet> {
+    const category = ref.category ?? "smartphones";
+    const url = endpoints.landingPage(category, ref.family);
+    const faq = await this.#doc(`landing:${category}/${ref.family}`, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
+    if (!faq.length) throw new Error(`No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
+    return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: this.#now().toISOString() };
+  }
+
+  /** Curated Compare-table facts for a SKU's device (IP rating, S Pen, display, storage/RAM options), from the Compare iframe JSON. */
+  async getDeviceFacts(ref: ProductRef, signal?: AbortSignal): Promise<DeviceFacts> {
+    const category = ref.category ?? "smartphones";
+    const pp = await this.#page(ref, signal);
+    const p = this.#sku(pp, ref.sku);
+    const data = await this.#doc<CompareFeatures>(`compare:${category}`, () => this.api.getCompareFeatures(category, signal));
+    const dev = findCompareDevice(data, p.modelCode, ref.family);
+    if (!dev) throw new Error(`No Compare-table entry for ${p.modelCode} / ${ref.family}`);
+    const labels = new Map(data.features.map((f) => [f.id, f.name ?? f.id]));
+    return compareFacts(dev, labels, endpoints.compareFeatures(category), this.#now().toISOString());
+  }
+
+  /** Trade-in program facts from /us/trade-in/: promo headlines, the 15-day ship-back rule, charge-back terms, FAQ. */
+  async getTradeInInfo(signal?: AbortSignal): Promise<TradeInInfo> {
+    return this.#doc("trade-in", async () => parseTradeInPage(await this.api.getTradeInPage(signal), endpoints.tradeInPage(), this.#now().toISOString()));
+  }
+
+  async getFeatures(ref: ProductRef, signal?: AbortSignal): Promise<FeatureSheet> {
+    const pp = await this.#page(ref, signal);
+    const p = this.#sku(pp, ref.sku);
+    const res = await this.api.getFeatureBenefits(pp.groupId, p.modelCode, signal);
+    const it = res.data?.buyingConfiguratorList?.items?.[0];
+    const out: FeatureSheet = {
+      sku: p.modelCode,
+      // keyFeatures in this payload are image cards (copy is baked into the images); use ProductOverview.keySummary for text.
+      keyFeatureImages: (it?.keyFeatures ?? []).map((k) => String(k.bgImage ?? "")).filter(Boolean),
+      inTheBox: it?.whatIsInTheBox?.terms ?? [],
+      faq: (it?.faq ?? []).map((f) => ({ question: f.question, answer: f.answer.plaintext ?? stripHtml(f.answer.html ?? "") })),
+    };
+    if (it?.whatIsInTheBox?.disclaimer) out.inTheBoxNote = it.whatIsInTheBox.disclaimer;
+    return out;
+  }
+
+  /**
+   * Offers for a SKU after the page's own rules (research/FILTERING.md F16): mapped to the SKU, started, not expired, not
+   * web-disabled, store/site match. Campaign / carrier / tier / coupon offers are kept but marked `public:false` + `gated`.
+   */
+  async getOffers(ref: ProductRef, opts: OfferOptions = {}): Promise<OfferSummary> {
+    const pp = await this.#page(ref, opts.signal);
+    const p = this.#sku(pp, ref.sku);
+    const res = await this.api.getOffers(pp.groupId, opts.signal);
+    const ids = new Set(res.Offer.skuOfferIdMapping[p.modelCode] ?? []);
+    const now = this.#now().getTime();
+    const active = new Set(opts.campaigns ?? []);
+    const excluded: OfferSummary["excluded"] = [];
+    const kept: Offer[] = [];
+    for (const o of res.Offer.offers) {
+      if (!ids.has(o.offer_id)) continue;
+      const reason = excludeReason(o, now, opts.siteId);
+      if (reason) excluded.push({ id: o.offer_id, reason });
+      else kept.push(o);
+    }
+    const titles = new Map(kept.map((o) => [o.offer_id, stripHtml(o.title)]));
+    let maxTradeIn: number | undefined;
+    const offers = kept
+      .sort((a, b) => b.priority - a.priority)
+      .map((o) => {
+        const value = o.discount_description?.find((d) => d.value !== undefined && (!d.skus || d.skus.includes(p.modelCode)))?.value;
+        const gated = offerGate(o, active);
+        const conflicts = [...new Set((o.offer_id_restriction ?? []).map((id) => titles.get(id)).filter((t): t is string => !!t))].slice(0, 6);
+        const maxCredit = o.type === "TradeIn" ? maxTradeInCredit(o) : undefined;
+        if (maxCredit !== undefined) maxTradeIn = Math.max(maxTradeIn ?? 0, maxCredit);
+        return {
+          id: o.offer_id,
+          type: o.type,
+          ...(o.comboCategory ? { category: o.comboCategory } : {}),
+          title: stripHtml(o.title),
+          ...(o.description ? { description: stripHtml(o.description).slice(0, 300) } : {}),
+          ...(o.start_date ? { startsAt: o.start_date } : {}),
+          validUntil: o.end_date,
+          ...(value !== undefined ? { value } : {}),
+          ...(o.promotionalSku ? { giftSku: o.promotionalSku } : {}),
+          ...(maxCredit !== undefined ? { maxCredit } : {}),
+          public: !gated,
+          ...(gated ? { gated } : {}),
+          showCard: o.showOfferCard === true,
+          ...(conflicts.length ? { cannotCombineWith: conflicts } : {}),
+        };
+      })
+      .filter((o) => opts.includeGated !== false || o.public);
+    return {
+      sku: p.modelCode,
+      offers,
+      excluded,
+      ...(maxTradeIn !== undefined ? { maxTradeInCredit: maxTradeIn } : {}),
+      tradeInBrands: (res.ExchangeDevices ?? []).map((b) => b.name),
+    };
+  }
+
+  async getReviews(ref: ProductRef, opts: { page?: number; limit?: number; signal?: AbortSignal } = {}): Promise<ReviewSummary> {
+    const pp = await this.#page(ref, opts.signal);
+    const p = this.#sku(pp, ref.sku);
+    const page = opts.page ?? 1;
+    const ssr = pp.initialReviewsData;
+    const stats = ssr?.statistics ?? (await this.api.getReviewStatistics(p.modelCode, opts.signal));
+    const list = page === 1 && ssr ? ssr.reviewsData : await this.api.getReviews(stats.productId ?? p.modelCode, { page, limit: opts.limit ?? 8 }, opts.signal);
+    const out: ReviewSummary = {
+      sku: stats.productId ?? p.modelCode,
+      average: stats.averageRating,
+      count: stats.totalReviewCount,
+      reviews: list.reviews.map((r) => ({
+        rating: r.rating,
+        title: r.title,
+        text: r.text.length > 600 ? `${r.text.slice(0, 600)}…` : r.text,
+        date: r.submissionTime,
+        ...(r.authorNickname ? { author: r.authorNickname } : {}),
+        ...(r.isRecommended !== undefined ? { recommended: r.isRecommended } : {}),
+      })),
+      hasMore: list.hasMore,
+      shownOnSamsungCom: true,
+    };
+    // The page renders reviews only for a SKU with a stock flag, not pre-order unless enabled, and when reviews are not disabled (F12).
+    const flags = pp.staticData?.features ?? {};
+    const status = p.stockFlag;
+    const hidden = flags.disableReviews === true ? "reviews are disabled on this page" : !status ? "the SKU has no stock status" : status === "P" && flags.enablePreorderReviews !== true ? "pre-order SKU and pre-order reviews are not enabled" : undefined;
+    if (hidden) (out.shownOnSamsungCom = false), (out.hiddenReason = `samsung.com does not show reviews: ${hidden}`);
+    if (stats.recommendationPercentage !== undefined) out.recommendPercent = stats.recommendationPercentage;
+    if (stats.ratingDistribution) out.distribution = Object.fromEntries(stats.ratingDistribution.map((d) => [String(d.RatingValue), d.Count]));
+    if (stats.secondaryRatings) out.secondary = stats.secondaryRatings.map((s) => ({ label: s.Label, average: Math.round(s.AverageRating * 100) / 100 }));
+    if (stats.aiSummary?.summary) out.aiSummary = stats.aiSummary.summary;
+    return out;
+  }
+
+  /** Price + every spec row, side by side. `specGroups` narrows rows (e.g. ["Display","Camera","Battery"]). */
+  async compare(refs: ProductRef[], opts: { specGroups?: string[]; signal?: AbortSignal } = {}): Promise<Comparison> {
+    if (refs.length < 2 || refs.length > 4) throw new Error("compare needs 2 to 4 products");
+    const items = await Promise.all(
+      refs.map(async (ref) => {
+        const overview = await this.getProduct(ref, opts.signal ? { signal: opts.signal } : {});
+        const sku = ref.sku ?? overview.defaultSku;
+        const specs = await this.getSpecs({ ...ref, sku }, opts.signal);
+        return { variant: overview.variants.find((v) => v.sku === sku)!, overview, specs };
+      }),
+    );
+    const wanted = opts.specGroups?.map((g) => g.toLowerCase());
+    const rows: Comparison["rows"] = [];
+    const push = (field: string, values: (string | null)[]) => {
+      if (values.every((v) => v === null)) return;
+      const known = values.filter((v): v is string => v !== null);
+      rows.push({ field, values, same: known.length === values.length && new Set(known).size === 1 });
+    };
+    push("Price (USD)", items.map((i) => (i.variant?.price !== undefined ? String(i.variant.price) : null)));
+    push("List price (USD)", items.map((i) => (i.variant?.listPrice !== undefined ? String(i.variant.listPrice) : null)));
+    push("Rating", items.map((i) => (i.overview.rating ? `${i.overview.rating.average} (${i.overview.rating.count})` : null)));
+    const keys: string[] = [];
+    const maps = items.map((i) => {
+      const m = new Map<string, string>();
+      for (const g of i.specs.groups) {
+        if (wanted && !wanted.includes(g.group.toLowerCase())) continue;
+        for (const s of g.specs) {
+          const k = `${g.group} / ${s.name}`;
+          if (!keys.includes(k)) keys.push(k);
+          m.set(k, s.value);
+        }
+      }
+      return m;
+    });
+    for (const k of keys) push(k, maps.map((m) => m.get(k) ?? null));
+    return { skus: items.map((i) => i.specs.sku), titles: items.map((i) => i.variant?.title ?? i.overview.name), rows };
+  }
+}
+
+function toVariant(p: SsrProduct, e: EcomSku | undefined, ctx: { exclusive: Set<string>; now: number }): Variant {
+  const v: Variant = { sku: p.modelCode, title: p.productTitle, url: `${ORIGIN}${p.pagePath}` };
+  const a = p.attributes ?? {};
+  if (a.Color) v.color = a.Color;
+  if (a.Storage) v.storage = a.Storage;
+  const carrier = a.Carrier ?? a.Connectivity; // axis is named "Connectivity" on newer pages
+  if (carrier) v.carrier = carrier;
+  const price = e?.pricing.current_price ?? p.currentPrice;
+  const list = e?.pricing.msrp_price ?? p.msrpPrice;
+  if (price !== undefined) v.price = price;
+  if (list !== undefined && list !== price) {
+    v.listPrice = list;
+    if (price !== undefined && list > price) v.savings = Math.round((list - price) * 100) / 100;
+  }
+  if (e?.pricing.monthly_price !== undefined) v.monthlyPrice = e.pricing.monthly_price;
+  if (e?.pricing.installment_term) v.installmentTerm = e.pricing.installment_term;
+  // Availability, exactly as the page computes it (F2-F4): ecom_flag=false forces "N" and no store pickup; a tile is selectable
+  // iff status !== "N" || online_to_offline; otherwise it is shown disabled as "Out of Stock" (not removed).
+  const ecomFlag = e ? e.catalog.ecom_flag : p.ecomFlag;
+  let status = e?.inventory.status ?? p.stockFlag;
+  let o2o = e ? e.catalog.online_to_offline === true : p.online_to_offline === true;
+  if (ecomFlag === false) (status = "N"), (o2o = false);
+  if (status) {
+    v.stockStatus = status;
+    v.inStock = status === "Y";
+    v.selectable = status !== "N" || o2o;
+    v.availability = status === "Y" ? "In stock" : status === "P" ? "Pre-order / limited" : o2o ? "Out of stock online (in-store pickup)" : "Out of Stock";
+  }
+  const max = e?.catalog.max_purchasable_limit ?? p.max_purchasable_limit;
+  if (max !== undefined) v.maxPurchasable = max;
+  if (ctx.exclusive.has(p.modelCode)) v.samsungComExclusive = true;
+  const delivery = e?.inventory.edd_custom_stock_message ?? p.deliveryDate;
+  if (delivery) v.delivery = delivery.trim();
+  if (p.uiFlag) {
+    // Badge window: shown only while start <= now <= end (F10).
+    const start = parseSamsungTime(p.uiFlagStartDate);
+    const end = parseSamsungTime(p.uiFlagEndDate);
+    if ((start === undefined || ctx.now >= start) && (end === undefined || ctx.now <= end)) {
+      v.badge = p.uiFlag;
+      if (p.uiFlagEndDate) v.badgeEnds = p.uiFlagEndDate;
+    }
+  }
+  return v;
+}
+
+/** Option values (Storage/Color/Carrier) that no selectable variant carries: samsung.com shows these tiles as "Out of Stock". */
+function outOfStockOptions(axes: Record<string, string[]>, variants: Variant[]): string[] {
+  const field = { Storage: "storage", Color: "color", Carrier: "carrier", Connectivity: "carrier" } as const;
+  const out: string[] = [];
+  for (const [axis, values] of Object.entries(axes)) {
+    const f = field[axis as keyof typeof field];
+    if (!f) continue;
+    for (const val of values) {
+      const vs = variants.filter((v) => v[f] === val);
+      if (vs.length && vs.every((v) => v.selectable === false)) out.push(val);
+    }
+  }
+  return out;
+}
+
+function excludeReason(o: Offer, now: number, siteId?: string | number): string | undefined {
+  if (o.start_date && now < Date.parse(o.start_date)) return `not started (starts ${o.start_date})`;
+  if (!(Date.parse(o.end_date) > now)) return `expired (${o.end_date})`;
+  if (o.disableOnWeb) return "disabled on web";
+  if (o.multistores && !o.multistores.includes("us")) return "not offered in the public US store";
+  if (siteId !== undefined) {
+    const site = String(siteId);
+    if (o.applicable_sites?.length && !o.applicable_sites.map(String).includes(site)) return `not applicable to site ${site}`;
+    if (o.exclude_sites?.map(String).includes(site)) return `excluded for site ${site}`;
+  }
+  return undefined;
+}
+
+const ids = (v: string | string[] | undefined): string[] => (Array.isArray(v) ? v : (v ?? "").split(",")).map((x) => x.trim()).filter(Boolean);
+
+/**
+ * Why an offer is not a public price. The page gates on campaign ids (`_y`); for audience tags it only filters tiers listed in
+ * `features.rewardTiers` (null in the US today). We are more conservative than the page: any trigger tag / tier is reported as a gate.
+ */
+function offerGate(o: Offer, activeCampaigns: Set<string>): OfferGate | undefined {
+  const gate: OfferGate = {};
+  const camps = ids(o.campaignId);
+  if (camps.length && !camps.includes("publicPreorder") && !camps.some((c) => activeCampaigns.has(c))) gate.campaign = camps;
+  if (o.trigger_tags?.length) gate.carrierPlan = o.trigger_tags;
+  if (o.customer_tiers?.length) gate.customerTier = o.customer_tiers;
+  if (o.coupon_code_triggered === true && !camps.length) gate.couponCode = true; // with campaign ids, the campaign is the gate
+  return Object.keys(gate).length ? gate : undefined;
+}
+
+function maxTradeInCredit(o: Offer): number | undefined {
+  const vals = Object.entries(o.price ?? {})
+    .filter(([k, v]) => !k.endsWith("-CRACKED") && typeof v === "number")
+    .map(([, v]) => v);
+  return vals.length ? Math.max(...vals) : undefined;
+}
+
+/** Keep items matching `query` (whole-phrase hit first, then whole-word keyword hits of 3+ letters); no query = all. */
+function matchBy<T>(items: T[], query: string | undefined, text: (t: T) => string): T[] {
+  const q = (query ?? "").toLowerCase().trim();
+  const words = q.split(/[^a-z0-9+.]+/).filter((w) => w.length >= 3);
+  if (!q) return items;
+  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return items
+    .map((it) => {
+      const t = text(it).toLowerCase();
+      const n = (t.includes(q) ? 100 : 0) + words.filter((w) => new RegExp(`(^|[^a-z0-9])${esc(w)}($|[^a-z0-9])`).test(t)).length;
+      return { it, n };
+    })
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .map((x) => x.it);
+}
+
+function optionAxes(options: RelationOption[]): Record<string, string[]> {
+  const axes: Record<string, string[]> = {};
+  const walk = (opts: RelationOption[]) => {
+    for (const o of opts) {
+      const list = (axes[o.option] ??= []);
+      if (!list.includes(o.item)) list.push(o.item);
+      if (o.options) walk(o.options);
+    }
+  };
+  walk(options);
+  return axes;
+}
+
+export { stripHtml };

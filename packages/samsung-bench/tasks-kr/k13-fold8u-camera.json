@@ -1,0 +1,143 @@
+{
+  "id": "k13-fold8u-camera",
+  "title": "Z Fold8 Ultra rear cameras and optical zoom",
+  "category": "specs",
+  "lang": "ko",
+  "question": "남해 해안선 풍경을 찍으러 다니는 게 낙인데요, 갤럭시 Z 폴드8 울트라 후면 카메라는 몇 화소이고 광학 줌은 몇 배까지 돼요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "2a7f33e3075f451788c5a734c2584c46",
+    "row_offset": 303317,
+    "age": 57,
+    "sex": "여자",
+    "occupation": "그 외 기계 조작원",
+    "city": "경상남-창원시 성산구",
+    "state": "경상남",
+    "country": "대한민국",
+    "persona": "김회자 씨는 창원의 숙련된 기계 조작원이자 헌신적인 홀어머니로, 일상의 성실함 뒤에 예술적 낭만과 자유로운 삶을 꿈꾸는 50대 여성입니다.",
+    "motivation": "남해 해안 출사가 취미인 57세 기계 조작원, 홀어머니. 큰맘 먹고 사는 폰의 카메라를 확인한다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "kind": "number",
+      "value": 200,
+      "id": "main_mp",
+      "description": "Main camera 200 MP",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Rear Camera - Resolution (Multiple) = 200.0 MP + 50.0 MP + 10.0 MP",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json",
+      "near": [
+        "mp",
+        "화소",
+        "메인",
+        "main",
+        "광각",
+        "wide"
+      ],
+      "window": 25
+    },
+    {
+      "kind": "set",
+      "values": [
+        "200MP",
+        "50MP",
+        "10MP"
+      ],
+      "id": "rear_cams",
+      "description": "Rear cameras 200 MP + 50 MP + 10 MP",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Rear Camera - Resolution (Multiple) = 200.0 MP + 50.0 MP + 10.0 MP",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json",
+      "aliases": {
+        "200MP": [
+          "200 MP",
+          "200.0 MP",
+          "200MP 화소"
+        ],
+        "50MP": [
+          "50 MP",
+          "50.0 MP",
+          "50MP 화소"
+        ],
+        "10MP": [
+          "10 MP",
+          "10.0 MP",
+          "10MP 화소"
+        ]
+      }
+    },
+    {
+      "kind": "regex",
+      "pattern": "(광학|optical)[^\\n]{0,30}3\\s?(x|배)|3\\s?(x|배)[^\\n]{0,20}(광학|optical)",
+      "flags": "i",
+      "id": "optical_3x",
+      "description": "Optical zoom 3x",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Rear Camera - Zoom = Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json"
+    },
+    {
+      "kind": "number",
+      "value": 30,
+      "id": "digital_30x",
+      "description": "Digital zoom up to 30x",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa",
+      "fetched_at": "2026-11-25T10:19:38.615Z",
+      "evidence": "Specs: Rear Camera - Zoom = Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_specs.json",
+      "near": [
+        "x",
+        "배",
+        "digital",
+        "디지털"
+      ],
+      "window": 20
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "landscape_tip",
+      "description": "Relates the cameras to coastline landscapes (e.g. 200MP detail, 3x tele for distant islands) without inventing features.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/galaxy-z-fold8-ultra-512gb-unlocked-sku-sm-f976udgexaa"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

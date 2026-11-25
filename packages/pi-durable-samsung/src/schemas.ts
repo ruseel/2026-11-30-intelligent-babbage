@@ -1,0 +1,176 @@
+/** pi-schema versions of src/views.ts. Used as tool `structuredOutputSchema`, so codemode shows typed declarations. */
+import { arr, bool, map, nullable, num, obj, opt, str } from "@earendil-works/pi-schema";
+
+export const familyHitSchema = obj({ family: str(), category: str(), name: str(), buyUrl: str(), score: num() });
+
+export const variantSchema = obj({
+  sku: str(),
+  title: str(),
+  color: opt(str()),
+  storage: opt(str()),
+  carrier: opt(str()),
+  price: opt(num({ description: "Sale price USD" })),
+  listPrice: opt(num({ description: "MSRP USD, when different from price" })),
+  monthlyPrice: opt(num()),
+  installmentTerm: opt(str()),
+  savings: opt(num({ description: "listPrice - price, USD" })),
+  inStock: opt(bool({ description: "Strictly in stock online (status Y and sellable)" })),
+  selectable: opt(bool({ description: "samsung.com's rule: option can be picked (status != N, or sold in store). false = shown as 'Out of Stock'" })),
+  availability: opt(str({ description: "In stock | Pre-order / limited | Out of stock online (in-store pickup) | Out of Stock" })),
+  stockStatus: opt(str()),
+  maxPurchasable: opt(num()),
+  samsungComExclusive: opt(bool({ description: "Color sold only at Samsung.com and Samsung Experience Stores" })),
+  delivery: opt(str()),
+  badge: opt(str({ description: "Merchandising badge, only inside its date window" })),
+  badgeEnds: opt(str()),
+  url: str(),
+});
+
+export const waterResistanceSchema = obj({
+  rating: str({ description: "e.g. IP68" }),
+  depthMeters: opt(num()),
+  minutes: opt(num()),
+  note: str({ description: "Legal footnote text" }),
+  source: str(),
+});
+
+export const footnoteSchema = obj({ mark: opt(str()), text: str() });
+
+export const productSchema = obj({
+  family: str(),
+  category: str(),
+  name: str(),
+  groupId: str(),
+  defaultSku: str(),
+  schemaId: opt(str()),
+  options: map(arr(str()), { description: "Option axis -> values, e.g. Storage -> [256GB, 512GB]" }),
+  variants: arr(variantSchema),
+  priceRange: opt(obj({ min: num(), max: num(), currency: str() })),
+  exclusiveColors: arr(str({ description: "Samsung.com-exclusive colors" })),
+  outOfStockOptions: arr(str({ description: "Option values with no selectable variant (shown as Out of Stock on samsung.com)" })),
+  waterResistance: opt(waterResistanceSchema),
+  treatment: opt(str()),
+  rating: opt(obj({ average: num(), count: num(), recommendPercent: opt(num()) })),
+  reviewAiSummary: opt(str()),
+  reviewKeywords: opt(arr(str())),
+  keySummary: opt(arr(str())),
+  priceSource: str({ description: "ecom-data (live) or buy-page-ssr" }),
+  url: str(),
+  fetchedAt: str(),
+});
+
+export const specSheetSchema = obj({
+  sku: str(),
+  storage: opt(str({ description: "This SKU's storage, e.g. 1TB" })),
+  ram: opt(str({ description: "This SKU's RAM, e.g. 16GB" })),
+  highlights: arr(obj({ name: str(), value: str() })),
+  groups: arr(obj({ group: str(), specs: arr(obj({ name: str(), value: str() })) })),
+  url: str(),
+  fetchedAt: str(),
+});
+
+export const featureSheetSchema = obj({
+  sku: str(),
+  keyFeatureImages: arr(str()),
+  inTheBox: arr(str()),
+  inTheBoxNote: opt(str()),
+  faq: arr(obj({ question: str(), answer: str() })),
+});
+
+export const offerGateSchema = obj({
+  campaign: opt(arr(str(), { description: "Needs one of these campaign ids; not shown to anonymous visitors" })),
+  carrierPlan: opt(arr(str(), { description: "Carrier plan / bill-credit conditions" })),
+  customerTier: opt(arr(str())),
+  couponCode: opt(bool()),
+});
+
+export const offerSummarySchema = obj({
+  sku: str(),
+  offers: arr(
+    obj({
+      id: str(),
+      type: str({ description: "Combo | TradeIn | Discount" }),
+      category: opt(str()),
+      title: str(),
+      description: opt(str()),
+      startsAt: opt(str()),
+      validUntil: str(),
+      value: opt(num()),
+      giftSku: opt(str()),
+      maxCredit: opt(num({ description: "TradeIn: highest instant credit (non-cracked device)" })),
+      public: bool({ description: "false = gated (campaign / carrier / tier / coupon): do not present as a public price" }),
+      gated: opt(offerGateSchema),
+      showCard: bool(),
+      cannotCombineWith: opt(arr(str(), { description: "Titles of this SKU's other offers it cannot be combined with (offer_id_restriction)" })),
+    }),
+  ),
+  excluded: arr(obj({ id: str(), reason: str() }), { description: "Mapped to the SKU but dropped by the page's rules" }),
+  maxTradeInCredit: opt(num()),
+  tradeInBrands: arr(str()),
+});
+
+export const reviewSummarySchema = obj({
+  sku: str(),
+  average: num(),
+  count: num(),
+  recommendPercent: opt(num()),
+  distribution: opt(map(num())),
+  secondary: opt(arr(obj({ label: str(), average: num() }))),
+  aiSummary: opt(str()),
+  reviews: arr(obj({ rating: num(), title: nullable(str()), text: str(), date: str(), author: opt(str()), recommended: opt(nullable(bool())) })),
+  hasMore: bool(),
+  shownOnSamsungCom: bool({ description: "samsung.com hides reviews for pre-order/unstocked SKUs or when disabled" }),
+  hiddenReason: opt(str()),
+});
+
+export const comparisonSchema = obj({
+  skus: arr(str()),
+  titles: arr(str()),
+  rows: arr(obj({ field: str(), values: arr(nullable(str())), same: bool() })),
+});
+
+const qa = arr(obj({ question: str(), answer: str() }));
+
+export const faqSheetSchema = obj({
+  family: str(),
+  url: str(),
+  faq: qa,
+  total: num(),
+  fetchedAt: str(),
+});
+
+export const deviceFactsSchema = obj({
+  family: str({ description: "Compare-JSON device id" }),
+  name: str(),
+  modelCode: str({ description: "Prefix of the US SKUs, e.g. SM-F976U" }),
+  price: opt(str()),
+  colors: arr(str()),
+  storageOptions: arr(str()),
+  ramOptions: arr(str()),
+  sPen: obj({ supported: bool(), text: str() }),
+  ipRating: opt(str({ description: "e.g. IP68" })),
+  waterResistance: opt(str()),
+  battery: opt(str()),
+  facts: arr(obj({ label: str(), value: str() })),
+  source: str(),
+  fetchedAt: str(),
+});
+
+export const footnoteSheetSchema = obj({
+  sku: str(),
+  footnotes: arr(footnoteSchema),
+  total: num(),
+  waterResistance: opt(waterResistanceSchema),
+  url: str(),
+  fetchedAt: str(),
+});
+
+export const tradeInInfoSchema = obj({
+  url: str(),
+  fetchedAt: str(),
+  promos: arr(obj({ device: str(), text: str(), maxInstantCredit: opt(num()), discountWithoutTradeIn: opt(num()), promoWindow: opt(str()) })),
+  shipBackWindowDays: opt(num({ description: "Days to ship the old device before the credit is charged back" })),
+  rejectedDeviceDeduction: opt(num({ description: "USD deducted from the charge-back when the device does not qualify" })),
+  keyTerms: arr(str()),
+  faq: qa,
+});

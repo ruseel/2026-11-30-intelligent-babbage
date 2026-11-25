@@ -1,0 +1,79 @@
+{
+  "id": "k12-s26u-privacy-display",
+  "title": "What S26 Ultra Privacy Display does",
+  "category": "faq",
+  "lang": "ko",
+  "question": "출장 다니면서 KTX나 공항 라운지에서 업무 메일을 자주 보는데요, 갤럭시 S26 울트라에 있다는 '프라이버시 디스플레이'가 정확히 어떤 기능이에요? 특정 앱에서만 켜지게 할 수도 있나요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "e77daf9505d842aea4445385fc0895f8",
+    "row_offset": 442079,
+    "age": 41,
+    "sex": "남자",
+    "occupation": "기업 고위 임원",
+    "city": "충청남-천안시 서북구",
+    "state": "충청남",
+    "country": "대한민국",
+    "persona": "문석태 씨는 치밀한 공학적 사고와 정적인 취향을 가진, 고독과 질서를 사랑하는 40대 임원입니다.",
+    "motivation": "고독과 질서를 중시하는 41세 기업 임원. 이동 중 기밀 메일이 옆 사람에게 보일까 신경 쓴다."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "(옆|측면|side|주변)[^\\n]{0,50}(어둡|흐리|dim|안 보|보이지|가려)|(dim|어둡게|흐리게)[^\\n]{0,50}(옆|측면|side)",
+      "flags": "i",
+      "id": "side_dimmed",
+      "description": "Screen stays visible head-on but appears dimmed to people looking from the side",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T10:18:57.266Z",
+      "evidence": "Privacy Display is a built-in privacy screen that uses innovative technology to protect your device's display from prying eyes in public places. When activated, the screen's pixels move dynamically to keep the display visible when you look at it straight on, but then appear dimmed when seen from the",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_faq.json"
+    },
+    {
+      "kind": "regex",
+      "pattern": "(알림|notification)[^\\n]{0,60}(앱|app)|(특정|일부|certain|selected|원하는)\\s*(앱|app)",
+      "flags": "i",
+      "id": "per_app",
+      "description": "Can be set to activate only for notifications or certain apps",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "fetched_at": "2026-11-25T10:18:57.266Z",
+      "evidence": "ou can have the full screen hidden from view. Or choose the custom settings instead, and set Privacy Display to activate only for notifications or certain apps.",
+      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_faq.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in natural Korean suited to them (age, situation), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "built_in",
+      "description": "Says it is built into the display (no film needed) and stays factual, without inventing extra modes.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

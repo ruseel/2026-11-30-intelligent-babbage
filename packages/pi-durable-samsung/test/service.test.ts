@@ -1,0 +1,261 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { SamsungService } from "../src/service.ts";
+import { endpoints } from "../src/api/endpoints.ts";
+import { fakeFetch, requested } from "./fake-samsung.ts";
+
+const now = () => new Date("2026-11-25T00:00:00Z");
+const svc = () => new SamsungService({ fetch: fakeFetch, now });
+
+test("endpoint URLs match the captured requests byte for byte", () => {
+  assert.equal(endpoints.ecomData("579584"), "https://www.samsung.com/us/gapi/v1/bridge/cacheable/ecom-data?group_id=579584&component=catalog,inventory,pricing,paymentOptions&site_id=0&store_type=B2C&version=v2");
+  assert.equal(endpoints.bridgeData("Specs", "579584", "SM-S948UZVEXAA"), "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=Specs&store_type=B2C&group_id=579584&modelCode=SM-S948UZVEXAA&version=v2");
+  assert.equal(endpoints.bridgeData("Offer,ExchangeDevices", "579584"), "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=Offer,ExchangeDevices&store_type=B2C&group_id=579584&version=v2");
+  assert.equal(endpoints.pricingPromotion("579584"), "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=PricingPromotion&store_type=B2C&group_id=579584&site_id=us&channel_code=Web&version=v2&multistore=us");
+  assert.throws(() => endpoints.buyPage("smartphones", "../etc"));
+});
+
+test("search finds families from the sitemap tree", async () => {
+  const hits = await svc().search("galaxy s26 ultra");
+  assert.equal(hits[0]?.family, "galaxy-s26-ultra");
+  assert.equal(hits[0]?.buyUrl, "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/");
+  assert.ok(!hits.some((h) => h.family === "all-smartphones"));
+});
+
+test("product overview merges SSR variants with live ecom-data prices", async () => {
+  const p = await svc().getProduct({ family: "galaxy-s26-ultra" });
+  assert.equal(p.groupId, "579584");
+  assert.equal(p.defaultSku, "SM-S948UZVEXAA");
+  assert.equal(p.priceSource, "ecom-data");
+  const v = p.variants.find((x) => x.sku === "SM-S948UZVEXAA")!;
+  assert.deepEqual([v.price, v.listPrice, v.storage, v.color, v.carrier, v.inStock], [1249.99, 1599.99, "512GB", "Cobalt Violet", "Unlocked", true]);
+  assert.deepEqual(p.options.Storage, ["256GB", "512GB", "1TB"]);
+  assert.ok(p.options.Color!.length >= 3 && p.options.Carrier!.includes("Unlocked"));
+  assert.ok(p.rating && p.rating.count > 1000);
+  assert.ok(p.reviewAiSummary?.startsWith("*"));
+});
+
+test("specs, features, offers and reviews are normalized", async () => {
+  const s = svc();
+  const specs = await s.getSpecs({ family: "galaxy-s26-ultra", sku: "SM-S948UZVEXAA" });
+  assert.equal(specs.sku, "SM-S948UZVEXAA");
+  assert.ok(specs.groups.some((g) => g.group === "Display"));
+  assert.deepEqual(specs.highlights[0], { name: "Processor", value: "4.74GHz, 3.6GHz" });
+
+  const f = await s.getFeatures({ family: "galaxy-s26-ultra" });
+  assert.ok(f.inTheBox.length > 0 && f.faq.length > 0);
+
+  const o = await s.getOffers({ family: "galaxy-s26-ultra", sku: "SM-S948UZVEXAA" });
+  assert.ok(o.offers.length > 0);
+  assert.ok(o.offers.every((x) => Date.parse(x.validUntil) > now().getTime()));
+  assert.ok(o.tradeInBrands.includes("Apple"));
+
+  const r = await s.getReviews({ family: "galaxy-s26-ultra" });
+  assert.ok(r.count > 1000 && r.reviews.length === 2); // SSR page 1
+  const r2 = await s.getReviews({ family: "galaxy-s26-ultra" }, { page: 2 });
+  assert.equal(r2.reviews.length, 2); // bv/reviews fixture
+  assert.ok(requested.some((u) => u.includes("/bv/reviews?") && u.includes("page=2")));
+});
+
+test("compare lines up price and spec rows across families", async () => {
+  const c = await svc().compare([{ family: "galaxy-s26-ultra", sku: "SM-S948UZVEXAA" }, { family: "galaxy-z-flip8" }], { specGroups: ["Display", "Battery"] });
+  assert.deepEqual(c.skus, ["SM-S948UZVEXAA", "SM-F776ULGAXAA"]);
+  assert.equal(c.rows[0]?.field, "Price (USD)");
+  assert.ok(c.rows.some((r) => r.field.startsWith("Display /")));
+  assert.ok(!c.rows.some((r) => r.field.startsWith("Camera /")));
+});
+
+test("unknown SKU gives a helpful error", async () => {
+  await assert.rejects(svc().getSpecs({ family: "galaxy-s26-ultra", sku: "SM-NOPE" }), /Known: SM-S948/);
+});
+
+// ───────────────────────────── filters ported from the buy-spa bundles (research/FILTERING.md) ─────────────────────────────
+
+/** fakeFetch with a rewrite hook per URL pattern, for what-if tests (ecom-data / offers / buy page edits). */
+const patched = (rules: { match: RegExp; edit: (body: string) => string }[]): typeof fetch =>
+  (async (input: string | URL | Request) => {
+    const res = await fakeFetch(input);
+    const url = String(input instanceof Request ? input.url : input);
+    const rule = rules.find((r) => r.match.test(url));
+    return rule ? new Response(rule.edit(await res.text()), { status: res.status }) : res;
+  }) as typeof fetch;
+const svcWith = (rules: Parameters<typeof patched>[0], at = now) => new SamsungService({ fetch: patched(rules), now: at });
+const json = (edit: (j: any) => void) => (body: string) => {
+  const j = JSON.parse(body);
+  edit(j);
+  return JSON.stringify(j);
+};
+const nextData = (edit: (pp: any) => void) => (html: string) =>
+  html.replace(/(<script id="__NEXT_DATA__" type="application\/json">)([\s\S]*?)(<\/script>)/, (_m, a: string, b: string, c: string) => {
+    const d = JSON.parse(b);
+    edit(d.props.pageProps);
+    return a + JSON.stringify(d) + c;
+  });
+
+test("Fold8 Ultra: exclusive color, savings, all storage tiles incl. 1TB, and a Carrier/Connectivity axis", async () => {
+  const p = await svc().getProduct({ family: "galaxy-z-fold8-ultra" });
+  assert.deepEqual(p.exclusiveColors, ["Green Shadow"]);
+  const tb = p.variants.find((v) => v.storage === "1TB")!;
+  assert.deepEqual([tb.sku, tb.color, tb.samsungComExclusive, tb.selectable, tb.availability, tb.inStock], ["SM-F976UDGFXAA", "Green Shadow", true, true, "In stock", true]);
+  assert.equal(tb.savings, Math.round((tb.listPrice! - tb.price!) * 100) / 100);
+  assert.equal(p.variants.find((v) => v.sku === "SM-F976UZKAATT")?.carrier, "AT&T");
+  assert.equal(p.variants.find((v) => v.sku === "SM-F976UZKAATT")?.samsungComExclusive, undefined);
+  assert.ok(p.options.Storage!.includes("1TB"));
+  assert.deepEqual(p.outOfStockOptions, []);
+  assert.equal(p.treatment, "connectivity_reordering-A");
+});
+
+test("A57: IP68 / 1.5 m comes from the buy page's legal footnote, and the OOS carrier SKU is reported, not dropped", async () => {
+  const p = await svc().getProduct({ family: "galaxy-a57-5g" }, { live: false });
+  assert.deepEqual([p.waterResistance?.rating, p.waterResistance?.depthMeters, p.waterResistance?.minutes], ["IP68", 1.5, 30]);
+  assert.match(p.waterResistance!.note, /Not recommended for beach or pool use/);
+  const att = p.variants.find((v) => v.sku === "SM-A576UDBAATT")!;
+  assert.deepEqual([att.selectable, att.inStock, att.availability, att.stockStatus], [false, false, "Out of Stock", "N"]);
+  assert.deepEqual(p.outOfStockOptions, ["AT&T"]);
+  assert.equal(p.variants.length, 3);
+  const f = await svc().getFootnotes({ family: "galaxy-a57-5g" }, { query: "water IP68" });
+  assert.equal(f.footnotes.length, 1);
+  assert.ok(f.total > 10 && f.footnotes[0]!.mark === "¹¹");
+});
+
+test("selectable follows the page's rule: status N is still selectable with online_to_offline; ecom_flag=false forces Out of Stock", async () => {
+  const sku = "SM-F976UDGFXAA";
+  const ecom = (edit: (d: any) => void) => ({ match: /ecom-data/, edit: json((j) => edit(j.data.find((x: any) => x.sku === sku))) });
+  const v = async (edit: (d: any) => void) => (await svcWith([ecom(edit)]).getProduct({ family: "galaxy-z-fold8-ultra" })).variants.find((x) => x.sku === sku)!;
+  const pickup = await v((d) => ((d.inventory.status = "N"), (d.catalog.online_to_offline = true)));
+  assert.deepEqual([pickup.selectable, pickup.inStock, pickup.availability], [true, false, "Out of stock online (in-store pickup)"]);
+  const oos = await v((d) => ((d.inventory.status = "N"), (d.catalog.online_to_offline = false)));
+  assert.deepEqual([oos.selectable, oos.inStock, oos.availability], [false, false, "Out of Stock"]);
+  const noEcom = await v((d) => ((d.catalog.ecom_flag = false), (d.catalog.online_to_offline = true)));
+  assert.deepEqual([noEcom.selectable, noEcom.availability], [false, "Out of Stock"]);
+  const pre = await v((d) => (d.inventory.status = "P"));
+  assert.deepEqual([pre.selectable, pre.inStock, pre.availability], [true, false, "Pre-order / limited"]);
+  // all three 1TB-less: the option value is reported as Out of Stock when every SKU with it is unselectable
+  const p = await svcWith([{ match: /ecom-data/, edit: json((j) => j.data.filter((x: any) => x.sku === sku).forEach((x: any) => ((x.inventory.status = "N"), (x.catalog.online_to_offline = false)))) }]).getProduct({ family: "galaxy-z-fold8-ultra" });
+  assert.deepEqual(p.outOfStockOptions, ["1TB"]);
+});
+
+test("badge only inside its date window", async () => {
+  const inside = await svc().getProduct({ family: "galaxy-z-fold8-ultra" }, { live: false });
+  assert.equal(inside.variants[0]?.badge, "BLACK FRIDAY");
+  assert.equal(inside.variants[0]?.badgeEnds, "2026-11-29T23:59:00");
+  const after = await new SamsungService({ fetch: fakeFetch, now: () => new Date("2026-12-01T00:00:00Z") }).getProduct({ family: "galaxy-z-fold8-ultra" }, { live: false });
+  assert.equal(after.variants[0]?.badge, undefined);
+  const before = await new SamsungService({ fetch: fakeFetch, now: () => new Date("2026-11-10T00:00:00Z") }).getProduct({ family: "galaxy-z-fold8-ultra" }, { live: false });
+  assert.equal(before.variants[0]?.badge, undefined);
+});
+
+test("specs are selected by SKU; non-US SKUs are ignored; per-SKU storage and RAM", async () => {
+  const s = svc();
+  const tb = await s.getSpecs({ family: "galaxy-z-fold8-ultra", sku: "SM-F976UDGFXAA" });
+  const gb512 = await s.getSpecs({ family: "galaxy-z-fold8-ultra", sku: "SM-F976UDGEXAA" });
+  assert.deepEqual([tb.storage, tb.ram, gb512.storage, gb512.ram], ["1TB", "16GB", "512GB", "12GB"]);
+  // the requested SKU is missing from the response (only a non-US SKU is left): error, not "first SKU"
+  const only = svcWith([{ match: /data_type=Specs/, edit: json((j) => j.splice(0, j.length, ...j.filter((x: any) => x.modelCode === "SM-F976UZKACCT"))) }]);
+  await assert.rejects(only.getSpecs({ family: "galaxy-z-fold8-ultra", sku: "SM-F976UDGEXAA" }), /No specs returned for SM-F976UDGEXAA/);
+});
+
+test("landing-page FAQ: S Pen answer, colors and storage; query is whole-word", async () => {
+  const f = await svc().getFaq({ family: "galaxy-z-fold8-ultra" }, { query: "s pen" });
+  assert.equal(f.total, 3);
+  assert.equal(f.faq.length, 1, "colors answer contains 'depending' but not the word 'pen'");
+  assert.match(f.faq[0]!.answer, /does not support S Pen/);
+  const all = await svc().getFaq({ family: "galaxy-z-fold8-ultra" });
+  assert.ok(all.faq.some((q) => /Green Shadow/.test(q.answer) && /Exclusive color/.test(q.answer)));
+  assert.ok(all.faq.some((q) => /1 TB, 512 GB and 256 GB/.test(q.answer)));
+  await assert.rejects(svc().getFaq({ family: "galaxy-a57-5g" }), /not found|HTTP 404/);
+});
+
+test("Compare JSON facts: IP rating, S Pen, storage/RAM options, device matched by model code", async () => {
+  const s = svc();
+  const fold = await s.getDeviceFacts({ family: "galaxy-z-fold8-ultra" });
+  assert.deepEqual([fold.modelCode, fold.ipRating, fold.sPen.supported, fold.storageOptions], ["SM-F976U", "IP48", false, ["256GB", "512GB", "1TB"]]);
+  const a57 = await s.getDeviceFacts({ family: "galaxy-a57-5g" }); // compare id is "galaxy-a57"
+  assert.deepEqual([a57.family, a57.ipRating, a57.battery, a57.ramOptions], ["galaxy-a57", "IP68", "5,000mAh", ["8GB"]]);
+  assert.ok(a57.facts.some((f) => f.label === "Build" && /IP68/.test(f.value)));
+  assert.ok(a57.facts.every((f) => !/<[a-z/]/i.test(f.value)));
+  assert.equal(requested.filter((u) => u.includes("asset.ecom.samsung.com")).length >= 1, true);
+});
+
+test("Compare JSON: S26 Ultra has S Pen, the S26+ record (id '-galaxy-s26+') is found by model code", async () => {
+  const { findCompareDevice, compareFacts } = await import("../src/parse.ts");
+  const data = JSON.parse((await (await fakeFetch("https://asset.ecom.samsung.com/public/configurator-pdp/features/smartphones.json")).text()));
+  const ultra = compareFacts(findCompareDevice(data, "SM-S948UZVEXAA", "galaxy-s26-ultra")!, new Map(), "u", "t");
+  assert.equal(ultra.sPen.supported, true);
+  assert.equal(findCompareDevice(data, "SM-S947UZKEXAA", "galaxy-s26-plus")?.id, "-galaxy-s26+");
+});
+
+test("offers: public vs gated, max trade-in credit, cannot-combine, and the page's start/expiry/web/site rules", async () => {
+  const sku = "SM-F976UDGEXAA";
+  const o = await svc().getOffers({ family: "galaxy-z-fold8-ultra", sku });
+  assert.equal(o.maxTradeInCredit, 800);
+  const ti = o.offers.find((x) => x.type === "TradeIn")!;
+  assert.deepEqual([ti.public, ti.maxCredit], [true, 800]);
+  const pub = o.offers.find((x) => x.type === "Discount" && x.value === 350)!;
+  assert.equal(pub.public, true);
+  assert.equal(pub.validUntil, "2026-11-26T11:59:59.000Z");
+  assert.ok(pub.cannotCombineWith?.length, "the no-trade-in discount lists offers it excludes");
+  const gated = o.offers.filter((x) => !x.public);
+  assert.ok(gated.length >= 5);
+  const fto = o.offers.find((x) => x.id === "SCOM-154998-MX-Shop App FTO")!;
+  assert.deepEqual(fto.gated, { campaign: ["FTOapp"] });
+  const micro = o.offers.find((x) => x.type === "Discount" && x.value === 400)!;
+  assert.equal(micro.public, false);
+  assert.ok(micro.gated?.campaign?.includes("AppReserve"));
+  // an active campaign removes the gate
+  const withCamp = await svc().getOffers({ family: "galaxy-z-fold8-ultra", sku }, { campaigns: ["HHPLAG"] });
+  assert.equal(withCamp.offers.find((x) => x.value === 200 && x.id.includes("Laggard"))?.public, true);
+  // includeGated:false keeps public offers only
+  const onlyPublic = await svc().getOffers({ family: "galaxy-z-fold8-ultra", sku }, { includeGated: false });
+  assert.ok(onlyPublic.offers.length === o.offers.length - gated.length && onlyPublic.offers.every((x) => x.public));
+  // page rules, injected into real offers
+  const tweak = (edit: (offers: any[]) => void) => svcWith([{ match: /data_type=Offer/, edit: json((j) => edit(j.Offer.offers)) }]).getOffers({ family: "galaxy-z-fold8-ultra", sku }, { siteId: 7 });
+  const r = await tweak((offers) => {
+    const by = (s: string) => offers.find((x) => x.offer_id.includes(s));
+    by("GW8 BMSM Q1").start_date = "2026-12-01T00:00:00.000Z";
+    by("Fold8 Ultra-250 No TI IR Public").disableOnWeb = true;
+    by("BMSM-30").multistores = ["us_education"];
+    by("ADDON-BUDS4").applicable_sites = [1, 2];
+    by("Google AI Pro").exclude_sites = [7];
+  });
+  const why = (id: string) => r.excluded.find((e) => e.id.includes(id))?.reason ?? "";
+  assert.match(why("GW8 BMSM Q1"), /not started/);
+  assert.match(why("Fold8 Ultra-250 No TI IR Public"), /disabled on web/);
+  assert.match(why("BMSM-30"), /not offered in the public US store/);
+  assert.match(why("ADDON-BUDS4"), /not applicable to site 7/);
+  assert.match(why("Google AI Pro"), /excluded for site 7/);
+  assert.equal(r.offers.length, o.offers.length - 5);
+});
+
+test("trade-in page: max credit, promo window, 15-day ship-back rule and $25 deduction", async () => {
+  const t = await svc().getTradeInInfo();
+  assert.deepEqual(t.promos[0], { device: "Galaxy Z Fold8 Ultra", text: "Multitask to the max. Get up to $800 instant trade-in credit or $350 without trade-in.", maxInstantCredit: 800, discountWithoutTradeIn: 350, promoWindow: "11/16/26 – 11/26/26" });
+  assert.deepEqual([t.shipBackWindowDays, t.rejectedDeviceDeduction], [15, 25]);
+  assert.ok(t.keyTerms.some((k) => /charged back/.test(k)));
+  assert.ok(t.keyTerms.some((k) => /cannot be combined/.test(k)));
+  assert.ok(t.faq.some((q) => /15 days/.test(q.answer)));
+});
+
+test("reviews follow the page's gate (stock flag, pre-order flag, disableReviews)", async () => {
+  const shown = await svc().getReviews({ family: "galaxy-a57-5g" });
+  assert.equal(shown.shownOnSamsungCom, true);
+  const mk = (edit: (pp: any) => void) => svcWith([{ match: /\/buy\/$/, edit: nextData(edit) }]).getReviews({ family: "galaxy-a57-5g" });
+  const disabled = await mk((pp) => (pp.staticData.features.disableReviews = true));
+  assert.deepEqual([disabled.shownOnSamsungCom, /disabled/.test(disabled.hiddenReason!)], [false, true]);
+  const noStatus = await mk((pp) => pp.productData.products.forEach((p: any) => delete p.stockFlag));
+  assert.match(noStatus.hiddenReason!, /no stock status/);
+  const pre = await mk((pp) => {
+    pp.staticData.features.enablePreorderReviews = false;
+    pp.productData.products.forEach((p: any) => (p.stockFlag = "P"));
+  });
+  assert.match(pre.hiddenReason!, /pre-order/);
+  assert.equal(pre.count, shown.count, "data is still returned, only flagged");
+});
+
+test("host allow-list: only www.samsung.com and the Compare JSON path", async () => {
+  const { SamsungUsApi } = await import("../src/api/client.ts");
+  const api = new SamsungUsApi({ fetch: fakeFetch });
+  await assert.rejects(api.text("https://asset.ecom.samsung.com/other/thing.json"), /allowed/);
+  await assert.rejects(api.text("https://example.com/x"), /allowed/);
+  assert.ok((await api.getCompareFeatures("smartphones")).devices.length >= 4);
+});
