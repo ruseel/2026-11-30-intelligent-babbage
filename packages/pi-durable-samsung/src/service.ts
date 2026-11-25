@@ -20,6 +20,8 @@ export type SamsungServiceOptions = SamsungApiOptions & {
   pageTtlMs?: number;
   /** TTL for the big non-API documents (Compare JSON, landing pages, trade-in page). Default 1 h. */
   docTtlMs?: number;
+  /** Reuse another service's family catalog (the sitemap list is the same for every task, so sharing it is not a cache-scope leak). */
+  catalog?: Catalog;
 };
 
 export type OfferOptions = {
@@ -43,7 +45,7 @@ export class SamsungService {
 
   constructor(options: SamsungServiceOptions = {}) {
     this.api = options.api ?? new SamsungUsApi(options);
-    this.catalog = new Catalog(this.api);
+    this.catalog = options.catalog ?? new Catalog(this.api);
     this.#now = options.now ?? (() => new Date());
     this.#pageTtl = options.pageTtlMs ?? 10 * 60_000;
     this.#docTtl = options.docTtlMs ?? 60 * 60_000;
@@ -58,6 +60,16 @@ export class SamsungService {
     return value;
   }
 
+  /** When the cached document was really fetched. A cache hit must report this, not the time of the call. */
+  #docFetchedAt(key: string): string {
+    return new Date(this.#docs.get(key)?.at ?? this.#now().getTime()).toISOString();
+  }
+
+  /** When the cached buy page was really fetched (see #docFetchedAt). */
+  #pageFetchedAt(ref: ProductRef): string {
+    return new Date(this.#pages.get(`${ref.category ?? "smartphones"}/${ref.family}`)?.at ?? this.#now().getTime()).toISOString();
+  }
+
   /**
    * Sitemap slug match, then the top hits' buy pages add the sibling families they serve (S26 page -> S26+ and S26 FE), because the
    * sitemap lists only some of them. Page fetches are cached and are needed for the follow-up call anyway.
@@ -65,15 +77,13 @@ export class SamsungService {
   async search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<FamilyHit[]> {
     const first = await this.catalog.search(query, { ...opts, limit: 20 });
     const extra: { family: string; category: string; name: string }[] = [];
-    for (const hit of first.slice(0, 3)) {
-      try {
-        const pp = await this.#page({ family: hit.family, category: hit.category }, opts.signal);
-        for (const x of pp.productData.products) {
-          const slug = slugOf(x);
-          if (slug && !extra.some((e) => e.family === slug)) extra.push({ family: slug, category: hit.category, name: x.familyMktName ?? slug });
-        }
-      } catch {
-        // a hit whose page cannot be read still stays in the list
+    // The top hits' pages are independent: fetch them together (the shared limiter still caps the request rate).
+    const pages = await Promise.all(first.slice(0, 3).map((hit) => this.#page({ family: hit.family, category: hit.category }, opts.signal).then((pp) => ({ hit, pp }), () => undefined)));
+    for (const got of pages) {
+      if (!got) continue; // a hit whose page cannot be read still stays in the list
+      for (const x of got.pp.productData.products) {
+        const slug = slugOf(x);
+        if (slug && !extra.some((e) => e.family === slug)) extra.push({ family: slug, category: got.hit.category, name: x.familyMktName ?? slug });
       }
     }
     return this.catalog.search(query, { ...opts, extra });
@@ -170,7 +180,8 @@ export class SamsungService {
       outOfStockOptions: outOfStockOptions(axes, variants),
       priceSource: ecom ? "ecom-data" : "buy-page-ssr",
       url: `${ORIGIN}${first.pagePath.replace(/\/buy\/.*$/, "/buy/")}`,
-      fetchedAt: this.#now().toISOString(),
+      // live prices come from the request just made; with live:false everything is from the cached page, fetched earlier
+      fetchedAt: ecom ? this.#now().toISOString() : this.#pageFetchedAt(ref),
     };
     const siblings = new Map<string, { name: string; prices: number[]; unlocked: number[] }>();
     for (const { p, v } of all) {
@@ -213,7 +224,7 @@ export class SamsungService {
     const pp = await this.#page(ref, opts.signal);
     const p = this.#sku(pp, ref);
     const all = this.#footnotes(pp, p.modelCode);
-    const out: FootnoteSheet = { sku: p.modelCode, footnotes: matchBy(all, opts.query, (f) => f.text), total: all.length, url: `${ORIGIN}${p.pagePath}`, fetchedAt: this.#now().toISOString() };
+    const out: FootnoteSheet = { sku: p.modelCode, footnotes: matchBy(all, opts.query, (f) => f.text), total: all.length, url: `${ORIGIN}${p.pagePath}`, fetchedAt: this.#pageFetchedAt(ref) };
     const wr = waterResistanceFromFootnotes(all);
     if (wr) out.waterResistance = wr;
     return out;
@@ -254,9 +265,10 @@ export class SamsungService {
   async getFaq(ref: ProductRef, opts: { query?: string; signal?: AbortSignal } = {}): Promise<FaqSheet> {
     const category = ref.category ?? "smartphones";
     const url = endpoints.landingPage(category, ref.family);
-    const faq = await this.#doc(`landing:${category}/${ref.family}`, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
+    const key = `landing:${category}/${ref.family}`;
+    const faq = await this.#doc(key, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
     if (!faq.length) throw new Error(`No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
-    return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: this.#now().toISOString() };
+    return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: this.#docFetchedAt(key) };
   }
 
   /** Curated Compare-table facts for a SKU's device (IP rating, S Pen, display, storage/RAM options), from the Compare iframe JSON. */
@@ -264,11 +276,12 @@ export class SamsungService {
     const category = ref.category ?? "smartphones";
     const pp = await this.#page(ref, signal);
     const p = this.#sku(pp, ref);
-    const data = await this.#doc<CompareFeatures>(`compare:${category}`, () => this.api.getCompareFeatures(category, signal));
+    const key = `compare:${category}`;
+    const data = await this.#doc<CompareFeatures>(key, () => this.api.getCompareFeatures(category, signal));
     const dev = findCompareDevice(data, p.modelCode, ref.family);
     if (!dev) throw new Error(`No Compare-table entry for ${p.modelCode} / ${ref.family}`);
     const labels = new Map(data.features.map((f) => [f.id, f.name ?? f.id]));
-    return compareFacts(dev, labels, endpoints.compareFeatures(category), this.#now().toISOString());
+    return compareFacts(dev, labels, endpoints.compareFeatures(category), this.#docFetchedAt(key));
   }
 
   /** Trade-in program facts from /us/trade-in/: promo headlines, the 15-day ship-back rule, charge-back terms, FAQ. */
