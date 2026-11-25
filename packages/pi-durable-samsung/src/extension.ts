@@ -25,6 +25,7 @@ export const SAMSUNG_NAMESPACE = {
   description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare.",
   instructions: [
     "Products are identified by { family, category?, sku? }: family = URL slug like 'galaxy-s26-ultra', category defaults to 'smartphones'.",
+    "One buy page can serve several models (S26 / S26+ / S26 FE): each slug returns only its own SKUs, default SKU and specs; samsung_search finds every slug (also 'plus', '+', 'fe', 플러스, 에프이).",
     "Flow: samsung_search({ query }) -> samsung_get_product({ family }) (variants: color/storage/carrier, price, savings, availability) -> pick a sku ->",
     "samsung_get_specs / samsung_get_offers / samsung_get_reviews({ family, sku }). samsung_compare({ products: [...] }).",
     "The spec table (samsung_get_specs) has NO water-resistance row and no S Pen row. For those use samsung_get_device_facts (IP rating, S Pen, storage/RAM options),",
@@ -44,12 +45,13 @@ export const SAMSUNG_NAMESPACE = {
  */
 export const SAMSUNG_CODEMODE_TIPS = [
   "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.all([...])`.",
-  "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL.",
+  "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. For a family page also print product.relatedFamilies. Always include fetchedAt and the samsung.com URL.",
   "Example — unlocked 256GB price:",
   "  const p = await tools.samsung_get_product({ family: \"galaxy-s26\" });",
   "  const v = p.variants.filter((x) => x.storage === \"256GB\" && x.carrier === \"Unlocked\");",
   "  console.log({ fetchedAt: p.fetchedAt, url: p.buyUrl, variants: v.map(({ sku, color, price, listPrice, availability }) => ({ sku, color, price, listPrice, availability })) });",
   "For compare, print only the asked rows, e.g. cmp.rows.filter((r) => /Camera|Battery/.test(r.field)).",
+  "A family slug is one model: galaxy-s26, galaxy-s26-plus, galaxy-s26-fe, galaxy-s26-ultra are different products with their own SKUs and prices. Answer only for the model asked. product.relatedFamilies lists sibling models: mention them at most in one short line as labeled alternatives (name + priceFrom), never mix their price or specs into the asked model's answer.",
   "Prices, discounts, stock and options come from samsung_get_product (not device facts). samsung_get_specs has no water-resistance or S Pen rows: use samsung_get_device_facts, product.waterResistance, or samsung_get_faq. Trade-in rules: samsung_get_trade_in. Offers with public=false are gated — say \"available with…\", never as the public price. selectable=false is shown as \"Out of Stock\"; do not drop it.",
 ].join("\n");
 
@@ -78,7 +80,7 @@ export function createSamsungTools(service: SamsungService) {
     }),
     defineTool({
       name: "samsung_get_product",
-      description: "Family overview: option axes, every variant (SKU, color, storage, carrier, price, list price, savings, availability incl. 'Out of Stock', exclusive color, delivery), IP rating footnote, rating and review AI summary.",
+      description: "Family overview: option axes, every variant of THIS family (SKU, color, storage, carrier, price, list price, savings, availability incl. 'Out of Stock', exclusive color, delivery), IP rating footnote, rating and review AI summary, relatedFamilies (sibling models on the same page).",
       parameters: obj({ ...ref, live: opt(bool({ description: "Refresh price/stock from ecom-data (default true)" })) }),
       structuredOutputSchema: productSchema,
       replay: "safe",

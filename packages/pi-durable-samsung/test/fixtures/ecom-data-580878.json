@@ -1,0 +1,508 @@
+{
+ "data": [
+  {
+   "sku": "SM-S741ULGAXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "TRADE_IN",
+     "INSURANCE",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": false
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 1459,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 699.99,
+    "current_price": 499.99,
+    "currency": "USD",
+    "monthly_price": 20.83,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  },
+  {
+   "sku": "SM-S741ULGEXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "TRADE_IN",
+     "INSURANCE",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": false
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 620,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 799.99,
+    "current_price": 599.99,
+    "currency": "USD",
+    "monthly_price": 25,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  },
+  {
+   "sku": "SM-S942ULBEXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "INSURANCE",
+     "TRADE_IN",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": true
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 433,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 999.99,
+    "current_price": 849.99,
+    "currency": "USD",
+    "monthly_price": 35.42,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  },
+  {
+   "sku": "SM-S942ULBFXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "INSURANCE",
+     "TRADE_IN",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": true
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 189,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 1199.99,
+    "current_price": 1049.99,
+    "currency": "USD",
+    "monthly_price": 43.75,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  },
+  {
+   "sku": "SM-S942UZKEXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "INSURANCE",
+     "TRADE_IN",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": true
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 705,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 999.99,
+    "current_price": 849.99,
+    "currency": "USD",
+    "monthly_price": 35.42,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  },
+  {
+   "sku": "SM-S947ULBAXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "INSURANCE",
+     "TRADE_IN",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": true
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 324,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 1199.99,
+    "current_price": 949.99,
+    "currency": "USD",
+    "monthly_price": 39.58,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  },
+  {
+   "sku": "SM-S947UZKEXAA",
+   "catalog": {
+    "ecom_flag": true,
+    "ha_deliver_flag": true,
+    "online_to_offline": true,
+    "max_purchasable_limit": 150,
+    "applicable_payment_options": null,
+    "salesStatus": "PURCHASABLE",
+    "available_services": [
+     "INSURANCE",
+     "TRADE_IN",
+     "ACCESSORIES"
+    ],
+    "network_carrier": {
+     "is_mandatory_activation": false,
+     "service_sku": "",
+     "id": ""
+    },
+    "is_ngc_eligible": true
+   },
+   "inventory": {
+    "status": "Y",
+    "esd_custom_stock_message": null,
+    "edd_custom_stock_message": "Get it by Dec. 1 ",
+    "earliest_delivery_date": "2026-12-01T00:00:00",
+    "earliest_ship_date": null,
+    "delivery_methods": null,
+    "max_quantity_allowed": 346,
+    "white_glove_enabled": null,
+    "delivery_service_skus": {}
+   },
+   "pricing": {
+    "msrp_price": 1399.99,
+    "current_price": 1149.99,
+    "currency": "USD",
+    "monthly_price": 47.92,
+    "installment_term": "24 MONTHLY",
+    "eppDiscountPercent": null,
+    "eppDiscountValue": null,
+    "irValue": 0,
+    "apply_on_msrp": null
+   },
+   "paymentOptions": [
+    {
+     "gateway": null,
+     "name": "us-adyenApplePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenApplePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    },
+    {
+     "gateway": null,
+     "name": "us-adyenGooglePayPaymentMode",
+     "steps": null,
+     "saved_options": null,
+     "payment_option_types": [
+      "us-adyenGooglePayPaymentMode"
+     ],
+     "payment_type": "EXPRESS",
+     "method_details": null,
+     "finance_plans": null,
+     "credit_applications": null
+    }
+   ]
+  }
+ ]
+}

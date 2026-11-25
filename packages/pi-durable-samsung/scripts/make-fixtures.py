@@ -128,9 +128,33 @@ rv = load("samples/bv-reviews_SM-L715UZKAXAA.json"); rv["reviews"] = rv["reviews
 open(os.path.join(OUT, "im-sitemap.xml"), "w").write(
     '<?xml version="1.0"?><urlset>' + "".join(f"<url><loc>https://www.samsung.com/us/smartphones/{u}</loc></url>" for u in [
         "galaxy-s26-ultra/offers/", "galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa/", "galaxy-z-flip8/offers/",
-        "galaxy-a37-5g/", "all-smartphones/"]) + "</urlset>")
+        "galaxy-a37-5g/", "galaxy-s26/buy/", "galaxy-s26-fe/buy/", "all-smartphones/"]) + "</urlset>")
 open(os.path.join(OUT, "sitemap.xml"), "w").write(
     '<sitemapindex><sitemap><loc>https://www.samsung.com/us/b2c-sitemap.xml</loc></sitemap></sitemapindex>')
 open(os.path.join(OUT, "b2c-sitemap.xml"), "w").write(
     '<sitemapindex><sitemap><loc>https://www.samsung.com/us/im-sitemap.xml</loc></sitemap></sitemapindex>')
 for f in sorted(os.listdir(OUT)): print(f, os.path.getsize(os.path.join(OUT, f)))
+
+# --- S26 group (groupId 580878): one buy page serves S26, S26+ and S26 FE whatever slug is asked (captured 2026-11-25) ---
+G = "research/live-s26-group/"
+S26G = ["SM-S942ULBEXAA", "SM-S942UZKEXAA", "SM-S942ULBFXAA", "SM-S947ULBAXAA", "SM-S947UZKEXAA", "SM-S741ULGAXAA", "SM-S741ULGEXAA"]
+pp = json.load(open(G + "s26-group-pageProps.json"))
+pd = pp["productData"]
+pd["products"] = [p for p in pd["products"] if p["modelCode"] in S26G]
+for p in pd["products"]:
+    p["paymentOptions"] = p["paymentOptions"][:1]; p["gallery"] = p["gallery"][:1]
+pd.pop("paymentsInfo", None)
+pp["staticData"] = {"currency": pp["staticData"].get("currency")}
+for k in ("ssrFeatureBenefits", "multiStoreInfo", "productInfo"): pp.pop(k, None)
+r = pp.get("initialReviewsData")
+if r:
+    for k in ("reviewsData", "photosData"):
+        r[k]["reviews"] = r[k]["reviews"][:2]
+        for rv in r[k]["reviews"]: rv["photos"] = rv["photos"][:1]
+nd = {"props": {"pageProps": pp}}
+open(os.path.join(OUT, "buy-galaxy-s26.html"), "w").write('<!DOCTYPE html><html><head><title>fixture</title></head><body><div id="__next"></div><script id="__NEXT_DATA__" type="application/json">' + json.dumps(nd) + "</script></body></html>")
+d = json.load(open(G + "ecom-data.json")); d["data"] = [x for x in d["data"] if x["sku"] in S26G]
+for x in d["data"]: x["paymentOptions"] = x["paymentOptions"][:2]
+dump("ecom-data-580878.json", d)
+sp = json.load(open(G + "specs-SM-S942ULBEXAA.json"))
+dump("specs-580878.json", [x for x in sp if x["modelCode"] in S26G])

@@ -65,6 +65,8 @@ export type ProductOverview = {
   /** Option axes with their values, e.g. { Storage: ["256GB","512GB","1TB"], Color: [...], Carrier: [...] }. */
   options: Record<string, string[]>;
   variants: Variant[];
+  /** Other models served by the same buy page (e.g. S26+ / S26 FE next to S26). Not in `variants`; mention only as labeled alternatives. */
+  relatedFamilies?: { family: string; name: string; priceFrom?: number }[];
   priceRange?: { min: number; max: number; currency: string };
   /** Colors that are Samsung.com-exclusive for this family (also flagged per variant). */
   exclusiveColors: string[];

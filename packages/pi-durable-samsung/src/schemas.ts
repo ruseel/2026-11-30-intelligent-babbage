@@ -45,6 +45,7 @@ export const productSchema = obj({
   schemaId: opt(str()),
   options: map(arr(str()), { description: "Option axis -> values, e.g. Storage -> [256GB, 512GB]" }),
   variants: arr(variantSchema),
+  relatedFamilies: opt(arr(obj({ family: str(), name: str(), priceFrom: opt(num({ description: "lowest unlocked price, USD" })) }), { description: "Other models on the same page: different products, never mix with this family" })),
   priceRange: opt(obj({ min: num(), max: num(), currency: str() })),
   exclusiveColors: arr(str({ description: "Samsung.com-exclusive colors" })),
   outOfStockOptions: arr(str({ description: "Option values with no selectable variant (shown as Out of Stock on samsung.com)" })),

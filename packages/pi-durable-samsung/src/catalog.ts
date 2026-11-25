@@ -8,6 +8,14 @@ const SKIP = /\/business\/|\/support\/|top_sitemap|sustainability/;
 /** Path segments that are listings, not product families. */
 const NOT_FAMILY = /^(all-|compare|offers|certified|dual-sim|galaxy-a$|galaxy-s$|galaxy-z$|unlocked|5g-phones)/;
 
+/** Query words that name a model but are not slug words in the same spelling: "+" is "plus"; common Korean model words map to slug words. */
+const KO: Record<string, string> = { 플러스: "plus", 울트라: "ultra", 에프이: "fe", 폴드: "fold", 플립: "flip", 엣지: "edge", 탭: "tab", 워치: "watch", 버즈: "buds", 노트: "note", 에스: "s" };
+export function queryTokens(query: string): string[] {
+  let q = query.toLowerCase().replace(/\+/g, " plus ");
+  for (const [ko, en] of Object.entries(KO)) q = q.replaceAll(ko, ` ${en} `);
+  return q.split(/[^a-z0-9]+/).filter((t) => t && !STOP.has(t));
+}
+
 export class Catalog {
   #families: { at: number; list: { family: string; category: string }[] } | undefined;
   readonly api: SamsungUsApi;
@@ -45,21 +53,29 @@ export class Catalog {
     return list;
   }
 
-  /** Keyword match over family slugs (no semantic search: Samsung's own search API is bot-protected). */
-  async search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<FamilyHit[]> {
-    const tokens = query.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !STOP.has(t));
+  /**
+   * Keyword match over family slugs (no semantic search: Samsung's own search API is bot-protected). `extra` adds families the
+   * sitemap lacks (e.g. galaxy-s26-plus, which only exists as a SKU path on the shared S26 buy page).
+   */
+  async search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal; extra?: { family: string; category: string; name?: string }[] } = {}): Promise<FamilyHit[]> {
+    const tokens = queryTokens(query);
     if (!tokens.length) return [];
     const need = Math.max(1, Math.ceil(tokens.length / 2));
+    const numeric = tokens.filter((t) => /[a-z]\d/.test(t)); // model codes like s26, fold8 (not a bare "8")
     const hits: FamilyHit[] = [];
-    for (const { family, category } of await this.families(opts.signal)) {
+    const seen = new Set<string>();
+    const known = [...(await this.families(opts.signal)), ...(opts.extra ?? [])];
+    for (const { family, category, name } of known as { family: string; category: string; name?: string }[]) {
       if (opts.category && category !== opts.category) continue;
+      if (seen.has(`${category}/${family}`)) continue;
+      seen.add(`${category}/${family}`);
       const words = new Set(family.split("-"));
       const matched = tokens.filter((t) => words.has(t)).length;
-      if (matched < need) continue;
+      if (matched < need || !numeric.every((t) => words.has(t))) continue; // model numbers (s26, fold8) must match
       hits.push({
         family,
         category,
-        name: family.split("-").map((w) => (/\d/.test(w) || w.length <= 2 ? w.toUpperCase() : w[0]!.toUpperCase() + w.slice(1))).join(" "),
+        name: name ?? family.split("-").map((w) => (/\d/.test(w) || w.length <= 2 ? w.toUpperCase() : w[0]!.toUpperCase() + w.slice(1))).join(" "),
         buyUrl: endpoints.buyPage(category, family),
         score: matched * 10 - Math.min(9, words.size - matched),
       });

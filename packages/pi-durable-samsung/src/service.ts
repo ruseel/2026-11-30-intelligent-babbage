@@ -5,7 +5,7 @@
  *   spec table ← bridge-data Specs ; key features / in-box / FAQ ← FeatureBenefits ; offers & trade-in ← Offer,ExchangeDevices ;
  *   rating / reviews ← initialReviewsData (SSR) then bv/* for more pages.
  */
-import { SamsungUsApi, type SamsungApiOptions } from "./api/client.ts";
+import { SamsungApiError, SamsungUsApi, type SamsungApiOptions } from "./api/client.ts";
 import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { BuyPageProps, CompareFeatures, EcomSku, NextData, Offer, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
@@ -58,8 +58,25 @@ export class SamsungService {
     return value;
   }
 
-  search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<FamilyHit[]> {
-    return this.catalog.search(query, opts);
+  /**
+   * Sitemap slug match, then the top hits' buy pages add the sibling families they serve (S26 page -> S26+ and S26 FE), because the
+   * sitemap lists only some of them. Page fetches are cached and are needed for the follow-up call anyway.
+   */
+  async search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<FamilyHit[]> {
+    const first = await this.catalog.search(query, { ...opts, limit: 20 });
+    const extra: { family: string; category: string; name: string }[] = [];
+    for (const hit of first.slice(0, 3)) {
+      try {
+        const pp = await this.#page({ family: hit.family, category: hit.category }, opts.signal);
+        for (const x of pp.productData.products) {
+          const slug = slugOf(x);
+          if (slug && !extra.some((e) => e.family === slug)) extra.push({ family: slug, category: hit.category, name: x.familyMktName ?? slug });
+        }
+      } catch {
+        // a hit whose page cannot be read still stays in the list
+      }
+    }
+    return this.catalog.search(query, { ...opts, extra });
   }
 
   async #page(ref: ProductRef, signal?: AbortSignal): Promise<BuyPageProps> {
@@ -67,19 +84,57 @@ export class SamsungService {
     const key = `${category}/${ref.family}`;
     const hit = this.#pages.get(key);
     if (hit && this.#now().getTime() - hit.at < this.#pageTtl) return hit.data.props.pageProps;
-    const data = await this.api.getBuyPage(category, ref.family, signal);
+    let data: NextData;
+    try {
+      data = await this.api.getBuyPage(category, ref.family, signal);
+    } catch (e) {
+      if (!(e instanceof SamsungApiError) || e.status !== 404) throw e;
+      const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 5, ...(signal ? { signal } : {}) }).catch(() => []);
+      throw new Error(`Unknown family '${ref.family}' in ${category}.${hits.length ? ` Did you mean: ${hits.map((h) => h.family).join(", ")}?` : " Use samsung_search to find the slug."}`);
+    }
     this.#pages.set(key, { at: this.#now().getTime(), data });
     return data.props.pageProps;
   }
 
-  #sku(pp: BuyPageProps, sku?: string): SsrProduct {
-    const products = pp.productData.products;
-    if (sku) {
-      const p = products.find((x) => x.modelCode.toUpperCase() === sku.toUpperCase());
-      if (!p) throw new Error(`SKU ${sku} is not in ${pp.family}. Known: ${products.map((x) => x.modelCode).join(", ")}`);
-      return p;
+  /**
+   * One buy page serves a whole product group (S26, S26+ and S26 FE share groupId 580878 and the same __NEXT_DATA__ whatever slug
+   * you ask for). Each SKU's own `pagePath` carries its real family slug, so the requested family is that subset of the page.
+   */
+  #family(pp: BuyPageProps, family: string): SsrProduct[] {
+    const all = pp.productData.products;
+    const mine = all.filter((x) => slugOf(x) === family);
+    if (mine.length) return mine;
+    const slugs = [...new Set(all.map(slugOf).filter((x): x is string => !!x))];
+    if (slugs.length <= 1) return all; // one family on the page: the slug is an alias of it
+    throw new Error(`'${family}' is not a family on this page. Families here: ${slugs.join(", ")}`);
+  }
+
+  /** The family's own default SKU: the page default if it belongs to the family, else the cheapest-storage unlocked SKU. */
+  #defaultSku(pp: BuyPageProps, mine: SsrProduct[]): SsrProduct {
+    const page = mine.find((x) => x.modelCode === pp.productData.defaultModelCode);
+    if (page) return page;
+    const unlocked = (x: SsrProduct) => /-unlocked-/.test(x.pagePath);
+    const gb = (x: SsrProduct) => {
+      const m = /^(\d+)\s*(GB|TB)/i.exec(x.attributes?.Storage ?? "");
+      return m ? Number(m[1]) * (m[2]!.toUpperCase() === "TB" ? 1024 : 1) : Infinity;
+    };
+    return [...mine].sort((a, b) => Number(unlocked(b)) - Number(unlocked(a)) || gb(a) - gb(b))[0]!;
+  }
+
+  #sku(pp: BuyPageProps, ref: ProductRef): SsrProduct {
+    const mine = this.#family(pp, ref.family);
+    if (ref.sku) {
+      const sku = ref.sku.toUpperCase();
+      const p = mine.find((x) => x.modelCode.toUpperCase() === sku);
+      if (p) return p;
+      const other = pp.productData.products.find((x) => x.modelCode.toUpperCase() === sku);
+      throw new Error(
+        other
+          ? `SKU ${ref.sku} belongs to ${slugOf(other)}, not ${ref.family}`
+          : `SKU ${ref.sku} is not in ${ref.family}. Known: ${mine.map((x) => x.modelCode).join(", ")}`,
+      );
     }
-    return products.find((x) => x.modelCode === pp.productData.defaultModelCode) ?? products[0]!;
+    return this.#defaultSku(pp, mine);
   }
 
   async getProduct(ref: ProductRef, opts: { live?: boolean; signal?: AbortSignal } = {}): Promise<ProductOverview> {
@@ -92,25 +147,45 @@ export class SamsungService {
     }
     const exclusive = new Set(pp.staticData?.relation?.applicableSKUsExclusiveColor ?? []);
     const now = this.#now().getTime();
-    const variants = pd.products.map((p) => toVariant(p, ecom?.get(p.modelCode), { exclusive, now }));
+    const mine = this.#family(pp, ref.family);
+    const mineSkus = new Set(mine.map((x) => x.modelCode));
+    const all = pd.products.map((p) => ({ p, v: toVariant(p, ecom?.get(p.modelCode), { exclusive, now }) }));
+    const variants = all.filter((x) => mineSkus.has(x.p.modelCode)).map((x) => x.v);
     const prices = variants.map((v) => v.price).filter((n): n is number => typeof n === "number");
-    const first = this.#sku(pp);
-    const selected = this.#sku(pp, ref.sku);
-    const stats = pp.initialReviewsData?.statistics;
+    const first = this.#defaultSku(pp, mine);
+    const selected = this.#sku(pp, ref);
+    const axes = optionAxes(pd.relation[0]?.options ?? [], mine);
+    // The page's SSR reviews belong to its default SKU; use them only when that SKU is in the requested family.
+    const ssrStats = pp.initialReviewsData?.statistics;
+    const stats = ssrStats && mineSkus.has(ssrStats.productId ?? pd.defaultModelCode) ? ssrStats : undefined;
     const out: ProductOverview = {
-      family: pp.family,
+      family: ref.family,
       category: ref.category ?? "smartphones",
       name: first.familyMktName ?? pd.bizProductFamily ?? pp.family,
       groupId: pp.groupId,
-      defaultSku: pd.defaultModelCode,
-      options: optionAxes(pd.relation[0]?.options ?? []),
+      defaultSku: first.modelCode,
+      options: axes,
       variants,
       exclusiveColors: [...new Set(variants.filter((v) => v.samsungComExclusive && v.color).map((v) => v.color!))],
-      outOfStockOptions: outOfStockOptions(optionAxes(pd.relation[0]?.options ?? []), variants),
+      outOfStockOptions: outOfStockOptions(axes, variants),
       priceSource: ecom ? "ecom-data" : "buy-page-ssr",
-      url: `${ORIGIN}${pp.buySpaUrl}`,
+      url: `${ORIGIN}${first.pagePath.replace(/\/buy\/.*$/, "/buy/")}`,
       fetchedAt: this.#now().toISOString(),
     };
+    const siblings = new Map<string, { name: string; prices: number[]; unlocked: number[] }>();
+    for (const { p, v } of all) {
+      const slug = slugOf(p);
+      if (!slug || slug === ref.family) continue;
+      const e = siblings.get(slug) ?? { name: p.familyMktName ?? slug, prices: [], unlocked: [] };
+      if (v.price !== undefined) (e.prices.push(v.price), /-unlocked-/.test(p.pagePath) && e.unlocked.push(v.price));
+      siblings.set(slug, e);
+    }
+    if (siblings.size) {
+      out.relatedFamilies = [...siblings].map(([family, e]) => {
+        const pool = e.unlocked.length ? e.unlocked : e.prices;
+        return { family, name: e.name, ...(pool.length ? { priceFrom: Math.min(...pool) } : {}) };
+      });
+    }
     if (first.schemaId) out.schemaId = first.schemaId;
     if (prices.length) out.priceRange = { min: Math.min(...prices), max: Math.max(...prices), currency: "USD" };
     const wr = waterResistanceFromFootnotes(this.#footnotes(pp, selected.modelCode));
@@ -120,10 +195,10 @@ export class SamsungService {
       out.rating = { average: stats.averageRating, count: stats.totalReviewCount };
       if (stats.recommendationPercentage !== undefined) out.rating.recommendPercent = stats.recommendationPercentage;
       if (stats.aiSummary?.summary) out.reviewAiSummary = stats.aiSummary.summary;
-    } else if (first.reviews) {
+    } else if (first.reviews && Number(first.reviews.reviewCount) > 0) {
       out.rating = { average: Number(first.reviews.starRating), count: Number(first.reviews.reviewCount) };
     }
-    if (pp.initialReviewsData?.keywordsData) out.reviewKeywords = pp.initialReviewsData.keywordsData;
+    if (stats && pp.initialReviewsData?.keywordsData) out.reviewKeywords = pp.initialReviewsData.keywordsData;
     if (first.keySummary?.length) out.keySummary = first.keySummary.map((k) => k.desc);
     return out;
   }
@@ -136,7 +211,7 @@ export class SamsungService {
   /** The legal footnotes the buy page prints for this SKU (IP rating, battery, screen-size, offer terms…), optionally filtered by keywords. */
   async getFootnotes(ref: ProductRef, opts: { query?: string; signal?: AbortSignal } = {}): Promise<FootnoteSheet> {
     const pp = await this.#page(ref, opts.signal);
-    const p = this.#sku(pp, ref.sku);
+    const p = this.#sku(pp, ref);
     const all = this.#footnotes(pp, p.modelCode);
     const out: FootnoteSheet = { sku: p.modelCode, footnotes: matchBy(all, opts.query, (f) => f.text), total: all.length, url: `${ORIGIN}${p.pagePath}`, fetchedAt: this.#now().toISOString() };
     const wr = waterResistanceFromFootnotes(all);
@@ -146,7 +221,7 @@ export class SamsungService {
 
   async getSpecs(ref: ProductRef, signal?: AbortSignal): Promise<SpecSheet> {
     const pp = await this.#page(ref, signal);
-    const p = this.#sku(pp, ref.sku);
+    const p = this.#sku(pp, ref);
     const all = await this.api.getSpecs(pp.groupId, p.modelCode, signal);
     // The Specs response covers every region's SKUs of the family (Fold8: 75 vs 31 on the US page). Use the SKU, never a fallback.
     const known = new Set(pp.productData.products.map((x) => x.modelCode));
@@ -188,7 +263,7 @@ export class SamsungService {
   async getDeviceFacts(ref: ProductRef, signal?: AbortSignal): Promise<DeviceFacts> {
     const category = ref.category ?? "smartphones";
     const pp = await this.#page(ref, signal);
-    const p = this.#sku(pp, ref.sku);
+    const p = this.#sku(pp, ref);
     const data = await this.#doc<CompareFeatures>(`compare:${category}`, () => this.api.getCompareFeatures(category, signal));
     const dev = findCompareDevice(data, p.modelCode, ref.family);
     if (!dev) throw new Error(`No Compare-table entry for ${p.modelCode} / ${ref.family}`);
@@ -203,7 +278,7 @@ export class SamsungService {
 
   async getFeatures(ref: ProductRef, signal?: AbortSignal): Promise<FeatureSheet> {
     const pp = await this.#page(ref, signal);
-    const p = this.#sku(pp, ref.sku);
+    const p = this.#sku(pp, ref);
     const res = await this.api.getFeatureBenefits(pp.groupId, p.modelCode, signal);
     const it = res.data?.buyingConfiguratorList?.items?.[0];
     const out: FeatureSheet = {
@@ -223,7 +298,7 @@ export class SamsungService {
    */
   async getOffers(ref: ProductRef, opts: OfferOptions = {}): Promise<OfferSummary> {
     const pp = await this.#page(ref, opts.signal);
-    const p = this.#sku(pp, ref.sku);
+    const p = this.#sku(pp, ref);
     const res = await this.api.getOffers(pp.groupId, opts.signal);
     const ids = new Set(res.Offer.skuOfferIdMapping[p.modelCode] ?? []);
     const now = this.#now().getTime();
@@ -275,9 +350,11 @@ export class SamsungService {
 
   async getReviews(ref: ProductRef, opts: { page?: number; limit?: number; signal?: AbortSignal } = {}): Promise<ReviewSummary> {
     const pp = await this.#page(ref, opts.signal);
-    const p = this.#sku(pp, ref.sku);
+    const p = this.#sku(pp, ref);
     const page = opts.page ?? 1;
-    const ssr = pp.initialReviewsData;
+    // SSR reviews/statistics are for the page's default SKU only: reuse them just when that is the SKU asked about.
+    const ssrAll = pp.initialReviewsData;
+    const ssr = ssrAll && (ssrAll.statistics?.productId ?? pp.productData.defaultModelCode) === p.modelCode ? ssrAll : undefined;
     const stats = ssr?.statistics ?? (await this.api.getReviewStatistics(p.modelCode, opts.signal));
     const list = page === 1 && ssr ? ssr.reviewsData : await this.api.getReviews(stats.productId ?? p.modelCode, { page, limit: opts.limit ?? 8 }, opts.signal);
     const out: ReviewSummary = {
@@ -459,10 +536,19 @@ function matchBy<T>(items: T[], query: string | undefined, text: (t: T) => strin
     .map((x) => x.it);
 }
 
-function optionAxes(options: RelationOption[]): Record<string, string[]> {
+/**
+ * Option axes of the relation tree. On a shared page the tree starts with a Device axis (S26 / S26+ / S26 FE): keep only the
+ * subtree of the requested family's device and drop the Device axis. Values with no SKU stay (samsung.com shows them as Out of Stock).
+ */
+function optionAxes(options: RelationOption[], mine: SsrProduct[]): Record<string, string[]> {
+  const devices = new Set(mine.map((p) => p.attributes?.Device?.trim()).filter(Boolean));
   const axes: Record<string, string[]> = {};
   const walk = (opts: RelationOption[]) => {
     for (const o of opts) {
+      if (o.option === "Device") {
+        if (devices.has(o.item.trim()) && o.options) walk(o.options);
+        continue;
+      }
       const list = (axes[o.option] ??= []);
       if (!list.includes(o.item)) list.push(o.item);
       if (o.options) walk(o.options);
@@ -471,5 +557,8 @@ function optionAxes(options: RelationOption[]): Record<string, string[]> {
   walk(options);
   return axes;
 }
+
+/** The family slug a SKU's own buy URL carries: /us/<category>/<family>/buy/... */
+const slugOf = (p: SsrProduct): string | undefined => p.pagePath?.split("/")[3];
 
 export { stripHtml };

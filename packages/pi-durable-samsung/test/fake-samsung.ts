@@ -15,6 +15,8 @@ export const fakeFetch = (async (input: string | URL | Request) => {
     if (p === "/us/b2c-sitemap.xml") return "b2c-sitemap.xml";
     if (p === "/us/im-sitemap.xml") return "im-sitemap.xml";
     if (p === "/us/smartphones/galaxy-s26-ultra/buy/") return "buy-galaxy-s26-ultra.html";
+    // one page serves the S26 / S26+ / S26 FE group whatever slug is asked (observed live); the sitemap lists only galaxy-s26 and galaxy-s26-fe
+    if (/^\/us\/smartphones\/galaxy-s26(-fe|-plus)?\/buy\/$/.test(p)) return "buy-galaxy-s26.html";
     if (p === "/us/smartphones/galaxy-z-flip8/buy/") return "buy-galaxy-z-flip8.html";
     if (p === "/us/smartphones/galaxy-z-fold8-ultra/buy/") return "buy-galaxy-z-fold8-ultra.html";
     if (p === "/us/smartphones/galaxy-a57-5g/buy/") return "buy-galaxy-a57-5g.html";
