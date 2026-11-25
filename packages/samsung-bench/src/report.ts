@@ -1,6 +1,7 @@
 /** Aggregates graded runs into results/results.json and results/report.md (leaderboard + per-task detail). */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { repeatStats, type RepeatStats } from "./stats.ts";
 import type { Task, TaskResult } from "./types.ts";
 
 export type RunSummary = {
@@ -24,12 +25,23 @@ export type RunSummary = {
   timeouts: number;
   medianLatencyMs: number;
   byCategory: Record<string, { tasks: number; passed: number; meanScore: number }>;
+  /** Times each task was asked; `tasks`/`passed` above pool every task-run (identical to before when this is 1). */
+  repeats?: number;
+  /** Spread over repeats; only when repeats > 1. */
+  stats?: RepeatStats;
+  /** Tokens and cost summed over the transcripts' usage. */
+  usage?: { inputTokens: number; outputTokens: number; costUsd: number };
+  /** From meta.json: how the run was made, so two runs can be checked for like-for-like. */
+  wallMs?: number;
+  cacheScope?: string;
+  concurrency?: number;
+  maxTurns?: number;
   results: TaskResult[];
 };
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
-export function summarize(runId: string, adapter: string, judgeName: string, results: TaskResult[]): RunSummary {
+export function summarize(runId: string, adapter: string, judgeName: string, results: TaskResult[], extra: Partial<Pick<RunSummary, "usage" | "wallMs" | "cacheScope" | "concurrency" | "maxTurns">> = {}): RunSummary {
   const det = results.map((r) => r.deterministic.score).filter((x): x is number => x !== null);
   const jud = results.map((r) => r.judge.score).filter((x): x is number => typeof x === "number");
   const facts = results.flatMap((r) => r.deterministic.facts);
@@ -47,7 +59,10 @@ export function summarize(runId: string, adapter: string, judgeName: string, res
     factsPassed: facts.filter((f) => f.status === "pass").length, factsGraded: facts.filter((f) => f.status === "pass" || f.status === "fail").length,
     skippedUnverified: facts.filter((f) => f.status === "skipped_unverified").length, skippedStale: facts.filter((f) => f.status === "skipped_stale").length,
     errors: results.filter((r) => r.status === "error").length, timeouts: results.filter((r) => r.status === "timeout").length,
-    medianLatencyMs: lat.length ? lat[Math.floor(lat.length / 2)]! : 0, byCategory, results,
+    medianLatencyMs: lat.length ? lat[Math.floor(lat.length / 2)]! : 0, byCategory,
+    ...(results.some((r) => (r.repeat ?? 1) > 1) ? { repeats: Math.max(...results.map((r) => r.repeat ?? 1)), stats: repeatStats(results) } : {}),
+    ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)),
+    results,
   };
 }
 
@@ -63,17 +78,32 @@ export function writeReports(runsDir: string, resultsDir: string, tasks: Task[])
   }
   mkdirSync(resultsDir, { recursive: true });
   const taskById = new Map(tasks.map((t) => [t.id, t]));
-  writeFileSync(join(resultsDir, "results.json"), JSON.stringify({ generatedAt: new Date().toISOString(), runs: runs.map(({ results, ...s }) => ({ ...s, results: results.map((r) => ({ taskId: r.taskId, pass: r.pass, score: r.score, deterministic: r.deterministic.score, judge: r.judge.score ?? null, status: r.status, failReasons: r.failReasons })) })) }, null, 2));
+  writeFileSync(join(resultsDir, "results.json"), JSON.stringify({ generatedAt: new Date().toISOString(), runs: runs.map(({ results, ...s }) => ({ ...s, results: results.map((r) => ({ taskId: r.taskId, ...(r.repeat ? { repeat: r.repeat } : {}), pass: r.pass, score: r.score, deterministic: r.deterministic.score, judge: r.judge.score ?? null, status: r.status, failReasons: r.failReasons })) })) }, null, 2));
 
   const L: string[] = [];
   L.push(`# samsung-bench results`, "", `Generated ${new Date().toISOString()} (UTC). ${tasks.length} tasks. Per-run detail: \`results/<runId>.md\`; raw grades: \`runs/<runId>/grades.json\`.`, "");
-  L.push(`| run | suite | adapter | judge | pass | mean score | deterministic | judge score | facts | stale skipped | errors/timeouts | median latency |`, `|---|---|---|---|---|---|---|---|---|---|---|---|`);
+  L.push(`| run | suite | adapter | judge | pass | mean score | deterministic | judge score | facts | stale skipped | errors/timeouts | median latency | repeats | cache | wall | tokens in/out |`, `|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|`);
   for (const r of [...runs].sort((a, b) => b.meanScore - a.meanScore)) {
-    L.push(`| ${r.runId} | ${r.suite ?? "us"} | \`${r.adapter}\` | ${r.judge} | ${r.passed}/${r.tasks} | ${pct(r.meanScore)} | ${pct(r.meanDeterministic)} | ${pct(r.meanJudge)} | ${r.factsPassed}/${r.factsGraded} | ${r.skippedStale} | ${r.errors}/${r.timeouts} | ${r.medianLatencyMs} ms |`);
+    L.push(`| ${r.runId} | ${r.suite ?? "us"} | \`${r.adapter}\` | ${r.judge} | ${r.passed}/${r.tasks} | ${pct(r.meanScore)} | ${pct(r.meanDeterministic)} | ${pct(r.meanJudge)} | ${r.factsPassed}/${r.factsGraded} | ${r.skippedStale} | ${r.errors}/${r.timeouts} | ${r.medianLatencyMs} ms | ${r.repeats ?? 1} | ${r.cacheScope ?? "-"} | ${r.wallMs ? `${(r.wallMs / 1000).toFixed(0)} s` : "-"} | ${r.usage ? `${r.usage.inputTokens}/${r.usage.outputTokens}` : "-"} |`);
+  }
+  const rep = runs.filter((r) => r.stats);
+  if (rep.length) {
+    L.push("", "## Repeat statistics (runs with N > 1 repeats)", "", "Per-repeat numbers are the suite scored once per pass; the 95% interval is a t-interval over those passes. The pooled pass rate treats every task-run as a trial (Wilson 95%).", "");
+    L.push(`| run | repeats | passed per repeat (mean ± sd) | 95% interval | mean score (mean ± sd) | 95% interval | pooled pass rate | tasks always pass / always fail / flaky |`, `|---|---|---|---|---|---|---|---|`);
+    for (const r of rep) {
+      const st = r.stats!;
+      const pp = st.passedPerRepeat, sp = st.scorePerRepeat;
+      L.push(`| ${r.runId} | ${st.repeats} | ${pp ? `${pp.mean.toFixed(2)} ± ${pp.sd.toFixed(2)}` : "-"} | ${pp ? `${pp.low.toFixed(1)}–${pp.high.toFixed(1)}` : "-"} | ${sp ? `${pct(sp.mean)} ± ${(sp.sd * 100).toFixed(1)}` : "-"} | ${sp ? `${pct(sp.low)}–${pct(sp.high)}` : "-"} | ${st.pooled.passed}/${st.pooled.runs} (${pct(st.pooled.rate)}; ${pct(st.pooled.low)}–${pct(st.pooled.high)}) | ${st.stable.alwaysPass} / ${st.stable.alwaysFail} / ${st.stable.flaky} |`);
+    }
   }
   L.push("", "## Per-task scores", "", `| task | category | ${runs.map((r) => r.runId).join(" | ")} |`, `|---|---|${runs.map(() => "---").join("|")}|`);
   for (const t of tasks) {
-    const cells = runs.map((r) => { const x = r.results.find((y) => y.taskId === t.id); return x ? `${x.pass ? "✅" : "❌"} ${(x.score * 100).toFixed(0)}` : "-"; });
+    const cells = runs.map((r) => {
+      const xs = r.results.filter((y) => y.taskId === t.id);
+      if (!xs.length) return "-";
+      if (xs.length === 1) return `${xs[0]!.pass ? "✅" : "❌"} ${(xs[0]!.score * 100).toFixed(0)}`;
+      return `${xs.filter((x) => x.pass).length}/${xs.length} ✅ · ${(xs.reduce((a, x) => a + x.score, 0) / xs.length * 100).toFixed(0)}`;
+    });
     L.push(`| ${t.id} | ${t.category} | ${cells.join(" | ")} |`);
   }
   L.push("", "## Ground truth status", "", `| task | verified facts | unverified | volatile | fetched (UTC) |`, `|---|---|---|---|---|`);
@@ -90,7 +120,7 @@ export function writeReports(runsDir: string, resultsDir: string, tasks: Task[])
     for (const [c, v] of Object.entries(r.byCategory)) D.push(`| ${c} | ${v.tasks} | ${v.passed} | ${pct(v.meanScore)} |`);
     for (const x of r.results) {
       const t = taskById.get(x.taskId);
-      D.push("", `## ${x.pass ? "✅" : "❌"} ${x.taskId} (${(x.score * 100).toFixed(1)})`, "", t ? `> ${t.question}` : "", "");
+      D.push("", `## ${x.pass ? "✅" : "❌"} ${x.taskId}${x.repeat ? ` r${x.repeat}` : ""} (${(x.score * 100).toFixed(1)})`, "", t ? `> ${t.question}` : "", "");
       D.push(`status ${x.status}, ${x.latencyMs} ms; citation ${x.citation.ok ? "ok" : "MISSING"}${x.citation.found.length ? ` (${x.citation.found.slice(0, 3).join(", ")})` : ""}`, "");
       D.push("| fact | kind | result | detail |", "|---|---|---|---|");
       for (const f of x.deterministic.facts) D.push(`| ${f.critical ? "**" + f.id + "**" : f.id} | ${f.kind} | ${f.status} | ${f.detail.replace(/\|/g, "\\|").slice(0, 140)} |`);

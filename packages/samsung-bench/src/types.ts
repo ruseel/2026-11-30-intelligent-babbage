@@ -149,11 +149,33 @@ export type AgentResponse = {
   /** Anything the adapter wants saved in the transcript (tool calls, model messages, usage...). */
   trace?: unknown[];
   usage?: { inputTokens?: number; outputTokens?: number; costUsd?: number };
+  /** Why the model stopped on its last turn ("stop" = a real answer; "length" = cut off). The runner records anything else as an error. */
+  finishReason?: string;
+  /** How the agent's run ended ("done" = answered; e.g. "unanswered" after the maxTurns cap). The runner records anything but "done" as an error. */
+  submissionStatus?: string;
+  /** Per-task counters the adapter wants kept (samsung.com requests, retries, ...). */
+  stats?: Record<string, number>;
+};
+
+/** Where the Samsung page/doc caches live: one per task (cold, order-independent), per repeat round, or for the whole run. */
+export type CacheScope = "task" | "repeat" | "run";
+
+/** Run-wide settings handed to an adapter when it is created. Adapters that have no cache or limits ignore them. */
+export type AdapterOptions = {
+  cacheScope: CacheScope;
+  /** Tool rounds one task may take before the run is cut off as an error. */
+  maxTurns: number;
+  /** Shared samsung.com request limits: all tasks of the process draw from one limiter. */
+  samsung: { ratePerSec: number; burst: number; maxConcurrent: number; retries: number };
 };
 
 export type Adapter = {
   name: string;
-  ask(req: AgentRequest, opts: { signal: AbortSignal; timeoutMs: number }): Promise<AgentResponse>;
+  ask(req: AgentRequest, opts: { signal: AbortSignal; timeoutMs: number; repeat?: number }): Promise<AgentResponse>;
+  /** Called before each repeat round (1-based), with no task running: the place to reset per-repeat caches. */
+  newRepeat?(repeat: number): void | Promise<void>;
+  /** Run-level numbers for meta.json (request counts, limiter waits, ...). */
+  summary?(): Record<string, unknown>;
   close?(): Promise<void>;
 };
 
@@ -168,6 +190,8 @@ export type Transcript = {
   status: "ok" | "error" | "timeout";
   error?: string;
   response?: AgentResponse;
+  /** 1-based repeat of this task within the run (absent = 1, older runs). */
+  repeat?: number;
 };
 
 export type FactResult = {
@@ -191,6 +215,8 @@ export type JudgeResult = {
 
 export type TaskResult = {
   taskId: string;
+  /** 1-based repeat (absent = 1). */
+  repeat?: number;
   category: Task["category"];
   status: Transcript["status"];
   latencyMs: number;
