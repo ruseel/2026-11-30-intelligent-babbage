@@ -31,6 +31,28 @@ import { importSamsungLib, piImport } from "./pi-import.ts";
 const PREAMBLE =
   "You answer shopping questions about Samsung products on samsung.com/us. Use code mode and the samsung_* tools to look things up; never guess prices or specs. Prices live on /buy/ pages. Quote prices in USD with the fetchedAt time, cite the samsung.com URLs you used, and say when something could not be verified.";
 
+/** One SamsungService for the whole process, so buy-page / doc caches are shared across tasks. */
+let sharedSamsungService: any;
+async function getSharedSamsungService(): Promise<{ createSamsungExtension: (opts: any) => any; service: any }> {
+  const lib = await importSamsungLib();
+  if (!sharedSamsungService) sharedSamsungService = new lib.SamsungService();
+  return { createSamsungExtension: lib.createSamsungExtension, service: sharedSamsungService };
+}
+
+/** Count GET requests to samsung.com / asset.ecom.samsung.com issued by the shared service. */
+let samsungRequestCount = 0;
+function installSamsungRequestCount(): void {
+  if ((globalThis as any).__piSamsungCountInstalled) return;
+  (globalThis as any).__piSamsungCountInstalled = true;
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async (input: any, init?: any) => {
+    const url = typeof input === "string" ? input : input?.url ?? String(input);
+    const res = await orig(input, init);
+    if (/^https:\/\/(www\.samsung\.com|asset\.ecom\.samsung\.com)\//.test(url)) samsungRequestCount += 1;
+    return res;
+  }) as typeof fetch;
+}
+
 /** PI_DUMP_REQUESTS=<dir>: write every model request body (system prompt, tools, messages) sent to PI_BASE_URL as JSON files. */
 function installRequestDump() {
   const dir = process.env.PI_DUMP_REQUESTS;
@@ -51,13 +73,14 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
   const provider = process.env.PI_PROVIDER;
   const modelId = process.env.PI_MODEL_ID ?? (provider === "faux" ? "faux-1" : undefined);
   if (!provider || !modelId) throw new Error("pi-durable adapter needs PI_PROVIDER and PI_MODEL_ID (or PI_PROVIDER=faux)");
+  installSamsungRequestCount();
   installRequestDump();
   const durable = await piImport("@earendil-works/pi-durable");
   const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
   const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");
   const ai = await piImport("@earendil-works/pi-ai");
   const { BACKGROUND_CONTEXT: context } = await piImport("@earendil-works/chord", "./context");
-  const { createSamsungExtension } = await importSamsungLib();
+  const { createSamsungExtension, service: sharedService } = await getSharedSamsungService();
 
   return {
     name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
@@ -106,7 +129,7 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
       const sandbox = new CodemodeSandbox({ memoryLimitBytes: 64 * 1024 * 1024 });
       const registry = durable.createRegistry();
       registry.install(createCodemodeExtension({ sandbox, models: false, inlineBudget: Number(process.env.PI_CODEMODE_BUDGET ?? 12000) }));
-      registry.install(createSamsungExtension({}));
+      registry.install(createSamsungExtension({ service: sharedService }));
       registry.install(durable.defineExtension({ name: "bench-persona", sections: [durable.section("preamble", () => process.env.PI_SYSTEM ?? PREAMBLE, { tag: false })] }));
       const harness = await durable.Harness.open(new durable.MemoryStorage(), { models, registry }, context);
       try {
@@ -135,6 +158,8 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
         const usage = messages.filter((m: any) => m.role === "assistant" && m.usage).reduce(
           (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),
           { inputTokens: 0, outputTokens: 0, costUsd: 0 });
+        trace.push({ samsungRequests: samsungRequestCount });
+        console.error(`[samsung-cache] requests so far: ${samsungRequestCount}`);
         return { answer, trace, usage };
       } finally {
         await harness.close(context).catch(() => {});
