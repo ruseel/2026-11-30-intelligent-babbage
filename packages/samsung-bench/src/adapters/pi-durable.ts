@@ -25,32 +25,25 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Adapter } from "../types.ts";
+import type { Adapter, AdapterOptions } from "../types.ts";
 import { importSamsungLib, piImport } from "./pi-import.ts";
+import { createServiceScope } from "./samsung-scope.ts";
 
 const PREAMBLE =
   "You answer shopping questions about Samsung products on samsung.com/us. Use code mode and the samsung_* tools to look things up; never guess prices or specs. Prices live on /buy/ pages. Quote prices in USD with the fetchedAt time, cite the samsung.com URLs you used, and say when something could not be verified.";
 
-/** One SamsungService for the whole process, so buy-page / doc caches are shared across tasks. */
-let sharedSamsungService: any;
-async function getSharedSamsungService(): Promise<{ createSamsungExtension: (opts: any) => any; service: any }> {
-  const lib = await importSamsungLib();
-  if (!sharedSamsungService) sharedSamsungService = new lib.SamsungService();
-  return { createSamsungExtension: lib.createSamsungExtension, service: sharedSamsungService };
-}
+const DEFAULTS: AdapterOptions = { cacheScope: "task", maxTurns: 12, samsung: { ratePerSec: 4, burst: 12, maxConcurrent: 4, retries: 2 } };
 
-/** Count GET requests to samsung.com / asset.ecom.samsung.com issued by the shared service. */
-let samsungRequestCount = 0;
-function installSamsungRequestCount(): void {
-  if ((globalThis as any).__piSamsungCountInstalled) return;
-  (globalThis as any).__piSamsungCountInstalled = true;
-  const orig = globalThis.fetch;
-  globalThis.fetch = (async (input: any, init?: any) => {
-    const url = typeof input === "string" ? input : input?.url ?? String(input);
-    const res = await orig(input, init);
-    if (/^https:\/\/(www\.samsung\.com|asset\.ecom\.samsung\.com)\//.test(url)) samsungRequestCount += 1;
-    return res;
-  }) as typeof fetch;
+/** One limiter and one family catalog (the sitemap list) for the process: parallel tasks share the samsung.com rate budget, and the
+ *  sitemap is the same for every task so sharing it is not a cache-scope leak. Page and doc caches follow the cache scope instead. */
+let shared: { limiter: any; catalog: any } | undefined;
+async function sharedInfra(lib: any, o: AdapterOptions["samsung"]) {
+  if (!shared) {
+    const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
+    const catalog = new lib.Catalog(new lib.SamsungUsApi({ limiter, retry: { retries: o.retries } }));
+    shared = { limiter, catalog };
+  }
+  return shared;
 }
 
 /** PI_DUMP_REQUESTS=<dir>: write every model request body (system prompt, tools, messages) sent to PI_BASE_URL as JSON files. */
@@ -69,20 +62,29 @@ function installRequestDump() {
   }) as typeof fetch;
 }
 
-export async function createPiDurableAdapter(): Promise<Adapter> {
+export async function createPiDurableAdapter(options: Partial<AdapterOptions> = {}): Promise<Adapter> {
+  const opt: AdapterOptions = { ...DEFAULTS, ...options, samsung: { ...DEFAULTS.samsung, ...options.samsung } };
   const provider = process.env.PI_PROVIDER;
   const modelId = process.env.PI_MODEL_ID ?? (provider === "faux" ? "faux-1" : undefined);
   if (!provider || !modelId) throw new Error("pi-durable adapter needs PI_PROVIDER and PI_MODEL_ID (or PI_PROVIDER=faux)");
-  installSamsungRequestCount();
   installRequestDump();
   const durable = await piImport("@earendil-works/pi-durable");
   const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
   const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");
   const ai = await piImport("@earendil-works/pi-ai");
   const { BACKGROUND_CONTEXT: context } = await piImport("@earendil-works/chord", "./context");
-  const { createSamsungExtension, service: sharedService } = await getSharedSamsungService();
+  const lib = await importSamsungLib();
+  const { createSamsungExtension } = lib;
+  const infra = await sharedInfra(lib, opt.samsung);
+  const scope = createServiceScope(
+    opt.cacheScope,
+    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog }),
+    (svc: any) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
+  );
 
   return {
+    ...(opt.cacheScope === "repeat" ? { newRepeat: (r: number) => scope.newRepeat(r) } : {}),
+    summary: () => ({ cacheScope: opt.cacheScope, samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight } }),
     name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
     async ask(req, { signal }) {
       const models = ai.createModels();
@@ -129,7 +131,8 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
       const sandbox = new CodemodeSandbox({ memoryLimitBytes: 64 * 1024 * 1024 });
       const registry = durable.createRegistry();
       registry.install(createCodemodeExtension({ sandbox, models: false, inlineBudget: Number(process.env.PI_CODEMODE_BUDGET ?? 12000) }));
-      registry.install(createSamsungExtension({ service: sharedService }));
+      const lease = scope.acquire();
+      registry.install(createSamsungExtension({ service: lease.service }));
       registry.install(durable.defineExtension({ name: "bench-persona", sections: [durable.section("preamble", () => process.env.PI_SYSTEM ?? PREAMBLE, { tag: false })] }));
       const harness = await durable.Harness.open(new durable.MemoryStorage(), { models, registry }, context);
       try {
@@ -139,8 +142,9 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
           const agent = await root.agent(context);
           const cm = (agent.tools as any[]).find((t) => t.name === "codemode");
           if (!cm) throw new Error("codemode tool not found among agent tools");
-          await root.configure({ modelTools: [cm] }, context);
-        } else if (toolMode !== "direct") throw new Error(`PI_TOOL_MODE must be codemode or direct, got ${toolMode}`);
+          await root.configure({ modelTools: [cm], maxTurns: opt.maxTurns }, context);
+        } else if (toolMode === "direct") await root.configure({ maxTurns: opt.maxTurns }, context);
+        else throw new Error(`PI_TOOL_MODE must be codemode or direct, got ${toolMode}`);
         const submission = await root.submit({ type: "input", content: req.question }, context);
         const done = submission.wait(context);
         const aborted = new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason ?? new Error("aborted")), { once: true }));
@@ -153,15 +157,22 @@ export async function createPiDurableAdapter(): Promise<Adapter> {
         const newestFirst = userIdx > 0 && messages.slice(0, userIdx).some((m: any) => m.role === "assistant");
         const assistant = messages.filter((m: any) => m.role === "assistant" && textOf(m));
         const answer = textOf(newestFirst ? assistant[0] : assistant[assistant.length - 1]);
+        const lastAssistant = newestFirst ? messages.find((m: any) => m.role === "assistant") : [...messages].reverse().find((m: any) => m.role === "assistant");
         const trace = messages.map((m: any) => ({ role: m.role, content: JSON.stringify(m.content).slice(0, 4000) }));
         if (outcome?.status && outcome.status !== "done") trace.push({ submissionStatus: outcome.status });
         const usage = messages.filter((m: any) => m.role === "assistant" && m.usage).reduce(
           (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),
           { inputTokens: 0, outputTokens: 0, costUsd: 0 });
-        trace.push({ samsungRequests: samsungRequestCount });
-        console.error(`[samsung-cache] requests so far: ${samsungRequestCount}`);
-        return { answer, trace, usage };
+        const reason = outcome?.failure?.reason ?? outcome?.reason;
+        const stats = opt.cacheScope === "task" ? { samsungRequests: lease.service.api.stats.requests, samsungRetries: lease.service.api.stats.retries } : undefined;
+        return {
+          answer, trace, usage,
+          ...(lastAssistant?.stopReason ? { finishReason: String(lastAssistant.stopReason) } : {}),
+          ...(outcome?.status ? { submissionStatus: reason && outcome.status !== "done" ? `${outcome.status} (${reason})` : String(outcome.status) } : {}),
+          ...(stats ? { stats } : {}),
+        };
       } finally {
+        lease.release();
         await harness.close(context).catch(() => {});
         await sandbox.close().catch(() => {});
       }
