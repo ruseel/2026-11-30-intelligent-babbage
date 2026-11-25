@@ -66,7 +66,3 @@ facts are volatile (the grader skips ones older than `GT_MAX_AGE_DAYS`); refresh
 Personas come from NVIDIA's [Nemotron-Personas-USA](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA) and
 [Nemotron-Personas-Korea](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea) datasets, licensed
 **CC BY 4.0** (c) NVIDIA. The persona fields in `personas/*.json` are excerpts of those datasets; questions were written by us for each sampled persona.
-
-## License
-
-TBD. (The library `package.json` currently says MIT; no LICENSE file has been added yet.)
