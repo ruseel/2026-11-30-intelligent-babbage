@@ -3,7 +3,7 @@
  * Codemode scripts cannot import modules or fetch (packages/codemode/README.md), so the library is exposed as host-side
  * tools with `structuredOutputSchema`; scripts call `await tools.samsung_get_specs({...})` and get typed objects.
  */
-import { defineExtension, defineTool, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
+import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, bool, int, obj, opt, str } from "@earendil-works/pi-schema";
 import { SamsungService, type ProductRef, type SamsungServiceOptions } from "./service.ts";
 import {
@@ -35,8 +35,23 @@ export const SAMSUNG_NAMESPACE = {
     "Offers with public=false are gated (campaign, carrier plan, tier, coupon): say 'available with…', never quote them as the public price.",
     "Specs are per SKU (storage/RAM differ by SKU). Prices are USD and change: quote fetchedAt.",
     "Requests to samsung.com are rate-limited by Akamai: prefer one samsung_compare over many separate calls, and avoid loops over many families.",
+    "In a script, print only the fields the question needs (filter variants, pick compare rows); never JSON.stringify a whole product/compare/specs/offers object. See the samsung prompt section.",
   ].join("\n"),
 } as const;
+
+/** Prompt section shipped with the extension: how to use the tools and what to print. Resent every turn, so keep short.
+ *  Namespace `instructions` stay the longer how-to, returned only by `describeNamespace()` (pi-durable does not inline them).
+ */
+export const SAMSUNG_CODEMODE_TIPS = [
+  "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.all([...])`.",
+  "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL.",
+  "Example — unlocked 256GB price:",
+  "  const p = await tools.samsung_get_product({ family: \"galaxy-s26\" });",
+  "  const v = p.variants.filter((x) => x.storage === \"256GB\" && x.carrier === \"Unlocked\");",
+  "  console.log({ fetchedAt: p.fetchedAt, url: p.buyUrl, variants: v.map(({ sku, color, price, listPrice, availability }) => ({ sku, color, price, listPrice, availability })) });",
+  "For compare, print only the asked rows, e.g. cmp.rows.filter((r) => /Camera|Battery/.test(r.field)).",
+  "Prices, discounts, stock and options come from samsung_get_product (not device facts). samsung_get_specs has no water-resistance or S Pen rows: use samsung_get_device_facts, product.waterResistance, or samsung_get_faq. Trade-in rules: samsung_get_trade_in. Offers with public=false are gated — say \"available with…\", never as the public price. selectable=false is shown as \"Out of Stock\"; do not drop it.",
+].join("\n");
 
 const ref = {
   family: str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "Family slug from the URL, e.g. galaxy-s26-ultra, galaxy-z-flip8, galaxy-a37-5g" }),
@@ -169,5 +184,6 @@ export function createSamsungExtension(options: SamsungExtensionOptions = {}): E
     name: "samsung",
     namespace: SAMSUNG_NAMESPACE,
     tools: createSamsungTools(service) as unknown as readonly ToolRegistration[],
+    sections: [section("samsung", () => SAMSUNG_CODEMODE_TIPS)],
   });
 }
