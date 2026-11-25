@@ -2,6 +2,7 @@
  * Typed fetch client for the observed samsung.com/us endpoints. Pure `fetch` (Workers, Node, Bun); no DOM, no fs.
  */
 import { ASSET_ORIGIN, endpoints, ORIGIN, type BridgeDataType } from "./endpoints.ts";
+import { realSleep, type RequestLimiter } from "./limiter.ts";
 import type {
   AddOnDataResponse,
   BvReviewsResponse,
@@ -15,6 +16,22 @@ import type {
   SpecsResponse,
 } from "./types.ts";
 
+export type RetryOptions = {
+  /** Extra attempts after the first one. Default 2; 0 turns retrying off. */
+  retries?: number;
+  /** First backoff; doubles per attempt with full jitter. Default 500 ms. */
+  baseDelayMs?: number;
+  /** Cap for one backoff (and for a Retry-After). Default 8 s. */
+  maxDelayMs?: number;
+  /** Injected in tests so backoff costs no wall time. */
+  sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
+  /** 0..1, injected in tests. */
+  random?: () => number;
+};
+
+/** Counters since construction: `requests` counts every HTTP attempt (a retried request counts each time). */
+export type ApiStats = { requests: number; retries: number; failures: number };
+
 export type SamsungApiOptions = {
   fetch?: typeof fetch;
   /** Plain-fetch requests without a browser UA were not tested; the default mimics desktop Chrome. */
@@ -23,7 +40,14 @@ export type SamsungApiOptions = {
   timeoutMs?: number;
   /** Optional cache (e.g. Workers Cache API or a Map). Bridge responses carry `cache-control: public, max-age` 190–900 s. */
   cache?: { get(url: string): Promise<string | undefined> | string | undefined; set(url: string, body: string): unknown };
+  /** Shared across every API/service of the process so parallel callers stay under Akamai's burst limit. */
+  limiter?: RequestLimiter;
+  /** Retry with backoff for transient failures (network error, timeout, 408/425/429/5xx, 403 block). 404 and other 4xx are answers, not retried. */
+  retry?: RetryOptions;
 };
+
+/** Statuses worth another attempt. 403 is Akamai's block page: retried after a long pause, and the limiter is told to stop everyone. */
+const RETRYABLE = new Set([403, 408, 425, 429, 500, 502, 503, 504]);
 
 const DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36";
 
@@ -43,8 +67,14 @@ export class SamsungUsApi {
   readonly #ua: string;
   readonly #timeout: number;
   readonly #cache: SamsungApiOptions["cache"];
+  readonly #limiter: RequestLimiter | undefined;
+  readonly #retry: Required<RetryOptions>;
+  readonly stats: ApiStats = { requests: 0, retries: 0, failures: 0 };
 
   constructor(options: SamsungApiOptions = {}) {
+    const r = options.retry ?? {};
+    this.#retry = { retries: r.retries ?? 2, baseDelayMs: r.baseDelayMs ?? 500, maxDelayMs: r.maxDelayMs ?? 8000, sleep: r.sleep ?? realSleep, random: r.random ?? Math.random };
+    this.#limiter = options.limiter;
     this.#fetch = options.fetch ?? ((i, init) => fetch(i, init));
     this.#ua = options.userAgent ?? DEFAULT_UA;
     this.#timeout = options.timeoutMs ?? 20_000;
@@ -56,18 +86,46 @@ export class SamsungUsApi {
       throw new SamsungApiError("Only www.samsung.com (and the Compare JSON on asset.ecom.samsung.com) URLs are allowed", url);
     const cached = await this.#cache?.get(url);
     if (cached !== undefined) return cached;
+    const body = await this.#fetchWithRetry(url, accept, signal);
+    await this.#cache?.set(url, body);
+    return body;
+  }
+
+  async #fetchWithRetry(url: string, accept: string, signal?: AbortSignal): Promise<string> {
+    const { retries, baseDelayMs, maxDelayMs, sleep, random } = this.#retry;
+    for (let attempt = 0; ; attempt++) {
+      let failure: SamsungApiError;
+      let retryAfterMs: number | undefined;
+      try {
+        const once = () => this.#attempt(url, accept, signal);
+        const res = await (this.#limiter ? this.#limiter.run(once, signal) : once());
+        if (res.ok) return await res.text();
+        failure = new SamsungApiError(`HTTP ${res.status}`, url, res.status);
+        const ra = Number(res.headers.get("retry-after"));
+        if (Number.isFinite(ra) && ra > 0) retryAfterMs = Math.min(ra * 1000, maxDelayMs);
+        if (res.status === 403 || res.status === 429) this.#limiter?.penalize(retryAfterMs ?? Math.min(maxDelayMs * 2, 10_000));
+      } catch (e) {
+        if (signal?.aborted) throw e; // the caller gave up: never retry that
+        failure = e instanceof SamsungApiError ? e : new SamsungApiError(`Request failed (Akamai may be blocking this IP): ${String(e)}`, url);
+      }
+      const retryable = failure.status === undefined || RETRYABLE.has(failure.status);
+      if (!retryable || attempt >= retries) {
+        this.stats.failures++;
+        throw failure;
+      }
+      this.stats.retries++;
+      await sleep(retryAfterMs ?? Math.floor(random() * Math.min(maxDelayMs, baseDelayMs * 2 ** attempt)), signal);
+    }
+  }
+
+  async #attempt(url: string, accept: string, signal?: AbortSignal): Promise<Response> {
+    this.stats.requests++;
     const timeout = AbortSignal.timeout(this.#timeout);
-    const res = await this.#fetch(url, {
+    return this.#fetch(url, {
       headers: { "user-agent": this.#ua, accept, "accept-language": "en-US,en;q=0.9" },
       redirect: "follow",
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-    }).catch((e: unknown) => {
-      throw new SamsungApiError(`Request failed (Akamai may be blocking this IP): ${String(e)}`, url);
     });
-    if (!res.ok) throw new SamsungApiError(`HTTP ${res.status}`, url, res.status);
-    const body = await res.text();
-    await this.#cache?.set(url, body);
-    return body;
   }
 
   async json<T>(url: string, signal?: AbortSignal): Promise<T> {

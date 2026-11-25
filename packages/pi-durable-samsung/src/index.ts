@@ -1,4 +1,5 @@
-export { SamsungUsApi, SamsungApiError, parseNextData, type SamsungApiOptions } from "./api/client.ts";
+export { SamsungUsApi, SamsungApiError, parseNextData, type ApiStats, type RetryOptions, type SamsungApiOptions } from "./api/client.ts";
+export { RequestLimiter, type LimiterOptions, type LimiterStats } from "./api/limiter.ts";
 export { endpoints, ORIGIN, type BridgeDataType } from "./api/endpoints.ts";
 export type * from "./api/types.ts";
 export { Catalog } from "./catalog.ts";
