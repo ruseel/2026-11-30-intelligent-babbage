@@ -62,12 +62,45 @@ function installRequestDump() {
   }) as typeof fetch;
 }
 
+/** Model-API retries seen by this process (reported in meta.json next to the samsung.com request stats). */
+const modelRetryStats = { requests: 0, retries: 0, failures: 0 };
+
+/**
+ * Retry a model request that the provider's edge rejected before streaming anything: a bare HTML 403 (Upstage returns these at
+ * random, ~1 in 3 in practice), 429 and 5xx. Without it one blip ends a task as "unanswered" and the score measures the
+ * provider's availability instead of the agent. Backoff with jitter, 8 attempts, never retried once a body has started.
+ */
+function installModelRetry() {
+  const base = process.env.PI_BASE_URL;
+  if (!base || (globalThis as any).__piModelRetryInstalled) return;
+  (globalThis as any).__piModelRetryInstalled = true;
+  const orig = globalThis.fetch;
+  const attempts = Math.max(1, Number(process.env.PI_MODEL_RETRIES ?? 8));
+  globalThis.fetch = (async (input: any, init?: any) => {
+    const url = typeof input === "string" ? input : input?.url ?? String(input);
+    if (!url.startsWith(base)) return orig(input, init);
+    modelRetryStats.requests++;
+    for (let attempt = 1; ; attempt++) {
+      const res = await orig(input, init);
+      const transient = res.status === 403 || res.status === 429 || res.status >= 500;
+      if (!transient || attempt >= attempts || init?.signal?.aborted) {
+        if (transient) modelRetryStats.failures++;
+        return res;
+      }
+      modelRetryStats.retries++;
+      await res.body?.cancel().catch(() => undefined);
+      await new Promise((r) => setTimeout(r, Math.floor(Math.random() * Math.min(3000, 400 * 2 ** attempt))));
+    }
+  }) as typeof fetch;
+}
+
 export async function createPiDurableAdapter(options: Partial<AdapterOptions> = {}): Promise<Adapter> {
   const opt: AdapterOptions = { ...DEFAULTS, ...options, samsung: { ...DEFAULTS.samsung, ...options.samsung } };
   const provider = process.env.PI_PROVIDER;
   const modelId = process.env.PI_MODEL_ID ?? (provider === "faux" ? "faux-1" : undefined);
   if (!provider || !modelId) throw new Error("pi-durable adapter needs PI_PROVIDER and PI_MODEL_ID (or PI_PROVIDER=faux)");
   installRequestDump();
+  installModelRetry();
   const durable = await piImport("@earendil-works/pi-durable");
   const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
   const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");
@@ -84,7 +117,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
 
   return {
     ...(opt.cacheScope === "repeat" ? { newRepeat: (r: number) => scope.newRepeat(r) } : {}),
-    summary: () => ({ cacheScope: opt.cacheScope, samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight } }),
+    summary: () => ({ cacheScope: opt.cacheScope, model: { ...modelRetryStats }, samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight } }),
     name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
     async ask(req, { signal }) {
       const models = ai.createModels();
