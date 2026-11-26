@@ -97,10 +97,11 @@ function installModelRetry() {
 export async function createPiDurableAdapter(options: Partial<AdapterOptions> = {}): Promise<Adapter> {
   const opt: AdapterOptions = { ...DEFAULTS, ...options, samsung: { ...DEFAULTS.samsung, ...options.samsung } };
   const provider = process.env.PI_PROVIDER;
-  const modelId = process.env.PI_MODEL_ID ?? (provider === "faux" ? "faux-1" : undefined);
+  const modelId = provider === "faux" ? "faux-1" : process.env.PI_MODEL_ID;
   if (!provider || !modelId) throw new Error("pi-durable adapter needs PI_PROVIDER and PI_MODEL_ID (or PI_PROVIDER=faux)");
   installRequestDump();
-  installModelRetry();
+  // The model-API retry wraps fetch to PI_BASE_URL; faux never calls it, and a leftover PI_BASE_URL from a live shell must not hook the unit test.
+  if (provider !== "faux") installModelRetry();
   const durable = await piImport("@earendil-works/pi-durable");
   const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
   const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");

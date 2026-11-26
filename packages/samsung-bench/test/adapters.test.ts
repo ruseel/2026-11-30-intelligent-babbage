@@ -33,9 +33,16 @@ test("cli adapter: JSON on stdin, JSON or text on stdout, killed on timeout", as
 });
 
 test("pi-durable adapter wiring with the faux provider", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
+  const prev = { PI_PROVIDER: process.env.PI_PROVIDER, PI_MODEL_ID: process.env.PI_MODEL_ID, PI_BASE_URL: process.env.PI_BASE_URL, PI_FAUX_TEXT: process.env.PI_FAUX_TEXT };
   process.env.PI_PROVIDER = "faux";
+  process.env.PI_MODEL_ID = "faux-1";
   process.env.PI_FAUX_TEXT = "faux says 200 MP";
-  const a = await createAdapter("pi-durable", TASKS);
-  const r = await a.ask({ taskId: "q01", question: tasks[0]!.question, persona: { summary: "", age: 1, occupation: "", location: "" }, site: "us" }, { signal: new AbortController().signal, timeoutMs: 30000 });
-  assert.equal(r.answer, "faux says 200 MP");
+  delete process.env.PI_BASE_URL;
+  try {
+    const a = await createAdapter("pi-durable", TASKS);
+    const r = await a.ask({ taskId: "q01", question: tasks[0]!.question, persona: { summary: "", age: 1, occupation: "", location: "" }, site: "us" }, { signal: new AbortController().signal, timeoutMs: 30000 });
+    assert.equal(r.answer, "faux says 200 MP");
+  } finally {
+    for (const [k, v] of Object.entries(prev)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+  }
 });
