@@ -13,7 +13,7 @@ import {
   faqSheetSchema,
   featureSheetSchema,
   footnoteSheetSchema,
-  offerSummarySchema,
+  offerGuideSchema,
   productSchema,
   reviewSummarySchema,
   specSheetSchema,
@@ -33,7 +33,7 @@ export const SAMSUNG_NAMESPACE = {
     "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxTradeInCredit is the highest credit for that SKU.",
     "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
     "variant.samsungComExclusive / product.exclusiveColors = colors sold only at Samsung.com and Samsung Experience Stores.",
-    "Offers with public=false are gated (campaign, carrier plan, tier, coupon): say 'available with…', never quote them as the public price.",
+    "samsung_get_offers returns { summary, groups } ranked instant_discount, trade_in, addon_deals, app_perks, conditional (gated: campaign/carrier/tier/coupon, never a public price). Pass detail:true only when the user asks for the fine print (it adds the raw list).",
     "Specs are per SKU (storage/RAM differ by SKU). Prices are USD and change: quote fetchedAt.",
     "Requests to samsung.com are rate-limited by Akamai: prefer one samsung_compare over many separate calls, and avoid loops over many families.",
     "In a script, print only the fields the question needs (filter variants, pick compare rows); never JSON.stringify a whole product/compare/specs/offers object. See the samsung prompt section.",
@@ -45,14 +45,15 @@ export const SAMSUNG_NAMESPACE = {
  */
 export const SAMSUNG_CODEMODE_TIPS = [
   "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.all([...])`.",
-  "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. For a family page also print product.relatedFamilies. Always include fetchedAt and the samsung.com URL.",
+  "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL. For a family page also print product.relatedFamilies.",
   "Example — unlocked 256GB price:",
   "  const p = await tools.samsung_get_product({ family: \"galaxy-s26\" });",
   "  const v = p.variants.filter((x) => x.storage === \"256GB\" && x.carrier === \"Unlocked\");",
   "  console.log({ fetchedAt: p.fetchedAt, url: p.buyUrl, variants: v.map(({ sku, color, price, listPrice, availability }) => ({ sku, color, price, listPrice, availability })) });",
   "For compare, print only the asked rows, e.g. cmp.rows.filter((r) => /Camera|Battery/.test(r.field)).",
-  "A family slug is one model: galaxy-s26, galaxy-s26-plus, galaxy-s26-fe, galaxy-s26-ultra are different products with their own SKUs and prices. Answer only for the model asked. product.relatedFamilies lists sibling models: mention them at most in one short line as labeled alternatives (name + priceFrom), never mix their price or specs into the asked model's answer.",
-  "Prices, discounts, stock and options come from samsung_get_product (not device facts). samsung_get_specs has no water-resistance or S Pen rows: use samsung_get_device_facts, product.waterResistance, or samsung_get_faq. Trade-in rules: samsung_get_trade_in. Offers with public=false are gated — say \"available with…\", never as the public price. selectable=false is shown as \"Out of Stock\"; do not drop it.",
+  "A family slug is one model (galaxy-s26 vs -plus -fe -ultra) with its own prices. Answer only for the model asked; mention relatedFamilies in one short labeled line (name + priceFrom), never mixing their price or specs in.",
+  "Prices, discounts, stock and options come from samsung_get_product (not device facts). samsung_get_specs has no water-resistance or S Pen rows: use samsung_get_device_facts, product.waterResistance, or samsung_get_faq. selectable=false is shown as \"Out of Stock\"; do not drop it.",
+  "Benefit / offer / deal / 혜택 questions: use samsung_get_offers and answer from o.summary + o.groups, never the raw list: const o = await tools.samsung_get_offers({ family, sku }); console.log(o.asOf, o.summary, o.groups.map((g) => g.items)). Quote saves/price/listPrice as given, never re-subtract a discount; vs_standalone = vs the current solo price; valueUnknown = no stated saving. conditional = special code/plan only: not a public price, not on top of public offers. A bundle price is the whole bundle (never add up parts). notes/exclusiveWith = pick one. Never say offers stack unless the data says so. endsOn is a US Eastern date; asOf is UTC. detail:true only for fine print.",
 ].join("\n");
 
 const ref = {
@@ -104,18 +105,20 @@ export function createSamsungTools(service: SamsungService) {
     }),
     defineTool({
       name: "samsung_get_offers",
-      description: "Offers for one SKU on samsung.com/us after the page's rules: gifts/bundles, trade-in and discounts with start/end dates. Gated offers (campaign/carrier/tier/coupon) are marked public=false. Includes the highest trade-in credit and trade-in brands.",
+      description: "Curated offers for one SKU on samsung.com/us: `summary` (quotable) and `groups` ranked instant_discount, trade_in, addon_deals (named, with price/listPrice/saves), app_perks, conditional (gated: not general prices). Items with valueUnknown have no stated saving. Pass `detail:true` only when the user asks for the fine print (adds the raw list as `details`).",
       parameters: obj({
         ...ref,
         campaigns: opt(arr(str(), { description: "Active campaign ids (offerCID) of the visitor; default none = anonymous" })),
         includeGated: opt(bool({ description: "Default true; false drops gated offers" })),
+        detail: opt(bool({ description: "Default false. Pass true only when the user asks for the fine print: adds the raw offer list as `details`" })),
       }),
-      structuredOutputSchema: offerSummarySchema,
+      structuredOutputSchema: offerGuideSchema,
       replay: "safe",
       execute: async (a, _api, ctx) =>
         result(
-          await service.getOffers(toRef(a), {
+          await service.getOfferGuide(toRef(a), {
             ...(a.campaigns ? { campaigns: a.campaigns } : {}),
+            ...(a.detail ? { detail: true } : {}),
             ...(a.includeGated === false ? { includeGated: false } : {}),
             ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}),
           }),

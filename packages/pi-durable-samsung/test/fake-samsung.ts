@@ -29,6 +29,7 @@ export const fakeFetch = (async (input: string | URL | Request) => {
       if (t === "Specs" && q.get("modelCode")) return `specs-${g}.json`;
       if (t === "FeatureBenefits" && q.get("modelCode")) return `featurebenefits-${g}.json`;
       if (t === "Offer,ExchangeDevices") return `offer-exchange-${g}.json`;
+      if (t === "AddOnData") return `addons-${g}.json`;
     }
     if (p.endsWith("/cacheable/bv/statistics")) return "bv-statistics.json";
     if (p.endsWith("/cacheable/bv/reviews")) return "bv-reviews.json";

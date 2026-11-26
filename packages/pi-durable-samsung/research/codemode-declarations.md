@@ -10,7 +10,7 @@ declare const tools: { samsung_search(args: {
   query: string;
 }): Promise<Array<{ buyUrl: string; category: string; family: string; name: string; score: number; }>>; };
 ```
-Family overview: option axes, every variant (SKU, color, storage, carrier, price, list price, savings, availability incl. 'Out of Stock', exclusive color, delivery), IP rating footnote, rating and review AI summary.
+Family overview: option axes, every variant of THIS family (SKU, color, storage, carrier, price, list price, savings, availability incl. 'Out of Stock', exclusive color, delivery), IP rating footnote, rating and review AI summary, relatedFamilies (sibling models on the same page).
 
 codemode tool declaration:
 ```ts
@@ -41,6 +41,13 @@ declare const tools: { samsung_get_product(args: {
   // ecom-data (live) or buy-page-ssr
   priceSource: string;
   rating?: { average: number; count: number; recommendPercent?: number; };
+  // Other models on the same page: different products, never mix with this family
+  relatedFamilies?: Array<{
+    family: string;
+    name: string;
+    // lowest unlocked price, USD
+    priceFrom?: number;
+  }>;
   reviewAiSummary?: string;
   reviewKeywords?: Array<string>;
   schemaId?: string;
@@ -127,7 +134,7 @@ declare const tools: { samsung_get_features(args: {
   sku?: string;
 }): Promise<{ faq: Array<{ answer: string; question: string; }>; inTheBox: Array<string>; inTheBoxNote?: string; keyFeatureImages: Array<string>; sku: string; }>; };
 ```
-Offers for one SKU on samsung.com/us after the page's rules: gifts/bundles, trade-in and discounts with start/end dates. Gated offers (campaign/carrier/tier/coupon) are marked public=false. Includes the highest trade-in credit and trade-in brands.
+Curated offers for one SKU on samsung.com/us: `summary` (quotable) and `groups` ranked instant_discount, trade_in, addon_deals (named, with price/listPrice/saves), app_perks, conditional (gated: not general prices). Items with valueUnknown have no stated saving. Pass `detail:true` only when the user asks for the fine print (adds the raw list as `details`).
 
 codemode tool declaration:
 ```ts
@@ -137,6 +144,8 @@ declare const tools: { samsung_get_offers(args: {
   // URL category, default smartphones (also tablets, watches, …)
   // @pattern ^[a-z0-9-]+$
   category?: string;
+  // Default false. Pass true only when the user asks for the fine print: adds the raw offer list as `details`
+  detail?: boolean;
   // Family slug from the URL, e.g. galaxy-s26-ultra, galaxy-z-flip8, galaxy-a37-5g
   // @pattern ^[a-z0-9][a-z0-9-]*$
   family: string;
@@ -145,37 +154,94 @@ declare const tools: { samsung_get_offers(args: {
   // Model code, e.g. SM-S948UZVEXAA. Default: the family's default SKU
   sku?: string;
 }): Promise<{
-  // Mapped to the SKU but dropped by the page's rules
-  excluded: Array<{ id: string; reason: string; }>;
-  maxTradeInCredit?: number;
-  offers: Array<{
-    // Titles of this SKU's other offers it cannot be combined with (offer_id_restriction)
-    cannotCombineWith?: Array<string>;
-    category?: string;
-    description?: string;
-    gated?: {
-      // Needs one of these campaign ids; not shown to anonymous visitors
-      campaign?: Array<string>;
-      // Carrier plan / bill-credit conditions
-      carrierPlan?: Array<string>;
-      couponCode?: boolean;
-      customerTier?: Array<string>;
-    };
-    giftSku?: string;
-    id: string;
-    // TradeIn: highest instant credit (non-cracked device)
-    maxCredit?: number;
-    // false = gated (campaign / carrier / tier / coupon): do not present as a public price
-    public: boolean;
-    showCard: boolean;
-    startsAt?: string;
-    title: string;
-    // Combo | TradeIn | Discount
-    type: string;
-    validUntil: string;
-    value?: number;
+  // ISO time of this read
+  asOf: string;
+  details?: {
+    // Mapped to the SKU but dropped by the page's rules
+    excluded: Array<{ id: string; reason: string; }>;
+    maxTradeInCredit?: number;
+    offers: Array<{
+      // Titles of this SKU's other offers it cannot be combined with (offer_id_restriction)
+      cannotCombineWith?: Array<string>;
+      category?: string;
+      description?: string;
+      gated?: {
+        // Needs one of these campaign ids; not shown to anonymous visitors
+        campaign?: Array<string>;
+        // Carrier plan / bill-credit conditions
+        carrierPlan?: Array<string>;
+        couponCode?: boolean;
+        customerTier?: Array<string>;
+      };
+      giftSku?: string;
+      id: string;
+      // TradeIn: highest instant credit (non-cracked device)
+      maxCredit?: number;
+      // false = gated (campaign / carrier / tier / coupon): do not present as a public price
+      public: boolean;
+      showCard: boolean;
+      startsAt?: string;
+      title: string;
+      // Combo | TradeIn | Discount
+      type: string;
+      validUntil: string;
+      value?: number;
+    }>;
+    sku: string;
+    tradeInBrands: Array<string>;
+  };
+  dropped: { excludedByPageRules?: number; gatedHidden?: number; total: number; };
+  // Offers mapped to the SKU but dropped by the page's rules
+  excludedCount: number;
+  groups: Array<{
+    headline: string;
+    items: Array<{
+      // Whole US-Eastern calendar days from asOf to endsOn; 0 = ends today
+      endsInDays?: number;
+      // US Eastern calendar date the offer ends, YYYY-MM-DD
+      endsOn?: string;
+      // Public offers this one cannot be combined with (choose one)
+      exclusiveWith?: Array<string>;
+      // One sentence to say almost as-is; names are human, amounts are real
+      headline: string;
+      // Names of the items in a bundle
+      includes?: Array<string>;
+      // Add-on deals: list price (MSRP) of those items, USD
+      listPrice?: number;
+      // true: the data has no human name for the item
+      nameUnknown?: boolean;
+      // Percent off when stated by the title or common to several items
+      percentOff?: number;
+      // Add-on deals: price of the item(s) when added with the phone, USD
+      price?: number;
+      // 'up_to': saves is a maximum (trade-in)
+      saveKind?: string;
+      // USD saved; the maximum when saveKind is 'up_to'; vs standalonePrice when savesBasis is vs_standalone
+      saves?: number;
+      // vs_list | vs_standalone (saving is vs the current solo price, not vs list)
+      savesBasis?: string;
+      // [min, max] USD saving across several eligible items
+      savesRange?: Array<number>;
+      // Promotional SKU of the gift; only with nameUnknown
+      sku?: string;
+      // Current sold-alone price, only when savesBasis is vs_standalone
+      standalonePrice?: number;
+      // App perks: dollar value quoted in the offer's own terms
+      value?: number;
+      // 'title' or 'terms' when the number comes from offer text
+      valueSource?: string;
+      // true: no usable saving amount in the data. Say so; never estimate
+      valueUnknown?: boolean;
+    }>;
+    // instant_discount | trade_in | addon_deals | app_perks | conditional, in rank order
+    kind: string;
   }>;
+  maxTradeInCredit?: number;
+  // Offers that cannot be combined
+  notes?: Array<string>;
   sku: string;
+  // Almost quotable overview of the public offers
+  summary: string;
   tradeInBrands: Array<string>;
 }>; };
 ```

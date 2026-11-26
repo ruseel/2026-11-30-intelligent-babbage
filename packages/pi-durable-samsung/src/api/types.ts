@@ -251,7 +251,14 @@ export interface Offer {
   comboCategory?: string;
   promotionalSku?: string;
   bundleSkus?: string[];
-  bundlePricing?: { modelCode: string; currentPrice: number; msrpPrice: number; bundleSkusConsidered?: string[] }[];
+  /** Per phone SKU (`modelCode`): price of the gift/bundle item(s) in `bundleSkusConsidered` when added with that phone. */
+  bundlePricing?: {
+    modelCode: string;
+    currentPrice: number;
+    msrpPrice: number;
+    bundleSkusConsidered?: string[];
+    bundleSkusPrices?: { modelCode: string; currentPrice: number; msrpPrice: number }[];
+  }[];
   discount_description?: { type: string; value: number; skus?: string[] }[];
   /** Carrier deals carry trigger_tags / carfin_trigger / applicableCarrier. */
   applicableCarrier?: unknown;
@@ -276,6 +283,14 @@ export interface Offer {
   multistores?: string[];
   showOfferCard?: boolean;
   imageURL?: string;
+  /** Discount offers: the instant credit given when NO trade-in is used (`noTradeIn`). */
+  noTradeIn?: boolean;
+  /** Combo offers: gift/bundle products with their family name and option tree (names of the gift SKUs). */
+  bundleInfo?: { familyName?: string; options?: Record<string, { modelCode?: string; product?: string[] }[]> }[];
+  /** Combo offers: variants of the gift products (`modelCode`, `pdpFamilyName`). */
+  familyInfo?: { modelCode?: string; pdpFamilyName?: string }[];
+  /** Top-level Discount value (USD), mirrors the `value` entry of `discount_description`. */
+  value?: number;
 }
 
 export interface ExchangeBrand {
@@ -293,7 +308,19 @@ export type PricingPromotionResponse = {
 
 /** data_type=AddOnData: recommended accessories with prices. */
 export interface AddOnDataResponse {
-  addons: { name: string; modelCode: string; msrpPrice: number; currentPrice: number; tabName?: string; pagePath?: string; stockFlag?: string }[];
+  addons: {
+    name: string;
+    modelCode: string;
+    msrpPrice: number;
+    currentPrice?: number;
+    itemName?: string;
+    familyName?: string;
+    /** Other variants (colors/sizes) of the same family. */
+    familyInfo?: { modelCode: string; itemName?: string; msrpPrice?: number; currentPrice?: number }[];
+    tabName?: string;
+    pagePath?: string;
+    stockFlag?: string;
+  }[];
   skuAddonMapping: Record<string, string[]>;
 }
 

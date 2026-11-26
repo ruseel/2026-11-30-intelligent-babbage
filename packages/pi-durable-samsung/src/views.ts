@@ -220,3 +220,68 @@ export type TradeInInfo = {
   keyTerms: string[];
   faq: { question: string; answer: string }[];
 };
+
+/** One buyer-facing offer in an OfferGuide group. Amounts are USD and come from real data (`valueSource`); never estimated. */
+export type OfferItem = {
+  /** One sentence the model can say almost as-is; names are human (internal codes like "SCOM-119017 - GW8 BMSM" are resolved from the gift SKU's catalog name). */
+  headline: string;
+  /** Dollars saved (or, for `saveKind:"up_to"`, the maximum). Against `standalonePrice` when `savesBasis` is "vs_standalone", otherwise against list. */
+  saves?: number;
+  saveKind?: "up_to";
+  /** vs_list = saving vs the bundle list/MSRP; vs_standalone = saving vs the item's current sold-alone price (use this; do not quote the larger list gap as the saving). */
+  savesBasis?: "vs_list" | "vs_standalone";
+  /** Current sold-alone price from AddOnData, only when savesBasis is "vs_standalone". */
+  standalonePrice?: number;
+  /** Several eligible items: saving range in USD (the headline carries one real example). */
+  savesRange?: [number, number];
+  /** Percent off, only when it is not already in the headline's price line (title-stated percent, or a common percent over several items). */
+  percentOff?: number;
+  /** Add-on deals: price of the item(s) when added with the phone and their list price, USD. listPrice is left out when savesBasis is "vs_standalone" (the saving is not measured against it). */
+  price?: number;
+  listPrice?: number;
+  /** Free-app perks only: dollar value quoted in the offer's own terms. */
+  value?: number;
+  /** Set only when the number comes from text rather than price data: "title" | "terms". */
+  valueSource?: string;
+  /** true: the data gives no usable saving amount. Say so; do not estimate. */
+  valueUnknown?: true;
+  /** Names of the items in a bundle, when known. */
+  includes?: string[];
+  /** Promotional SKU of the gift; only set with nameUnknown. */
+  sku?: string;
+  /** true: the data has no human name for this item (the headline says so). */
+  nameUnknown?: true;
+  /** US Eastern calendar date the offer ends (YYYY-MM-DD). Not the UTC date: a 04:59 UTC end is still the previous US day. */
+  endsOn?: string;
+  /** Whole US-Eastern calendar days from asOf to endsOn (0 = ends today). Stable in caches. */
+  endsInDays?: number;
+  /** Titles of public offers this one cannot be combined with (choose one). Alongside top-level `notes`. */
+  exclusiveWith?: string[];
+};
+
+export type OfferGroup = {
+  /** instant_discount | trade_in | addon_deals | app_perks | conditional (in this rank order). */
+  kind: "instant_discount" | "trade_in" | "addon_deals" | "app_perks" | "conditional";
+  headline: string;
+  items: OfferItem[];
+};
+
+/** `samsung_get_offers` output: a curated, ranked view. The raw per-offer list is `details`, only with `detail:true`. */
+export type OfferGuide = {
+  sku: string;
+  /** ISO time the offers were fetched from samsung.com (a cache hit keeps the original fetch time). */
+  asOf: string;
+  /** Almost quotable overview of the public offers. */
+  summary: string;
+  groups: OfferGroup[];
+  /** Pairs that cannot be combined. */
+  notes?: string[];
+  maxTradeInCredit?: number;
+  tradeInBrands: string[];
+  /** Offers mapped to the SKU but dropped by the page's rules (not started, expired, web-disabled, other site). */
+  excludedCount: number;
+  /** How many offers were folded away of the raw set. `total` is the count; extra keys appear only when non-zero. */
+  dropped: { total: number; excludedByPageRules?: number; gatedHidden?: number };
+  /** The raw OfferSummary (every offer with ids, dates, gates), only when `detail:true`. */
+  details?: OfferSummary;
+};

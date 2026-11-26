@@ -56,17 +56,25 @@ test("after the page TTL the page is fetched again and fetchedAt moves", async (
   assert.equal(again.fetchedAt, "2026-11-25T00:11:00.000Z");
 });
 
-test("cached specs report when they were fetched, and expire with the page TTL", async () => {
+test("cached specs and offers report when they were fetched, and the guide's asOf is that time", async () => {
   const { service, tick } = svc();
   const ref = { family: "galaxy-s26" };
   const s1 = await service.getSpecs(ref);
+  const o1 = await service.getOfferGuide(ref);
   assert.equal(s1.fetchedAt, "2026-11-25T00:00:00.000Z");
+  assert.equal(o1.asOf, "2026-11-25T00:00:00.000Z");
   tick(4 * 60_000);
   const n = requested.length;
   const s2 = await service.getSpecs(ref);
-  assert.equal(requested.length, n, "within the page TTL the specs come from the cache (no new request)");
+  const o2 = await service.getOfferGuide(ref);
+  const detail = await service.getOfferGuide(ref, { detail: true });
+  assert.equal(requested.length, n, "within the page TTL, specs and offers come from the cache (no new requests)");
   assert.equal(s2.fetchedAt, s1.fetchedAt, "getSpecs cache hit keeps the original fetchedAt");
+  assert.equal(o2.asOf, o1.asOf, "getOfferGuide cache hit keeps the original fetch time");
+  assert.equal(detail.asOf, o1.asOf);
   tick(7 * 60_000); // 11 minutes in: past the 10-minute page TTL
   const s3 = await service.getSpecs(ref);
+  const o3 = await service.getOfferGuide(ref);
   assert.equal(s3.fetchedAt, "2026-11-25T00:11:00.000Z");
+  assert.equal(o3.asOf, "2026-11-25T00:11:00.000Z");
 });

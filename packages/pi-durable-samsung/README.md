@@ -52,7 +52,7 @@ src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespa
 | `samsung_get_faq` | landing page `/us/<category>/<family>/` FAQPage JSON-LD (S Pen, colors/exclusivity, storage) |
 | `samsung_get_device_facts` | Compare iframe JSON `asset.ecom.samsung.com/public/configurator-pdp/features/<category>.json` (IP rating, S Pen, storage/RAM options) |
 | `samsung_get_footnotes` | buy page `staticData` content-fragment legal footnotes for the SKU (IP68, 1.5 m, "not for beach or pool") |
-| `samsung_get_offers` | `bridge-data?data_type=Offer,ExchangeDevices` with the page's rules; gated offers marked `public:false` |
+| `samsung_get_offers` | `bridge-data?data_type=Offer,ExchangeDevices` (+ `AddOnData` for names and solo prices) with the page's rules, returned as an `OfferGuide`: `summary`, `groups` (instant_discount, trade_in, addon_deals, app_perks, conditional), `notes`; the raw list only with `detail:true` (`service.getOffers` still returns it). Gated offers sit in `conditional`, never as a public price |
 | `samsung_get_trade_in` | `/us/trade-in/` (headline credits, promo window, 15-day ship-back rule, $25 deduction, FAQ) |
 | `samsung_get_reviews` | `initialReviewsData` (page 1), `bv/reviews` beyond; flags `shownOnSamsungCom` |
 | `samsung_compare` | product + specs for 2–4 families → aligned rows |

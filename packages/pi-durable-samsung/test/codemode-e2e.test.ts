@@ -76,3 +76,16 @@ test("codemode: the new tools answer the facts the spec table lacks (S Pen, excl
   assert.match(out, /"maxInstant":800/);
   assert.match(out, /"shipBackDays":15/);
 });
+
+test("codemode: samsung_get_offers returns the curated guide (summary + ranked groups) the tips tell the model to print", async () => {
+  const out = await runCodemode(
+    `
+    const o = await tools.samsung_get_offers({ family: "galaxy-s26" });
+    console.log(o.summary, o.groups.map((g) => ({ kind: g.kind, items: g.items.map((i) => i.headline) })));
+    return { kinds: o.groups.map((g) => g.kind), n: o.groups.reduce((a, g) => a + g.items.length, 0), size: JSON.stringify(o).length };`,
+    "S26 offers?",
+  );
+  assert.match(out, /"kinds":\["instant_discount","trade_in","addon_deals","app_perks","conditional"\]/);
+  assert.match(out, /"n":19/);
+  assert.match(out, /Galaxy Buds4 Pro: \$175 with the phone vs \$179\.99 current standalone/);
+});

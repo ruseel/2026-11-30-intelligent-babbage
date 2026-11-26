@@ -7,11 +7,12 @@
  */
 import { SamsungApiError, SamsungUsApi, type SamsungApiOptions } from "./api/client.ts";
 import { endpoints, ORIGIN } from "./api/endpoints.ts";
-import type { BuyPageProps, CompareFeatures, EcomSku, NextData, Offer, RelationOption, SsrProduct } from "./api/types.ts";
+import type { BuyPageProps, CompareFeatures, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
 import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
+import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
-import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
 
 export type ProductRef = { family: string; category?: string; sku?: string };
 export type SamsungServiceOptions = SamsungApiOptions & {
@@ -33,6 +34,8 @@ export type OfferOptions = {
   includeGated?: boolean;
   signal?: AbortSignal;
 };
+
+type OfferData = { pp: BuyPageProps; p: SsrProduct; res: OfferExchangeResponse; kept: Offer[]; excluded: OfferSummary["excluded"]; now: number; fetchedAt: string };
 
 export class SamsungService {
   readonly api: SamsungUsApi;
@@ -307,17 +310,15 @@ export class SamsungService {
     return out;
   }
 
-  /**
-   * Offers for a SKU after the page's own rules (research/FILTERING.md F16): mapped to the SKU, started, not expired, not
-   * web-disabled, store/site match. Campaign / carrier / tier / coupon offers are kept but marked `public:false` + `gated`.
-   */
-  async getOffers(ref: ProductRef, opts: OfferOptions = {}): Promise<OfferSummary> {
+  /** The SKU's offers after the page's rules (F16), shared by getOffers (raw view) and getOfferGuide (curated view). */
+  async #offerData(ref: ProductRef, opts: OfferOptions): Promise<OfferData> {
     const pp = await this.#page(ref, opts.signal);
     const p = this.#sku(pp, ref);
-    const res = await this.api.getOffers(pp.groupId, opts.signal);
+    const offersKey = `offers:${pp.groupId}`;
+    const res = await this.#doc(offersKey, () => this.api.getOffers(pp.groupId, opts.signal), this.#pageTtl);
+    const fetchedAt = this.#docFetchedAt(offersKey);
     const ids = new Set(res.Offer.skuOfferIdMapping[p.modelCode] ?? []);
     const now = this.#now().getTime();
-    const active = new Set(opts.campaigns ?? []);
     const excluded: OfferSummary["excluded"] = [];
     const kept: Offer[] = [];
     for (const o of res.Offer.offers) {
@@ -326,6 +327,50 @@ export class SamsungService {
       if (reason) excluded.push({ id: o.offer_id, reason });
       else kept.push(o);
     }
+    return { pp, p, res, kept, excluded, now, fetchedAt };
+  }
+
+  /**
+   * Curated, ranked offers for one SKU (see src/offers.ts): instant discounts, trade-in credit, add-on deals priced from the offer's
+   * own bundlePricing, app perks, and gated offers last. Gift SKUs are named from the page's AddOnData catalog (fail-soft: if the
+   * catalog cannot be read, names fall back to the offer title and `nameUnknown` is set). `detail:true` also returns the raw view.
+   */
+  async getOfferGuide(ref: ProductRef, opts: OfferOptions & { detail?: boolean } = {}): Promise<OfferGuide> {
+    const data = await this.#offerData(ref, opts);
+    const { pp, p, res, kept, excluded, now } = data;
+    const active = new Set(opts.campaigns ?? []);
+    const addons = await this.#doc(`addons:${pp.groupId}`, () => this.api.getAddOns(pp.groupId, opts.signal)).catch(() => undefined);
+    const gates = new Map(kept.map((o) => [o.offer_id, offerGate(o, active)]));
+    const shown = kept.filter((o) => opts.includeGated !== false || !gates.get(o.offer_id));
+    const maxTradeIn = Math.max(0, ...kept.filter((o) => o.type === "TradeIn" && !gates.get(o.offer_id)).map((o) => maxTradeInCredit(o) ?? 0));
+    const guide = buildOfferGuide({
+      sku: p.modelCode,
+      offers: shown,
+      gates,
+      titles: new Map(kept.map((o) => [o.offer_id, stripHtml(o.title)])),
+      names: skuNames(addons, kept),
+      prices: addonPrices(addons),
+      now,
+      asOf: data.fetchedAt,
+      ...(maxTradeIn > 0 ? { maxTradeInCredit: maxTradeIn } : {}),
+      tradeInBrands: (res.ExchangeDevices ?? []).map((b) => b.name),
+      excludedCount: excluded.length,
+      ...(opts.includeGated === false ? { gatedHidden: kept.length - shown.length } : {}),
+    });
+    if (opts.detail) guide.details = this.#offerView(data, opts);
+    return guide;
+  }
+
+  /**
+   * Offers for a SKU after the page's own rules (research/FILTERING.md F16): mapped to the SKU, started, not expired, not
+   * web-disabled, store/site match. Campaign / carrier / tier / coupon offers are kept but marked `public:false` + `gated`.
+   */
+  async getOffers(ref: ProductRef, opts: OfferOptions = {}): Promise<OfferSummary> {
+    return this.#offerView(await this.#offerData(ref, opts), opts);
+  }
+
+  #offerView({ p, res, kept, excluded }: OfferData, opts: OfferOptions): OfferSummary {
+    const active = new Set(opts.campaigns ?? []);
     const titles = new Map(kept.map((o) => [o.offer_id, stripHtml(o.title)]));
     let maxTradeIn: number | undefined;
     const offers = kept

@@ -110,6 +110,50 @@ export const offerSummarySchema = obj({
   tradeInBrands: arr(str()),
 });
 
+export const offerItemSchema = obj({
+  headline: str({ description: "One sentence to say almost as-is; names are human, amounts are real" }),
+  saves: opt(num({ description: "USD saved; the maximum when saveKind is 'up_to'; vs standalonePrice when savesBasis is vs_standalone" })),
+  saveKind: opt(str({ description: "'up_to': saves is a maximum (trade-in)" })),
+  savesBasis: opt(str({ description: "vs_list | vs_standalone (saving is vs the current solo price, not vs list)" })),
+  standalonePrice: opt(num({ description: "Current sold-alone price, only when savesBasis is vs_standalone" })),
+  savesRange: opt(arr(num(), { description: "[min, max] USD saving across several eligible items" })),
+  percentOff: opt(num({ description: "Percent off when stated by the title or common to several items" })),
+  price: opt(num({ description: "Add-on deals: price of the item(s) when added with the phone, USD" })),
+  listPrice: opt(num({ description: "Add-on deals: list price (MSRP) of those items, USD" })),
+  value: opt(num({ description: "App perks: dollar value quoted in the offer's own terms" })),
+  valueSource: opt(str({ description: "'title' or 'terms' when the number comes from offer text" })),
+  valueUnknown: opt(bool({ description: "true: no usable saving amount in the data. Say so; never estimate" })),
+  includes: opt(arr(str(), { description: "Names of the items in a bundle" })),
+  sku: opt(str({ description: "Promotional SKU of the gift; only with nameUnknown" })),
+  nameUnknown: opt(bool({ description: "true: the data has no human name for the item" })),
+  endsOn: opt(str({ description: "US Eastern calendar date the offer ends, YYYY-MM-DD" })),
+  endsInDays: opt(num({ description: "Whole US-Eastern calendar days from asOf to endsOn; 0 = ends today" })),
+  exclusiveWith: opt(arr(str(), { description: "Public offers this one cannot be combined with (choose one)" })),
+});
+
+export const offerGuideSchema = obj({
+  sku: str(),
+  asOf: str({ description: "ISO time of this read" }),
+  summary: str({ description: "Almost quotable overview of the public offers" }),
+  groups: arr(
+    obj({
+      kind: str({ description: "instant_discount | trade_in | addon_deals | app_perks | conditional, in rank order" }),
+      headline: str(),
+      items: arr(offerItemSchema),
+    }),
+  ),
+  notes: opt(arr(str(), { description: "Offers that cannot be combined" })),
+  maxTradeInCredit: opt(num()),
+  tradeInBrands: arr(str()),
+  excludedCount: num({ description: "Offers mapped to the SKU but dropped by the page's rules" }),
+  dropped: obj({
+    total: num(),
+    excludedByPageRules: opt(num()),
+    gatedHidden: opt(num()),
+  }),
+  details: opt(offerSummarySchema),
+});
+
 export const reviewSummarySchema = obj({
   sku: str(),
   average: num(),
