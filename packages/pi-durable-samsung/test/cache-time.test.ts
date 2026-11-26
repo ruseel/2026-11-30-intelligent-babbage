@@ -55,3 +55,18 @@ test("after the page TTL the page is fetched again and fetchedAt moves", async (
   assert.ok(requested.length > n, "expired page must be refetched");
   assert.equal(again.fetchedAt, "2026-11-25T00:11:00.000Z");
 });
+
+test("cached specs report when they were fetched, and expire with the page TTL", async () => {
+  const { service, tick } = svc();
+  const ref = { family: "galaxy-s26" };
+  const s1 = await service.getSpecs(ref);
+  assert.equal(s1.fetchedAt, "2026-11-25T00:00:00.000Z");
+  tick(4 * 60_000);
+  const n = requested.length;
+  const s2 = await service.getSpecs(ref);
+  assert.equal(requested.length, n, "within the page TTL the specs come from the cache (no new request)");
+  assert.equal(s2.fetchedAt, s1.fetchedAt, "getSpecs cache hit keeps the original fetchedAt");
+  tick(7 * 60_000); // 11 minutes in: past the 10-minute page TTL
+  const s3 = await service.getSpecs(ref);
+  assert.equal(s3.fetchedAt, "2026-11-25T00:11:00.000Z");
+});

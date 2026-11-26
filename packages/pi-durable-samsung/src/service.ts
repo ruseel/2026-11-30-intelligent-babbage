@@ -52,9 +52,9 @@ export class SamsungService {
   }
 
   /** Cached fetch+parse of a big document, keyed by name. */
-  async #doc<T>(key: string, load: () => Promise<T>): Promise<T> {
+  async #doc<T>(key: string, load: () => Promise<T>, ttl = this.#docTtl): Promise<T> {
     const hit = this.#docs.get(key);
-    if (hit && this.#now().getTime() - hit.at < this.#docTtl) return hit.value as T;
+    if (hit && this.#now().getTime() - hit.at < ttl) return hit.value as T;
     const value = await load();
     this.#docs.set(key, { at: this.#now().getTime(), value });
     return value;
@@ -233,7 +233,9 @@ export class SamsungService {
   async getSpecs(ref: ProductRef, signal?: AbortSignal): Promise<SpecSheet> {
     const pp = await this.#page(ref, signal);
     const p = this.#sku(pp, ref);
-    const all = await this.api.getSpecs(pp.groupId, p.modelCode, signal);
+    // Cached for the page TTL (samsung.com sends cache-control max-age 190-900 s): a hit keeps its real fetch time.
+    const specsKey = `specs:${pp.groupId}:${p.modelCode}`;
+    const all = await this.#doc(specsKey, () => this.api.getSpecs(pp.groupId, p.modelCode, signal), this.#pageTtl);
     // The Specs response covers every region's SKUs of the family (Fold8: 75 vs 31 on the US page). Use the SKU, never a fallback.
     const known = new Set(pp.productData.products.map((x) => x.modelCode));
     const us = all.filter((x) => known.has(x.modelCode));
@@ -245,7 +247,7 @@ export class SamsungService {
       highlights: (s.specHighlights ?? []).map((h) => ({ name: h.name ?? h.desc ?? "", value: h.value })),
       groups,
       url: `${ORIGIN}${p.pagePath}`,
-      fetchedAt: this.#now().toISOString(),
+      fetchedAt: this.#docFetchedAt(specsKey),
     };
     const mem = groups.find((g) => /storage\/memory|memory/i.test(g.group))?.specs ?? [];
     const size = (re: RegExp) => {
