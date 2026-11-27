@@ -9,10 +9,10 @@
  * Runs one after another (not parallel) so the shared samsung.com limiter and the model API see a gentle load, and so the profile's
  * request count can be checked against the client's own counters.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createPiDurableAdapter } from "../src/adapters/pi-durable.ts";
-import { aggregate, formatQuestion, formatRun, profileFile, type QuestionProfile } from "../src/profile.ts";
+import { aggregate, formatQuestion, formatRun, profileFile, uniqueAskDir, type QuestionProfile } from "../src/profile.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string, d: string) => (args.includes(name) ? args[args.indexOf(name) + 1]! : d);
@@ -20,7 +20,7 @@ const question = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 
 if (!question) throw new Error('usage: ask.ts "<question>" [--n 3] [--out <dir>]');
 const n = Math.max(1, Number(flag("--n", "1")));
 const saveAnswers = args.includes("--out");
-const out = flag("--out", `runs/ask-${new Date().toISOString().replace(/[:.]/g, "").slice(0, 15)}`);
+const out = saveAnswers ? flag("--out", `runs/ask-${new Date().toISOString().replace(/[:.]/g, "").slice(0, 20)}`) : uniqueAskDir(new Date(), existsSync);
 mkdirSync(out, { recursive: true });
 
 const adapter = await createPiDurableAdapter({ profile: true });

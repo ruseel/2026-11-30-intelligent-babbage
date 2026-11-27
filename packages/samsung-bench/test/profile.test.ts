@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { importSamsungLib, PI_DIR, piImport } from "../src/adapters/pi-import.ts";
-import { aggregate, formatQuestion, formatRun, observeSamsung, profileQuestion, summarizeQuestion, unionMs, type Span, type TimedEvent } from "../src/profile.ts";
+import { aggregate, formatQuestion, formatRun, observeSamsung, profileHeading, profileQuestion, profileTaskId, summarizeQuestion, unionMs, uniqueAskDir, type Span, type TimedEvent } from "../src/profile.ts";
 
 const U = (p: string) => `https://www.samsung.com${p}`;
 const req = (at: number, url: string, status: number | "error", attempt = 0, ms = 100, waitMs = 0): TimedEvent => ({ at, event: { type: "request", url, attempt, status, waitMs, ms } });
@@ -50,6 +50,24 @@ test("summary: duplicates are repeat first attempts, retries and 404s are counte
 test("unionMs merges overlapping intervals", () => {
   assert.equal(unionMs([[0, 10], [5, 15], [20, 30], [21, 22]]), 25);
   assert.equal(unionMs([]), 0);
+});
+
+test("a returned error still has a profile: the heading does not say otherwise, and the task id shows the status", () => {
+  assert.equal(profileHeading(3, 3), "profile (3 of 3 questions):");
+  assert.equal(profileHeading(2, 3), "profile (2 of 3 questions; 1 timeout or thrown error had no profile):");
+  assert.equal(profileTaskId("q01-s26-ultra-camera-zoom", "error"), "q01-s26-ultra-camera-zoom [error]");
+  assert.equal(profileTaskId("q01", "ok", 2), "q01 r2");
+});
+
+test("two asks in the same millisecond do not share an output directory", () => {
+  const now = new Date("2026-11-27T01:09:12.345Z");
+  const seen = new Set<string>();
+  const a = uniqueAskDir(now, (p) => seen.has(p));
+  seen.add(a);
+  const b = uniqueAskDir(now, (p) => seen.has(p));
+  assert.equal(a, "runs/ask-2026-11-27T010912345");
+  assert.equal(b, "runs/ask-2026-11-27T010912345-2");
+  assert.notEqual(a, b);
 });
 
 const hasLib = existsSync(join(PI_DIR, "src", "index.ts"));

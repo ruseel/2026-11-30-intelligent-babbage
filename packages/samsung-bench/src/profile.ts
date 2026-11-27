@@ -305,3 +305,26 @@ export function formatCompare(a: ProfileFile, b: ProfileFile): string {
   const note = A.questions !== B.questions ? `\nnote: different question counts (${A.questions} vs ${B.questions}): not like-for-like` : "";
   return [line(head), ...cells.map(line)].join("\n") + note + "\nnote: one run per side is one sample; rerun both before reading a small change as real";
 }
+
+/** Label for a question in a run table. A runner status other than ok is appended, so an error that still has a profile is visible. */
+export const profileTaskId = (taskId: string, status?: string, repeat?: number) =>
+  `${taskId}${repeat ? ` r${repeat}` : ""}${status && status !== "ok" ? ` [${status}]` : ""}`;
+
+/** Opening line of a bench profile printout. A question that returned a response is included even when the runner marked it an error. */
+export function profileHeading(have: number, total: number): string {
+  if (have === total) return `profile (${have} of ${total} questions):`;
+  const n = total - have;
+  return `profile (${have} of ${total} questions; ${n} timeout or thrown error had no profile):`;
+}
+
+/** Default ask output directory: down to milliseconds, and a numeric suffix if that path already exists. */
+export function uniqueAskDir(now: Date, exists: (p: string) => boolean, root = "runs"): string {
+  const stamp = now.toISOString().replace(/[:.]/g, "").slice(0, 20);
+  const base = `${root}/ask-${stamp}`;
+  if (!exists(base)) return base;
+  for (let i = 2; i < 1000; i++) {
+    const p = `${base}-${i}`;
+    if (!exists(p)) return p;
+  }
+  throw new Error(`could not find a free ask dir under ${base}`);
+}

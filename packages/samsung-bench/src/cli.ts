@@ -30,7 +30,7 @@ import { CACHE_SCOPES } from "./adapters/samsung-scope.ts";
 import { gradeRun } from "./gradeRun.ts";
 import { judgeConfigFromEnv } from "./judge.ts";
 import { readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
-import { formatCompare, formatRun, profileFile, type ProfileFile, type QuestionProfile } from "./profile.ts";
+import { formatCompare, formatRun, profileFile, profileHeading, profileTaskId, type ProfileFile, type QuestionProfile } from "./profile.ts";
 import { summarize, writeReports, type RunSummary } from "./report.ts";
 import { prepareRunDir, runTasks } from "./runner.ts";
 import { pairedBootstrap } from "./stats.ts";
@@ -73,10 +73,10 @@ async function doRun() {
   const t0 = Date.now();
   try {
     const transcripts = await runTasks(tasks, adapter, { runId, runsDir: RUNS, timeoutMs, concurrency, repeats, prepared: true });
-    const profiles = transcripts.flatMap((t) => (t.response?.profile ? [{ ...t.response.profile, taskId: t.repeat ? `${t.taskId} r${t.repeat}` : t.taskId }] : []));
+    const profiles = transcripts.flatMap((t) => (t.response?.profile ? [{ ...t.response.profile, taskId: profileTaskId(t.taskId, t.status, t.repeat) }] : []));
     if (profiles.length) {
       writeFileSync(join(RUNS, runId, "profile.json"), JSON.stringify(profileFile(runId, profiles), null, 2));
-      console.log(`\nprofile (${profiles.length} of ${transcripts.length} questions; timeouts and errors have none):\n${formatRun(profiles)}`);
+      console.log(`\n${profileHeading(profiles.length, transcripts.length)}\n${formatRun(profiles)}`);
     }
   } finally {
     const summary = adapter.summary?.();
