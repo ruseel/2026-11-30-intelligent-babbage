@@ -1,0 +1,15 @@
+/**
+ * Content-free facts the client and service report to an optional observer, for profiling where a question's time went.
+ * URLs, statuses, cache keys and times only: never a request or response body.
+ */
+export type CacheLayer = "http" | "page" | "doc" | "sitemap";
+
+export type SamsungEvent =
+  /** One HTTP attempt (a retried request reports each attempt; `attempt` 0 is the first). `waitMs` is time queued on the limiter, `ms` the request itself up to the body read. */
+  | { type: "request"; url: string; attempt: number; status: number | "error"; waitMs: number; ms: number }
+  /** The pause before the next attempt of `url`. */
+  | { type: "backoff"; url: string; ms: number }
+  /** A lookup in one of the caches; a miss is followed by the fetch that fills it. */
+  | { type: "cache"; layer: CacheLayer; key: string; hit: boolean };
+
+export type SamsungObserver = (event: SamsungEvent) => void;

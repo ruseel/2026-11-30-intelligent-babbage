@@ -28,7 +28,9 @@ export class Catalog {
   }
 
   async families(signal?: AbortSignal): Promise<{ family: string; category: string }[]> {
-    if (this.#families && Date.now() - this.#families.at < this.ttlMs) return this.#families.list;
+    const fresh = !!this.#families && Date.now() - this.#families.at < this.ttlMs;
+    this.api.observe?.({ type: "cache", layer: "sitemap", key: "families", hit: fresh });
+    if (fresh) return this.#families!.list;
     const queue = [endpoints.sitemap()];
     const seen = new Set(queue);
     const found = new Map<string, { family: string; category: string }>();

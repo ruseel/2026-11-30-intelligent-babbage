@@ -57,7 +57,9 @@ export class SamsungService {
   /** Cached fetch+parse of a big document, keyed by name. */
   async #doc<T>(key: string, load: () => Promise<T>, ttl = this.#docTtl): Promise<T> {
     const hit = this.#docs.get(key);
-    if (hit && this.#now().getTime() - hit.at < ttl) return hit.value as T;
+    const fresh = !!hit && this.#now().getTime() - hit.at < ttl;
+    this.api.observe?.({ type: "cache", layer: "doc", key, hit: fresh });
+    if (fresh) return hit.value as T;
     const value = await load();
     this.#docs.set(key, { at: this.#now().getTime(), value });
     return value;
@@ -96,7 +98,9 @@ export class SamsungService {
     const category = ref.category ?? "smartphones";
     const key = `${category}/${ref.family}`;
     const hit = this.#pages.get(key);
-    if (hit && this.#now().getTime() - hit.at < this.#pageTtl) return hit.data.props.pageProps;
+    const fresh = !!hit && this.#now().getTime() - hit.at < this.#pageTtl;
+    this.api.observe?.({ type: "cache", layer: "page", key, hit: fresh });
+    if (fresh) return hit.data.props.pageProps;
     let data: NextData;
     try {
       data = await this.api.getBuyPage(category, ref.family, signal);

@@ -3,6 +3,7 @@
  */
 import { ASSET_ORIGIN, endpoints, ORIGIN, type BridgeDataType } from "./endpoints.ts";
 import { realSleep, type RequestLimiter } from "./limiter.ts";
+import type { SamsungObserver } from "./observe.ts";
 import type {
   AddOnDataResponse,
   BvReviewsResponse,
@@ -44,6 +45,8 @@ export type SamsungApiOptions = {
   limiter?: RequestLimiter;
   /** Retry with backoff for transient failures (network error, timeout, 408/425/429/5xx, 403 block). 404 and other 4xx are answers, not retried. */
   retry?: RetryOptions;
+  /** Told about every HTTP attempt, backoff and cache lookup (content-free). Unset = nothing is measured. */
+  observe?: SamsungObserver;
 };
 
 /** Statuses worth another attempt. 403 is Akamai's block page: retried after a long pause, and the limiter is told to stop everyone. */
@@ -70,6 +73,8 @@ export class SamsungUsApi {
   readonly #limiter: RequestLimiter | undefined;
   readonly #retry: Required<RetryOptions>;
   readonly stats: ApiStats = { requests: 0, retries: 0, failures: 0 };
+  /** The observer of this client; the service and catalog built on it report their cache lookups here too. */
+  readonly observe: SamsungObserver | undefined;
 
   constructor(options: SamsungApiOptions = {}) {
     const r = options.retry ?? {};
@@ -79,12 +84,14 @@ export class SamsungUsApi {
     this.#ua = options.userAgent ?? DEFAULT_UA;
     this.#timeout = options.timeoutMs ?? 20_000;
     this.#cache = options.cache;
+    this.observe = options.observe;
   }
 
   async text(url: string, signal?: AbortSignal, accept = "application/json, text/plain, */*"): Promise<string> {
     if (!url.startsWith(`${ORIGIN}/`) && !url.startsWith(`${ASSET_ORIGIN}/public/configurator-pdp/`))
       throw new SamsungApiError("Only www.samsung.com (and the Compare JSON on asset.ecom.samsung.com) URLs are allowed", url);
     const cached = await this.#cache?.get(url);
+    if (this.#cache) this.observe?.({ type: "cache", layer: "http", key: url, hit: cached !== undefined });
     if (cached !== undefined) return cached;
     const body = await this.#fetchWithRetry(url, accept, signal);
     await this.#cache?.set(url, body);
@@ -96,9 +103,13 @@ export class SamsungUsApi {
     for (let attempt = 0; ; attempt++) {
       let failure: SamsungApiError;
       let retryAfterMs: number | undefined;
+      const asked = performance.now();
+      let sent: number | undefined; // unset while queued on the limiter: an attempt that never left reports nothing
+      let status: number | "error" = "error";
       try {
-        const once = () => this.#attempt(url, accept, signal);
+        const once = () => ((sent = performance.now()), this.#attempt(url, accept, signal));
         const res = await (this.#limiter ? this.#limiter.run(once, signal) : once());
+        status = res.status;
         if (res.ok) return await res.text();
         failure = new SamsungApiError(`HTTP ${res.status}`, url, res.status);
         const ra = Number(res.headers.get("retry-after"));
@@ -107,6 +118,8 @@ export class SamsungUsApi {
       } catch (e) {
         if (signal?.aborted) throw e; // the caller gave up: never retry that
         failure = e instanceof SamsungApiError ? e : new SamsungApiError(`Request failed (Akamai may be blocking this IP): ${String(e)}`, url);
+      } finally {
+        if (sent !== undefined) this.observe?.({ type: "request", url, attempt, status, waitMs: sent - asked, ms: performance.now() - sent });
       }
       const retryable = failure.status === undefined || RETRYABLE.has(failure.status);
       if (!retryable || attempt >= retries) {
@@ -114,7 +127,9 @@ export class SamsungUsApi {
         throw failure;
       }
       this.stats.retries++;
-      await sleep(retryAfterMs ?? Math.floor(random() * Math.min(maxDelayMs, baseDelayMs * 2 ** attempt)), signal);
+      const delay = retryAfterMs ?? Math.floor(random() * Math.min(maxDelayMs, baseDelayMs * 2 ** attempt));
+      this.observe?.({ type: "backoff", url, ms: delay });
+      await sleep(delay, signal);
     }
   }
 
