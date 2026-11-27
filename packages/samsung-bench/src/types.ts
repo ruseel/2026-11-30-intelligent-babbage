@@ -1,3 +1,4 @@
+import type { QuestionProfile } from "./profile.ts";
 /** Benchmark data model. Tasks are JSON files in tasks/; see README "Task format". */
 
 export type FactBase = {
@@ -153,8 +154,8 @@ export type AgentResponse = {
   finishReason?: string;
   /** How the agent's run ended ("done" = answered; e.g. "unanswered" after the maxTurns cap). The runner records anything but "done" as an error. */
   submissionStatus?: string;
-  /** Per-task counters the adapter wants kept (samsung.com requests, retries, ...). */
-  stats?: Record<string, number>;
+  /** Where the time went (pi-durable adapter with profiling on): content-free numbers, see src/profile.ts. */
+  profile?: QuestionProfile;
 };
 
 /** Where the Samsung page/doc caches live: one per task (cold, order-independent), per repeat round, or for the whole run. */
@@ -167,6 +168,8 @@ export type AdapterOptions = {
   maxTurns: number;
   /** Shared samsung.com request limits: all tasks of the process draw from one limiter. */
   samsung: { ratePerSec: number; burst: number; maxConcurrent: number; retries: number };
+  /** Record a QuestionProfile per question (model turns, tool calls, samsung.com requests). Off unless a CLI turns it on. */
+  profile?: boolean;
 };
 
 export type Adapter = {

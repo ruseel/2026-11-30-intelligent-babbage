@@ -13,12 +13,14 @@
  *   --max-turns <n>       tool rounds one task may take before it is cut off as an error (default 12, env PI_MAX_TURNS)
  *   --samsung-rps <n> --samsung-burst <n> --samsung-concurrency <n> --samsung-retries <n>
  *                         shared samsung.com limits (defaults 4 req/s, burst 12, 4 in flight, 2 retries with backoff)
+ *   --no-profile          skip the per-question time profile (pi-durable adapter; on by default, written to runs/<id>/profile.json)
  *   --overwrite           wipe an existing run id's transcripts/meta/grades instead of refusing
  *   --no-judge            skip the LLM judge even if a key is set
  *   --max-age-days <n>    volatile facts older than this are skipped (default 3, env GT_MAX_AGE_DAYS)
  *   --strict-stale        grade volatile facts even when stale
  *   --now <iso>           grading clock (tests / replays)
  * compare --a <runId> --b <runId>: paired bootstrap of the score / pass-rate difference over tasks (95% interval).
+ * profile [--run-id <id>]: print a run's per-question time profile and aggregate. profile --a <runId> --b <runId>: before/after.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -28,6 +30,7 @@ import { CACHE_SCOPES } from "./adapters/samsung-scope.ts";
 import { gradeRun } from "./gradeRun.ts";
 import { judgeConfigFromEnv } from "./judge.ts";
 import { readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
+import { formatCompare, formatRun, profileFile, type ProfileFile, type QuestionProfile } from "./profile.ts";
 import { summarize, writeReports, type RunSummary } from "./report.ts";
 import { prepareRunDir, runTasks } from "./runner.ts";
 import { pairedBootstrap } from "./stats.ts";
@@ -64,12 +67,17 @@ async function doRun() {
   };
   console.log(`run ${runId}: ${tasks.length} tasks x ${repeats} repeat(s) (suite ${suite}) via ${adapterSpec}; concurrency ${concurrency}, cache ${cacheScope}, maxTurns ${config.maxTurns}`);
   prepareRunDir(RUNS, runId, flag("--overwrite")); // refuse a reused id before anything is created or called
-  const adapter = await createAdapter(adapterSpec, TASKS, { cacheScope, maxTurns: config.maxTurns, samsung: config.samsung });
+  const adapter = await createAdapter(adapterSpec, TASKS, { cacheScope, maxTurns: config.maxTurns, samsung: config.samsung, profile: !flag("--no-profile") });
   const meta: RunMeta = { runId, adapter: adapter.name, suite, tasks: tasks.map((t) => t.id), repeats, createdAt: new Date().toISOString(), status: "running", config };
   writeMeta(RUNS, meta); // written first: a run that dies still leaves its plan behind, so grading cannot lose tasks
   const t0 = Date.now();
   try {
-    await runTasks(tasks, adapter, { runId, runsDir: RUNS, timeoutMs, concurrency, repeats, prepared: true });
+    const transcripts = await runTasks(tasks, adapter, { runId, runsDir: RUNS, timeoutMs, concurrency, repeats, prepared: true });
+    const profiles = transcripts.flatMap((t) => (t.response?.profile ? [{ ...t.response.profile, taskId: t.repeat ? `${t.taskId} r${t.repeat}` : t.taskId }] : []));
+    if (profiles.length) {
+      writeFileSync(join(RUNS, runId, "profile.json"), JSON.stringify(profileFile(runId, profiles), null, 2));
+      console.log(`\nprofile (${profiles.length} of ${transcripts.length} questions; timeouts and errors have none):\n${formatRun(profiles)}`);
+    }
   } finally {
     const summary = adapter.summary?.();
     await adapter.close?.();
@@ -130,11 +138,27 @@ function doCompare() {
   console.log(`  pass rate  A-B: ${f(pass, 100, " pts")}`);
 }
 
+function doProfile() {
+  const load = (id: string): ProfileFile => {
+    const f = join(RUNS, id, "profile.json");
+    if (!existsSync(f)) throw new Error(`${id} has no profile.json (run it with the pi-durable adapter, without --no-profile)`);
+    return JSON.parse(readFileSync(f, "utf8")) as ProfileFile;
+  };
+  if (opt("--a") || opt("--b")) {
+    if (!opt("--a") || !opt("--b")) throw new Error("profile compare needs --a <runId> and --b <runId>");
+    console.log(formatCompare(load(opt("--a")!), load(opt("--b")!)));
+  } else {
+    const p = load(opt("--run-id") ?? latestRun());
+    console.log(`${p.runId}\n${formatRun(p.questions as QuestionProfile[], p.aggregate)}`);
+  }
+}
+
 async function main() {
   if (cmd === "run") await doRun();
   else if (cmd === "grade") await doGrade(opt("--run-id") ?? latestRun());
   else if (cmd === "report") { writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); console.log(`wrote ${join(RESULTS, "report.md")}`); }
   else if (cmd === "compare") doCompare();
+  else if (cmd === "profile") doProfile();
   else if (cmd === "all") { await doRun(); await doGrade(runId); writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); console.log(`wrote ${join(RESULTS, "report.md")}`); }
   else { console.error(`unknown command ${cmd}`); process.exit(2); }
 }

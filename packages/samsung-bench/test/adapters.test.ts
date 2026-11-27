@@ -33,15 +33,21 @@ test("cli adapter: JSON on stdin, JSON or text on stdout, killed on timeout", as
 });
 
 test("pi-durable adapter wiring with the faux provider", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
-  const prev = { PI_PROVIDER: process.env.PI_PROVIDER, PI_MODEL_ID: process.env.PI_MODEL_ID, PI_BASE_URL: process.env.PI_BASE_URL, PI_FAUX_TEXT: process.env.PI_FAUX_TEXT };
+  const prev = { PI_PROVIDER: process.env.PI_PROVIDER, PI_MODEL_ID: process.env.PI_MODEL_ID, PI_BASE_URL: process.env.PI_BASE_URL, PI_FAUX_TEXT: process.env.PI_FAUX_TEXT, PI_FAUX_CODE: process.env.PI_FAUX_CODE };
   process.env.PI_PROVIDER = "faux";
   process.env.PI_MODEL_ID = "faux-1";
   process.env.PI_FAUX_TEXT = "faux says 200 MP";
   delete process.env.PI_BASE_URL;
+  delete process.env.PI_FAUX_CODE; // a leftover script would make the faux model call live samsung.com
   try {
     const a = await createAdapter("pi-durable", TASKS);
     const r = await a.ask({ taskId: "q01", question: tasks[0]!.question, persona: { summary: "", age: 1, occupation: "", location: "" }, site: "us" }, { signal: new AbortController().signal, timeoutMs: 30000 });
     assert.equal(r.answer, "faux says 200 MP");
+    assert.equal(r.profile, undefined, "profiling is off unless asked for");
+    const p = await (await createAdapter("pi-durable", TASKS, { profile: true })).ask({ taskId: "q01", question: tasks[0]!.question, persona: { summary: "", age: 1, occupation: "", location: "" }, site: "us" }, { signal: new AbortController().signal, timeoutMs: 30000 });
+    assert.equal(p.profile?.taskId, "q01");
+    assert.equal(p.profile?.model.turns.length, 1);
+    assert.ok(!JSON.stringify(p.profile).includes("200 MP") && !JSON.stringify(p.profile).includes(tasks[0]!.question.slice(0, 20)), "no answer or question text");
   } finally {
     for (const [k, v] of Object.entries(prev)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
   }

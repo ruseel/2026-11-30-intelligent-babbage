@@ -79,6 +79,35 @@ the paired-bootstrap difference between two graded runs.
   unknown task as a failed result instead of dropping it, ignores transcripts it does not list, and without a `meta.json` infers tasks, repeats
   and suite from the transcripts.
 
+### Where the time goes (profile)
+
+Every question the `pi-durable` adapter answers gets a profile, recorded in the process with no collector, exporter or deploy:
+
+```bash
+source /workspace/up-env.sh                     # model settings; the API key stays in the environment
+npm run ask -- "갤럭시는 방수가 돼?"            # from the repo root: the answer, then its profile
+npm run bench:us -- --adapter pi-durable        # a table with one row per question plus the totals
+npm run profile -- --run-id <id>                # print a run's profile again
+npm run profile -- --a <before> --b <after>     # before/after aggregates
+```
+
+A profile has:
+
+- the total time, split into model turns, samsung.com time (any request queued or in flight), and the rest (sandbox, harness, parsing);
+- each model turn's time, its time to first chunk, and its tokens, plus model-API retries;
+- tool calls per tool, and how many failed or were aborted;
+- samsung.com requests, duplicates (a first attempt at a URL the question already requested), 404s, other errors, retries and their
+  backoff, limiter wait, and cache hits and misses per layer (page, doc, sitemap), with the duplicated and 404 paths and the slowest requests.
+
+It comes from the harness's own telemetry (an in-memory pi-telemetry recorder handed to `Harness.open`) and from the samsung.com
+client's observer (`SamsungApiOptions.observe`). Parallel questions share one limiter, so each event is matched to its question through
+an `AsyncLocalStorage`. A profile holds numbers, tool names and samsung.com URLs only, never the question or the answer. The bench writes
+`runs/<id>/profile.json`; `ask` writes `runs/ask-<time>/profile.json` and saves the answers only when given `--out`. Profiling is off in
+the unit tests and with `--no-profile`. A question that times out or errors has no profile.
+
+`PI_PROVIDER=faux PI_FAUX_CODE='<codemode script>'` replaces the model with one fixed codemode script against live samsung.com. Use it to
+measure a samsung-side change with no model key and no model variance.
+
 ## Korean suite (`--suite kr`)
 
 30 tasks (`tasks-kr/k01…k30`), one per persona sampled from **nvidia/Nemotron-Personas-Korea** (1,000,000 synthetic Korean

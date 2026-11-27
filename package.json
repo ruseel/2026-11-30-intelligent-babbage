@@ -16,6 +16,8 @@
     "live": "npm run live -w pi-durable-samsung",
     "bench:us": "npm run bench -w samsung-bench -- --suite us",
     "bench:kr": "npm run bench -w samsung-bench -- --suite kr",
+    "ask": "npm run ask -w samsung-bench --",
+    "profile": "npm run profile -w samsung-bench --",
     "bench:mock": "npm run bench:mock -w samsung-bench && npm run bench:kr:mock -w samsung-bench",
     "refresh": "npm run refresh -w samsung-bench"
   }

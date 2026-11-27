@@ -3,7 +3,8 @@
  * Samsung extension, driven by a real model. One fresh in-memory harness per question.
  *
  *   PI_PROVIDER=openai PI_MODEL_ID=<model id> OPENAI_API_KEY=... npm run bench -- --adapter pi-durable
- *   PI_PROVIDER=faux  (offline wiring check: the model just replies PI_FAUX_TEXT, no tools)
+ *   PI_PROVIDER=faux  (offline wiring check: the model just replies PI_FAUX_TEXT, no tools; with PI_FAUX_CODE=<codemode script> it
+ *                      first runs that script against live samsung.com, a model-free way to profile the samsung side)
  *
  *   PI_PROVIDER=upstage PI_MODEL_ID=solar-mini-4-5-preview PI_BASE_URL=https://api.upstage.ai/v1 PI_API_KEY_ENV=UPSTAGE_API_KEY
  *     (any OpenAI-compatible chat/completions endpoint: PI_BASE_URL set => a custom provider named PI_PROVIDER is built from
@@ -19,15 +20,19 @@
  *
  * A single module-level SamsungService is reused across tasks so its 10-minute page cache and 1-hour doc cache are shared.
  *
+ * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
+ * handed to Harness.open, and every samsung.com client reports to profile.ts's observer; the response carries a QuestionProfile.
+ *
  * Env: PI_SAMSUNG_DIR (default packages/pi-durable-samsung in the workspace), PI_PROVIDER, PI_MODEL_ID, PI_SYSTEM (preamble override).
  * Provider modules come from @earendil-works/pi-ai/providers/<PI_PROVIDER> (export `<name>Provider`); API keys are
  * read by pi-ai from the provider's usual env var (e.g. OPENAI_API_KEY, ANTHROPIC_API_KEY).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Adapter, AdapterOptions } from "../types.ts";
+import type { Adapter, AdapterOptions, AgentResponse } from "../types.ts";
 import { importSamsungLib, piImport } from "./pi-import.ts";
 import { createServiceScope } from "./samsung-scope.ts";
+import { noteModelRetry, observeSamsung, profileQuestion, type Span } from "../profile.ts";
 
 const PREAMBLE =
   "You answer shopping questions about Samsung products on samsung.com/us. Use code mode and the samsung_* tools to look things up; never guess prices or specs. Prices live on /buy/ pages. Quote prices in USD with the fetchedAt time, cite the samsung.com URLs you used, and say when something could not be verified.";
@@ -40,7 +45,7 @@ let shared: { limiter: any; catalog: any } | undefined;
 async function sharedInfra(lib: any, o: AdapterOptions["samsung"]) {
   if (!shared) {
     const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
-    const catalog = new lib.Catalog(new lib.SamsungUsApi({ limiter, retry: { retries: o.retries } }));
+    const catalog = new lib.Catalog(new lib.SamsungUsApi({ limiter, retry: { retries: o.retries }, observe: observeSamsung }));
     shared = { limiter, catalog };
   }
   return shared;
@@ -88,6 +93,7 @@ function installModelRetry() {
         return res;
       }
       modelRetryStats.retries++;
+      noteModelRetry();
       await res.body?.cancel().catch(() => undefined);
       await new Promise((r) => setTimeout(r, Math.floor(Math.random() * Math.min(3000, 400 * 2 ** attempt))));
     }
@@ -112,20 +118,24 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
   const infra = await sharedInfra(lib, opt.samsung);
   const scope = createServiceScope(
     opt.cacheScope,
-    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog }),
+    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, observe: observeSamsung }),
     (svc: any) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
   );
 
-  return {
+  const adapter = {
     ...(opt.cacheScope === "repeat" ? { newRepeat: (r: number) => scope.newRepeat(r) } : {}),
     summary: () => ({ cacheScope: opt.cacheScope, model: { ...modelRetryStats }, samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight } }),
     name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
-    async ask(req, { signal }) {
+    /** `telemetry` is the question's recorder when profiling. */
+    async ask(req: Parameters<Adapter["ask"]>[0], { signal }: { signal: AbortSignal }, telemetry?: unknown): Promise<AgentResponse> {
       const models = ai.createModels();
       if (provider === "faux") {
         const faux = ai.fauxProvider();
         models.setProvider(faux.provider);
-        faux.setResponses([ai.fauxAssistantMessage([ai.fauxText(process.env.PI_FAUX_TEXT ?? `faux answer to: ${req.question}`)])]);
+        const text = ai.fauxAssistantMessage([ai.fauxText(process.env.PI_FAUX_TEXT ?? `faux answer to: ${req.question}`)]);
+        // PI_FAUX_CODE: the scripted model first runs this codemode script (live samsung.com), so the samsung side can be profiled with no model key or model variance
+        const code = process.env.PI_FAUX_CODE;
+        faux.setResponses(code ? [ai.fauxAssistantMessage([ai.fauxToolCall("codemode", { code }, { id: "faux-1" })], { stopReason: "toolUse" }), text] : [text]);
       } else if (process.env.PI_BASE_URL) {
         const { createProvider } = await piImport("@earendil-works/pi-ai", "./models");
         const { openAICompletionsApi } = await piImport("@earendil-works/pi-ai", "./api/openai-completions.lazy");
@@ -168,7 +178,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
       const lease = scope.acquire();
       registry.install(createSamsungExtension({ service: lease.service }));
       registry.install(durable.defineExtension({ name: "bench-persona", sections: [durable.section("preamble", () => process.env.PI_SYSTEM ?? PREAMBLE, { tag: false })] }));
-      const harness = await durable.Harness.open(new durable.MemoryStorage(), { models, registry }, context);
+      const harness = await durable.Harness.open(new durable.MemoryStorage(), { models, registry, ...(telemetry ? { telemetry } : {}) }, context);
       try {
         const root = await harness.root(context, { agent: { model: { provider, modelId } } });
         const toolMode = process.env.PI_TOOL_MODE ?? "codemode";
@@ -198,12 +208,10 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
           (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),
           { inputTokens: 0, outputTokens: 0, costUsd: 0 });
         const reason = outcome?.failure?.reason ?? outcome?.reason;
-        const stats = opt.cacheScope === "task" ? { samsungRequests: lease.service.api.stats.requests, samsungRetries: lease.service.api.stats.retries } : undefined;
         return {
           answer, trace, usage,
           ...(lastAssistant?.stopReason ? { finishReason: String(lastAssistant.stopReason) } : {}),
           ...(outcome?.status ? { submissionStatus: reason && outcome.status !== "done" ? `${outcome.status} (${reason})` : String(outcome.status) } : {}),
-          ...(stats ? { stats } : {}),
         };
       } finally {
         lease.release();
@@ -212,4 +220,24 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
       }
     },
   };
+  if (!opt.profile) return adapter;
+  const { InMemoryTelemetryContext } = await piImport("@earendil-works/pi-telemetry");
+  return {
+    ...adapter,
+    async ask(req, o) {
+      const r = await profileQuestion(req.taskId, new InMemoryTelemetryContext(), spansOf, (tel) => adapter.ask(req, o, tel));
+      if ("error" in r) throw r.error;
+      return { ...r.value!, profile: r.profile };
+    },
+  };
+}
+
+/** Every settled span of a recorder (one recorder per question, so these are that question's spans). */
+async function spansOf(tel: any): Promise<Span[]> {
+  const out: Span[] = [];
+  for (let cursor: string | undefined; ; ) {
+    const page = await tel.findTraces({ limit: 100, ...(cursor ? { cursor } : {}) });
+    for (const t of page.traces) out.push(...t.spans);
+    if (!(cursor = page.cursor)) return out;
+  }
 }

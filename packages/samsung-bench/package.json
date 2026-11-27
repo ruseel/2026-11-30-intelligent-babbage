@@ -13,6 +13,8 @@
     "run": "node --experimental-strip-types src/cli.ts run",
     "grade": "node --experimental-strip-types src/cli.ts grade",
     "report": "node --experimental-strip-types src/cli.ts report",
+    "profile": "node --experimental-strip-types src/cli.ts profile",
+    "ask": "node --experimental-strip-types scripts/ask.ts",
     "validate": "node --experimental-strip-types scripts/validate-tasks.ts",
     "refresh": "node --experimental-strip-types scripts/refresh-ground-truth.ts",
     "personas": "node --experimental-strip-types scripts/sample-personas.ts",
