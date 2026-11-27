@@ -3,6 +3,7 @@
  */
 import { ASSET_ORIGIN, endpoints, ORIGIN, type BridgeDataType } from "./endpoints.ts";
 import { realSleep, type RequestLimiter } from "./limiter.ts";
+import { getHttpCacheOutcome } from "./http-cache-outcome.ts";
 import type { SamsungObserver } from "./observe.ts";
 import type {
   AddOnDataResponse,
@@ -109,7 +110,13 @@ export class SamsungUsApi {
       try {
         const once = () => ((sent = performance.now()), this.#attempt(url, accept, signal));
         const res = await (this.#limiter ? this.#limiter.run(once, signal) : once());
-        status = res.status;
+        const outcome = getHttpCacheOutcome(res);
+        if (outcome) this.observe?.({ type: "cache", layer: "http", key: url, hit: outcome !== "miss", ...(outcome === "revalidated" ? { revalidated: true } : {}) });
+        if (outcome === "hit") {
+          sent = undefined; // not a network attempt: skip the request event in `finally`
+          return await res.text();
+        }
+        status = outcome === "revalidated" ? 304 : res.status;
         if (res.ok) return await res.text();
         failure = new SamsungApiError(`HTTP ${res.status}`, url, res.status);
         const ra = Number(res.headers.get("retry-after"));
@@ -134,13 +141,20 @@ export class SamsungUsApi {
   }
 
   async #attempt(url: string, accept: string, signal?: AbortSignal): Promise<Response> {
-    this.stats.requests++;
     const timeout = AbortSignal.timeout(this.#timeout);
-    return this.#fetch(url, {
-      headers: { "user-agent": this.#ua, accept, "accept-language": "en-US,en;q=0.9" },
-      redirect: "follow",
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-    });
+    try {
+      const res = await this.#fetch(url, {
+        headers: { "user-agent": this.#ua, accept, "accept-language": "en-US,en;q=0.9" },
+        redirect: "follow",
+        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      });
+      // A fresh RFC 9111 hit never left the box: it is not an HTTP attempt.
+      if (getHttpCacheOutcome(res) !== "hit") this.stats.requests++;
+      return res;
+    } catch (e) {
+      this.stats.requests++;
+      throw e;
+    }
   }
 
   async json<T>(url: string, signal?: AbortSignal): Promise<T> {

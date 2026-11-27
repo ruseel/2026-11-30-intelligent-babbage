@@ -36,6 +36,7 @@ Note `earendil-works/pi-durable` itself is not a public repo (404); the package 
 src/api/endpoints.ts   exact URL builders for the observed endpoints only
 src/api/types.ts       response models from real samples (optional/uncertain fields marked)
 src/api/client.ts      SamsungUsApi: typed fetch client (host allow-list, timeout, abort, optional cache, bot-wall detection)
+src/api/http-cache.ts  Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
 src/service.ts         SamsungService: merges SSR + ecom-data, normalizes specs/offers/reviews, compare()
 src/views.ts, schemas.ts  agent-facing view types and the matching pi-schema (structuredOutputSchema)
@@ -117,6 +118,12 @@ const svc = new SamsungService();
 await svc.getProduct({ family: "galaxy-a37-5g" });                 // normalized view
 const raw = await new SamsungUsApi().getEcomData("584883");        // raw typed response
 ```
+
+
+On Node, wrap `fetch` with `createHttpCache` / `createHttpCacheFetch` from `pi-durable-samsung/http-cache` so GET responses
+are kept for 24 hours (configurable `ttlSeconds`, or `SAMSUNG_HTTP_CACHE_TTL`) regardless of the origin `cache-control`.
+The default store is in memory (room for several 4 MB landing pages); `SAMSUNG_HTTP_CACHE=<path>` (or `path`) uses SQLite.
+Workers should keep passing their own `fetch` and must not import that module. `npm run live:cache` is a two-page live check.
 
 ## Caveats
 

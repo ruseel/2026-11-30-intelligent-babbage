@@ -12,5 +12,6 @@
     "target": "ES2022",
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["src/**/*.ts", "examples/**/*.ts"]
+  "include": ["src/**/*.ts", "examples/**/*.ts"],
+  "exclude": ["src/api/http-cache.ts"]
 }

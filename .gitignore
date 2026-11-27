@@ -19,3 +19,8 @@ packages/samsung-bench/ground-truth/raw-kr/
 
 # Model request dumps from PI_DUMP_REQUESTS
 dumps/
+
+# Local undici HTTP cache (SAMSUNG_HTTP_CACHE)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

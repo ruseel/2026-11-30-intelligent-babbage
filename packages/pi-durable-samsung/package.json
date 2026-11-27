@@ -8,18 +8,20 @@
   "exports": {
     ".": "./src/index.ts",
     "./api": "./src/api/client.ts",
-    "./service": "./src/service.ts"
+    "./service": "./src/service.ts",
+    "./http-cache": "./src/api/http-cache.ts"
   },
   "files": [
     "src",
     "README.md"
   ],
   "scripts": {
-    "check": "tsc -p .",
+    "check": "tsc -p . && tsc -p tsconfig.node.json",
     "test": "node --test --experimental-strip-types test/*.test.ts",
     "fixtures": "python3 scripts/make-fixtures.py",
     "declarations": "node --experimental-strip-types scripts/declarations.ts",
-    "live": "node --experimental-strip-types scripts/live-check.ts"
+    "live": "node --experimental-strip-types scripts/live-check.ts",
+    "live:cache": "node --experimental-strip-types scripts/http-cache-check.ts"
   },
   "peerDependencies": {
     "@earendil-works/pi-durable": ">=1.6.0",
@@ -27,12 +29,15 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20251101.0",
+    "@earendil-works/chord": "1.6.0",
+    "@earendil-works/pi-ai": "1.6.0",
+    "@earendil-works/pi-codemode": "1.6.0",
     "@earendil-works/pi-durable": "1.6.0",
     "@earendil-works/pi-schema": "1.6.0",
-    "@earendil-works/pi-ai": "1.6.0",
-    "@earendil-works/chord": "1.6.0",
-    "@earendil-works/pi-codemode": "1.6.0",
-    "typescript": "^5.9.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "undici": "^8.13.1"
   }
 }

@@ -9,7 +9,7 @@ export type SamsungEvent =
   | { type: "request"; url: string; attempt: number; status: number | "error"; waitMs: number; ms: number }
   /** The pause before the next attempt of `url`. */
   | { type: "backoff"; url: string; ms: number }
-  /** A lookup in one of the caches; a miss is followed by the fetch that fills it. */
-  | { type: "cache"; layer: CacheLayer; key: string; hit: boolean };
+  /** A lookup in one of the caches; a miss is followed by the fetch that fills it. `revalidated` means the RFC 9111 HTTP cache sent a conditional request and got 304. */
+  | { type: "cache"; layer: CacheLayer; key: string; hit: boolean; revalidated?: boolean };
 
 export type SamsungObserver = (event: SamsungEvent) => void;
