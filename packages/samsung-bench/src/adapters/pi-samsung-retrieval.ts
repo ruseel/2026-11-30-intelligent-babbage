@@ -6,7 +6,7 @@
  *   --adapter pi-retrieval      (falls back to the older SamsungClient API if SamsungService is absent)
  */
 import type { Adapter } from "../types.ts";
-import { importSamsungLib } from "./pi-import.ts";
+import { importSamsungLib, samsungHttpFetch } from "./pi-import.ts";
 
 // Which extra library tools a question calls for (keyword routing like an agent's tool choice; no task-specific facts).
 const WANTS_FAQ = /pen|stylus|colou?r|exclusive|storage|water|dust|waterproof|battery|privacy|transfer|iphone|ios|펜|스타일러스|색상|컬러|색깔|전용|단독|용량|저장|방수|방진|배터리|프라이버시|사생활|아이폰|옮기/i;
@@ -64,7 +64,8 @@ export function productNames(question: string): string[] {
 export async function createPiRetrievalAdapter(): Promise<Adapter> {
   const lib = await importSamsungLib();
   if (typeof lib.SamsungService !== "function") throw new Error("pi-durable-samsung exports no SamsungService (library API changed?)");
-  const svc = new lib.SamsungService({});
+  const fetch = await samsungHttpFetch();
+  const svc = new lib.SamsungService(fetch ? { fetch } : {});
   const safe = async <T>(trace: unknown[], name: string, f: () => Promise<T>): Promise<T | undefined> => {
     try { const r = await f(); trace.push({ tool: name, ok: true }); return r; } catch (e) { trace.push({ tool: name, error: e instanceof Error ? e.message : String(e) }); return undefined; }
   };

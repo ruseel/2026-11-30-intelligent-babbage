@@ -41,3 +41,23 @@ export async function importSamsungLib(): Promise<any> {
   if (!existsSync(p)) throw new Error(`pi-durable-samsung not found at ${p} (set PI_SAMSUNG_DIR)`);
   return import(pathToFileURL(p).href);
 }
+
+/** Node-only undici HTTP cache from the library. Missing in an older checkout: callers fall back to plain fetch. */
+export async function importSamsungHttpCache(): Promise<any> {
+  const p = join(PI_DIR, "src", "api", "http-cache.ts");
+  if (!existsSync(p)) return undefined;
+  return import(pathToFileURL(p).href);
+}
+
+/** A process-wide cached `fetch` for samsung.com. `SAMSUNG_HTTP_CACHE` is a SQLite path; `SAMSUNG_HTTP_CACHE_TTL` is seconds (default 86400). */
+export async function samsungHttpFetch(): Promise<typeof fetch | undefined> {
+  const mod = await importSamsungHttpCache();
+  if (typeof mod?.createHttpCache !== "function") return undefined;
+  const path = process.env.SAMSUNG_HTTP_CACHE;
+  const ttl = process.env.SAMSUNG_HTTP_CACHE_TTL;
+  const cache = mod.createHttpCache({
+    ...(path ? { path } : {}),
+    ...(ttl !== undefined && Number.isFinite(Number(ttl)) && Number(ttl) >= 0 ? { ttlSeconds: Number(ttl) } : {}),
+  });
+  return cache.fetch as typeof fetch;
+}

@@ -67,6 +67,7 @@ the paired-bootstrap difference between two graded runs.
   max turns, the samsung.com limits and the model settings, so two runs can be checked for like-for-like (`compare` warns when they differ).
   The sitemap list is shared in every scope (it is the same for every task). Comparing a `run`-scoped result with a `task`-scoped one is
   what confounded the first US and KR runs.
+- **HTTP cache.** `ask` and the `pi-durable` / `pi-retrieval` adapters give the samsung.com client an undici RFC 9111 cache with a 24-hour TTL (origin `max-age` is ignored, so a 4 MB landing page and a buy page both reuse the body with no network until the TTL elapses). The default store is in memory for the process; `SAMSUNG_HTTP_CACHE=<sqlite path>` persists it, `SAMSUNG_HTTP_CACHE_TTL=<seconds>` changes the TTL. This sits below `--cache-scope`: a `task` scope still gets a fresh parsed page, but the HTML may come from the HTTP cache.
 - **fetchedAt** is the time the data was really fetched: a cache hit reports the original fetch time, not the time of the call.
 - **Parallelism within Akamai's limits.** `--concurrency` (default 4, capped at 8) runs tasks side by side, but every samsung.com request of
   the process goes through ONE limiter (token bucket 4 req/s, burst 12, 4 in flight; a 403/429 pauses everyone) and transient failures are

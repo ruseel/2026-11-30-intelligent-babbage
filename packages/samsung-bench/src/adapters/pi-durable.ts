@@ -30,7 +30,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Adapter, AdapterOptions, AgentResponse } from "../types.ts";
-import { importSamsungLib, piImport } from "./pi-import.ts";
+import { importSamsungLib, piImport, samsungHttpFetch } from "./pi-import.ts";
 import { createServiceScope } from "./samsung-scope.ts";
 import { noteModelRetry, observeSamsung, profileQuestion, type Span } from "../profile.ts";
 
@@ -41,12 +41,14 @@ const DEFAULTS: AdapterOptions = { cacheScope: "task", maxTurns: 12, samsung: { 
 
 /** One limiter and one family catalog (the sitemap list) for the process: parallel tasks share the samsung.com rate budget, and the
  *  sitemap is the same for every task so sharing it is not a cache-scope leak. Page and doc caches follow the cache scope instead. */
-let shared: { limiter: any; catalog: any } | undefined;
+let shared: { limiter: any; catalog: any; fetch?: typeof fetch } | undefined;
 async function sharedInfra(lib: any, o: AdapterOptions["samsung"]) {
   if (!shared) {
+    const fetch = await samsungHttpFetch();
     const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
-    const catalog = new lib.Catalog(new lib.SamsungUsApi({ limiter, retry: { retries: o.retries }, observe: observeSamsung }));
-    shared = { limiter, catalog };
+    const client = { limiter, retry: { retries: o.retries }, observe: observeSamsung, ...(fetch ? { fetch } : {}) };
+    const catalog = new lib.Catalog(new lib.SamsungUsApi(client));
+    shared = { limiter, catalog, fetch };
   }
   return shared;
 }
@@ -118,7 +120,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
   const infra = await sharedInfra(lib, opt.samsung);
   const scope = createServiceScope(
     opt.cacheScope,
-    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, observe: observeSamsung }),
+    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, observe: observeSamsung, ...(infra.fetch ? { fetch: infra.fetch } : {}) }),
     (svc: any) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
   );
 
