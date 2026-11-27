@@ -40,6 +40,8 @@ test("summary: duplicates are repeat first attempts, retries and 404s are counte
   // samsung intervals [1000,1100] [1100,1200] [1200,1300] [1600,1700] [1500,2000] -> 300 + 500 busy
   assert.deepEqual(p.split, { modelMs: 2500, samsungMs: 800, otherMs: 1700 });
   assert.match(formatQuestion(p), /total 5\.0 s = model 2\.5 s \(50%\) \+ samsung\.com 0\.8 s \(16%\)/);
+  const failedTurn = summarizeQuestion({ taskId: "e", totalMs: 10, modelRetries: 0, samsung: [], spans: [{ ...turn(0, 5, 0, 0), attributes: { stop: "error" } }] });
+  assert.match(formatQuestion(failedTurn), /1 turns: 0\.0 s \(first chunk 0\.3 s\) \[error\]/, "a turn that did not end normally says so");
   const agg = aggregate([p, { ...p, taskId: "q2", totalMs: 7000 }]);
   assert.deepEqual([agg.questions, agg.totalMs.max, agg.samsung.duplicates, agg.topDuplicates[0]], [2, 7000, 2, { path: "/us/a/buy/", count: 2 }]);
   assert.match(formatRun([p]), /^ALL /m);

@@ -236,7 +236,7 @@ export function formatQuestion(p: QuestionProfile): string {
   const tools = Object.entries(p.tools.byName).sort((a, b) => b[1].calls - a[1].calls).map(([n, v]) => `${n} ${v.calls}${v.failed ? ` (${v.failed} failed)` : ""}${v.aborted ? ` (${v.aborted} aborted)` : ""}`);
   const lines = [
     `${p.taskId}: total ${s1(p.totalMs)} = model ${s1(p.split.modelMs)} (${pct(p.split.modelMs / t)}) + samsung.com ${s1(p.split.samsungMs)} (${pct(p.split.samsungMs / t)}) + other ${s1(p.split.otherMs)} (${pct(p.split.otherMs / t)})`,
-    `  model    ${p.model.turns.length} turns: ${p.model.turns.map((x) => `${s1(x.ms)}${x.firstChunkMs !== null ? ` (first chunk ${s1(x.firstChunkMs)})` : ""}`).join(", ") || "-"}`,
+    `  model    ${p.model.turns.length} turns: ${p.model.turns.map((x) => `${s1(x.ms)}${x.firstChunkMs !== null ? ` (first chunk ${s1(x.firstChunkMs)})` : ""}${x.stop === "stop" || x.stop === "toolUse" ? "" : ` [${x.stop}]`}`).join(", ") || "-"}`,
     `  tokens   ${p.model.inputTokens} in / ${p.model.outputTokens} out; model API retries ${p.model.retries}`,
     `  tools    ${p.tools.calls} calls, ${p.tools.failed} failed, ${p.tools.aborted} aborted${tools.length ? `: ${tools.join(", ")}` : ""}`,
     `  samsung  ${s.requests} requests, ${s.duplicates} duplicates${s.requests ? ` (${pct(s.duplicates / s.requests)})` : ""}, ${s.notFound} x 404, ${s.otherErrors} other errors; retries ${s.retries} (backoff ${s1(s.backoffMs)}); limiter wait ${s1(s.limiterWaitMs)}`,
