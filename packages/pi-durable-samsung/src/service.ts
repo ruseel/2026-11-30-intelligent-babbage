@@ -13,6 +13,7 @@ import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, pa
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
+import { SamsungLookupError } from "./errors.ts";
 import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
 
 export type ProductRef = { family: string; category?: string; sku?: string };
@@ -101,10 +102,11 @@ export class SamsungService {
       } catch (e) {
         if (!(e instanceof SamsungApiError) || e.status !== 404) throw e;
         const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 5, ...(signal ? { signal } : {}) }).catch(() => []);
-        throw new Error(`Unknown family '${ref.family}' in ${category}.${hits.length ? ` Did you mean: ${hits.map((h) => h.family).join(", ")}?` : " Use samsung_search to find the slug."}`);
+        const names = hits.map((h) => h.family);
+        throw new SamsungLookupError("unknown_family", `Unknown family '${ref.family}' in ${category}.${names.length ? ` Did you mean: ${names.join(", ")}?` : " Use samsung_search to find the slug."}`, names);
       }
       return { value: data.props.pageProps, fetchedAt: this.#now().getTime() };
-    });
+    }, isUnknownFamily); // a 404 slug is remembered for the page TTL: asking again would get the same 404
     this.api.observe?.({ type: "cache", layer: "page", key, hit });
     return value;
   }
@@ -629,6 +631,8 @@ function optionAxes(options: RelationOption[], mine: SsrProduct[]): Record<strin
   walk(options);
   return axes;
 }
+
+const isUnknownFamily = (e: unknown) => e instanceof SamsungLookupError && e.code === "unknown_family";
 
 /** The family slug a SKU's own buy URL carries: /us/<category>/<family>/buy/... */
 const slugOf = (p: SsrProduct): string | undefined => p.pagePath?.split("/")[3];
