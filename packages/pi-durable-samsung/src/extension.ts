@@ -47,7 +47,7 @@ export const SAMSUNG_NAMESPACE = {
  */
 export const SAMSUNG_CODEMODE_TIPS = [
   "Take family slugs from samsung_search (h.family) or product.relatedFamilies, SKUs from p.variants; never guess a slug.",
-  "Write ONE script that gathers everything the question needs. Run independent calls together with `await Promise.allSettled([...])` (then r.value). A samsung call that fails resolves to { error: { code, message, didYouMean } }: check .error, keep the other results.",
+  "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.allSettled([...])` (then r.value). A failed samsung call resolves to { error: { code, message, didYouMean } }: check .error, keep the other results.",
   "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL. For a family page also print product.relatedFamilies.",
   "Example — unlocked 256GB price:",
   "  const [h] = await tools.samsung_search({ query: \"galaxy s26\" }); const p = await tools.samsung_get_product({ family: h.family });",
