@@ -8,6 +8,7 @@ dist/
 build/
 coverage/
 .DS_Store
+.amp/portals/*
 
 # Samsung-owned raw captures / dumps: regenerate locally, never commit
 packages/pi-durable-samsung/research/*

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+echo "Using orb toolchain: Node $(node --version), npm $(npm --version)"
+echo "Installing locked dependencies for both workspaces"
+started=$SECONDS
+npm ci --include=dev --engine-strict --prefer-offline --no-audit --no-fund
+echo "Dependencies ready in $((SECONDS - started)) seconds"
