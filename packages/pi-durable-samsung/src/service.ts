@@ -7,11 +7,12 @@
  */
 import { SamsungApiError, SamsungUsApi, type SamsungApiOptions } from "./api/client.ts";
 import { endpoints, ORIGIN } from "./api/endpoints.ts";
-import type { BuyPageProps, CompareFeatures, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
+import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
 import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
+import { TtlCache, type Fetched } from "./cache.ts";
 import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
 
 export type ProductRef = { family: string; category?: string; sku?: string };
@@ -21,6 +22,8 @@ export type SamsungServiceOptions = SamsungApiOptions & {
   pageTtlMs?: number;
   /** TTL for the big non-API documents (Compare JSON, landing pages, trade-in page). Default 1 h. */
   docTtlMs?: number;
+  /** TTL for live price/stock (ecom-data): long enough to share between the calls of one answer, short enough to stay live. Default 60 s. */
+  liveTtlMs?: number;
   /** Reuse another service's family catalog (the sitemap list is the same for every task, so sharing it is not a cache-scope leak). */
   catalog?: Catalog;
 };
@@ -43,8 +46,9 @@ export class SamsungService {
   readonly #now: () => Date;
   readonly #pageTtl: number;
   readonly #docTtl: number;
-  #pages = new Map<string, { at: number; data: NextData }>();
-  #docs = new Map<string, { at: number; value: unknown }>();
+  readonly #liveTtl: number;
+  /** Buy pages, documents and live data, keyed `page:` / document name / `ecom:`; parallel callers share one request. */
+  readonly #cache: TtlCache;
 
   constructor(options: SamsungServiceOptions = {}) {
     this.api = options.api ?? new SamsungUsApi(options);
@@ -52,27 +56,15 @@ export class SamsungService {
     this.#now = options.now ?? (() => new Date());
     this.#pageTtl = options.pageTtlMs ?? 10 * 60_000;
     this.#docTtl = options.docTtlMs ?? 60 * 60_000;
+    this.#liveTtl = options.liveTtlMs ?? 60_000;
+    this.#cache = new TtlCache(() => this.#now().getTime());
   }
 
-  /** Cached fetch+parse of a big document, keyed by name. */
-  async #doc<T>(key: string, load: () => Promise<T>, ttl = this.#docTtl): Promise<T> {
-    const hit = this.#docs.get(key);
-    const fresh = !!hit && this.#now().getTime() - hit.at < ttl;
-    this.api.observe?.({ type: "cache", layer: "doc", key, hit: fresh });
-    if (fresh) return hit.value as T;
-    const value = await load();
-    this.#docs.set(key, { at: this.#now().getTime(), value });
+  /** Cached fetch+parse of a big document, keyed by name, with the time it was fetched (a hit keeps that time). */
+  async #doc<T>(key: string, load: () => Promise<T>, ttl = this.#docTtl): Promise<Fetched<T>> {
+    const { hit, value } = this.#cache.get(key, ttl, async () => ({ value: await load(), fetchedAt: this.#now().getTime() }));
+    this.api.observe?.({ type: "cache", layer: "doc", key, hit });
     return value;
-  }
-
-  /** When the cached document was really fetched. A cache hit must report this, not the time of the call. */
-  #docFetchedAt(key: string): string {
-    return new Date(this.#docs.get(key)?.at ?? this.#now().getTime()).toISOString();
-  }
-
-  /** When the cached buy page was really fetched (see #docFetchedAt). */
-  #pageFetchedAt(ref: ProductRef): string {
-    return new Date(this.#pages.get(`${ref.category ?? "smartphones"}/${ref.family}`)?.at ?? this.#now().getTime()).toISOString();
   }
 
   /**
@@ -95,22 +87,34 @@ export class SamsungService {
   }
 
   async #page(ref: ProductRef, signal?: AbortSignal): Promise<BuyPageProps> {
+    return (await this.#pageAt(ref, signal)).value;
+  }
+
+  /** The buy page with the time it was fetched. */
+  #pageAt(ref: ProductRef, signal?: AbortSignal): Promise<Fetched<BuyPageProps>> {
     const category = ref.category ?? "smartphones";
     const key = `${category}/${ref.family}`;
-    const hit = this.#pages.get(key);
-    const fresh = !!hit && this.#now().getTime() - hit.at < this.#pageTtl;
-    this.api.observe?.({ type: "cache", layer: "page", key, hit: fresh });
-    if (fresh) return hit.data.props.pageProps;
-    let data: NextData;
-    try {
-      data = await this.api.getBuyPage(category, ref.family, signal);
-    } catch (e) {
-      if (!(e instanceof SamsungApiError) || e.status !== 404) throw e;
-      const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 5, ...(signal ? { signal } : {}) }).catch(() => []);
-      throw new Error(`Unknown family '${ref.family}' in ${category}.${hits.length ? ` Did you mean: ${hits.map((h) => h.family).join(", ")}?` : " Use samsung_search to find the slug."}`);
-    }
-    this.#pages.set(key, { at: this.#now().getTime(), data });
-    return data.props.pageProps;
+    const { hit, value } = this.#cache.get(`page:${key}`, this.#pageTtl, async () => {
+      let data: NextData;
+      try {
+        data = await this.api.getBuyPage(category, ref.family, signal);
+      } catch (e) {
+        if (!(e instanceof SamsungApiError) || e.status !== 404) throw e;
+        const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 5, ...(signal ? { signal } : {}) }).catch(() => []);
+        throw new Error(`Unknown family '${ref.family}' in ${category}.${hits.length ? ` Did you mean: ${hits.map((h) => h.family).join(", ")}?` : " Use samsung_search to find the slug."}`);
+      }
+      return { value: data.props.pageProps, fetchedAt: this.#now().getTime() };
+    });
+    this.api.observe?.({ type: "cache", layer: "page", key, hit });
+    return value;
+  }
+
+  /** Live price/stock for a product group, shared for `liveTtlMs`. */
+  #ecom(groupId: string, signal?: AbortSignal): Promise<Fetched<EcomDataResponse>> {
+    const key = `ecom:${groupId}`;
+    const { hit, value } = this.#cache.get(key, this.#liveTtl, async () => ({ value: await this.api.getEcomData(groupId, signal), fetchedAt: this.#now().getTime() }));
+    this.api.observe?.({ type: "cache", layer: "live", key, hit });
+    return value;
   }
 
   /**
@@ -155,12 +159,15 @@ export class SamsungService {
   }
 
   async getProduct(ref: ProductRef, opts: { live?: boolean; signal?: AbortSignal } = {}): Promise<ProductOverview> {
-    const pp = await this.#page(ref, opts.signal);
+    const page = await this.#pageAt(ref, opts.signal);
+    const pp = page.value;
     const pd = pp.productData;
     let ecom: Map<string, EcomSku> | undefined;
+    let liveAt: number | undefined;
     if (opts.live !== false) {
-      const res = await this.api.getEcomData(pp.groupId, opts.signal);
-      ecom = new Map(res.data.map((d) => [d.sku, d]));
+      const res = await this.#ecom(pp.groupId, opts.signal);
+      ecom = new Map(res.value.data.map((d) => [d.sku, d]));
+      liveAt = res.fetchedAt;
     }
     const exclusive = new Set(pp.staticData?.relation?.applicableSKUsExclusiveColor ?? []);
     const now = this.#now().getTime();
@@ -187,8 +194,8 @@ export class SamsungService {
       outOfStockOptions: outOfStockOptions(axes, variants),
       priceSource: ecom ? "ecom-data" : "buy-page-ssr",
       url: `${ORIGIN}${first.pagePath.replace(/\/buy\/.*$/, "/buy/")}`,
-      // live prices come from the request just made; with live:false everything is from the cached page, fetched earlier
-      fetchedAt: ecom ? this.#now().toISOString() : this.#pageFetchedAt(ref),
+      // prices come from ecom-data (live, at most liveTtlMs old) or, with live:false, from the cached page: each with its own fetch time
+      fetchedAt: new Date(liveAt ?? page.fetchedAt).toISOString(),
     };
     const siblings = new Map<string, { name: string; prices: number[]; unlocked: number[] }>();
     for (const { p, v } of all) {
@@ -228,10 +235,10 @@ export class SamsungService {
 
   /** The legal footnotes the buy page prints for this SKU (IP rating, battery, screen-size, offer terms…), optionally filtered by keywords. */
   async getFootnotes(ref: ProductRef, opts: { query?: string; signal?: AbortSignal } = {}): Promise<FootnoteSheet> {
-    const pp = await this.#page(ref, opts.signal);
+    const { value: pp, fetchedAt } = await this.#pageAt(ref, opts.signal);
     const p = this.#sku(pp, ref);
     const all = this.#footnotes(pp, p.modelCode);
-    const out: FootnoteSheet = { sku: p.modelCode, footnotes: matchBy(all, opts.query, (f) => f.text), total: all.length, url: `${ORIGIN}${p.pagePath}`, fetchedAt: this.#pageFetchedAt(ref) };
+    const out: FootnoteSheet = { sku: p.modelCode, footnotes: matchBy(all, opts.query, (f) => f.text), total: all.length, url: `${ORIGIN}${p.pagePath}`, fetchedAt: new Date(fetchedAt).toISOString() };
     const wr = waterResistanceFromFootnotes(all);
     if (wr) out.waterResistance = wr;
     return out;
@@ -242,7 +249,7 @@ export class SamsungService {
     const p = this.#sku(pp, ref);
     // Cached for the page TTL (samsung.com sends cache-control max-age 190-900 s): a hit keeps its real fetch time.
     const specsKey = `specs:${pp.groupId}:${p.modelCode}`;
-    const all = await this.#doc(specsKey, () => this.api.getSpecs(pp.groupId, p.modelCode, signal), this.#pageTtl);
+    const { value: all, fetchedAt } = await this.#doc(specsKey, () => this.api.getSpecs(pp.groupId, p.modelCode, signal), this.#pageTtl);
     // The Specs response covers every region's SKUs of the family (Fold8: 75 vs 31 on the US page). Use the SKU, never a fallback.
     const known = new Set(pp.productData.products.map((x) => x.modelCode));
     const us = all.filter((x) => known.has(x.modelCode));
@@ -254,7 +261,7 @@ export class SamsungService {
       highlights: (s.specHighlights ?? []).map((h) => ({ name: h.name ?? h.desc ?? "", value: h.value })),
       groups,
       url: `${ORIGIN}${p.pagePath}`,
-      fetchedAt: this.#docFetchedAt(specsKey),
+      fetchedAt: new Date(fetchedAt).toISOString(),
     };
     const mem = groups.find((g) => /storage\/memory|memory/i.test(g.group))?.specs ?? [];
     const size = (re: RegExp) => {
@@ -275,9 +282,9 @@ export class SamsungService {
     const category = ref.category ?? "smartphones";
     const url = endpoints.landingPage(category, ref.family);
     const key = `landing:${category}/${ref.family}`;
-    const faq = await this.#doc(key, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
+    const { value: faq, fetchedAt } = await this.#doc(key, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
     if (!faq.length) throw new Error(`No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
-    return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: this.#docFetchedAt(key) };
+    return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: new Date(fetchedAt).toISOString() };
   }
 
   /** Curated Compare-table facts for a SKU's device (IP rating, S Pen, display, storage/RAM options), from the Compare iframe JSON. */
@@ -286,16 +293,16 @@ export class SamsungService {
     const pp = await this.#page(ref, signal);
     const p = this.#sku(pp, ref);
     const key = `compare:${category}`;
-    const data = await this.#doc<CompareFeatures>(key, () => this.api.getCompareFeatures(category, signal));
+    const { value: data, fetchedAt } = await this.#doc<CompareFeatures>(key, () => this.api.getCompareFeatures(category, signal));
     const dev = findCompareDevice(data, p.modelCode, ref.family);
     if (!dev) throw new Error(`No Compare-table entry for ${p.modelCode} / ${ref.family}`);
     const labels = new Map(data.features.map((f) => [f.id, f.name ?? f.id]));
-    return compareFacts(dev, labels, endpoints.compareFeatures(category), this.#docFetchedAt(key));
+    return compareFacts(dev, labels, endpoints.compareFeatures(category), new Date(fetchedAt).toISOString());
   }
 
   /** Trade-in program facts from /us/trade-in/: promo headlines, the 15-day ship-back rule, charge-back terms, FAQ. */
   async getTradeInInfo(signal?: AbortSignal): Promise<TradeInInfo> {
-    return this.#doc("trade-in", async () => parseTradeInPage(await this.api.getTradeInPage(signal), endpoints.tradeInPage(), this.#now().toISOString()));
+    return (await this.#doc("trade-in", async () => parseTradeInPage(await this.api.getTradeInPage(signal), endpoints.tradeInPage(), this.#now().toISOString()))).value;
   }
 
   async getFeatures(ref: ProductRef, signal?: AbortSignal): Promise<FeatureSheet> {
@@ -319,8 +326,9 @@ export class SamsungService {
     const pp = await this.#page(ref, opts.signal);
     const p = this.#sku(pp, ref);
     const offersKey = `offers:${pp.groupId}`;
-    const res = await this.#doc(offersKey, () => this.api.getOffers(pp.groupId, opts.signal), this.#pageTtl);
-    const fetchedAt = this.#docFetchedAt(offersKey);
+    const offers = await this.#doc(offersKey, () => this.api.getOffers(pp.groupId, opts.signal), this.#pageTtl);
+    const res = offers.value;
+    const fetchedAt = new Date(offers.fetchedAt).toISOString();
     const ids = new Set(res.Offer.skuOfferIdMapping[p.modelCode] ?? []);
     const now = this.#now().getTime();
     const excluded: OfferSummary["excluded"] = [];
@@ -343,7 +351,7 @@ export class SamsungService {
     const data = await this.#offerData(ref, opts);
     const { pp, p, res, kept, excluded, now } = data;
     const active = new Set(opts.campaigns ?? []);
-    const addons = await this.#doc(`addons:${pp.groupId}`, () => this.api.getAddOns(pp.groupId, opts.signal)).catch(() => undefined);
+    const addons = await this.#doc(`addons:${pp.groupId}`, () => this.api.getAddOns(pp.groupId, opts.signal)).then((d) => d.value, () => undefined);
     const gates = new Map(kept.map((o) => [o.offer_id, offerGate(o, active)]));
     const shown = kept.filter((o) => opts.includeGated !== false || !gates.get(o.offer_id));
     const maxTradeIn = Math.max(0, ...kept.filter((o) => o.type === "TradeIn" && !gates.get(o.offer_id)).map((o) => maxTradeInCredit(o) ?? 0));

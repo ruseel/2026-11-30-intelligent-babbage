@@ -2,6 +2,7 @@
 import type { SamsungUsApi } from "./api/client.ts";
 import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { FamilyHit } from "./views.ts";
+import { TtlCache } from "./cache.ts";
 
 const STOP = new Set(["samsung", "galaxy", "the", "a", "of", "for", "and", "with", "phone", "new"]);
 const SKIP = /\/business\/|\/support\/|top_sitemap|sustainability/;
@@ -17,7 +18,8 @@ export function queryTokens(query: string): string[] {
 }
 
 export class Catalog {
-  #families: { at: number; list: { family: string; category: string }[] } | undefined;
+  /** The crawled family list; parallel searches on a cold catalog share one crawl. */
+  readonly #families = new TtlCache(() => Date.now());
   readonly api: SamsungUsApi;
   readonly ttlMs: number;
   readonly maxSitemaps: number;
@@ -28,9 +30,12 @@ export class Catalog {
   }
 
   async families(signal?: AbortSignal): Promise<{ family: string; category: string }[]> {
-    const fresh = !!this.#families && Date.now() - this.#families.at < this.ttlMs;
-    this.api.observe?.({ type: "cache", layer: "sitemap", key: "families", hit: fresh });
-    if (fresh) return this.#families!.list;
+    const { hit, value } = this.#families.get("families", this.ttlMs, () => this.#crawl(signal));
+    this.api.observe?.({ type: "cache", layer: "sitemap", key: "families", hit });
+    return value;
+  }
+
+  async #crawl(signal?: AbortSignal): Promise<{ family: string; category: string }[]> {
     const queue = [endpoints.sitemap()];
     const seen = new Set(queue);
     const found = new Map<string, { family: string; category: string }>();
@@ -50,9 +55,7 @@ export class Catalog {
         found.set(`${category}/${family}`, { family, category });
       }
     }
-    const list = [...found.values()];
-    this.#families = { at: Date.now(), list };
-    return list;
+    return [...found.values()];
   }
 
   /**
