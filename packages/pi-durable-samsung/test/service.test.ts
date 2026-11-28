@@ -257,5 +257,5 @@ test("host allow-list: only www.samsung.com and the Compare JSON path", async ()
   const api = new SamsungUsApi({ fetch: fakeFetch });
   await assert.rejects(api.text("https://asset.ecom.samsung.com/other/thing.json"), /allowed/);
   await assert.rejects(api.text("https://example.com/x"), /allowed/);
-  assert.ok((await api.getCompareFeatures("smartphones")).devices.length >= 4);
+  assert.ok((await api.getCompareFeatures("smartphones")).value.devices.length >= 4);
 });

@@ -61,9 +61,9 @@ export class SamsungService {
     this.#cache = new TtlCache(() => this.#now().getTime());
   }
 
-  /** Cached fetch+parse of a big document, keyed by name, with the time it was fetched (a hit keeps that time). */
-  async #doc<T>(key: string, load: () => Promise<T>, ttl = this.#docTtl): Promise<Fetched<T>> {
-    const { hit, value } = this.#cache.get(key, ttl, async () => ({ value: await load(), fetchedAt: this.#now().getTime() }));
+  /** Cached fetch+parse of a big document, keyed by name, with the time samsung.com sent it (a hit keeps that time). */
+  async #doc<T>(key: string, load: () => Promise<Fetched<T>>, ttl = this.#docTtl): Promise<Fetched<T>> {
+    const { hit, value } = this.#cache.get(key, ttl, load);
     this.api.observe?.({ type: "cache", layer: "doc", key, hit });
     return value;
   }
@@ -96,7 +96,7 @@ export class SamsungService {
     const category = ref.category ?? "smartphones";
     const key = `${category}/${ref.family}`;
     const { hit, value } = this.#cache.get(`page:${key}`, this.#pageTtl, async () => {
-      let data: NextData;
+      let data: Fetched<NextData>;
       try {
         data = await this.api.getBuyPage(category, ref.family, signal);
       } catch (e) {
@@ -105,7 +105,7 @@ export class SamsungService {
         const names = hits.map((h) => h.family);
         throw new SamsungLookupError("unknown_family", `Unknown family '${ref.family}' in ${category}.${names.length ? ` Did you mean: ${names.join(", ")}?` : " Use samsung_search to find the slug."}`, names);
       }
-      return { value: data.props.pageProps, fetchedAt: this.#now().getTime() };
+      return { value: data.value.props.pageProps, fetchedAt: data.fetchedAt };
     }, isUnknownFamily); // a 404 slug is remembered for the page TTL: asking again would get the same 404
     this.api.observe?.({ type: "cache", layer: "page", key, hit });
     return value;
@@ -114,7 +114,7 @@ export class SamsungService {
   /** Live price/stock for a product group, shared for `liveTtlMs`. */
   #ecom(groupId: string, signal?: AbortSignal): Promise<Fetched<EcomDataResponse>> {
     const key = `ecom:${groupId}`;
-    const { hit, value } = this.#cache.get(key, this.#liveTtl, async () => ({ value: await this.api.getEcomData(groupId, signal), fetchedAt: this.#now().getTime() }));
+    const { hit, value } = this.#cache.get(key, this.#liveTtl, () => this.api.getEcomData(groupId, signal));
     this.api.observe?.({ type: "cache", layer: "live", key, hit });
     return value;
   }
@@ -283,7 +283,7 @@ export class SamsungService {
     const category = ref.category ?? "smartphones";
     const url = endpoints.landingPage(category, ref.family);
     const key = `landing:${category}/${ref.family}`;
-    const { value: faq, fetchedAt } = await this.#doc(key, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
+    const { value: faq, fetchedAt } = await this.#doc(key, async () => mapFetched(await this.api.getLandingPage(category, ref.family, opts.signal), parseFaqJsonLd));
     if (!faq.length) throw new SamsungLookupError("no_data", `No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
     return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: new Date(fetchedAt).toISOString() };
   }
@@ -303,13 +303,14 @@ export class SamsungService {
 
   /** Trade-in program facts from /us/trade-in/: promo headlines, the 15-day ship-back rule, charge-back terms, FAQ. */
   async getTradeInInfo(signal?: AbortSignal): Promise<TradeInInfo> {
-    return (await this.#doc("trade-in", async () => parseTradeInPage(await this.api.getTradeInPage(signal), endpoints.tradeInPage(), this.#now().toISOString()))).value;
+    const load = async () => mapFetched(await this.api.getTradeInPage(signal), (html, at) => parseTradeInPage(html, endpoints.tradeInPage(), new Date(at).toISOString()));
+    return (await this.#doc("trade-in", load)).value;
   }
 
   async getFeatures(ref: ProductRef, signal?: AbortSignal): Promise<FeatureSheet> {
     const pp = await this.#page(ref, signal);
     const p = this.#sku(pp, ref);
-    const res = await this.api.getFeatureBenefits(pp.groupId, p.modelCode, signal);
+    const { value: res } = await this.api.getFeatureBenefits(pp.groupId, p.modelCode, signal);
     const it = res.data?.buyingConfiguratorList?.items?.[0];
     const out: FeatureSheet = {
       sku: p.modelCode,
@@ -428,8 +429,8 @@ export class SamsungService {
     // SSR reviews/statistics are for the page's default SKU only: reuse them just when that is the SKU asked about.
     const ssrAll = pp.initialReviewsData;
     const ssr = ssrAll && (ssrAll.statistics?.productId ?? pp.productData.defaultModelCode) === p.modelCode ? ssrAll : undefined;
-    const stats = ssr?.statistics ?? (await this.api.getReviewStatistics(p.modelCode, opts.signal));
-    const list = page === 1 && ssr ? ssr.reviewsData : await this.api.getReviews(stats.productId ?? p.modelCode, { page, limit: opts.limit ?? 8 }, opts.signal);
+    const stats = ssr?.statistics ?? (await this.api.getReviewStatistics(p.modelCode, opts.signal)).value;
+    const list = page === 1 && ssr ? ssr.reviewsData : (await this.api.getReviews(stats.productId ?? p.modelCode, { page, limit: opts.limit ?? 8 }, opts.signal)).value;
     const out: ReviewSummary = {
       sku: stats.productId ?? p.modelCode,
       average: stats.averageRating,
@@ -637,6 +638,8 @@ function optionAxes(options: RelationOption[], mine: SsrProduct[]): Record<strin
   walk(options);
   return axes;
 }
+
+const mapFetched = <A, B>(f: Fetched<A>, map: (value: A, fetchedAt: number) => B): Fetched<B> => ({ value: map(f.value, f.fetchedAt), fetchedAt: f.fetchedAt });
 
 const isUnknownFamily = (e: unknown) => e instanceof SamsungLookupError && e.code === "unknown_family";
 

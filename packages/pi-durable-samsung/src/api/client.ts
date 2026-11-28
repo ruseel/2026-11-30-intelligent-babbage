@@ -5,6 +5,7 @@ import { ASSET_ORIGIN, endpoints, ORIGIN, type BridgeDataType } from "./endpoint
 import { realSleep, type RequestLimiter } from "./limiter.ts";
 import { getHttpCacheOutcome } from "./http-cache-outcome.ts";
 import type { SamsungObserver } from "./observe.ts";
+import type { Fetched } from "../cache.ts";
 import type {
   AddOnDataResponse,
   BvReviewsResponse,
@@ -48,6 +49,8 @@ export type SamsungApiOptions = {
   retry?: RetryOptions;
   /** Told about every HTTP attempt, backoff and cache lookup (content-free). Unset = nothing is measured. */
   observe?: SamsungObserver;
+  /** Clock for `fetchedAt` stamps (injected in tests). */
+  now?: () => Date;
 };
 
 /** Statuses worth another attempt. 403 is Akamai's block page: retried after a long pause, and the limiter is told to stop everyone. */
@@ -73,6 +76,7 @@ export class SamsungUsApi {
   readonly #cache: SamsungApiOptions["cache"];
   readonly #limiter: RequestLimiter | undefined;
   readonly #retry: Required<RetryOptions>;
+  readonly #now: () => number;
   readonly stats: ApiStats = { requests: 0, retries: 0, failures: 0 };
   /** The observer of this client; the service and catalog built on it report their cache lookups here too. */
   readonly observe: SamsungObserver | undefined;
@@ -86,20 +90,30 @@ export class SamsungUsApi {
     this.#timeout = options.timeoutMs ?? 20_000;
     this.#cache = options.cache;
     this.observe = options.observe;
+    const now = options.now;
+    this.#now = now ? () => now().getTime() : Date.now;
   }
 
   async text(url: string, signal?: AbortSignal, accept = "application/json, text/plain, */*"): Promise<string> {
+    return (await this.fetched(url, signal, accept)).value;
+  }
+
+  /**
+   * The body with the time samsung.com sent it: the time of the call, or for a hit of the RFC 9111 HTTP cache that time
+   * minus the response's Age. (The simple `cache` option stores bodies only: its hits are stamped with the time of the call.)
+   */
+  async fetched(url: string, signal?: AbortSignal, accept = "application/json, text/plain, */*"): Promise<Fetched<string>> {
     if (!url.startsWith(`${ORIGIN}/`) && !url.startsWith(`${ASSET_ORIGIN}/public/configurator-pdp/`))
       throw new SamsungApiError("Only www.samsung.com (and the Compare JSON on asset.ecom.samsung.com) URLs are allowed", url);
     const cached = await this.#cache?.get(url);
     if (this.#cache) this.observe?.({ type: "cache", layer: "http", key: url, hit: cached !== undefined });
-    if (cached !== undefined) return cached;
-    const body = await this.#fetchWithRetry(url, accept, signal);
-    await this.#cache?.set(url, body);
-    return body;
+    if (cached !== undefined) return { value: cached, fetchedAt: this.#now() };
+    const got = await this.#fetchWithRetry(url, accept, signal);
+    await this.#cache?.set(url, got.value);
+    return got;
   }
 
-  async #fetchWithRetry(url: string, accept: string, signal?: AbortSignal): Promise<string> {
+  async #fetchWithRetry(url: string, accept: string, signal?: AbortSignal): Promise<Fetched<string>> {
     const { retries, baseDelayMs, maxDelayMs, sleep, random } = this.#retry;
     for (let attempt = 0; ; attempt++) {
       let failure: SamsungApiError;
@@ -114,10 +128,11 @@ export class SamsungUsApi {
         if (outcome) this.observe?.({ type: "cache", layer: "http", key: url, hit: outcome !== "miss", ...(outcome === "revalidated" ? { revalidated: true } : {}) });
         if (outcome === "hit") {
           sent = undefined; // not a network attempt: skip the request event in `finally`
-          return await res.text();
+          const age = Number(res.headers.get("age"));
+          return { value: await res.text(), fetchedAt: this.#now() - (Number.isFinite(age) && age > 0 ? age * 1000 : 0) };
         }
         status = outcome === "revalidated" ? 304 : res.status;
-        if (res.ok) return await res.text();
+        if (res.ok) return { value: await res.text(), fetchedAt: this.#now() }; // a 304 revalidation confirms the body is current
         failure = new SamsungApiError(`HTTP ${res.status}`, url, res.status);
         const ra = Number(res.headers.get("retry-after"));
         if (Number.isFinite(ra) && ra > 0) retryAfterMs = Math.min(ra * 1000, maxDelayMs);
@@ -157,19 +172,20 @@ export class SamsungUsApi {
     }
   }
 
-  async json<T>(url: string, signal?: AbortSignal): Promise<T> {
-    const body = await this.text(url, signal);
+  async json<T>(url: string, signal?: AbortSignal): Promise<Fetched<T>> {
+    const { value: body, fetchedAt } = await this.fetched(url, signal);
     try {
-      return JSON.parse(body) as T;
+      return { value: JSON.parse(body) as T, fetchedAt };
     } catch {
       throw new SamsungApiError(`Not JSON (bot challenge page?): ${body.slice(0, 80)}`, url);
     }
   }
 
   /** Buy page SSR state. `/buy/` redirects to the family's default SKU URL; the state covers every SKU. */
-  async getBuyPage(category: string, family: string, signal?: AbortSignal): Promise<NextData> {
+  async getBuyPage(category: string, family: string, signal?: AbortSignal): Promise<Fetched<NextData>> {
     const url = endpoints.buyPage(category, family);
-    return parseNextData(await this.text(url, signal, "text/html,application/xhtml+xml"), url);
+    const { value: html, fetchedAt } = await this.fetched(url, signal, "text/html,application/xhtml+xml");
+    return { value: parseNextData(html, url), fetchedAt };
   }
   getEcomData(groupId: string, signal?: AbortSignal) {
     return this.json<EcomDataResponse>(endpoints.ecomData(groupId), signal);
@@ -197,10 +213,10 @@ export class SamsungUsApi {
   }
   /** Landing-page HTML (4 MB). Parse with `parseFaqJsonLd`. */
   getLandingPage(category: string, family: string, signal?: AbortSignal) {
-    return this.text(endpoints.landingPage(category, family), signal, "text/html,application/xhtml+xml");
+    return this.fetched(endpoints.landingPage(category, family), signal, "text/html,application/xhtml+xml");
   }
   getTradeInPage(signal?: AbortSignal) {
-    return this.text(endpoints.tradeInPage(), signal, "text/html,application/xhtml+xml");
+    return this.fetched(endpoints.tradeInPage(), signal, "text/html,application/xhtml+xml");
   }
   getCompareFeatures(category: string, signal?: AbortSignal) {
     return this.json<CompareFeatures>(endpoints.compareFeatures(category), signal);

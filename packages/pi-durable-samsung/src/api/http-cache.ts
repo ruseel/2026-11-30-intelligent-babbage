@@ -3,6 +3,8 @@
  * Origin cache-control is ignored: every successful GET is stored with a configurable
  * TTL (default 24 h) so a landing page without max-age and a buy page with max-age=442
  * are both served from cache with no network until that TTL elapses, then revalidated.
+ * Live data (ecom-data price/stock, offers, pricing promotions, add-on prices, reviews:
+ * `isLiveData`) is never stored: the service keeps it for seconds to minutes instead.
  *
  * Do not import this module from Workers. Use `createHttpCache` / `createHttpCacheFetch`
  * and pass the resulting `fetch` as SamsungApiOptions.fetch.
@@ -10,6 +12,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { Agent, fetch as undiciFetch, interceptors, cacheStores, type Dispatcher } from "undici";
 import { setHttpCacheOutcome, type HttpCacheOutcome } from "./http-cache-outcome.ts";
+import { isLiveData } from "./endpoints.ts";
 
 /** Freshness lifetime written onto GET responses. Origin max-age / missing cache-control is replaced with this. */
 export const DEFAULT_HTTP_CACHE_TTL_SECONDS = 86_400;
@@ -64,14 +67,16 @@ function isFreshnessStatus(status: number): boolean {
   return status === 200 || status === 304 || (status >= 301 && status <= 308);
 }
 
-/** Closer to the network than the cache: the cache then sees our TTL, not the origin's. */
+/** Closer to the network than the cache: the cache then sees our TTL (or no-store for live data), not the origin's. */
 function rewriteTtl(ttlSeconds: number): Dispatcher.DispatcherComposeInterceptor {
   return (dispatch) => (opts, handler) => {
     const method = (opts.method ?? "GET").toUpperCase();
     if (method !== "GET" && method !== "HEAD") return dispatch(opts, handler);
+    const live = isLiveData(opts.path ?? "/");
     const orig = handler.onResponseStart?.bind(handler);
     handler.onResponseStart = (controller, status, headers, statusMessage) => {
-      if (isFreshnessStatus(status)) headers["cache-control"] = `public, max-age=${ttlSeconds}`;
+      if (live) headers["cache-control"] = "no-store";
+      else if (isFreshnessStatus(status)) headers["cache-control"] = `public, max-age=${ttlSeconds}`;
       return orig?.(controller, status, headers, statusMessage);
     };
     return dispatch(opts, handler);
