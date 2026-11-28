@@ -89,3 +89,15 @@ test("codemode: samsung_get_offers returns the curated guide (summary + ranked g
   assert.match(out, /"n":19/);
   assert.match(out, /Galaxy Buds4 Pro: \$175 with the phone vs \$179\.99 current standalone/);
 });
+
+test("codemode: a failing tool returns an error value, and the sibling call in the same Promise.all keeps its result", async () => {
+  const out = await runCodemode(
+    `
+    const [specs, bad] = await Promise.all([tools.samsung_get_specs({ family: "galaxy-s26-ultra" }), tools.samsung_get_product({ family: "galaxy-s26-ultra-5g" })]);
+    return { sku: specs.sku, error: bad.error };`,
+    "S26 Ultra specs?",
+  );
+  assert.match(out, /"sku":"SM-S948UZVEXAA"/);
+  assert.match(out, /"code":"unknown_family"/);
+  assert.match(out, /"didYouMean":\["galaxy-s26-ultra"/);
+});

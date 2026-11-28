@@ -15,7 +15,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 export type SamsungEvent =
   | { type: "request"; url: string; attempt: number; status: number | "error"; waitMs: number; ms: number }
   | { type: "backoff"; url: string; ms: number }
-  | { type: "cache"; layer: string; key: string; hit: boolean };
+  | { type: "cache"; layer: string; key: string; hit: boolean }
+  /** A samsung_* tool answered with an error value instead of throwing: counted as a failed call of that tool. */
+  | { type: "tool_error"; tool: string; code: string };
 
 /** A settled telemetry span, as much of pi-telemetry's StoredSpan as the profile reads. */
 export type Span = { name: string; startedMs: number; endedMs: number; attributes: Record<string, unknown>; events: readonly { name: string; timeMs: number }[] };
@@ -154,7 +156,6 @@ export function summarizeQuestion(input: { taskId: string; totalMs: number; span
     if (a["outcome"] === "faulted") t.failed++;
     if (a["outcome"] === "aborted") t.aborted++;
   }
-  const tally = Object.values(byName);
 
   const seen = new Set<string>(), dup = new Map<string, number>(), nf = new Map<string, number>();
   const cache: Record<string, { hits: number; misses: number }> = {};
@@ -173,12 +174,14 @@ export function summarizeQuestion(input: { taskId: string; totalMs: number; span
       if (e.status === 404) (sam.notFound++, nf.set(pathOf(e.url), (nf.get(pathOf(e.url)) ?? 0) + 1));
       else if (e.status === "error" || e.status >= 400) sam.otherErrors++;
     } else if (e.type === "backoff") sam.backoffMs += e.ms;
+    else if (e.type === "tool_error") (byName[e.tool] ??= { calls: 0, failed: 0, aborted: 0, ms: 0 }).failed++;
     else {
       const c = (cache[e.layer] ??= { hits: 0, misses: 0 });
       e.hit ? c.hits++ : c.misses++;
     }
   }
 
+  const tally = Object.values(byName);
   const modelMs = turns.reduce((a, t) => a + t.ms, 0);
   const samsungMs = round(unionMs(busy));
   const totalMs = round(input.totalMs);

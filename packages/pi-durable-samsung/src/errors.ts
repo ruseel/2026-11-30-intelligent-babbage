@@ -14,3 +14,14 @@ export class SamsungLookupError extends Error {
     this.didYouMean = didYouMean;
   }
 }
+
+/** What a tool returns instead of throwing, so one failed call in a script does not reject its siblings. */
+export type ToolErrorCode = LookupCode | "unavailable" | "failed";
+export type ToolError = { code: ToolErrorCode; message: string; didYouMean?: string[] };
+
+/** Lookup errors keep their code; samsung.com outages (HTTP error, block page, timeout) are "unavailable"; anything else "failed". */
+export function toToolError(e: unknown): ToolError {
+  if (e instanceof SamsungLookupError) return { code: e.code, message: e.message, ...(e.didYouMean.length ? { didYouMean: e.didYouMean } : {}) };
+  const message = e instanceof Error ? e.message : String(e);
+  return { code: e instanceof Error && e.name === "SamsungApiError" ? "unavailable" : "failed", message };
+}

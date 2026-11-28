@@ -13,6 +13,6 @@ test("the extension ships a samsung prompt section that tells scripts to print o
   assert.match(text!, /Never JSON\.stringify a whole product, compare, specs, or offers object/);
   assert.match(text!, /variants\.filter/);
   assert.match(text!, /cmp\.rows\.filter/);
-  assert.match(text!, /Promise\.all/);
+  assert.match(text!, /allSettled|\.error/);
   assert.ok(text!.length < 2300, `section should stay short, was ${text!.length} chars`);
 });

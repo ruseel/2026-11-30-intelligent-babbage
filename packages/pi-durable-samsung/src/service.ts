@@ -13,7 +13,7 @@ import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, pa
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
-import { SamsungLookupError } from "./errors.ts";
+import { SamsungLookupError, toToolError } from "./errors.ts";
 import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
 
 export type ProductRef = { family: string; category?: string; sku?: string };
@@ -129,7 +129,7 @@ export class SamsungService {
     if (mine.length) return mine;
     const slugs = [...new Set(all.map(slugOf).filter((x): x is string => !!x))];
     if (slugs.length <= 1) return all; // one family on the page: the slug is an alias of it
-    throw new Error(`'${family}' is not a family on this page. Families here: ${slugs.join(", ")}`);
+    throw new SamsungLookupError("unknown_family", `'${family}' is not a family on this page. Families here: ${slugs.join(", ")}`, slugs);
   }
 
   /** The family's own default SKU: the page default if it belongs to the family, else the cheapest-storage unlocked SKU. */
@@ -151,11 +151,10 @@ export class SamsungService {
       const p = mine.find((x) => x.modelCode.toUpperCase() === sku);
       if (p) return p;
       const other = pp.productData.products.find((x) => x.modelCode.toUpperCase() === sku);
-      throw new Error(
-        other
-          ? `SKU ${ref.sku} belongs to ${slugOf(other)}, not ${ref.family}`
-          : `SKU ${ref.sku} is not in ${ref.family}. Known: ${mine.map((x) => x.modelCode).join(", ")}`,
-      );
+      const owner = other && slugOf(other);
+      throw owner
+        ? new SamsungLookupError("unknown_sku", `SKU ${ref.sku} belongs to ${owner}, not ${ref.family}`, [owner])
+        : new SamsungLookupError("unknown_sku", `SKU ${ref.sku} is not in ${ref.family}. Known: ${mine.map((x) => x.modelCode).join(", ")}`, mine.map((x) => x.modelCode));
     }
     return this.#defaultSku(pp, mine);
   }
@@ -256,7 +255,7 @@ export class SamsungService {
     const known = new Set(pp.productData.products.map((x) => x.modelCode));
     const us = all.filter((x) => known.has(x.modelCode));
     const s = us.find((x) => x.modelCode === p.modelCode);
-    if (!s) throw new Error(`No specs returned for ${p.modelCode} (${all.length} SKUs in the response, ${all.length - us.length} non-US ignored)`);
+    if (!s) throw new SamsungLookupError("no_data", `No specs returned for ${p.modelCode} (${all.length} SKUs in the response, ${all.length - us.length} non-US ignored)`);
     const groups = s.fullSpecs.map((g) => ({ group: g.groupName, specs: g.specList.map((x) => ({ name: x.name, value: x.value })) }));
     const out: SpecSheet = {
       sku: s.modelCode,
@@ -285,7 +284,7 @@ export class SamsungService {
     const url = endpoints.landingPage(category, ref.family);
     const key = `landing:${category}/${ref.family}`;
     const { value: faq, fetchedAt } = await this.#doc(key, async () => parseFaqJsonLd(await this.api.getLandingPage(category, ref.family, opts.signal)));
-    if (!faq.length) throw new Error(`No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
+    if (!faq.length) throw new SamsungLookupError("no_data", `No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
     return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: new Date(fetchedAt).toISOString() };
   }
 
@@ -297,7 +296,7 @@ export class SamsungService {
     const key = `compare:${category}`;
     const { value: data, fetchedAt } = await this.#doc<CompareFeatures>(key, () => this.api.getCompareFeatures(category, signal));
     const dev = findCompareDevice(data, p.modelCode, ref.family);
-    if (!dev) throw new Error(`No Compare-table entry for ${p.modelCode} / ${ref.family}`);
+    if (!dev) throw new SamsungLookupError("no_data", `No Compare-table entry for ${p.modelCode} / ${ref.family}`);
     const labels = new Map(data.features.map((f) => [f.id, f.name ?? f.id]));
     return compareFacts(dev, labels, endpoints.compareFeatures(category), new Date(fetchedAt).toISOString());
   }
@@ -461,14 +460,19 @@ export class SamsungService {
   /** Price + every spec row, side by side. `specGroups` narrows rows (e.g. ["Display","Camera","Battery"]). */
   async compare(refs: ProductRef[], opts: { specGroups?: string[]; signal?: AbortSignal } = {}): Promise<Comparison> {
     if (refs.length < 2 || refs.length > 4) throw new Error("compare needs 2 to 4 products");
-    const items = await Promise.all(
+    // Each product on its own: one unknown slug or SKU costs only its column (null values, a line in `errors`).
+    const settled = await Promise.allSettled(
       refs.map(async (ref) => {
         const overview = await this.getProduct(ref, opts.signal ? { signal: opts.signal } : {});
         const sku = ref.sku ?? overview.defaultSku;
         const specs = await this.getSpecs({ ...ref, sku }, opts.signal);
-        return { variant: overview.variants.find((v) => v.sku === sku)!, overview, specs };
+        return { variant: overview.variants.find((v) => v.sku === sku), overview, specs };
       }),
     );
+    opts.signal?.throwIfAborted();
+    const failed = settled.flatMap((r, index) => (r.status === "rejected" ? [{ index, reason: r.reason as unknown }] : []));
+    if (failed.length === refs.length) throw failed[0]!.reason;
+    const items = settled.map((r) => (r.status === "fulfilled" ? r.value : undefined));
     const wanted = opts.specGroups?.map((g) => g.toLowerCase());
     const rows: Comparison["rows"] = [];
     const push = (field: string, values: (string | null)[]) => {
@@ -476,13 +480,13 @@ export class SamsungService {
       const known = values.filter((v): v is string => v !== null);
       rows.push({ field, values, same: known.length === values.length && new Set(known).size === 1 });
     };
-    push("Price (USD)", items.map((i) => (i.variant?.price !== undefined ? String(i.variant.price) : null)));
-    push("List price (USD)", items.map((i) => (i.variant?.listPrice !== undefined ? String(i.variant.listPrice) : null)));
-    push("Rating", items.map((i) => (i.overview.rating ? `${i.overview.rating.average} (${i.overview.rating.count})` : null)));
+    push("Price (USD)", items.map((i) => (i?.variant?.price !== undefined ? String(i.variant.price) : null)));
+    push("List price (USD)", items.map((i) => (i?.variant?.listPrice !== undefined ? String(i.variant.listPrice) : null)));
+    push("Rating", items.map((i) => (i?.overview.rating ? `${i.overview.rating.average} (${i.overview.rating.count})` : null)));
     const keys: string[] = [];
     const maps = items.map((i) => {
       const m = new Map<string, string>();
-      for (const g of i.specs.groups) {
+      for (const g of i?.specs.groups ?? []) {
         if (wanted && !wanted.includes(g.group.toLowerCase())) continue;
         for (const s of g.specs) {
           const k = `${g.group} / ${s.name}`;
@@ -493,7 +497,9 @@ export class SamsungService {
       return m;
     });
     for (const k of keys) push(k, maps.map((m) => m.get(k) ?? null));
-    return { skus: items.map((i) => i.specs.sku), titles: items.map((i) => i.variant?.title ?? i.overview.name), rows };
+    const out: Comparison = { skus: items.map((i) => i?.specs.sku ?? null), titles: items.map((i) => (i ? (i.variant?.title ?? i.overview.name) : null)), rows };
+    if (failed.length) out.errors = failed.map(({ index, reason }) => ({ index, family: refs[index]!.family, ...toToolError(reason) }));
+    return out;
   }
 }
 

@@ -4,7 +4,8 @@
  * tools with `structuredOutputSchema`; scripts call `await tools.samsung_get_specs({...})` and get typed objects.
  */
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
-import { arr, bool, int, obj, opt, str } from "@earendil-works/pi-schema";
+import { arr, bool, int, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
+import { toToolError } from "./errors.ts";
 import { SamsungService, type ProductRef, type SamsungServiceOptions } from "./service.ts";
 import {
   comparisonSchema,
@@ -17,6 +18,7 @@ import {
   productSchema,
   reviewSummarySchema,
   specSheetSchema,
+  toolErrorSchema,
   tradeInInfoSchema,
 } from "./schemas.ts";
 
@@ -45,7 +47,7 @@ export const SAMSUNG_NAMESPACE = {
  */
 export const SAMSUNG_CODEMODE_TIPS = [
   "Take family slugs from samsung_search (h.family) or product.relatedFamilies, SKUs from p.variants; never guess a slug.",
-  "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.all([...])`.",
+  "Write ONE script that gathers everything the question needs. Run independent calls together with `await Promise.allSettled([...])` (then r.value). A samsung call that fails resolves to { error: { code, message, didYouMean } }: check .error, keep the other results.",
   "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL. For a family page also print product.relatedFamilies.",
   "Example — unlocked 256GB price:",
   "  const [h] = await tools.samsung_search({ query: \"galaxy s26\" }); const p = await tools.samsung_get_product({ family: h.family });",
@@ -67,7 +69,19 @@ const toRef = (a: { family: string; category?: string | undefined; sku?: string 
   ...(a.category ? { category: a.category } : {}),
   ...(a.sku ? { sku: a.sku } : {}),
 });
-const result = <T>(value: T) => ({ output: [{ type: "text" as const, text: JSON.stringify(value) }], structuredOutput: value as never });
+/** A tool's value is its result or `{ error }`: a failed call resolves in a script, so `Promise.all` siblings keep their results. */
+const withError = <T>(schema: Schema<T>) => union([schema, obj({ error: toolErrorSchema })]);
+async function run<T>(service: SamsungService, tool: string, ctx: { abortSignal?: AbortSignal | undefined }, call: () => Promise<T>) {
+  try {
+    const value = await call();
+    return { output: [{ type: "text" as const, text: JSON.stringify(value) }], structuredOutput: value as never };
+  } catch (e) {
+    if (ctx.abortSignal?.aborted) throw e; // cancelled: not an answer
+    const value = { error: toToolError(e) };
+    service.api.observe?.({ type: "tool_error", tool, code: value.error.code });
+    return { output: [{ type: "text" as const, text: JSON.stringify(value) }], structuredOutput: value as never, isError: true };
+  }
+}
 
 export function createSamsungTools(service: SamsungService) {
   return [
@@ -75,34 +89,34 @@ export function createSamsungTools(service: SamsungService) {
       name: "samsung_search",
       description: "Find Samsung US product families by name keywords (e.g. 'galaxy s26 ultra', 'z flip'). Slug match only; returns family ids.",
       parameters: obj({ query: str({ minLength: 1, maxLength: 120 }), category: opt(str()), limit: opt(int({ minimum: 1, maximum: 20 })) }),
-      structuredOutputSchema: arr(familyHitSchema),
+      structuredOutputSchema: withError(arr(familyHitSchema)),
       replay: "safe",
       execute: async (a, _api, ctx) =>
-        result(await service.search(a.query, { ...(a.category ? { category: a.category } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+        run(service, "samsung_search", ctx, () => service.search(a.query, { ...(a.category ? { category: a.category } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
     defineTool({
       name: "samsung_get_product",
       description: "Family overview: option axes, every variant of THIS family (SKU, color, storage, carrier, price, list price, savings, availability incl. 'Out of Stock', exclusive color, delivery), IP rating footnote, rating and review AI summary, relatedFamilies (sibling models on the same page).",
       parameters: obj({ ...ref, live: opt(bool({ description: "Refresh price/stock from ecom-data (default true)" })) }),
-      structuredOutputSchema: productSchema,
+      structuredOutputSchema: withError(productSchema),
       replay: "safe",
-      execute: async (a, _api, ctx) => result(await service.getProduct(toRef(a), { ...(a.live === false ? { live: false } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+      execute: async (a, _api, ctx) => run(service, "samsung_get_product", ctx, () => service.getProduct(toRef(a), { ...(a.live === false ? { live: false } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
     defineTool({
       name: "samsung_get_specs",
       description: "Full spec sheet of one SKU (groups like Processor, Display, Camera, Battery, Physical specification) plus 2 highlights.",
       parameters: obj(ref),
-      structuredOutputSchema: specSheetSchema,
+      structuredOutputSchema: withError(specSheetSchema),
       replay: "safe",
-      execute: async (a, _api, ctx) => result(await service.getSpecs(toRef(a), ctx.abortSignal)),
+      execute: async (a, _api, ctx) => run(service, "samsung_get_specs", ctx, () => service.getSpecs(toRef(a), ctx.abortSignal)),
     }),
     defineTool({
       name: "samsung_get_features",
       description: "What's in the box, the product FAQ, and key-feature image URLs for one SKU (feature copy is in images; use samsung_get_product keySummary for text).",
       parameters: obj(ref),
-      structuredOutputSchema: featureSheetSchema,
+      structuredOutputSchema: withError(featureSheetSchema),
       replay: "safe",
-      execute: async (a, _api, ctx) => result(await service.getFeatures(toRef(a), ctx.abortSignal)),
+      execute: async (a, _api, ctx) => run(service, "samsung_get_features", ctx, () => service.getFeatures(toRef(a), ctx.abortSignal)),
     }),
     defineTool({
       name: "samsung_get_offers",
@@ -113,11 +127,11 @@ export function createSamsungTools(service: SamsungService) {
         includeGated: opt(bool({ description: "Default true; false drops gated offers" })),
         detail: opt(bool({ description: "Default false. Pass true only when the user asks for the fine print: adds the raw offer list as `details`" })),
       }),
-      structuredOutputSchema: offerGuideSchema,
+      structuredOutputSchema: withError(offerGuideSchema),
       replay: "safe",
       execute: async (a, _api, ctx) =>
-        result(
-          await service.getOfferGuide(toRef(a), {
+        run(service, "samsung_get_offers", ctx, () =>
+          service.getOfferGuide(toRef(a), {
             ...(a.campaigns ? { campaigns: a.campaigns } : {}),
             ...(a.detail ? { detail: true } : {}),
             ...(a.includeGated === false ? { includeGated: false } : {}),
@@ -129,42 +143,42 @@ export function createSamsungTools(service: SamsungService) {
       name: "samsung_get_reviews",
       description: "Rating statistics, AI review summary, secondary ratings and a page of customer reviews (BazaarVoice).",
       parameters: obj({ ...ref, page: opt(int({ minimum: 1, maximum: 50 })), limit: opt(int({ minimum: 1, maximum: 20 })) }),
-      structuredOutputSchema: reviewSummarySchema,
+      structuredOutputSchema: withError(reviewSummarySchema),
       replay: "safe",
       execute: async (a, _api, ctx) =>
-        result(await service.getReviews(toRef(a), { ...(a.page ? { page: a.page } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+        run(service, "samsung_get_reviews", ctx, () => service.getReviews(toRef(a), { ...(a.page ? { page: a.page } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
     defineTool({
       name: "samsung_get_faq",
       description: "Product-specific Q&A from the product landing page (FAQPage): S Pen support, colors and exclusivity, storage options, water resistance, battery, … Use `query` keywords (e.g. 's pen', 'storage') to keep only matching Q&As.",
       parameters: obj({ family: ref.family, category: ref.category, query: opt(str({ maxLength: 120, description: "Keywords; matches question or answer" })) }),
-      structuredOutputSchema: faqSheetSchema,
+      structuredOutputSchema: withError(faqSheetSchema),
       replay: "safe",
-      execute: async (a, _api, ctx) => result(await service.getFaq(toRef(a), { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+      execute: async (a, _api, ctx) => run(service, "samsung_get_faq", ctx, () => service.getFaq(toRef(a), { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
     defineTool({
       name: "samsung_get_device_facts",
       description: "Curated Compare-table facts for the SKU's device: IP rating, S Pen support, colors, storage and RAM options, display, build, dimensions, camera, battery. Source of IP rating and S Pen yes/no.",
       parameters: obj(ref),
-      structuredOutputSchema: deviceFactsSchema,
+      structuredOutputSchema: withError(deviceFactsSchema),
       replay: "safe",
-      execute: async (a, _api, ctx) => result(await service.getDeviceFacts(toRef(a), ctx.abortSignal)),
+      execute: async (a, _api, ctx) => run(service, "samsung_get_device_facts", ctx, () => service.getDeviceFacts(toRef(a), ctx.abortSignal)),
     }),
     defineTool({
       name: "samsung_get_footnotes",
       description: "Legal footnotes the buy page prints for one SKU (water-resistance depth/time, battery and screen-size claims, offer terms). `query` filters by keywords, e.g. 'water' or 'IP68'.",
       parameters: obj({ ...ref, query: opt(str({ maxLength: 120 })) }),
-      structuredOutputSchema: footnoteSheetSchema,
+      structuredOutputSchema: withError(footnoteSheetSchema),
       replay: "safe",
-      execute: async (a, _api, ctx) => result(await service.getFootnotes(toRef(a), { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+      execute: async (a, _api, ctx) => run(service, "samsung_get_footnotes", ctx, () => service.getFootnotes(toRef(a), { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
     defineTool({
       name: "samsung_get_trade_in",
       description: "Samsung Trade-In program (samsung.com/us/trade-in): headline credits per device ('up to $800 instant credit or $350 without trade-in') with promo dates, the days to ship the old device before a charge-back, the deduction for a rejected device, and the program FAQ.",
       parameters: obj({}),
-      structuredOutputSchema: tradeInInfoSchema,
+      structuredOutputSchema: withError(tradeInInfoSchema),
       replay: "safe",
-      execute: async (_a, _api, ctx) => result(await service.getTradeInInfo(ctx.abortSignal)),
+      execute: async (_a, _api, ctx) => run(service, "samsung_get_trade_in", ctx, () => service.getTradeInInfo(ctx.abortSignal)),
     }),
     defineTool({
       name: "samsung_compare",
@@ -173,10 +187,10 @@ export function createSamsungTools(service: SamsungService) {
         products: arr(obj(ref), { minItems: 2, maxItems: 4 }),
         specGroups: opt(arr(str(), { description: "e.g. [\"Display\",\"Camera\",\"Battery\"]" })),
       }),
-      structuredOutputSchema: comparisonSchema,
+      structuredOutputSchema: withError(comparisonSchema),
       replay: "safe",
       execute: async (a, _api, ctx) =>
-        result(await service.compare(a.products.map(toRef), { ...(a.specGroups ? { specGroups: a.specGroups } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+        run(service, "samsung_compare", ctx, () => service.compare(a.products.map(toRef), { ...(a.specGroups ? { specGroups: a.specGroups } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
   ] as const;
 }

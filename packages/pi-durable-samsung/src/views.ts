@@ -1,4 +1,5 @@
 /** Normalized, JSON-only outputs returned to tools / codemode scripts. Built from src/api/types.ts responses. */
+import type { ToolError } from "./errors.ts";
 
 export type FamilyHit = {
   /** e.g. "galaxy-s26-ultra"; pass with `category` to the other calls. */
@@ -161,9 +162,12 @@ export type ReviewSummary = {
 };
 
 export type Comparison = {
-  skus: string[];
-  titles: string[];
+  /** null where that product could not be read (see errors) */
+  skus: (string | null)[];
+  titles: (string | null)[];
   rows: { field: string; values: (string | null)[]; same: boolean }[];
+  /** Products that failed, by position in the request; the others are still compared. */
+  errors?: ({ index: number; family: string } & ToolError)[];
 };
 
 export type FaqSheet = {

@@ -168,10 +168,15 @@ export const reviewSummarySchema = obj({
   hiddenReason: opt(str()),
 });
 
+/** A failed call's value (src/errors.ts ToolError): `{ error }` instead of a rejected promise. */
+// `code` is a plain string in the schema (ToolErrorCode in src/errors.ts): it is repeated in every tool's declaration, every turn.
+export const toolErrorSchema = obj({ code: str(), message: str(), didYouMean: opt(arr(str())) });
+
 export const comparisonSchema = obj({
-  skus: arr(str()),
-  titles: arr(str()),
+  skus: arr(nullable(str()), { description: "null where that product failed (see errors)" }),
+  titles: arr(nullable(str())),
   rows: arr(obj({ field: str(), values: arr(nullable(str())), same: bool() })),
+  errors: opt(arr(obj({ index: num(), family: str(), code: str(), message: str(), didYouMean: opt(arr(str())) }))),
 });
 
 const qa = arr(obj({ question: str(), answer: str() }));
