@@ -101,12 +101,15 @@ export class SamsungService {
         data = await this.api.getBuyPage(category, ref.family, signal);
       } catch (e) {
         if (!(e instanceof SamsungApiError) || e.status !== 404) throw e;
-        const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 5, ...(signal ? { signal } : {}) }).catch(() => []);
-        const names = hits.map((h) => h.family);
-        throw new SamsungLookupError("unknown_family", `Unknown family '${ref.family}' in ${category}.${names.length ? ` Did you mean: ${names.join(", ")}?` : " Use samsung_search to find the slug."}`, names);
+        const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 6, ...(signal ? { signal } : {}) }).catch(() => []);
+        const names = hits.map((h) => h.family).filter((f) => f !== ref.family);
+        const others = names.length ? ` Did you mean: ${names.join(", ")}?` : " Use samsung_search to find the slug.";
+        // The sitemap lists families samsung.com no longer sells online: say so, so the model does not retry the same slug.
+        if (hits.some((h) => h.family === ref.family)) throw new SamsungLookupError("no_data", `'${ref.family}' has no buy page on samsung.com/us (not sold online now; samsung_get_faq may still work).${names.length ? others : ""}`, names);
+        throw new SamsungLookupError("unknown_family", `Unknown family '${ref.family}' in ${category}.${others}`, names);
       }
       return { value: data.value.props.pageProps, fetchedAt: data.fetchedAt };
-    }, isUnknownFamily); // a 404 slug is remembered for the page TTL: asking again would get the same 404
+    }, isLookup); // a 404 slug or a non-buy page is remembered for the page TTL: asking again would get the same answer
     this.api.observe?.({ type: "cache", layer: "page", key, hit });
     return value;
   }
@@ -641,7 +644,7 @@ function optionAxes(options: RelationOption[], mine: SsrProduct[]): Record<strin
 
 const mapFetched = <A, B>(f: Fetched<A>, map: (value: A, fetchedAt: number) => B): Fetched<B> => ({ value: map(f.value, f.fetchedAt), fetchedAt: f.fetchedAt });
 
-const isUnknownFamily = (e: unknown) => e instanceof SamsungLookupError && e.code === "unknown_family";
+const isLookup = (e: unknown) => e instanceof SamsungLookupError;
 
 /** The family slug a SKU's own buy URL carries: /us/<category>/<family>/buy/... */
 const slugOf = (p: SsrProduct): string | undefined => p.pagePath?.split("/")[3];

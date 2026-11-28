@@ -47,14 +47,15 @@ export const SAMSUNG_NAMESPACE = {
  */
 export const SAMSUNG_CODEMODE_TIPS = [
   "Take family slugs from samsung_search (h.family) or product.relatedFamilies, SKUs from p.variants; never guess a slug.",
-  "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.allSettled([...])` (then r.value). A failed samsung call resolves to { error: { code, message, didYouMean } }: check .error, keep the other results.",
+  "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.all([...])`: a failed samsung call resolves (never rejects) to { error: { code, message, didYouMean } }; check r.error, use the rest.",
+  "Broad question (갤럭시, Galaxy phones) = the current lineup: search \"galaxy s26\", \"z fold8\", \"z flip8\", use relatedFamilies; do not walk every family (old models have no buy page).",
   "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL. For a family page also print product.relatedFamilies.",
   "Example — unlocked 256GB price:",
-  "  const [h] = await tools.samsung_search({ query: \"galaxy s26\" }); const p = await tools.samsung_get_product({ family: h.family });",
+  "  const hits = await tools.samsung_search({ query: \"galaxy s26\" }); const p = await tools.samsung_get_product({ family: hits[0].family });",
   "  const v = p.variants.filter((x) => x.storage === \"256GB\" && x.carrier === \"Unlocked\");",
   "  console.log({ fetchedAt: p.fetchedAt, url: p.buyUrl, variants: v.map(({ sku, color, price, listPrice, availability }) => ({ sku, color, price, listPrice, availability })) });",
   "For compare, print only the asked rows, e.g. cmp.rows.filter((r) => /Camera|Battery/.test(r.field)).",
-  "Each slug is one model (S26 vs S26+ / FE / Ultra) with its own prices. Answer only for the model asked; mention relatedFamilies in one short labeled line (name + priceFrom), never mixing their price or specs in.",
+  "Each slug is one model (S26 vs S26+ / FE / Ultra) with its own prices: answer for the model asked; list relatedFamilies in one short line (name + priceFrom), never mixing their prices or specs in.",
   "Prices, discounts, stock and options come from samsung_get_product (not device facts). samsung_get_specs has no water-resistance or S Pen rows: use samsung_get_device_facts, product.waterResistance, or samsung_get_faq. selectable=false is shown as \"Out of Stock\"; do not drop it.",
   "Benefit / offer / deal / 혜택 questions: use samsung_get_offers and answer from o.summary + o.groups, never the raw list: const o = await tools.samsung_get_offers({ family, sku }); console.log(o.asOf, o.summary, o.groups.map((g) => g.items)). Quote saves/price/listPrice as given, never re-subtract a discount; vs_standalone = vs the current solo price; valueUnknown = no stated saving. conditional = special code/plan only: not a public price, not on top of public offers. A bundle price is the whole bundle (never add up parts). notes/exclusiveWith = pick one. Never say offers stack unless the data says so. endsOn is a US Eastern date; asOf is UTC. detail:true only for fine print.",
 ].join("\n");

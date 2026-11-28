@@ -6,6 +6,7 @@ import { realSleep, type RequestLimiter } from "./limiter.ts";
 import { getHttpCacheOutcome } from "./http-cache-outcome.ts";
 import type { SamsungObserver } from "./observe.ts";
 import type { Fetched } from "../cache.ts";
+import { SamsungLookupError } from "../errors.ts";
 import type {
   AddOnDataResponse,
   BvReviewsResponse,
@@ -227,10 +228,14 @@ export class SamsungUsApi {
   }
 }
 
+/**
+ * A 200 page without buy-page state is an answer, not an outage: samsung.com redirects an old model's /buy/ to a category
+ * page (galaxy-z-flip6 -> /us/smartphones/galaxy-z/). Akamai blocks are 403s, retried in #fetchWithRetry.
+ */
 export function parseNextData(html: string, url = ""): NextData {
   const m = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
-  if (!m) throw new SamsungApiError("No __NEXT_DATA__ on page (not a buy-spa page, or a bot challenge)", url);
+  if (!m) throw new SamsungLookupError("no_data", `${url} is not a buy page (no __NEXT_DATA__; samsung.com may redirect an old model to a category page). Use samsung_search.`);
   const data = JSON.parse(m[1]!) as NextData;
-  if (!data.props?.pageProps?.productData?.products) throw new SamsungApiError("__NEXT_DATA__ has no productData", url);
+  if (!data.props?.pageProps?.productData?.products) throw new SamsungLookupError("no_data", `${url} has no product list in __NEXT_DATA__ (not a buy page). Use samsung_search.`);
   return data;
 }

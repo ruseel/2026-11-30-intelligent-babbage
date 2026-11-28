@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SAMSUNG_CODEMODE_TIPS } from "../src/extension.ts";
+import { SamsungLookupError } from "../src/errors.ts";
 import { SamsungService } from "../src/service.ts";
 import { fakeFetch, requested } from "./fake-samsung.ts";
 
@@ -33,4 +34,27 @@ test("the per-turn tips say to take family slugs from samsung_search, and show n
   assert.ok(SAMSUNG_CODEMODE_TIPS.indexOf("samsung_search") < SAMSUNG_CODEMODE_TIPS.indexOf("samsung_get_"), "search comes first");
   assert.doesNotMatch(SAMSUNG_CODEMODE_TIPS, /family: "galaxy-/);
   assert.match(SAMSUNG_CODEMODE_TIPS, /never guess/i);
+});
+
+test("a real family whose buy page is gone is reported as no buy page, and never suggests itself", async () => {
+  const s = new SamsungService({ fetch: fakeFetch, retry: { retries: 0 } });
+  await assert.rejects(s.getProduct({ family: "galaxy-a37-5g" }), (e: unknown) => {
+    assert.ok(e instanceof SamsungLookupError);
+    assert.equal(e.code, "no_data");
+    assert.ok(!e.didYouMean.includes("galaxy-a37-5g"), "the slug itself is not a suggestion");
+    assert.match(e.message, /no buy page/);
+    return true;
+  });
+});
+
+test("a 200 page that is not a buy page (an old model redirected to a category page) is a no_data answer, remembered like a 404", async () => {
+  const notBuy = "https://www.samsung.com/us/smartphones/galaxy-z-flip6/buy/";
+  const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+    if (String(input) === notBuy) return (requested.push(notBuy), new Response("<html>category page</html>", { status: 200 }));
+    return fakeFetch(input, init);
+  }) as typeof fetch;
+  const s = new SamsungService({ fetch: fetchImpl, retry: { retries: 0 } });
+  requested.length = 0;
+  for (let i = 0; i < 2; i++) await assert.rejects(s.getSpecs({ family: "galaxy-z-flip6" }), (e: unknown) => e instanceof SamsungLookupError && e.code === "no_data");
+  assert.equal(requested.filter((u) => u === notBuy).length, 1);
 });
