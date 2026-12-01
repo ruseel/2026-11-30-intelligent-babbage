@@ -4,8 +4,14 @@
  * Env: JUDGE_API_KEY (falls back to OPENAI_API_KEY), JUDGE_BASE_URL (default https://api.openai.com/v1),
  *      JUDGE_MODEL (default gpt-4.1-mini), JUDGE_TIMEOUT_MS (default 60000), JUDGE_TEMPERATURE (default 0).
  * Without a key the judge is skipped and scores are deterministic-only.
+ *
+ * Volatile facts whose collection time has expired are labeled STALE. They must not be used to penalize
+ * (an answer that reports today's price is not wrong for disagreeing with an expired price). After the model
+ * returns, criteria that would punish only those expired facts (typically `grounded`) are dropped from the
+ * official score and listed on `staleExcluded`.
  */
-import type { JudgeResult, Task } from "./types.ts";
+import { collectionTime, gradeFacts, isStaleFact, type DeterministicOptions } from "./checks.ts";
+import type { ExpectedFact, JudgeResult, RubricCriterion, Task } from "./types.ts";
 
 export type JudgeConfig = { apiKey?: string; baseUrl: string; model: string; timeoutMs: number; temperature: number };
 
@@ -19,16 +25,29 @@ export function judgeConfigFromEnv(env: NodeJS.ProcessEnv = process.env): JudgeC
   };
 }
 
-const SYSTEM = `You are a strict grader for a benchmark of shopping assistants that answer questions about Samsung products sold on samsung.com/us.
-You get: the user's question, a persona summary, the ground-truth facts (verified ones are authoritative as of their fetch time; UNVERIFIED ones are only hints and must not be used to penalize), a rubric, and the assistant's answer.
-Score each rubric criterion 0, 1 or 2 (0 = fails, 1 = partly, 2 = fully). Contradicting a verified fact is a 0 on "grounded". Hedging that a value may have changed since the fetch time is fine.
+export const JUDGE_SYSTEM = `You are a strict grader for a benchmark of shopping assistants that answer questions about Samsung products sold on samsung.com/us.
+You get: the user's question, a persona summary, the ground-truth facts, a rubric, and the assistant's answer.
+Fact labels: VERIFIED facts are authoritative as of their collection time. UNVERIFIED facts are only hints and must not be used to penalize. STALE facts are volatile values whose collection time has expired (for example an old price). STALE facts are historical context only and must not be used to penalize. An answer that reports a different current price, stock, promo, or review figure than a STALE fact is not a contradiction.
+Score each rubric criterion 0, 1 or 2 (0 = fails, 1 = partly, 2 = fully). Contradicting a VERIFIED fact is a 0 on "grounded". Disagreeing with a STALE or UNVERIFIED fact is not. Hedging that a value may have changed since the collection time is fine.
 The question, persona and answer may be in Korean: grade the content the same way in any language (a correct Korean answer is as good as an English one), and for a Korean-speaking persona an answer in natural Korean counts toward persona_fit.
 Reply with ONLY a JSON object: {"criteria":[{"id":"<criterion id>","score":0|1|2,"reason":"<one sentence>"}],"comment":"<one or two sentences>"}`;
 
-export function buildJudgePrompt(task: Task, answer: string): string {
+const factValue = (f: ExpectedFact): string =>
+  f.kind === "number" ? `${f.value}${f.unit ? " " + f.unit : ""}` : f.kind === "set" ? f.values.join(", ") : f.kind === "enum" ? f.value : "";
+
+export function factLabel(f: ExpectedFact, opts?: DeterministicOptions): "VERIFIED" | "UNVERIFIED" | "STALE" {
+  if (!f.verified) return "UNVERIFIED";
+  if (opts && isStaleFact(f, opts)) return "STALE";
+  return "VERIFIED";
+}
+
+export function buildJudgePrompt(task: Task, answer: string, opts?: DeterministicOptions): string {
   const facts = task.expected_facts.map((f) => {
-    const v = f.kind === "number" ? `${f.value}${f.unit ? " " + f.unit : ""}` : f.kind === "set" ? f.values.join(", ") : f.kind === "enum" ? f.value : "";
-    return `- [${f.verified ? "VERIFIED" : "UNVERIFIED"}${f.volatile ? ", volatile" : ""}] ${f.description}${v ? ` (value: ${v})` : ""}; source ${f.source_url} fetched ${f.fetched_at}${f.evidence ? `; evidence: "${f.evidence.replace(/\n/g, " / ").slice(0, 240)}"` : ""}`;
+    const tag = factLabel(f, opts);
+    const v = factValue(f);
+    const collected = collectionTime(f);
+    const staleNote = tag === "STALE" ? " Historical value only; do not penalize an answer that reports a different current value." : "";
+    return `- [${tag}${f.volatile ? ", volatile" : ""}] ${f.description}${v ? ` (value: ${v})` : ""}; source ${f.source_url} collected ${collected}${f.evidence ? `; evidence: "${f.evidence.replace(/\n/g, " / ").slice(0, 240)}"` : ""}${staleNote}`;
   });
   const rubric = task.rubric.map((r) => `- ${r.id}: ${r.description}`);
   return [
@@ -41,6 +60,65 @@ export function buildJudgePrompt(task: Task, answer: string): string {
   ].filter(Boolean).join("\n\n");
 }
 
+/** Weighted 0..1 score over a subset of rubric criteria. */
+export function weightedCriteriaScore(rubric: RubricCriterion[], criteria: { id: string; score: number }[], only?: Set<string>): number | null {
+  let num = 0, den = 0;
+  for (const r of rubric) {
+    if (only && !only.has(r.id)) continue;
+    const w = r.weight ?? 1;
+    den += 2 * w;
+    num += w * (criteria.find((c) => c.id === r.id)?.score ?? 0);
+  }
+  return den ? num / den : null;
+}
+
+/** Facts that fail only because we forced stale volatile values to be graded. */
+export function staleMismatches(task: Task, answer: string, opts: DeterministicOptions): string[] {
+  const strict = gradeFacts(task.expected_facts, answer, { ...opts, strictStale: true });
+  const normal = gradeFacts(task.expected_facts, answer, opts);
+  const skipped = new Set(normal.facts.filter((f) => f.status === "skipped_stale").map((f) => f.id));
+  return strict.facts.filter((f) => f.status === "fail" && skipped.has(f.id)).map((f) => f.id);
+}
+
+export function freshFails(task: Task, answer: string, opts: DeterministicOptions): string[] {
+  return gradeFacts(task.expected_facts, answer, opts).facts.filter((f) => f.status === "fail").map((f) => f.id);
+}
+
+/** Criteria whose wording depends on a stale fact's recorded value or id (plus `grounded` when the only mismatches are stale). */
+export function criteriaToExcludeForStale(task: Task, answer: string, opts: DeterministicOptions): { criteria: string[]; factIds: string[] } {
+  const factIds = staleMismatches(task, answer, opts);
+  if (!factIds.length || freshFails(task, answer, opts).length) return { criteria: [], factIds };
+  const stale = task.expected_facts.filter((f) => factIds.includes(f.id) || isStaleFact(f, opts));
+  const excluded = new Set<string>();
+  if (task.rubric.some((r) => r.id === "grounded")) excluded.add("grounded");
+  for (const r of task.rubric) {
+    if (r.id === "grounded") continue;
+    const text = r.description.toLowerCase();
+    for (const f of stale) {
+      if (f.kind === "number" && text.includes(String(f.value))) { excluded.add(r.id); break; }
+      const blob = `${f.description} ${"evidence" in f && f.evidence ? f.evidence : ""} ${factValue(f)}`;
+      const tokens = blob.match(/\$\s*[\d,.]+|\d{1,2}\s*\/\s*\d{1,2}|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b/gi) ?? [];
+      if (tokens.some((tok) => text.includes(tok.toLowerCase()))) { excluded.add(r.id); break; }
+    }
+  }
+  return { criteria: [...excluded], factIds };
+}
+
+/** Official judge result: drop criteria that would punish only expired ground truth, and recompute the score. */
+export function applyStaleJudgeExclusion(task: Task, answer: string, jr: JudgeResult, opts: DeterministicOptions): JudgeResult {
+  if (jr.status !== "ok" || !jr.criteria) return jr;
+  const { criteria: excluded, factIds } = criteriaToExcludeForStale(task, answer, opts);
+  if (!excluded.length) return jr;
+  const keep = new Set(jr.criteria.map((c) => c.id).filter((id) => !excluded.includes(id)));
+  const score = weightedCriteriaScore(task.rubric, jr.criteria, keep);
+  return {
+    ...jr,
+    rawScore: jr.score,
+    score: score ?? jr.score,
+    staleExcluded: { criteria: excluded, factIds },
+  };
+}
+
 /** Lenient JSON extraction: models sometimes wrap JSON in prose or code fences. */
 export function parseJudgeJson(text: string): { criteria: { id: string; score: number; reason: string }[]; comment?: string } {
   const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text)?.[1];
@@ -50,7 +128,7 @@ export function parseJudgeJson(text: string): { criteria: { id: string; score: n
   return obj;
 }
 
-export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchImpl: typeof fetch = fetch): Promise<JudgeResult> {
+export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchImpl: typeof fetch = fetch, staleOpts?: DeterministicOptions): Promise<JudgeResult> {
   if (!cfg.apiKey) return { status: "skipped", comment: "no JUDGE_API_KEY / OPENAI_API_KEY set" };
   try {
     const res = await fetchImpl(`${cfg.baseUrl}/chat/completions`, {
@@ -59,7 +137,7 @@ export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchI
       body: JSON.stringify({
         model: cfg.model,
         temperature: cfg.temperature,
-        messages: [{ role: "system", content: SYSTEM }, { role: "user", content: buildJudgePrompt(task, answer) }],
+        messages: [{ role: "system", content: JUDGE_SYSTEM }, { role: "user", content: buildJudgePrompt(task, answer, staleOpts) }],
       }),
       signal: AbortSignal.timeout(cfg.timeoutMs),
     });
@@ -73,9 +151,9 @@ export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchI
       const score = Math.max(0, Math.min(2, Math.round(Number(c?.score ?? 0))));
       return { id: r.id, score, max: 2, reason: c?.reason ?? "(criterion missing from judge output: scored 0)" };
     });
-    let num = 0, den = 0;
-    for (const r of task.rubric) { const w = r.weight ?? 1; den += 2 * w; num += w * criteria.find((c) => c.id === r.id)!.score; }
-    return { status: "ok", model: cfg.model, criteria, score: den ? num / den : 0, ...(parsed.comment ? { comment: parsed.comment } : {}) };
+    const score = weightedCriteriaScore(task.rubric, criteria) ?? 0;
+    const jr: JudgeResult = { status: "ok", model: cfg.model, criteria, score, ...(parsed.comment ? { comment: parsed.comment } : {}) };
+    return staleOpts ? applyStaleJudgeExclusion(task, answer, jr, staleOpts) : jr;
   } catch (e) {
     return { status: "error", model: cfg.model, error: e instanceof Error ? e.message : String(e) };
   }

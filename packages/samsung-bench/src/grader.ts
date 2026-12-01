@@ -27,7 +27,7 @@ export async function gradeTranscript(task: Task, t: Transcript, o: GradeOptions
 
   let jr: JudgeResult = { status: "skipped", comment: "judge disabled" };
   if (t.status !== "ok") jr = { status: "skipped", comment: `agent ${t.status}` };
-  else if (o.judge) jr = await judge(task, answer, o.judge, o.fetchImpl);
+  else if (o.judge) jr = await judge(task, answer, o.judge, o.fetchImpl, { maxAgeDays: o.maxAgeDays, strictStale: o.strictStale, now: o.now });
   else if (o.judge === null) jr = { status: "skipped", comment: "judge disabled (--no-judge or no key)" };
 
   let score: number;

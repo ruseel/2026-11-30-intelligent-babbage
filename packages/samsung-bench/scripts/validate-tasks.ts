@@ -58,6 +58,7 @@ for (const suite of suites) {
         // samsung.com/us pages, or the US buy pages' Compare-section data on Samsung's asset CDN
         if (!/^https:\/\/(?:www\.samsung\.com\/us\/|asset\.ecom\.samsung\.com\/public\/configurator-pdp\/)/.test(f.source_url)) errors.push(`${t.id}/${f.id}: source_url not samsung.com/us`);
         if (Number.isNaN(Date.parse(f.fetched_at))) errors.push(`${t.id}/${f.id}: bad fetched_at`);
+        if (f.collectedAt !== undefined && Number.isNaN(Date.parse(f.collectedAt))) errors.push(`${t.id}/${f.id}: bad collectedAt`);
         if (!f.evidence) errors.push(`${t.id}/${f.id}: verified fact without evidence`);
         if (HAVE_RAW && f.evidence_file && !existsSync(join(ROOT, "ground-truth", f.evidence_file)) && !existsSync(join(ROOT, "ground-truth", "raw", f.evidence_file))) errors.push(`${t.id}/${f.id}: evidence_file ${f.evidence_file} missing`);
         if (typeof ref[t.id] === "string" && !checkFact(f, ref[t.id]).pass) errors.push(`${t.id}/${f.id}: reference answer fails this check (too strict?)`);

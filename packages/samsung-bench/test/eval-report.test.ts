@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, profileMetricsOf } from "../src/evalReport.ts";
+import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, hydrateEval, profileMetricsOf } from "../src/evalReport.ts";
 import { gradeRun } from "../src/gradeRun.ts";
 import { summarize } from "../src/report.ts";
 import { loadSuite } from "../src/tasks.ts";
@@ -91,7 +91,24 @@ test("buildEvalReport records sha, model, cache, per-task and overall metrics, a
   assert.equal(ev.tasks.find((t) => t.taskId === b.id)?.profile?.turnLimitReached, true);
   assert.ok(ev.typeCoverage.emptyTypes.includes("offers"));
   assert.match(formatEval(ev), /1 turn-limit hits/);
+  assert.match(formatEval(ev), /0 stale facts excluded/);
   assert.match(formatEval(ev), /sha c7bb47d/);
+});
+
+test("hydrateEval fills stale-exclusion counts on an eval.json written before those fields existed", () => {
+  const ev = buildEvalReport({
+    summary: { ...summarize("old", "ad", "off", [result({ taskId: us[0]!.id, pass: true, score: 1, status: "ok", failReasons: [] })]), suite: "us", skippedStale: 34 },
+    meta: { runId: "old", adapter: "ad", suite: "us", tasks: [us[0]!.id], createdAt: "", gitSha: "abc1234" },
+    tasks: all,
+  });
+  const { staleFactsExcluded: _s, judgeCriteriaExcluded: _j, ...overall } = ev.overall;
+  const legacy = { ...ev, overall, tasks: ev.tasks.map(({ staleFactsExcluded, judgeCriteriaExcluded, ...row }) => row) } as typeof ev;
+  const hydrated = hydrateEval(legacy, { skippedStale: 34 });
+  assert.equal(hydrated.overall.staleFactsExcluded, 34);
+  assert.equal(hydrated.overall.judgeCriteriaExcluded, 0);
+  assert.match(formatEval(hydrated), /34 stale facts excluded/);
+  const c = compareEvals(hydrated, ev);
+  assert.ok(c.rows.some((r) => r.name === "stale facts excluded"));
 });
 
 test("compare names what improved and what regressed, and lists flipped tasks", () => {

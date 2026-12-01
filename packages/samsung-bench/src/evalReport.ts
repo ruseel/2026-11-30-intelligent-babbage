@@ -22,6 +22,8 @@ export type EvalTaskRow = {
   latencyMs: number;
   failReasons: string[];
   profile?: TaskProfileMetrics;
+  staleFactsExcluded: number;
+  judgeCriteriaExcluded: number;
   repeat?: number;
 };
 
@@ -41,6 +43,10 @@ export type EvalOverall = {
   notFound: number;
   failedToolCalls: number;
   turnLimitHits: number;
+  /** Volatile facts skipped because their collection time expired. */
+  staleFactsExcluded: number;
+  /** Judge criteria dropped so expired facts cannot mark the answer wrong. */
+  judgeCriteriaExcluded: number;
 };
 
 export type EvalReport = {
@@ -97,6 +103,8 @@ export function overallOf(rows: EvalTaskRow[]): EvalOverall {
     notFound: profiles.reduce((a, p) => a + p.notFound, 0),
     failedToolCalls: profiles.reduce((a, p) => a + p.failedToolCalls, 0),
     turnLimitHits: rows.filter((r) => r.profile?.turnLimitReached).length,
+    staleFactsExcluded: rows.reduce((a, r) => a + (r.staleFactsExcluded ?? 0), 0),
+    judgeCriteriaExcluded: rows.reduce((a, r) => a + (r.judgeCriteriaExcluded ?? 0), 0),
   };
 }
 
@@ -117,6 +125,8 @@ export function buildEvalReport(input: { summary: RunSummary; meta?: RunMeta; ta
       status: r.status,
       latencyMs: r.latencyMs,
       failReasons: r.failReasons,
+      staleFactsExcluded: r.deterministic.facts.filter((f) => f.status === "skipped_stale").length,
+      judgeCriteriaExcluded: r.judge.staleExcluded?.criteria.length ?? 0,
       ...(r.profile ? { profile: r.profile } : {}),
       ...(r.repeat ? { repeat: r.repeat } : {}),
     };
@@ -164,7 +174,7 @@ export function formatEval(r: EvalReport): string {
   const lines = [
     ident,
     `pass ${o.passed}/${o.tasks} (${pct(o.passRate)}), mean score ${pct(o.meanScore)}, deterministic ${pct(o.meanDeterministic)}, judge ${pct(o.meanJudge)}`,
-    `time ${s1(o.totalMs)} total (mean ${s1(o.meanTotalMs)}), samsung.com ${o.samsungRequests} requests, ${o.duplicates} duplicates, ${o.notFound} x 404, ${o.failedToolCalls} failed tool calls, ${o.turnLimitHits} turn-limit hits, ${o.errors} errors, ${o.timeouts} timeouts`,
+    `time ${s1(o.totalMs)} total (mean ${s1(o.meanTotalMs)}), samsung.com ${o.samsungRequests} requests, ${o.duplicates} duplicates, ${o.notFound} x 404, ${o.failedToolCalls} failed tool calls, ${o.turnLimitHits} turn-limit hits, ${o.staleFactsExcluded} stale facts excluded, ${o.judgeCriteriaExcluded} stale judge criteria excluded, ${o.errors} errors, ${o.timeouts} timeouts`,
     formatCoverage(r.typeCoverage),
     "",
     ["task", "type", "pass", "score", "det", "judge", "time", "req", "dup", "404", "fail", "tlim"].join("\t"),
@@ -221,6 +231,8 @@ const METRICS: Metric[] = [
   { name: "404s", get: (r) => r.overall.notFound, lowerBetter: true, fmt: String },
   { name: "failed tool calls", get: (r) => r.overall.failedToolCalls, lowerBetter: true, fmt: String },
   { name: "turn-limit hits", get: (r) => r.overall.turnLimitHits, lowerBetter: true, fmt: String },
+  { name: "stale facts excluded", get: (r) => r.overall.staleFactsExcluded ?? 0, fmt: String },
+  { name: "stale judge criteria excluded", get: (r) => r.overall.judgeCriteriaExcluded ?? 0, fmt: String },
   { name: "errors", get: (r) => r.overall.errors, lowerBetter: true, fmt: String },
   { name: "timeouts", get: (r) => r.overall.timeouts, lowerBetter: true, fmt: String },
 ];
@@ -236,6 +248,17 @@ function delta(a: number, b: number, fmt: (n: number) => string): string {
   const sign = d > 0 ? "+" : "";
   if (a === 0) return d === 0 ? "0" : `${sign}${fmt(d)}`;
   return `${sign}${fmt(d)} (${sign}${Math.round((d / Math.abs(a)) * 100)}%)`;
+}
+
+/** Fill stale-exclusion counts on an eval.json written before those fields existed, using grades.json when present. */
+export function hydrateEval(report: EvalReport, grades?: Pick<RunSummary, "skippedStale">): EvalReport {
+  const staleFacts = report.overall.staleFactsExcluded ?? grades?.skippedStale ?? report.tasks.reduce((a, t) => a + (t.staleFactsExcluded ?? 0), 0);
+  const judgeCrit = report.overall.judgeCriteriaExcluded ?? report.tasks.reduce((a, t) => a + (t.judgeCriteriaExcluded ?? 0), 0);
+  return {
+    ...report,
+    tasks: report.tasks.map((t) => ({ ...t, staleFactsExcluded: t.staleFactsExcluded ?? 0, judgeCriteriaExcluded: t.judgeCriteriaExcluded ?? 0 })),
+    overall: { ...report.overall, staleFactsExcluded: staleFacts ?? 0, judgeCriteriaExcluded: judgeCrit ?? 0 },
+  };
 }
 
 export function compareEvals(a: EvalReport, b: EvalReport): EvalCompare {

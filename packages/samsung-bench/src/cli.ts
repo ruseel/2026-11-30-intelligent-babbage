@@ -32,7 +32,7 @@ import { createAdapter } from "./adapters/index.ts";
 import { CACHE_SCOPES } from "./adapters/samsung-scope.ts";
 import { gradeRun } from "./gradeRun.ts";
 import { typeCoverage, formatCoverage } from "./coverage.ts";
-import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, type EvalReport } from "./evalReport.ts";
+import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, hydrateEval, type EvalReport } from "./evalReport.ts";
 import { judgeConfigFromEnv, type JudgeConfig } from "./judge.ts";
 import { gitSha, httpCacheConfig, readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
 import { formatCompare, formatRun, profileFile, profileHeading, profileTaskId, type ProfileFile, type QuestionProfile } from "./profile.ts";
@@ -144,11 +144,12 @@ const describe = (s: RunSummary) => {
 };
 
 function loadEval(id: string): EvalReport {
+  const gradesPath = join(RUNS, id, "grades.json");
+  const grades = existsSync(gradesPath) ? JSON.parse(readFileSync(gradesPath, "utf8")) as RunSummary : undefined;
   const ev = join(RUNS, id, "eval.json");
-  if (existsSync(ev)) return JSON.parse(readFileSync(ev, "utf8")) as EvalReport;
-  const f = join(RUNS, id, "grades.json");
-  if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
-  return buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, meta: readMeta(RUNS, id), tasks: loadSuite(ROOT, "all") });
+  if (existsSync(ev)) return hydrateEval(JSON.parse(readFileSync(ev, "utf8")) as EvalReport, grades);
+  if (!grades) throw new Error(`${id} is not graded yet`);
+  return buildEvalReport({ summary: grades, meta: readMeta(RUNS, id), tasks: loadSuite(ROOT, "all") });
 }
 
 function doCompare() {

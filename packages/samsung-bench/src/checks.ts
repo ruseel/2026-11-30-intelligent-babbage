@@ -123,11 +123,24 @@ export function checkFact(fact: ExpectedFact, answerRaw: string): { pass: boolea
 }
 
 export type DeterministicOptions = {
-  /** Volatile facts fetched longer ago than this are skipped as stale (unless strictStale). */
+  /** Volatile facts collected longer ago than this are skipped as stale (unless strictStale). */
   maxAgeDays: number;
   strictStale: boolean;
   now: Date;
 };
+
+/** Collection time used for staleness: collectedAt when present, otherwise fetched_at. */
+export function collectionTime(fact: { collectedAt?: string; fetched_at: string }): string {
+  return fact.collectedAt ?? fact.fetched_at;
+}
+
+/** True when a verified volatile fact's collection time is older than maxAgeDays. Unverified facts are not stale (they are already unverified). */
+export function isStaleFact(fact: { verified: boolean; volatile: boolean; collectedAt?: string; fetched_at: string }, opts: DeterministicOptions): boolean {
+  if (!fact.verified || !fact.volatile || opts.strictStale) return false;
+  const at = Date.parse(collectionTime(fact));
+  if (Number.isNaN(at)) return false;
+  return (opts.now.getTime() - at) / 86_400_000 > opts.maxAgeDays;
+}
 
 export function gradeFacts(facts: ExpectedFact[], answer: string, opts: DeterministicOptions): { score: number | null; passed: number; graded: number; facts: FactResult[] } {
   const results: FactResult[] = [];
@@ -139,8 +152,8 @@ export function gradeFacts(facts: ExpectedFact[], answer: string, opts: Determin
       results.push({ ...base, status: "skipped_unverified", detail: fact.note ?? "unverified ground truth" });
       continue;
     }
-    const ageDays = (opts.now.getTime() - new Date(fact.fetched_at).getTime()) / 86_400_000;
-    if (fact.volatile && !opts.strictStale && ageDays > opts.maxAgeDays) {
+    if (isStaleFact(fact, opts)) {
+      const ageDays = (opts.now.getTime() - Date.parse(collectionTime(fact))) / 86_400_000;
       results.push({ ...base, status: "skipped_stale", detail: `volatile fact is ${ageDays.toFixed(1)} days old (> ${opts.maxAgeDays}); run npm run refresh` });
       continue;
     }

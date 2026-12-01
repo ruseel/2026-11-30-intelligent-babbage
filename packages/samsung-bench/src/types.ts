@@ -18,6 +18,8 @@ export type FactBase = {
   source_url: string;
   /** ISO-8601 UTC time the source was fetched. */
   fetched_at: string;
+  /** ISO-8601 UTC time this fact's value was collected from samsung.com. Used for staleness; falls back to fetched_at. */
+  collectedAt?: string;
   /** Verbatim text from the source that supports the value. */
   evidence: string;
   /** File under ground-truth/raw/ holding the fetched content. */
@@ -34,10 +36,18 @@ export type FactBase = {
  *   Fields: currentPrice, msrpPrice, savings (msrp - current), stock ("Y" when every matching SKU has stockFlag Y),
  *   deliveryDate (most common), colors, storages, starRating, reviewCount.
  * page_text: the page's text (tags stripped, entities decoded) must still contain `contains`.
+ * library_product / library_offers / library_reviews: pi-durable-samsung SamsungService views (getProduct, getOffers, getReviews).
+ * computed subtract: left fact minus right fact (same task), for a price gap.
+ * computed min_is: live library prices for `candidates`; the claim holds when `expect` is uniquely cheapest.
  */
 export type RefreshBinding =
   | { kind: "next_data"; page: string; family: string; carrier?: string; storage?: string; field: "currentPrice" | "msrpPrice" | "savings" | "stock" | "deliveryDate" | "colors" | "storages" | "starRating" | "reviewCount" }
-  | { kind: "page_text"; url: string; contains: string };
+  | { kind: "page_text"; url: string; contains: string }
+  | { kind: "library_product"; family: string; storage?: string; carrier?: string; color?: string; field: "currentPrice" | "msrpPrice" | "savings" | "monthlyPrice" | "inStock" | "delivery" | "badge" | "badgeEnds" }
+  | { kind: "library_offers"; family: string; field: "maxTradeInCredit" | "instantDiscount" | "cannotCombine" }
+  | { kind: "library_reviews"; family: string; field: "average" | "count" | "recommendPercent" }
+  | { kind: "computed"; op: "subtract"; left: string; right: string }
+  | { kind: "computed"; op: "min_is"; expect: string; candidates: { family: string; name: string; storage?: string; carrier?: string }[] };
 
 /** A number in the answer within tolerance. `near` (optional) requires one of these words within `window` chars of the number. */
 export type NumberFact = FactBase & {
@@ -214,6 +224,10 @@ export type JudgeResult = {
   model?: string;
   criteria?: { id: string; score: number; max: number; reason: string }[];
   score?: number;
+  /** Judge score before stale criteria were dropped. Present only when some criteria were excluded. */
+  rawScore?: number;
+  /** Criteria (and the expired facts that justified dropping them) excluded from the official judge score. */
+  staleExcluded?: { criteria: string[]; factIds: string[] };
   comment?: string;
   error?: string;
 };
