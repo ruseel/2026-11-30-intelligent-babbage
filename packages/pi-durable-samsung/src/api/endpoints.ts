@@ -5,6 +5,7 @@
  */
 export const ORIGIN = "https://www.samsung.com";
 export const ASSET_ORIGIN = "https://asset.ecom.samsung.com";
+export const SHOP_ORIGIN = "https://p1-smu-api-cdn.shop.samsung.com";
 const BRIDGE = `${ORIGIN}/us/gapi/v1/bridge/cacheable`;
 
 const qs = (params: Record<string, string>) => new URLSearchParams(params).toString().replace(/%2C/g, ",");
@@ -31,6 +32,11 @@ export const endpoints = {
   tradeInPage: () => `${ORIGIN}/us/trade-in/`,
   /** Curated spec table behind the buy page's Compare section (public asset host, no robots file). */
   compareFeatures: (category: string) => `${ASSET_ORIGIN}/public/configurator-pdp/features/${seg(category)}.json`,
+  /** ZIP-aware delivery modes, dates, store pickup, and installation/haul-away/white-glove service prices (Toko Commerce). */
+  deliveryModes: (skus: string[], postCode: string, storeId = "us") =>
+    `${SHOP_ORIGIN}/tokocommercewebservices/v2/${seg(storeId)}/products/getEddForProductsAndDeliveryModes?productCodes=${encodeURIComponent(skus.join(","))}&postCode=${encodeURIComponent(postCode)}&journey=CART`,
+  /** Global SKU <-> BuySpaId (groupId) <-> buySpaUrl mapping (~3.6 MB, cacheable). */
+  buySpaIds: () => `${BRIDGE}/bridge-data?${qs({ data_type: "BuySpaIds", store_type: "B2C", version: "v2" })}`,
   /** Sitemap tree used for family discovery. */
   sitemap: () => `${ORIGIN}/us/sitemap.xml`,
 } as const;
@@ -41,13 +47,14 @@ export const endpoints = {
  */
 export function isLiveData(pathAndQuery: string): boolean {
   const u = new URL(pathAndQuery, ORIGIN);
+  if (u.pathname.includes("/getEddForProductsAndDeliveryModes")) return true;
   if (!u.pathname.includes("/gapi/v1/bridge/cacheable/")) return false;
   if (u.pathname.endsWith("/ecom-data") || u.pathname.includes("/cacheable/bv/")) return true;
   return u.pathname.endsWith("/bridge-data") && LIVE_BRIDGE.has(u.searchParams.get("data_type") ?? "");
 }
 const LIVE_BRIDGE = new Set(["Offer,ExchangeDevices", "PricingPromotion", "Promotions", "AddOnData"]);
 
-export type BridgeDataType = "Specs" | "FeatureBenefits" | "Offer,ExchangeDevices" | "Promotions" | "AddOnData";
+export type BridgeDataType = "Specs" | "FeatureBenefits" | "Offer,ExchangeDevices" | "Promotions" | "AddOnData" | "BuySpaIds";
 
 function seg(s: string): string {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(s)) throw new Error(`Invalid URL segment: ${s}`);

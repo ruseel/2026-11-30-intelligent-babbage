@@ -9,14 +9,17 @@ import { toToolError } from "./errors.ts";
 import { SamsungService, type ProductRef, type SamsungServiceOptions } from "./service.ts";
 import {
   comparisonSchema,
+  deliveryOptionsSchema,
   deviceFactsSchema,
   familyHitSchema,
   faqSheetSchema,
   featureSheetSchema,
   footnoteSheetSchema,
+  groupInfoSchema,
   offerGuideSchema,
   productSchema,
   reviewSummarySchema,
+  skuInfoSchema,
   specSheetSchema,
   toolErrorSchema,
   tradeInInfoSchema,
@@ -26,10 +29,12 @@ export const SAMSUNG_NAMESPACE = {
   name: "samsung",
   description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare.",
   instructions: [
+    "Hierarchy: groupId (BuySpaId) = one /buy/ page bundle; some groups host multiple models (e.g. S26 + S26+ + S26 FE share one groupId), while others are single-model (S26 Ultra, Z Fold8, Z Fold8 Ultra, Z Flip8 each have their own groupId). family = one model slug; sku (modelCode) = one exact variant (model + storage + color + carrier).",
     "Products are identified by { family, category?, sku? }: family = URL slug like 'galaxy-s26-ultra', category defaults to 'smartphones'.",
     "One buy page can serve several models (S26 / S26+ / S26 FE): each slug returns only its own SKUs, default SKU and specs; samsung_search finds every slug (also 'plus', '+', 'fe', 플러스, 에프이).",
     "Flow: samsung_search({ query }) -> samsung_get_product({ family }) (variants: color/storage/carrier, price, savings, availability) -> pick a sku ->",
     "samsung_get_specs / samsung_get_offers / samsung_get_reviews({ family, sku }). samsung_compare({ products: [...] }).",
+    "Starting from a SKU or groupId (B2C): samsung_lookup_sku({ sku }) resolves family/groupFamilies/sharedBuyPage, URL, groupId and sibling SKUs from cached BuySpaIds; samsung_get_group_skus({ groupId }) lists every family and SKU in a group; samsung_get_delivery_options({ sku | groupId | family }) reads live delivery date, in-store pickup (BOPIS), white-glove/installation services and stock directly from ecom-data.",
     "The spec table (samsung_get_specs) has NO water-resistance row and no S Pen row. For those use samsung_get_device_facts (IP rating, S Pen, storage/RAM options),",
     "samsung_get_product.waterResistance (legal footnote: depth, minutes, 'not for beach or pool'), and samsung_get_faq({ family, query: 's pen' }) (product Q&A from the landing page).",
     "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxTradeInCredit is the highest credit for that SKU.",
@@ -46,7 +51,7 @@ export const SAMSUNG_NAMESPACE = {
  *  Namespace `instructions` stay the longer how-to, returned only by `describeNamespace()` (pi-durable does not inline them).
  */
 export const SAMSUNG_CODEMODE_TIPS = [
-  "Take family slugs from samsung_search (h.family) or product.relatedFamilies, SKUs from p.variants; never guess a slug.",
+  "Take family slugs from samsung_search (h.family), relatedFamilies, or samsung_lookup_sku; SKUs from p.variants or samsung_get_group_skus; never guess a slug.",
   "Write ONE script that gathers everything the question needs. Run independent calls with `await Promise.all([...])`: a failed samsung call resolves (never rejects) to { error: { code, message, didYouMean } }; check r.error, use the rest.",
   "Broad question (갤럭시, Galaxy phones) = the current lineup: search \"galaxy s26\", \"z fold8\", \"z flip8\", use relatedFamilies; do not walk every family (old models have no buy page).",
   "Print only the fields the question needs. Never JSON.stringify a whole product, compare, specs, or offers object. Always include fetchedAt and the samsung.com URL. For a family page also print product.relatedFamilies.",
@@ -192,6 +197,54 @@ export function createSamsungTools(service: SamsungService) {
       replay: "safe",
       execute: async (a, _api, ctx) =>
         run(service, "samsung_compare", ctx, () => service.compare(a.products.map(toRef), { ...(a.specGroups ? { specGroups: a.specGroups } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: "samsung_lookup_sku",
+      description: "Resolve a B2C SKU (modelCode, e.g. 'SM-S948UZVEXAA') to its model family, BuySpaId (== groupId), sibling families sharing that groupId (e.g. S26/S26+/S26 FE), URL, and all group SKUs, from the cached BuySpaIds table.",
+      parameters: obj({
+        sku: str({ minLength: 2, maxLength: 60, description: "Model code, e.g. SM-S948UZVEXAA" }),
+      }),
+      structuredOutputSchema: withError(skuInfoSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) => run(service, "samsung_lookup_sku", ctx, () => service.lookupSku(a.sku, ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_group_skus",
+      description: "List all model families (note: some groupIds host multiple models like S26/S26+/S26 FE while S26 Ultra/Fold8/Flip8 have separate groupIds) and every SKU belonging to a B2C BuySpaId (== groupId), from the cached BuySpaIds table.",
+      parameters: obj({
+        groupId: str({ minLength: 1, maxLength: 40, description: "BuySpaId / group_id, e.g. 579584" }),
+      }),
+      structuredOutputSchema: withError(groupInfoSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) => run(service, "samsung_get_group_skus", ctx, () => service.getGroupSkus(a.groupId, ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_delivery_options",
+      description: "Live delivery methods, shipping costs, estimated delivery dates, nearest store pickup, and installation/haul-away/white-glove service fees. Pass zipCode (5-digit US ZIP) + sku/skus/family for ZIP-specific options (Toko EDD API); without zipCode, returns group-level defaults from ecom-data.",
+      parameters: obj({
+        zipCode: opt(str({ pattern: "^[0-9]{5}$", description: "5-digit US ZIP code (e.g. '90001', '60601', '77056') for ZIP-specific delivery modes, dates, pickup store, and service prices" })),
+        sku: opt(str({ minLength: 2, maxLength: 60, description: "Single SKU (e.g. SM-S948UZVEXAA, RF18A5101S9/AA, QN65QN1EHAFXZA)" })),
+        skus: opt(arr(str({ minLength: 2, maxLength: 60 }), { minItems: 1, maxItems: 10, description: "Multiple SKUs to query together for one zipCode" })),
+        groupId: opt(str({ minLength: 1, maxLength: 40, description: "BuySpaId / group_id, e.g. 579584" })),
+        family: opt(ref.family),
+        category: ref.category,
+      }),
+      structuredOutputSchema: withError(deliveryOptionsSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        run(service, "samsung_get_delivery_options", ctx, () =>
+          service.getDeliveryOptions(
+            {
+              ...(a.zipCode ? { zipCode: a.zipCode } : {}),
+              ...(a.sku ? { sku: a.sku } : {}),
+              ...(a.skus ? { skus: a.skus } : {}),
+              ...(a.groupId ? { groupId: a.groupId } : {}),
+              ...(a.family ? { family: a.family } : {}),
+              ...(a.category ? { category: a.category } : {}),
+            },
+            ctx.abortSignal,
+          ),
+        ),
     }),
   ] as const;
 }

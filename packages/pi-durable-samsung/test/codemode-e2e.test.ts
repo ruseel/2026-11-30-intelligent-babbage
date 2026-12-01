@@ -101,3 +101,33 @@ test("codemode: a failing tool returns an error value, and the sibling call in t
   assert.match(out, /"code":"unknown_family"/);
   assert.match(out, /"didYouMean":\["galaxy-s26-ultra"/);
 });
+
+test("codemode: samsung_lookup_sku, samsung_get_group_skus and samsung_get_delivery_options chain from a bare SKU", async () => {
+  const out = await runCodemode(
+    `
+    const skuInfo = await tools.samsung_lookup_sku({ sku: "SM-S948UZVEXAA" });
+    const [group, delivery, specs] = await Promise.all([
+      tools.samsung_get_group_skus({ groupId: skuInfo.groupId }),
+      tools.samsung_get_delivery_options({ zipCode: "90001", sku: skuInfo.sku }),
+      tools.samsung_get_specs({ family: skuInfo.family, category: skuInfo.category, sku: skuInfo.sku }),
+    ]);
+    return {
+      family: skuInfo.family,
+      groupId: skuInfo.groupId,
+      sharedBuyPage: group.sharedBuyPage,
+      groupSkuCount: group.skuCount,
+      delivery: delivery.items[0].deliveryMessage,
+      pickupStore: delivery.items[0].pickupStore,
+      inStorePickup: delivery.items[0].inStorePickup,
+      specsSku: specs.sku,
+    };`,
+    "What product is SM-S948UZVEXAA, what SKUs are in its group, and when can it be delivered?",
+  );
+  assert.match(out, /"family":"galaxy-s26-ultra"/);
+  assert.match(out, /"groupId":"579584"/);
+  assert.match(out, /"sharedBuyPage":false/);
+  assert.match(out, /"groupSkuCount":3/);
+  assert.match(out, /"pickupStore":"Samsung Experience Store - Americana"/);
+  assert.match(out, /"inStorePickup":true/);
+  assert.match(out, /"specsSku":"SM-S948UZVEXAA"/);
+});

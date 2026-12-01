@@ -1,7 +1,7 @@
 /**
  * Typed fetch client for the observed samsung.com/us endpoints. Pure `fetch` (Workers, Node, Bun); no DOM, no fs.
  */
-import { ASSET_ORIGIN, endpoints, ORIGIN, type BridgeDataType } from "./endpoints.ts";
+import { ASSET_ORIGIN, endpoints, ORIGIN, SHOP_ORIGIN, type BridgeDataType } from "./endpoints.ts";
 import { realSleep, type RequestLimiter } from "./limiter.ts";
 import { getHttpCacheOutcome } from "./http-cache-outcome.ts";
 import type { SamsungObserver } from "./observe.ts";
@@ -9,10 +9,12 @@ import type { Fetched } from "../cache.ts";
 import { SamsungLookupError } from "../errors.ts";
 import type {
   AddOnDataResponse,
+  BuySpaIdEntry,
   BvReviewsResponse,
   BvStatistics,
   CompareFeatures,
   EcomDataResponse,
+  EddProductResponse,
   FeatureBenefitsResponse,
   NextData,
   OfferExchangeResponse,
@@ -104,8 +106,12 @@ export class SamsungUsApi {
    * minus the response's Age. (The simple `cache` option stores bodies only: its hits are stamped with the time of the call.)
    */
   async fetched(url: string, signal?: AbortSignal, accept = "application/json, text/plain, */*"): Promise<Fetched<string>> {
-    if (!url.startsWith(`${ORIGIN}/`) && !url.startsWith(`${ASSET_ORIGIN}/public/configurator-pdp/`))
-      throw new SamsungApiError("Only www.samsung.com (and the Compare JSON on asset.ecom.samsung.com) URLs are allowed", url);
+    if (
+      !url.startsWith(`${ORIGIN}/`) &&
+      !url.startsWith(`${ASSET_ORIGIN}/public/configurator-pdp/`) &&
+      !url.startsWith(`${SHOP_ORIGIN}/tokocommercewebservices/v2/`)
+    )
+      throw new SamsungApiError("Only www.samsung.com, asset.ecom.samsung.com Compare JSON, and p1-smu-api-cdn.shop.samsung.com Toko URLs are allowed", url);
     const cached = await this.#cache?.get(url);
     if (this.#cache) this.observe?.({ type: "cache", layer: "http", key: url, hit: cached !== undefined });
     if (cached !== undefined) return { value: cached, fetchedAt: this.#now() };
@@ -221,6 +227,14 @@ export class SamsungUsApi {
   }
   getCompareFeatures(category: string, signal?: AbortSignal) {
     return this.json<CompareFeatures>(endpoints.compareFeatures(category), signal);
+  }
+  /** Global SKU <-> BuySpaId (groupId) <-> buySpaUrl table (~3.6 MB). Cacheable (not live data). */
+  getBuySpaIds(signal?: AbortSignal) {
+    return this.json<BuySpaIdEntry[]>(endpoints.buySpaIds(), signal);
+  }
+  /** ZIP-aware delivery modes, dates, store pickup, and installation/haul-away/white-glove service prices. */
+  getDeliveryModes(skus: string[], zipCode: string, signal?: AbortSignal) {
+    return this.json<EddProductResponse[]>(endpoints.deliveryModes(skus, zipCode), signal);
   }
   /** Raw bridge-data access for other observed data types. */
   getBridgeData<T = unknown>(dataType: BridgeDataType, groupId: string, modelCode?: string, signal?: AbortSignal) {

@@ -22,8 +22,8 @@ function evidenceFileMissing(file: string): boolean {
   return Boolean(catalog && existsSync(catalog));
 }
 const SPEC: Record<SuiteName, { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" }> = {
-  us: { count: 10, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
-  kr: { count: 30, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko" },
+  us: { count: 15, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
+  kr: { count: 35, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko" },
 };
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";

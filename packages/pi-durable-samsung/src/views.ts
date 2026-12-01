@@ -2,12 +2,14 @@
 import type { Static } from "@earendil-works/pi-schema";
 import {
   comparisonSchema,
+  deliveryOptionsSchema,
   deviceFactsSchema,
   familyHitSchema,
   faqSheetSchema,
   featureSheetSchema,
   footnoteSchema,
   footnoteSheetSchema,
+  groupInfoSchema,
   offerGateSchema,
   offerGroupSchema,
   offerGuideSchema,
@@ -15,6 +17,8 @@ import {
   offerSummarySchema,
   productSchema,
   reviewSummarySchema,
+  skuDeliveryOptionSchema,
+  skuInfoSchema,
   specSheetSchema,
   tradeInInfoSchema,
   variantSchema,
@@ -64,3 +68,14 @@ export type DeviceFacts = Static<typeof deviceFactsSchema>;
 export type FootnoteSheet = Static<typeof footnoteSheetSchema>;
 
 export type TradeInInfo = Static<typeof tradeInInfoSchema>;
+
+/** `samsung_lookup_sku` output: product info, groupId (BuySpaId), and sibling SKUs from the cached BuySpaIds table. */
+export type SkuInfo = Static<typeof skuInfoSchema>;
+
+/** `samsung_get_group_skus` output: product info and every SKU belonging to a BuySpaId (groupId). */
+export type GroupInfo = Static<typeof groupInfoSchema>;
+
+export type SkuDeliveryOption = Static<typeof skuDeliveryOptionSchema>;
+
+/** `samsung_get_delivery_options` output: live delivery, pickup, white-glove/installation and stock info from ecom-data. */
+export type DeliveryOptions = Static<typeof deliveryOptionsSchema>;

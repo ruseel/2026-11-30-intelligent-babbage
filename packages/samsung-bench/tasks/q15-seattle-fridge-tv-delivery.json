@@ -1,0 +1,145 @@
+{
+  "id": "q15-seattle-fridge-tv-delivery",
+  "title": "Seattle (98101) Refrigerator vs 65-inch Neo QLED TV delivery dates and add-on service fees",
+  "category": "availability",
+  "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "6dfe6e69064b432cafe74b3e21cbb508",
+    "row_offset": 841643,
+    "age": 66,
+    "sex": "Female",
+    "occupation": "janitor_or_building_cleaner",
+    "city": "Vancouver",
+    "state": "WA",
+    "persona": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+    "motivation": "Practical homeowner coordinating a fridge and TV delivery in Seattle (98101) who wants both arrival dates and optional installation fees side by side."
+  },
+  "site": "us",
+  "products": [
+    "RF18A5101S9/AA",
+    "QN65QN1EHAFXZA"
+  ],
+  "expected_facts": [
+    {
+      "id": "fridge_install",
+      "kind": "number",
+      "value": 29.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "install",
+        "fridge",
+        "refrigerator"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(RF18A5101S9/AA, 98101): Schedule Delivery ($0, Dec 7), Installation Service ($29.99), Haul Away ($50.00)"
+    },
+    {
+      "id": "fridge_haulaway",
+      "kind": "number",
+      "value": 50,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "haul",
+        "away",
+        "old"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Haul Away Old Appliance ($50.00)"
+    },
+    {
+      "id": "tv_mounting",
+      "kind": "number",
+      "value": 159,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "mount",
+        "mounting",
+        "tv"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(QN65QN1EHAFXZA, 98101): Standard ($0, Dec 14), White Glove ($35.00), Professional TV Mounting ($159.00)"
+    },
+    {
+      "id": "tv_white_glove",
+      "kind": "number",
+      "value": 35,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "white glove",
+        "white-glove"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "White glove Television and Home Theater Accessories ($35.00)"
+    },
+    {
+      "id": "dates",
+      "kind": "regex",
+      "pattern": "Dec\\.?\\s*7[\\s\\S]*Dec\\.?\\s*14|Dec\\.?\\s*14[\\s\\S]*Dec\\.?\\s*7",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Fridge: Dec 7; TV: Dec 14 in Seattle 98101"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every delivery method, date, store name, and service fee matches samsung.com/us; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers clearly for the user situation and tone without unnecessary padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that delivery dates and store pickup availability depend on ZIP code and can change, and cites a samsung.com/us URL.",
+      "weight": 1
+    },
+    {
+      "id": "both_products",
+      "description": "Covers both the refrigerator and the TV without mixing up their dates or service fees.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+    "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

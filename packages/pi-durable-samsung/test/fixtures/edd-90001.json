@@ -1,0 +1,41 @@
+[
+  {
+    "product": "SM-S948UZVEXAA",
+    "formattedAvailableDate": "Get it by Dec. 3 ",
+    "deliveryDate": "2026-12-03T00:00:00",
+    "pickupStore": "Samsung Experience Store - Americana",
+    "storeId": "US_SES_01",
+    "availabilityMessage": "Get it today",
+    "city": "Glendale",
+    "distance": { "unit": "km", "value": 11.82 },
+    "deliveryName": [
+      { "code": "us-dm-2nd-day", "name": "2nd Day Air", "cost": "0.0", "availableDate": "Get it Dec. 3", "storePickupAvailable": false },
+      { "code": "us-dm-next-day", "name": "Next Day Air", "cost": "6.99", "availableDate": "Get it tomorrow", "storePickupAvailable": false },
+      { "code": "us-dm-pickup", "name": "Store Pickup", "cost": "0.0", "availableDate": "Get it today", "storePickupAvailable": true }
+    ],
+    "availableDeliveryServices": [],
+    "supportedAvailableServices": ["TRADE_IN", "INSURANCE"],
+    "isHomeDelivery": true,
+    "isStorePickup": true
+  },
+  {
+    "product": "RF18A5101S9/AA",
+    "formattedAvailableDate": "Get it tomorrow",
+    "deliveryDate": "2026-12-02T00:00:00",
+    "pickupStore": null,
+    "availabilityMessage": null,
+    "city": null,
+    "distance": null,
+    "deliveryName": [
+      { "code": "us-dm-hd", "name": "Home Delivery", "cost": "0.0", "availableDate": "Get it tomorrow", "storePickupAvailable": false },
+      { "code": "us-dm-pickup", "name": "Store Pickup", "cost": "0.0", "availableDate": "Get it tomorrow", "storePickupAvailable": true }
+    ],
+    "availableDeliveryServices": [
+      { "code": "us-refrigerator-delivery-installation", "name": "Installation Service", "serviceType": "INSTALLATION", "price": { "currencyIso": "USD", "value": 29.99, "formattedValue": "$29.99" } },
+      { "code": "HA-HAUL-AWY-E2", "name": "Haul Away Old Appliance", "serviceType": "HAULAWAY", "price": { "currencyIso": "USD", "value": 50, "formattedValue": "$50.00" } }
+    ],
+    "supportedAvailableServices": ["INSTALLATION", "HAULAWAY"],
+    "isHomeDelivery": true,
+    "isStorePickup": true
+  }
+]

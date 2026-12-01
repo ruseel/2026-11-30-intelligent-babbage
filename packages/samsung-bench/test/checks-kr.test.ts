@@ -30,11 +30,11 @@ test("set/enum values accept Korean spellings; near words accept Korean", () => 
   assert.equal(checkFact(fact({ kind: "enum", value: "IP48", forbidden: ["IP68"] }), "IP48이고 IP68은 아니에요").pass, false);
 });
 
-test("kr suite: 30 tasks, Korean persona summaries", () => {
-  assert.equal(tasks.length, 30);
+test("kr suite: 35 tasks, Korean persona summaries", () => {
+  assert.equal(tasks.length, 35);
   assert.match(personaSummary(tasks[0]!), /세 .* 거주 \(대한민국\)/);
-  assert.equal(loadSuite(ROOT, "all").length, 40);
-  assert.equal(loadSuite(ROOT, "us").length, 10);
+  assert.equal(loadSuite(ROOT, "all").length, 50);
+  assert.equal(loadSuite(ROOT, "us").length, 15);
 });
 
 for (const t of tasks) {

@@ -1,0 +1,129 @@
+{
+  "id": "q11-la-s26u-delivery-pickup",
+  "title": "Los Angeles (90001) Galaxy S26 Ultra 512GB delivery options, Next Day fee, and store pickup",
+  "category": "availability",
+  "question": "I am buying a Galaxy S26 Ultra 512GB Unlocked (SM-S948UZVEXAA) for delivery to Los Angeles (ZIP 90001). What shipping methods and dates are available, how much is Next Day Air, and can I pick it up at a nearby Samsung store today?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "c9e4c8996d464de592310433dc0db64e",
+    "row_offset": 945342,
+    "age": 76,
+    "sex": "Female",
+    "occupation": "not_in_workforce",
+    "city": "Herndon",
+    "state": "VA",
+    "persona": "Alicia Allen blends a calm, competitive mind honed by engineering and chess with a love for gardening and community mentorship, staying organized enough to launch senior STEM workshops while they occasionally forget to water the tomatoes.",
+    "motivation": "Methodical retiree planning a gift shipment to family in Los Angeles (90001) who wants exact shipping speeds, Next Day Air fee, and same-day store pickup options."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "id": "shipping_methods",
+      "kind": "set",
+      "values": [
+        "2nd Day Air",
+        "Next Day Air",
+        "Store Pickup"
+      ],
+      "aliases": {
+        "2nd Day Air": [
+          "second day air"
+        ],
+        "Next Day Air": [
+          "next-day air",
+          "next day"
+        ],
+        "Store Pickup": [
+          "in-store pickup",
+          "pick up"
+        ]
+      },
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(SM-S948UZVEXAA, 90001): 2nd Day Air ($0, Dec 3), Next Day Air ($6.99, tomorrow), Store Pickup ($0, today)"
+    },
+    {
+      "id": "next_day_cost",
+      "kind": "number",
+      "value": 6.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "next day",
+        "air",
+        "shipping",
+        "express"
+      ],
+      "window": 50,
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "deliveryName: Next Day Air cost=6.99 availableDate=\"Get it tomorrow\""
+    },
+    {
+      "id": "pickup_store",
+      "kind": "contains",
+      "any_of": [
+        "Americana",
+        "Glendale"
+      ],
+      "verified": true,
+      "volatile": true,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "pickupStore=\"Samsung Experience Store - Americana\", city=\"Glendale\", availabilityMessage=\"Get it today\""
+    },
+    {
+      "id": "edd_date",
+      "kind": "regex",
+      "pattern": "Dec\\.?\\s*3|12/3|tomorrow|today",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "formattedAvailableDate=\"Get it by Dec. 3 \", availabilityMessage=\"Get it today\""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every delivery method, date, store name, and service fee matches samsung.com/us; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers clearly for the user situation and tone without unnecessary padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that delivery dates and store pickup availability depend on ZIP code and can change, and cites a samsung.com/us URL.",
+      "weight": 1
+    },
+    {
+      "id": "pickup_detail",
+      "description": "Mentions free same-day pickup at Samsung Experience Store - Americana (Glendale) alongside shipping options.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

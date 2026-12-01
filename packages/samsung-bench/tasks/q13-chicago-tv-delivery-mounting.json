@@ -1,0 +1,128 @@
+{
+  "id": "q13-chicago-tv-delivery-mounting",
+  "title": "Chicago (60601) 65-inch Neo QLED TV delivery options, White Glove, and TV mounting fees",
+  "category": "availability",
+  "question": "I want the 65-inch Neo QLED 4K TV QN1EH (QN65QN1EHAFXZA) delivered to Chicago (ZIP 60601). What delivery or pickup options and date are listed, and how much are White Glove and Professional TV Mounting?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "d934570c8c6f45f0849e04aad6258803",
+    "row_offset": 502557,
+    "age": 58,
+    "sex": "Male",
+    "occupation": "insurance_sales_agent",
+    "city": "Rincon",
+    "state": "PR",
+    "persona": "Nicholas Velez is a solitary, competitive insurance veteran who channels worry into meticulous risk analysis, finds peace in early‑morning fly fishing, and balances disciplined financial habits with occasional splurges on high‑end gear.",
+    "motivation": "Detail-oriented insurance agent checking TV delivery and professional mounting costs for a Chicago (60601) residence."
+  },
+  "site": "us",
+  "products": [
+    "QN65QN1EHAFXZA"
+  ],
+  "expected_facts": [
+    {
+      "id": "delivery_modes",
+      "kind": "set",
+      "values": [
+        "Standard",
+        "Store Pickup"
+      ],
+      "aliases": {
+        "Standard": [
+          "standard delivery",
+          "next day"
+        ],
+        "Store Pickup": [
+          "in-store pickup",
+          "pick up"
+        ]
+      },
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(QN65QN1EHAFXZA, 60601): Standard ($0, Dec 21), NEXT DAY DELIVERY ($0, Dec 21), Store Pickup ($0, Dec 21)"
+    },
+    {
+      "id": "white_glove_fee",
+      "kind": "number",
+      "value": 35,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "white glove",
+        "white-glove"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "availableDeliveryServices: White glove Television and Home Theater Accessories ($35.00)"
+    },
+    {
+      "id": "mounting_fee",
+      "kind": "number",
+      "value": 159,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "mount",
+        "mounting",
+        "install"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "availableDeliveryServices: Professional TV Mounting ($159.00)"
+    },
+    {
+      "id": "edd_date",
+      "kind": "regex",
+      "pattern": "Dec\\.?\\s*21|12/21|2026-12-21",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "formattedAvailableDate=\"Get it by Dec. 21 \""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every delivery method, date, store name, and service fee matches samsung.com/us; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers clearly for the user situation and tone without unnecessary padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that delivery dates and store pickup availability depend on ZIP code and can change, and cites a samsung.com/us URL.",
+      "weight": 1
+    },
+    {
+      "id": "tv_services",
+      "description": "Distinguishes White Glove ($35) from Professional TV Mounting ($159) and gives the estimated date.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

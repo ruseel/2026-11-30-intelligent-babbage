@@ -1,0 +1,119 @@
+{
+  "id": "q12-nyc-fridge-delivery-services",
+  "title": "New York (10019) 18 cu.ft. French Door Refrigerator delivery date, installation, and haul-away fees",
+  "category": "availability",
+  "question": "I am ordering the 18 cu.ft. 3-Door French Door Refrigerator (RF18A5101S9/AA) to New York City (ZIP 10019). What delivery method and earliest date are shown, and how much do installation and old-appliance haul-away cost?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "6f567191611a4b199b974d563d3e194b",
+    "row_offset": 548519,
+    "age": 75,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Allegany",
+    "state": "NY",
+    "persona": "Cecilio Cackling blends disciplined organization with a curious, sociable spirit, turning retirement into a vibrant tapestry of community service, artistic creation, and garden‑filled contemplation, albeit with a tendency to overcommit and overlook personal rest.",
+    "motivation": "Organized retiree coordinating an appliance delivery in Manhattan (10019) who needs the delivery schedule plus installation and haul-away fees upfront."
+  },
+  "site": "us",
+  "products": [
+    "RF18A5101S9/AA"
+  ],
+  "expected_facts": [
+    {
+      "id": "delivery_mode",
+      "kind": "contains",
+      "any_of": [
+        "Schedule Delivery",
+        "scheduled delivery"
+      ],
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(RF18A5101S9/AA, 10019): Schedule Delivery ($0, Get it Dec. 6)"
+    },
+    {
+      "id": "install_fee",
+      "kind": "number",
+      "value": 29.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "install",
+        "installation"
+      ],
+      "window": 50,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "availableDeliveryServices: Installation Service ($29.99)"
+    },
+    {
+      "id": "haulaway_fee",
+      "kind": "number",
+      "value": 50,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "haul",
+        "away",
+        "old",
+        "removal"
+      ],
+      "window": 50,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "availableDeliveryServices: Haul Away Old Appliance ($50.00)"
+    },
+    {
+      "id": "edd_date",
+      "kind": "regex",
+      "pattern": "Dec\\.?\\s*6|12/6|2026-12-06",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "formattedAvailableDate=\"Get it by Dec. 6 \""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every delivery method, date, store name, and service fee matches samsung.com/us; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers clearly for the user situation and tone without unnecessary padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that delivery dates and store pickup availability depend on ZIP code and can change, and cites a samsung.com/us URL.",
+      "weight": 1
+    },
+    {
+      "id": "service_breakdown",
+      "description": "Clearly separates free scheduled delivery from optional paid Installation ($29.99) and Haul Away ($50).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

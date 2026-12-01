@@ -48,16 +48,17 @@ const PREAMBLE =
 
 const DEFAULTS: AdapterOptions = { cacheScope: "task", maxTurns: 12, samsung: { ratePerSec: 4, burst: 12, maxConcurrent: 4, retries: 2 } };
 
-/** One limiter and one family catalog (the sitemap list) for the process: parallel tasks share the samsung.com rate budget, and the
- *  sitemap is the same for every task so sharing it is not a cache-scope leak. Page and doc caches follow the cache scope instead. */
-let shared: { limiter: InstanceType<SamsungLib["RequestLimiter"]>; catalog: InstanceType<SamsungLib["Catalog"]>; fetch?: typeof fetch } | undefined;
+/** One limiter, one family catalog (sitemap) and one BuySpaIds index for the process: parallel tasks share the samsung.com rate
+ *  budget and global lookup tables (same for every task, not a cache-scope leak). Page and doc caches follow the cache scope instead. */
+let shared: { limiter: InstanceType<SamsungLib["RequestLimiter"]>; catalog: InstanceType<SamsungLib["Catalog"]>; buySpa: InstanceType<SamsungLib["BuySpaCatalog"]>; fetch?: typeof fetch } | undefined;
 async function sharedInfra(lib: SamsungLib, o: AdapterOptions["samsung"]) {
   if (!shared) {
     const fetch = await samsungHttpFetch();
     const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
     const client = { limiter, retry: { retries: o.retries }, observe: observeSamsung, ...(fetch ? { fetch } : {}) };
     const catalog = new lib.Catalog(new lib.SamsungUsApi(client));
-    shared = { limiter, catalog, fetch };
+    const buySpa = new lib.BuySpaCatalog(new lib.SamsungUsApi(client));
+    shared = { limiter, catalog, buySpa, fetch };
   }
   return shared;
 }
@@ -123,7 +124,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
   const infra = await sharedInfra(lib, opt.samsung);
   const scope = createServiceScope(
     opt.cacheScope,
-    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, observe: observeSamsung, ...(infra.fetch ? { fetch: infra.fetch } : {}) }),
+    () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, buySpa: infra.buySpa, observe: observeSamsung, ...(infra.fetch ? { fetch: infra.fetch } : {}) }),
     (svc: InstanceType<SamsungLib["SamsungService"]>) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
   );
 

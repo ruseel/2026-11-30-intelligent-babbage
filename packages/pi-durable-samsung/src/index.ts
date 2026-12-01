@@ -4,6 +4,7 @@ export { RequestLimiter, type LimiterOptions, type LimiterStats } from "./api/li
 export { endpoints, ORIGIN, type BridgeDataType } from "./api/endpoints.ts";
 export type * from "./api/types.ts";
 export { Catalog } from "./catalog.ts";
+export { BuySpaCatalog, type BuySpaCatalogOptions } from "./buyspa.ts";
 export { SamsungService, stripHtml, type ProductRef, type SamsungServiceOptions } from "./service.ts";
 export type * from "./views.ts";
 export { createSamsungExtension, createSamsungTools, SAMSUNG_NAMESPACE, SAMSUNG_CODEMODE_TIPS, type SamsungExtensionOptions } from "./extension.ts";

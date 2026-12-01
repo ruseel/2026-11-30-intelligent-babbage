@@ -1,0 +1,113 @@
+{
+  "id": "q14-houston-s26u-delivery-pickup",
+  "title": "Houston (77056) Galaxy S26 Ultra 512GB shipping speeds and Galleria store pickup",
+  "category": "availability",
+  "question": "If I order the Galaxy S26 Ultra 512GB Unlocked (SM-S948UZVEXAA) to Houston (ZIP 77056), what shipping options and costs are available, and which Samsung store offers same-day pickup?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "f8de4e033f8d40bcae4aadacab7402fe",
+    "row_offset": 114059,
+    "age": 27,
+    "sex": "Male",
+    "occupation": "project_management_specialist",
+    "city": "Gary",
+    "state": "IN",
+    "persona": "Alexander Desir blends a competitive, analytically driven mind with a solitary love for chess, early runs, and structured project work, navigating life with meticulous planning, cautious finances, and a lingering undercurrent of stress-fueled worry.",
+    "motivation": "Analytical project manager traveling through Houston (77056) comparing Next Day Air shipping against same-day Samsung Experience Store pickup."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "id": "shipping_methods",
+      "kind": "set",
+      "values": [
+        "2nd Day Air",
+        "Next Day Air",
+        "Store Pickup"
+      ],
+      "aliases": {
+        "2nd Day Air": [
+          "second day air"
+        ],
+        "Next Day Air": [
+          "next-day air"
+        ],
+        "Store Pickup": [
+          "in-store pickup",
+          "pick up"
+        ]
+      },
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(SM-S948UZVEXAA, 77056): 2nd Day Air ($0, Dec 3), Next Day Air ($6.99, tomorrow), Store Pickup ($0, today)"
+    },
+    {
+      "id": "next_day_cost",
+      "kind": "number",
+      "value": 6.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "next day",
+        "air",
+        "shipping"
+      ],
+      "window": 50,
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "deliveryName: Next Day Air cost=6.99"
+    },
+    {
+      "id": "pickup_store",
+      "kind": "contains",
+      "any_of": [
+        "Galleria"
+      ],
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "pickupStore=\"Samsung Experience Store - Galleria\", city=\"Houston\", availabilityMessage=\"Get it today\""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every delivery method, date, store name, and service fee matches samsung.com/us; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers clearly for the user situation and tone without unnecessary padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that delivery dates and store pickup availability depend on ZIP code and can change, and cites a samsung.com/us URL.",
+      "weight": 1
+    },
+    {
+      "id": "store_name",
+      "description": "Names Samsung Experience Store - Galleria in Houston for free same-day pickup.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

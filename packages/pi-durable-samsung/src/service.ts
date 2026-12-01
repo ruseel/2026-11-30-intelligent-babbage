@@ -9,12 +9,13 @@ import { SamsungApiError, SamsungUsApi, type SamsungApiOptions } from "./api/cli
 import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
+import { BuySpaCatalog } from "./buyspa.ts";
 import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
 import { SamsungLookupError, toToolError } from "./errors.ts";
-import type { Comparison, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GroupInfo, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, Variant } from "./views.ts";
 
 export type ProductRef = { family: string; category?: string; sku?: string };
 export type SamsungServiceOptions = SamsungApiOptions & {
@@ -27,6 +28,8 @@ export type SamsungServiceOptions = SamsungApiOptions & {
   liveTtlMs?: number;
   /** Reuse another service's family catalog (the sitemap list is the same for every task, so sharing it is not a cache-scope leak). */
   catalog?: Catalog;
+  /** Reuse another service's BuySpaIds SKU<->groupId index (global mapping, safe to share across tasks). */
+  buySpa?: BuySpaCatalog;
 };
 
 export type OfferOptions = {
@@ -44,6 +47,7 @@ type OfferData = { pp: BuyPageProps; p: SsrProduct; res: OfferExchangeResponse; 
 export class SamsungService {
   readonly api: SamsungUsApi;
   readonly catalog: Catalog;
+  readonly buySpa: BuySpaCatalog;
   readonly #now: () => Date;
   readonly #pageTtl: number;
   readonly #docTtl: number;
@@ -55,6 +59,7 @@ export class SamsungService {
     this.api = options.api ?? new SamsungUsApi(options);
     this.catalog = options.catalog ?? new Catalog(this.api);
     this.#now = options.now ?? (() => new Date());
+    this.buySpa = options.buySpa ?? new BuySpaCatalog(this.api, { now: () => this.#now().getTime() });
     this.#pageTtl = options.pageTtlMs ?? 10 * 60_000;
     this.#docTtl = options.docTtlMs ?? 60 * 60_000;
     this.#liveTtl = options.liveTtlMs ?? 60_000;
@@ -85,6 +90,131 @@ export class SamsungService {
       }
     }
     return this.catalog.search(query, { ...opts, extra });
+  }
+
+  /** Resolve a B2C SKU (modelCode) to its product identity, BuySpaId (== groupId), sibling families, and group SKUs via the cached BuySpaIds table. */
+  lookupSku(sku: string, signal?: AbortSignal): Promise<SkuInfo> {
+    return this.buySpa.lookupSku(sku, signal);
+  }
+
+  /** List all model families and SKUs belonging to a B2C BuySpaId (== groupId) via the cached BuySpaIds table. */
+  getGroupSkus(groupId: string, signal?: AbortSignal): Promise<GroupInfo> {
+    return this.buySpa.getGroup(groupId, signal);
+  }
+
+  /**
+   * Live delivery methods, costs, estimated delivery dates, store pickup, and add-on delivery services (installation, haul-away, white glove).
+   * - With `zipCode` (5-digit US ZIP): calls Toko Commerce `getEddForProductsAndDeliveryModes` for ZIP-specific modes, prices, pickup store, and dates.
+   * - Without `zipCode`: reads group-level default delivery/stock/pickup flags from `ecom-data` (`inventory` + `catalog`).
+   */
+  async getDeliveryOptions(
+    ref: { zipCode?: string; sku?: string; skus?: string[]; groupId?: string; family?: string; category?: string },
+    signal?: AbortSignal,
+  ): Promise<DeliveryOptions> {
+    const zip = ref.zipCode?.trim();
+    if (zip) {
+      let skus = (ref.skus ?? (ref.sku ? [ref.sku] : [])).map((s) => s.trim().toUpperCase()).filter(Boolean);
+      if (!skus.length && ref.family) {
+        const pp = await this.#page({ family: ref.family, ...(ref.category ? { category: ref.category } : {}) }, signal);
+        skus = [this.#sku(pp, { family: ref.family }).modelCode];
+      } else if (!skus.length && ref.groupId) {
+        skus = (await this.buySpa.getGroup(ref.groupId, signal)).skus.slice(0, 10);
+      }
+      if (!skus.length) throw new SamsungLookupError("no_data", "Provide sku, skus, family, or groupId with zipCode");
+
+      const cacheKey = `edd:${zip}:${skus.join(",")}`;
+      const { hit, value } = this.#cache.get(cacheKey, this.#liveTtl, () => this.api.getDeliveryModes(skus, zip, signal));
+      this.api.observe?.({ type: "cache", layer: "live", key: cacheKey, hit });
+      const { value: rows, fetchedAt } = await value;
+
+      const items: SkuDeliveryOption[] = rows.map((r) => {
+        const modes = (r.deliveryName ?? []).map((d) => {
+          if (typeof d === "string") {
+            const [code = "", name = code, cost = "0", availableDate = "", pickup = ""] = d.split(":");
+            return {
+              ...(code ? { code } : {}),
+              name: name || code,
+              cost: Number.isFinite(Number(cost)) ? Number(cost) : 0,
+              ...(availableDate ? { availableDate } : {}),
+              storePickup: pickup === "true",
+            };
+          }
+          const costNum = Number(d.cost ?? 0);
+          return {
+            ...(d.code ? { code: d.code } : {}),
+            name: d.name ?? d.code ?? "",
+            cost: Number.isFinite(costNum) ? costNum : 0,
+            ...(d.availableDate ? { availableDate: d.availableDate.trim() } : {}),
+            storePickup: d.storePickupAvailable === true,
+          };
+        });
+        const services = (r.availableDeliveryServices ?? []).map((s) => {
+          const p = s.price ?? s.deliveryServiceCost;
+          return {
+            ...(s.code ? { code: s.code } : {}),
+            serviceType: s.serviceType ?? "SERVICE",
+            name: s.name ?? s.code ?? "",
+            ...(typeof p?.value === "number" ? { price: p.value } : {}),
+            ...(p?.formattedValue ? { formattedPrice: p.formattedValue } : {}),
+          };
+        });
+        const msg = r.formattedAvailableDate?.trim();
+        const pickupStore = r.pickupStore?.trim();
+        const pickupMsg = r.availabilityMessage?.trim();
+        const hasPickup = Boolean(pickupStore) || r.isStorePickup === true || modes.some((m) => m.storePickup && m.availableDate);
+        return {
+          sku: r.product,
+          ...(msg ? { deliveryMessage: msg } : {}),
+          ...(r.deliveryDate ? { earliestDeliveryDate: r.deliveryDate } : {}),
+          inStorePickup: hasPickup,
+          ...(pickupStore ? { pickupStore } : {}),
+          ...(r.city?.trim() ? { pickupCity: r.city.trim() } : {}),
+          ...(pickupMsg ? { pickupMessage: pickupMsg } : {}),
+          ...(typeof r.distance?.value === "number" ? { pickupDistanceKm: r.distance.value } : {}),
+          modes,
+          services,
+          ...(r.supportedAvailableServices?.length ? { availableServices: r.supportedAvailableServices } : {}),
+        };
+      });
+      return { source: "toko-edd", zipCode: zip, fetchedAt: new Date(fetchedAt).toISOString(), items };
+    }
+
+    let groupId = ref.groupId?.trim();
+    const targetSku = ref.sku?.trim().toUpperCase();
+    if (!groupId && targetSku) {
+      groupId = (await this.buySpa.lookupSku(targetSku, signal)).groupId;
+    } else if (!groupId && ref.family) {
+      const pp = await this.#page({ family: ref.family, ...(ref.category ? { category: ref.category } : {}) }, signal);
+      groupId = pp.groupId;
+    }
+    if (!groupId) throw new SamsungLookupError("no_data", "Provide at least one of zipCode+sku, groupId, sku, or family");
+
+    const { value: ecom, fetchedAt } = await this.#ecom(groupId, signal);
+    const rows = targetSku ? ecom.data.filter((x) => x.sku.toUpperCase() === targetSku) : ecom.data;
+    if (targetSku && !rows.length) throw new SamsungLookupError("no_data", `No ecom-data delivery row for SKU '${targetSku}' in group ${groupId}`);
+
+    const items: SkuDeliveryOption[] = rows.map((x) => {
+      const inv = x.inventory;
+      const cat = x.catalog;
+      const msg = (inv.edd_custom_stock_message ?? inv.esd_custom_stock_message)?.trim();
+      const svcSkus = inv.delivery_service_skus && Object.keys(inv.delivery_service_skus).length > 0 ? inv.delivery_service_skus : undefined;
+      return {
+        sku: x.sku,
+        inStock: inv.status === "Y" && cat.ecom_flag !== false && inv.max_quantity_allowed > 0,
+        stockStatus: inv.status,
+        ...(cat.salesStatus ? { salesStatus: cat.salesStatus } : {}),
+        ...(msg ? { deliveryMessage: msg } : {}),
+        ...(inv.earliest_delivery_date ? { earliestDeliveryDate: inv.earliest_delivery_date } : {}),
+        ...(inv.earliest_ship_date ? { earliestShipDate: inv.earliest_ship_date } : {}),
+        ...(cat.online_to_offline !== undefined ? { inStorePickup: cat.online_to_offline } : {}),
+        ...(cat.ha_deliver_flag !== undefined ? { homeDelivery: cat.ha_deliver_flag } : {}),
+        ...(typeof inv.white_glove_enabled === "boolean" ? { whiteGloveEnabled: inv.white_glove_enabled } : {}),
+        ...(svcSkus ? { deliveryServiceSkus: svcSkus } : {}),
+        maxQuantityAllowed: inv.max_quantity_allowed,
+        ...(cat.available_services?.length ? { availableServices: cat.available_services } : {}),
+      };
+    });
+    return { source: "ecom-data", groupId, fetchedAt: new Date(fetchedAt).toISOString(), items };
   }
 
   async #page(ref: ProductRef, signal?: AbortSignal): Promise<BuyPageProps> {

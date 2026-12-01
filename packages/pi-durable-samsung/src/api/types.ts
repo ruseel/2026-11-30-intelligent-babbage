@@ -169,6 +169,7 @@ export interface EcomSku {
   sku: string;
   catalog: {
     ecom_flag: boolean;
+    ha_deliver_flag?: boolean;
     online_to_offline?: boolean;
     max_purchasable_limit?: number;
     /** "PURCHASABLE" seen; other values UNCERTAIN. */
@@ -184,6 +185,9 @@ export interface EcomSku {
     esd_custom_stock_message: string | null;
     earliest_delivery_date: string | null;
     earliest_ship_date: string | null;
+    delivery_methods?: unknown[] | null;
+    white_glove_enabled?: boolean | null;
+    delivery_service_skus?: Record<string, string[]> | null;
     max_quantity_allowed: number;
   };
   pricing: {
@@ -396,4 +400,61 @@ export interface CompareDevice {
     /** Text cells are HTML with <br/> line breaks. */
     [id: string]: { text?: unknown; hasFeature?: boolean } | unknown;
   };
+}
+
+// ───────────────────────────── bridge-data?data_type=BuySpaIds (~3.6 MB) ─────────────────────────────
+// Global mapping of modelCode <-> familySkus <-> BuySpaId (== groupId) <-> buySpaUrl across B2C/B2B.
+
+export interface BuySpaIdEntry {
+  modelCode: string;
+  familySkus?: string[] | null;
+  BuySpaId: string;
+  buySpaUrl: string;
+  buySpaBaseUrl?: string | null;
+  eol_flag?: string;
+  taxonomyLevels?: { taxonomyLevel1?: string; taxonomyLevel2?: string; taxonomyLevel3?: string };
+  isSecure?: boolean;
+  domain?: string;
+  taxonomy_path?: string;
+}
+
+// ───────────────────────────── Toko Commerce getEddForProductsAndDeliveryModes ─────────────────────────────
+// GET https://p1-smu-api-cdn.shop.samsung.com/tokocommercewebservices/v2/us/products/getEddForProductsAndDeliveryModes
+//     ?productCodes=<sku1,sku2>&postCode=<5-digit-zip>&journey=CART
+
+export interface EddDeliveryMode {
+  code?: string;
+  name?: string;
+  cost?: string | number;
+  availableDate?: string | null;
+  storePickupAvailable?: boolean;
+  isWalkout?: boolean;
+  isDigitalDelivery?: boolean;
+}
+
+export interface EddDeliveryService {
+  code?: string;
+  name?: string;
+  serviceType?: string;
+  price?: { currencyIso?: string; value?: number; formattedValue?: string };
+  deliveryServiceCost?: { currencyIso?: string; value?: number; formattedValue?: string };
+}
+
+export interface EddProductResponse {
+  product: string;
+  message?: string | null;
+  availabilityMessage?: string | null;
+  limitedQtyMessage?: string | null;
+  availableDate?: string | null;
+  formattedAvailableDate?: string | null;
+  deliveryDate?: string | null;
+  pickupStore?: string | null;
+  storeId?: string | null;
+  city?: string | null;
+  distance?: { unit?: string; value?: number } | null;
+  deliveryName?: (EddDeliveryMode | string)[] | null;
+  availableDeliveryServices?: EddDeliveryService[] | null;
+  supportedAvailableServices?: string[] | null;
+  isHomeDelivery?: boolean;
+  isStorePickup?: boolean;
 }

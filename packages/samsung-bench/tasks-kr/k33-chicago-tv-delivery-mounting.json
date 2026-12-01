@@ -1,0 +1,133 @@
+{
+  "id": "k33-chicago-tv-delivery-mounting",
+  "title": "Chicago (60601) 65-inch Neo QLED TV delivery options, White Glove, and mounting fees",
+  "category": "availability",
+  "lang": "ko",
+  "question": "미국 시카고(ZIP 60601)에 사는 아들 집에 삼성 65인치 Neo QLED 4K TV(QN65QN1EHAFXZA)를 주문하려고 해요. 어떤 배송이나 픽업 방법이 가능하고 언제쯤 받을 수 있나요? 화이트글러브(White Glove)랑 전문 벽걸이 설치(TV Mounting) 비용도 각각 얼마예요?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Korea",
+    "uuid": "4c4da02419ca4cc6ad96abfd65884f79",
+    "row_offset": 97853,
+    "age": 63,
+    "sex": "여자",
+    "occupation": "무직",
+    "city": "서울-광진구",
+    "state": "서울",
+    "country": "대한민국",
+    "persona": "민은미 씨는 광진구에서 알뜰한 살림 솜씨와 세심한 배려로 가정을 이끌어온, 정적인 휴식과 소박한 인간관계를 소중히 여기는 60대 여성입니다.",
+    "motivation": "알뜰하고 세심한 63세 어머니. 시카고 아들 집 TV 배송 일정과 화이트글러브/벽걸이 설치 비용을 비교한다."
+  },
+  "site": "us",
+  "products": [
+    "QN65QN1EHAFXZA"
+  ],
+  "expected_facts": [
+    {
+      "id": "delivery_modes",
+      "kind": "set",
+      "values": [
+        "Standard",
+        "Store Pickup"
+      ],
+      "aliases": {
+        "Standard": [
+          "일반 배송",
+          "스탠다드",
+          "기본 배송"
+        ],
+        "Store Pickup": [
+          "매장 픽업",
+          "픽업"
+        ]
+      },
+      "verified": true,
+      "volatile": true,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Toko getEddForProductsAndDeliveryModes(QN65QN1EHAFXZA, 60601): Standard ($0, Dec 21), NEXT DAY DELIVERY ($0, Dec 21), Store Pickup ($0, Dec 21)"
+    },
+    {
+      "id": "white_glove_fee",
+      "kind": "number",
+      "value": 35,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "화이트글러브",
+        "화이트 글러브",
+        "white glove"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "White glove Television and Home Theater Accessories ($35.00)"
+    },
+    {
+      "id": "mounting_fee",
+      "kind": "number",
+      "value": 159,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "벽걸이",
+        "마운팅",
+        "설치",
+        "mounting"
+      ],
+      "window": 60,
+      "verified": true,
+      "volatile": false,
+      "critical": true,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Professional TV Mounting ($159.00)"
+    },
+    {
+      "id": "edd_date",
+      "kind": "regex",
+      "pattern": "12\\s*월\\s*21\\s*일|Dec\\.?\\s*21|12/21",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "critical": false,
+      "weight": 1,
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza",
+      "fetched_at": "2026-12-01T08:47:00Z",
+      "evidence": "Get it by Dec. 21"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every delivery method, date, store name, and service fee matches samsung.com/us; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers clearly for the user situation and tone without unnecessary padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that delivery dates and store pickup availability depend on ZIP code and can change, and cites a samsung.com/us URL.",
+      "weight": 1
+    },
+    {
+      "id": "us_store_context",
+      "description": "Explains Chicago (60601) TV delivery/pickup options and separates White Glove ($35) vs Professional TV Mounting ($159).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza"
+  ],
+  "verified": true,
+  "require_source_url": true
+}

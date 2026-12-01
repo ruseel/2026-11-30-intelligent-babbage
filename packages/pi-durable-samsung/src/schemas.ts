@@ -224,3 +224,76 @@ export const tradeInInfoSchema = obj({
   keyTerms: arr(str()),
   faq: qa,
 });
+
+export const skuInfoSchema = obj({
+  sku: str({ description: "Model code, e.g. SM-S948UZVEXAA" }),
+  groupId: str({ description: "BuySpaId (== group_id for bridge-data / ecom-data)" }),
+  category: opt(str({ description: "URL category, e.g. smartphones, tvs" })),
+  family: opt(str({ description: "This SKU's model family slug, e.g. galaxy-s26-plus" })),
+  groupFamilies: arr(str({ description: "All model families sharing this groupId (e.g. S26/S26+/S26 FE share one group)" })),
+  sharedBuyPage: bool({ description: "true when this groupId hosts more than one model family on one buy page" }),
+  productSlug: opt(str({ description: "SKU-level URL slug without -sku-<code>, e.g. galaxy-s26-ultra-256gb-at-t" })),
+  url: str({ description: "Full samsung.com URL for this SKU or buy page" }),
+  buyUrl: opt(str({ description: "Base /buy/ URL of the group, when present" })),
+  taxonomyPath: opt(str()),
+  eol: bool({ description: "true when eol_flag === 'Y'" }),
+  skuCount: num({ description: "Total number of SKUs in this group" }),
+  familySkus: arr(str({ description: "All SKUs belonging to this group" })),
+  fetchedAt: str(),
+});
+
+export const groupInfoSchema = obj({
+  groupId: str({ description: "BuySpaId (== group_id for bridge-data / ecom-data)" }),
+  category: opt(str()),
+  baseFamily: opt(str({ description: "Primary slug from buySpaBaseUrl" })),
+  families: arr(str({ description: "All model families hosted under this groupId" })),
+  sharedBuyPage: bool({ description: "true when >1 model family shares this groupId" }),
+  buyUrl: opt(str()),
+  taxonomyPath: opt(str()),
+  eol: bool(),
+  skuCount: num(),
+  skus: arr(str()),
+  fetchedAt: str(),
+});
+
+export const skuDeliveryOptionSchema = obj({
+  sku: str(),
+  inStock: opt(bool({ description: "Strictly in stock online (from ecom-data)" })),
+  stockStatus: opt(str({ description: "Y (in stock) | P (pre-order/limited) | N (out of stock)" })),
+  salesStatus: opt(str()),
+  deliveryMessage: opt(str({ description: "Customer-facing EDD/ESD message, e.g. 'Get it by Dec. 3'" })),
+  earliestDeliveryDate: opt(str({ description: "ISO delivery date, e.g. 2026-12-03T00:00:00" })),
+  earliestShipDate: opt(str()),
+  inStorePickup: opt(bool({ description: "Store pickup eligible / available for this SKU or ZIP" })),
+  pickupStore: opt(str({ description: "Nearest pickup store name, e.g. 'Samsung Experience Store - Americana'" })),
+  pickupCity: opt(str()),
+  pickupMessage: opt(str({ description: "e.g. 'Get it today'" })),
+  pickupDistanceKm: opt(num()),
+  modes: opt(arr(obj({
+    code: opt(str()),
+    name: str({ description: "e.g. 2nd Day Air, Next Day Air, Schedule Delivery, Standard, Store Pickup" }),
+    cost: num({ description: "Shipping cost in USD (0 = free)" }),
+    availableDate: opt(str({ description: "e.g. 'Get it Dec. 3', 'Get it tomorrow', 'Get it today'" })),
+    storePickup: bool(),
+  }))),
+  services: opt(arr(obj({
+    code: opt(str()),
+    serviceType: str({ description: "e.g. INSTALLATION, HAULAWAY, WHITEGLOVE" }),
+    name: str({ description: "e.g. Installation Service, Haul Away Old Appliance, Professional TV Mounting" }),
+    price: opt(num({ description: "Service fee in USD" })),
+    formattedPrice: opt(str()),
+  }))),
+  homeDelivery: opt(bool({ description: "catalog.ha_deliver_flag" })),
+  whiteGloveEnabled: opt(bool()),
+  deliveryServiceSkus: opt(map(arr(str()), { description: "Optional service SKU codes from ecom-data" })),
+  maxQuantityAllowed: opt(num()),
+  availableServices: opt(arr(str({ description: "e.g. TRADE_IN, INSURANCE, INSTALLATION, HAULAWAY, WHITEGLOVE" }))),
+});
+
+export const deliveryOptionsSchema = obj({
+  source: oneOf(["toko-edd", "ecom-data"], { description: "toko-edd (ZIP-specific delivery modes/services) or ecom-data (group-level default)" }),
+  zipCode: opt(str({ description: "5-digit US ZIP queried (when source === 'toko-edd')" })),
+  groupId: opt(str({ description: "BuySpaId / group_id (when source === 'ecom-data')" })),
+  fetchedAt: str(),
+  items: arr(skuDeliveryOptionSchema),
+});
