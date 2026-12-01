@@ -14,5 +14,7 @@ test("the extension ships a samsung prompt section that tells scripts to print o
   assert.match(text!, /variants\.filter/);
   assert.match(text!, /cmp\.rows\.filter/);
   assert.match(text!, /allSettled|\.error/);
+  assert.match(text!, /url: p\.url/);
+  assert.doesNotMatch(text!, /p\.buyUrl/);
   assert.ok(text!.length < 2500, `section should stay short, was ${text!.length} chars`);
 });

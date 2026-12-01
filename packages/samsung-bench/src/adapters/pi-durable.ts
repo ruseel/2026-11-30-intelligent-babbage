@@ -18,7 +18,7 @@
  * scripts (`await tools.samsung_get_product(...)`) via root.configure({ modelTools: [codemode] }). PI_TOOL_MODE=direct: the model
  * is also offered every samsung_* tool as a direct tool call.
  *
- * A single module-level SamsungService is reused across tasks so its 10-minute page cache and 1-hour doc cache are shared.
+ * Default cacheScope is `task`: each question gets a fresh SamsungService, so page and doc caches are not shared across tasks. Use `repeat` or `run` to reuse a service and its caches.
  *
  * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
  * handed to Harness.open, and every samsung.com client reports to profile.ts's observer; the response carries a QuestionProfile.

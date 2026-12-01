@@ -53,7 +53,7 @@ export const SAMSUNG_CODEMODE_TIPS = [
   "Example — unlocked 256GB price:",
   "  const hits = await tools.samsung_search({ query: \"galaxy s26\" }); const p = await tools.samsung_get_product({ family: hits[0].family });",
   "  const v = p.variants.filter((x) => x.storage === \"256GB\" && x.carrier === \"Unlocked\");",
-  "  console.log({ fetchedAt: p.fetchedAt, url: p.buyUrl, variants: v.map(({ sku, color, price, listPrice, availability }) => ({ sku, color, price, listPrice, availability })) });",
+  "  console.log({ fetchedAt: p.fetchedAt, url: p.url, variants: v.map(({ sku, color, price, listPrice, availability }) => ({ sku, color, price, listPrice, availability })) });",
   "For compare, print only the asked rows, e.g. cmp.rows.filter((r) => /Camera|Battery/.test(r.field)).",
   "Each slug is one model (S26 vs S26+ / FE / Ultra) with its own prices: answer for the model asked; list relatedFamilies in one short line (name + priceFrom), never mixing their prices or specs in.",
   "Prices, discounts, stock and options come from samsung_get_product (not device facts). samsung_get_specs has no water-resistance or S Pen rows: use samsung_get_device_facts, product.waterResistance, or samsung_get_faq. selectable=false is shown as \"Out of Stock\"; do not drop it.",
