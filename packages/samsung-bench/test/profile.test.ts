@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { importSamsungLib, PI_DIR, piImport } from "../src/adapters/pi-import.ts";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import * as ai from "@earendil-works/pi-ai";
+import { CodemodeSandbox } from "@earendil-works/pi-codemode";
+import * as durable from "@earendil-works/pi-durable";
+import { createCodemodeExtension } from "@earendil-works/pi-durable/codemode";
+import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+import { importSamsungLib, PI_DIR } from "../src/adapters/pi-import.ts";
 import { aggregate, formatQuestion, formatRun, observeSamsung, profileHeading, profileQuestion, profileTaskId, summarizeQuestion, unionMs, uniqueAskDir, type Span, type TimedEvent } from "../src/profile.ts";
 
 const U = (p: string) => `https://www.samsung.com${p}`;
@@ -73,12 +79,6 @@ test("two asks in the same millisecond do not share an output directory", () => 
 const hasLib = existsSync(join(PI_DIR, "src", "index.ts"));
 
 test("two questions in parallel on one limiter: each profile holds only its own samsung.com requests and tool calls, and no question or answer text", { skip: !hasLib }, async () => {
-  const durable = await piImport("@earendil-works/pi-durable");
-  const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
-  const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");
-  const ai = await piImport("@earendil-works/pi-ai");
-  const { BACKGROUND_CONTEXT: context } = await piImport("@earendil-works/chord", "./context");
-  const { InMemoryTelemetryContext } = await piImport("@earendil-works/pi-telemetry");
   const lib = await importSamsungLib();
   const { fakeFetch } = await import(join(PI_DIR, "test", "fake-samsung.ts"));
   let fetched = 0;

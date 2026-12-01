@@ -10,6 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts", "test"],
-  "exclude": ["src/adapters/pi-durable.ts", "src/adapters/pi-samsung-retrieval.ts"]
+  "include": ["src", "scripts", "test"]
 }

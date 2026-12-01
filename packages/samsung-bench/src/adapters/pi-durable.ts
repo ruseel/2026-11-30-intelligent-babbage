@@ -23,14 +23,20 @@
  * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
  * handed to Harness.open, and every samsung.com client reports to profile.ts's observer; the response carries a QuestionProfile.
  *
- * Env: PI_SAMSUNG_DIR (default packages/pi-durable-samsung in the workspace), PI_PROVIDER, PI_MODEL_ID, PI_SYSTEM (preamble override).
+ * Env: PI_SAMSUNG_DIR (optional other checkout of the library; default is the workspace package), PI_PROVIDER, PI_MODEL_ID, PI_SYSTEM (preamble override).
  * Provider modules come from @earendil-works/pi-ai/providers/<PI_PROVIDER> (export `<name>Provider`); API keys are
  * read by pi-ai from the provider's usual env var (e.g. OPENAI_API_KEY, ANTHROPIC_API_KEY).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import * as ai from "@earendil-works/pi-ai";
+import { CodemodeSandbox } from "@earendil-works/pi-codemode";
+import * as durable from "@earendil-works/pi-durable";
+import { createCodemodeExtension } from "@earendil-works/pi-durable/codemode";
+import { InMemoryTelemetryContext, type TelemetryContext } from "@earendil-works/pi-telemetry";
 import type { Adapter, AdapterOptions, AgentResponse } from "../types.ts";
-import { importSamsungLib, piImport, samsungHttpFetch } from "./pi-import.ts";
+import { importSamsungLib, samsungHttpFetch, type SamsungLib } from "./pi-import.ts";
 import { createServiceScope } from "./samsung-scope.ts";
 import { noteModelRetry, observeSamsung, profileQuestion, type Span } from "../profile.ts";
 
@@ -41,8 +47,8 @@ const DEFAULTS: AdapterOptions = { cacheScope: "task", maxTurns: 12, samsung: { 
 
 /** One limiter and one family catalog (the sitemap list) for the process: parallel tasks share the samsung.com rate budget, and the
  *  sitemap is the same for every task so sharing it is not a cache-scope leak. Page and doc caches follow the cache scope instead. */
-let shared: { limiter: any; catalog: any; fetch?: typeof fetch } | undefined;
-async function sharedInfra(lib: any, o: AdapterOptions["samsung"]) {
+let shared: { limiter: InstanceType<SamsungLib["RequestLimiter"]>; catalog: InstanceType<SamsungLib["Catalog"]>; fetch?: typeof fetch } | undefined;
+async function sharedInfra(lib: SamsungLib, o: AdapterOptions["samsung"]) {
   if (!shared) {
     const fetch = await samsungHttpFetch();
     const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
@@ -110,18 +116,13 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
   installRequestDump();
   // The model-API retry wraps fetch to PI_BASE_URL; faux never calls it, and a leftover PI_BASE_URL from a live shell must not hook the unit test.
   if (provider !== "faux") installModelRetry();
-  const durable = await piImport("@earendil-works/pi-durable");
-  const { createCodemodeExtension } = await piImport("@earendil-works/pi-durable", "./codemode");
-  const { CodemodeSandbox } = await piImport("@earendil-works/pi-codemode");
-  const ai = await piImport("@earendil-works/pi-ai");
-  const { BACKGROUND_CONTEXT: context } = await piImport("@earendil-works/chord", "./context");
   const lib = await importSamsungLib();
   const { createSamsungExtension } = lib;
   const infra = await sharedInfra(lib, opt.samsung);
   const scope = createServiceScope(
     opt.cacheScope,
     () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, observe: observeSamsung, ...(infra.fetch ? { fetch: infra.fetch } : {}) }),
-    (svc: any) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
+    (svc: InstanceType<SamsungLib["SamsungService"]>) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
   );
 
   const adapter = {
@@ -129,7 +130,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
     summary: () => ({ cacheScope: opt.cacheScope, model: { ...modelRetryStats }, samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight } }),
     name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
     /** `telemetry` is the question's recorder when profiling. */
-    async ask(req: Parameters<Adapter["ask"]>[0], { signal }: { signal: AbortSignal }, telemetry?: unknown): Promise<AgentResponse> {
+    async ask(req: Parameters<Adapter["ask"]>[0], { signal }: { signal: AbortSignal }, telemetry?: TelemetryContext): Promise<AgentResponse> {
       const models = ai.createModels();
       if (provider === "faux") {
         const faux = ai.fauxProvider();
@@ -139,8 +140,8 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
         const code = process.env.PI_FAUX_CODE;
         faux.setResponses(code ? [ai.fauxAssistantMessage([ai.fauxToolCall("codemode", { code }, { id: "faux-1" })], { stopReason: "toolUse" }), text] : [text]);
       } else if (process.env.PI_BASE_URL) {
-        const { createProvider } = await piImport("@earendil-works/pi-ai", "./models");
-        const { openAICompletionsApi } = await piImport("@earendil-works/pi-ai", "./api/openai-completions.lazy");
+        const { createProvider } = await import("@earendil-works/pi-ai/models");
+        const { openAICompletionsApi } = await import("@earendil-works/pi-ai/api/openai-completions.lazy");
         const baseUrl = process.env.PI_BASE_URL.replace(/\/+$/, "");
         const keyEnv = process.env.PI_API_KEY_ENV ?? `${provider.toUpperCase().replace(/[^A-Z0-9]/g, "_")}_API_KEY`;
         const num = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) ? Number(v) : d);
@@ -169,7 +170,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
           api: openAICompletionsApi(),
         }));
       } else {
-        const mod = await piImport("@earendil-works/pi-ai", `./providers/${provider}`);
+        const mod = (await import(`@earendil-works/pi-ai/providers/${provider}`)) as Record<string, unknown>;
         const factory = mod[`${provider.replace(/-([a-z])/g, (_: string, c: string) => c.toUpperCase())}Provider`];
         if (typeof factory !== "function") throw new Error(`no ${provider}Provider export in pi-ai/providers/${provider}`);
         models.setProvider(factory());
@@ -204,7 +205,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
         const assistant = messages.filter((m: any) => m.role === "assistant" && textOf(m));
         const answer = textOf(newestFirst ? assistant[0] : assistant[assistant.length - 1]);
         const lastAssistant = newestFirst ? messages.find((m: any) => m.role === "assistant") : [...messages].reverse().find((m: any) => m.role === "assistant");
-        const trace = messages.map((m: any) => ({ role: m.role, content: JSON.stringify(m.content).slice(0, 4000) }));
+        const trace: unknown[] = messages.map((m: any) => ({ role: m.role, content: JSON.stringify(m.content).slice(0, 4000) }));
         if (outcome?.status && outcome.status !== "done") trace.push({ submissionStatus: outcome.status });
         const usage = messages.filter((m: any) => m.role === "assistant" && m.usage).reduce(
           (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),
@@ -223,7 +224,6 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
     },
   };
   if (!opt.profile) return adapter;
-  const { InMemoryTelemetryContext } = await piImport("@earendil-works/pi-telemetry");
   return {
     ...adapter,
     async ask(req, o) {

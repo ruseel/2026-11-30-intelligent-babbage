@@ -35,7 +35,7 @@ samsung-bench/
 
 ## Quick start
 
-Node ≥ 22.6 (uses `--experimental-strip-types`; no build step, no runtime deps).
+Node ≥ 22.6 (uses `--experimental-strip-types`; no build step). Runtime packages are the workspace `pi-durable-samsung` library and the `@earendil-works/pi-*` packages.
 
 ```sh
 # from the repo root: npm install, then either `npm run <script> -w samsung-bench` or cd packages/samsung-bench
@@ -145,7 +145,7 @@ near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/
 | `cli:<cmd>` or `cli` + `ADAPTER_CMD` | any process. Gets the `AgentRequest` JSON on stdin (and `BENCH_QUESTION`, `BENCH_TASK_ID`, `BENCH_REQUEST` env); prints `{"answer": "...", "citations": [...]}` or plain text. Killed on timeout. |
 | `module:<file.ts>#<fn>` | imports a function `(req, {signal, timeoutMs}) => Promise<AgentResponse \| string>` (or a default `{ask}` object). |
 | `pi-retrieval` | pi-durable-samsung `SamsungService` (search → getProduct → getSpecs → getFeatures → getOffers) with **no LLM**, returning a fact dump. Measures tool coverage, not answer quality. |
-| `pi-durable` | the real thing: pi-durable `Harness` + `createCodemodeExtension` (QuickJS) + `createSamsungExtension` + a model from `@earendil-works/pi-ai/providers/$PI_PROVIDER` (`PI_MODEL_ID`; key from the provider's usual env var). Fresh in-memory harness per question. `PI_PROVIDER=faux` is an offline wiring check. Packages are loaded from `$PI_SAMSUNG_DIR/node_modules` (default `/workspace/pi-durable-samsung`). |
+| `pi-durable` | the real thing: pi-durable `Harness` + `createCodemodeExtension` (QuickJS) + `createSamsungExtension` + a model from `@earendil-works/pi-ai/providers/$PI_PROVIDER` (`PI_MODEL_ID`; key from the provider's usual env var). Fresh in-memory harness per question. `PI_PROVIDER=faux` is an offline wiring check. The library is the workspace package `pi-durable-samsung`; set `PI_SAMSUNG_DIR` to use another checkout. |
 
 `AgentRequest` = `{ taskId, question, persona: { summary, age, occupation, location }, site: "us" }`.
 `AgentResponse` = `{ answer, citations?, trace?, usage? }`. The whole request/response, timing and status
@@ -264,7 +264,7 @@ data: price gaps (k10, k25), picking the cheapest of four (k14), and inferring "
   skips the `evidence_file` existence check when they are absent. Regenerate them with `npm run refresh -- --write` (us) and
   `npm run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
 - `runs/` is git-ignored; `results/` keeps the summary reports from the runs made while building the benchmark.
-- `PI_SAMSUNG_DIR` can point the `pi-retrieval` / `pi-durable` adapters at another checkout of the library; by default they use `../pi-durable-samsung`.
+- `PI_SAMSUNG_DIR` can point the `pi-retrieval` / `pi-durable` adapters at another checkout of the library; by default they import the workspace package `pi-durable-samsung`.
 
 ### Measured: before and after (Upstage solar-mini-4-5-preview, 2026-11-25)
 
