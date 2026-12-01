@@ -25,7 +25,7 @@
   "expected_facts": [
     {
       "kind": "number",
-      "value": 1549.99,
+      "value": 1499.99,
       "id": "fold8_price",
       "description": "Galaxy Z Fold8 256GB unlocked price on samsung.com/us",
       "verified": true,
@@ -33,9 +33,9 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-11-25T10:19:08Z",
-      "evidence": "pi-durable-samsung getProduct(galaxy-z-fold8) [buy page __NEXT_DATA__ + ecom-data]: \"Galaxy Z Fold8 256GB (Unlocked)\" price=1549.99, listPrice=1899.99, savings=350 (all 4 colors), badge BLACK FRIDAY until 2026-11-29T23:59:00",
-      "evidence_file": "raw-kr/lib_galaxy-z-fold8_product.json",
+      "fetched_at": "2026-12-01T08:26:13Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Fold8\", Carrier=Unlocked, Storage=256GB (4 SKUs): currentPrice=1499.99",
+      "evidence_file": "next-data_galaxy-z-fold8_buy.json",
       "refresh": {
         "kind": "next_data",
         "page": "galaxy-z-fold8",
@@ -44,11 +44,12 @@
         "storage": "256GB",
         "field": "currentPrice"
       },
-      "unit": "USD"
+      "unit": "USD",
+      "collectedAt": "2026-12-01T08:26:13Z"
     },
     {
       "kind": "number",
-      "value": 1749.99,
+      "value": 1699.99,
       "id": "ultra_price",
       "description": "Galaxy Z Fold8 Ultra 256GB unlocked price on samsung.com/us",
       "verified": true,
@@ -56,9 +57,9 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
-      "fetched_at": "2026-11-25T10:19:35Z",
-      "evidence": "pi-durable-samsung getProduct(galaxy-z-fold8-ultra) [buy page __NEXT_DATA__ + ecom-data]: \"Galaxy Z Fold8 Ultra 256GB (Unlocked)\" price=1749.99, listPrice=2099.99, savings=350 (all 4 colors), badge BLACK FRIDAY until 2026-11-29T23:59:00",
-      "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_product.json",
+      "fetched_at": "2026-12-01T08:26:01Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Fold8 Ultra\", Carrier=Unlocked, Storage=256GB (4 SKUs): currentPrice=1699.99",
+      "evidence_file": "next-data_galaxy-z-fold8-ultra_buy.json",
       "refresh": {
         "kind": "next_data",
         "page": "galaxy-z-fold8-ultra",
@@ -67,11 +68,12 @@
         "storage": "256GB",
         "field": "currentPrice"
       },
-      "unit": "USD"
+      "unit": "USD",
+      "collectedAt": "2026-12-01T08:26:01Z"
     },
     {
       "kind": "number",
-      "value": 200.0,
+      "value": 200,
       "id": "price_gap",
       "description": "Fold8 Ultra 256GB costs $200 more than Fold8 256GB",
       "verified": true,
@@ -79,8 +81,8 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
-      "fetched_at": "2026-11-25T10:19:35Z",
-      "evidence": "Galaxy Z Fold8 Ultra 256GB (Unlocked) 1749.99 - Galaxy Z Fold8 256GB (Unlocked) 1549.99 = 200.0",
+      "fetched_at": "2026-12-01T08:26:13Z",
+      "evidence": "Galaxy Z Fold8 Ultra 256GB unlocked price on samsung.com/us 1699.99 - Galaxy Z Fold8 256GB unlocked price on samsung.com/us 1499.99 = 200",
       "evidence_file": "raw-kr/lib_galaxy-z-fold8-ultra_product.json",
       "unit": "USD",
       "near": [
@@ -97,7 +99,8 @@
         "op": "subtract",
         "left": "ultra_price",
         "right": "fold8_price"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:13Z"
     }
   ],
   "rubric": [

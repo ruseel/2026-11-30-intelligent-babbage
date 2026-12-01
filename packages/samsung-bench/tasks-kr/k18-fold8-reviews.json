@@ -32,9 +32,9 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-11-25T10:19:29.343Z",
-      "evidence": "getReviews: average=4.8, count=2681, recommendPercent=70",
-      "evidence_file": "raw-kr/lib_galaxy-z-fold8_reviews.json",
+      "fetched_at": "2026-12-01T08:26:11Z",
+      "evidence": "getReviews: average=4.8, count=2739, recommendPercent=71",
+      "evidence_file": "lib_galaxy-z-fold8_reviews.json",
       "tolerance": 0.06,
       "near": [
         "평점",
@@ -50,11 +50,12 @@
         "kind": "library_reviews",
         "family": "galaxy-z-fold8",
         "field": "average"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:11Z"
     },
     {
       "kind": "number",
-      "value": 2681,
+      "value": 2739,
       "id": "review_count",
       "description": "About 2,681 reviews",
       "verified": true,
@@ -62,9 +63,9 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-11-25T10:19:29.343Z",
-      "evidence": "getReviews: count=2681",
-      "evidence_file": "raw-kr/lib_galaxy-z-fold8_reviews.json",
+      "fetched_at": "2026-12-01T08:26:11Z",
+      "evidence": "getReviews: average=4.8, count=2739, recommendPercent=71",
+      "evidence_file": "lib_galaxy-z-fold8_reviews.json",
       "tolerance_pct": 0.1,
       "near": [
         "리뷰",
@@ -77,11 +78,12 @@
         "kind": "library_reviews",
         "family": "galaxy-z-fold8",
         "field": "count"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:11Z"
     },
     {
       "kind": "number",
-      "value": 70,
+      "value": 71,
       "id": "recommend_pct",
       "description": "70% recommend",
       "verified": true,
@@ -89,9 +91,9 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-11-25T10:19:29.343Z",
-      "evidence": "getReviews: recommendPercent=70",
-      "evidence_file": "raw-kr/lib_galaxy-z-fold8_reviews.json",
+      "fetched_at": "2026-12-01T08:26:11Z",
+      "evidence": "getReviews: average=4.8, count=2739, recommendPercent=71",
+      "evidence_file": "lib_galaxy-z-fold8_reviews.json",
       "tolerance": 1,
       "near": [
         "%",
@@ -104,7 +106,8 @@
         "kind": "library_reviews",
         "family": "galaxy-z-fold8",
         "field": "recommendPercent"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:11Z"
     }
   ],
   "rubric": [

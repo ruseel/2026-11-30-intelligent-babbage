@@ -26,7 +26,7 @@
       "weight": 1,
       "id": "rating",
       "kind": "number",
-      "value": 4.85,
+      "value": 4.84,
       "tolerance": 0.06,
       "near": [
         "star",
@@ -39,9 +39,9 @@
       "window": 40,
       "critical": true,
       "description": "Average rating 4.8 / 5",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): starRating=4.85",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): starRating=4.84",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
-      "fetched_at": "2026-11-25T00:09:26Z",
+      "fetched_at": "2026-12-01T08:26:02Z",
       "evidence_file": "next-data_galaxy-z-flip8_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -49,7 +49,8 @@
         "family": "Galaxy Z Flip8",
         "field": "starRating"
       },
-      "note": "Rendered page shows '4.8 (802 Reviews)'; JSON-LD aggregateRating and __NEXT_DATA__ show 4.8465 / 775. Tolerance covers both."
+      "note": "Rendered page shows '4.8 (802 Reviews)'; JSON-LD aggregateRating and __NEXT_DATA__ show 4.8465 / 775. Tolerance covers both.",
+      "collectedAt": "2026-12-01T08:26:02Z"
     },
     {
       "verified": true,
@@ -57,7 +58,7 @@
       "weight": 1,
       "id": "review_count",
       "kind": "number",
-      "value": 775,
+      "value": 823,
       "tolerance_pct": 0.15,
       "near": [
         "review",
@@ -65,9 +66,9 @@
       ],
       "window": 40,
       "description": "About 802 reviews (±15%)",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): reviewCount=775",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): reviewCount=823",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
-      "fetched_at": "2026-11-25T00:09:26Z",
+      "fetched_at": "2026-12-01T08:26:02Z",
       "evidence_file": "next-data_galaxy-z-flip8_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -75,7 +76,8 @@
         "family": "Galaxy Z Flip8",
         "field": "reviewCount"
       },
-      "note": "Rendered page and pi-durable-samsung (initialReviewsData): 802; JSON-LD aggregateRating and __NEXT_DATA__ products[].reviews: 775. ±15% covers both."
+      "note": "Rendered page and pi-durable-samsung (initialReviewsData): 802; JSON-LD aggregateRating and __NEXT_DATA__ products[].reviews: 775. ±15% covers both.",
+      "collectedAt": "2026-12-01T08:26:02Z"
     },
     {
       "verified": true,
@@ -92,15 +94,16 @@
       ],
       "window": 40,
       "description": "Recommended by 75% of customers",
-      "evidence": "Recommended by 75% of customers.",
+      "evidence": "getReviews: average=4.8, count=824, recommendPercent=75",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
-      "fetched_at": "2026-11-24T23:54:00Z",
-      "evidence_file": "webfetch_galaxy-z-flip8_buy_excerpt.md",
+      "fetched_at": "2026-12-01T08:26:02Z",
+      "evidence_file": "lib_galaxy-z-flip8_reviews.json",
       "refresh": {
         "kind": "library_reviews",
         "family": "galaxy-z-flip8",
         "field": "recommendPercent"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:02Z"
     },
     {
       "verified": true,

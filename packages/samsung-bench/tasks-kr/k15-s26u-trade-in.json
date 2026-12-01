@@ -32,9 +32,9 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-11-25T10:18:49.285Z",
-      "evidence": "Offer \"Galaxy S26 Ultra TI\" maxCredit=720, validUntil 2026-12-31T12:00:00.000Z",
-      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_offers.json",
+      "fetched_at": "2026-12-01T08:26:11Z",
+      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; \"Galaxy S26 Ultra No Trade-in Instant Discount\" maxCredit=400; \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=400 cannotCombineWith=[\"Galaxy S26 Ultra TI\"]",
+      "evidence_file": "lib_galaxy-s26-ultra_offers.json",
       "unit": "USD",
       "near": [
         "trade",
@@ -47,21 +47,22 @@
         "kind": "library_offers",
         "family": "galaxy-s26-ultra",
         "field": "maxTradeInCredit"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:11Z"
     },
     {
       "kind": "number",
-      "value": 350,
+      "value": 400,
       "id": "no_trade_discount",
-      "description": "$350 instant discount without trade-in",
+      "description": "$400 instant discount without trade-in",
       "verified": true,
       "volatile": true,
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-11-25T10:18:49.285Z",
-      "evidence": "Offer \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=350, 2026-11-16T12:00:00.000Z - 2026-11-26T12:00:00.000Z",
-      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_offers.json",
+      "fetched_at": "2026-12-01T08:26:11Z",
+      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; \"Galaxy S26 Ultra No Trade-in Instant Discount\" maxCredit=400; \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=400 cannotCombineWith=[\"Galaxy S26 Ultra TI\"]",
+      "evidence_file": "lib_galaxy-s26-ultra_offers.json",
       "unit": "USD",
       "near": [
         "without",
@@ -77,7 +78,8 @@
         "kind": "library_offers",
         "family": "galaxy-s26-ultra",
         "field": "instantDiscount"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:11Z"
     },
     {
       "kind": "regex",
@@ -90,14 +92,15 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-11-25T10:18:49.285Z",
-      "evidence": "Offer \"Galaxy S26 Ultra TI\" cannotCombineWith=['Galaxy S26 Ultra No Trade-in Instant Discount']; \"Galaxy S26 Ultra No Trade-in Instant Discount\" cannotCombineWith=['Galaxy S26 Ultra TI']",
-      "evidence_file": "raw-kr/lib_galaxy-s26-ultra_offers.json",
+      "fetched_at": "2026-12-01T08:26:11Z",
+      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; \"Galaxy S26 Ultra No Trade-in Instant Discount\" maxCredit=400; \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=400 cannotCombineWith=[\"Galaxy S26 Ultra TI\"]",
+      "evidence_file": "lib_galaxy-s26-ultra_offers.json",
       "refresh": {
         "kind": "library_offers",
         "family": "galaxy-s26-ultra",
         "field": "cannotCombine"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:11Z"
     }
   ],
   "rubric": [
@@ -118,7 +121,7 @@
     },
     {
       "id": "which_is_better",
-      "description": "Explains when trade-in beats the $350 discount (only if the old phone is worth more than $350) and that the credit depends on the device.",
+      "description": "Explains when trade-in beats the $400 discount (only if the old phone is worth more than $400) and that the credit depends on the device.",
       "weight": 1
     }
   ],

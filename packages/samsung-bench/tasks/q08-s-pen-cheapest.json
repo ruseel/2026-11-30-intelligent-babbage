@@ -32,13 +32,14 @@
       "description": "Galaxy S26 Ultra is the S26 model with the S Pen",
       "evidence": "Galaxy S26 Ultra in Cobalt Violet is seen from the side. ... S Pen slides into view. / buy page review summary: 'Premium build quality and S Pen functionality are widely celebrated'",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
-      "fetched_at": "2026-11-25T00:09:19Z",
+      "fetched_at": "2026-12-01T08:26:00Z",
       "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
         "contains": "S Pen"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:00Z"
     },
     {
       "verified": true,
@@ -46,14 +47,14 @@
       "weight": 1,
       "id": "lowest_price",
       "kind": "number",
-      "value": 1049.99,
+      "value": 999.99,
       "tolerance": 0.01,
       "unit": "USD",
       "critical": true,
-      "description": "Lowest current price: 256GB at $1,049.99",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Unlocked, Storage=256GB (6 SKUs): currentPrice=1049.99",
+      "description": "Lowest current price: 256GB at $999.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Unlocked, Storage=256GB (6 SKUs): currentPrice=999.99",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-11-25T00:09:25Z",
+      "fetched_at": "2026-12-01T08:26:02Z",
       "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -62,7 +63,8 @@
         "carrier": "Unlocked",
         "storage": "256GB",
         "field": "currentPrice"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:02Z"
     },
     {
       "verified": true,
@@ -76,7 +78,7 @@
       "description": "Regular price $1,399.99",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Unlocked, Storage=256GB (6 SKUs): msrpPrice=1399.99",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-11-25T00:09:25Z",
+      "fetched_at": "2026-12-01T08:26:02Z",
       "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -85,7 +87,8 @@
         "carrier": "Unlocked",
         "storage": "256GB",
         "field": "msrpPrice"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:02Z"
     },
     {
       "verified": false,

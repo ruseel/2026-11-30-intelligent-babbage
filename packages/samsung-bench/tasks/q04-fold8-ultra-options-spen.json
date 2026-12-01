@@ -36,14 +36,15 @@
       "description": "Colors: Green Shadow, Violet Shadow, Cream, Graphite",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Fold8 Ultra\" (31 SKUs): colors=[\"Green Shadow\",\"Graphite\",\"Violet Shadow\",\"Cream\"]",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
-      "fetched_at": "2026-11-25T00:09:22Z",
+      "fetched_at": "2026-12-01T08:26:01Z",
       "evidence_file": "next-data_galaxy-z-fold8-ultra_buy.json",
       "refresh": {
         "kind": "next_data",
         "page": "galaxy-z-fold8-ultra",
         "family": "Galaxy Z Fold8 Ultra",
         "field": "colors"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:01Z"
     },
     {
       "verified": true,
@@ -71,7 +72,7 @@
       "description": "Storage: 256GB, 512GB, 1TB",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Fold8 Ultra\" (31 SKUs): storages=[\"256GB\",\"512GB\",\"1TB\"]",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
-      "fetched_at": "2026-11-25T00:09:22Z",
+      "fetched_at": "2026-12-01T08:26:01Z",
       "evidence_file": "next-data_galaxy-z-fold8-ultra_buy.json",
       "note": "The WebFetch render (23:55Z) only showed 256GB and 512GB tiles; the structured __NEXT_DATA__ product list has 1TB SKUs in all four colors (stockFlag Y). The structured data wins; see refresh.",
       "refresh": {
@@ -79,7 +80,8 @@
         "page": "galaxy-z-fold8-ultra",
         "family": "Galaxy Z Fold8 Ultra",
         "field": "storages"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:01Z"
     },
     {
       "verified": true,
@@ -92,13 +94,14 @@
       "description": "Green Shadow is the Samsung.com-exclusive color",
       "evidence": "- Exclusive color. We also offer a Samsung.com only color in Green Shadow, which is exclusively for customers who purchase on our site.",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
-      "fetched_at": "2026-11-25T00:09:24Z",
+      "fetched_at": "2026-12-01T08:26:01Z",
       "evidence_file": "page-text_smartphones_galaxy-z-fold8-ultra.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
         "contains": "Samsung.com only color in Green Shadow"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:01Z"
     },
     {
       "verified": true,
@@ -112,13 +115,14 @@
       "description": "Galaxy Z Fold8 Ultra does NOT support S Pen",
       "evidence": "- ### Does Galaxy Z Fold8 Ultra support S Pen?\nNo, Galaxy Z Fold8 Ultra does not support S Pen.",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
-      "fetched_at": "2026-11-25T00:09:24Z",
+      "fetched_at": "2026-12-01T08:26:01Z",
       "evidence_file": "page-text_smartphones_galaxy-z-fold8-ultra.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/",
         "contains": "does not support S Pen"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:01Z"
     }
   ],
   "rubric": [

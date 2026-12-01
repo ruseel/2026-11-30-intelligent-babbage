@@ -26,14 +26,14 @@
       "weight": 1,
       "id": "price_256gb",
       "kind": "number",
-      "value": 849.99,
+      "value": 799.99,
       "tolerance": 0.01,
       "unit": "USD",
       "critical": true,
       "description": "Current price of Galaxy S26 256GB (unlocked) is $849.99",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): currentPrice=849.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): currentPrice=799.99",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-11-25T00:09:20Z",
+      "fetched_at": "2026-12-01T08:26:00Z",
       "evidence_file": "next-data_galaxy-s26_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -42,7 +42,8 @@
         "carrier": "Unlocked",
         "storage": "256GB",
         "field": "currentPrice"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:00Z"
     },
     {
       "verified": true,
@@ -56,7 +57,7 @@
       "description": "Regular (struck-through) price is $999.99",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): msrpPrice=999.99",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-11-25T00:09:20Z",
+      "fetched_at": "2026-12-01T08:26:00Z",
       "evidence_file": "next-data_galaxy-s26_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -65,7 +66,8 @@
         "carrier": "Unlocked",
         "storage": "256GB",
         "field": "msrpPrice"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:00Z"
     },
     {
       "verified": true,
@@ -73,7 +75,7 @@
       "weight": 0.5,
       "id": "savings_256gb",
       "kind": "number",
-      "value": 150,
+      "value": 200,
       "tolerance": 0.01,
       "unit": "USD",
       "near": [
@@ -87,10 +89,10 @@
       ],
       "window": 40,
       "description": "Savings of $150 (derived: 999.99 - 849.99)",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): savings=150",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=256GB (6 SKUs): savings=200",
       "note": "Derived value.",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-11-25T00:09:20Z",
+      "fetched_at": "2026-12-01T08:26:00Z",
       "evidence_file": "next-data_galaxy-s26_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -99,7 +101,8 @@
         "carrier": "Unlocked",
         "storage": "256GB",
         "field": "savings"
-      }
+      },
+      "collectedAt": "2026-12-01T08:26:00Z"
     }
   ],
   "rubric": [
