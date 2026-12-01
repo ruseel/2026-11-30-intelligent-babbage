@@ -3,6 +3,7 @@
  *
  *   source /workspace/up-env.sh   # PI_PROVIDER, PI_MODEL_ID, PI_BASE_URL, PI_API_KEY_ENV (the key itself stays in the env)
  *   npm run ask -- "갤럭시는 방수가 돼?"                      # answer + profile; writes only runs/ask-<time>/profile.json
+ *   PI_MAX_TURNS=<n>                                          # tool-round cap (default 12, same as the bench)
  *   npm run ask -- "갤럭시 S26 지금 혜택 뭐야?" --n 3 --out runs/ask-s26-offers   # also saves answer-<i>.json (answer + trace)
  *
  * profile.json holds numbers, tool names and samsung.com URLs only (src/profile.ts); the answer text is saved only with --out.
@@ -13,6 +14,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createPiDurableAdapter } from "../src/adapters/pi-durable.ts";
 import { aggregate, formatQuestion, formatRun, profileFile, uniqueAskDir, type QuestionProfile } from "../src/profile.ts";
+import { maxTurnsFromEnv } from "../src/provider.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string, d: string) => (args.includes(name) ? args[args.indexOf(name) + 1]! : d);
@@ -23,7 +25,7 @@ const saveAnswers = args.includes("--out");
 const out = saveAnswers ? flag("--out", `runs/ask-${new Date().toISOString().replace(/[:.]/g, "").slice(0, 20)}`) : uniqueAskDir(new Date(), existsSync);
 mkdirSync(out, { recursive: true });
 
-const adapter = await createPiDurableAdapter({ profile: true });
+const adapter = await createPiDurableAdapter({ profile: true, maxTurns: maxTurnsFromEnv() });
 /** samsung.com requests by the client counters (every service of the scope plus the shared catalog). */
 const clientRequests = () => {
   const s: any = adapter.summary?.().samsung ?? {};

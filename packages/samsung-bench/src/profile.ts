@@ -32,6 +32,8 @@ export type Count = { path: string; count: number };
 export type QuestionProfile = {
   taskId: string;
   totalMs: number;
+  /** True when the harness ended this question at the maxTurns cap (`turn_limit`). False unless that reason was recorded. */
+  turnLimitReached: boolean;
   /** totalMs split into model turns, time with a samsung.com request queued or in flight, and the rest (sandbox, harness, parsing). */
   split: { modelMs: number; samsungMs: number; otherMs: number };
   model: { turns: Turn[]; inputTokens: number; outputTokens: number; retries: number };
@@ -70,6 +72,7 @@ export type ProfileAggregate = {
   tools: { calls: number; failed: number; aborted: number };
   samsung: { requests: number; duplicates: number; notFound: number; otherErrors: number; retries: number; backoffMs: number; limiterWaitMs: number; cache: Record<string, { hits: number; misses: number }> };
   topDuplicates: Count[];
+  turnLimitHits: number;
 };
 
 type Recorder = { samsung: TimedEvent[]; modelRetries: number };
@@ -129,8 +132,18 @@ export function unionMs(intervals: [number, number][]): number {
   return total;
 }
 
+/**
+ * True when the harness ended the run at the conversation turn cap (`unanswered` + reason `turn_limit`).
+ * A last model turn that stopped with `toolUse` is not enough: that also happens on a mid-run tool call.
+ */
+export function isTurnLimitReached(input: { submissionStatus?: string; turnLimitReached?: boolean } | undefined): boolean {
+  if (!input) return false;
+  if (input.turnLimitReached === true) return true;
+  return /\bturn_limit\b/.test(input.submissionStatus ?? "");
+}
+
 /** Pure: the profile of one question from its spans and samsung events. */
-export function summarizeQuestion(input: { taskId: string; totalMs: number; spans: Span[]; samsung: TimedEvent[]; modelRetries: number }): QuestionProfile {
+export function summarizeQuestion(input: { taskId: string; totalMs: number; spans: Span[]; samsung: TimedEvent[]; modelRetries: number; turnLimitReached?: boolean }): QuestionProfile {
   const turns: Turn[] = input.spans
     .filter((s) => s.name === "pi.ai.request")
     .sort((a, b) => a.startedMs - b.startedMs)
@@ -188,6 +201,7 @@ export function summarizeQuestion(input: { taskId: string; totalMs: number; span
   return {
     taskId: input.taskId,
     totalMs,
+    turnLimitReached: input.turnLimitReached === true,
     split: { modelMs, samsungMs, otherMs: Math.max(0, totalMs - modelMs - samsungMs) },
     model: { turns, inputTokens: turns.reduce((a, t) => a + t.inputTokens, 0), outputTokens: turns.reduce((a, t) => a + t.outputTokens, 0), retries: input.modelRetries },
     tools: { calls: tally.reduce((a, t) => a + t.calls, 0), failed: tally.reduce((a, t) => a + t.failed, 0), aborted: tally.reduce((a, t) => a + t.aborted, 0), byName },
@@ -225,6 +239,7 @@ export function aggregate(ps: QuestionProfile[]): ProfileAggregate {
       retries: sum((p) => p.samsung.retries), backoffMs: sum((p) => p.samsung.backoffMs), limiterWaitMs: sum((p) => p.samsung.limiterWaitMs), cache,
     },
     topDuplicates: top(dup, 5),
+    turnLimitHits: sum((p) => (p.turnLimitReached ? 1 : 0)),
   };
 }
 
@@ -245,6 +260,7 @@ export function formatQuestion(p: QuestionProfile): string {
     `  samsung  ${s.requests} requests, ${s.duplicates} duplicates${s.requests ? ` (${pct(s.duplicates / s.requests)})` : ""}, ${s.notFound} x 404, ${s.otherErrors} other errors; retries ${s.retries} (backoff ${s1(s.backoffMs)}); limiter wait ${s1(s.limiterWaitMs)}`,
     `  cache    ${cacheText(s.cache)}`,
   ];
+  if (p.turnLimitReached) lines.push("  limit    turn limit reached");
   if (s.duplicatePaths.length) lines.push(`  dupes    ${s.duplicatePaths.slice(0, 5).map((d) => `${d.count}x ${d.path}`).join("\n           ")}`);
   if (s.slowest.length) lines.push(`  slowest  ${s.slowest.slice(0, 3).map((x) => `${s1(x.ms)} ${x.status} ${x.path}`).join("\n           ")}`);
   if (s.notFoundPaths.length) lines.push(`  404s     ${s.notFoundPaths.slice(0, 5).map((d) => `${d.count}x ${d.path}`).join("\n           ")}`);
@@ -253,14 +269,14 @@ export function formatQuestion(p: QuestionProfile): string {
 
 /** One row per question plus the aggregate, for a bench run. */
 export function formatRun(ps: QuestionProfile[], agg: ProfileAggregate = aggregate(ps)): string {
-  const head = ["task", "total", "model", "samsung", "other", "turns", "tok in", "tok out", "req", "dup", "404", "err", "retry", "wait", "cache h/m", "tools", "fail"];
+  const head = ["task", "total", "model", "samsung", "other", "turns", "tok in", "tok out", "req", "dup", "404", "err", "retry", "wait", "cache h/m", "tools", "fail", "tlim"];
   const hm = (c: Record<string, { hits: number; misses: number }>) => {
     const v = Object.values(c);
     return `${v.reduce((a, x) => a + x.hits, 0)}/${v.reduce((a, x) => a + x.misses, 0)}`;
   };
-  const rows = ps.map((p) => [p.taskId, s1(p.totalMs), s1(p.split.modelMs), s1(p.split.samsungMs), s1(p.split.otherMs), String(p.model.turns.length), String(p.model.inputTokens), String(p.model.outputTokens), String(p.samsung.requests), String(p.samsung.duplicates), String(p.samsung.notFound), String(p.samsung.otherErrors), String(p.samsung.retries), s1(p.samsung.limiterWaitMs), hm(p.samsung.cache), String(p.tools.calls), String(p.tools.failed)]);
+  const rows = ps.map((p) => [p.taskId, s1(p.totalMs), s1(p.split.modelMs), s1(p.split.samsungMs), s1(p.split.otherMs), String(p.model.turns.length), String(p.model.inputTokens), String(p.model.outputTokens), String(p.samsung.requests), String(p.samsung.duplicates), String(p.samsung.notFound), String(p.samsung.otherErrors), String(p.samsung.retries), s1(p.samsung.limiterWaitMs), hm(p.samsung.cache), String(p.tools.calls), String(p.tools.failed), p.turnLimitReached ? "yes" : ""]);
   const a = agg, sa = a.samsung;
-  rows.push(["ALL", s1(ps.reduce((x, p) => x + p.totalMs, 0)), s1(ps.reduce((x, p) => x + p.split.modelMs, 0)), s1(ps.reduce((x, p) => x + p.split.samsungMs, 0)), s1(ps.reduce((x, p) => x + p.split.otherMs, 0)), String(ps.reduce((x, p) => x + p.model.turns.length, 0)), String(a.tokens.input), String(a.tokens.output), String(sa.requests), String(sa.duplicates), String(sa.notFound), String(sa.otherErrors), String(sa.retries), s1(sa.limiterWaitMs), hm(sa.cache), String(a.tools.calls), String(a.tools.failed)]);
+  rows.push(["ALL", s1(ps.reduce((x, p) => x + p.totalMs, 0)), s1(ps.reduce((x, p) => x + p.split.modelMs, 0)), s1(ps.reduce((x, p) => x + p.split.samsungMs, 0)), s1(ps.reduce((x, p) => x + p.split.otherMs, 0)), String(ps.reduce((x, p) => x + p.model.turns.length, 0)), String(a.tokens.input), String(a.tokens.output), String(sa.requests), String(sa.duplicates), String(sa.notFound), String(sa.otherErrors), String(sa.retries), s1(sa.limiterWaitMs), hm(sa.cache), String(a.tools.calls), String(a.tools.failed), String(a.turnLimitHits)]);
   const w = head.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i]!.length)));
   const line = (r: string[]) => r.map((c, i) => (i === 0 ? c.padEnd(w[i]!) : c.padStart(w[i]!))).join("  ");
   return [
@@ -268,7 +284,7 @@ export function formatRun(ps: QuestionProfile[], agg: ProfileAggregate = aggrega
     ...rows.slice(0, -1).map(line),
     line(rows[rows.length - 1]!),
     `${a.questions} questions: total mean ${s1(a.totalMs.mean)}, p50 ${s1(a.totalMs.p50)}, p90 ${s1(a.totalMs.p90)}, max ${s1(a.totalMs.max)}; time share model ${pct(a.share.model)}, samsung.com ${pct(a.share.samsung)}, other ${pct(a.share.other)}`,
-    `turns mean ${a.turns.mean} (max ${a.turns.max}); model API retries ${a.modelRetries}; samsung ${sa.requests} requests, ${sa.duplicates} duplicates${sa.requests ? ` (${pct(sa.duplicates / sa.requests)})` : ""}, ${sa.notFound} x 404; cache ${cacheText(sa.cache)}`,
+    `turns mean ${a.turns.mean} (max ${a.turns.max}); model API retries ${a.modelRetries}; turn-limit hits ${a.turnLimitHits}; samsung ${sa.requests} requests, ${sa.duplicates} duplicates${sa.requests ? ` (${pct(sa.duplicates / sa.requests)})` : ""}, ${sa.notFound} x 404; cache ${cacheText(sa.cache)}`,
     ...(a.topDuplicates.length ? [`most duplicated: ${a.topDuplicates.map((d) => `${d.count}x ${d.path}`).join(", ")}`] : []),
   ].join("\n");
 }
@@ -299,6 +315,7 @@ export function formatCompare(a: ProfileFile, b: ProfileFile): string {
     ["limiter wait", A.samsung.limiterWaitMs, B.samsung.limiterWaitMs, s1],
     ["tool calls", A.tools.calls, B.tools.calls, String],
     ["failed tool calls", A.tools.failed, B.tools.failed, String],
+    ["turn-limit hits", A.turnLimitHits, B.turnLimitHits, String],
   ];
   const change = (x: number, y: number) => (x === 0 ? (y === 0 ? "0%" : "new") : `${y >= x ? "+" : ""}${Math.round(((y - x) / x) * 100)}%`);
   const cells = rows.map(([n, x, y, f]) => [n, f(x), f(y), change(x, y)]);

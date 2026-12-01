@@ -6,9 +6,11 @@
  *   PI_PROVIDER=faux  (offline wiring check: the model just replies PI_FAUX_TEXT, no tools; with PI_FAUX_CODE=<codemode script> it
  *                      first runs that script against live samsung.com, a model-free way to profile the samsung side)
  *
- *   PI_PROVIDER=upstage PI_MODEL_ID=solar-mini-4-5-preview PI_BASE_URL=https://api.upstage.ai/v1 PI_API_KEY_ENV=UPSTAGE_API_KEY
- *     (any OpenAI-compatible chat/completions endpoint: PI_BASE_URL set => a custom provider named PI_PROVIDER is built from
- *      pi-ai's openai-completions api; optional PI_CONTEXT_WINDOW, PI_MAX_TOKENS, PI_REASONING=1, PI_COST_IN/PI_COST_OUT in USD per 1M tokens)
+ *   Default (no PI_PROVIDER): Fireworks DeepSeek V4.1 Flash, PI_MODEL_ID=accounts/fireworks/models/deepseek-v4p1-flash-1017,
+ *     PI_BASE_URL=https://api.fireworks.ai/inference/v1, PI_API_KEY_ENV=FIREWORKS_API_KEY.
+ *   PI_PROVIDER=upstage PI_MODEL_ID=<id> still talks to https://api.upstage.ai/v1 (UPSTAGE_API_KEY).
+ *   Any other OpenAI-compatible endpoint: set PI_PROVIDER, PI_MODEL_ID, PI_BASE_URL, and optional PI_API_KEY_ENV
+ *     (optional PI_CONTEXT_WINDOW, PI_MAX_TOKENS, PI_REASONING=1, PI_COST_IN/PI_COST_OUT in USD per 1M tokens).
  *
  * Codemode prompt: pi-durable lists tool declarations in a `codemode` section within a token budget (default 3000, which dropped
  * samsung_get_product); the bench raises it with PI_CODEMODE_BUDGET (default 12000). Usage and "print only needed fields" guidance
@@ -38,7 +40,8 @@ import { InMemoryTelemetryContext, type TelemetryContext } from "@earendil-works
 import type { Adapter, AdapterOptions, AgentResponse } from "../types.ts";
 import { importSamsungLib, samsungHttpFetch, type SamsungLib } from "./pi-import.ts";
 import { createServiceScope } from "./samsung-scope.ts";
-import { noteModelRetry, observeSamsung, profileQuestion, type Span } from "../profile.ts";
+import { isTurnLimitReached, noteModelRetry, observeSamsung, profileQuestion, type Span } from "../profile.ts";
+import { resolveModelSettings } from "../provider.ts";
 
 const PREAMBLE =
   "You answer shopping questions about Samsung products on samsung.com/us. Use code mode and the samsung_* tools to look things up; never guess prices or specs. Prices live on /buy/ pages. Quote prices in USD with the fetchedAt time, cite the samsung.com URLs you used, and say when something could not be verified.";
@@ -59,10 +62,10 @@ async function sharedInfra(lib: SamsungLib, o: AdapterOptions["samsung"]) {
   return shared;
 }
 
-/** PI_DUMP_REQUESTS=<dir>: write every model request body (system prompt, tools, messages) sent to PI_BASE_URL as JSON files. */
-function installRequestDump() {
+/** PI_DUMP_REQUESTS=<dir>: write every model request body (system prompt, tools, messages) sent to the model API as JSON files. */
+function installRequestDump(baseUrl?: string) {
   const dir = process.env.PI_DUMP_REQUESTS;
-  const base = process.env.PI_BASE_URL;
+  const base = baseUrl ?? process.env.PI_BASE_URL;
   if (!dir || !base || (globalThis as any).__piDumpInstalled) return;
   (globalThis as any).__piDumpInstalled = true;
   mkdirSync(dir, { recursive: true });
@@ -83,8 +86,8 @@ const modelRetryStats = { requests: 0, retries: 0, failures: 0 };
  * random, ~1 in 3 in practice), 429 and 5xx. Without it one blip ends a task as "unanswered" and the score measures the
  * provider's availability instead of the agent. Backoff with jitter, 8 attempts, never retried once a body has started.
  */
-function installModelRetry() {
-  const base = process.env.PI_BASE_URL;
+function installModelRetry(baseUrl?: string) {
+  const base = baseUrl ?? process.env.PI_BASE_URL;
   if (!base || (globalThis as any).__piModelRetryInstalled) return;
   (globalThis as any).__piModelRetryInstalled = true;
   const orig = globalThis.fetch;
@@ -110,12 +113,11 @@ function installModelRetry() {
 
 export async function createPiDurableAdapter(options: Partial<AdapterOptions> = {}): Promise<Adapter> {
   const opt: AdapterOptions = { ...DEFAULTS, ...options, samsung: { ...DEFAULTS.samsung, ...options.samsung } };
-  const provider = process.env.PI_PROVIDER;
-  const modelId = provider === "faux" ? "faux-1" : process.env.PI_MODEL_ID;
-  if (!provider || !modelId) throw new Error("pi-durable adapter needs PI_PROVIDER and PI_MODEL_ID (or PI_PROVIDER=faux)");
-  installRequestDump();
-  // The model-API retry wraps fetch to PI_BASE_URL; faux never calls it, and a leftover PI_BASE_URL from a live shell must not hook the unit test.
-  if (provider !== "faux") installModelRetry();
+  const settings = resolveModelSettings(process.env);
+  const { provider, modelId } = settings;
+  installRequestDump(settings.baseUrl);
+  // The model-API retry wraps fetch to the model base URL; faux never calls it, and a leftover PI_BASE_URL from a live shell must not hook the unit test.
+  if (provider !== "faux") installModelRetry(settings.baseUrl);
   const lib = await importSamsungLib();
   const { createSamsungExtension } = lib;
   const infra = await sharedInfra(lib, opt.samsung);
@@ -139,11 +141,11 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
         // PI_FAUX_CODE: the scripted model first runs this codemode script (live samsung.com), so the samsung side can be profiled with no model key or model variance
         const code = process.env.PI_FAUX_CODE;
         faux.setResponses(code ? [ai.fauxAssistantMessage([ai.fauxToolCall("codemode", { code }, { id: "faux-1" })], { stopReason: "toolUse" }), text] : [text]);
-      } else if (process.env.PI_BASE_URL) {
+      } else if (settings.baseUrl) {
         const { createProvider } = await import("@earendil-works/pi-ai/models");
         const { openAICompletionsApi } = await import("@earendil-works/pi-ai/api/openai-completions.lazy");
-        const baseUrl = process.env.PI_BASE_URL.replace(/\/+$/, "");
-        const keyEnv = process.env.PI_API_KEY_ENV ?? `${provider.toUpperCase().replace(/[^A-Z0-9]/g, "_")}_API_KEY`;
+        const baseUrl = settings.baseUrl;
+        const keyEnv = settings.apiKeyEnv;
         const num = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) ? Number(v) : d);
         models.setProvider(createProvider({
           id: provider,
@@ -211,10 +213,13 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
           (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),
           { inputTokens: 0, outputTokens: 0, costUsd: 0 });
         const reason = outcome?.failure?.reason ?? outcome?.reason;
+        const submissionStatus = outcome?.status ? (reason && outcome.status !== "done" ? `${outcome.status} (${reason})` : String(outcome.status)) : undefined;
+        const turnLimitReached = isTurnLimitReached({ submissionStatus });
         return {
           answer, trace, usage,
           ...(lastAssistant?.stopReason ? { finishReason: String(lastAssistant.stopReason) } : {}),
-          ...(outcome?.status ? { submissionStatus: reason && outcome.status !== "done" ? `${outcome.status} (${reason})` : String(outcome.status) } : {}),
+          ...(submissionStatus ? { submissionStatus } : {}),
+          ...(turnLimitReached ? { turnLimitReached: true } : {}),
         };
       } finally {
         lease.release();
@@ -229,7 +234,8 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
     async ask(req, o) {
       const r = await profileQuestion(req.taskId, new InMemoryTelemetryContext(), spansOf, (tel) => adapter.ask(req, o, tel));
       if ("error" in r) throw r.error;
-      return { ...r.value!, profile: r.profile };
+      const turnLimitReached = isTurnLimitReached(r.value) || r.profile.turnLimitReached;
+      return { ...r.value!, profile: { ...r.profile, turnLimitReached } };
     },
   };
 }

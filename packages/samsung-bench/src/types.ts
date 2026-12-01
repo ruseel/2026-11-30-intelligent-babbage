@@ -154,6 +154,8 @@ export type AgentResponse = {
   finishReason?: string;
   /** How the agent's run ended ("done" = answered; e.g. "unanswered" after the maxTurns cap). The runner records anything but "done" as an error. */
   submissionStatus?: string;
+  /** True when the harness stopped the run at maxTurns (status unanswered, reason turn_limit). Not inferred from a toolUse finish alone. */
+  turnLimitReached?: boolean;
   /** Where the time went (pi-durable adapter with profiling on): content-free numbers, see src/profile.ts. */
   profile?: QuestionProfile;
 };
@@ -230,4 +232,16 @@ export type TaskResult = {
   score: number;
   pass: boolean;
   failReasons: string[];
+  /** Content-free profile numbers when the adapter recorded them (pi-durable). */
+  profile?: TaskProfileMetrics;
+};
+
+/** Profile numbers attached to a graded task so a report can be compared without re-reading profile.json. */
+export type TaskProfileMetrics = {
+  totalMs: number;
+  samsungRequests: number;
+  duplicates: number;
+  notFound: number;
+  failedToolCalls: number;
+  turnLimitReached: boolean;
 };

@@ -10,7 +10,7 @@ import * as durable from "@earendil-works/pi-durable";
 import { createCodemodeExtension } from "@earendil-works/pi-durable/codemode";
 import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
 import { importSamsungLib, PI_DIR } from "../src/adapters/pi-import.ts";
-import { aggregate, formatQuestion, formatRun, observeSamsung, profileHeading, profileQuestion, profileTaskId, summarizeQuestion, unionMs, uniqueAskDir, type Span, type TimedEvent } from "../src/profile.ts";
+import { aggregate, formatQuestion, formatRun, isTurnLimitReached, observeSamsung, profileHeading, profileQuestion, profileTaskId, summarizeQuestion, unionMs, uniqueAskDir, type Span, type TimedEvent } from "../src/profile.ts";
 
 const U = (p: string) => `https://www.samsung.com${p}`;
 const req = (at: number, url: string, status: number | "error", attempt = 0, ms = 100, waitMs = 0): TimedEvent => ({ at, event: { type: "request", url, attempt, status, waitMs, ms } });
@@ -56,6 +56,20 @@ test("summary: duplicates are repeat first attempts, retries and 404s are counte
 test("unionMs merges overlapping intervals", () => {
   assert.equal(unionMs([[0, 10], [5, 15], [20, 30], [21, 22]]), 25);
   assert.equal(unionMs([]), 0);
+});
+
+test("turnLimitReached is explicit: only set when the harness recorded turn_limit, never from a toolUse finish alone", () => {
+  const base = { taskId: "q", totalMs: 100, modelRetries: 0, spans: [turn(0, 50, 10, 4)], samsung: [] as TimedEvent[] };
+  const off = summarizeQuestion(base);
+  assert.equal(off.turnLimitReached, false);
+  assert.doesNotMatch(formatQuestion(off), /turn limit reached/);
+  const on = summarizeQuestion({ ...base, turnLimitReached: true });
+  assert.equal(on.turnLimitReached, true);
+  assert.match(formatQuestion(on), /turn limit reached/);
+  assert.equal(aggregate([off, on]).turnLimitHits, 1);
+  assert.match(formatRun([off, on]), /turn-limit hits 1/);
+  assert.equal(isTurnLimitReached({ submissionStatus: "unanswered (turn_limit)" }), true);
+  assert.equal(isTurnLimitReached({ submissionStatus: "done" }), false);
 });
 
 test("a returned error still has a profile: the heading does not say otherwise, and the task id shows the status", () => {
