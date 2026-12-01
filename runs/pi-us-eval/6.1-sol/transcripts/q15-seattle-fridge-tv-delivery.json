@@ -1,0 +1,32 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openai/gpt-6.1-sol",
+  "startedAt": "2026-12-01T09:28:31.126Z",
+  "latencyMs": 20505,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For **Seattle ZIP 98101**, Samsung currently lists these delivery estimates and optional service fees:\n\n| Product | Earliest home delivery | Delivery fee | Installation / mounting | Haul-away / white-glove |\n|---|---|---|---|---|\n| **18 cu. ft. French Door Refrigerator — RF18A5101S9/AA** | **December 7, 2026**, via scheduled delivery | **Free** | Installation: **$29.99** | Old-appliance haul-away: **$50**. No separate white-glove service listed. |\n| **65-inch Neo QLED QN1EH — QN65QN1EHAFXZA** | **December 14, 2026** | **Free** | Professional TV mounting: **$159** | White-glove TV/home-theater service: **$35**. No TV haul-away service listed. |\n\n**Planning notes**\n- The TV’s “NEXT DAY DELIVERY” option also shows **December 14** for your ZIP—not an earlier arrival.\n- Refrigerator pickup is listed for **December 4 at Best Buy Tukwila**, if you prefer collecting it.\n- These are current estimates, not confirmed appointments. For a condo, confirm elevator reservations, building access requirements, and the scope of installation/white-glove service before booking. The returned listing does not specify those details or whether mounting hardware is included.\n\n**Samsung sources:** [Refrigerator](https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa) · [TV](https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza)  \n**Delivery and service data fetched:** December 1, 2026, at 09:28:41 UTC."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/sessions/q15-seattle-fridge-tv-delivery/2026-12-01T09-28-31-281Z_01a230ef-2f31-77f0-be14-70677a6e2155.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

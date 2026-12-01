@@ -1,0 +1,32 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openai/gpt-6.1-sol",
+  "startedAt": "2026-12-01T09:25:57.975Z",
+  "latencyMs": 18998,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "The **Galaxy S26 Ultra’s main (wide) camera is 200 megapixels**—useful for capturing fine detail in flowers and foliage.\n\nHere’s how its zoom options differ:\n- **True optical zoom:** **3× and 5×**, using its telephoto lenses.\n- **“Optical-quality” zoom:** **2× and 10×**, using sensor processing—not additional optical zoom lenses.\n- **AI-assisted Space Zoom:** Up to **100×**, combining digital zoom with AI detail enhancement. This isn’t true optical zoom, so don’t expect the same natural detail at 100× as at 3× or 5×.\n\nFor garden photos, I’d favor **3× or 5× for distant blooms**, rather than pushing to 100×.\n\nSource: [Samsung US Galaxy S26 Ultra specifications and FAQ](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/) · Fetched December 1, 2026, 09:26 UTC."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_search",
+      "samsung_get_specs",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/sessions/q01-s26-ultra-camera-zoom/2026-12-01T09-25-58-140Z_01a230ec-d8fc-7285-afbb-6d850d032148.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

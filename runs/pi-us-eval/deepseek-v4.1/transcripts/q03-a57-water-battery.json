@@ -1,0 +1,34 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:fireworks/accounts/fireworks/models/deepseek-v4p1-flash-1017",
+  "startedAt": "2026-12-01T09:49:57.623Z",
+  "latencyMs": 10201,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy A57 5G — yes, but with a caveat you'll care about for pier fishing**\n\n**Water resistance: IP68** — dust & water resistant, rated IP68. Samsung's own footnote on the buy page (§):\n> \"Based on lab test conditions for submersion in up to **1.5 meters of freshwater for up to 30 minutes**. **Not recommended for beach or pool use.** Water and dust resistance of the device is not permanent and may diminish over time due to normal wear and tear.\"\n\nSo: rain, splashes, a dropped-in-the-bay moment at shallow depth are covered — but saltwater and sand are explicitly called out as not recommended, and the seal degrades with wear. Rinse-free, salt-crusted, rough use is exactly the case Samsung excludes.\n\n**Battery: 5,000mAh** (typical, Lithium-Ion, non-removable) — rated \"up to 29 hours video playback.\"\n\nOther quick facts: model code SM-A576U, 179g, S Pen not supported.\n\nSources (samsung.com):\n- https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/ — fetchedAt 2026-12-01T09:50:04.997Z\n- https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa — fetchedAt 2026-12-01T09:50:05.116Z"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_device_facts",
+      "samsung_get_footnotes",
+      "samsung_get_specs",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval-fireworks/sessions/q03-a57-water-battery/2026-12-01T09-49-57-781Z_01a23102-d095-77f8-ad31-7c486c825436.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval-fireworks/html/q03-a57-water-battery.html"
+  }
+}
