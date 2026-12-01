@@ -39,7 +39,7 @@ src/api/client.ts      SamsungUsApi: typed fetch client (host allow-list, timeou
 src/api/http-cache.ts  Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
 src/service.ts         SamsungService: merges SSR + ecom-data, normalizes specs/offers/reviews, compare()
-src/views.ts, schemas.ts  agent-facing view types and the matching pi-schema (structuredOutputSchema)
+src/schemas.ts, views.ts  pi-schema for tool output; view types are Static of those schemas
 src/parse.ts, text.ts  pure parsers: JSON-LD FAQ, legal footnotes, Compare JSON, trade-in page, HTML→text
 src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespace "samsung"
 ```
