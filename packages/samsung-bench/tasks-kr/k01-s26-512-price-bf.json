@@ -134,7 +134,14 @@
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-11-25T10:17:39Z",
       "evidence": "variant \"Galaxy S26 512GB (Unlocked)\" badge=\"BLACK FRIDAY\", badgeEnds=\"2026-11-29T23:59:00\" (America/New_York page time)",
-      "evidence_file": "raw-kr/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-kr/lib_galaxy-s26_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-s26",
+        "storage": "512GB",
+        "carrier": "Unlocked",
+        "field": "badgeEnds"
+      }
     }
   ],
   "rubric": [

@@ -91,7 +91,13 @@
         "gap",
         "비싸"
       ],
-      "window": 40
+      "window": 40,
+      "refresh": {
+        "kind": "computed",
+        "op": "subtract",
+        "left": "ultra_price",
+        "right": "plus_price"
+      }
     }
   ],
   "rubric": [

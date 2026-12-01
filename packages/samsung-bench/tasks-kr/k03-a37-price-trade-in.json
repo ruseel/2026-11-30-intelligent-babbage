@@ -105,7 +105,12 @@
         "credit",
         "크레딧"
       ],
-      "window": 50
+      "window": 50,
+      "refresh": {
+        "kind": "library_offers",
+        "family": "galaxy-a37-5g",
+        "field": "maxTradeInCredit"
+      }
     }
   ],
   "rubric": [

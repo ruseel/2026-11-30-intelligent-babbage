@@ -166,7 +166,12 @@
       "note": "The Fold8 Ultra landing says 'Get up to $800 instant trade-in credit or $350 off without trade-in', suggesting alternatives, but the Fold8 (non-Ultra) offer wording was not fetched. Unverified.",
       "source_url": "https://www.samsung.com/us/trade-in/",
       "fetched_at": "2026-11-24T23:56:00Z",
-      "evidence_file": "webfetch_trade-in_excerpt.md"
+      "evidence_file": "webfetch_trade-in_excerpt.md",
+      "refresh": {
+        "kind": "library_offers",
+        "family": "galaxy-z-fold8",
+        "field": "cannotCombine"
+      }
     }
   ],
   "rubric": [

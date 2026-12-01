@@ -35,7 +35,12 @@
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-11-25T10:20:05Z",
       "evidence": "Mint: In stock, Get it by Dec. 1; Pink: In stock, Get it by Dec. 1; Graphite: In stock, Get it by Dec. 1; Cream: In stock, Get it by Dec. 1",
-      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-z-flip8",
+        "field": "inStock"
+      }
     },
     {
       "kind": "regex",
@@ -50,7 +55,12 @@
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-11-25T10:20:05Z",
       "evidence": "Mint: Get it by Dec. 1; Pink: Get it by Dec. 1; Graphite: Get it by Dec. 1; Cream: Get it by Dec. 1",
-      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-kr/lib_galaxy-z-flip8_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-z-flip8",
+        "field": "delivery"
+      }
     }
   ],
   "rubric": [

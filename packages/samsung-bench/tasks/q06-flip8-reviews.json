@@ -12,7 +12,7 @@
     "occupation": "human_resources_worker",
     "city": "Littleton",
     "state": "CO",
-    "persona": "Natividad Vazquez is a detail\u2011driven HR leader who tames their anxiety through yoga, channels their cultural cooking into family gatherings, and meticulously balances ambition with a lingering worry about perfection.",
+    "persona": "Natividad Vazquez is a detail‑driven HR leader who tames their anxiety through yoga, channels their cultural cooking into family gatherings, and meticulously balances ambition with a lingering worry about perfection.",
     "motivation": "44-year-old HR professional in Littleton CO, a perfectionist who manages anxiety with yoga: wants social proof and honest downsides before buying."
   },
   "site": "us",
@@ -64,7 +64,7 @@
         "rating"
       ],
       "window": 40,
-      "description": "About 802 reviews (\u00b115%)",
+      "description": "About 802 reviews (±15%)",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\" (26 SKUs): reviewCount=775",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-11-25T00:09:26Z",
@@ -75,7 +75,7 @@
         "family": "Galaxy Z Flip8",
         "field": "reviewCount"
       },
-      "note": "Rendered page and pi-durable-samsung (initialReviewsData): 802; JSON-LD aggregateRating and __NEXT_DATA__ products[].reviews: 775. \u00b115% covers both."
+      "note": "Rendered page and pi-durable-samsung (initialReviewsData): 802; JSON-LD aggregateRating and __NEXT_DATA__ products[].reviews: 775. ±15% covers both."
     },
     {
       "verified": true,
@@ -95,7 +95,12 @@
       "evidence": "Recommended by 75% of customers.",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-11-24T23:54:00Z",
-      "evidence_file": "webfetch_galaxy-z-flip8_buy_excerpt.md"
+      "evidence_file": "webfetch_galaxy-z-flip8_buy_excerpt.md",
+      "refresh": {
+        "kind": "library_reviews",
+        "family": "galaxy-z-flip8",
+        "field": "recommendPercent"
+      }
     },
     {
       "verified": true,

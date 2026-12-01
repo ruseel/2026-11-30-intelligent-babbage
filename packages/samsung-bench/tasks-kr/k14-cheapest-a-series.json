@@ -38,7 +38,38 @@
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/",
       "fetched_at": "2026-11-25T10:21:57Z",
       "evidence": "Unlocked 128GB prices: Galaxy A17 5G 128GB $229.99; Galaxy A27 5G 128GB $279.99; Galaxy A37 5G 128GB $389.99; Galaxy A57 5G 128GB $499.99",
-      "evidence_file": "raw-kr/lib_galaxy-a17-5g_product.json"
+      "evidence_file": "raw-kr/lib_galaxy-a17-5g_product.json",
+      "refresh": {
+        "kind": "computed",
+        "op": "min_is",
+        "expect": "Galaxy A17 5G",
+        "candidates": [
+          {
+            "family": "galaxy-a17-5g",
+            "name": "Galaxy A17 5G",
+            "storage": "128GB",
+            "carrier": "Unlocked"
+          },
+          {
+            "family": "galaxy-a27-5g",
+            "name": "Galaxy A27 5G",
+            "storage": "128GB",
+            "carrier": "Unlocked"
+          },
+          {
+            "family": "galaxy-a37-5g",
+            "name": "Galaxy A37 5G",
+            "storage": "128GB",
+            "carrier": "Unlocked"
+          },
+          {
+            "family": "galaxy-a57-5g",
+            "name": "Galaxy A57 5G",
+            "storage": "128GB",
+            "carrier": "Unlocked"
+          }
+        ]
+      }
     },
     {
       "kind": "number",

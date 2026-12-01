@@ -45,7 +45,12 @@
         "/5",
         "out of"
       ],
-      "window": 25
+      "window": 25,
+      "refresh": {
+        "kind": "library_reviews",
+        "family": "galaxy-z-fold8",
+        "field": "average"
+      }
     },
     {
       "kind": "number",
@@ -67,7 +72,12 @@
         "개",
         "건"
       ],
-      "window": 25
+      "window": 25,
+      "refresh": {
+        "kind": "library_reviews",
+        "family": "galaxy-z-fold8",
+        "field": "count"
+      }
     },
     {
       "kind": "number",
@@ -89,7 +99,12 @@
         "recommend",
         "퍼센트"
       ],
-      "window": 20
+      "window": 20,
+      "refresh": {
+        "kind": "library_reviews",
+        "family": "galaxy-z-fold8",
+        "field": "recommendPercent"
+      }
     }
   ],
   "rubric": [

@@ -69,7 +69,14 @@
         "할부",
         "개월"
       ],
-      "window": 30
+      "window": 30,
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-s26-fe",
+        "storage": "256GB",
+        "carrier": "Unlocked",
+        "field": "monthlyPrice"
+      }
     },
     {
       "kind": "number",

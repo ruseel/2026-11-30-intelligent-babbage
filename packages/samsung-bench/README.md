@@ -213,11 +213,15 @@ near "trade"), `set` (all / `min` of `values`, with `aliases`), `enum` (value, o
 1. **Deterministic checks** on the first `BENCH_MAX_ANSWER_CHARS` (6000) chars of the answer, so dumping pages cannot buy facts.
    Text is normalized (curly quotes, dashes, NBSP, markdown bold); numbers are parsed from `$1,049.99`, `6.9”`, `5,000`, and digits
    glued to letters (`S26`, `A57`) are ignored. Deterministic score = weighted share of verified, non-stale facts that pass.
-2. **Staleness.** A volatile fact whose `fetched_at` is older than `GT_MAX_AGE_DAYS` (default 3) is `skipped_stale`, not failed:
+2. **Staleness.** A volatile fact whose `collectedAt` (falling back to `fetched_at`) is older than `GT_MAX_AGE_DAYS` (default 3) is `skipped_stale`, not failed:
    the benchmark never punishes an agent for being more current than the ground truth. `--strict-stale` grades them anyway.
+   The LLM judge labels those facts STALE and must not use them to penalize (a live price that differs from an expired
+   collected price is not a contradiction). After the judge returns, criteria that would punish only expired facts
+   (typically `grounded`, and any criterion that quotes a stale value) are dropped from the official judge score and
+   listed as `staleExcluded`. Those items are flagged separately and excluded from scoring.
 3. **Citation.** Tasks with `require_source_url` need a samsung.com URL in the answer or `citations` (else −0.1 and fail).
 4. **LLM judge** (optional) scores each rubric criterion 0/1/2 with the question, persona, verified facts (authoritative as of their
-   fetch time), unverified facts (hints, not to penalize), notes and the answer. Every task has `grounded` (weight 2, no invented
+   collection time), stale facts (historical only, not to penalize), unverified facts (hints, not to penalize), notes and the answer. Every task has `grounded` (weight 2, no invented
    values) and `persona_fit`; volatile tasks add `freshness` (dates/caveats/URL); plus task-specific criteria such as
    "explains optical vs AI zoom", "doesn't overpromise delivery", "doesn't claim the two discounts stack".
    Env: `JUDGE_API_KEY` (or `OPENAI_API_KEY`), `JUDGE_BASE_URL` (default `https://api.openai.com/v1`, any OpenAI-compatible
@@ -234,17 +238,24 @@ against a fake OpenAI server, runner timeout/error handling, the CLI adapter, an
 ## Refreshing the ground truth
 
 ```sh
-node --experimental-strip-types scripts/refresh-ground-truth.ts           # dry run: per-fact same / CHANGED / EVIDENCE MISSING
-node --experimental-strip-types scripts/refresh-ground-truth.ts --write   # update values, fetched_at, evidence, raw files
+npm run refresh -- --suite kr                 # dry run: per-fact same / CHANGED / EVIDENCE MISSING
+npm run refresh -- --write --suite kr         # update values, collectedAt, fetched_at, evidence, raw files
+npm run refresh -- --write --suite all --pace-ms 1500
 npm run validate && npm test
 ```
 
-Facts with a `refresh` binding are re-derived: `next_data` bindings read the buy page's `__NEXT_DATA__` product list
-(per SKU `currentPrice`, `msrpPrice`, `stockFlag`, `deliveryDate`, `attributes.Color/Storage/Carrier`, `reviews`);
-`page_text` bindings require the evidence string to still be on the page, else the fact is set `verified: false`.
-A fetch/parse failure leaves the fact unchanged and is reported; values are never guessed. Regex facts that embed a value
-(the "Nov 27" delivery date, the "11/26" promo end) and the 5 facts without bindings are reported for a manual edit.
-After Black Friday (promo window 11/16–11/26/26, badge until 11/29/26) expect q02, q05, q08 and q10 to change.
+Facts with a `refresh` binding are re-derived:
+
+- `next_data`: the buy page's `__NEXT_DATA__` product list (per SKU `currentPrice`, `msrpPrice`, `stockFlag`, `deliveryDate`, attributes, reviews)
+- `library_product` / `library_offers` / `library_reviews`: `SamsungService.getProduct`, `getOffers`, and `getReviews` (live prices, stock, delivery, badges, monthly, trade-in, review figures)
+- `computed subtract`: a price gap from two number facts on the same task, after those facts are refreshed
+- `computed min_is`: live library prices; the claim holds only when `expect` is uniquely cheapest
+- `page_text`: the evidence string must still be on the page, else the fact is set `verified: false`
+
+A fetch/parse failure leaves the fact unchanged and is reported; values are never guessed. When a date-bearing regex
+(delivery, promo end) no longer holds, the script rewrites the pattern and description from the observed date; if the
+claim simply died (no badge), the fact is left unverified rather than inventing a new passing pattern. `praise_themes`
+is still manual. After a `--write`, successfully collected facts carry `collectedAt`.
 
 Network: samsung.com is behind Akamai. From this box it tarpitted all `*.samsung.com` traffic for minutes after bursts
 (also seen by the pi-durable-samsung author); the refresh makes ~8 requests with retries. Use `--concurrency 1` for live
