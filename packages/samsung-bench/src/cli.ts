@@ -1,6 +1,6 @@
 /**
  * samsung-bench CLI.
- *   node --experimental-strip-types src/cli.ts <run|grade|report|compare|all> [options]
+ *   node --experimental-strip-types src/cli.ts <run|grade|report|compare|all|eval> [options]
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
  *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
@@ -19,7 +19,10 @@
  *   --max-age-days <n>    volatile facts older than this are skipped (default 3, env GT_MAX_AGE_DAYS)
  *   --strict-stale        grade volatile facts even when stale
  *   --now <iso>           grading clock (tests / replays)
- * compare --a <runId> --b <runId>: paired bootstrap of the score / pass-rate difference over tasks (95% interval).
+ * compare --a <runId> --b <runId>: scores plus time, samsung.com requests, duplicates, 404s, failed tools, turn-limit hits,
+ *   and which tasks flipped pass/fail. Warns when commit, model, or cache settings differ.
+ * eval: one-command baseline. Defaults to --suite all --adapter pi-durable (Fireworks DeepSeek V4.1 Flash unless PI_* is set).
+ *   Writes runs/<id>/eval.json (commit SHA, provider, model, cache, per-task and overall metrics) and prints the report.
  * profile [--run-id <id>]: print a run's per-question time profile and aggregate. profile --a <runId> --b <runId>: before/after.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -28,9 +31,12 @@ import { fileURLToPath } from "node:url";
 import { createAdapter } from "./adapters/index.ts";
 import { CACHE_SCOPES } from "./adapters/samsung-scope.ts";
 import { gradeRun } from "./gradeRun.ts";
-import { judgeConfigFromEnv } from "./judge.ts";
-import { readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
+import { typeCoverage, formatCoverage } from "./coverage.ts";
+import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, type EvalReport } from "./evalReport.ts";
+import { judgeConfigFromEnv, type JudgeConfig } from "./judge.ts";
+import { gitSha, httpCacheConfig, readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
 import { formatCompare, formatRun, profileFile, profileHeading, profileTaskId, type ProfileFile, type QuestionProfile } from "./profile.ts";
+import { FIREWORKS_BASE_URL, FIREWORKS_MODEL, maxTurnsFromEnv, resolveModelSettings } from "./provider.ts";
 import { summarize, writeReports, type RunSummary } from "./report.ts";
 import { prepareRunDir, runTasks } from "./runner.ts";
 import { pairedBootstrap } from "./stats.ts";
@@ -46,9 +52,10 @@ const flag = (k: string) => argv.includes(k);
 const opt = (k: string, d?: string) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const num = (k: string, d: number) => { const v = Number(opt(k, String(d))); if (!Number.isFinite(v)) throw new Error(`${k} needs a number`); return v; };
 
-const adapterSpec = opt("--adapter", process.env.BENCH_ADAPTER ?? "mock:oracle")!;
+const isEval = cmd === "eval";
+const adapterSpec = opt("--adapter", process.env.BENCH_ADAPTER ?? (isEval ? "pi-durable" : "mock:oracle"))!;
 const runId = opt("--run-id") ?? `${adapterSpec.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 40)}-${new Date().toISOString().replace(/[:.]/g, "").slice(0, 15)}`;
-const suite = opt("--suite", process.env.BENCH_SUITE ?? "us")!;
+const suite = opt("--suite", process.env.BENCH_SUITE ?? (isEval ? "all" : "us"))!;
 
 async function doRun() {
   const tasks = loadSuite(ROOT, suite, opt("--tasks")?.split(","));
@@ -61,14 +68,21 @@ async function doRun() {
   if (cacheScope === "run" && concurrency > 1) console.warn("  note: --cache-scope run with concurrency > 1: which task hits the warm cache depends on timing, so tasks are not independent");
   const timeoutMs = num("--timeout-ms", 180000);
   const config: NonNullable<RunMeta["config"]> = {
-    concurrency, timeoutMs, cacheScope, maxTurns: num("--max-turns", Number(process.env.PI_MAX_TURNS ?? 12)),
+    concurrency, timeoutMs, cacheScope, maxTurns: num("--max-turns", maxTurnsFromEnv()),
     samsung: { ratePerSec: num("--samsung-rps", 4), burst: num("--samsung-burst", 12), maxConcurrent: num("--samsung-concurrency", 4), retries: num("--samsung-retries", 2) },
+    httpCache: httpCacheConfig(),
     env: recordableEnv(),
   };
-  console.log(`run ${runId}: ${tasks.length} tasks x ${repeats} repeat(s) (suite ${suite}) via ${adapterSpec}; concurrency ${concurrency}, cache ${cacheScope}, maxTurns ${config.maxTurns}`);
+  const settings = resolveModelSettings();
+  const sha = gitSha(ROOT);
+  console.log(`run ${runId}: ${tasks.length} tasks x ${repeats} repeat(s) (suite ${suite}) via ${adapterSpec}; concurrency ${concurrency}, cache ${cacheScope}, maxTurns ${config.maxTurns}${sha ? `, sha ${sha.slice(0, 7)}` : ""}${adapterSpec.includes("pi-durable") ? `, model ${settings.provider}/${settings.modelId}` : ""}`);
   prepareRunDir(RUNS, runId, flag("--overwrite")); // refuse a reused id before anything is created or called
   const adapter = await createAdapter(adapterSpec, TASKS, { cacheScope, maxTurns: config.maxTurns, samsung: config.samsung, profile: !flag("--no-profile") });
-  const meta: RunMeta = { runId, adapter: adapter.name, suite, tasks: tasks.map((t) => t.id), repeats, createdAt: new Date().toISOString(), status: "running", config };
+  const meta: RunMeta = {
+    runId, adapter: adapter.name, suite, tasks: tasks.map((t) => t.id), repeats, createdAt: new Date().toISOString(), status: "running", config,
+    ...(sha ? { gitSha: sha } : {}),
+    ...(adapterSpec.includes("pi-durable") || adapter.name.startsWith("pi-durable") ? { provider: settings.provider, model: settings.modelId } : {}),
+  };
   writeMeta(RUNS, meta); // written first: a run that dies still leaves its plan behind, so grading cannot lose tasks
   const t0 = Date.now();
   try {
@@ -85,8 +99,15 @@ async function doRun() {
   }
 }
 
-async function doGrade(id: string) {
+/** Use a configured judge key, or Fireworks (same default model) when only FIREWORKS_API_KEY is set. Never logs the key. */
+function judgeConfigForRun(): JudgeConfig {
   const jc = judgeConfigFromEnv();
+  if (jc.apiKey || !process.env.FIREWORKS_API_KEY) return jc;
+  return { ...jc, apiKey: process.env.FIREWORKS_API_KEY, baseUrl: process.env.JUDGE_BASE_URL ?? FIREWORKS_BASE_URL, model: process.env.JUDGE_MODEL ?? FIREWORKS_MODEL };
+}
+
+async function doGrade(id: string) {
+  const jc = judgeConfigForRun();
   const useJudge = !flag("--no-judge") && !!jc.apiKey;
   const { results, meta } = await gradeRun(RUNS, id, loadSuite(ROOT, "all"), {
     judge: useJudge ? jc : null,
@@ -122,20 +143,46 @@ const describe = (s: RunSummary) => {
   return `passed/repeat ${p ? `${p.mean.toFixed(2)} ± ${p.sd.toFixed(2)} (95% ${p.low.toFixed(1)}–${p.high.toFixed(1)})` : "n/a"}, score ${m ? `${(m.mean * 100).toFixed(1)}% ± ${(m.sd * 100).toFixed(1)} (95% ${(m.low * 100).toFixed(1)}–${(m.high * 100).toFixed(1)})` : "n/a"}, flaky tasks ${st.stable.flaky}`;
 };
 
+function loadEval(id: string): EvalReport {
+  const ev = join(RUNS, id, "eval.json");
+  if (existsSync(ev)) return JSON.parse(readFileSync(ev, "utf8")) as EvalReport;
+  const f = join(RUNS, id, "grades.json");
+  if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
+  return buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, meta: readMeta(RUNS, id), tasks: loadSuite(ROOT, "all") });
+}
+
 function doCompare() {
-  const load = (k: string) => {
-    const id = opt(k); if (!id) throw new Error(`compare needs ${k} <runId>`);
-    const f = join(RUNS, id, "grades.json"); if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
-    return { id, s: JSON.parse(readFileSync(f, "utf8")) as RunSummary, meta: readMeta(RUNS, id) };
-  };
-  const a = load("--a"), b = load("--b");
-  const score = pairedBootstrap(a.s.results, b.s.results, (r) => r.score), pass = pairedBootstrap(a.s.results, b.s.results, (r) => (r.pass ? 1 : 0));
-  const like = (x: string, y: string, name: string) => (x === y ? "" : `  WARNING: ${name} differs (${x} vs ${y}): not like-for-like`);
-  console.log(`A ${a.id}  vs  B ${b.id}`);
-  for (const w of [like(String(a.meta?.config?.cacheScope), String(b.meta?.config?.cacheScope), "cache scope"), like(String(a.meta?.repeats ?? 1), String(b.meta?.repeats ?? 1), "repeats")]) if (w) console.log(w);
+  const aId = opt("--a"), bId = opt("--b");
+  if (!aId || !bId) throw new Error("compare needs --a <runId> and --b <runId>");
+  const a = loadEval(aId), b = loadEval(bId);
+  console.log(formatEvalCompare(compareEvals(a, b)));
+  const grades = (id: string) => JSON.parse(readFileSync(join(RUNS, id, "grades.json"), "utf8")) as RunSummary;
+  const ga = grades(aId), gb = grades(bId);
+  const score = pairedBootstrap(ga.results, gb.results, (r) => r.score);
+  const pass = pairedBootstrap(ga.results, gb.results, (r) => (r.pass ? 1 : 0));
   const f = (d: typeof score, scale: number, unit: string) => (d ? `${(d.diff * scale).toFixed(1)}${unit} (95% ${(d.low * scale).toFixed(1)} to ${(d.high * scale).toFixed(1)}${unit}, ${d.tasks} tasks) ${d.significant ? "-> differs" : "-> not distinguishable from noise"}` : "n/a (fewer than 2 shared tasks)");
-  console.log(`  mean score A-B: ${f(score, 100, " pts")}`);
-  console.log(`  pass rate  A-B: ${f(pass, 100, " pts")}`);
+  console.log(`  bootstrap mean score A-B: ${f(score, 100, " pts")}`);
+  console.log(`  bootstrap pass rate  A-B: ${f(pass, 100, " pts")}`);
+}
+
+function writeEval(id: string): EvalReport {
+  const f = join(RUNS, id, "grades.json");
+  if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
+  const report = buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, meta: readMeta(RUNS, id), tasks: loadSuite(ROOT, "all") });
+  mkdirSync(join(RUNS, id), { recursive: true });
+  writeFileSync(join(RUNS, id, "eval.json"), JSON.stringify(report, null, 2));
+  return report;
+}
+
+async function doEval() {
+  await doRun();
+  await doGrade(runId);
+  writeReports(RUNS, RESULTS, loadSuite(ROOT, "all"));
+  const report = writeEval(runId);
+  console.log(`
+${formatEval(report)}
+`);
+  console.log(`wrote ${join(RUNS, runId, "eval.json")} and ${join(RESULTS, "report.md")}`);
 }
 
 function doProfile() {
@@ -156,10 +203,17 @@ function doProfile() {
 async function main() {
   if (cmd === "run") await doRun();
   else if (cmd === "grade") await doGrade(opt("--run-id") ?? latestRun());
-  else if (cmd === "report") { writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); console.log(`wrote ${join(RESULTS, "report.md")}`); }
+  else if (cmd === "report") {
+    writeReports(RUNS, RESULTS, loadSuite(ROOT, "all"));
+    console.log(formatCoverage(typeCoverage(loadSuite(ROOT, "all"))));
+    console.log(`wrote ${join(RESULTS, "report.md")}`);
+  }
   else if (cmd === "compare") doCompare();
   else if (cmd === "profile") doProfile();
-  else if (cmd === "all") { await doRun(); await doGrade(runId); writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); console.log(`wrote ${join(RESULTS, "report.md")}`); }
+  else if (cmd === "eval") await doEval();
+  else if (cmd === "all") { await doRun(); await doGrade(runId); writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); if (existsSync(join(RUNS, runId, "grades.json"))) console.log(`
+${formatEval(writeEval(runId))}
+`); console.log(`wrote ${join(RESULTS, "report.md")}`); }
   else { console.error(`unknown command ${cmd}`); process.exit(2); }
 }
 

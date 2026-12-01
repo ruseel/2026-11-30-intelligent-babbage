@@ -43,16 +43,26 @@ cd packages/samsung-bench
 npm run validate && npm test     # task sanity + unit tests (offline)
 npm run bench:mock               # oracle + naive mocks end to end (offline)
 node --experimental-strip-types src/cli.ts all --adapter pi-retrieval --concurrency 1   # library, no LLM (network)
-PI_PROVIDER=openai PI_MODEL_ID=<model> OPENAI_API_KEY=... \
-  node --experimental-strip-types src/cli.ts all --adapter pi-durable --concurrency 1   # the real agent
+# the real agent (default model: Fireworks DeepSeek V4.1 Flash). Or from the repo root: npm run eval -- --suite kr
+FIREWORKS_API_KEY=... node --experimental-strip-types src/cli.ts eval --suite all --concurrency 4
 cat results/report.md
+# compare two graded runs (scores, time, samsung.com requests, 404s, turn-limit hits, flipped tasks)
+npm run eval:compare -- --a <runId> --b <runId>
 ```
 
-CLI: `src/cli.ts <run|grade|report|compare|all> [--adapter X] [--run-id ID] [--tasks q01,q05] [--repeats N] [--timeout-ms 180000]
+The default model is Fireworks `accounts/fireworks/models/deepseek-v4p1-flash-1017` at `https://api.fireworks.ai/inference/v1`
+(key: `FIREWORKS_API_KEY`). `PI_PROVIDER=upstage PI_MODEL_ID=<id>` still uses Upstage. Other OpenAI-compatible endpoints work
+with `PI_PROVIDER`, `PI_MODEL_ID`, and `PI_BASE_URL`. `ask` honors `PI_MAX_TURNS` (default 12), same as the bench `--max-turns`.
+
+CLI: `src/cli.ts <run|grade|report|compare|all|eval> [--adapter X] [--run-id ID] [--tasks q01,q05] [--repeats N] [--timeout-ms 180000]
 [--concurrency 4] [--cache-scope task|repeat|run] [--max-turns 12] [--samsung-rps 4 --samsung-burst 12 --samsung-concurrency 4
---samsung-retries 2] [--overwrite] [--no-judge] [--max-age-days 3] [--strict-stale] [--now ISO]`. `grade` can re-grade old transcripts
-(e.g. after changing the judge), `report` rebuilds the leaderboard from every `runs/*/grades.json`, `compare --a RUN --b RUN` gives
-the paired-bootstrap difference between two graded runs.
+--samsung-retries 2] [--overwrite] [--no-judge] [--max-age-days 3] [--strict-stale] [--now ISO]`. `eval` is the one-command
+baseline: it defaults to `--suite all --adapter pi-durable`, runs, grades (the judge uses Fireworks when no `JUDGE_API_KEY` /
+`OPENAI_API_KEY` is set), and writes `runs/<id>/eval.json` with commit SHA, provider, model, cache settings, per-task and
+overall accuracy, time, samsung.com requests, duplicates, 404s, failed tool calls, and turn-limit hits. `grade` can re-grade
+old transcripts (e.g. after changing the judge), `report` rebuilds the leaderboard from every `runs/*/grades.json` and lists
+task-type coverage (including empty types; no tasks are added). `compare --a RUN --b RUN` shows what improved or regressed
+and the paired-bootstrap difference on score and pass rate.
 
 ### Running it fast and comparably
 
@@ -96,6 +106,7 @@ A profile has:
 
 - the total time, split into model turns, samsung.com time (any request queued or in flight), and the rest (sandbox, harness, parsing);
 - each model turn's time, its time to first chunk, and its tokens, plus model-API retries;
+- whether the harness ended the question at the turn limit (`turn_limit`), recorded explicitly rather than inferred from a `toolUse` finish;
 - tool calls per tool, and how many failed or were aborted;
 - samsung.com requests, duplicates (a first attempt at a URL the question already requested), 404s, other errors, retries and their
   backoff, limiter wait, and cache hits and misses per layer (page, doc, sitemap), with the duplicated and 404 paths and the slowest requests.

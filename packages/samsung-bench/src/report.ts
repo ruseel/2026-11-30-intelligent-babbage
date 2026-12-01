@@ -1,6 +1,7 @@
 /** Aggregates graded runs into results/results.json and results/report.md (leaderboard + per-task detail). */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { formatCoverage, typeCoverage } from "./coverage.ts";
 import { repeatStats, type RepeatStats } from "./stats.ts";
 import type { Task, TaskResult } from "./types.ts";
 
@@ -96,6 +97,7 @@ export function writeReports(runsDir: string, resultsDir: string, tasks: Task[])
       L.push(`| ${r.runId} | ${st.repeats} | ${pp ? `${pp.mean.toFixed(2)} ± ${pp.sd.toFixed(2)}` : "-"} | ${pp ? `${pp.low.toFixed(1)}–${pp.high.toFixed(1)}` : "-"} | ${sp ? `${pct(sp.mean)} ± ${(sp.sd * 100).toFixed(1)}` : "-"} | ${sp ? `${pct(sp.low)}–${pct(sp.high)}` : "-"} | ${st.pooled.passed}/${st.pooled.runs} (${pct(st.pooled.rate)}; ${pct(st.pooled.low)}–${pct(st.pooled.high)}) | ${st.stable.alwaysPass} / ${st.stable.alwaysFail} / ${st.stable.flaky} |`);
     }
   }
+  L.push("", "## Task type coverage", "", "Existing tasks mapped onto eval types. Empty types have no tasks yet; this report does not add any.", "", "```", formatCoverage(typeCoverage(tasks)), "```", "");
   L.push("", "## Per-task scores", "", `| task | category | ${runs.map((r) => r.runId).join(" | ")} |`, `|---|---|${runs.map(() => "---").join("|")}|`);
   for (const t of tasks) {
     const cells = runs.map((r) => {
@@ -118,10 +120,15 @@ export function writeReports(runsDir: string, resultsDir: string, tasks: Task[])
     const D: string[] = [`# Run ${r.runId}`, "", `Adapter \`${r.adapter}\`, judge ${r.judge}, graded ${r.gradedAt}. Pass ${r.passed}/${r.tasks}, mean score ${pct(r.meanScore)}, deterministic ${pct(r.meanDeterministic)}, judge ${pct(r.meanJudge)}.`, ""];
     D.push("| category | tasks | passed | mean score |", "|---|---|---|---|");
     for (const [c, v] of Object.entries(r.byCategory)) D.push(`| ${c} | ${v.tasks} | ${v.passed} | ${pct(v.meanScore)} |`);
+    const prof = r.results.map((x) => x.profile).filter((x): x is NonNullable<typeof x> => !!x);
+    if (prof.length) {
+      const sum = (f: (p: (typeof prof)[number]) => number) => prof.reduce((a, p) => a + f(p), 0);
+      D.push("", `Profile (${prof.length} of ${r.results.length} tasks): time ${(sum((p) => p.totalMs) / 1000).toFixed(1)} s, samsung.com ${sum((p) => p.samsungRequests)} requests, ${sum((p) => p.duplicates)} duplicates, ${sum((p) => p.notFound)} x 404, ${sum((p) => p.failedToolCalls)} failed tool calls, ${prof.filter((p) => p.turnLimitReached).length} turn-limit hits.`, "");
+    }
     for (const x of r.results) {
       const t = taskById.get(x.taskId);
       D.push("", `## ${x.pass ? "✅" : "❌"} ${x.taskId}${x.repeat ? ` r${x.repeat}` : ""} (${(x.score * 100).toFixed(1)})`, "", t ? `> ${t.question}` : "", "");
-      D.push(`status ${x.status}, ${x.latencyMs} ms; citation ${x.citation.ok ? "ok" : "MISSING"}${x.citation.found.length ? ` (${x.citation.found.slice(0, 3).join(", ")})` : ""}`, "");
+      D.push(`status ${x.status}, ${x.latencyMs} ms; citation ${x.citation.ok ? "ok" : "MISSING"}${x.citation.found.length ? ` (${x.citation.found.slice(0, 3).join(", ")})` : ""}${x.profile ? `; samsung.com ${x.profile.samsungRequests} req, ${x.profile.duplicates} dup, ${x.profile.notFound} x 404, ${x.profile.failedToolCalls} failed tools${x.profile.turnLimitReached ? ", turn limit reached" : ""}` : ""}`, "");
       D.push("| fact | kind | result | detail |", "|---|---|---|---|");
       for (const f of x.deterministic.facts) D.push(`| ${f.critical ? "**" + f.id + "**" : f.id} | ${f.kind} | ${f.status} | ${f.detail.replace(/\|/g, "\\|").slice(0, 140)} |`);
       if (x.judge.status === "ok") {

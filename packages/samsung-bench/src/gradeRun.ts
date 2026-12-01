@@ -1,6 +1,7 @@
 /** Grades every transcript of one run directory. Never drops a task: a missing transcript or task file becomes a failed result. */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { profileMetricsOf } from "./evalReport.ts";
 import { gradeTranscript, type GradeOptions } from "./grader.ts";
 import { readMeta, type RunMeta } from "./meta.ts";
 import { transcriptFile } from "./runner.ts";
@@ -65,7 +66,9 @@ export async function gradeRun(runsDir: string, runId: string, tasks: Task[], op
       r = { taskId: w.taskId, category: "unknown" as TaskResult["category"], status: tr.status, latencyMs: tr.latencyMs, deterministic: { score: null, passed: 0, graded: 0, facts: [] }, citation: { required: false, found: [], ok: true }, judge: { status: "skipped", comment: "task file missing" }, score: 0, pass: false, failReasons: ["task file missing: cannot grade"] };
     } else r = await gradeTranscript(task, tr, opts);
     if ((meta.repeats ?? 1) > 1 || w.repeat > 1) r.repeat = w.repeat;
-    log(`  ${r.pass ? "PASS" : "FAIL"} ${r.taskId}${r.repeat ? ` r${r.repeat}` : ""} score=${r.score.toFixed(2)} det=${r.deterministic.score?.toFixed(2) ?? "n/a"} (${r.deterministic.passed}/${r.deterministic.graded}) judge=${r.judge.status === "ok" ? r.judge.score!.toFixed(2) : r.judge.status}${r.status !== "ok" ? ` [${r.status}]` : ""}`);
+    const profile = profileMetricsOf(tr);
+    if (profile) r.profile = profile;
+    log(`  ${r.pass ? "PASS" : "FAIL"} ${r.taskId}${r.repeat ? ` r${r.repeat}` : ""} score=${r.score.toFixed(2)} det=${r.deterministic.score?.toFixed(2) ?? "n/a"} (${r.deterministic.passed}/${r.deterministic.graded}) judge=${r.judge.status === "ok" ? r.judge.score!.toFixed(2) : r.judge.status}${r.status !== "ok" ? ` [${r.status}]` : ""}${profile?.turnLimitReached ? " [turn_limit]" : ""}`);
     results.push(r);
   }
   return { results, meta, ignored };
