@@ -1,0 +1,47 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/qwen/qwen3.8-flash",
+  "startedAt": "2026-12-01T10:31:09.177Z",
+  "latencyMs": 70781,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "I'll pull the live trade-in program terms, the Fold8's current offers, and pricing in one pass.\n\n## Galaxy Z Fold8 — trade‑in, deals, and the charge‑back rules\n\nSources (live, 2026‑12‑01): buy page https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/ · program https://www.samsung.com/us/trade-in/ · fetchedAt 2026‑12‑01T10:31:22–10:31:29Z\n\n**1) Max instant trade‑in credit: $800**\n- Fold8 promo text on the trade‑in page: *\"Light on weight, heavy on features. Get up to **$800 instant trade-in credit** or up to $450 without trade-in.\"* Promo window listed as **11/27/26 – 12/1/26** (fetchedAt 2026‑12‑01).\n- Product offers agree: **\"Up to $800 instant trade‑in credit for the best eligible, non‑cracked device\"** — valid through **2026‑12‑31**. `maxTradeInCredit: 800`.\n- It's *up to* — the actual amount depends on your old device model/condition. Eligible trade‑in brands include Samsung, Apple, Google, Motorola, OnePlus, LG, Sony, HTC, Nokia, Microsoft, Razer and others. Limit **1 trade‑in per qualifying purchase**.\n\n**2) Is there a Black Friday discount?**\nNo offer in the live data is labelled \"Black Friday.\" What's actually running is a **Cyber Week / holiday promo** — buy‑page variants carry the badge `CYBER WEEK` (badge ends 2026‑12‑06), and the trade‑in page's 11/27–12/1 window is that same event.\n- Public instant cut: **$400 off when you do *not* trade in** — headline: *\"$400 instant discount when you do NOT trade in a device\"*. **Ends 2026‑12‑01 (today, endsInDays 0).**\n- Current prices on the page: 256GB **$1,499.99** (list $1,899.99) · 512GB **$1,649.99** (list $2,099.99) · 1TB **$2,049.99** (list $2,499.99). In stock across AT&T/Verizon/T‑Mobile/Unlocked, except 1TB `SM-F971ULVFXAA` shown as **Out of Stock** (`selectable: false`; the 1TB `SM-F971UZKFXAA` is in stock).\n- ⚠️ The $400 no‑trade‑in discount and the \"Galaxy Z Fold8 TI\" (trade‑in) offer **cannot be combined — choose one**. So the $800 trade‑in path is the bigger of the two; don't add them.\n- The **\"up to $450 without trade‑in\"** on the trade‑in page appears in the data as a *conditional* offer needing a special campaign link/code (AppReserve, AppCartAbandoner, etc.) — not a public price. Same for a conditional $200 instant discount.\n- Add‑on bundles (ends 2026‑12‑01 unless noted): Watch Ultra2 bundle of 2 items $658 vs $789.98, Watch8 bundle $258.50 vs $384.98, Buds4 Pro $175 vs $249.99, Buds4 $126 vs $179.99, Wireless Charger $28 vs $39.99 (12/28), 30% off SmartTag3 & cases (12/07), 50% off select accessory bundles (12/07). Plus app perks: 6 months Google AI Pro, Adobe Lightroom 2 months free, LumaFusion 66% off, Amazon Music Unlimited 3 months.\n- (Separate model, don't mix prices: **Galaxy Z Fold8 Ultra** has its own page; its promo also reads up to $800 instant trade‑in / up to $450 without.)\n\n**3) If you forget to send your old phone in**\nFrom the program's key terms: *\"if you do not send in your trade-in device within **15 days** of receipt of your Qualifying Purchase, you will be **charged back for the trade-in credit applied to your purchase**.\"* So:\n- **15 days from delivery of the Fold8** to ship the old device (prepaid FedEx label emailed; reprint it from **My Orders** if lost; you may use USPS/UPS at your own cost).\n- Miss the window → the full credit amount is charged to your original payment method. FAQ: *\"Approximately 15 days after you receive your new device, we'll charge you for the full retail price using the same payment method as your initial order.\"*\n- Sent on time but **not eligible** → charged back the credit **minus $25** (`rejectedDeviceDeduction: 25`). A declined device can be sent back free if you request it within **7 days**, and you still pay back the credit — plus you must factory reset, remove SIM/SD, and one device per label.\n- The Trade‑In program **cannot be combined** with other Samsung/carrier/retailer promos unless the terms say so. (If you use a **carrier** bill‑credit trade‑in instead of Samsung's, there's no chargeback — you just lose the bill credit.)\n\n**Bottom line:** best publicly available deal right now is the **up‑to‑$800 instant trade‑in credit** (through 12/31) instead of today's expiring **$400 no‑trade‑in cut** — and the credit converts to a full charge‑back if the old phone isn't in the mail within 15 days of receiving the Fold8."
+  },
+  "meta": {
+    "toolCalls": [
+      "code",
+      "codemode",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_trade_in",
+      "codemode",
+      "samsung_get_offers",
+      "samsung_get_faq",
+      "samsung_get_footnotes",
+      "codemode",
+      "samsung_get_offers",
+      "codemode",
+      "samsung_get_offers",
+      "samsung_get_trade_in",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_offers",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_offers"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-flash/sessions/q10-fold8-trade-in/2026-12-01T10-31-09-335Z_01a23128-8716-7393-b4ec-02f79ec16734.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-flash/html/q10-fold8-trade-in.html"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/google/gemini-3.8-flash",
+  "startedAt": "2026-12-01T10:02:45.989Z",
+  "latencyMs": 26330,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "### Water Resistance\n* **Rating:** **IP68** dust and water resistance.\n* **Lab Testing Standard:** Submersion in up to **1.5 meters of freshwater for up to 30 minutes**.\n* **Pier Fishing Caution:** Samsung's official footnote explicitly states:\n  > *\"Not recommended for beach or pool use. Water and dust resistance of the device is not permanent and may diminish over time due to normal wear and tear.\"*\n  Because IP68 lab tests only certify **freshwater**, saltwater and brackish water around Newport News piers can corrode seals, charging ports, and internal components. If you take it pier fishing, using a dedicated waterproof floating pouch is strongly advised.\n\n---\n\n### Battery Specifications\n* **Capacity:** **5,000 mAh** (typical, non-removable Lithium-Ion).\n* **Battery Life:** Up to **29 hours** of video playback.\n* **Charging:** Supports Super Fast Charging 2.0 (up to 60% charge in 30 minutes).\n\n*(For handling drops and rough conditions, it features an **aluminum frame** with **Corning® Gorilla® Glass Victus®+** on both the front and back.)*\n\n---\n\n* **Product URL:** [samsung.com/us/smartphones/galaxy-a57-5g/buy/](https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/)\n* **Fetched At:** `2026-12-01T10:03:03.486Z`"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_device_facts",
+      "samsung_get_specs",
+      "samsung_get_footnotes",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-3.8-flash/sessions/q03-a57-water-battery/2026-12-01T10-02-46-152Z_01a2310e-8a08-7433-beb2-a8cd1275f17f.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-3.8-flash/html/q03-a57-water-battery.html"
+  }
+}

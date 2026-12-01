@@ -49,4 +49,14 @@ export default function samsungExtension(pi: any) {
   pi.on("before_agent_start", (event: any) => ({
     systemPrompt: `${event.systemPrompt ?? ""}\n\nYou answer shopping questions about Samsung products on samsung.com/us. Use codemode and tools.samsung_* to look up live facts; never guess prices or specs. Cite samsung.com URLs and fetchedAt.\n\n${SAMSUNG_CODEMODE_TIPS}`,
   }));
+
+  // Cap huge default max_tokens (e.g. 943K on Gemini 4 Hydrogen) so OpenRouter credit pre-auth does not 402.
+  pi.on("before_provider_request", (event: any) => {
+    const p = event.payload;
+    if (p && typeof p === "object") {
+      if (typeof p.max_tokens === "number" && p.max_tokens > 16384) return { ...p, max_tokens: 16384 };
+      if (typeof p.max_completion_tokens === "number" && p.max_completion_tokens > 16384) return { ...p, max_completion_tokens: 16384 };
+    }
+    return undefined;
+  });
 }

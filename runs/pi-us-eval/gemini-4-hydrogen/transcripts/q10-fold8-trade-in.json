@@ -1,0 +1,35 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/google/gemini-4-hydrogen",
+  "startedAt": "2026-12-01T10:14:15.680Z",
+  "latencyMs": 25385,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Here is what Samsung.com currently shows for the **Galaxy Z Fold8**:\n\n### 1. Maximum Instant Trade-In Credit\n* **Up to $800** in instant trade-in credit (for the best eligible, non-cracked device; actual credit depends on the device you trade in).\n* The trade-in offer ends **2026-12-31** (US Eastern) and **cannot be combined** with the no-trade-in instant discount—you must choose one.\n\n### 2. Black Friday / Instant Discounts\n* There is no offer explicitly labeled \"Black Friday\" in the live offers or footnotes, but Samsung.com currently has active instant savings (promo window **11/27/26 – 12/1/26**):\n  * **$450 instant discount** when you **do not** trade in a device (ends **2026-12-01** US Eastern; exclusive with the trade-in credit).\n  * On the buy page, 256GB models (Unlocked, AT&T, Verizon) are also listed at **$1,499.99** (vs. **$1,899.99** list price).\n  * *(Note: Special campaign-only offers like a $500 no-trade-in discount or $400 storage upgrade exist, but require a specific campaign link/code and are not public prices or stackable on top of public offers.)*\n\n### 3. What Happens If You Forget to Send Your Old Phone In\n* You have **15 days** after receiving your new Galaxy Z Fold8 to ship your old device to Samsung.\n* If you don't send it within 15 days, **Samsung will charge your original payment method back for the full instant trade-in credit** applied at checkout (you keep your old phone, and the trade-in discount no longer applies).\n* *(If you instead chose a carrier bill-credit trade-in, you still keep your new phone, but you lose the carrier bill credits and promotional offer.)*\n\n---\n**Sources:**\n* **Galaxy Z Fold8 Buy Page:** https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/ (`fetchedAt`: `2026-12-01T10:14:26.818Z`, offers `asOf`: `2026-12-01T10:14:26.605Z`)\n* **Samsung Trade-In Program:** https://www.samsung.com/us/trade-in/ (`fetchedAt`: `2026-12-01T10:14:24.346Z`)"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_trade_in",
+      "samsung_get_product",
+      "samsung_get_offers",
+      "codemode",
+      "samsung_get_offers",
+      "samsung_get_footnotes"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-4-hydrogen/sessions/q10-fold8-trade-in/2026-12-01T10-14-15-831Z_01a23119-1017-71ae-a602-0255a9737bd1.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-4-hydrogen/html/q10-fold8-trade-in.html"
+  }
+}

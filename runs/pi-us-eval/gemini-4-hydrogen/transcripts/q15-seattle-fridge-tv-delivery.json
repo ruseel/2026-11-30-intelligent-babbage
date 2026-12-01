@@ -1,0 +1,38 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/google/gemini-4-hydrogen",
+  "startedAt": "2026-12-01T10:15:01.432Z",
+  "latencyMs": 28172,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For Seattle (**ZIP 98101**), here are the live delivery/pickup dates and service fees from Samsung.com:\n\n### 1. 18 cu.ft. French Door Refrigerator (`RF18A5101S9/AA`)\n* **Arrival / Pickup:**\n  * **Schedule Delivery:** **Dec. 7, 2026** (Free / $0)\n  * **Store Pickup:** **Dec. 4, 2026** (Free / $0) at **Best Buy Tukwila** (Tukwila, 11.9 km away)\n* **Service Fees:**\n  * **Installation Service:** **$29.99**\n  * **Haul Away Old Appliance:** **$50.00**\n* **URL:** https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa\n\n---\n\n### 2. 65-inch Neo QLED 4K TV QN1EH (`QN65QN1EHAFXZA`)\n* **Arrival / Pickup:**\n  * **Delivery (Standard / Next Day Delivery):** **Dec. 14, 2026** (Free / $0)\n  * **Store Pickup:** **Dec. 14, 2026** (Free / $0)\n* **Service Fees:**\n  * **Professional TV Mounting:** **$159.00**\n  * **White glove Television and Home Theater Accessories:** **$35.00**\n* **URL:** https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza\n\n---\n*Data fetchedAt: `2026-12-01T10:15:16.636Z` (ZIP 98101 delivery/services); SKU URLs fetchedAt: `2026-12-01T10:15:07.268Z`.*"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku",
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_get_delivery_options",
+      "samsung_get_delivery_options",
+      "samsung_get_product",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-4-hydrogen/sessions/q15-seattle-fridge-tv-delivery/2026-12-01T10-15-01-589Z_01a23119-c2d4-7434-8c88-6cdfc7b96cf5.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-4-hydrogen/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "taskId": "q11-la-s26u-delivery-pickup",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini-4-5",
+  "startedAt": "2026-12-01T10:30:27.118Z",
+  "latencyMs": 3645,
+  "status": "error",
+  "error": "400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'await searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[1].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\"}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'await searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[1].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n",
+  "request": {
+    "taskId": "q11-la-s26u-delivery-pickup",
+    "question": "I am buying a Galaxy S26 Ultra 512GB Unlocked (SM-S948UZVEXAA) for delivery to Los Angeles (ZIP 90001). What shipping methods and dates are available, how much is Next Day Air, and can I pick it up at a nearby Samsung store today?",
+    "persona": {
+      "summary": "Alicia Allen blends a calm, competitive mind honed by engineering and chess with a love for gardening and community mentorship, staying organized enough to launch senior STEM workshops while they occasionally forget to water the tomatoes.",
+      "age": 76,
+      "occupation": "not_in_workforce",
+      "location": "Herndon, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "samsung_lookup_sku",
+      "samsung_search",
+      "samsung_get_product",
+      "await searchTools"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/sessions/q11-la-s26u-delivery-pickup/2026-12-01T10-30-27-278Z_01a23127-e2ce-75e2-b5b6-cafa93b4facc.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/html/q11-la-s26u-delivery-pickup.html"
+  }
+}

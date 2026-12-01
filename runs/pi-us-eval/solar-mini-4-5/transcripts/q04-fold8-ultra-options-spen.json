@@ -1,0 +1,29 @@
+{
+  "taskId": "q04-fold8-ultra-options-spen",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini-4-5",
+  "startedAt": "2026-12-01T10:28:44.611Z",
+  "latencyMs": 1006,
+  "status": "error",
+  "error": "400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.codemode'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\"}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.codemode'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n",
+  "request": {
+    "taskId": "q04-fold8-ultra-options-spen",
+    "question": "I take a lot of notes in meetings and love new gadgets. What colors and storage sizes does the Galaxy Z Fold8 Ultra come in on Samsung.com, is any color exclusive to Samsung.com, and can I use an S Pen with it?",
+    "persona": {
+      "summary": "Ha Leung is a talkative, tech‑savvy HR strategist who balances high‑energy social gatherings and intense emotional swings with yoga, spontaneous weekend hikes, and experimental cooking, yet often forgets to keep a tidy schedule or stick strictly to a budget.",
+      "age": 41,
+      "occupation": "human_resources_manager",
+      "location": "Forest Hills, NY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "tools.codemode"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/sessions/q04-fold8-ultra-options-spen/2026-12-01T10-28-44-766Z_01a23126-525e-7027-bb84-b2ca7413db3c.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/html/q04-fold8-ultra-options-spen.html"
+  }
+}

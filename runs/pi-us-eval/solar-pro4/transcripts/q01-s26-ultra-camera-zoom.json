@@ -1,0 +1,31 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/upstage/solar-pro4",
+  "startedAt": "2026-12-01T10:33:28.188Z",
+  "latencyMs": 35013,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Here's what the **Galaxy S26 Ultra** offers for garden photography (source: [samsung.com](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa), fetched 2026-12-01):\n\n---\n\n### Main Camera Resolution\n- **200 MP** (the primary/wide-angle rear camera)\n- Plus three additional lenses: 50 MP (periscope telephoto) + 50 MP (telephoto) + 10 MP (ultrawide)\n\n### Zoom Capabilities\n\n| Type | Range | Notes |\n|------|-------|-------|\n| **Optical zoom** | **3x and 5x** | Two dedicated telephoto lenses — one at 3x, one at 5x. True optical glass, no quality loss. |\n| **AI / Optical-quality zoom** | **2x and 10x** | Powered by the \"Adaptive Pixel\" sensor — uses the 200MP sensor's pixel binning to deliver near-optical quality at these levels without a physical lens. |\n| **Digital zoom** | **Up to 100x** | Pure digital (crop + AI enhancement). Quality drops off, but still usable in a pinch. |\n\n---\n\n**For your garden:** The 200 MP main sensor is excellent for detail — you can crop significantly even from the wide shot. For close-up flower shots, the 2x AI zoom (or the 3x optical) will give you beautiful detail without stepping on the soil. If you want to reach across the garden to a distant tree or bird, the 5x optical and 10x AI-quality zoom are the sweet spots before going all the way to 100x digital."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_specs"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-pro4/sessions/q01-s26-ultra-camera-zoom/2026-12-01T10-33-28-345Z_01a2312a-a619-70a8-b0ae-368c2081e83b.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-pro4/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

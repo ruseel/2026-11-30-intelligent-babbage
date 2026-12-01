@@ -1,0 +1,33 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini-4-5",
+  "startedAt": "2026-12-01T10:28:40.560Z",
+  "latencyMs": 4046,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy A57 5G — water resistance and battery**\n\n- **Water resistance:** **IP68** — rated to withstand **1.5 m of freshwater for up to 30 minutes** in lab testing. Samsung notes resistance is not permanent and can diminish with wear, and it is **not recommended for beach or pool use**. Since you're fishing off the piers, salt spray and wet hands are fine, but don't deliberately dunk it — saltwater damage isn't covered by the rating.\n- **Battery:** **5,000 mAh**, up to **29 hours of video playback**, and up to **60% charge in 30 minutes**.\n\n**Sources:**\n- Water resistance: https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/ (fetched 2026-12-01T10:28:43Z; footnote: https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa)\n- Battery/features: https://www.samsung.com/us/smartphones/galaxy-a57-5g/ (fetched 2026-12-01T10:28:43Z)"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_device_facts",
+      "samsung_get_faq",
+      "samsung_get_product",
+      "samsung_get_footnotes"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/sessions/q03-a57-water-battery/2026-12-01T10-28-40-717Z_01a23126-428c-76ff-8266-cd01bce27d4e.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/html/q03-a57-water-battery.html"
+  }
+}

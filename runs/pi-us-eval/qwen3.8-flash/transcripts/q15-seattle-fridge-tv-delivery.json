@@ -1,0 +1,53 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/qwen/qwen3.8-flash",
+  "startedAt": "2026-12-01T10:32:38.561Z",
+  "latencyMs": 49519,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "I'll start by discovering what delivery/installation tools are available and resolving both SKUs.\n\nBoth SKUs resolved. Now let me find delivery/installation tools.\n\nDelivery data is consistent. Let me confirm stock status and prices for the exact SKUs.\n\n## Delivery + service fees for ZIP 98101 (Seattle)\n\nSource: Toko EDD, ZIP-specific — `fetchedAt 2026-12-01T10:32:52Z`; group stock data `2026-12-01T10:33:12Z`\n\n### 1) 18 cu.ft. French Door Refrigerator — RF18A5101S9/AA (Stainless Look)\nhttps://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa\n\n| Item | Detail |\n|---|---|\n| Stock | In stock, PURCHASABLE (limit 20/unit) |\n| **Home delivery** | **Get it by Dec. 7** (2026-12-07) — \"Schedule Delivery\", **$0 shipping** |\n| **Pickup** | **Get it by Dec. 4** at **Best Buy Tukwila** (~nearest store), $0 |\n| **Installation Service** | **$29.99** (`us-refrigerator-delivery-installation`) |\n| **Haul Away Old Appliance** | **$50.00** (`HA-HAUL-AWY-E2`) |\n| Added service cost | **$79.99** total, on top of the refrigerator price |\n\n### 2) 65\" Neo QLED 4K TV QN1EH — QN65QN1EHAFXZA\nhttps://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza\n\n| Item | Detail |\n|---|---|\n| Stock | In stock, PURCHASABLE (limit 55/unit) |\n| **Home delivery** | **Get it by Dec. 14** (2026-12-14) — Standard **$0**; \"NEXT DAY DELIVERY\" mode is also listed at **$0** but the EDD date shown is still Dec. 14 |\n| **Pickup** | \"Store Pickup\" mode shows Get it Dec. 14 (group data flags this SKU as not pickup-eligible) |\n| **Professional TV Mounting** | **$159.00** (`us-tv-mounting-installation`) |\n| **White Glove (TV & home-theater accessories)** | **$35.00** (`us-white-glove-tv-accessories`) |\n| Added service cost | **$194.00** if you take both mounting + white glove |\n\n### Combined for the condo\n- **Fastest whole order to your door: Dec. 14** — the fridge is ready Dec. 7, but the TV is the long pole, so the TV sets the completion date unless you split deliveries.\n- **Total service fees if you add every option: $29.99 + $50.00 + $159.00 + $35.00 = $273.99** (shipping itself is $0 on both).\n- No haul-away service is offered on the TV; no white-glove service is offered on the fridge — each category only exposes the two services listed above.\n\nCaveats: these are EDD estimates for 98101 on Dec 1, 2026 and can shift with stock; the refrigerator's install is a delivery+hookup service, and wall-mounting fees exclude any in-wall wiring/mount hardware. Neither family has a live US buy page right now (specs/price came from the SKU group data), so recheck at checkout."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku",
+      "codemode",
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_get_delivery_options",
+      "samsung_get_delivery_options",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_product",
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "samsung_get_delivery_options",
+      "samsung_get_delivery_options",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_get_delivery_options"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-flash/sessions/q15-seattle-fridge-tv-delivery/2026-12-01T10-32-38-724Z_01a23129-e444-721a-84d8-f8acb0b0a6fc.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-flash/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

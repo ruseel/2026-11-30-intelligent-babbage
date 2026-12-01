@@ -1,0 +1,33 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/upstage/solar-pro4",
+  "startedAt": "2026-12-01T10:33:47.459Z",
+  "latencyMs": 23079,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Here's the rundown on the **Galaxy A57 5G**:\n\n## Water Resistance: Yes — but with a big catch\n\n| Detail | Value |\n|---|---|\n| **Rating** | IP68 |\n| **What it means** | Submersible in freshwater up to **1.5 meters (about 5 feet) for up to 30 minutes** under lab conditions |\n| **Salt water / beach?** | ❌ **Not recommended** — the official footnote explicitly says: *\"Not recommended for beach or pool use.\"* |\n\nSo for pier fishing around Newport News — where you're dealing with salt water, spray, and humidity — the IP68 rating is not something you want to trust. Salt water is far more corrosive than freshwater, and Samsung's own wording pushes this phone away from beach/pool scenarios. If a wave splashes you or you drop it in the bay, you're in risky territory. Water resistance also isn't permanent — it wears down over time with normal use.\n\n## Battery: 5,000mAh\n\nThat's a solid, all-day battery. Should be plenty for a day on the water with maps, weather apps, photos, etc.\n\n---\n\n**Bottom line for your use case:** The A57 5G is water-resistant in the lab sense (IP68, freshwater, 1.5m/30 min), but Samsung itself steers you away from salt-water environments. If you're rough on phones and fishing off saltwater piers, you'd want to treat this like any non-rugged phone — keep it in a good case, don't rely on the IP68 rating around salt water, and consider a dedicated rugged phone or a waterproof case if dropping/splashing is a real risk."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_device_facts",
+      "samsung_get_faq",
+      "samsung_get_footnotes"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-pro4/sessions/q03-a57-water-battery/2026-12-01T10-33-47-625Z_01a2312a-f168-7073-a6e8-98d7d762ed76.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-pro4/html/q03-a57-water-battery.html"
+  }
+}

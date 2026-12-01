@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>pi RPC US Eval Sessions</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;max-width:1200px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}th{background:#f5f5f5}</style>
+</head><body>
+<h1>pi RPC US Eval Sessions (openrouter/upstage/solar-mini-4-5)</h1>
+<p>Passed: <strong>12/15</strong> | Mean deterministic score: <strong>82.4%</strong> | Generated: 2026-12-01T10:31:16.127Z</p>
+<table><thead><tr><th>Task (HTML)</th><th>Category</th><th>Pass</th><th>Score</th><th>Time</th><th>Tools</th><th>Fail Reasons</th></tr></thead>
+<tbody><tr>
+      <td><a href="html/q01-s26-ultra-camera-zoom.html">q01-s26-ultra-camera-zoom</a></td>
+      <td>specs</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>88%</td>
+      <td>8.2s</td>
+      <td>codemode, samsung_search, samsung_get_specs, codemode, samsung_get_specs, codemode, samsung_get_product, samsung_get_faq</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q02-s26-256gb-price.html">q02-s26-256gb-price</a></td>
+      <td>price_deals</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>3.4s</td>
+      <td>codemode, samsung_search, samsung_get_product</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q03-a57-water-battery.html">q03-a57-water-battery</a></td>
+      <td>specs</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>4.0s</td>
+      <td>codemode, samsung_search, samsung_get_device_facts, samsung_get_faq, samsung_get_product, samsung_get_footnotes</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q04-fold8-ultra-options-spen.html">q04-fold8-ultra-options-spen</a></td>
+      <td>options</td>
+      <td style="color:#dc2626;font-weight:bold">FAIL</td>
+      <td>0%</td>
+      <td>1.0s</td>
+      <td>tools.codemode</td>
+      <td>agent error: 400: {"message":"Provider returned error","code":400,"metadata":{"raw":"{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.codemode'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n","provider_name":"Upstage","is_byok":false,"provider_error_code":"invalid_value"}}
+{
+  "error": {
+    "message": "Invalid function name: 'tools.codemode'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.",
+    "type": "invalid_request_error",
+    "param": "tools[0].function.name",
+    "code": "invalid_value"
+  }
+}; critical fact failed: colors; critical fact failed: storage; critical fact failed: no_s_pen; score 0.00 < 0.7</td>
+    </tr>
+<tr>
+      <td><a href="html/q05-s26-ultra-512-availability.html">q05-s26-ultra-512-availability</a></td>
+      <td>availability</td>
+      <td style="color:#dc2626;font-weight:bold">FAIL</td>
+      <td>60%</td>
+      <td>8.9s</td>
+      <td>codemode, samsung_search, codemode, samsung_search, codemode, samsung_get_product, samsung_get_features, codemode, samsung_get_product, codemode, samsung_get_faq, samsung_get_features, codemode, samsung_get_product, codemode</td>
+      <td>critical fact failed: delivery_nov27; score 0.60 < 0.7</td>
+    </tr>
+<tr>
+      <td><a href="html/q06-flip8-reviews.html">q06-flip8-reviews</a></td>
+      <td>reviews</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>52.6s</td>
+      <td>codemode, samsung_search, codemode, samsung_get_reviews, codemode, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, codemode, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, codemode, samsung_get_reviews, codemode, samsung_get_reviews, codemode, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, codemode, samsung_get_reviews, codemode, samsung_get_product, codemode, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, codemode, samsung_get_reviews, codemode, codemode, samsung_get_product, codemode, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, samsung_get_reviews, codemode, samsung_get_reviews, codemode, samsung_get_reviews, codemode, samsung_get_reviews</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q07-s26-series-screen-sizes.html">q07-s26-series-screen-sizes</a></td>
+      <td>spec_comparison</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>89%</td>
+      <td>9.0s</td>
+      <td>codemode, samsung_search, codemode, samsung_get_specs, samsung_get_device_facts, samsung_get_specs, samsung_get_device_facts, samsung_get_specs, samsung_get_device_facts, codemode, samsung_get_specs, samsung_get_specs, samsung_get_specs, codemode, samsung_get_specs, samsung_get_specs, samsung_get_specs</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q08-s-pen-cheapest.html">q08-s-pen-cheapest</a></td>
+      <td>price_deals</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>9.4s</td>
+      <td>codemode, samsung_search, codemode, samsung_get_product, samsung_get_device_facts, codemode, samsung_get_device_facts, samsung_get_device_facts, samsung_get_device_facts, samsung_get_device_facts, codemode, samsung_search</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q09-s26plus-vs-ultra-camera-battery.html">q09-s26plus-vs-ultra-camera-battery</a></td>
+      <td>spec_comparison</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>10.0s</td>
+      <td>codemode, samsung_search, samsung_search, codemode, samsung_search, codemode, samsung_compare, codemode, samsung_get_product, samsung_get_product, samsung_get_specs, samsung_get_specs</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q10-fold8-trade-in.html">q10-fold8-trade-in</a></td>
+      <td>trade_in</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>11.7s</td>
+      <td>codemode, samsung_search, samsung_get_trade_in, codemode, samsung_get_product, samsung_get_offers, codemode, samsung_get_offers</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q11-la-s26u-delivery-pickup.html">q11-la-s26u-delivery-pickup</a></td>
+      <td>availability</td>
+      <td style="color:#dc2626;font-weight:bold">FAIL</td>
+      <td>0%</td>
+      <td>3.6s</td>
+      <td>samsung_lookup_sku, samsung_search, samsung_get_product, await searchTools</td>
+      <td>agent error: 400: {"message":"Provider returned error","code":400,"metadata":{"raw":"{\n  \"error\": {\n    \"message\": \"Invalid function name: 'await searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[1].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n","provider_name":"Upstage","is_byok":false,"provider_error_code":"invalid_value"}}
+{
+  "error": {
+    "message": "Invalid function name: 'await searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.",
+    "type": "invalid_request_error",
+    "param": "tools[1].function.name",
+    "code": "invalid_value"
+  }
+}; no samsung.com source URL cited (-0.1); critical fact failed: shipping_methods; critical fact failed: next_day_cost; score 0.00 < 0.7</td>
+    </tr>
+<tr>
+      <td><a href="html/q12-nyc-fridge-delivery-services.html">q12-nyc-fridge-delivery-services</a></td>
+      <td>availability</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>12.0s</td>
+      <td>codemode, codemode, codemode, samsung_lookup_sku, codemode, samsung_get_product, samsung_get_delivery_options, codemode, samsung_get_product, samsung_get_delivery_options, codemode, samsung_get_product, codemode, samsung_search, codemode, samsung_search, codemode, samsung_search, codemode, samsung_get_footnotes, codemode, samsung_get_footnotes</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q13-chicago-tv-delivery-mounting.html">q13-chicago-tv-delivery-mounting</a></td>
+      <td>availability</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>17.0s</td>
+      <td>codemode, samsung_get_product, codemode, samsung_search, codemode, samsung_search, samsung_search, codemode, codemode, codemode, samsung_search, codemode, samsung_search, samsung_search, samsung_search, samsung_search, samsung_search, codemode, samsung_get_product, samsung_get_product, codemode, samsung_get_product, samsung_get_product, samsung_get_product, codemode, samsung_lookup_sku, samsung_get_delivery_options, codemode, codemode, samsung_lookup_sku, samsung_get_delivery_options, codemode, samsung_get_delivery_options, samsung_get_delivery_options, samsung_get_product</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q14-houston-s26u-delivery-pickup.html">q14-houston-s26u-delivery-pickup</a></td>
+      <td>availability</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>3.7s</td>
+      <td>codemode, samsung_lookup_sku, codemode, samsung_get_delivery_options</td>
+      <td></td>
+    </tr>
+<tr>
+      <td><a href="html/q15-seattle-fridge-tv-delivery.html">q15-seattle-fridge-tv-delivery</a></td>
+      <td>availability</td>
+      <td style="color:#16a34a;font-weight:bold">PASS</td>
+      <td>100%</td>
+      <td>12.7s</td>
+      <td>codemode, codemode, samsung_lookup_sku, samsung_lookup_sku, samsung_get_delivery_options, codemode, samsung_get_product, samsung_get_product, codemode, samsung_search, samsung_search, codemode, samsung_search, samsung_search</td>
+      <td></td>
+    </tr></tbody></table>
+</body></html>

@@ -1,0 +1,33 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/google/gemini-4-hydrogen",
+  "startedAt": "2026-12-01T10:12:56.481Z",
+  "latencyMs": 16291,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "On the **Galaxy S26 Ultra**:\n\n* **Main Camera Resolution:** **200 MP** (200.0 MP Wide camera with an F1.4 aperture). It is paired with a 50 MP Ultra Wide, a 50 MP 5x Telephoto, and a 10 MP 3x Telephoto lens.\n* **Optical Zoom:** **3x** and **5x** optical zoom, plus **2x** and **10x** optical-quality zoom (enabled by the Adaptive Pixel sensor).\n* **AI Zoom (Space Zoom / Digital Zoom):** Up to **100x** total zoom. As you zoom in, AI Zoom analyzes the image in real time to identify subjects and textures and enhance detail.\n\n**Sources:**\n* Samsung Galaxy S26 Ultra Specs: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa (fetchedAt: `2026-12-01T10:13:05.607Z`)\n* Samsung Galaxy S26 Ultra FAQ: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/ (fetchedAt: `2026-12-01T10:13:05.763Z`)"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_specs",
+      "samsung_get_device_facts",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-4-hydrogen/sessions/q01-s26-ultra-camera-zoom/2026-12-01T10-12-56-633Z_01a23117-dab8-7078-89b3-c281b5adb91e.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-4-hydrogen/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/google/gemini-3.8-flash",
+  "startedAt": "2026-12-01T10:04:31.463Z",
+  "latencyMs": 73915,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For street photography, the **Galaxy S26 Ultra** offers substantially more optical reach, faster low-light lenses, and dedicated laser autofocus, while the **Galaxy S26+** provides nearly identical all-day battery life in a lighter, more discreet body for walking around.\n\n---\n\n### 1. Camera Comparison\n\n| Feature | Galaxy S26+ | Galaxy S26 Ultra | Street Photography Takeaway |\n| :--- | :--- | :--- | :--- |\n| **Rear Cameras** | **Triple Camera:**<br>• 50 MP Main (F1.8, OIS)<br>• 12 MP Ultra Wide (F2.2)<br>• 10 MP 3x Telephoto (F2.4, OIS) | **Quad Camera:**<br>• 200 MP Main (F1.4, OIS)<br>• 50 MP Ultra Wide (F1.9)<br>• 50 MP 5x Telephoto (F2.9, OIS)<br>• 10 MP 3x Telephoto (F2.4, OIS) | Ultra’s F1.4 main aperture pulls in noticeably more light for dusk/night street scenes in places like Over-the-Rhine. |\n| **Autofocus** | Dual Pixel AF | Dual Pixel AF + **Laser AF Sensor** | Laser AF gives the Ultra snappier focus lock on moving subjects and in low light. |\n| **Zoom Range** | • 3x Optical zoom<br>• 2x Optical quality zoom<br>• Up to 30x Digital zoom | • 3x & 5x Optical zoom<br>• 2x & 10x Optical quality zoom<br>• Up to 100x Digital zoom | Ultra lets you capture discreet candid portraits from across wide streets without invading personal space. |\n| **Front Camera** | 12 MP (F2.2, AF) | 12 MP (F2.2, AF) | Identical front-facing setup. |\n| **Video** | Up to 8K @ 30fps | Up to 8K @ 30fps | Both support Pro Video, Log recording, and Super Steady. |\n| **S Pen Support** | No | Built-in S Pen | Ultra's S Pen doubles as a wireless remote shutter button for stealth/tripod shots. |\n\n---\n\n### 2. Battery & Handling Comparison\n\n| Feature | Galaxy S26+ | Galaxy S26 Ultra |\n| :--- | :--- | :--- |\n| **Battery Capacity** | **4,900 mAh** | **5,000 mAh** |\n| **Video Playback** | Up to 31 hours | Up to 31 hours |\n| **Fast Charging** | Up to 65% in 30 minutes | Up to 75% in 30 minutes |\n| **Weight & Dimensions** | 190 g (6.70 oz) & 158.4 x 75.8 x 7.3 mm | 214 g (7.55 oz) & 163.6 x 78.1 x 7.9 mm |\n| **Display Glass** | Gorilla® Glass Victus® 2 | Gorilla® Armor 2 (anti-reflective) |\n\n- **Battery endurance:** In practice, both will easily carry you through a full day of shooting around Cincinnati without battery anxiety. The Ultra charges slightly faster (75% vs 65% in 30 min) during quick coffee breaks.\n- **Portability:** The S26+ is 24 g lighter and slimmer (7.3 mm vs 7.9 mm), making it less fatiguing for one-handed shooting and less conspicuous on the street. However, the Ultra's Gorilla Armor 2 display cuts harsh daylight reflections when composing shots under bright sun.\n\n---\n\n### Pricing & Official Links\n\n- **Galaxy S26+**: Unlocked from **$899.99** (list price $1,199.99 for 256GB)  \n  *Buy Page:* [samsung.com/us/smartphones/galaxy-s26-plus/buy/](https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/) *(Fetched: 2026-12-01T10:04:54.573Z)*  \n  *Related families:* Galaxy S26 (from $799.99), Galaxy S26 FE (from $549.99)\n- **Galaxy S26 Ultra**: Unlocked from **$999.99** (list price $1,399.99 for 256GB)  \n  *Buy Page:* [samsung.com/us/smartphones/galaxy-s26-ultra/buy/](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/) *(Fetched: 2026-12-01T10:04:54.529Z)*"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "codemode",
+      "samsung_compare",
+      "samsung_get_device_facts",
+      "samsung_get_device_facts",
+      "samsung_get_product",
+      "samsung_get_product",
+      "codemode",
+      "codemode",
+      "samsung_get_device_facts",
+      "samsung_get_device_facts",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-3.8-flash/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-01T10-04-31-622Z_01a23110-2606-733c-bf06-980ca2eb50c8.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gemini-3.8-flash/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

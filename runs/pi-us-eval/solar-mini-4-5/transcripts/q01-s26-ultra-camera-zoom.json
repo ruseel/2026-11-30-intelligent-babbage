@@ -1,0 +1,35 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini-4-5",
+  "startedAt": "2026-12-01T10:28:28.986Z",
+  "latencyMs": 8166,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy S26 Ultra — camera zoom**\n\n- **Main camera:** 200 MP (Wide, f/1.4)\n- **Optical zoom:** 3x and 5x\n- **Optical-quality zoom:** 2x and 10x, enabled by the Adaptive Pixel sensor\n- **AI/digital zoom:** up to **100x** (computational AI Zoom for detail at maximum distance)\n\nSo for garden shots: real optical reach is **5x**, with **10x optical-quality**; **100x is AI-assisted digital zoom**, not additional optical glass.\n\nSources:\n- [S26 Ultra specs](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa) — fetched 2026-12-01T10:28:33Z\n- [S26 Ultra FAQ](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/) — fetched 2026-12-01T10:28:35Z"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_specs",
+      "codemode",
+      "samsung_get_specs",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/sessions/q01-s26-ultra-camera-zoom/2026-12-01T10-28-29-122Z_01a23126-1541-761d-bdc3-698fc982c59f.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini-4-5/html/q01-s26-ultra-camera-zoom.html"
+  }
+}
