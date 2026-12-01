@@ -101,6 +101,16 @@ test("offerValues and reviewValues surface trade-in, instant discount, stacking,
   assert.equal(o.maxTradeInCredit, 720);
   assert.equal(o.instantDiscount, 350);
   assert.equal(o.cannotCombine, true);
+  const fromSummary = offerValues({
+    maxTradeInCredit: 720,
+    offers: [
+      { type: "TradeIn", title: "Galaxy S26 Ultra TI", public: true, maxCredit: 720, cannotCombineWith: ["Galaxy S26 Ultra No Trade-in Instant Discount"] },
+      { type: "Discount", title: "Galaxy S26 Ultra No Trade-in Instant Discount", public: true, value: 400, cannotCombineWith: ["Galaxy S26 Ultra TI"] },
+      { type: "Discount", title: "hidden", public: false, value: 500 },
+    ],
+  });
+  assert.equal(fromSummary.instantDiscount, 400, "getOffers returns OfferSummary with a top-level offers list; gated discounts are ignored");
+  assert.equal(fromSummary.cannotCombine, true);
   const r = reviewValues({ average: 4.8, count: 2710, recommendPercent: 71 });
   assert.equal(r.count, 2710);
   assert.equal(r.recommendPercent, 71);
@@ -130,4 +140,19 @@ test("month/day patterns accept Korean, 'Dec. 3', and 12/3 from a live delivery 
   assert.ok(patternHolds({ pattern: p }, "12/3"));
   assert.ok(!patternHolds({ pattern: p }, "Get it by Dec. 1"));
   assert.ok(!patternHolds({ pattern: p }, "Dec. 30"));
+});
+
+test("an ISO badgeEnds date holds against a pattern already rewritten to that calendar day, and a revived fact drops its old note", () => {
+  const badge = rx(monthDayPattern({ month: 12, day: 6 }), "Cyber Week badge runs until Dec. 6");
+  badge.note = "no longer holds at earlier time";
+  const iso = "2026-12-06T07:00:00";
+  const md = parseMonthDay(iso)!;
+  assert.deepEqual(md, { month: 12, day: 6 });
+  assert.deepEqual(parseMonthDay(badge.description), { month: 12, day: 6 });
+  // The raw ISO string does not itself match the display regex, but it is the same day.
+  assert.ok(!patternHolds(badge, iso));
+  const r = applyObservation(badge, { holds: true, evidence: `badgeEnds=${iso}` }, "2026-12-01T09:00:00Z");
+  assert.equal(r.status, "same");
+  assert.equal(badge.verified, true);
+  assert.equal(badge.note, undefined);
 });

@@ -11,8 +11,16 @@ import { loadTasks, SUITES, SUITE_NAMES, type SuiteName } from "../src/tasks.ts"
 
 const ROOT = new URL("..", import.meta.url).pathname;
 // The raw evidence dumps (ground-truth/raw, raw-kr) are Samsung content and not committed; regenerate with `npm run refresh -- --write` / `npm run snapshot:kr`.
-const HAVE_RAW = existsSync(join(ROOT, "ground-truth", "raw")) || existsSync(join(ROOT, "ground-truth", "raw-kr"));
-if (!HAVE_RAW) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
+const RAW = join(ROOT, "ground-truth", "raw");
+const RAW_KR = join(ROOT, "ground-truth", "raw-kr");
+if (!existsSync(RAW) && !existsSync(RAW_KR)) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
+/** Only require an evidence dump when its catalog directory is in the checkout. raw/ existing must not fail facts that still point at raw-kr/ or legacy webfetch excerpts. */
+function evidenceFileMissing(file: string): boolean {
+  const hits = [join(ROOT, "ground-truth", file), join(RAW, file)];
+  if (hits.some((p) => existsSync(p))) return false;
+  const catalog = file.startsWith("raw-kr/") ? RAW_KR : /^(?:raw\/)?(?:next-data_|lib_|page-text_)/.test(file) ? RAW : undefined;
+  return Boolean(catalog && existsSync(catalog));
+}
 const SPEC: Record<SuiteName, { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" }> = {
   us: { count: 10, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
   kr: { count: 30, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko" },
@@ -60,7 +68,7 @@ for (const suite of suites) {
         if (Number.isNaN(Date.parse(f.fetched_at))) errors.push(`${t.id}/${f.id}: bad fetched_at`);
         if (f.collectedAt !== undefined && Number.isNaN(Date.parse(f.collectedAt))) errors.push(`${t.id}/${f.id}: bad collectedAt`);
         if (!f.evidence) errors.push(`${t.id}/${f.id}: verified fact without evidence`);
-        if (HAVE_RAW && f.evidence_file && !existsSync(join(ROOT, "ground-truth", f.evidence_file)) && !existsSync(join(ROOT, "ground-truth", "raw", f.evidence_file))) errors.push(`${t.id}/${f.id}: evidence_file ${f.evidence_file} missing`);
+        if (f.evidence_file && evidenceFileMissing(f.evidence_file)) errors.push(`${t.id}/${f.id}: evidence_file ${f.evidence_file} missing`);
         if (typeof ref[t.id] === "string" && !checkFact(f, ref[t.id]).pass) errors.push(`${t.id}/${f.id}: reference answer fails this check (too strict?)`);
       }
     }

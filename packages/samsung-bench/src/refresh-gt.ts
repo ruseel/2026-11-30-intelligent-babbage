@@ -41,11 +41,11 @@ export function applyObservation(
     const desc = observed.description ?? fact.description;
     const pattern = observed.pattern && "pattern" in fact ? observed.pattern : undefined;
     const changed = Boolean(pattern && "pattern" in fact && fact.pattern !== pattern) || desc !== fact.description;
-    stampCollected(fact, at, { verified: true, evidence: observed.evidence, ...(pattern ? { pattern } : {}), ...(desc !== fact.description ? { description: desc } : {}), ...extra });
+    stampCollected(fact, at, { verified: true, evidence: observed.evidence, note: undefined, ...(pattern ? { pattern } : {}), ...(desc !== fact.description ? { description: desc } : {}), ...extra });
     return { status: changed ? "changed" : "same", at };
   }
   if (observed.pattern && observed.description && "pattern" in fact) {
-    stampCollected(fact, at, { verified: true, evidence: observed.evidence, pattern: observed.pattern, description: observed.description, ...extra });
+    stampCollected(fact, at, { verified: true, evidence: observed.evidence, pattern: observed.pattern, description: observed.description, note: undefined, ...extra });
     return { status: "changed", at };
   }
   stampCollected(fact, at, { verified: false, evidence: observed.evidence, note: observed.note ?? `no longer holds at ${at}`, ...extra });
@@ -70,11 +70,14 @@ export type VariantSnap = {
 
 export type ProductSnap = { name: string; url?: string; fetchedAt?: string; variants: VariantSnap[] };
 
+export type OfferItemSnap = { type: string; title: string; public?: boolean; value?: number; maxCredit?: number; cannotCombineWith?: string[] };
 export type OfferSnap = {
   asOf?: string;
   maxTradeInCredit?: number;
   notes?: string[];
-  details?: { offers: Array<{ type: string; title: string; public?: boolean; value?: number; maxCredit?: number; cannotCombineWith?: string[] }> };
+  /** OfferSummary from getOffers puts the list here. OfferGuide nests it under details.offers. */
+  offers?: OfferItemSnap[];
+  details?: { offers: OfferItemSnap[] };
 };
 
 export type ReviewSnap = { average: number; count: number; recommendPercent?: number };
@@ -122,7 +125,7 @@ export function productValue(product: ProductSnap, sel: VariantSel, field: "curr
 }
 
 export function offerValues(offers: OfferSnap): { maxTradeInCredit: number | undefined; instantDiscount: number | undefined; cannotCombine: boolean; evidence: string } {
-  const publicOffers = (offers.details?.offers ?? []).filter((o) => o.public !== false);
+  const publicOffers = (offers.details?.offers ?? offers.offers ?? []).filter((o) => o.public !== false);
   const trade = publicOffers.filter((o) => o.type === "TradeIn" || /trade-?in/i.test(o.title));
   const discounts = publicOffers.filter((o) => o.type === "Discount" || /no trade/i.test(o.title));
   const maxTradeInCredit = offers.maxTradeInCredit ?? (trade.length ? Math.max(...trade.map((o) => o.maxCredit ?? o.value ?? 0)) : undefined);

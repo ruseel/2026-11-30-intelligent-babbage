@@ -180,7 +180,9 @@ function applyDerived(f: ExpectedFact, d: { value: unknown; at: string; url: str
   if (f.kind === "set" && Array.isArray(d.value)) return { status: statusOf(applySet(f, d.value as string[], d.at, extra)), at: d.at };
   if ((f.kind === "regex" || f.kind === "contains") && d.value != null) {
     const observedDate = typeof d.value === "string" ? parseMonthDay(d.value) : undefined;
-    const ok = typeof d.value === "boolean" ? d.value : f.kind === "regex" ? patternHolds(f, `${d.value} ${d.evidence}`) : true;
+    const existingDate = parseMonthDay(f.description) ?? ("pattern" in f ? parseMonthDay(f.pattern) : undefined);
+    const sameDay = Boolean(observedDate && existingDate && observedDate.month === existingDate.month && observedDate.day === existingDate.day);
+    const ok = typeof d.value === "boolean" ? d.value : sameDay ? true : f.kind === "regex" ? patternHolds(f, `${d.value} ${d.evidence}`) : true;
     const replacement = !ok && observedDate && f.kind === "regex"
       ? { pattern: monthDayPattern(observedDate), description: rewriteDateDescription(f.description, observedDate) }
       : {};
