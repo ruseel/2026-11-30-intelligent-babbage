@@ -25,3 +25,6 @@ dumps/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+
+# Verification evidence (npm run verify); keep local, do not commit
+.verify/

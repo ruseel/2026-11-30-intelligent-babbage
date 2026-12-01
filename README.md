@@ -27,8 +27,9 @@ Node >= 22.6 (TypeScript runs through `--experimental-strip-types`; no build ste
 
 ```sh
 npm install
-npm run typecheck      # tsc for both packages
-npm test               # offline unit tests for both packages
+npm run verify         # typecheck (all workspaces, including core adapters) + offline tests + task validation
+npm run typecheck      # tsc only
+npm test               # offline unit tests only
 npm run validate       # benchmark task sanity checks (offline)
 npm run build          # alias of typecheck (nothing is emitted)
 ```

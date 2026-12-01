@@ -1,8 +1,9 @@
 # Testing
 
-`npm test` at the repo root runs both packages' suites at the same time (`scripts/test-all.mjs`, `TEST_WORKERS=1` for one after the other)
-and prints one line per package. `npm run typecheck` is the other half of the gate. Both must be green before a commit or push; the
-full suite is the gate, selective runs (`node --test --experimental-strip-types packages/<pkg>/test/<file>.test.ts`) are for the edit loop.
+`npm run verify` is the one command that confirms a change is done: it typechecks every workspace (including the core bench adapters),
+runs both packages' offline unit tests (`scripts/test-all.mjs`; `TEST_WORKERS=1` for one after the other), and validates the bench task files.
+Evidence is written to `.verify/last-run.txt` (gitignored). `npm run typecheck` and `npm test` can still be run on their own; selective runs
+(`node --test --experimental-strip-types packages/<pkg>/test/<file>.test.ts`) are for the edit loop. The verify command must be green before a commit or push.
 
 Rules (from the fast-tests skill, https://github.com/hunkim/ai-is-fast-your-tests-are-slow):
 

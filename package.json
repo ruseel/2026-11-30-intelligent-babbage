@@ -11,6 +11,8 @@
     "typecheck": "npm run check --workspaces --if-present",
     "check": "npm run typecheck",
     "test": "node scripts/test-all.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:doctor": "node scripts/verify.mjs --doctor",
     "test:serial": "npm test --workspaces --if-present",
     "validate": "npm run validate -w samsung-bench",
     "live": "npm run live -w pi-durable-samsung",
