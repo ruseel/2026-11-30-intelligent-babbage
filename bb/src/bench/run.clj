@@ -82,7 +82,7 @@
   (or (:pi-cmd opts)
       (into [(or (System/getenv "PI_BIN") "pi")]
             (rpc/pi-args {:ext-path (str (.getAbsoluteFile (io/file (:repo opts ".") "scripts/pi-samsung-ext.ts")))
-                          :session-dir (str task-dir "/sessions")
+                          :session-dir (str task-dir)
                           :provider (:provider opts rpc/default-provider)
                           :model (:model opts rpc/default-model)}))))
 
