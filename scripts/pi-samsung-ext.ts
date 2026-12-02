@@ -7,7 +7,6 @@
  *     -e builtin:codemode -e ./scripts/pi-samsung-ext.ts --tools codemode,samsung_* \
  *     --provider openai --model gpt-5.3-codex
  */
-import { writeFileSync } from "node:fs";
 import {
   BuySpaCatalog,
   Catalog,
@@ -46,10 +45,6 @@ export default function samsungExtension(pi: any) {
       },
     });
   }
-
-  // The bb eval runner (bb/) sets SAMSUNG_STATS_FILE to count samsung.com requests per question. Unset = no file.
-  const statsFile = process.env.SAMSUNG_STATS_FILE;
-  if (statsFile) pi.on("agent_end", () => writeFileSync(statsFile, JSON.stringify({ ...api.stats })));
 
   pi.on("before_agent_start", (event: any) => ({
     systemPrompt: `${event.systemPrompt ?? ""}\n\nYou answer shopping questions about Samsung products on samsung.com/us. Use codemode and tools.samsung_* to look up live facts; never guess prices or specs. Cite samsung.com URLs and fetchedAt.\n\n${SAMSUNG_CODEMODE_TIPS}`,
