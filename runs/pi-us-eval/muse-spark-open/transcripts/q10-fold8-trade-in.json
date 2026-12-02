@@ -1,0 +1,33 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/meta/muse-spark-open",
+  "startedAt": "2026-12-02T08:09:07.278Z",
+  "latencyMs": 15649,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy Z Fold8 on Samsung.com — as of Dec 2, 2026:**\n\n### 1. Most instant trade-in credit?\n**Up to $800 instant trade-in credit** for Galaxy Z Fold8\n\n* Source: Samsung Trade-In Program page + public offers for the Fold8:\n\n> *Light on weight, heavy on features. Get up to $800 instant trade-in credit or $300 without trade-in.* — `promoWindow: 12/01/26 – 12/13/26` [Trade-In page]\n> *Up to $800 instant trade-in credit for the best eligible, non-cracked device; the actual credit depends on the device* — `saves: 800, saveKind: up_to, endsOn: 2026-12-31` [Offers]\n\nYou cannot get *both* — Offers groups say explicitly:\n\n> *Galaxy Z Fold8 No Trade-in Instant Discount and Galaxy Z Fold8 TI cannot be combined (choose one).*\n\nProduct page: https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/ (fetchedAt: 2026-12-02T08:09:13.928Z)\nTrade-In: https://www.samsung.com/us/trade-in/ (fetchedAt: 2026-12-02T08:09:11.864Z)\nOffers `asOf: 2026-12-02T08:09:13.905Z` for SKU SM-F971ULVFXAA at same buy URL.\n\n> Actual credit depends on model/condition. Cracked-device offers may apply at Samsung's discretion — cracked is eligible only if the trade-in value displayed at purchase says it's for a cracked device.\n\n### 2. Is there a Black Friday discount?\n\n**No Black Friday offer is listed in the live offers data for Galaxy Z Fold8.**\n\nCurrent public instant discount is:\n\n* **$300 instant discount when you do NOT trade in a device (ends 2026-12-14, endsInDays: 12)** — `exclusiveWith: Galaxy Z Fold8 TI` [Offers summary]\n\n> *Public offers for SM-F971ULVFXAA: $300 instant discount when you do NOT trade in a device (ends 2026-12-14); up to $800 trade-in credit ...*\n\nThere are also 4 *conditional* deals that exist **only with a special code/plan** (AppReserve, AppLaggingUpgraders, AppCartAbandoner, AppRepeatVisitor, ReserveLSV, HHPLAG) — the data says `not a general price and not an extra on top of the public offers` — e.g. $200 instant, $350 no-trade-in, storage upgrade save $400. Do not add those to the public $300/$800.\n\nNo offer headline contains \"Black Friday\" as of 2026-12-02.\n\n### 3. What if you forget to send your old phone in?\n\nPer Samsung Trade-In Terms (same page):\n\n* You have **15 days from receipt of your new Qualifying Purchase** to ship the trade-in.\n\n> *Anticipated trade-in value will be applied as a credit at time of purchase, but, if you do not send in your trade-in device within 15 days of receipt of your Qualifying Purchase, you will be charged back for the trade-in credit applied to your purchase* - keyTerms\n\n> *After you receive your new device, you have 15 days to ship your trade-in device to Samsung or your original payment method will be charged for the trade-in credit amount* — FAQ\n\n> *Approximately 15 days after you receive your new device, we'll charge you for the full retail price using the same payment method as your initial order. If sufficient credit is not available, we'll contact you for an alternate payment method.* — FAQ\n\n* If you **do send it within 15 days but it fails eligibility**: \n\n> *...if you send in your trade-in device within 15 days ... but Samsung determines your device does not meet all eligibility requirements, you will be charged back for the trade-in credit applied to your purchase minus $25.*\n\nSo you keep the $25? Actually deduction = $25 — you are charged back for credit **minus $25**.\n\n* Rejected devices are valued at **$0**, and you have **7 days to request it back free** via My Orders, with signature required. If not requested, ownership transfers to Samsung.\n\nEligibility basics to avoid rejection: powers on/holds charge, functioning display, no breaks/cracks beyond normal wear, no water damage/corroded ports, no banned list, battery not swollen, charging port works, you own it (not leased), Find My / FRP disabled, factory reset, FCC ID present.\n\nAll fetched live from samsung.com — Trade-In: https://www.samsung.com/us/trade-in/ and Fold8 Buy page: https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_trade_in",
+      "samsung_get_product",
+      "samsung_get_offers",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/muse-spark-open/sessions/q10-fold8-trade-in/2026-12-02T08-09-07-435Z_01a235cc-da6b-7651-89a3-5555cefff9d8.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/muse-spark-open/html/q10-fold8-trade-in.html"
+  }
+}

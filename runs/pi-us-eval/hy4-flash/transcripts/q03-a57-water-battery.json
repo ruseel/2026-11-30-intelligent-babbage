@@ -1,0 +1,34 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/tencent/hy4-flash",
+  "startedAt": "2026-12-02T05:51:08.752Z",
+  "latencyMs": 12023,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Yes — the Galaxy A57 5G is rated **IP68** for dust and water resistance, and its battery is **5,000 mAh (typical)**.\n\n**Water resistance (with an important caveat for pier fishing)**\n- IP68 rating: lab-tested for submersion in **up to 1.5 meters of freshwater for up to 30 minutes**.\n- Samsung's footnote explicitly says it's **not recommended for beach or pool use**, and that water/dust resistance **isn't permanent** — it can diminish over time with normal wear and tear. That's freshwater-only lab testing, so saltwater spray or dunking off a pier is outside the stated rating.\n- FAQ wording: \"waterproof with an IP68 rating, which means it can withstand water and dust.\"\n\n**Battery**\n- 5,000 mAh (typical), lithium-ion; up to 29 hours of video playback.\n- Super Fast Charging 2.0: up to 60% charge in 30 minutes.\n\nSources (fetched 2026-12-02T05:51:15Z):\n- https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/ (buy-page IP68 footnote, device facts and FAQ)\n- https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa (spec sheet battery rows)\n\nBottom line: it's genuinely IP68-rated, but treat the rating as accidental-freshwater protection, not permission to get it wet around saltwater."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_device_facts",
+      "samsung_get_specs",
+      "samsung_get_product",
+      "samsung_get_faq",
+      "samsung_get_footnotes"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/hy4-flash/sessions/q03-a57-water-battery/2026-12-02T05-51-08-934Z_01a2354e-8886-70ab-9c7e-353567e1bbf6.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/hy4-flash/html/q03-a57-water-battery.html"
+  }
+}

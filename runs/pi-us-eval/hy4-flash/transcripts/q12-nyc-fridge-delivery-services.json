@@ -1,0 +1,31 @@
+{
+  "taskId": "q12-nyc-fridge-delivery-services",
+  "adapter": "pi-rpc:openrouter/tencent/hy4-flash",
+  "startedAt": "2026-12-02T05:52:27.309Z",
+  "latencyMs": 18044,
+  "status": "ok",
+  "request": {
+    "taskId": "q12-nyc-fridge-delivery-services",
+    "question": "I am ordering the 18 cu.ft. 3-Door French Door Refrigerator (RF18A5101S9/AA) to New York City (ZIP 10019). What delivery method and earliest date are shown, and how much do installation and old-appliance haul-away cost?",
+    "persona": {
+      "summary": "Cecilio Cackling blends disciplined organization with a curious, sociable spirit, turning retirement into a vibrant tapestry of community service, artistic creation, and garden‑filled contemplation, albeit with a tendency to overcommit and overlook personal rest.",
+      "age": 75,
+      "occupation": "not_in_workforce",
+      "location": "Allegany, NY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For ZIP 10019, Samsung shows:\n\n- **Schedule Delivery:** free, earliest **December 6, 2026** (“Get it by Dec. 6”)\n- **Store Pickup:** also free, available **December 4, 2026**\n- **Installation Service:** **$29.99**\n- **Haul Away Old Appliance:** **$50.00**\n\nSource: [Samsung product page](https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa). Delivery data fetchedAt: **2026-12-02T05:52:37.044Z**."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_get_delivery_options"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/hy4-flash/sessions/q12-nyc-fridge-delivery-services/2026-12-02T05-52-27-466Z_01a2354f-bb4a-748b-8f23-f5f912af3b64.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/hy4-flash/html/q12-nyc-fridge-delivery-services.html"
+  }
+}

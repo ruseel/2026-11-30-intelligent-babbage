@@ -1,0 +1,32 @@
+{
+  "taskId": "q11-la-s26u-delivery-pickup",
+  "adapter": "pi-rpc:openrouter/prism-ml/ternary-bonsai-2-27b",
+  "startedAt": "2026-12-02T07:00:29.599Z",
+  "latencyMs": 120026,
+  "status": "timeout",
+  "error": "timeout after 120000ms",
+  "request": {
+    "taskId": "q11-la-s26u-delivery-pickup",
+    "question": "I am buying a Galaxy S26 Ultra 512GB Unlocked (SM-S948UZVEXAA) for delivery to Los Angeles (ZIP 90001). What shipping methods and dates are available, how much is Next Day Air, and can I pick it up at a nearby Samsung store today?",
+    "persona": {
+      "summary": "Alicia Allen blends a calm, competitive mind honed by engineering and chess with a love for gardening and community mentorship, staying organized enough to launch senior STEM workshops while they occasionally forget to water the tomatoes.",
+      "age": 76,
+      "occupation": "not_in_workforce",
+      "location": "Herndon, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_lookup_sku",
+      "codemode",
+      "samsung_get_delivery_options"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-27b/sessions/q11-la-s26u-delivery-pickup/2026-12-02T07-00-29-823Z_01a2358e-05fe-73a6-afda-df409a95bcef.jsonl"
+  }
+}

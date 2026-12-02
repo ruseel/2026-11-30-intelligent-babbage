@@ -1,0 +1,40 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/ricursiveai/ripple-65b-preview",
+  "startedAt": "2026-12-02T06:42:27.861Z",
+  "latencyMs": 34689,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "I'll look up the current Galaxy S26 lineup and compare the S26+ and S26 Ultra on camera and battery.\nNow let me compare the two models on camera and battery specs.\nLet me pull the full spec sheets for both to get charging speeds and camera details.\nLet me check the device-facts pages for battery/charging details.\nLet me grab the product pages to confirm URLs and related families.\nHere's the camera and battery breakdown for the Galaxy S26+ vs. Galaxy S26 Ultra (current lineup — **smartphones** category).\n\n## Cameras (rear / street photography)\n\n| | **Galaxy S26+** | **Galaxy S26 Ultra** |\n|---|---|---|\n| Main | 50 MP (F1.8) | 200 MP (F1.4) |\n| Ultra wide | 12 MP (F2.2) | 50 MP (F1.9) |\n| Telephoto | 10 MP, 3x (F2.4) | 50 MP, 5x (F2.9) **+** 10 MP, 3x (F2.4) |\n| Zoom | 3x optical; 2x optical-quality; **up to 30x** digital | 3x & 5x optical; 2x & 10x optical-quality; **up to 100x** digital |\n| Extra | — | Laser AF sensor |\n| Stabilization | OIS (all rear) | OIS (all rear) |\n| Front | 12 MP, F2.2, AF | 12 MP, F2.2, AF (same) |\n| Video | 8K @ 30fps; 240fps FHD slow-mo | 8K @ 30fps; 240fps FHD slow-mo (same) |\n\nFor weekend street work, the Ultra's camera system is the bigger upgrade: the 200 MP main gives more cropping headroom and detail, the 50 MP ultra-wide is sharper edge-to-edge, and the dual telephoto (3x + 5x) plus 10x optical-quality zoom is much better for compressed candids from a distance. The S26+ still has a solid 50 MP main and a 3x tele, so it's fine for typical street shots — just less reach and less resolution.\n\n## Battery\n\n| | **Galaxy S26+** | **Galaxy S26 Ultra** |\n|---|---|---|\n| Capacity | 4,900 mAh | 5,000 mAh |\n| Video playback | Up to 31 hrs | Up to 31 hrs |\n| Charging (wired) | Up to 65% in 30 min | Up to 75% in 30 min |\n| Wireless PowerShare | Yes | Yes |\n\nBattery life is effectively a tie — both give up to 31 hours of video playback, and the 100 mAh difference (4,900 vs 5,000) is negligible in real use. The Ultra does charge a bit faster (75% vs 65% in 30 minutes). Neither is removable.\n\n**Bottom line:** for street photography the Ultra wins on camera versatility (5x tele, 200 MP main, 10x optical-quality zoom), while battery endurance is virtually identical, with the Ultra slightly ahead on charging speed. Both are IP68 dust/water resistant — handy for weekend shooting.\n\n*Sources: samsung.com product pages fetched 2026-12-02 (S26+: https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/ · Ultra: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/. The S26+ family page lists related families Galaxy S26 FE ($699.99) and Galaxy S26 ($999.99); the Ultra page lists none.*"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_compare",
+      "codemode",
+      "samsung_get_specs",
+      "samsung_get_specs",
+      "codemode",
+      "samsung_get_device_facts",
+      "samsung_get_device_facts",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ripple-65b-preview/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-42-28-024Z_01a2357d-8438-716d-95c6-484fe40ad572.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ripple-65b-preview/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

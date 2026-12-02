@@ -1,0 +1,277 @@
+{
+  "model": "openrouter/liquid/lfm-2.5-24b-a2b",
+  "generatedAt": "2026-12-02T06:51:20.688Z",
+  "total": 15,
+  "passed": 0,
+  "meanScore": 0,
+  "tasks": [
+    {
+      "taskId": "q01-s26-ultra-camera-zoom",
+      "category": "specs",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1199,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q01-s26-ultra-camera-zoom/2026-12-02T06-51-11-638Z_01a23585-8196-754f-8587-eee60af2ca5b.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q01-s26-ultra-camera-zoom.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "critical fact failed: main_camera_mp",
+        "critical fact failed: optical_zoom_5x",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q02-s26-256gb-price",
+      "category": "price_deals",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1266,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q02-s26-256gb-price/2026-12-02T06-51-11-627Z_01a23585-818b-77af-8eea-a5950a595728.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q02-s26-256gb-price.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: price_256gb",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q03-a57-water-battery",
+      "category": "specs",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1455,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q03-a57-water-battery/2026-12-02T06-51-11-646Z_01a23585-819e-7019-b528-6b25a4379a94.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q03-a57-water-battery.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "critical fact failed: ip68",
+        "critical fact failed: battery_5000",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q04-fold8-ultra-options-spen",
+      "category": "options",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1654,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q04-fold8-ultra-options-spen/2026-12-02T06-51-12-838Z_01a23585-8646-7188-8870-8f82b75db01f.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q04-fold8-ultra-options-spen.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "critical fact failed: colors",
+        "critical fact failed: storage",
+        "critical fact failed: no_s_pen",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q05-s26-ultra-512-availability",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1469,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q05-s26-ultra-512-availability/2026-12-02T06-51-12-865Z_01a23585-8661-7243-96c4-f2cac121f9fc.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q05-s26-ultra-512-availability.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_nov27",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q06-flip8-reviews",
+      "category": "reviews",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1311,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q06-flip8-reviews/2026-12-02T06-51-13-066Z_01a23585-872a-737b-8ef0-fd9ad784ace2.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q06-flip8-reviews.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: rating",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q07-s26-series-screen-sizes",
+      "category": "spec_comparison",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1559,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q07-s26-series-screen-sizes/2026-12-02T06-51-14-417Z_01a23585-8c70-77b9-954f-7911a6793020.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q07-s26-series-screen-sizes.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "critical fact failed: s26_6_3",
+        "critical fact failed: s26plus_6_7",
+        "critical fact failed: ultra_6_9",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q08-s-pen-cheapest",
+      "category": "price_deals",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1529,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q08-s-pen-cheapest/2026-12-02T06-51-14-434Z_01a23585-8c82-727d-ae52-8245006c6d16.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q08-s-pen-cheapest.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: ultra_has_spen",
+        "critical fact failed: lowest_price",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q09-s26plus-vs-ultra-camera-battery",
+      "category": "spec_comparison",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1372,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-51-14-465Z_01a23585-8ca1-7165-9c09-84a800535ddd.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q09-s26plus-vs-ultra-camera-battery.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "critical fact failed: ultra_wide_200",
+        "critical fact failed: ultra_batt_5000",
+        "critical fact failed: plus_batt_4900",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q10-fold8-trade-in",
+      "category": "trade_in",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2450,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q10-fold8-trade-in/2026-12-02T06-51-15-889Z_01a23585-9230-7775-8a5e-37bf186fce52.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q10-fold8-trade-in.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: trade_in_800",
+        "critical fact failed: ship_15_days",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q11-la-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2148,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q11-la-s26u-delivery-pickup/2026-12-02T06-51-15-918Z_01a23585-924e-713d-818b-0a70ac96b50d.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q11-la-s26u-delivery-pickup.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: shipping_methods",
+        "critical fact failed: next_day_cost",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q12-nyc-fridge-delivery-services",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1342,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q12-nyc-fridge-delivery-services/2026-12-02T06-51-15-956Z_01a23585-9274-7222-bb0e-51bbaf8bab03.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q12-nyc-fridge-delivery-services.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_mode",
+        "critical fact failed: install_fee",
+        "critical fact failed: haulaway_fee",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q13-chicago-tv-delivery-mounting",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 1150,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T06-51-17-277Z_01a23585-979d-72de-9ecd-9c8e6a73ca84.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q13-chicago-tv-delivery-mounting.html",
+      "failReasons": [
+        "agent error: empty answer (exit=0)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_modes",
+        "critical fact failed: white_glove_fee",
+        "critical fact failed: mounting_fee",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q14-houston-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2147,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q14-houston-s26u-delivery-pickup/2026-12-02T06-51-18-152Z_01a23585-9b07-7185-a74a-f352d2ed77db.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q14-houston-s26u-delivery-pickup.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: shipping_methods",
+        "critical fact failed: next_day_cost",
+        "critical fact failed: pickup_store",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q15-seattle-fridge-tv-delivery",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2528,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T06-51-18-342Z_01a23585-9bc6-7403-a7a3-9db6a89534af.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-2.5-24b-a2b/html/q15-seattle-fridge-tv-delivery.html",
+      "failReasons": [
+        "agent error: empty answer (exit=143)",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: fridge_install",
+        "critical fact failed: tv_mounting",
+        "score 0.00 < 0.7"
+      ]
+    }
+  ]
+}

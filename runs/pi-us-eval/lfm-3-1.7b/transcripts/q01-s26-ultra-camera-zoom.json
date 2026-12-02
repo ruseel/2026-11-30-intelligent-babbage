@@ -1,0 +1,71 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/liquid/lfm-3-1.7b",
+  "startedAt": "2026-12-02T06:51:20.892Z",
+  "latencyMs": 47635,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Product:** Galaxy S26 Ultra (unlocked, 256 GB – SKU SM‑948UZVEXAA)  \n**Buy page:** <https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/>  \n**Fetched:** 2026‑12‑02 06:51 UTC (search → device facts → specs → offers)\n\n### Main‑camera resolution\n- **Primary rear camera:** **200 MP** (the “Main” sensor listed under *Camera → Rear Camera – Resolution*).  \n- Front‑facing camera: 12 MP.\n\n### Zoom capabilities\n| Type | Magnification |\n|------|---------------|\n| **Optical zoom** | 3× and 5× (standard physical lenses). In addition, an “Optical quality Zoom” of 2× and 10× is available when the **Adaptive Pixel sensor** is enabled. |\n| **Digital zoom** | Up to **100×** (software‑driven). |\n| **AI‑based zoom** | Galaxy AI does **not** provide a separate mechanical/AI zoom level. Its AI features (Galaxy AI, ProVisual Engine, Enhanced Nightography) enhance existing shots but do not add extra focal‑length magnification. |\n\nSo, the phone’s best optical reach is **5×** (with 3× and optional 2×/10× via the adaptive pixel sensor), while any “AI” zoom is purely computational and doesn’t extend the physical lens range—there isn’t a distinct AI‑only zoom setting.  \n\n**Source excerpt (device facts):** “Rear Camera – Zoom: Optical Zoom 3x and 5x, Optical quality Zoom 2x and 10x (Enabled by Adaptive Pixel sensor), Digital Zoom up to 100x”.  \n**Source excerpt (specs – Camera group):** “Rear Camera – Resolution … 200.0 MP + 50.0 MP + 50.0 MP + 10.0 MP … Rear Camera – Zoom … Optical Zoom 3x and 5x… Digital Zoom up to 100x”."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_device_facts",
+      "codemode",
+      "samsung_get_device_facts",
+      "codemode",
+      "samsung_get_device_facts",
+      "codemode",
+      "samsung_get_specs",
+      "codemode",
+      "samsung_get_faq",
+      "codemode",
+      "samsung_get_faq",
+      "codemode",
+      "samsung_get_specs",
+      "codemode",
+      "samsung_get_features",
+      "codemode",
+      "samsung_get_group_skus",
+      "codemode",
+      "samsung_get_group_skus",
+      "codemode",
+      "samsung_get_faq",
+      "codemode",
+      "samsung_get_features",
+      "codemode",
+      "samsung_get_offers",
+      "codemode",
+      "samsung_get_offers",
+      "codemode",
+      "samsung_get_faq",
+      "codemode",
+      "samsung_get_features"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-3-1.7b/sessions/q01-s26-ultra-camera-zoom/2026-12-02T06-51-21-054Z_01a23585-a65d-75cf-8834-7db8cdcc6565.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lfm-3-1.7b/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

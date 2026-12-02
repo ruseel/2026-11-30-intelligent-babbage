@@ -1,0 +1,322 @@
+{
+  "model": "openrouter/upstage/solar-mini4",
+  "generatedAt": "2026-12-02T06:28:07.808Z",
+  "total": 15,
+  "passed": 1,
+  "meanScore": 0.09333333333333332,
+  "tasks": [
+    {
+      "taskId": "q01-s26-ultra-camera-zoom",
+      "category": "specs",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 3979,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q01-s26-ultra-camera-zoom/2026-12-02T06-26-50-871Z_01a2356f-3777-73ca-8ce1-01134d753903.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q01-s26-ultra-camera-zoom.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "critical fact failed: main_camera_mp",
+        "critical fact failed: optical_zoom_5x",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q02-s26-256gb-price",
+      "category": "price_deals",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 3668,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q02-s26-256gb-price/2026-12-02T06-26-50-890Z_01a2356f-3789-769b-b065-ce23c465cd44.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q02-s26-256gb-price.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: price_256gb",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q03-a57-water-battery",
+      "category": "specs",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2254,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q03-a57-water-battery/2026-12-02T06-26-50-908Z_01a2356f-379b-7462-8235-ac98da36d8c0.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q03-a57-water-battery.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "critical fact failed: ip68",
+        "critical fact failed: battery_5000",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q04-fold8-ultra-options-spen",
+      "category": "options",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2531,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q04-fold8-ultra-options-spen/2026-12-02T06-26-53-152Z_01a2356f-4060-7128-b282-2722abe5f6d1.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q04-fold8-ultra-options-spen.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "critical fact failed: colors",
+        "critical fact failed: storage",
+        "critical fact failed: no_s_pen",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q05-s26-ultra-512-availability",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0.4,
+      "latencyMs": 32007,
+      "tools": [
+        "samsung_search",
+        "samsung_get_product"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q05-s26-ultra-512-availability/2026-12-02T06-26-54-554Z_01a2356f-45da-7043-bae5-0225078e394c.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q05-s26-ultra-512-availability.html",
+      "failReasons": [
+        "critical fact failed: delivery_nov27",
+        "score 0.40 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q06-flip8-reviews",
+      "category": "reviews",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 3815,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q06-flip8-reviews/2026-12-02T06-26-54-832Z_01a2356f-46f0-70c9-b263-5d4e4d37c83f.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q06-flip8-reviews.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: rating",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q07-s26-series-screen-sizes",
+      "category": "spec_comparison",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 3086,
+      "tools": [
+        "tools.samsung_search",
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q07-s26-series-screen-sizes/2026-12-02T06-26-55-683Z_01a2356f-4a42-7619-a13b-4c72ed34edeb.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q07-s26-series-screen-sizes.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "critical fact failed: s26_6_3",
+        "critical fact failed: s26plus_6_7",
+        "critical fact failed: ultra_6_9",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q08-s-pen-cheapest",
+      "category": "price_deals",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2804,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q08-s-pen-cheapest/2026-12-02T06-26-58-667Z_01a2356f-55eb-7708-9436-1da3c43e953d.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q08-s-pen-cheapest.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: ultra_has_spen",
+        "critical fact failed: lowest_price",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q09-s26plus-vs-ultra-camera-battery",
+      "category": "spec_comparison",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2172,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-26-58-727Z_01a2356f-5627-72a9-80b2-29b6ccf04486.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q09-s26plus-vs-ultra-camera-battery.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "critical fact failed: ultra_wide_200",
+        "critical fact failed: ultra_batt_5000",
+        "critical fact failed: plus_batt_4900",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q10-fold8-trade-in",
+      "category": "trade_in",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2368,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q10-fold8-trade-in/2026-12-02T06-27-00-979Z_01a2356f-5ef3-74ae-8e9e-00804ebd8e7b.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q10-fold8-trade-in.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: trade_in_800",
+        "critical fact failed: ship_15_days",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q11-la-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 31460,
+      "tools": [
+        "samsung_lookup_sku",
+        "samsung_get_product",
+        "samsung_get_offers",
+        "tools.searchTools",
+        "describeNamespace"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q11-la-s26u-delivery-pickup/2026-12-02T06-27-01-487Z_01a2356f-60ee-722b-b127-30a7ac0162df.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q11-la-s26u-delivery-pickup.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: shipping_methods",
+        "critical fact failed: next_day_cost",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q12-nyc-fridge-delivery-services",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 4559,
+      "tools": [
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q12-nyc-fridge-delivery-services/2026-12-02T06-27-03-333Z_01a2356f-6825-761f-af35-dcf96b95f5cb.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q12-nyc-fridge-delivery-services.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_mode",
+        "critical fact failed: install_fee",
+        "critical fact failed: haulaway_fee",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q13-chicago-tv-delivery-mounting",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 5185,
+      "tools": [
+        "tools.samsung_lookup_sku",
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T06-27-07-889Z_01a2356f-79f1-745e-b4b6-01d002c9549f.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q13-chicago-tv-delivery-mounting.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_lookup_sku'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_lookup_sku'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_lookup_sku'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_modes",
+        "critical fact failed: white_glove_fee",
+        "critical fact failed: mounting_fee",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q14-houston-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 54914,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_search",
+        "codemode",
+        "codemode",
+        "samsung_lookup_sku",
+        "samsung_get_delivery_options",
+        "codemode",
+        "samsung_get_delivery_options",
+        "codemode",
+        "samsung_get_product",
+        "codemode",
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options",
+        "codemode",
+        "samsung_get_product"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q14-houston-s26u-delivery-pickup/2026-12-02T06-27-13-078Z_01a2356f-8e36-72c0-802d-ff0ccfbe5594.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q14-houston-s26u-delivery-pickup.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q15-seattle-fridge-tv-delivery",
+      "category": "availability",
+      "status": "error",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 4503,
+      "tools": [
+        "tools.samsung_search",
+        "tools.samsung_search"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T06-27-26-564Z_01a2356f-c2e4-758d-a758-a35b1823e38c.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q15-seattle-fridge-tv-delivery.html",
+      "failReasons": [
+        "agent error: 400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}",
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: fridge_install",
+        "critical fact failed: tv_mounting",
+        "score 0.00 < 0.7"
+      ]
+    }
+  ]
+}

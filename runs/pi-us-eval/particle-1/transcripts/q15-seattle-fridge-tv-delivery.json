@@ -1,0 +1,34 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/particle-ai/particle-1",
+  "startedAt": "2026-12-02T06:46:25.176Z",
+  "latencyMs": 6963,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Both are in stock for delivery to **Seattle 98101** (live quote fetched 2026-12-02T06:46Z, ZIP-specific Toko EDD).\n\n**18 cu.ft. French Door Refrigerator — RF18A5101S9/AA**\nsamsung.com/us/refrigerators/french-door/...sku-rf18a5101s9-aa\n- Delivery: **Get it by Dec. 8** — \"Schedule Delivery\" (LTL/home delivery), **$0**\n- Faster option: **Store pickup** at Best Buy Tukwila (~11.9 km away) — get it by **Dec. 5**, $0\n- Services: **Installation Service $29.99**, **Haul Away Old Appliance $50.00**\n- No white-glove tier offered on this fridge (its service list is installation + haul-away only)\n\n**65\" Neo QLED 4K TV QN1EH — QN65QN1EHAFXZA**\nsamsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza\n- Delivery: **Get it by Dec. 7** — \"Standard\" (LTL, large parcel), **$0**\n- Also available for store pickup, Dec. 7, $0\n- Services: **Professional TV Mounting $159.00**, **White Glove (TV & home theater) $35.00**\n- No haul-away line is offered on the TV purchase — Samsung only lists haul-away as a refrigerator service here\n\nNotes\n- Dates are the earliest ESD shown for that ZIP at fetch time; they can shift with the slot you pick at checkout.\n- If you want the TV mounted *and* handled white-glove, that's two separate add-ons ($159 mounting + $35 white glove) — the data doesn't say one includes the other.\n- Door delivery for the fridge is \"Schedule Delivery,\" so you'll pick a delivery window at checkout; haul-away must be added as a paid service ($50)."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/particle-1/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T06-46-25-333Z_01a23581-2335-76e1-bd98-8626c58529e3.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/particle-1/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

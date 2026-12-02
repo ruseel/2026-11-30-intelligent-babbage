@@ -1,0 +1,36 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/meta/muse-spark-open",
+  "startedAt": "2026-12-02T08:08:19.459Z",
+  "latencyMs": 11509,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Yes — the **Galaxy A57 5G** is water resistant for a rough-use phone:\n\n**Water / Dust Resistance: IP68**\n- Rated IP68 — lab-tested for submersion in **up to 1.5 meters of freshwater for up to 30 minutes**. Dust & water resistance included in Build specs. [samsung.com](https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/)\n  > *Galaxy A57 5G is rated as IP68. Based on lab test conditions for submersion in up to 1.5 meters of freshwater for up to 30 minutes. Not recommended for beach or pool use. Water and dust resistance of the device is not permanent and may diminish over time due to normal wear and tear.* — buy-page footnote¹¹\n\nProduct FAQ also answers \"Is Galaxy A57 5G waterproof?\" as: *waterproof with an IP68 rating, which means it can withstand water and dust.* [samsung.com](https://www.samsung.com/us/smartphones/galaxy-a57-5g/)\n\nFor pier fishing around Newport News: IP68 is great for splashes, rain, and accidental drops in water, but Samsung specifically says **not recommended for beach or pool use** — saltwater / salt air corrosion isn't covered by the freshwater lab test, so rinse with fresh water if it gets salt spray and don't intentionally submerge it in the bay.\n\n**Battery: 5,000 mAh (typical)**\n- **Capacity:** 5,000 mAh Lithium-Ion — long-lasting, non-removable [samsung.com](https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa)\n- **Playback:** Up to 29 hours video playback\n- **Charging:** Super Fast Charging 2.0 — **up to 60% in 30 minutes**\n\n> FAQ: *Galaxy A57 5G features a long-lasting 5,000 mAh (typical) battery ... use Super Fast Charging 2.0 and charge up to 60% in just 30 minutes.* [samsung.com](https://www.samsung.com/us/smartphones/galaxy-a57-5g/)\n\n*Fetched: 2026-12-02 — product buy page `https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/` and spec/FAQ page `https://www.samsung.com/us/smartphones/galaxy-a57-5g/`*"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_device_facts",
+      "samsung_get_footnotes",
+      "samsung_get_faq",
+      "samsung_get_faq",
+      "samsung_get_specs",
+      "samsung_get_features"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/muse-spark-open/sessions/q03-a57-water-battery/2026-12-02T08-08-19-641Z_01a235cc-1fb8-7329-9e00-bde54a78f479.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/muse-spark-open/html/q03-a57-water-battery.html"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "taskId": "q13-chicago-tv-delivery-mounting",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini4",
+  "startedAt": "2026-12-02T06:27:07.702Z",
+  "latencyMs": 5185,
+  "status": "error",
+  "error": "400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_lookup_sku'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_lookup_sku'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_lookup_sku'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n",
+  "request": {
+    "taskId": "q13-chicago-tv-delivery-mounting",
+    "question": "I want the 65-inch Neo QLED 4K TV QN1EH (QN65QN1EHAFXZA) delivered to Chicago (ZIP 60601). What delivery or pickup options and date are listed, and how much are White Glove and Professional TV Mounting?",
+    "persona": {
+      "summary": "Nicholas Velez is a solitary, competitive insurance veteran who channels worry into meticulous risk analysis, finds peace in early‑morning fly fishing, and balances disciplined financial habits with occasional splurges on high‑end gear.",
+      "age": 58,
+      "occupation": "insurance_sales_agent",
+      "location": "Rincon, PR"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "tools.samsung_lookup_sku",
+      "tools.samsung_search"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T06-27-07-889Z_01a2356f-79f1-745e-b4b6-01d002c9549f.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q13-chicago-tv-delivery-mounting.html"
+  }
+}

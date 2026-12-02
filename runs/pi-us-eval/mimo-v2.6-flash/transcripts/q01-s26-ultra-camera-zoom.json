@@ -1,0 +1,32 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/xiaomi/mimo-v2.6-flash",
+  "startedAt": "2026-12-02T05:59:26.456Z",
+  "latencyMs": 329846,
+  "status": "timeout",
+  "error": "timeout after 120000ms",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "codemode",
+      "samsung_search"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/sessions/q01-s26-ultra-camera-zoom/2026-12-02T05-59-26-667Z_01a23556-20ca-76e4-a8aa-6ffa1ab7cd79.jsonl"
+  }
+}

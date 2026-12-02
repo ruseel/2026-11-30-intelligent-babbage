@@ -1,0 +1,29 @@
+{
+  "taskId": "q12-nyc-fridge-delivery-services",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini4",
+  "startedAt": "2026-12-02T06:27:03.137Z",
+  "latencyMs": 4559,
+  "status": "error",
+  "error": "400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n",
+  "request": {
+    "taskId": "q12-nyc-fridge-delivery-services",
+    "question": "I am ordering the 18 cu.ft. 3-Door French Door Refrigerator (RF18A5101S9/AA) to New York City (ZIP 10019). What delivery method and earliest date are shown, and how much do installation and old-appliance haul-away cost?",
+    "persona": {
+      "summary": "Cecilio Cackling blends disciplined organization with a curious, sociable spirit, turning retirement into a vibrant tapestry of community service, artistic creation, and garden‑filled contemplation, albeit with a tendency to overcommit and overlook personal rest.",
+      "age": 75,
+      "occupation": "not_in_workforce",
+      "location": "Allegany, NY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "tools.samsung_search"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q12-nyc-fridge-delivery-services/2026-12-02T06-27-03-333Z_01a2356f-6825-761f-af35-dcf96b95f5cb.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q12-nyc-fridge-delivery-services.html"
+  }
+}

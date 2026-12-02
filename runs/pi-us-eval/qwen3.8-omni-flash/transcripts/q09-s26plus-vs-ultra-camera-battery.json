@@ -1,0 +1,46 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/qwen/qwen3.8-omni-flash",
+  "startedAt": "2026-12-02T06:15:32.288Z",
+  "latencyMs": 79488,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Both pages checked live — here's the side‑by‑side (unlocked SKUs, samsung.com/us):\n\n## Cameras — this is where they really diverge\n\n| | **Galaxy S26+** (`SM‑S947ULBAXAA`) | **Galaxy S26 Ultra** (`SM‑S948UZVEXAA`) |\n|---|---|---|\n| Rear resolution | 50.0 MP + 10.0 MP + 12.0 MP | **200.0 MP + 50.0 MP + 50.0 MP + 10.0 MP** |\n| Apertures | F1.8 (main), F2.4 (3x tele), F2.2 (UW) | **F1.4 (main)**, F2.9 (5x), F2.4 (3x), F1.9 (UW) |\n| Zoom | Optical 3x, optical‑quality 2x, digital up to **30x** | Optical **3x + 5x**, optical‑quality 2x + 10x, digital up to **100x** |\n| Telephoto | one 10MP 3x lens | **two**: 50MP 5x + 10MP 3x |\n| Ultra‑wide | 12 MP | **50 MP** |\n| Laser AF | — | **Yes** |\n| Shared | OIS + AF on all rears, 12MP F2.2 AF selfie, 8K@30fps, slow‑mo 240fps @FHD, ProVisual Engine, Nightography, Pro/Pro Video/Log, Super Steady w/ Horizontal Lock | |\n\n## Battery — nearly a tie, with one real difference\n\n| | S26+ | S26 Ultra |\n|---|---|---|\n| Capacity (typical) | 4,900 mAh | 5,000 mAh |\n| Video playback | **Up to 31 hours** | **Up to 31 hours** |\n| Wired charge | **Up to 65% in 30 min** | **Up to 75% in 30 min** |\n| Other | Li‑Ion, non‑removable, Wireless PowerShare | same |\n\n## Handling (matters on a 3–4 hr walk)\n- S26+: 158.4 × 75.8 × **7.3 mm**, **190 g**, 6.7\" QHD+ 120 Hz AMOLED 2X\n- S26 Ultra: 163.6 × 78.1 × 7.9 mm, **214 g** (+24 g), 6.9\" QHD+ 120 Hz\n- Both **IP68** dust/water resistant (rain/sleet on the Ohio River waterfront is fine), 12 GB RAM. Only the Ultra has an **S Pen** (remote shutter/zoom, markup).\n\n## Unlocked pricing (as listed)\n- S26+: 256 GB **$1,199.99**, 512 GB **$1,399.99** — In stock\n- S26 Ultra: 256 GB **$1,399.99**, 512 GB **$1,599.99**, 1 TB **$1,999.99** — In stock\n\n## For your use case\n- **Pick the Ultra** if your street shots are candid/from a distance or after dark: F1.4 main + 200 MP gives roughly a stop more light and heavy crop latitude, Laser AF locks focus faster in dim alleys/neon, and the 5x (plus 10x optical‑quality) lets you frame someone across the street without closing in. The 50 MP ultra‑wide is sharper for architectural context, and 75%-in-30-min is a genuine mid‑walk top‑up.\n- **Pick the S26+** if weight, discretion and wallet matter: endurance is effectively identical (both rated up to 31 hrs video playback), the 3x tele + 50 MP main covers classic 23–75 mm street focal lengths, and it's 24 g lighter, 0.6 mm thinner and $200 less at 256 GB.\n\nSources (fetchedAt 2026‑12‑02T06:15:50Z): [S26+ buy page](https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/) · [S26 Ultra buy page](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/) · specs for [`SM‑S947ULBAXAA`](https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947ulbaxaa) and [`SM‑S948UZVEXAA`](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa).\n\nOne caveat: owner reviews for the Ultra rate 4.8/5 across 19,925 reviews (compare table shows S26+ at 4.79/1,899), but the S26+ review feed returned HTTP 502 on both attempts, so I couldn't pull its camera/battery sub‑ratings or summary text right now."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_compare",
+      "samsung_get_product",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_specs",
+      "samsung_get_specs",
+      "samsung_get_device_facts",
+      "samsung_get_device_facts",
+      "codemode",
+      "samsung_get_reviews",
+      "samsung_get_reviews",
+      "samsung_get_product",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_reviews"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-15-32-598Z_01a23564-ddf6-74f9-b22f-a96fe7196ec2.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

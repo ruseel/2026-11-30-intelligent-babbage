@@ -1,0 +1,44 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/xiaomi/mimo-v2.6-flash",
+  "startedAt": "2026-12-02T06:06:00.382Z",
+  "latencyMs": 39066,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Both SKUs queried together for ZIP **98101** (source: `toko-edd`, ZIP-specific EDD API).\n\n**fetchedAt: 2026-12-02T06:06:08.791Z** · ZIP 98101\n\n### 1. 18 cu.ft. French Door Refrigerator — RF18A5101S9/AA\nhttps://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa\n\n| | |\n|---|---|\n| Delivery | **Get it by Dec. 5, 2026** (earliestDeliveryDate 2026-12-05) — \"Schedule Delivery,\" **free ($0)** |\n| Store pickup | Get it Dec. 5 — **Best Buy Tukwila**, Tukwila (11.9 km away), free |\n| Installation Service | **$29.99** (`us-refrigerator-delivery-installation`) |\n| Haul Away Old Appliance | **$50.00** (`HA-HAUL-AWY-E2`) |\n| Mounting | not offered for this SKU |\n\n### 2. 65\" Neo QLED 4K TV QN1EH — QN65QN1EHAFXZA\nhttps://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza\n\n| | |\n|---|---|\n| Delivery | **Get it by Dec. 7, 2026** (earliestDeliveryDate 2026-12-07) — \"Standard,\" **free ($0)** |\n| Store pickup | Get it Dec. 7, free (no store named in this response) |\n| Professional TV Mounting | **$159.00** (`us-tv-mounting-installation`) |\n| White glove TV & home-theater accessories | **$35.00** (`us-white-glove-tv-accessories`) |\n| Haul-away | not offered for this SKU (fridge haul-away above is the appliance service) |\n\n**Totals if you add services:** fridge $29.99 + $50.00 = $79.99; TV $159.00 + $35.00 = $194.00 — these are separate add-on service fees quoted per SKU, not bundled."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "samsung_search",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T06-06-00-535Z_01a2355c-2357-723d-9b8c-f9911c07e06f.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

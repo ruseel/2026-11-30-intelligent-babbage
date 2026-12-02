@@ -1,0 +1,32 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/minimax/minimax-m3.1-flash",
+  "startedAt": "2026-12-02T05:50:49.494Z",
+  "latencyMs": 7985,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For **ZIP 98101**, the current Samsung.com delivery options show:\n\n### 18 cu. ft. French Door Refrigerator — RF18A5101S9/AA\n- **Scheduled home delivery:** **December 5, 2026** — no delivery charge listed\n- **Installation service:** **$29.99**\n- **Old-appliance haul-away:** **$50.00**\n- Product: https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa\n\n### 65-inch Neo QLED TV — QN65QN1EHAFXZA\n- **Standard delivery:** **December 7, 2026** — no delivery charge listed\n- **Professional TV mounting/installation:** **$159.00**\n- **White-glove TV/home-theater accessories service:** **$35.00**\n- Product: https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza\n\n**Fetched:** December 2, 2026 at 05:50 UTC. Dates and service availability can change before checkout."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku",
+      "samsung_get_delivery_options"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/minimax-m3.1-flash/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T05-50-49-649Z_01a2354e-3d31-7472-9612-ff99247b0c2b.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/minimax-m3.1-flash/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

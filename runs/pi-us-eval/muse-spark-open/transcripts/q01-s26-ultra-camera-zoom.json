@@ -1,0 +1,34 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/meta/muse-spark-open",
+  "startedAt": "2026-12-02T08:08:19.454Z",
+  "latencyMs": 13191,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Your son is right — the **Galaxy S26 Ultra** is the best camera phone in the S Series for detail like garden photos.\n\nLive from **samsung.com/us** — **fetchedAt: 2026-12-02T08:08:27.717Z**:\n\n**Main camera resolution:**\n* **200 MP Wide (Main) camera** — part of a 4-lens rear system: `200.0 MP + 50.0 MP + 50.0 MP + 10.0 MP`\n  * Full system per Samsung: **200MP Main | 50MP Ultra Wide | 50MP 5x Telephoto | 10MP 3x Telephoto** + Laser Autofocus, 12MP Front\n  * FAQ says: *\"200 MP Wide is perfect for ultra-high-resolution photos and advanced detail\"*\n  * Improved hardware: Wide opens to **F1.4** for 47% improved brightness\n\n**How far can it zoom — Optical vs AI Zoom:**\n\nFrom the official spec sheet `Rear Camera - Zoom`:\n> **Optical Zoom 3x and 5x, Optical quality Zoom 2x and 10x (Enabled by Adaptive Pixel sensor), Digital Zoom up to 100x**\n\nWhat that means in practice, from Samsung FAQ *\"What is the maximum zoom on Galaxy S26 Ultra?\"*:\n> *\"Galaxy S26 Ultra offers up to **100x phone camera zoom**, combining advanced hardware with **AI-powered zoom processing**. **Optical quality zoom** provides clear, detailed shots at closer distances. **Space Zoom** can reach a total of **100x seamlessly from 1x**, enabling you to capture subjects in the distance with more definition. **AI Zoom** then analyses the image in real time, identifying subjects and textures, enhancing details as you zoom in, helping them appear even more defined.\"*\n\nAnd: *\"50 MP Telephoto with **5x optical zoom** and **10x optical quality zoom** delivers clear shots when zoomed in.\"*\n\n**Breakdown for your garden:**\n* **True optical zoom: 3x and 5x** — physical telephoto lenses, no quality loss. Great for bees, flowers, birds without walking closer.\n* **Optical *quality* zoom: 2x and 10x** — uses the 200MP sensor's Adaptive Pixel cropping to give near-optical clarity at those middle distances.\n* **AI Zoom / Space Zoom (Digital) up to 100x** — hardware + AI enhancement that analyzes textures in real time to keep distant subjects more defined. Best for spotting something far away in the garden, though detail is AI-enhanced, not true optical.\n\n**Source URLs:**\n* Product buy page: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/\n* Specs page for SKU SM-S948UZVEXAA (512GB Unlocked): https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_specs",
+      "samsung_get_device_facts",
+      "samsung_get_faq",
+      "samsung_get_features"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/muse-spark-open/sessions/q01-s26-ultra-camera-zoom/2026-12-02T08-08-19-656Z_01a235cc-1fc8-7778-9e6f-72041fd2fc11.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/muse-spark-open/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

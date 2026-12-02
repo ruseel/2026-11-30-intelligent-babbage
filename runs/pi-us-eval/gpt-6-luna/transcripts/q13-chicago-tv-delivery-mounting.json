@@ -1,0 +1,32 @@
+{
+  "taskId": "q13-chicago-tv-delivery-mounting",
+  "adapter": "pi-rpc:openrouter/openai/gpt-6-luna",
+  "startedAt": "2026-12-02T05:49:32.633Z",
+  "latencyMs": 10329,
+  "status": "ok",
+  "request": {
+    "taskId": "q13-chicago-tv-delivery-mounting",
+    "question": "I want the 65-inch Neo QLED 4K TV QN1EH (QN65QN1EHAFXZA) delivered to Chicago (ZIP 60601). What delivery or pickup options and date are listed, and how much are White Glove and Professional TV Mounting?",
+    "persona": {
+      "summary": "Nicholas Velez is a solitary, competitive insurance veteran who channels worry into meticulous risk analysis, finds peace in early‑morning fly fishing, and balances disciplined financial habits with occasional splurges on high‑end gear.",
+      "age": 58,
+      "occupation": "insurance_sales_agent",
+      "location": "Rincon, PR"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For **QN65QN1EHAFXZA** in ZIP **60601**:\n\n- **Standard delivery:** Free; listed as **“Get it Dec. 8.”**\n- **Store pickup:** Available; listed as **“Get it Dec. 8.”** No specific pickup store was returned.\n- **White Glove:** **$35.00**\n- **Professional TV Mounting:** **$159.00**\n\n[Samsung product page](https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza) · Delivery options fetched **Dec. 2, 2026, 05:49 UTC**."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "codemode",
+      "samsung_lookup_sku"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T05-49-32-783Z_01a2354d-10ee-750f-8c01-0e31655d2b00.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna/html/q13-chicago-tv-delivery-mounting.html"
+  }
+}

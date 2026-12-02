@@ -1,0 +1,35 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/inclusionai/ling-3.1-flash",
+  "startedAt": "2026-12-02T06:31:48.284Z",
+  "latencyMs": 111224,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Short answer: the **S26 Ultra has a much more capable camera system**, especially for reach and detail; **battery endurance is rated the same**, but the Ultra has a slightly larger cell and faster 30-minute charging.\n\n| | Galaxy S26+ | Galaxy S26 Ultra |\n|---|---|---|\n| Rear cameras | 50MP main + 12MP ultra-wide + 10MP 3x telephoto | 200MP main + 50MP ultra-wide + 50MP 5x telephoto + 10MP 3x telephoto |\n| Zoom | 3x optical, 2x optical-quality, up to 30x digital | 3x and 5x optical, 2x and 10x optical-quality, up to 100x digital |\n| Autofocus | Rear AF/OIS; no laser AF listed | Rear AF/OIS **plus laser autofocus** |\n| Front camera | 12MP, F2.2, AF | 12MP, F2.2, AF |\n| Video | 8K UHD @ 30fps; same slow-motion rates | 8K UHD @ 30fps; same slow-motion rates |\n| Shared camera software | ProVisual Engine, Enhanced Nightography, Pro mode, Pro Video mode, log recording, Super Steady, Dual Recording, Instant Slow-mo | Same |\n| Battery | 4,900 mAh | 5,000 mAh |\n| Rated video playback | Up to 31 hours | Up to 31 hours |\n| 30-minute charge | Up to 65% | Up to 75% |\n| Wireless PowerShare | Yes | Yes |\n\nFor weekend street shooting, the Ultra’s extra telephoto lenses, 100x digital zoom, laser AF, and 200MP main sensor give you more cropping flexibility and reach. The S26+ is close on Samsung’s rated video-playback battery life, but the Ultra charges faster in a 30-minute top-up.\n\nSources: [Galaxy S26+ buy page](https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/) and [Galaxy S26 Ultra buy page](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/), fetchedAt 2026-12-02T06:32:45.875Z / 2026-12-02T06:32:46.097Z.\n\nRelated families shown on Samsung’s S26+ page: Galaxy S26 FE (from $699.99), Galaxy S26 (from $999.99); the S26 Ultra page showed none."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_product",
+      "samsung_compare",
+      "samsung_get_device_facts",
+      "samsung_get_device_facts"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ling-3.1-flash/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-31-48-477Z_01a23573-c1fd-774e-a027-612a7726b8e7.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ling-3.1-flash/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

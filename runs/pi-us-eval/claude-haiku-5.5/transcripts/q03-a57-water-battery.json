@@ -1,0 +1,32 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/anthropic/claude-haiku-5.5",
+  "startedAt": "2026-12-02T05:45:10.292Z",
+  "latencyMs": 12720,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Water resistance:** Yes, but only to a limited standard. The Galaxy A57 5G is rated **IP68**, based on lab tests of submersion in up to **1.5 m of freshwater for up to 30 minutes**. Samsung's footnote also says it is **\"not recommended for beach or pool use\"** and that the resistance **\"is not permanent and may diminish over time due to normal wear and tear.\"** The rating covers freshwater only, and nothing on the buy page addresses saltwater. For pier fishing, I'd keep it out of salt spray and surf, rinse it if it gets wet, and not rely on the rating after drops or heavy wear.\n\n**Battery:** **5,000mAh**.\n\nSources:\n- Facts (IP68, battery): samsung.com/us/smartphones/galaxy-a57-5g/buy/ (via the device-facts feed), fetchedAt 2026-12-02T05:45:19Z\n- Water footnote: https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa, fetchedAt 2026-12-02T05:45:19Z"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_device_facts",
+      "samsung_get_footnotes",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q03-a57-water-battery/2026-12-02T05-45-10-508Z_01a23549-106c-77c2-84c4-fc25ef235211.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q03-a57-water-battery.html"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "model": "openrouter/anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-02T05:46:19.196Z",
+  "total": 15,
+  "passed": 10,
+  "meanScore": 0.8342592592592591,
+  "tasks": [
+    {
+      "taskId": "q01-s26-ultra-camera-zoom",
+      "category": "specs",
+      "status": "ok",
+      "pass": true,
+      "score": 0.875,
+      "latencyMs": 11754,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_specs",
+        "samsung_get_device_facts",
+        "samsung_get_faq"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q01-s26-ultra-camera-zoom/2026-12-02T05-45-10-488Z_01a23549-1058-77c6-94dd-6c62f473bbab.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q01-s26-ultra-camera-zoom.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q02-s26-256gb-price",
+      "category": "price_deals",
+      "status": "ok",
+      "pass": false,
+      "score": 0.4,
+      "latencyMs": 14243,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "codemode",
+        "samsung_get_offers",
+        "samsung_get_device_facts"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q02-s26-256gb-price/2026-12-02T05-45-10-471Z_01a23549-1046-703b-bdce-0f307401cfb5.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q02-s26-256gb-price.html",
+      "failReasons": [
+        "critical fact failed: price_256gb",
+        "score 0.40 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q03-a57-water-battery",
+      "category": "specs",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 12720,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_device_facts",
+        "samsung_get_footnotes",
+        "samsung_get_product"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q03-a57-water-battery/2026-12-02T05-45-10-508Z_01a23549-106c-77c2-84c4-fc25ef235211.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q03-a57-water-battery.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q04-fold8-ultra-options-spen",
+      "category": "options",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 12392,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_device_facts",
+        "samsung_get_faq",
+        "codemode",
+        "samsung_get_product",
+        "samsung_get_features"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q04-fold8-ultra-options-spen/2026-12-02T05-45-22-192Z_01a23549-3e10-77fb-88bf-0f0fa50465b5.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q04-fold8-ultra-options-spen.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q05-s26-ultra-512-availability",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0.4,
+      "latencyMs": 8327,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q05-s26-ultra-512-availability/2026-12-02T05-45-23-163Z_01a23549-41db-7242-8bd0-e63c79288606.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q05-s26-ultra-512-availability.html",
+      "failReasons": [
+        "critical fact failed: delivery_nov27",
+        "score 0.40 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q06-flip8-reviews",
+      "category": "reviews",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 30657,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_reviews",
+        "codemode",
+        "samsung_get_reviews",
+        "samsung_get_reviews",
+        "samsung_get_reviews",
+        "samsung_get_reviews",
+        "codemode",
+        "samsung_get_reviews",
+        "samsung_get_reviews",
+        "samsung_get_device_facts",
+        "codemode",
+        "samsung_get_reviews",
+        "codemode",
+        "samsung_get_reviews",
+        "codemode",
+        "samsung_get_reviews",
+        "samsung_get_reviews",
+        "samsung_get_reviews"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q06-flip8-reviews/2026-12-02T05-45-24-686Z_01a23549-47cd-722c-b9dc-2e495845b76f.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q06-flip8-reviews.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q07-s26-series-screen-sizes",
+      "category": "spec_comparison",
+      "status": "ok",
+      "pass": true,
+      "score": 0.8888888888888888,
+      "latencyMs": 10516,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_specs",
+        "samsung_get_specs",
+        "samsung_get_specs"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q07-s26-series-screen-sizes/2026-12-02T05-45-31-489Z_01a23549-6260-71f0-9918-19765fcd6f05.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q07-s26-series-screen-sizes.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q08-s-pen-cheapest",
+      "category": "price_deals",
+      "status": "ok",
+      "pass": false,
+      "score": 0.6,
+      "latencyMs": 8753,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_device_facts"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q08-s-pen-cheapest/2026-12-02T05-45-34-580Z_01a23549-6e74-76f8-9eec-0d4a4cc9bce2.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q08-s-pen-cheapest.html",
+      "failReasons": [
+        "critical fact failed: lowest_price",
+        "score 0.60 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q09-s26plus-vs-ultra-camera-battery",
+      "category": "spec_comparison",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 13113,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_search",
+        "samsung_compare",
+        "codemode",
+        "samsung_get_product",
+        "samsung_get_product"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T05-45-41-998Z_01a23549-8b6d-7651-8b59-8432634bae82.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q09-s26plus-vs-ultra-camera-battery.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q10-fold8-trade-in",
+      "category": "trade_in",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 13689,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_trade_in",
+        "samsung_get_offers"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q10-fold8-trade-in/2026-12-02T05-45-43-336Z_01a23549-90a8-7300-b63f-328f56682825.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q10-fold8-trade-in.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q11-la-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 10597,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_lookup_sku",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q11-la-s26u-delivery-pickup/2026-12-02T05-45-55-117Z_01a23549-bead-7457-8ab9-6a5e27e51659.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q11-la-s26u-delivery-pickup.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q12-nyc-fridge-delivery-services",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0.9,
+      "latencyMs": 13356,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_lookup_sku",
+        "codemode",
+        "samsung_search",
+        "codemode",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q12-nyc-fridge-delivery-services/2026-12-02T05-45-55-336Z_01a23549-bf87-70a5-899a-7c05eaa36d5d.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q12-nyc-fridge-delivery-services.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)"
+      ]
+    },
+    {
+      "taskId": "q13-chicago-tv-delivery-mounting",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 0.75,
+      "latencyMs": 12156,
+      "tools": [
+        "codemode",
+        "samsung_lookup_sku",
+        "samsung_search",
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T05-45-57-026Z_01a23549-c622-7167-97b2-6a7c6f3c9fdb.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q13-chicago-tv-delivery-mounting.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q14-houston-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 13627,
+      "tools": [
+        "codemode",
+        "samsung_lookup_sku",
+        "samsung_search",
+        "samsung_get_product",
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q14-houston-s26u-delivery-pickup/2026-12-02T05-46-05-708Z_01a23549-e80c-7466-8e8b-b41ef127e518.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q14-houston-s26u-delivery-pickup.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q15-seattle-fridge-tv-delivery",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0.7000000000000001,
+      "latencyMs": 10412,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T05-46-08-698Z_01a23549-f3ba-721e-ad28-5178d3a50b7e.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q15-seattle-fridge-tv-delivery.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)"
+      ]
+    }
+  ]
+}

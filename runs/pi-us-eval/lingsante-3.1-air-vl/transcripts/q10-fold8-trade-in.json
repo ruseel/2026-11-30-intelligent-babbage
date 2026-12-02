@@ -1,0 +1,33 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/inclusionai/lingsante-3.1-air-vl",
+  "startedAt": "2026-12-02T06:28:50.001Z",
+  "latencyMs": 14363,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "I'll look up the Galaxy Z Fold8, the trade-in program, and any current offers.Trade-in data is in. Now let me check the Z Fold8's own purchase page offers for any Black Friday discount.\nHere's what I found for the **Galaxy Z Fold8** ([samsung.com buy page](https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/), fetched 2026-12-02):\n\n**1. Most instant trade-in credit: up to $800**\nSamsung's promo lists the Galaxy Z Fold8 at \"up to $800 instant trade-in credit or $300 without trade-in\" ([trade-in page](https://www.samsung.com/us/trade-in/), promo window 12/01/26 – 12/13/26). The actual credit depends on your old device's model and condition — the offers data confirms a max of **$800** for the best eligible, non-cracked device (Samsung, Apple, and Google devices qualify).\n\n**2. Yes — there's a Black Friday (Cyber Week) discount**\nEvery Z Fold8 variant carries a **CYBER WEEK** badge, and the public offer is a **$300 instant discount when you don't trade in a device**, ending **2026-12-14**. Example: 256GB Unlocked is **$1,599.99** (list $1,899.99) — or 512GB for $1,799.99. Note: this $300 discount and the up-to-$800 trade-in credit are mutually exclusive — you pick one.\n\n**3. If you forget to ship your old phone…**\n- You have **15 days** from receipt of your new device to ship the trade-in phone. If it never arrives, Samsung **charges your original payment method back for the full trade-in credit** you applied at checkout ([key terms](https://www.samsung.com/us/trade-in/)).\n- If the device arrives but fails eligibility (e.g., cracked beyond program terms, water damage, missing FCC ID), you're charged back for the credit **minus a $25 deduction**.\n- The phone you purchased is yours either way — you keep it, but the $800 (or $300 discount, if you went that route) is no longer on the table. If you simply change your mind before shipping, the same $800 charge-back applies ~15 days after delivery.\n\nSo the best play if you want the maximum discount: trade in an eligible device for up to $800 off (ending 12/31 per the offers data) rather than taking the $300 no-trade-in Cyber Week price cut."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_trade_in",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_offers"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lingsante-3.1-air-vl/sessions/q10-fold8-trade-in/2026-12-02T06-28-50-177Z_01a23571-0980-72f0-b16b-aee43ff1f487.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/lingsante-3.1-air-vl/html/q10-fold8-trade-in.html"
+  }
+}

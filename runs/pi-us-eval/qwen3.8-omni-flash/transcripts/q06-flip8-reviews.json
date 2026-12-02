@@ -1,0 +1,26 @@
+{
+  "taskId": "q06-flip8-reviews",
+  "adapter": "pi-rpc:openrouter/qwen/qwen3.8-omni-flash",
+  "startedAt": "2026-12-02T06:07:47.024Z",
+  "latencyMs": 465190,
+  "status": "timeout",
+  "error": "timeout after 120000ms",
+  "request": {
+    "taskId": "q06-flip8-reviews",
+    "question": "I overthink every purchase. Before I switch to the Galaxy Z Flip8, how do buyers rate it on Samsung.com, and is there anything people commonly complain about?",
+    "persona": {
+      "summary": "Natividad Vazquez is a detail‑driven HR leader who tames their anxiety through yoga, channels their cultural cooking into family gatherings, and meticulously balances ambition with a lingering worry about perfection.",
+      "age": 44,
+      "occupation": "human_resources_worker",
+      "location": "Littleton, CO"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/sessions/q06-flip8-reviews/2026-12-02T06-07-47-187Z_01a2355d-c3f2-7504-9d6d-8794a123c20b.jsonl"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "model": "openrouter/openai/gpt-6-luna-pro",
+  "generatedAt": "2026-12-02T05:48:49.145Z",
+  "total": 15,
+  "passed": 12,
+  "meanScore": 0.8475925925925926,
+  "tasks": [
+    {
+      "taskId": "q01-s26-ultra-camera-zoom",
+      "category": "specs",
+      "status": "ok",
+      "pass": true,
+      "score": 0.875,
+      "latencyMs": 11954,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_specs"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q01-s26-ultra-camera-zoom/2026-12-02T05-46-19-516Z_01a2354a-1dfc-7244-a4a6-9cdb2ec59950.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q01-s26-ultra-camera-zoom.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q02-s26-256gb-price",
+      "category": "price_deals",
+      "status": "ok",
+      "pass": false,
+      "score": 0.4,
+      "latencyMs": 32627,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "codemode",
+        "codemode",
+        "samsung_get_product",
+        "samsung_get_offers"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q02-s26-256gb-price/2026-12-02T05-46-19-526Z_01a2354a-1e06-778d-9478-989058d27806.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q02-s26-256gb-price.html",
+      "failReasons": [
+        "critical fact failed: price_256gb",
+        "score 0.40 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q03-a57-water-battery",
+      "category": "specs",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 29012,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "codemode",
+        "samsung_get_device_facts",
+        "samsung_get_product",
+        "samsung_get_specs"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q03-a57-water-battery/2026-12-02T05-46-19-535Z_01a2354a-1e0f-7212-a0f4-4344879eda1c.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q03-a57-water-battery.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q04-fold8-ultra-options-spen",
+      "category": "options",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 18836,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "codemode",
+        "samsung_get_product",
+        "samsung_get_device_facts",
+        "samsung_get_faq"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q04-fold8-ultra-options-spen/2026-12-02T05-46-31-464Z_01a2354a-4ca8-77cb-a544-a1d1dbfec37e.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q04-fold8-ultra-options-spen.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q05-s26-ultra-512-availability",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0.4,
+      "latencyMs": 26283,
+      "tools": [
+        "codemode",
+        "codemode",
+        "codemode",
+        "samsung_search",
+        "samsung_get_product"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q05-s26-ultra-512-availability/2026-12-02T05-46-48-530Z_01a2354a-8f52-718e-8905-17e8a6a56fd6.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q05-s26-ultra-512-availability.html",
+      "failReasons": [
+        "critical fact failed: delivery_nov27",
+        "score 0.40 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q06-flip8-reviews",
+      "category": "reviews",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 35029,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_reviews",
+        "codemode",
+        "samsung_get_reviews"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q06-flip8-reviews/2026-12-02T05-46-50-302Z_01a2354a-963e-77c5-95e0-a116310af1c7.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q06-flip8-reviews.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q07-s26-series-screen-sizes",
+      "category": "spec_comparison",
+      "status": "ok",
+      "pass": true,
+      "score": 0.8888888888888888,
+      "latencyMs": 20271,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "codemode",
+        "samsung_get_specs",
+        "samsung_get_specs",
+        "samsung_get_specs"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q07-s26-series-screen-sizes/2026-12-02T05-46-52-142Z_01a2354a-9d6e-7268-abe1-87228b3b2afa.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q07-s26-series-screen-sizes.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q08-s-pen-cheapest",
+      "category": "price_deals",
+      "status": "ok",
+      "pass": false,
+      "score": 0.6,
+      "latencyMs": 34926,
+      "tools": [
+        "codemode",
+        "codemode",
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_device_facts"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q08-s-pen-cheapest/2026-12-02T05-47-12-417Z_01a2354a-eca1-74e7-b022-7a5515717dd1.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q08-s-pen-cheapest.html",
+      "failReasons": [
+        "critical fact failed: lowest_price",
+        "score 0.60 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q09-s26plus-vs-ultra-camera-battery",
+      "category": "spec_comparison",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 36170,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "codemode",
+        "codemode",
+        "samsung_get_specs",
+        "samsung_get_specs"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T05-47-14-805Z_01a2354a-f5f5-7793-84f9-69ba7228335b.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q09-s26plus-vs-ultra-camera-battery.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q10-fold8-trade-in",
+      "category": "trade_in",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 13285,
+      "tools": [
+        "codemode",
+        "samsung_search",
+        "samsung_get_trade_in"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q10-fold8-trade-in/2026-12-02T05-47-25-331Z_01a2354b-1f12-71d3-a011-ef1300eb159a.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q10-fold8-trade-in.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q11-la-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 33782,
+      "tools": [
+        "codemode",
+        "codemode",
+        "codemode",
+        "samsung_search",
+        "samsung_get_product",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q11-la-s26u-delivery-pickup/2026-12-02T05-47-38-616Z_01a2354b-52f7-7044-99b5-66135af86698.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q11-la-s26u-delivery-pickup.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q12-nyc-fridge-delivery-services",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 29447,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options",
+        "codemode",
+        "samsung_lookup_sku"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q12-nyc-fridge-delivery-services/2026-12-02T05-47-47-339Z_01a2354b-750b-7627-99b9-6cb2c48c246b.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q12-nyc-fridge-delivery-services.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q13-chicago-tv-delivery-mounting",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 0.75,
+      "latencyMs": 36017,
+      "tools": [
+        "codemode",
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options",
+        "samsung_lookup_sku"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T05-47-50-984Z_01a2354b-8348-7681-8adb-f31693fabbbe.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q13-chicago-tv-delivery-mounting.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q14-houston-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 1,
+      "latencyMs": 20008,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_lookup_sku",
+        "samsung_get_delivery_options"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q14-houston-s26u-delivery-pickup/2026-12-02T05-48-12-413Z_01a2354b-d6fc-72b3-a791-bdc8dd9e976a.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q14-houston-s26u-delivery-pickup.html",
+      "failReasons": []
+    },
+    {
+      "taskId": "q15-seattle-fridge-tv-delivery",
+      "category": "availability",
+      "status": "ok",
+      "pass": true,
+      "score": 0.8,
+      "latencyMs": 32503,
+      "tools": [
+        "codemode",
+        "codemode",
+        "samsung_get_delivery_options",
+        "samsung_get_delivery_options",
+        "codemode",
+        "samsung_lookup_sku",
+        "samsung_lookup_sku"
+      ],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T05-48-16-793Z_01a2354b-e818-72c2-b17d-c27689f086bb.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna-pro/html/q15-seattle-fridge-tv-delivery.html",
+      "failReasons": []
+    }
+  ]
+}

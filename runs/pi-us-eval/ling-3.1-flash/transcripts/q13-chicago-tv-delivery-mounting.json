@@ -1,0 +1,51 @@
+{
+  "taskId": "q13-chicago-tv-delivery-mounting",
+  "adapter": "pi-rpc:openrouter/inclusionai/ling-3.1-flash",
+  "startedAt": "2026-12-02T06:33:39.509Z",
+  "latencyMs": 69510,
+  "status": "ok",
+  "request": {
+    "taskId": "q13-chicago-tv-delivery-mounting",
+    "question": "I want the 65-inch Neo QLED 4K TV QN1EH (QN65QN1EHAFXZA) delivered to Chicago (ZIP 60601). What delivery or pickup options and date are listed, and how much are White Glove and Professional TV Mounting?",
+    "persona": {
+      "summary": "Nicholas Velez is a solitary, competitive insurance veteran who channels worry into meticulous risk analysis, finds peace in early‑morning fly fishing, and balances disciplined financial habits with occasional splurges on high‑end gear.",
+      "age": 58,
+      "occupation": "insurance_sales_agent",
+      "location": "Rincon, PR"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For the **65″ Neo QLED 4K TV QN1EH (QN65QN1EHAFXZA)** shipped to **Chicago, ZIP 60601**, Samsung.com lists (as of **2026-12-02**, source: live ZIP-specific delivery API):\n\n**Delivery / pickup options** — all free, all showing **\"Get it Dec. 8\"** (earliest delivery date: **2026-12-08**):\n- **Standard** delivery — $0, \"Get it Dec. 8\"\n- **NEXT DAY DELIVERY** — $0, \"Get it Dec. 8\"\n- **Store Pickup** — $0, \"Get it Dec. 8\" (in-store pickup is available for this ZIP)\n\n**Add-on services:**\n- **White Glove** (\"White glove Television and Home Theater Accessories\"): **$35.00**\n- **Professional TV Mounting** (installation): **$159.00**\n\nAlso available for this SKU: warranty and VIP Advantage offers (no prices listed in the delivery response).\n\nSource: samsung.com delivery-options API for ZIP 60601, fetchedAt 2026-12-02T06:33:53.708Z. Product page: https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza\n\nOne caveat: the SKU still resolves in Samsung's live delivery/pricing API, but the cached family buy page (\"qled-tv\") currently reports no active buy page, so options above reflect the live ZIP-specific quote at fetch time."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_lookup_sku",
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_delivery_options",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_group_skus",
+      "samsung_get_product",
+      "samsung_search",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_get_specs",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ling-3.1-flash/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T06-33-39-680Z_01a23575-7460-75a9-a620-494e8b593276.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ling-3.1-flash/html/q13-chicago-tv-delivery-mounting.html"
+  }
+}

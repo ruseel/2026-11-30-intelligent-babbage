@@ -1,0 +1,37 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/prism-ml/ternary-bonsai-2-27b",
+  "startedAt": "2026-12-02T06:59:29.487Z",
+  "latencyMs": 113643,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "## Galaxy S26+ vs S26 Ultra — Camera & Battery\n\nFor street photography, the camera gap is the big one. Battery life is nearly identical.\n\n### Camera\n\n| | Galaxy S26+ | Galaxy S26 Ultra |\n|---|---|---|\n| **Rear sensors** | 50MP + 10MP + 12MP (3 cams) | 200MP + 50MP + 50MP + 10MP (4 cams) |\n| **Apertures** | F1.8 / F2.4 / F2.2 | F1.4 / F2.9 / F1.9 / F2.4 |\n| **Optical zoom** | 3x (optical-quality 2x via Adaptive Pixel) | 3x and 5x (optical-quality 2x & 10x via Adaptive Pixel) |\n| **Digital zoom** | Up to 30x | Up to 100x |\n| **Laser AF** | — | Yes |\n| **Front camera** | 12MP, F2.2 | 12MP, F2.2 |\n| **Video** | 8K @30fps, slow-mo to 240fps FHD | 8K @30fps, slow-mo to 240fps FHD |\n\n**What this means for your street work:**\n- The **Ultra's 50MP telephoto with 5x optical zoom** is the standout. You can compress a subject from across the street without cropping, and the 200MP main sensor gives you a ton of room to crop. The F1.4 main lens also helps in low light (evenings, under bridges, indoor).\n- The **S26+'s 3x optical zoom** is solid for street distance work, but its digital ceiling (30x) is half the Ultra's (100x), and it lacks the dedicated long-reach 5x lens.\n\n### Battery\n\n| | S26+ | S26 Ultra |\n|---|---|---|\n| **Capacity** | 4,900 mAh | 5,000 mAh |\n| **Video playback** | Up to 31 hrs | Up to 31 hrs |\n| **Chemistry / removable** | Li-ion / No | Li-ion / No |\n\nPractically the same — a 100mAh difference won't matter in a day of shooting.\n\n**Bottom line:** If zoom and low-light sensor quality matter for your weekend street shoots, the **S26 Ultra** is the stronger camera. The **S26+** is the lighter, cheaper pick that still handles everyday street shooting well, with essentially equal battery.\n\nSources:\n- S26+ — https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/ (fetchedAt 2026-12-02T07:00:23Z)\n- S26 Ultra — https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/ (fetchedAt 2026-12-02T07:00:23Z)\n\nRelated families (S26+ page): Galaxy S26 FE (from $699.99), Galaxy S26 (from $999.99)."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_compare",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-27b/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-59-29-733Z_01a2358d-1b45-70a9-a2e1-309c21443675.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-27b/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

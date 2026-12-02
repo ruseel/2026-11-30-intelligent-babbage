@@ -1,0 +1,38 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/xiaomi/mimo-v2.6-flash",
+  "startedAt": "2026-12-02T06:05:18.999Z",
+  "latencyMs": 37778,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "## Galaxy Z Fold8 — trade-in, discounts, and the ship-back rule\n\n**1. Max instant trade-in credit: up to $800**\n- Source: https://www.samsung.com/us/trade-in/ (fetchedAt `2026-12-02T06:05:25.585Z`) — \"Galaxy Z Fold8: Get up to $800 instant trade-in credit or $300 without trade-in,\" promo window **12/01/26 – 12/13/26**\n- Buy page confirms: \"Up to $800 instant trade-in credit for the best eligible, non-cracked device; the actual credit depends on the device\" (endsOn `2026-12-31`)\n- https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/ (offers asOf `2026-12-02T06:05:39.726Z`)\n- It's **either** the $800 trade-in **or** the $300 no-trade-in instant discount — the data marks them `exclusiveWith` each other (\"cannot be combined, choose one\"). Note the trade-in program's own terms: trade-in can't be combined with other Samsung promotions unless the terms specifically allow it.\n\n**2. Black Friday discount: none live right now**\n- Today is Dec 2, 2026 (asOf `2026-12-02T06:05:39.726Z`), so Black Friday (Nov 27) has passed, and no Black Friday–labeled offer appears in the current offers data.\n- What *is* live instead: a **$300 instant discount with no trade-in, ends 2026-12-14** (promo window 12/01/26–12/13/26). That's reflected in the prices: 256GB Unlocked **$1,599.99** (list $1,899.99), 512GB $1,799.99 (list $2,099.99), 1TB $2,199.99 (list $2,499.99) — all in stock at https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/\n- There are also 4 extra offers (up to $350 no-trade-in discount, $400 storage upgrade, $200 instant discount) that require a special campaign code — not public prices and not stackable.\n\n**3. If you forget to send your old phone in**\nFrom https://www.samsung.com/us/trade-in/ (fetchedAt `2026-12-02T06:05:25.585Z`):\n- **15 days** after you receive your new device, Samsung charges back the trade-in credit applied to your purchase to your original payment method (shipBackWindowDays = 15).\n- If you *do* send it within 15 days but it fails eligibility, Samsung charges back the credit **minus $25** (rejectedDeviceDeduction = $25) — and a device judged ineligible is valued at $0; you then have 7 days to request it back free of charge via My Orders.\n- If Samsung returns your rejected device to you, you don't keep the credit: they charge your payment account for the full trade-in value.\n- Practical note from the FAQ: you get the new phone first, so you can transfer data via Smart Switch, then ship your old phone within 15 days using the prepaid label."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_trade_in",
+      "codemode",
+      "samsung_search",
+      "samsung_get_trade_in",
+      "codemode",
+      "codemode",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_offers"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/sessions/q10-fold8-trade-in/2026-12-02T06-05-19-163Z_01a2355b-81bb-710e-a1bc-ea101a77ad17.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/html/q10-fold8-trade-in.html"
+  }
+}

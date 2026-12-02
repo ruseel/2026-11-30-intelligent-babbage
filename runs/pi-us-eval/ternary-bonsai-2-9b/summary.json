@@ -1,0 +1,262 @@
+{
+  "model": "openrouter/prism-ml/ternary-bonsai-2-9b",
+  "generatedAt": "2026-12-02T07:04:59.510Z",
+  "total": 15,
+  "passed": 0,
+  "meanScore": 0,
+  "tasks": [
+    {
+      "taskId": "q01-s26-ultra-camera-zoom",
+      "category": "specs",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 5517,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q01-s26-ultra-camera-zoom/2026-12-02T07-04-33-973Z_01a23591-bfb4-7694-8f1e-2083da41b105.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q01-s26-ultra-camera-zoom.html",
+      "failReasons": [
+        "critical fact failed: main_camera_mp",
+        "critical fact failed: optical_zoom_5x",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q02-s26-256gb-price",
+      "category": "price_deals",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 5730,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q02-s26-256gb-price/2026-12-02T07-04-33-956Z_01a23591-bfa3-72d8-840e-7f030aabc8fe.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q02-s26-256gb-price.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: price_256gb",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q03-a57-water-battery",
+      "category": "specs",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 3766,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q03-a57-water-battery/2026-12-02T07-04-33-993Z_01a23591-bfc9-77e6-ad22-6b4c07c7605e.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q03-a57-water-battery.html",
+      "failReasons": [
+        "critical fact failed: ip68",
+        "critical fact failed: battery_5000",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q04-fold8-ultra-options-spen",
+      "category": "options",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 6287,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q04-fold8-ultra-options-spen/2026-12-02T07-04-37-758Z_01a23591-ce7e-7111-9eb0-8d20f0280e4c.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q04-fold8-ultra-options-spen.html",
+      "failReasons": [
+        "critical fact failed: colors",
+        "critical fact failed: storage",
+        "critical fact failed: no_s_pen",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q05-s26-ultra-512-availability",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2987,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q05-s26-ultra-512-availability/2026-12-02T07-04-39-509Z_01a23591-d554-75fb-a6c5-a0869523ed48.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q05-s26-ultra-512-availability.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_nov27",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q06-flip8-reviews",
+      "category": "reviews",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2607,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q06-flip8-reviews/2026-12-02T07-04-39-675Z_01a23591-d5fb-7574-b670-fd6b2afe3c7e.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q06-flip8-reviews.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: rating",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q07-s26-series-screen-sizes",
+      "category": "spec_comparison",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2620,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q07-s26-series-screen-sizes/2026-12-02T07-04-42-329Z_01a23591-e059-7346-808f-cb9e29f0a3a7.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q07-s26-series-screen-sizes.html",
+      "failReasons": [
+        "critical fact failed: s26_6_3",
+        "critical fact failed: s26plus_6_7",
+        "critical fact failed: ultra_6_9",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q08-s-pen-cheapest",
+      "category": "price_deals",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2829,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q08-s-pen-cheapest/2026-12-02T07-04-42-455Z_01a23591-e0d7-73a5-8ff3-3c0e2475c3d6.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q08-s-pen-cheapest.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: ultra_has_spen",
+        "critical fact failed: lowest_price",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q09-s26plus-vs-ultra-camera-battery",
+      "category": "spec_comparison",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 5828,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T07-04-44-062Z_01a23591-e71e-756a-8760-4d63c35daa3e.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q09-s26plus-vs-ultra-camera-battery.html",
+      "failReasons": [
+        "critical fact failed: ultra_wide_200",
+        "critical fact failed: ultra_batt_5000",
+        "critical fact failed: plus_batt_4900",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q10-fold8-trade-in",
+      "category": "trade_in",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2700,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q10-fold8-trade-in/2026-12-02T07-04-44-947Z_01a23591-ea93-7210-9ba0-1d5618bd2389.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q10-fold8-trade-in.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: trade_in_800",
+        "critical fact failed: ship_15_days",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q11-la-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 5177,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q11-la-s26u-delivery-pickup/2026-12-02T07-04-45-295Z_01a23591-ebee-73ea-adb5-7842207e3231.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q11-la-s26u-delivery-pickup.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: shipping_methods",
+        "critical fact failed: next_day_cost",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q12-nyc-fridge-delivery-services",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 10074,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q12-nyc-fridge-delivery-services/2026-12-02T07-04-47-664Z_01a23591-f530-7413-913a-bb2a3130b790.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q12-nyc-fridge-delivery-services.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_mode",
+        "critical fact failed: install_fee",
+        "critical fact failed: haulaway_fee",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q13-chicago-tv-delivery-mounting",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 9814,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T07-04-49-888Z_01a23591-fde0-7765-b60a-7186b3a20fe2.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q13-chicago-tv-delivery-mounting.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: delivery_modes",
+        "critical fact failed: white_glove_fee",
+        "critical fact failed: mounting_fee",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q14-houston-s26u-delivery-pickup",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 2814,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q14-houston-s26u-delivery-pickup/2026-12-02T07-04-50-507Z_01a23592-004a-7783-ae12-65cd1d341277.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q14-houston-s26u-delivery-pickup.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: shipping_methods",
+        "critical fact failed: next_day_cost",
+        "critical fact failed: pickup_store",
+        "score 0.00 < 0.7"
+      ]
+    },
+    {
+      "taskId": "q15-seattle-fridge-tv-delivery",
+      "category": "availability",
+      "status": "ok",
+      "pass": false,
+      "score": 0,
+      "latencyMs": 3982,
+      "tools": [],
+      "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T07-04-53-339Z_01a23592-0b5b-71ff-af62-f4138dc9d046.jsonl",
+      "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q15-seattle-fridge-tv-delivery.html",
+      "failReasons": [
+        "no samsung.com source URL cited (-0.1)",
+        "critical fact failed: fridge_install",
+        "critical fact failed: tv_mounting",
+        "score 0.00 < 0.7"
+      ]
+    }
+  ]
+}

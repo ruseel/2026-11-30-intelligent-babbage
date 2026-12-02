@@ -1,0 +1,26 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/prism-ml/ternary-bonsai-2-9b",
+  "startedAt": "2026-12-02T07:04:53.147Z",
+  "latencyMs": 3982,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "<tool_call>\n<function=samsung_get_product>\n<parameter=sku>\nRF18A5101S9AA\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=samsung_get_product>\n<parameter=sku>\nQN65QN1EHAFXZA\n</parameter>\n</function>\n</tool_call>"
+  },
+  "meta": {
+    "toolCalls": [],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T07-04-53-339Z_01a23592-0b5b-71ff-af62-f4138dc9d046.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-9b/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}

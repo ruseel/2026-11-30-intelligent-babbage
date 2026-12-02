@@ -1,0 +1,40 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/perceptron/perceptron-mk1.5",
+  "startedAt": "2026-12-02T06:48:16.462Z",
+  "latencyMs": 18877,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Samsung Trade‑In Program – Galaxy Z Fold8**  \n\n| Item | Details (from Samsung.com) |\n|------|----------------------------|\n| **Maximum instant trade‑in credit** | **$800** (instant credit toward a new qualifying Samsung device) |\n| **Credit if you do *not* trade‑in** | $300 (applied as a discount on the purchase price) |\n| **Promotion window** | **12 / 01 / 26 – 12 / 13 / 26** – this period includes the Black Friday shopping weekend (late November) and continues through early December, so the $800 instant credit is available during Black Friday. |\n| **Ship‑back deadline** | You have **15 days** after receiving your new device to ship the old phone back to Samsung. |\n| **If you miss the ship‑back deadline** | • The trade‑in credit you received at checkout will be **charged back** to the payment method used for the purchase.<br>• If the device is later deemed ineligible, Samsung deducts **$25** from the charge‑back amount. |\n| **Program terms & FAQ** | Full program terms, eligibility requirements, and FAQs are listed in the “FAQ” section of the trade‑in page. |\n| **Source** | `fetchedAt: 2026‑12‑02T06:48:18.978Z` – <https://www.samsung.com/us/trade‑in/> |\n\n### Quick take‑aways\n- **Best deal:** Up to **$800 instant credit** when you trade‑in your old phone during the promotion window (which covers Black Friday).  \n- **No trade‑in?** You still get a **$300 discount** on the new Z Fold8.  \n- **Forgot to send it back?** After 15 days the credit is reclaimed from your card (minus a $25 fee if the device is rejected).  \n\nFor more details, see the Samsung Trade‑In page linked above."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_get_trade_in",
+      "codemode",
+      "samsung_get_trade_in",
+      "codemode",
+      "codemode",
+      "samsung_get_trade_in",
+      "codemode",
+      "codemode",
+      "codemode",
+      "samsung_get_trade_in",
+      "codemode",
+      "samsung_get_trade_in"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/perceptron-mk1.5/sessions/q10-fold8-trade-in/2026-12-02T06-48-16-625Z_01a23582-d5f0-7132-9b96-48eb5d7f4861.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/perceptron-mk1.5/html/q10-fold8-trade-in.html"
+  }
+}

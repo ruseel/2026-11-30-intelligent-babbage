@@ -1,0 +1,29 @@
+{
+  "taskId": "q02-s26-256gb-price",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini4",
+  "startedAt": "2026-12-02T06:26:50.710Z",
+  "latencyMs": 3668,
+  "status": "error",
+  "error": "400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.samsung_search'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n",
+  "request": {
+    "taskId": "q02-s26-256gb-price",
+    "question": "I'm a pastor on a tight budget. What does the unlocked Galaxy S26 with 256GB cost on Samsung.com right now, and how much is that off the regular price?",
+    "persona": {
+      "summary": "Virgil Fortune, a structured yet worry‑prone pastor, channels meticulous organization into community service while secretly binge‑watching true‑crime documentaries to unwind.",
+      "age": 30,
+      "occupation": "clergy",
+      "location": "Brockton, MA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "tools.samsung_search"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q02-s26-256gb-price/2026-12-02T06-26-50-890Z_01a2356f-3789-769b-b065-ce23c465cd44.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q02-s26-256gb-price.html"
+  }
+}

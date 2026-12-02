@@ -1,0 +1,34 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/anthropic/claude-haiku-5.5",
+  "startedAt": "2026-12-02T05:45:41.857Z",
+  "latencyMs": 13113,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy S26+ vs. S26 Ultra: cameras and battery**\n\n**Cameras**\n\n| | Galaxy S26+ | Galaxy S26 Ultra |\n|---|---|---|\n| Rear lenses | 50MP wide + 10MP telephoto + 12MP ultrawide | 200MP wide + 50MP telephoto + 50MP ultrawide + 10MP telephoto |\n| Wide aperture | F1.8 | F1.4 (wide lens) |\n| Optical zoom | 3x (plus 2x optical-quality) | 3x and 5x (plus 2x and 10x optical-quality) |\n| Digital zoom | up to 30x | up to 100x |\n| Laser AF sensor | Not listed | Yes |\n| Front camera | 12MP, F2.2 | 12MP, F2.2 |\n| Video | 8K at 30fps | 8K at 30fps |\n\nFor weekend street shooting, the Ultra has the faster wide lens and the extra telephoto, which helps for candid shots at a distance. The S26+ has fewer lenses and less zoom reach.\n\n**Battery**\n\n- S26+: 4,900 mAh typical\n- S26 Ultra: 5,000 mAh typical\n- Both: video playback up to 31 hours, non-removable Li-ion\n\nThe capacity difference is small, so battery life should be similar. Neither phone has a removable battery.\n\n**Sources**\n- S26+: https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/ (fetchedAt 2026-12-02T05:45:47Z)\n- S26 Ultra: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/ (fetchedAt 2026-12-02T05:45:47Z)\n\nI didn't check prices for this comparison. Ask if you want current pricing for either model."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_search",
+      "samsung_compare",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_product"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T05-45-41-998Z_01a23549-8b6d-7651-8b59-8432634bae82.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

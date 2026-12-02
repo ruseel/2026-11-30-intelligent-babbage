@@ -1,0 +1,34 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/tencent/hy4-flash",
+  "startedAt": "2026-12-02T05:51:08.749Z",
+  "latencyMs": 18721,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy S26 Ultra camera — main sensor and zoom**\n\n- **Main (wide) camera:** **200 MP** (f/1.4). The full rear array is 200 MP + 50 MP + 50 MP + 10 MP.\n- **Optical zoom:** **3x and 5x** (true optical). Samsung also lists **2x and 10x \"optical quality\" zoom**, enabled by the Adaptive Pixel sensor.\n- **AI/digital zoom:** **up to 100x**. Samsung's FAQ says Space Zoom reaches 100x seamlessly from 1x using AI-powered zoom processing; AI Zoom analyzes the image in real time to identify subjects and textures and enhance detail as you zoom in.\n\nSo for garden photos, 3x/5x (and the 10x optical-quality mode) are the lens-based zooms; anything approaching 100x is digital zoom with AI enhancement, not additional optical zoom.\n\nSources (samsung.com):\n- Specs: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa — fetchedAt 2026-12-02T05:51:19.022Z\n- FAQ: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/ — fetchedAt 2026-12-02T05:51:19.683Z"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_specs",
+      "samsung_get_device_facts",
+      "samsung_get_faq",
+      "samsung_get_product",
+      "samsung_get_features"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/hy4-flash/sessions/q01-s26-ultra-camera-zoom/2026-12-02T05-51-08-914Z_01a2354e-8872-7639-a52b-a076a259733a.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/hy4-flash/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

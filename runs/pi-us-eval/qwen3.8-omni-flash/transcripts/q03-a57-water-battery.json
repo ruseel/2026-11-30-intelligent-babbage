@@ -1,0 +1,38 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/qwen/qwen3.8-omni-flash",
+  "startedAt": "2026-12-02T06:06:39.630Z",
+  "latencyMs": 34151,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Short answer: yes it's IP68 — but Samsung's own fine print says freshwater lab conditions only, and explicitly \"not recommended for beach or pool use.\"** For pier fishing over saltwater, that's the key caveat.\n\n### Water resistance — Galaxy A57 5G (SM-A576U)\n- **Rating: IP68** dust & water resistance (compare-table facts + buy-page footnote ¹¹)\n- **Legal footnote, verbatim:** *\"Based on lab test conditions for submersion in up to **1.5 meters of freshwater for up to 30 minutes**. Not recommended for beach or pool use. Water and dust resistance of the device is not permanent and may diminish over time due to normal wear and tear.\"*\n- Product FAQ phrases it bluntly: \"Is Galaxy A57 5G waterproof?\" → \"waterproof with an IP68 rating, which means it can withstand water and dust.\"\n\nSo: a dunk in the James River off the pier isn't covered by the rating as written. Saltwater, spray, and repeated immersion wear seals down — and the rating is explicitly non-permanent.\n\n### Battery\n- **5,000 mAh (typical)**; rated minimum **4,905 mAh** (footnote ⁸/B)\n- **Up to 29 hours** video playback\n- **Super Fast Charging 2.0: up to 60% in ~30 minutes** — requires a **45W charger sold separately** (footnotes ⁵/¹⁰)\n- Non-removable Li-ion\n\n### Other stuff that matters to a rough-on-phones guy\n| | |\n|---|---|\n| Build | Gorilla Glass **Victus+** front *and* back, aluminum frame |\n| Body | 161.5 × 76.8 × **6.9 mm**, **179 g** — thin and light, so no thick-buffer unibody |\n| Display | 6.7\" FHD+ Super AMOLED Plus, 120 Hz |\n| Cameras | 50MP main (OIS) + 12MP ultra wide + 5MP macro; 4K@30fps, Super Steady |\n| S Pen | **No** |\n| Storage/RAM | 128GB or 256GB, 8GB RAM |\n| Colors | Awesome Navy, Gray, Icyblue |\n| Price | From **$549.99** |\n\nGiven the 6.9mm glass-back body and the freshwater-only rating, I'd pair it with the **Rugged Case** Samsung lists in the accessories FAQ rather than trust the IP68 seal over the water.\n\n**Sources** (fetchedAt `2026-12-02T06:06:53Z`):\n- Family page: https://www.samsung.com/us/smartphones/galaxy-a57-5g/\n- Buy page + footnotes: https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/\n- Specs: https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_device_facts",
+      "samsung_get_specs",
+      "samsung_get_faq",
+      "samsung_get_footnotes",
+      "samsung_get_product",
+      "codemode",
+      "samsung_get_faq",
+      "samsung_get_footnotes"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/sessions/q03-a57-water-battery/2026-12-02T06-06-39-818Z_01a2355c-bcca-7169-a9c6-1bd99d9d38d2.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/html/q03-a57-water-battery.html"
+  }
+}

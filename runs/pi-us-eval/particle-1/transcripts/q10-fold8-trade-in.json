@@ -1,0 +1,33 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/particle-ai/particle-1",
+  "startedAt": "2026-12-02T06:46:11.594Z",
+  "latencyMs": 7269,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "## Galaxy Z Fold8 — trade-in, current discount, and the send-back rule\n\n**1. Most instant trade-in credit: up to $800**\nTrade-in program page: \"Get up to $800 instant trade-in credit for the best eligible, non-cracked device; the actual credit depends on the device\" — ends **2026-12-31**.\nAlso stated on the trade-in page for Z Fold8: \"Get up to $800 instant trade-in credit **or** $300 without trade-in,\" promo window 12/01/26 – 12/13/26.\n`fetchedAt 2026-12-02T06:46:15.947Z` · https://www.samsung.com/us/trade-in/\n\nNote: the trade-in credit and the $300 no-trade-in instant discount **cannot be combined** (choose one) — samsung_get_offers lists them as `exclusiveWith` each other. So max instant credit if you trade in = **$800 off**; if you don't trade in = **$300 off**.\n\n**2. Black Friday discount?**\nThere is **no offer labeled \"Black Friday\"** in the live data. What's running is a holiday-season discount set (as of 2026-12-02):\n- **$300 instant discount when you do NOT trade in** (ends 2026-12-14, 12 days out) — the phone's own promo\n- 12 add-on deals, e.g. Galaxy Watch Ultra2 bundle $658 instead of $789.98 (save $131.98), Galaxy Watch8 bundle $258.50 instead of $384.98, Buds4 Pro $175 instead of $249.99 (most end 2026-12-07)\n- 6 app perks (Google AI Pro 6 months, Adobe Lightroom 2 months, etc.)\n- 4 more offers exist **only with a special campaign code/link** (e.g. storage upgrade $400, no-trade-in $350, HHPLAG $200) — not public prices and not stackable on the public offers.\n`asOf 2026-12-02T06:46:15.958Z` · https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/\n\nCurrent unlocked pricing (already reflects the $300 no-trade-in discount):\n| Storage | Price | List |\n|---|---|---|\n| 256GB | $1,599.99 | $1,899.99 |\n| 512GB | $1,799.99 | $2,099.99 |\n| 1TB | $2,199.99 | $2,499.99 |\n\n**3. If you forget to send the old phone in**\nYou have **15 days from receipt of your Qualifying Purchase**. Miss it and Samsung **charges back the full trade-in credit** applied to your purchase. If you do send it in time but the device fails eligibility checks, you're charged back the credit **minus $25** (i.e. $25 is deducted/kept). Limit 1 trade-in per purchase.\n`fetchedAt 2026-12-02T06:46:15.947Z` · https://www.samsung.com/us/trade-in/\n\nRelated model (separate page/prices, don't mix): Galaxy Z Fold8 Ultra — also \"up to $800 instant trade-in credit.\""
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_product",
+      "samsung_get_offers",
+      "samsung_get_trade_in"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/particle-1/sessions/q10-fold8-trade-in/2026-12-02T06-46-11-766Z_01a23580-ee35-75fc-8adb-d1443b504947.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/particle-1/html/q10-fold8-trade-in.html"
+  }
+}

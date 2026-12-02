@@ -1,0 +1,32 @@
+{
+  "taskId": "q09-s26plus-vs-ultra-camera-battery",
+  "adapter": "pi-rpc:openrouter/xiaomi/mimo-v2.6-flash",
+  "startedAt": "2026-12-02T06:04:56.307Z",
+  "latencyMs": 28392,
+  "status": "ok",
+  "request": {
+    "taskId": "q09-s26plus-vs-ultra-camera-battery",
+    "question": "I shoot street photography on weekends around Cincinnati. How do the cameras and battery on the Galaxy S26+ compare with the S26 Ultra?",
+    "persona": {
+      "summary": "Michael Falgout blends methodical sales leadership with a restless artistic curiosity, scheduling every weekend yet still finding room for spontaneous camera walks, a habit of over‑spicing dinner, and a tendency to procrastinate on dental appointments.",
+      "age": 57,
+      "occupation": "first_line_supervisor_of_non_retail_sales_worker",
+      "location": "Cincinnati, OH"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Camera & battery: Galaxy S26+ vs Galaxy S26 Ultra** (samsung.com compare, fetchedAt 2026-12-02T06:05Z)\n\nSources:\n- S26+ — https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/\n- S26 Ultra — https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/\n\n**Cameras**\n| | S26+ | S26 Ultra |\n|---|---|---|\n| Rear resolution | 50 MP + 10 MP + 12 MP (F1.8 / F2.4 / F2.2) | 200 MP + 50 MP + 50 MP + 10 MP (F1.4 / F2.9 / F1.9 / F2.4) |\n| Zoom | Optical 3x, optical-quality 2x, digital up to 30x | Optical 3x **and 5x**, optical-quality 2x and 10x, digital up to 100x |\n| Laser AF | — | Yes |\n| OIS / AF (rear) | Yes / Yes | Yes / Yes |\n| Front | 12 MP, F2.2, AF | 12 MP, F2.2, AF |\n| Video | 8K (7680×4320)@30fps | 8K (7680×4320)@30fps |\n| Slow motion | 240fps FHD, 120fps FHD/UHD | Same |\n\nFor street shooting: the Ultra's 200 MP main sensor, wider F1.4 aperture, extra 50 MP lenses, laser autofocus and 5x/10x optical reach give it the edge; the S26+ covers the fundamentals (50 MP main, OIS, AF, 3x optical, 8K video).\n\n**Battery**\n| | S26+ | S26 Ultra |\n|---|---|---|\n| Capacity | 4,900 mAh | 5,000 mAh |\n| Video playback | Up to 31 hrs | Up to 31 hrs |\n| Chemistry / removable | Li-Ion / No | Li-Ion / No |\n\nBattery is essentially a wash — 100 mAh difference, same rated playback.\n\n**Price:** S26+ $1,199.99 · S26 Ultra $1,599.99 (compare rows; as of the fetch above).\n\nS26+ relatedFamilies: Galaxy S26 FE from $699.99, Galaxy S26 from $999.99."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_product",
+      "samsung_compare"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/sessions/q09-s26plus-vs-ultra-camera-battery/2026-12-02T06-04-56-490Z_01a2355b-292a-75ed-87f7-f02751598e82.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/mimo-v2.6-flash/html/q09-s26plus-vs-ultra-camera-battery.html"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "taskId": "q03-a57-water-battery",
+  "adapter": "pi-rpc:openrouter/ricursiveai/ripple-65b-preview",
+  "startedAt": "2026-12-02T06:40:53.957Z",
+  "latencyMs": 21127,
+  "status": "ok",
+  "request": {
+    "taskId": "q03-a57-water-battery",
+    "question": "I fish off the piers around Newport News and I'm rough on phones. Is the Galaxy A57 5G actually water resistant, and how big is its battery?",
+    "persona": {
+      "summary": "Karen Bowman blends meticulous aircraft maintenance expertise with a hobbyist’s love for model planes, woodworking, and seafood cooking, all while juggling a steady savings plan, a habit of late‑night crosswords, and occasional neglect of flossing.",
+      "age": 32,
+      "occupation": "aircraft_mechanic_or_service_technician",
+      "location": "Newport News, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "**Galaxy A57 5G — water resistance & battery**\n\n**Water resistance: Yes, it's IP68 rated.** The Galaxy A57 5G carries an IP68 dust & water resistance rating, per the product's device facts (fetched 2026-12-02T06:41:02Z) and the buy-page footnote (fetched 2026-12-02T06:40:59Z). The FAQ on the product page confirms it: \"Galaxy A57 5G is waterproof with an IP68 rating.\"\n\nThe fine print matters for someone fishing off piers, though:\n- Lab-tested to survive **submersion in up to 1.5 m of freshwater for up to 30 minutes**.\n- **\"Not recommended for beach or pool use\"** — so salt water, chlorinated water, and the kind of splash-and-spray environment around a pier aren't covered by that rating.\n- Water/dust resistance **isn't permanent** and can diminish over time with normal wear and tear.\n\nSo: fine for rain, splashes, and an accidental dunk in fresh water; for regular saltwater exposure I'd still suggest a waterproof case.\n\n**Battery: 5,000 mAh.** The device facts list a 5,000 mAh battery with up to 29 hours of video playback. Per the footnote, that's the *typical* capacity (rated/minimum is 4,905 mAh), and actual life varies with network and usage. Charging is up to 45W Super Fast Charging (charger sold separately), with up to 60% charge in 30 minutes.\n\nSources:\n- Device facts: samsung configurator product data (fetched 2026-12-02T06:41:02Z)\n- Buy page footnote: https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/galaxy-a57-5g-128gb-unlocked-sku-sm-a576udbaxaa (fetched 2026-12-02T06:40:59Z)\n- Product FAQ: https://www.samsung.com/us/smartphones/galaxy-a57-5g/ (fetched 2026-12-02T06:41:02Z)"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_device_facts",
+      "samsung_get_specs",
+      "samsung_get_faq",
+      "codemode",
+      "samsung_get_footnotes",
+      "samsung_get_footnotes"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ripple-65b-preview/sessions/q03-a57-water-battery/2026-12-02T06-40-54-121Z_01a2357c-1569-72c3-ab73-214618a8d094.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ripple-65b-preview/html/q03-a57-water-battery.html"
+  }
+}

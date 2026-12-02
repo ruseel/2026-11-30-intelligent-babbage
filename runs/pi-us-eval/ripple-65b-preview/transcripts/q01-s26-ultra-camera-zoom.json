@@ -1,0 +1,37 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/ricursiveai/ripple-65b-preview",
+  "startedAt": "2026-12-02T06:40:53.953Z",
+  "latencyMs": 23425,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "## Galaxy S26 Ultra camera zoom for your garden\n\n**Main camera resolution:** **200 MP** — the 200 MP Wide sensor with an F1.4 aperture, described by Samsung as ideal for ultra-high-resolution photos and fine detail. The full rear setup is **200 MP Wide + 50 MP Ultra Wide + 50 MP 5x Telephoto + 10 MP 3x Telephoto**.\n\n**Zoom capability** (from the product spec sheet and FAQ):\n\n| Zoom type | What the S26 Ultra offers |\n|---|---|\n| True optical zoom | **3x and 5x** (dedicated 10 MP 3x and 50 MP 5x telephoto lenses) |\n| \"Optical quality\" zoom | **2x and 10x** — enabled by the high-resolution Adaptive Pixel sensor (not a separate lens) |\n| AI / digital zoom (Space Zoom) | **up to 100x**, with AI Zoom enhancing details in real time as you zoom in |\n\nSo: optical reach tops out at **5x** with actual lens power (10x is sensor-crop quality), and anything beyond that up to **100x** is AI-assisted digital zoom — better than nothing for distant garden subjects, but not true optical quality.\n\nSources: https://www.samsung.com/us/smartphones/galaxy-s26-ultra/ (specs fetched 2026-12-02T06:41:02Z; FAQ fetched 2026-12-02T06:41:02Z). The FAQ also notes the 50 MP Telephoto opens to F2.9 for improved low-light brightness at 5x."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "codemode",
+      "samsung_get_specs",
+      "samsung_get_device_facts",
+      "samsung_get_faq",
+      "codemode",
+      "samsung_search",
+      "samsung_get_specs",
+      "samsung_get_faq"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ripple-65b-preview/sessions/q01-s26-ultra-camera-zoom/2026-12-02T06-40-54-120Z_01a2357c-1568-7681-b997-6f7c5c2146d7.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ripple-65b-preview/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/qwen/qwen3.8-omni-flash",
+  "startedAt": "2026-12-02T06:15:32.293Z",
+  "latencyMs": 35318,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Here's what's live on samsung.com right now (fetched **2026‑12‑02T06:15:48Z**):\n\n## 1. Max instant trade‑in credit: **up to $800**\nFrom the Trade‑In program page for **Galaxy Z Fold8**: *\"Light on weight, heavy on features. Get up to $800 instant trade‑in credit or $300 without trade‑in.\"* Promo window **12/01/26 – 12/13/26**.\n- \"Up to $800\" = best condition, **eligible, non‑cracked** device; your actual credit depends on the model/condition you hand in.\n- The $800 trade‑in credit and the **$300 no‑trade‑in instant discount cannot be combined — pick one.**\n- Limit 1 trade‑in per qualifying purchase; the Trade‑In Program can't be combined with other Samsung/carrier/retailer promos unless the terms explicitly say so.\n- Source: https://www.samsung.com/us/trade-in/ (fetchedAt 2026‑12‑02T06:15:46Z)\n\n## 2. Black Friday discount: none listed under that name\nThere's no Black Friday–branded offer on the Z Fold8 buy page today. What's actually running:\n- **$300 instant discount when you do NOT trade in** a device — ends **2026‑12‑14**. It's already reflected in the price: 256GB **$1,599.99** (list $1,899.99), 512GB $1,799.99 (list $2,099.99), 1TB $2,199.99 (list $2,499.99), all In stock, Unlocked, in Lavender/Pistachio/Graphite/Cream.\n- **Accessory/wearable bundles ending 2026‑12‑07**: Galaxy Watch Ultra2 bundle $658 (save $131.98), Galaxy Watch8 bundle $258.50 (save $126.48), Galaxy Buds4 Pro $175 (save $74.99), 30% off SmartTag3 & cases.\n- 4 more offers (e.g. $400 storage upgrade, $350 no‑trade‑in, $200 instant discount) exist **only with a special campaign link/code** — not public prices, and not additive on top of the above.\n- Source: https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/\n\n## 3. If you forget to mail in your old phone\nThe credit is applied **instantly at purchase**, and you then have **15 days from receiving your new device** to send the old one in:\n- **Miss the 15 days → you're charged back the full trade‑in credit** that was applied to your order.\n- **Send it within 15 days but it fails eligibility → charged back the credit minus $25** (so you keep $25 of it).\n- If Samsung rates your device as ineligible/non‑qualifying, it's valued at **$0**, and you get **7 days** to request the device be returned to your original shipping address free of charge via My Orders.\n\nPractical takeaway: the $800 vs $300 choice is real money — if your trade‑in device is worth less than ~$500 of credit, the $300 no‑trade‑in discount (which also carries no ship‑back risk) is the safer route. Eligibility basics: powers on, holds a charge, intact display, no cracks beyond a stated Cracked Device Offer, not leased, Reactivation Lock/FRP disabled, factory reset done, FCC‑ID marked.\n\nRelated family pages (separate models/prices): Galaxy Z Fold8 Ultra (up to $800 trade‑in), Galaxy Z Flip8 (up to $400 trade‑in)."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_trade_in",
+      "samsung_get_product",
+      "samsung_get_offers"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/sessions/q10-fold8-trade-in/2026-12-02T06-15-32-525Z_01a23564-ddad-76a7-a891-0662059381b4.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/qwen3.8-omni-flash/html/q10-fold8-trade-in.html"
+  }
+}

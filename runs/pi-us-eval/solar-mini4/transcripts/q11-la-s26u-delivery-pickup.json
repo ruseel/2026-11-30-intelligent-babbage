@@ -1,0 +1,33 @@
+{
+  "taskId": "q11-la-s26u-delivery-pickup",
+  "adapter": "pi-rpc:openrouter/upstage/solar-mini4",
+  "startedAt": "2026-12-02T06:27:01.309Z",
+  "latencyMs": 31460,
+  "status": "error",
+  "error": "400: {\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\",\"provider_name\":\"Upstage\",\"is_byok\":false,\"provider_error_code\":\"invalid_value\",\"previous_errors\":[{\"code\":400,\"message\":\"Provider returned error\",\"provider_name\":\"Upstage\",\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Invalid function name: 'tools.searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\\\",\\n    \\\"type\\\": \\\"invalid_request_error\\\",\\n    \\\"param\\\": \\\"tools[0].function.name\\\",\\n    \\\"code\\\": \\\"invalid_value\\\"\\n  }\\n}\\n\"}]}}\n{\n  \"error\": {\n    \"message\": \"Invalid function name: 'tools.searchTools'. Function names can only include alphanumeric characters (a-z, A-Z, 0-9), underscores (_), or hyphens (-), and should be no longer than 64 characters.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].function.name\",\n    \"code\": \"invalid_value\"\n  }\n}\n",
+  "request": {
+    "taskId": "q11-la-s26u-delivery-pickup",
+    "question": "I am buying a Galaxy S26 Ultra 512GB Unlocked (SM-S948UZVEXAA) for delivery to Los Angeles (ZIP 90001). What shipping methods and dates are available, how much is Next Day Air, and can I pick it up at a nearby Samsung store today?",
+    "persona": {
+      "summary": "Alicia Allen blends a calm, competitive mind honed by engineering and chess with a love for gardening and community mentorship, staying organized enough to launch senior STEM workshops while they occasionally forget to water the tomatoes.",
+      "age": 76,
+      "occupation": "not_in_workforce",
+      "location": "Herndon, VA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": ""
+  },
+  "meta": {
+    "toolCalls": [
+      "samsung_lookup_sku",
+      "samsung_get_product",
+      "samsung_get_offers",
+      "tools.searchTools",
+      "describeNamespace"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/sessions/q11-la-s26u-delivery-pickup/2026-12-02T06-27-01-487Z_01a2356f-60ee-722b-b127-30a7ac0162df.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/solar-mini4/html/q11-la-s26u-delivery-pickup.html"
+  }
+}

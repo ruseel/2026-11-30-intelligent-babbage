@@ -1,0 +1,31 @@
+{
+  "taskId": "q10-fold8-trade-in",
+  "adapter": "pi-rpc:openrouter/radixark/daisyrose-27b",
+  "startedAt": "2026-12-02T06:39:13.615Z",
+  "latencyMs": 11750,
+  "status": "ok",
+  "request": {
+    "taskId": "q10-fold8-trade-in",
+    "question": "I'm eyeing the Galaxy Z Fold8. What's the most instant trade-in credit I can get on Samsung.com, is there a Black Friday discount, and what happens if I forget to send my old phone in?",
+    "persona": {
+      "summary": "Taylor Chapman is a socially‑driven marketing leader who thrives on structured storytelling yet occasionally forgets to file receipts, channels calm resilience into community arts mentorship, and balances meticulous data analysis with spontaneous dinner parties and weekend hikes.",
+      "age": 56,
+      "occupation": "marketing_manager",
+      "location": "Washington, DC"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Here's what the live data shows for the **Galaxy Z Fold8** (samsung.com/us):\n\n**Max instant trade-in credit: up to $800**\n- \"Galaxy Z Fold8: Light on weight, heavy on features. Get up to $800 instant trade-in credit or $300 without trade-in.\" (promo window **12/01/26 – 12/13/26**)\n- The $800 applies to \"the best eligible, non-cracked device; the actual credit depends on the device,\" and the offer runs through **12/31/26**.\n- The trade-in credit is mutually exclusive with the $300 no-trade-in instant discount — you pick one, they don't combine.\n\n**Black Friday discount: none currently listed**\n- As of **2026-12-02T06:39 UTC**, there's no Black Friday-priced deal on the Z Fold8. What's live now:\n  - **$300 instant discount if you do NOT trade in** (ends 12/14/26)\n  - **Up to $800 trade-in credit** (ends 12/31/26)\n  - Bundle deals: Galaxy Watch Ultra2 bundle $658 (save $131.98), Galaxy Watch8 bundle $258.50 (save $126.48), Buds4 Pro $175 (save $74.99) — most end 12/07/26\n- Note: trade-in cannot be combined with other Samsung/carrier/retailer promotions unless the terms explicitly say so.\n- There are also special code/plan-only credits (e.g., $350 no-trade-in code deal, $400 storage upgrade code deal), but those aren't public prices and aren't stackable on top of the above.\n\n**If you forget to send in your old phone:**\n- You have **15 days from receipt** of your Z Fold8 to ship in your trade-in device. If you don't, Samsung **charges you back for the full trade-in credit** applied to your purchase.\n- If you do send it in within 15 days but it fails eligibility, you're charged back the credit **minus $25** (a $25 deduction for the rejected device).\n\nSources: [samsung.com/us/trade-in](https://www.samsung.com/us/trade-in/) and Galaxy Z Fold8 offers — fetched **2026-12-02T06:39Z**. Related models with their own deals: Galaxy Z Fold8 Ultra (up to $800 TI) and Galaxy Z Flip8 (up to $400 TI) — different products, don't mix numbers."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_offers",
+      "samsung_get_trade_in"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/daisyrose-27b/sessions/q10-fold8-trade-in/2026-12-02T06-39-13-782Z_01a2357a-8d75-70a3-9705-53a43bb33245.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/daisyrose-27b/html/q10-fold8-trade-in.html"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "taskId": "q13-chicago-tv-delivery-mounting",
+  "adapter": "pi-rpc:openrouter/anthropic/claude-haiku-5.5",
+  "startedAt": "2026-12-02T05:45:56.880Z",
+  "latencyMs": 12156,
+  "status": "ok",
+  "request": {
+    "taskId": "q13-chicago-tv-delivery-mounting",
+    "question": "I want the 65-inch Neo QLED 4K TV QN1EH (QN65QN1EHAFXZA) delivered to Chicago (ZIP 60601). What delivery or pickup options and date are listed, and how much are White Glove and Professional TV Mounting?",
+    "persona": {
+      "summary": "Nicholas Velez is a solitary, competitive insurance veteran who channels worry into meticulous risk analysis, finds peace in early‑morning fly fishing, and balances disciplined financial habits with occasional splurges on high‑end gear.",
+      "age": 58,
+      "occupation": "insurance_sales_agent",
+      "location": "Rincon, PR"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For ZIP 60601, the 65-inch QN65QN1EHAFXZA has one listed delivery date and two service fees:\n\n- **Delivery date:** \"Get it by Dec. 8\" (earliest delivery Dec. 8, 2026).\n- **Delivery modes:**\n  - Standard shipping: $0, \"Get it Dec. 8.\"\n  - Store Pickup: $0, also \"Get it Dec. 8.\" The response did not name a specific pickup store.\n- **White Glove:** $35.00 (\"White glove Television and Home Theater Accessories\").\n- **Professional TV Mounting:** $159.00.\n\nThe lookup did not return stock status, so I can't confirm availability for this ZIP.\n\nSource: https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza (delivery data fetchedAt 2026-12-02T05:46:06.706Z)"
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_lookup_sku",
+      "samsung_search",
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/sessions/q13-chicago-tv-delivery-mounting/2026-12-02T05-45-57-026Z_01a23549-c622-7167-97b2-6a7c6f3c9fdb.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/claude-haiku-5.5/html/q13-chicago-tv-delivery-mounting.html"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/openai/gpt-6-luna",
+  "startedAt": "2026-12-02T05:48:49.295Z",
+  "latencyMs": 9178,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Samsung lists the Galaxy S26 Ultra’s main rear camera at **200 MP**. It has **3× and 5× optical zoom**; Samsung also lists **2× and 10× “optical quality” zoom** using its Adaptive Pixel sensor. Zoom beyond that is digital, up to **100×**—the AI-assisted zoom range.\n\nSource: [Samsung Galaxy S26 Ultra](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa) · fetched **2026-12-02**."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_search",
+      "samsung_get_specs"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna/sessions/q01-s26-ultra-camera-zoom/2026-12-02T05-48-49-466Z_01a2354c-67ba-711f-ab6b-81fb76d188da.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

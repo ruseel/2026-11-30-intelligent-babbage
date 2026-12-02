@@ -1,0 +1,32 @@
+{
+  "taskId": "q01-s26-ultra-camera-zoom",
+  "adapter": "pi-rpc:openrouter/prism-ml/ternary-bonsai-2-27b",
+  "startedAt": "2026-12-02T06:55:29.424Z",
+  "latencyMs": 60105,
+  "status": "ok",
+  "request": {
+    "taskId": "q01-s26-ultra-camera-zoom",
+    "question": "My son says the Galaxy S26 Ultra has the best camera for photographing my garden. What resolution is its main camera, and how far can it zoom optically versus with the AI zoom?",
+    "persona": {
+      "summary": "Heriberto Duverge is a curiously disorganized garden‑guru who can spend hours framing a single photograph yet forget where they put their spectacles, blending meticulous artistry with a laid‑back approach to life’s deadlines.",
+      "age": 66,
+      "occupation": "not_in_workforce",
+      "location": "Shepherdsville, KY"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "Here's what samsung.com lists for the Galaxy S26 Ultra (fetched 2026-12-02T06:55:53.425Z — https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/):\n\n- **Main camera resolution:** 200 MP (rear camera array is 200 MP + 50 MP + 50 MP + 10 MP)\n- **Optical zoom:** 3x and 5x\n- **Non-optical (\"digital\" as labeled):** up to 100x\n\nOne note on \"AI zoom\": the spec sheet doesn't label the 100x as \"AI zoom\" — it lists **\"Digital Zoom up to 100x.\"** It also lists an \"Optical quality Zoom 2x and 10x (Enabled by Adaptive Pixel sensor),\" which is a digital-zoom mode that keeps optical quality rather than true optical magnification. So the hard optical limits are **3x/5x**, with the rest (up to 100x) being digital processing. I'd treat the \"AI zoom\" claim your son made as marketing framing for that digital zoom rather than something the spec confirms as AI.\n\nIf he's photographing a garden, the 5x optical plus the wide 200 MP main lens is where the real detail comes from — the 100x is fine for fun but not for crisp results."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "samsung_search",
+      "samsung_get_product",
+      "samsung_get_specs",
+      "samsung_get_device_facts"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-27b/sessions/q01-s26-ultra-camera-zoom/2026-12-02T06-55-29-587Z_01a23589-7133-706b-91c1-ce567528a3a8.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/ternary-bonsai-2-27b/html/q01-s26-ultra-camera-zoom.html"
+  }
+}

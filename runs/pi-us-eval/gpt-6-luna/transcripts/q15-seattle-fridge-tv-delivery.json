@@ -1,0 +1,32 @@
+{
+  "taskId": "q15-seattle-fridge-tv-delivery",
+  "adapter": "pi-rpc:openrouter/openai/gpt-6-luna",
+  "startedAt": "2026-12-02T05:49:35.895Z",
+  "latencyMs": 9693,
+  "status": "ok",
+  "request": {
+    "taskId": "q15-seattle-fridge-tv-delivery",
+    "question": "I am furnishing a condo in Seattle (ZIP 98101) with both the 18 cu.ft. French Door Refrigerator (RF18A5101S9/AA) and the 65-inch Neo QLED TV QN1EH (QN65QN1EHAFXZA). When can each arrive, and what are the installation/mounting and haul-away/white-glove fees?",
+    "persona": {
+      "summary": "Sara Culbertson blends a practical, structured work ethic with a love for gardening, quilting, and classic rock, navigating retirement with flexibility, community service, and a gentle stubbornness that makes them both a reliable mentor and an occasional impulsive spender.",
+      "age": 66,
+      "occupation": "janitor_or_building_cleaner",
+      "location": "Vancouver, WA"
+    },
+    "site": "us"
+  },
+  "response": {
+    "answer": "For **ZIP 98101**, Samsung’s live estimate is:\n\n| Product | Estimated arrival | Delivery | Service fees |\n|---|---|---|---|\n| **18 cu. ft. French Door Refrigerator** (RF18A5101S9/AA) | **By Dec. 5, 2026** | Scheduled delivery: **$0** | Installation: **$29.99**; haul-away old appliance: **$50.00** |\n| **65-inch Neo QLED QN1EH TV** (QN65QN1EHAFXZA) | **By Dec. 7, 2026** | Standard delivery: **$0** | Professional TV mounting: **$159.00**; white-glove TV/home-theater accessories service: **$35.00** |\n\nThese are the options and fees returned for the ZIP, not a guarantee that a service is included automatically with delivery.\n\n- Refrigerator: [Samsung product page](https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa)\n- TV: [Samsung product page](https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza)\n\n**Checked:** 2026-12-02 05:49 UTC."
+  },
+  "meta": {
+    "toolCalls": [
+      "codemode",
+      "codemode",
+      "samsung_get_delivery_options",
+      "samsung_lookup_sku",
+      "samsung_lookup_sku"
+    ],
+    "sessionPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna/sessions/q15-seattle-fridge-tv-delivery/2026-12-02T05-49-36-039Z_01a2354d-1da7-7781-90af-3ca1a5096015.jsonl",
+    "htmlPath": "/Users/ruseel/p/tries/pi-durable-samsung/runs/pi-us-eval/gpt-6-luna/html/q15-seattle-fridge-tv-delivery.html"
+  }
+}
