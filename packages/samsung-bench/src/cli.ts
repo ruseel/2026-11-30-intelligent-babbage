@@ -1,6 +1,6 @@
 /**
  * samsung-bench CLI.
- *   node --experimental-strip-types src/cli.ts <run|grade|report|all|eval> [options]
+ *   node --experimental-strip-types src/cli.ts <run|grade|evalreport|report|all|eval> [options]
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
  *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
@@ -19,6 +19,7 @@
  *   --max-age-days <n>    volatile facts older than this are skipped (default 3, env GT_MAX_AGE_DAYS)
  *   --strict-stale        grade volatile facts even when stale
  *   --now <iso>           grading clock (tests / replays)
+ * evalreport [--run-id <id>]: write runs/<id>/eval.json for an already graded run and print the report (the bb runner uses it).
  * eval: one-command baseline. Defaults to --suite all --adapter pi-durable (Fireworks DeepSeek V4.1 Flash unless PI_* is set).
  *   Writes runs/<id>/eval.json (commit SHA, provider, model, cache, per-task and overall metrics) and prints the report.
  * profile [--run-id <id>]: print a run's per-question time profile and aggregate. profile --a <runId> --b <runId>: before/after.
@@ -178,6 +179,7 @@ function doProfile() {
 async function main() {
   if (cmd === "run") await doRun();
   else if (cmd === "grade") await doGrade(opt("--run-id") ?? latestRun());
+  else if (cmd === "evalreport") console.log(`\n${formatEval(writeEval(opt("--run-id") ?? latestRun()))}\n`);
   else if (cmd === "report") {
     writeReports(RUNS, RESULTS, loadSuite(ROOT, "all"));
     console.log(formatCoverage(typeCoverage(loadSuite(ROOT, "all"))));
