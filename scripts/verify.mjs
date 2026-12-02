@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // One command that confirms a change is done: typecheck every workspace (including the
-// core bench adapters), the offline unit tests, and task-file validation.
+// core bench adapters), the offline unit tests, task-file validation, and the bb eval runner's offline tests.
 // Evidence is written to .verify/ and is not deleted by this script.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,6 +40,7 @@ function doctor() {
   for (const id of ["pi-durable-samsung", "@earendil-works/pi-durable", "@earendil-works/pi-schema", "typescript"]) {
     if (!existsSync(pkgJson(id))) issues.push(`${id} is not installed (run npm install at the repo root)`);
   }
+  if (spawnSync("bb", ["--version"], { stdio: "ignore" }).status !== 0) issues.push("babashka (bb) is not on PATH (needed for the bb eval tests; https://github.com/babashka/babashka#installation)");
   const benchTs = readFileSync(join(root, "packages/samsung-bench/tsconfig.json"), "utf8");
   if (benchTs.includes("pi-durable.ts") && benchTs.includes("exclude")) {
     issues.push("packages/samsung-bench/tsconfig.json excludes a core adapter; typecheck would miss it");
@@ -73,6 +74,7 @@ const steps = [
   ["typecheck", "npm", ["run", "typecheck"]],
   ["test", "npm", ["test"]],
   ["validate", "npm", ["run", "validate"]],
+  ["bb-test", "bb", ["test"]],
 ];
 let failed = false;
 for (const [name, cmd, args] of steps) {

@@ -21,6 +21,9 @@ packages/
   samsung-bench/        the benchmark: us suite (10 tasks), kr suite (30 Korean-persona tasks), checks, grader, LLM judge, adapters
 ```
 
+`bb/` holds a Clojure (babashka) runner for the eval suite through `pi --mode rpc`: `bb eval --suite kr`, `bb ask --task k01`,
+`bb test`. See [bb/README.md](bb/README.md).
+
 ## Quickstart
 
 Node >= 22.6 (TypeScript runs through `--experimental-strip-types`; no build step).

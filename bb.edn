@@ -1,0 +1,17 @@
+{:paths ["bb/src" "bb/test"]
+ :tasks
+ {eval {:doc "Run a suite through pi RPC, grade it, print the summary: bb eval --suite kr [--task k01] [--run-id ID]"
+        :requires ([bench.cli :as cli])
+        :task (cli/eval! *command-line-args*)}
+  ask {:doc "Ask one task once through pi RPC and print the transcript: bb ask --task k01"
+       :requires ([bench.cli :as cli])
+       :task (cli/ask! *command-line-args*)}
+  grade {:doc "Grade a run with the TS grader: bb grade --run-id ID [--no-judge]"
+         :requires ([bench.cli :as cli])
+         :task (cli/grade! *command-line-args*)}
+  summary {:doc "Pass, mean score, time and samsung.com requests of a graded run: bb summary --run-id ID"
+           :requires ([bench.cli :as cli])
+           :task (cli/summary! *command-line-args*)}
+  test {:doc "Offline bb tests (fake pi process, no network)"
+        :requires ([clojure.test :as t] [bench.test-runner :as r])
+        :task (r/run-all)}}}
