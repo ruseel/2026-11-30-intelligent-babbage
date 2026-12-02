@@ -1,7 +1,7 @@
 /**
  * Repeat statistics. One run per task cannot tell 9/10 from 7/10: a task that passes 60% of the time flips by chance. With
  * N repeats per task this module gives the spread (sd), a 95% t-interval over the repeat means, a Wilson interval for the
- * pooled pass rate, per-task pass rates (flaky = passed some repeats, failed others) and a paired bootstrap for A vs B.
+ * pooled pass rate, per-task pass rates (flaky = passed some repeats, failed others).
  * Pure functions, no I/O. Scoring itself is untouched: every task-run is graded exactly as before.
  */
 import type { TaskResult } from "./types.ts";
@@ -78,44 +78,4 @@ export function repeatStats(results: TaskResult[]): RepeatStats {
     perTask,
     stable: { alwaysPass: perTask.filter((t) => t.passRate === 1).length, alwaysFail: perTask.filter((t) => t.passRate === 0).length, flaky: perTask.filter((t) => t.flaky).length },
   };
-}
-
-/** Small deterministic PRNG so the bootstrap gives the same interval every time. */
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-export type PairedDiff = { tasks: number; diff: number; low: number; high: number; significant: boolean };
-
-/**
- * A minus B on the tasks both runs have, resampling TASKS (paired bootstrap, 95% percentile interval). Each task contributes its
- * mean over repeats, so the interval reflects both which tasks are in the suite and how noisy each one is.
- * `significant` = the interval excludes 0.
- */
-export function pairedBootstrap(a: TaskResult[], b: TaskResult[], pick: (r: TaskResult) => number, resamples = 4000, seed = 20261125): PairedDiff | null {
-  const per = (rs: TaskResult[]) => {
-    const m = new Map<string, number[]>();
-    for (const r of rs) (m.get(r.taskId) ?? m.set(r.taskId, []).get(r.taskId)!).push(pick(r));
-    return new Map([...m].map(([k, v]) => [k, mean(v)!]));
-  };
-  const pa = per(a), pb = per(b);
-  const diffs = [...pa.keys()].filter((k) => pb.has(k)).map((k) => pa.get(k)! - pb.get(k)!);
-  if (diffs.length < 2) return null;
-  const rnd = mulberry32(seed);
-  const boots: number[] = [];
-  for (let i = 0; i < resamples; i++) {
-    let s = 0;
-    for (let j = 0; j < diffs.length; j++) s += diffs[Math.floor(rnd() * diffs.length)]!;
-    boots.push(s / diffs.length);
-  }
-  boots.sort((x, y) => x - y);
-  const low = boots[Math.floor(0.025 * resamples)]!, high = boots[Math.ceil(0.975 * resamples) - 1]!;
-  return { tasks: diffs.length, diff: mean(diffs)!, low, high, significant: low > 0 || high < 0 };
 }

@@ -15,7 +15,6 @@
     "report": "node --experimental-strip-types src/cli.ts report",
     "profile": "node --experimental-strip-types src/cli.ts profile",
     "eval": "node --experimental-strip-types src/cli.ts eval",
-    "eval:compare": "node --experimental-strip-types src/cli.ts compare",
     "ask": "node --experimental-strip-types scripts/ask.ts",
     "validate": "node --experimental-strip-types scripts/validate-tasks.ts",
     "refresh": "node --experimental-strip-types scripts/refresh-ground-truth.ts",

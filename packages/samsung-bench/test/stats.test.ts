@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { summarize } from "../src/report.ts";
-import { interval95, pairedBootstrap, repeatStats, sd, tCritical95, wilson95 } from "../src/stats.ts";
+import { interval95, repeatStats, sd, tCritical95, wilson95 } from "../src/stats.ts";
 import type { TaskResult } from "../src/types.ts";
 
 const near = (a: number, b: number, eps = 1e-3) => assert.ok(Math.abs(a - b) <= eps, `${a} vs ${b}`);
@@ -57,20 +57,4 @@ test("summarize pools task-runs and leaves the scoring of each run untouched; a 
   assert.equal(rep.repeats, 2);
   assert.equal(rep.passed, 1); assert.equal(rep.tasks, 2);
   assert.ok(rep.stats);
-});
-
-test("paired bootstrap: a consistent gap is significant, pure noise is not, and the result is deterministic", () => {
-  const ids = Array.from({ length: 10 }, (_, i) => `q${i}`);
-  const a = ids.flatMap((id) => [1, 2, 3].map((r) => res(id, r, true, 0.9)));
-  const b = ids.flatMap((id) => [1, 2, 3].map((r) => res(id, r, false, 0.5 + (id.charCodeAt(1) % 2) * 0.02)));
-  const gap = pairedBootstrap(a, b, (r) => r.score)!;
-  assert.equal(gap.significant, true);
-  near(gap.diff, 0.9 - 0.51, 0.02);
-  assert.deepEqual(pairedBootstrap(a, b, (r) => r.score), gap);
-
-  const noisyA = ids.map((id, i) => res(id, 1, true, i % 2 ? 0.9 : 0.5));
-  const noisyB = ids.map((id, i) => res(id, 1, true, i % 2 ? 0.5 : 0.9));
-  const flat = pairedBootstrap(noisyA, noisyB, (r) => r.score)!;
-  assert.equal(flat.significant, false);
-  assert.equal(pairedBootstrap([res("q1", 1, true, 1)], [res("q1", 1, true, 1)], (r) => r.score), null, "needs at least 2 shared tasks");
 });

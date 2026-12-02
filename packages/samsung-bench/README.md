@@ -46,35 +46,31 @@ node --experimental-strip-types src/cli.ts all --adapter pi-retrieval --concurre
 # the real agent (default model: Fireworks DeepSeek V4.1 Flash). Or from the repo root: npm run eval -- --suite kr
 FIREWORKS_API_KEY=... node --experimental-strip-types src/cli.ts eval --suite all --concurrency 4
 cat results/report.md
-# compare two graded runs (scores, time, samsung.com requests, 404s, turn-limit hits, flipped tasks)
-npm run eval:compare -- --a <runId> --b <runId>
 ```
 
 The default model is Fireworks `accounts/fireworks/models/deepseek-v4p1-flash-1017` at `https://api.fireworks.ai/inference/v1`
 (key: `FIREWORKS_API_KEY`). `PI_PROVIDER=upstage PI_MODEL_ID=<id>` still uses Upstage. Other OpenAI-compatible endpoints work
 with `PI_PROVIDER`, `PI_MODEL_ID`, and `PI_BASE_URL`. `ask` honors `PI_MAX_TURNS` (default 12), same as the bench `--max-turns`.
 
-CLI: `src/cli.ts <run|grade|report|compare|all|eval> [--adapter X] [--run-id ID] [--tasks q01,q05] [--repeats N] [--timeout-ms 180000]
+CLI: `src/cli.ts <run|grade|report|all|eval> [--adapter X] [--run-id ID] [--tasks q01,q05] [--repeats N] [--timeout-ms 180000]
 [--concurrency 4] [--cache-scope task|repeat|run] [--max-turns 12] [--samsung-rps 4 --samsung-burst 12 --samsung-concurrency 4
 --samsung-retries 2] [--overwrite] [--no-judge] [--max-age-days 3] [--strict-stale] [--now ISO]`. `eval` is the one-command
 baseline: it defaults to `--suite all --adapter pi-durable`, runs, grades (the judge uses Fireworks when no `JUDGE_API_KEY` /
 `OPENAI_API_KEY` is set), and writes `runs/<id>/eval.json` with commit SHA, provider, model, cache settings, per-task and
 overall accuracy, time, samsung.com requests, duplicates, 404s, failed tool calls, and turn-limit hits. `grade` can re-grade
 old transcripts (e.g. after changing the judge), `report` rebuilds the leaderboard from every `runs/*/grades.json` and lists
-task-type coverage (including empty types; no tasks are added). `compare --a RUN --b RUN` shows what improved or regressed
-and the paired-bootstrap difference on score and pass rate.
+task-type coverage (including empty types; no tasks are added).
 
 ### Running it fast and comparably
 
 - **Repeats.** One pass per task cannot separate 9/10 from 7/10 (their 95% Wilson intervals overlap). `--repeats 3` asks every task three
   times (transcripts `<task>.r1.json` …) and grading reports, per run: passed-per-repeat mean ± sd with a 95% t-interval, mean score the
-  same way, the pooled pass rate with a Wilson interval, and which tasks always pass, always fail or flip (`flaky`). `compare` bootstraps
-  the A−B difference over tasks and says "not distinguishable from noise" when the interval contains 0. Scoring of each task-run is unchanged;
+  same way, the pooled pass rate with a Wilson interval, and which tasks always pass, always fail or flip (`flaky`). Scoring of each task-run is unchanged;
   `passed`/`tasks` in `grades.json` pool all task-runs (identical to before at one repeat).
 - **Cache scope** (`--cache-scope`, default `task`) decides where the SamsungService page/doc caches live: `task` = a fresh service per task
   (cold, order-independent, safe to run in parallel), `repeat` = one per repeat round, `run` = one for the whole run (warm; with
   concurrency > 1 which task hits the warm cache depends on timing). It is recorded in `runs/<id>/meta.json` next to concurrency, repeats,
-  max turns, the samsung.com limits and the model settings, so two runs can be checked for like-for-like (`compare` warns when they differ).
+  max turns, the samsung.com limits and the model settings, so two runs can be checked for like-for-like.
   The sitemap list is shared in every scope (it is the same for every task). Comparing a `run`-scoped result with a `task`-scoped one is
   what confounded the first US and KR runs.
 - **HTTP cache.** `ask` and the `pi-durable` / `pi-retrieval` adapters give the samsung.com client an undici RFC 9111 cache with a 24-hour TTL (origin `max-age` is ignored, so a 4 MB landing page and a buy page both reuse the body with no network until the TTL elapses). The default store is in memory for the process; `SAMSUNG_HTTP_CACHE=<sqlite path>` persists it, `SAMSUNG_HTTP_CACHE_TTL=<seconds>` changes the TTL. This sits below `--cache-scope`: a `task` scope still gets a fresh parsed page, but the HTML may come from the HTTP cache.

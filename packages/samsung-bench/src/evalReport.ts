@@ -1,6 +1,6 @@
 /**
  * A comparable eval record for one run: scores, per-question profile numbers, commit, model, and cache settings.
- * Written to runs/<id>/eval.json by the `eval` command; `compare` prints what improved or regressed between two records.
+ * Written to runs/<id>/eval.json by the `eval` command.
  */
 import { type TypeCoverage, evalTypeOf, formatCoverage, typeCoverage } from "./coverage.ts";
 import type { RunMeta } from "./meta.ts";
@@ -196,113 +196,5 @@ export function formatEval(r: EvalReport): string {
       p?.turnLimitReached ? "yes" : "no",
     ].join("\t"));
   }
-  return lines.join("\n");
-}
-
-export type CompareRow = {
-  name: string;
-  a: string;
-  b: string;
-  delta: string;
-  /** lower-is-better metrics flip the improved/regressed sense. */
-  direction: "improved" | "regressed" | "same" | "info";
-};
-
-export type EvalCompare = {
-  a: EvalReport;
-  b: EvalReport;
-  warnings: string[];
-  rows: CompareRow[];
-  passedOnlyInB: string[];
-  failedOnlyInB: string[];
-};
-
-type Metric = { name: string; get: (r: EvalReport) => number | null; lowerBetter?: boolean; fmt: (n: number) => string };
-
-const METRICS: Metric[] = [
-  { name: "pass rate", get: (r) => r.overall.passRate, fmt: (n) => pct(n) },
-  { name: "mean score", get: (r) => r.overall.meanScore, fmt: (n) => pct(n) },
-  { name: "deterministic", get: (r) => r.overall.meanDeterministic, fmt: (n) => pct(n) },
-  { name: "judge", get: (r) => r.overall.meanJudge, fmt: (n) => pct(n) },
-  { name: "total time", get: (r) => r.overall.totalMs, lowerBetter: true, fmt: s1 },
-  { name: "mean time", get: (r) => r.overall.meanTotalMs, lowerBetter: true, fmt: s1 },
-  { name: "samsung.com requests", get: (r) => r.overall.samsungRequests, lowerBetter: true, fmt: String },
-  { name: "duplicates", get: (r) => r.overall.duplicates, lowerBetter: true, fmt: String },
-  { name: "404s", get: (r) => r.overall.notFound, lowerBetter: true, fmt: String },
-  { name: "failed tool calls", get: (r) => r.overall.failedToolCalls, lowerBetter: true, fmt: String },
-  { name: "turn-limit hits", get: (r) => r.overall.turnLimitHits, lowerBetter: true, fmt: String },
-  { name: "stale facts excluded", get: (r) => r.overall.staleFactsExcluded ?? 0, fmt: String },
-  { name: "stale judge criteria excluded", get: (r) => r.overall.judgeCriteriaExcluded ?? 0, fmt: String },
-  { name: "errors", get: (r) => r.overall.errors, lowerBetter: true, fmt: String },
-  { name: "timeouts", get: (r) => r.overall.timeouts, lowerBetter: true, fmt: String },
-];
-
-function direction(a: number, b: number, lowerBetter: boolean): CompareRow["direction"] {
-  if (a === b) return "same";
-  const better = lowerBetter ? b < a : b > a;
-  return better ? "improved" : "regressed";
-}
-
-function delta(a: number, b: number, fmt: (n: number) => string): string {
-  const d = b - a;
-  const sign = d > 0 ? "+" : "";
-  if (a === 0) return d === 0 ? "0" : `${sign}${fmt(d)}`;
-  return `${sign}${fmt(d)} (${sign}${Math.round((d / Math.abs(a)) * 100)}%)`;
-}
-
-/** Fill stale-exclusion counts on an eval.json written before those fields existed, using grades.json when present. */
-export function hydrateEval(report: EvalReport, grades?: Pick<RunSummary, "skippedStale">): EvalReport {
-  const staleFacts = report.overall.staleFactsExcluded ?? grades?.skippedStale ?? report.tasks.reduce((a, t) => a + (t.staleFactsExcluded ?? 0), 0);
-  const judgeCrit = report.overall.judgeCriteriaExcluded ?? report.tasks.reduce((a, t) => a + (t.judgeCriteriaExcluded ?? 0), 0);
-  return {
-    ...report,
-    tasks: report.tasks.map((t) => ({ ...t, staleFactsExcluded: t.staleFactsExcluded ?? 0, judgeCriteriaExcluded: t.judgeCriteriaExcluded ?? 0 })),
-    overall: { ...report.overall, staleFactsExcluded: staleFacts ?? 0, judgeCriteriaExcluded: judgeCrit ?? 0 },
-  };
-}
-
-export function compareEvals(a: EvalReport, b: EvalReport): EvalCompare {
-  const warnings: string[] = [];
-  const like = (x: string | undefined, y: string | undefined, name: string) => {
-    if ((x ?? "") !== (y ?? "")) warnings.push(`${name} differs (${x ?? "?"} vs ${y ?? "?"}): not like-for-like`);
-  };
-  like(a.gitSha, b.gitSha, "commit");
-  like(a.provider, b.provider, "provider");
-  like(a.model, b.model, "model");
-  like(a.cache.scope, b.cache.scope, "cache scope");
-  like(a.cache.http ? `${a.cache.http.store}:${a.cache.http.ttlSec}` : undefined, b.cache.http ? `${b.cache.http.store}:${b.cache.http.ttlSec}` : undefined, "http cache");
-  like(a.suite, b.suite, "suite");
-  like(String(a.maxTurns ?? ""), String(b.maxTurns ?? ""), "maxTurns");
-  if (a.tasks.length !== b.tasks.length) warnings.push(`task counts differ (${a.tasks.length} vs ${b.tasks.length})`);
-
-  const rows: CompareRow[] = METRICS.map((m) => {
-    const av = m.get(a), bv = m.get(b);
-    if (av === null && bv === null) return { name: m.name, a: "n/a", b: "n/a", delta: "n/a", direction: "info" as const };
-    if (av === null || bv === null) return { name: m.name, a: av === null ? "n/a" : m.fmt(av), b: bv === null ? "n/a" : m.fmt(bv), delta: "n/a", direction: "info" as const };
-    return { name: m.name, a: m.fmt(av), b: m.fmt(bv), delta: delta(av, bv, m.fmt), direction: direction(av, bv, m.lowerBetter === true) };
-  });
-
-  const key = (t: EvalTaskRow) => t.repeat ? `${t.taskId}#${t.repeat}` : t.taskId;
-  const aMap = new Map(a.tasks.map((t) => [key(t), t]));
-  const bMap = new Map(b.tasks.map((t) => [key(t), t]));
-  const shared = [...bMap.keys()].filter((k) => aMap.has(k));
-  const passedOnlyInB = shared.filter((k) => !aMap.get(k)!.pass && bMap.get(k)!.pass).sort();
-  const failedOnlyInB = shared.filter((k) => aMap.get(k)!.pass && !bMap.get(k)!.pass).sort();
-  return { a, b, warnings, rows, passedOnlyInB, failedOnlyInB };
-}
-
-export function formatEvalCompare(c: EvalCompare): string {
-  const lines = [
-    `A ${c.a.runId}${c.a.gitSha ? ` (${c.a.gitSha.slice(0, 7)})` : ""}  vs  B ${c.b.runId}${c.b.gitSha ? ` (${c.b.gitSha.slice(0, 7)})` : ""}`,
-    ...c.warnings.map((w) => `  WARNING: ${w}`),
-  ];
-  const head = ["metric", "A", "B", "B vs A", ""];
-  const cells = c.rows.map((r) => [r.name, r.a, r.b, r.delta, r.direction === "same" || r.direction === "info" ? "" : r.direction]);
-  const w = head.map((h, i) => Math.max(h.length, ...cells.map((row) => row[i]!.length)));
-  const line = (row: string[]) => row.map((x, i) => (i === 0 ? x.padEnd(w[i]!) : x.padStart(w[i]!))).join("  ");
-  lines.push(line(head), ...cells.map(line));
-  if (c.passedOnlyInB.length) lines.push(`now passing: ${c.passedOnlyInB.join(", ")}`);
-  if (c.failedOnlyInB.length) lines.push(`now failing: ${c.failedOnlyInB.join(", ")}`);
-  if (!c.passedOnlyInB.length && !c.failedOnlyInB.length) lines.push("no task flipped pass/fail");
   return lines.join("\n");
 }

@@ -1,6 +1,6 @@
 /**
  * samsung-bench CLI.
- *   node --experimental-strip-types src/cli.ts <run|grade|report|compare|all|eval> [options]
+ *   node --experimental-strip-types src/cli.ts <run|grade|report|all|eval> [options]
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
  *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
@@ -19,8 +19,6 @@
  *   --max-age-days <n>    volatile facts older than this are skipped (default 3, env GT_MAX_AGE_DAYS)
  *   --strict-stale        grade volatile facts even when stale
  *   --now <iso>           grading clock (tests / replays)
- * compare --a <runId> --b <runId>: scores plus time, samsung.com requests, duplicates, 404s, failed tools, turn-limit hits,
- *   and which tasks flipped pass/fail. Warns when commit, model, or cache settings differ.
  * eval: one-command baseline. Defaults to --suite all --adapter pi-durable (Fireworks DeepSeek V4.1 Flash unless PI_* is set).
  *   Writes runs/<id>/eval.json (commit SHA, provider, model, cache, per-task and overall metrics) and prints the report.
  * profile [--run-id <id>]: print a run's per-question time profile and aggregate. profile --a <runId> --b <runId>: before/after.
@@ -32,14 +30,13 @@ import { createAdapter } from "./adapters/index.ts";
 import { CACHE_SCOPES } from "./adapters/samsung-scope.ts";
 import { gradeRun } from "./gradeRun.ts";
 import { typeCoverage, formatCoverage } from "./coverage.ts";
-import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, hydrateEval, type EvalReport } from "./evalReport.ts";
+import { buildEvalReport, formatEval, type EvalReport } from "./evalReport.ts";
 import { judgeConfigFromEnv, type JudgeConfig } from "./judge.ts";
 import { gitSha, httpCacheConfig, readMeta, recordableEnv, writeMeta, type RunMeta } from "./meta.ts";
 import { formatCompare, formatRun, profileFile, profileHeading, profileTaskId, type ProfileFile, type QuestionProfile } from "./profile.ts";
 import { FIREWORKS_BASE_URL, FIREWORKS_MODEL, maxTurnsFromEnv, resolveModelSettings } from "./provider.ts";
 import { summarize, writeReports, type RunSummary } from "./report.ts";
 import { prepareRunDir, runTasks } from "./runner.ts";
-import { pairedBootstrap } from "./stats.ts";
 import { loadSuite } from "./tasks.ts";
 import type { CacheScope, Transcript } from "./types.ts";
 
@@ -143,29 +140,6 @@ const describe = (s: RunSummary) => {
   return `passed/repeat ${p ? `${p.mean.toFixed(2)} ± ${p.sd.toFixed(2)} (95% ${p.low.toFixed(1)}–${p.high.toFixed(1)})` : "n/a"}, score ${m ? `${(m.mean * 100).toFixed(1)}% ± ${(m.sd * 100).toFixed(1)} (95% ${(m.low * 100).toFixed(1)}–${(m.high * 100).toFixed(1)})` : "n/a"}, flaky tasks ${st.stable.flaky}`;
 };
 
-function loadEval(id: string): EvalReport {
-  const gradesPath = join(RUNS, id, "grades.json");
-  const grades = existsSync(gradesPath) ? JSON.parse(readFileSync(gradesPath, "utf8")) as RunSummary : undefined;
-  const ev = join(RUNS, id, "eval.json");
-  if (existsSync(ev)) return hydrateEval(JSON.parse(readFileSync(ev, "utf8")) as EvalReport, grades);
-  if (!grades) throw new Error(`${id} is not graded yet`);
-  return buildEvalReport({ summary: grades, meta: readMeta(RUNS, id), tasks: loadSuite(ROOT, "all") });
-}
-
-function doCompare() {
-  const aId = opt("--a"), bId = opt("--b");
-  if (!aId || !bId) throw new Error("compare needs --a <runId> and --b <runId>");
-  const a = loadEval(aId), b = loadEval(bId);
-  console.log(formatEvalCompare(compareEvals(a, b)));
-  const grades = (id: string) => JSON.parse(readFileSync(join(RUNS, id, "grades.json"), "utf8")) as RunSummary;
-  const ga = grades(aId), gb = grades(bId);
-  const score = pairedBootstrap(ga.results, gb.results, (r) => r.score);
-  const pass = pairedBootstrap(ga.results, gb.results, (r) => (r.pass ? 1 : 0));
-  const f = (d: typeof score, scale: number, unit: string) => (d ? `${(d.diff * scale).toFixed(1)}${unit} (95% ${(d.low * scale).toFixed(1)} to ${(d.high * scale).toFixed(1)}${unit}, ${d.tasks} tasks) ${d.significant ? "-> differs" : "-> not distinguishable from noise"}` : "n/a (fewer than 2 shared tasks)");
-  console.log(`  bootstrap mean score A-B: ${f(score, 100, " pts")}`);
-  console.log(`  bootstrap pass rate  A-B: ${f(pass, 100, " pts")}`);
-}
-
 function writeEval(id: string): EvalReport {
   const f = join(RUNS, id, "grades.json");
   if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
@@ -209,7 +183,6 @@ async function main() {
     console.log(formatCoverage(typeCoverage(loadSuite(ROOT, "all"))));
     console.log(`wrote ${join(RESULTS, "report.md")}`);
   }
-  else if (cmd === "compare") doCompare();
   else if (cmd === "profile") doProfile();
   else if (cmd === "eval") await doEval();
   else if (cmd === "all") { await doRun(); await doGrade(runId); writeReports(RUNS, RESULTS, loadSuite(ROOT, "all")); if (existsSync(join(RUNS, runId, "grades.json"))) console.log(`

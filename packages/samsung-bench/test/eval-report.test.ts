@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { buildEvalReport, compareEvals, formatEval, formatEvalCompare, hydrateEval, profileMetricsOf } from "../src/evalReport.ts";
+import { buildEvalReport, formatEval, profileMetricsOf } from "../src/evalReport.ts";
 import { gradeRun } from "../src/gradeRun.ts";
 import { summarize } from "../src/report.ts";
 import { loadSuite } from "../src/tasks.ts";
@@ -93,54 +93,6 @@ test("buildEvalReport records sha, model, cache, per-task and overall metrics, a
   assert.match(formatEval(ev), /1 turn-limit hits/);
   assert.match(formatEval(ev), /0 stale facts excluded/);
   assert.match(formatEval(ev), /sha c7bb47d/);
-});
-
-test("hydrateEval fills stale-exclusion counts on an eval.json written before those fields existed", () => {
-  const ev = buildEvalReport({
-    summary: { ...summarize("old", "ad", "off", [result({ taskId: us[0]!.id, pass: true, score: 1, status: "ok", failReasons: [] })]), suite: "us", skippedStale: 34 },
-    meta: { runId: "old", adapter: "ad", suite: "us", tasks: [us[0]!.id], createdAt: "", gitSha: "abc1234" },
-    tasks: all,
-  });
-  const { staleFactsExcluded: _s, judgeCriteriaExcluded: _j, ...overall } = ev.overall;
-  const legacy = { ...ev, overall, tasks: ev.tasks.map(({ staleFactsExcluded, judgeCriteriaExcluded, ...row }) => row) } as typeof ev;
-  const hydrated = hydrateEval(legacy, { skippedStale: 34 });
-  assert.equal(hydrated.overall.staleFactsExcluded, 34);
-  assert.equal(hydrated.overall.judgeCriteriaExcluded, 0);
-  assert.match(formatEval(hydrated), /34 stale facts excluded/);
-  const c = compareEvals(hydrated, ev);
-  assert.ok(c.rows.some((r) => r.name === "stale facts excluded"));
-});
-
-test("compare names what improved and what regressed, and lists flipped tasks", () => {
-  const a = us[0]!, b = us[1]!;
-  const row = (id: string, pass: boolean, profile: TaskResult["profile"]): TaskResult => result({ taskId: id, pass, score: pass ? 1 : 0, status: pass ? "ok" : "error", failReasons: pass ? [] : ["x"], profile });
-  const base = (id: string, results: TaskResult[]) => buildEvalReport({
-    summary: { ...summarize(id, "ad", "off", results), suite: "us" },
-    meta: { runId: id, adapter: "ad", suite: "us", tasks: results.map((r) => r.taskId), createdAt: "", gitSha: id === "before" ? "aaa1111" : "bbb2222", provider: "fireworks", model: "m" },
-    tasks: all,
-  });
-  const before = base("before", [
-    row(a.id, true, { totalMs: 10000, samsungRequests: 20, duplicates: 4, notFound: 5, failedToolCalls: 3, turnLimitReached: true }),
-    row(b.id, false, { totalMs: 8000, samsungRequests: 10, duplicates: 0, notFound: 1, failedToolCalls: 1, turnLimitReached: false }),
-  ]);
-  const after = base("after", [
-    row(a.id, true, { totalMs: 6000, samsungRequests: 8, duplicates: 0, notFound: 1, failedToolCalls: 0, turnLimitReached: false }),
-    row(b.id, true, { totalMs: 5000, samsungRequests: 6, duplicates: 0, notFound: 0, failedToolCalls: 0, turnLimitReached: false }),
-  ]);
-  const c = compareEvals(before, after);
-  assert.ok(c.warnings.some((w) => /commit differs/.test(w)));
-  assert.equal(c.rows.find((r) => r.name === "pass rate")?.direction, "improved");
-  assert.equal(c.rows.find((r) => r.name === "samsung.com requests")?.direction, "improved");
-  assert.equal(c.rows.find((r) => r.name === "turn-limit hits")?.direction, "improved");
-  assert.deepEqual(c.passedOnlyInB, [b.id]);
-  assert.deepEqual(c.failedOnlyInB, []);
-  const text = formatEvalCompare(c);
-  assert.match(text, /now passing: /);
-  assert.match(text, /improved/);
-
-  const worse = compareEvals(after, before);
-  assert.equal(worse.rows.find((r) => r.name === "404s")?.direction, "regressed");
-  assert.deepEqual(worse.failedOnlyInB, [b.id]);
 });
 
 test("gradeRun attaches profile metrics and a turn-limit flag from the transcript", async () => {

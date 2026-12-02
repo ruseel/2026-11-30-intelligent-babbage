@@ -21,7 +21,6 @@
     "ask": "npm run ask -w samsung-bench --",
     "profile": "npm run profile -w samsung-bench --",
     "eval": "npm run eval -w samsung-bench --",
-    "eval:compare": "npm run eval:compare -w samsung-bench --",
     "bench:mock": "npm run bench:mock -w samsung-bench && npm run bench:kr:mock -w samsung-bench",
     "refresh": "npm run refresh -w samsung-bench"
   }
