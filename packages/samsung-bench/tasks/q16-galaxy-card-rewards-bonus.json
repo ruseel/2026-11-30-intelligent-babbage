@@ -1,0 +1,193 @@
+{
+  "id": "q16-galaxy-card-rewards-bonus",
+  "title": "Samsung Galaxy Card: cash-back on Samsung.com and streaming, sign-up bonus",
+  "category": "faq",
+  "question": "I'm saving up for a Galaxy S26 Ultra and keep seeing ads for the Samsung Galaxy Card. If I buy straight from Samsung.com with that card, what percent cash back do I get, what about streaming subscriptions like Netflix, and is there a sign-up bonus — how much would I have to spend, and by when?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "926846ef9a4c44bb95398afbc92263c9",
+    "row_offset": 875522,
+    "age": 28,
+    "sex": "Male",
+    "occupation": "healthcare_support_worker",
+    "city": "Fuquay Varina",
+    "state": "NC",
+    "persona": "William Field is a solitary, methodical dreamer who channels a competitive edge into patient-flow analytics and nightly chess puzzles, yet habitually trades social drinks for late-night coding marathons, occasionally neglecting sleep.",
+    "motivation": "28-year-old healthcare support worker in Fuquay-Varina NC who budgets tightly and codes late at night: wants to know exactly what the card pays back on a big Samsung purchase and what the bonus requires."
+  },
+  "site": "us",
+  "products": [
+    "Samsung Galaxy Card"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "direct_5pct",
+      "kind": "number",
+      "value": 5,
+      "tolerance": 0,
+      "unit": "%",
+      "near": [
+        "cash",
+        "back",
+        "reward",
+        "Samsung"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "5% cash rewards on purchases made directly from Samsung",
+      "evidence": "5% cash rewards on purchases made directly from Samsung.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "5% cash rewards on purchases made directly from Samsung"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "streaming_2pct",
+      "kind": "number",
+      "value": 2,
+      "tolerance": 0,
+      "unit": "%",
+      "near": [
+        "stream",
+        "Netflix",
+        "Disney",
+        "Spotify"
+      ],
+      "window": 80,
+      "description": "2% cash rewards on eligible streaming service purchases",
+      "evidence": "2% cash rewards on eligible streaming service purchases.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "2% cash rewards on eligible streaming service purchases"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "bonus_200",
+      "kind": "number",
+      "value": 200,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "bonus",
+        "reward",
+        "earn"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "$200 bonus cash rewards for new cardholders",
+      "evidence": "Earn $200 in bonus cash rewards after spending $2000 on purchases in the first 90 days of account opening.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "Earn $200 in bonus cash rewards after spending $2000"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "bonus_spend_2000",
+      "kind": "number",
+      "value": 2000,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "spend",
+        "spent",
+        "purchase",
+        "bonus"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "Bonus requires $2,000 of purchases",
+      "evidence": "Earn $200 in bonus cash rewards after spending $2000 on purchases in the first 90 days of account opening.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "after spending $2000 on purchases"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "bonus_90_days",
+      "kind": "number",
+      "value": 90,
+      "tolerance": 0,
+      "unit": "days",
+      "near": [
+        "day",
+        "open"
+      ],
+      "window": 60,
+      "description": "Within the first 90 days of account opening",
+      "evidence": "Earn $200 in bonus cash rewards after spending $2000 on purchases in the first 90 days of account opening.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "in the first 90 days of account opening"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says rates, bonus and APR can change or depend on credit approval, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "scope_precision",
+      "description": "Makes clear that the 5% applies to purchases made directly with Samsung (not every store), that the bonus needs card approval and the $2,000 spend inside 90 days of opening the account, and does not state the S26 Ultra price or other numbers it did not check.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/support/answer/ANS10013111/",
+    "https://www.samsung.com/us/samsung-card/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Rates are from the Samsung support answer 'Benefits & Cash Rewards' (ANS10013111); the card page itself only says 'up to 5%'. Issuer Barclays Bank Delaware, Visa. Not asked, so not graded: 3% with Samsung Wallet, 1% on everything else, $0 annual fee."
+}

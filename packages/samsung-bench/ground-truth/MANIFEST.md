@@ -19,6 +19,9 @@ string and an `evidence_file` in `raw/`.
 | `page-text_smartphones_galaxy-a57-5g.txt` | /us/smartphones/galaxy-a57-5g/ | same | 2026-11-25T00:09Z |
 | `page-text_smartphones_galaxy-z-fold8-ultra.txt` | /us/smartphones/galaxy-z-fold8-ultra/ (FAQ: exclusive color, S Pen) | same | 2026-11-25T00:09Z |
 | `page-text_trade-in.txt` | /us/trade-in/ (credit, promo footnotes, 15-day rule) | same | 2026-11-25T00:09Z |
+| `page-text_samsung-card.txt` | /us/samsung-card/ (Galaxy Card fees, APR, issuer; q17) | Node fetch, tags stripped | 2026-12-03T03:03Z |
+| `page-text_support_answer_ANS10013111.txt` | /us/support/answer/ANS10013111/ (Galaxy Card rewards, bonus, redemption; q16, q18) | same | 2026-12-03T03:03Z |
+| `page-text_support_answer_ANS10013094.txt` | /us/support/answer/ANS10013094/ (Galaxy Card application, Samsung device; q18) | same | 2026-12-03T03:03Z |
 | `webfetch_*` | the same pages, first pass | WebFetch (rendered markdown) while the box could not reach samsung.com | 2026-11-24T23:54–23:56Z |
 | `next-data_galaxy-s26-ultra_buy_subset.json` | S26 Ultra buy page | copied read-only from `the library's local research/raw/ capture` (Sunny's capture) | 2026-11-24T23:48Z |
 

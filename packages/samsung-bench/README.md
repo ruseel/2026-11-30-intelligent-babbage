@@ -12,7 +12,7 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 samsung-bench/
   personas/sampled.json          10 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
-  tasks/q01…q10-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks/q01…q18-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
@@ -178,6 +178,9 @@ uuid, offset and the relevant fields. Each of the 10 sampled personas got exactl
 | q08 | 22, warehouse worker who draws, Houston TX (2453720d) | price_deals | which S26 has an S Pen + lowest price |
 | q09 | 57, sales supervisor / street photographer, Cincinnati OH (58c0772d) | spec_comparison | S26+ vs Ultra cameras and battery |
 | q10 | 56, marketing manager who forgets paperwork, Washington DC (7be2c3f0) | trade_in | Z Fold8 trade-in max, BF discount, 15-day rule |
+| q16 | 28, healthcare support worker who budgets, Fuquay-Varina NC (926846ef) | faq | Samsung Galaxy Card: 5% on Samsung.com, 2% streaming, $200 bonus after $2,000 in 90 days |
+| q17 | 72, retired tinkerer who reads fine print, Humboldt KS (76b6ab58) | faq | Samsung Galaxy Card: $0 annual fee, 23.74%-32.49% APR, no foreign fee, Barclays |
+| q18 | 32, office administrator and community organizer, Kalamazoo MI (fe0a9031) | faq | Samsung Galaxy Card: redeeming cash rewards, checkout use, Samsung Wallet / device needed |
 
 Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
 

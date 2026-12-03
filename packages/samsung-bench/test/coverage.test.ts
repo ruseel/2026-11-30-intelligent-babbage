@@ -9,7 +9,7 @@ test("existing US and KR tasks map onto eval types; offers and feature are empty
   const all = loadSuite(ROOT, "all");
   const cov = typeCoverage(all);
   const count = (t: string) => cov.byType.find((x) => x.type === t)?.count ?? 0;
-  assert.equal(all.length, 50);
+  assert.equal(all.length, 53);
   assert.ok(count("specs") >= 1);
   assert.ok(count("price") >= 1);
   assert.ok(count("compare") >= 1);
@@ -26,7 +26,8 @@ test("US and KR suites have different shapes but share the same empty types", ()
   const kr = typeCoverage(loadSuite(ROOT, "kr"));
   assert.equal(us.byType.find((x) => x.type === "specs")?.count, 2);
   assert.equal(kr.byType.find((x) => x.type === "faq")?.count, 3);
-  assert.ok(us.emptyTypes.includes("offers") && us.emptyTypes.includes("feature") && us.emptyTypes.includes("faq"));
+  assert.equal(us.byType.find((x) => x.type === "faq")?.count, 3, "the three Samsung Galaxy Card questions");
+  assert.ok(us.emptyTypes.includes("offers") && us.emptyTypes.includes("feature") && !us.emptyTypes.includes("faq"));
   assert.ok(kr.emptyTypes.includes("offers") && kr.emptyTypes.includes("feature"));
 });
 

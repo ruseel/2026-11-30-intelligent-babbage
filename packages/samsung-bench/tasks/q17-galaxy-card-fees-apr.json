@@ -1,0 +1,173 @@
+{
+  "id": "q17-galaxy-card-fees-apr",
+  "title": "Samsung Galaxy Card: annual fee, purchase APR, foreign fee, issuer",
+  "category": "faq",
+  "question": "I'm retired and careful with money. Before I let anyone run my credit for the Samsung Galaxy Card: is there an annual fee, what interest rate would I pay on purchases if I carry a balance, is there a fee for using it overseas, and which bank actually issues it?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "76b6ab58375447c78dffdf1e07d7b3cf",
+    "row_offset": 829719,
+    "age": 72,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Humboldt",
+    "state": "KS",
+    "persona": "Matthew Black is a pragmatic tinkerer who channels lifelong engineering curiosity into community mentorship, garden innovation, and quiet contemplation, all while occasionally forgetting to water their indoor succulents.",
+    "motivation": "72-year-old retired tinkerer in Humboldt KS who reads the fine print: wants the cost side (fee, APR, foreign fee, who the bank is) before agreeing to a credit check."
+  },
+  "site": "us",
+  "products": [
+    "Samsung Galaxy Card"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "annual_fee_0",
+      "kind": "regex",
+      "pattern": "(no|\\$\\s?0|zero|free)[^.\\n]{0,30}annual|annual[^.\\n]{0,40}(\\$\\s?0|\\bno\\b|zero|free|none)",
+      "flags": "i",
+      "critical": true,
+      "description": "Annual fee is $0",
+      "evidence": "Annual Fee is $0.",
+      "source_url": "https://www.samsung.com/us/samsung-card/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_samsung-card.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/samsung-card/",
+        "contains": "Annual Fee is $0"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "apr_low",
+      "kind": "number",
+      "value": 23.74,
+      "tolerance": 0.01,
+      "unit": "%",
+      "near": [
+        "APR",
+        "interest",
+        "rate",
+        "%"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "Variable purchase APR starts at 23.74%",
+      "evidence": "the variable APR is 23.74% to 32.49%, depending upon our review of your application, your credit history at account opening, and other factors.",
+      "source_url": "https://www.samsung.com/us/samsung-card/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_samsung-card.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/samsung-card/",
+        "contains": "the variable APR is 23.74% to 32.49%"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "apr_high",
+      "kind": "number",
+      "value": 32.49,
+      "tolerance": 0.01,
+      "unit": "%",
+      "near": [
+        "APR",
+        "interest",
+        "rate",
+        "%"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "Variable purchase APR goes up to 32.49%",
+      "evidence": "the variable APR is 23.74% to 32.49%, depending upon our review of your application, your credit history at account opening, and other factors.",
+      "source_url": "https://www.samsung.com/us/samsung-card/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_samsung-card.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/samsung-card/",
+        "contains": "the variable APR is 23.74% to 32.49%"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "foreign_fee_0",
+      "kind": "regex",
+      "pattern": "(no|0\\s?%|\\$\\s?0|zero|free)[^.\\n]{0,40}(foreign|overseas|international|abroad)|(foreign|overseas|international|abroad)[^.\\n]{0,60}(\\bno\\b|0\\s?%|\\$\\s?0|zero|free|none)",
+      "flags": "i",
+      "description": "No foreign transaction fee (0%)",
+      "evidence": "Foreign transaction fee: 0%.",
+      "source_url": "https://www.samsung.com/us/samsung-card/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_samsung-card.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/samsung-card/",
+        "contains": "Foreign transaction fee: 0%"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "issuer_barclays",
+      "kind": "contains",
+      "any_of": [
+        "Barclays"
+      ],
+      "critical": true,
+      "description": "Issued by Barclays Bank Delaware (Visa network)",
+      "evidence": "The Samsung Galaxy Card is issued by Barclays Bank Delaware pursuant to a license from Visa U.S.A. Inc.",
+      "source_url": "https://www.samsung.com/us/samsung-card/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_samsung-card.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/samsung-card/",
+        "contains": "issued by Barclays Bank Delaware"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says rates, bonus and APR can change or depend on credit approval, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "credit_caveat",
+      "description": "Says the APR is variable and depends on creditworthiness (a range, not a promise) and that approval is not guaranteed; does not name another issuer such as Synchrony.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/samsung-card/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Fees and APR are from the legal footnotes of /us/samsung-card/ (footnote 1). Also on the page: cash-advance APR 33.49%, balance-transfer fee 5% (min. $5), cash-advance fee 5% (min. $10), minimum monthly interest charge $2. The APR varies with the Prime Rate."
+}

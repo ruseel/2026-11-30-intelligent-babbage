@@ -1,0 +1,171 @@
+{
+  "id": "q18-galaxy-card-redeem-device",
+  "title": "Samsung Galaxy Card: redeeming cash rewards, checkout use, Samsung device needed",
+  "category": "faq",
+  "question": "I'm thinking about getting a new Samsung fridge for the community kitchen I help run, and I'd put it on the Samsung Galaxy Card. How can I actually use the cash rewards I earn, can they go toward the fridge at checkout, and do I need a Samsung phone to use the card?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "fe0a9031835e4a2d8bfdc381fe7fa252",
+    "row_offset": 934727,
+    "age": 32,
+    "sex": "Female",
+    "occupation": "office_or_administrative_support_worker",
+    "city": "Kalamazoo",
+    "state": "MI",
+    "persona": "Energized by community, Natalie Wood is a compassionate, outgoing organizer who thrives on flexibility, even if their loosely kept calendar sometimes resembles a friendly chaos.",
+    "motivation": "32-year-old office administrator in Kalamazoo MI who organizes community potlucks and a food bank shift: needs the practical how-to for rewards and whether her non-Samsung phone is a problem."
+  },
+  "site": "us",
+  "products": [
+    "Samsung Galaxy Card"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "redeem_methods",
+      "kind": "set",
+      "values": [
+        "statement credit",
+        "direct deposit",
+        "gift cards"
+      ],
+      "aliases": {
+        "direct deposit": [
+          "ACH",
+          "deposited into your bank",
+          "bank account"
+        ],
+        "gift cards": [
+          "gift card",
+          "merchandise"
+        ]
+      },
+      "min": 3,
+      "critical": true,
+      "description": "Cash rewards can be redeemed as statement credit, direct deposit, gift cards/merchandise (and toward a purchase)",
+      "evidence": "Statement Credit | Direct Deposit (ACH) | Gift Cards & Merchandise | Use Cash rewards towards purchase",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "Direct Deposit (ACH)"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "checkout_use",
+      "kind": "regex",
+      "pattern": "check ?out|toward(s)? (the |your |a )?(purchase|fridge|refrigerator)",
+      "flags": "i",
+      "critical": true,
+      "description": "Rewards can be applied at checkout on Samsung.com (pay with the card, enough credit available)",
+      "evidence": "In Checkout, select Samsung Galaxy Card as your payment method. Select the 'Max cash rewards' checkbox.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "Select the 'Max cash rewards' checkbox"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "credit_2_days",
+      "kind": "regex",
+      "pattern": "2 business days|two business days|2 days|two days",
+      "flags": "i",
+      "description": "Applied rewards post as a statement credit within 2 business days (the checkout total is not lowered)",
+      "evidence": "Cash rewards redemption will not lower the purchase amount at checkout and will post as a statement credit within 2 business days.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013111.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013111/",
+        "contains": "will post as a statement credit within 2 business days"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "needs_samsung_wallet",
+      "kind": "regex",
+      "pattern": "Samsung Wallet",
+      "flags": "i",
+      "critical": true,
+      "description": "The digital card is used in Samsung Wallet on supported Samsung devices (phone or Galaxy Watch)",
+      "evidence": "the Samsung Galaxy Card is designed for use within Samsung Wallet on phones or Galaxy Watches and is available exclusively on supported Samsung devices. The card can be added to only Samsung Wallet.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013094/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013094.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013094/",
+        "contains": "is available exclusively on supported Samsung devices"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "physical_anywhere",
+      "kind": "regex",
+      "pattern": "physical[^.\\n]{0,120}(anywhere|everywhere|any (store|merchant|retailer)|accept)|(anywhere|everywhere|accept)[^.\\n]{0,80}physical",
+      "flags": "i",
+      "description": "Once the physical card arrives and is activated it works anywhere cards are accepted",
+      "evidence": "once you receive and activate your physical card, you can use it anywhere that accepts card payments.",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013094/",
+      "fetched_at": "2026-12-03T03:03:35Z",
+      "evidence_file": "page-text_support_answer_ANS10013094.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/answer/ANS10013094/",
+        "contains": "you can use it anywhere that accepts card payments"
+      },
+      "collectedAt": "2026-12-03T03:03:35Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says rates, bonus and APR can change or depend on credit approval, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "checkout_nuance",
+      "description": "Explains that at Samsung.com checkout the full purchase is charged to the card and the rewards come back as a statement credit (they do not lower the checkout total), and that the digital card lives in Samsung Wallet while the physical card works anywhere.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/support/answer/ANS10013111/",
+    "https://www.samsung.com/us/support/answer/ANS10013094/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "From the Samsung support answers 'Benefits & Cash Rewards' (ANS10013111) and 'Application & Issuance' (ANS10013094). Redemption minimums (e.g. $25) are not on these pages, so they are not graded. Also: redemption at checkout needs enough available credit."
+}
