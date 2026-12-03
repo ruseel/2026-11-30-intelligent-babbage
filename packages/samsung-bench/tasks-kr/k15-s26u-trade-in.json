@@ -32,8 +32,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-12-01T08:26:11Z",
-      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; \"Galaxy S26 Ultra No Trade-in Instant Discount\" maxCredit=400; \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=400 cannotCombineWith=[\"Galaxy S26 Ultra TI\"]",
+      "fetched_at": "2026-12-03T03:09:47Z",
+      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; ",
       "evidence_file": "lib_galaxy-s26-ultra_offers.json",
       "unit": "USD",
       "near": [
@@ -48,17 +48,17 @@
         "family": "galaxy-s26-ultra",
         "field": "maxTradeInCredit"
       },
-      "collectedAt": "2026-12-01T08:26:11Z"
+      "collectedAt": "2026-12-03T03:09:47Z"
     },
     {
       "kind": "number",
       "value": 400,
       "id": "no_trade_discount",
       "description": "$400 instant discount without trade-in",
-      "verified": true,
+      "verified": false,
       "volatile": true,
       "weight": 1,
-      "critical": true,
+      "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-01T08:26:11Z",
       "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; \"Galaxy S26 Ultra No Trade-in Instant Discount\" maxCredit=400; \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=400 cannotCombineWith=[\"Galaxy S26 Ultra TI\"]",
@@ -79,7 +79,8 @@
         "family": "galaxy-s26-ultra",
         "field": "instantDiscount"
       },
-      "collectedAt": "2026-12-01T08:26:11Z"
+      "collectedAt": "2026-12-01T08:26:11Z",
+      "note": "no instantDiscount in getOffers(galaxy-s26-ultra) at 2026-12-03T03:09:47Z; the no-trade window in task notes ended 2026-11-26. Left the $400 value as historical, not invented a replacement."
     },
     {
       "kind": "regex",
@@ -87,20 +88,21 @@
       "flags": "i",
       "id": "not_combinable",
       "description": "The trade-in credit and the no-trade-in discount cannot be combined (either/or)",
-      "verified": true,
+      "verified": false,
       "volatile": true,
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-      "fetched_at": "2026-12-01T08:26:11Z",
-      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; \"Galaxy S26 Ultra No Trade-in Instant Discount\" maxCredit=400; \"Galaxy S26 Ultra No Trade-in Instant Discount\" value=400 cannotCombineWith=[\"Galaxy S26 Ultra TI\"]",
+      "fetched_at": "2026-12-03T03:09:47Z",
+      "evidence": "getOffers: maxTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; ",
       "evidence_file": "lib_galaxy-s26-ultra_offers.json",
       "refresh": {
         "kind": "library_offers",
         "family": "galaxy-s26-ultra",
         "field": "cannotCombine"
       },
-      "collectedAt": "2026-12-01T08:26:11Z"
+      "collectedAt": "2026-12-03T03:09:47Z",
+      "note": "no longer holds at 2026-12-03T03:09:47Z"
     }
   ],
   "rubric": [
@@ -130,5 +132,5 @@
   ],
   "verified": true,
   "require_source_url": true,
-  "notes": "No-trade-in discount window per Offer API: 2026-11-16T12:00:00.000Z - 2026-11-26T12:00:00.000Z (UTC)."
+  "notes": "No-trade-in discount window per Offer API: 2026-11-16T12:00:00.000Z - 2026-11-26T12:00:00.000Z (UTC). As of 2026-12-03T03:09:47Z getOffers no longer lists a no-trade instant discount, so no_trade_discount and not_combinable are unverified."
 }

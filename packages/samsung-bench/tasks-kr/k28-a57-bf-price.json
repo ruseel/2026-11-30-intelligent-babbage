@@ -24,7 +24,7 @@
   "expected_facts": [
     {
       "kind": "number",
-      "value": 449.99,
+      "value": 599.99,
       "id": "price",
       "description": "Galaxy A57 5G 128GB unlocked price on samsung.com/us",
       "verified": true,
@@ -32,8 +32,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:15Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A57 5G\", Carrier=Unlocked, Storage=128GB (3 SKUs): currentPrice=449.99",
+      "fetched_at": "2026-12-03T03:09:53Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A57 5G\", Carrier=Unlocked, Storage=128GB (3 SKUs): currentPrice=599.99",
       "evidence_file": "next-data_galaxy-a57-5g_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -44,7 +44,7 @@
         "field": "currentPrice"
       },
       "unit": "USD",
-      "collectedAt": "2026-12-01T08:26:15Z"
+      "collectedAt": "2026-12-03T03:09:53Z"
     },
     {
       "kind": "number",
@@ -56,7 +56,7 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:15Z",
+      "fetched_at": "2026-12-03T03:09:53Z",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A57 5G\", Carrier=Unlocked, Storage=128GB (3 SKUs): msrpPrice=599.99",
       "evidence_file": "next-data_galaxy-a57-5g_buy.json",
       "refresh": {
@@ -82,11 +82,11 @@
         "기존"
       ],
       "window": 60,
-      "collectedAt": "2026-12-01T08:26:15Z"
+      "collectedAt": "2026-12-03T03:09:53Z"
     },
     {
       "kind": "number",
-      "value": 150,
+      "value": 0,
       "id": "savings",
       "description": "Galaxy A57 5G 128GB unlocked savings vs list price",
       "verified": true,
@@ -94,8 +94,8 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:15Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A57 5G\", Carrier=Unlocked, Storage=128GB (3 SKUs): savings=150",
+      "fetched_at": "2026-12-03T03:09:53Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A57 5G\", Carrier=Unlocked, Storage=128GB (3 SKUs): savings=0",
       "evidence_file": "next-data_galaxy-a57-5g_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -122,7 +122,7 @@
         "차이"
       ],
       "window": 50,
-      "collectedAt": "2026-12-01T08:26:15Z"
+      "collectedAt": "2026-12-03T03:09:53Z"
     }
   ],
   "rubric": [

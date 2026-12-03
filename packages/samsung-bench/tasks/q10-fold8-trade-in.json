@@ -37,14 +37,14 @@
       "description": "Up to $800 instant trade-in credit for Galaxy Z Fold8",
       "evidence": "Get up to $800 instant trade-in credit θ when you switch to Galaxy Z Fold8.",
       "source_url": "https://www.samsung.com/us/trade-in/",
-      "fetched_at": "2026-12-01T08:26:02Z",
+      "fetched_at": "2026-12-03T03:09:35Z",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/trade-in/",
         "contains": "Get up to $800 instant trade-in credit"
       },
-      "collectedAt": "2026-12-01T08:26:02Z"
+      "collectedAt": "2026-12-03T03:09:35Z"
     },
     {
       "verified": false,
@@ -66,15 +66,15 @@
       "description": "$350 promotional discount on select Galaxy Z Fold8",
       "evidence": "₤ 11/16/26 – 11/26/26, promotional discount of $350 applies, while supplies last, ... when purchasing select Galaxy Z Fold8 device.",
       "source_url": "https://www.samsung.com/us/trade-in/",
-      "fetched_at": "2026-12-01T08:26:02Z",
+      "fetched_at": "2026-12-03T03:09:35Z",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/trade-in/",
         "contains": "promotional discount of $350"
       },
-      "collectedAt": "2026-12-01T08:26:02Z",
-      "note": "evidence not found on https://www.samsung.com/us/trade-in/ at 2026-12-01T08:26:02Z"
+      "collectedAt": "2026-12-03T03:09:35Z",
+      "note": "evidence not found on https://www.samsung.com/us/trade-in/ at 2026-12-03T03:09:35Z"
     },
     {
       "verified": false,
@@ -87,15 +87,15 @@
       "description": "Discount window ends 11/26/26",
       "evidence": "₤ 11/16/26 – 11/26/26, promotional discount of $350 applies",
       "source_url": "https://www.samsung.com/us/trade-in/",
-      "fetched_at": "2026-12-01T08:26:02Z",
+      "fetched_at": "2026-12-03T03:09:35Z",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/trade-in/",
         "contains": "11/16/26 – 11/26/26"
       },
-      "collectedAt": "2026-12-01T08:26:02Z",
-      "note": "evidence not found on https://www.samsung.com/us/trade-in/ at 2026-12-01T08:26:02Z"
+      "collectedAt": "2026-12-03T03:09:35Z",
+      "note": "evidence not found on https://www.samsung.com/us/trade-in/ at 2026-12-03T03:09:35Z"
     },
     {
       "verified": true,
@@ -109,14 +109,14 @@
       "description": "Must ship trade-in within 15 days of receiving the new device",
       "evidence": "After you receive your new device, you have 15 days to ship your trade-in device to Samsung or your original payment method will be charged for the trade-in credit amount",
       "source_url": "https://www.samsung.com/us/trade-in/",
-      "fetched_at": "2026-12-01T08:26:02Z",
+      "fetched_at": "2026-12-03T03:09:35Z",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/trade-in/",
         "contains": "you have 15 days to ship your trade-in device"
       },
-      "collectedAt": "2026-12-01T08:26:02Z"
+      "collectedAt": "2026-12-03T03:09:35Z"
     },
     {
       "verified": true,
@@ -129,14 +129,14 @@
       "description": "Otherwise the trade-in credit is charged back to the payment method",
       "evidence": "or your original payment method will be charged for the trade-in credit amount",
       "source_url": "https://www.samsung.com/us/trade-in/",
-      "fetched_at": "2026-12-01T08:26:02Z",
+      "fetched_at": "2026-12-03T03:09:35Z",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/trade-in/",
         "contains": "original payment method will be charged"
       },
-      "collectedAt": "2026-12-01T08:26:02Z"
+      "collectedAt": "2026-12-03T03:09:35Z"
     },
     {
       "verified": true,
@@ -149,14 +149,14 @@
       "description": "Bonus: if the device fails inspection, charged back the credit minus $25",
       "evidence": "you will be charged back for the trade-in credit applied to your purchase minus $25",
       "source_url": "https://www.samsung.com/us/trade-in/",
-      "fetched_at": "2026-12-01T08:26:02Z",
+      "fetched_at": "2026-12-03T03:09:35Z",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
         "kind": "page_text",
         "url": "https://www.samsung.com/us/trade-in/",
         "contains": "minus $25"
       },
-      "collectedAt": "2026-12-01T08:26:02Z"
+      "collectedAt": "2026-12-03T03:09:35Z"
     },
     {
       "verified": true,
@@ -175,16 +175,16 @@
         "choose one"
       ],
       "description": "Whether the $800 trade-in credit and the no-trade-in instant discount stack",
-      "evidence": "getOffers: maxTradeInCredit=800; \"Galaxy Z Fold8 TI\" maxCredit=800; \"Galaxy Z Fold8 No Trade-in Instant Discount\" maxCredit=450; \"Galaxy Z Fold8 No Trade-in Instant Discount\" value=450 cannotCombineWith=[\"Galaxy Z Fold8 TI\"]",
+      "evidence": "getOffers: maxTradeInCredit=800; \"Galaxy Z Fold8 TI\" maxCredit=800; \"Galaxy Z Fold8 No Trade-in Instant Discount\" maxCredit=300; \"Galaxy Z Fold8 No Trade-in Instant Discount\" value=300 cannotCombineWith=[\"Galaxy Z Fold8 TI\"]",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-12-01T08:26:05Z",
+      "fetched_at": "2026-12-03T03:09:36Z",
       "evidence_file": "lib_galaxy-z-fold8_offers.json",
       "refresh": {
         "kind": "library_offers",
         "family": "galaxy-z-fold8",
         "field": "cannotCombine"
       },
-      "collectedAt": "2026-12-01T08:26:05Z"
+      "collectedAt": "2026-12-03T03:09:36Z"
     }
   ],
   "rubric": [

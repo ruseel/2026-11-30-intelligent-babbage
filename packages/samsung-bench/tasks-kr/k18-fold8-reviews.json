@@ -32,8 +32,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-12-01T08:26:11Z",
-      "evidence": "getReviews: average=4.8, count=2739, recommendPercent=71",
+      "fetched_at": "2026-12-03T03:09:48Z",
+      "evidence": "getReviews: average=4.8, count=2744, recommendPercent=71",
       "evidence_file": "lib_galaxy-z-fold8_reviews.json",
       "tolerance": 0.06,
       "near": [
@@ -51,11 +51,11 @@
         "family": "galaxy-z-fold8",
         "field": "average"
       },
-      "collectedAt": "2026-12-01T08:26:11Z"
+      "collectedAt": "2026-12-03T03:09:48Z"
     },
     {
       "kind": "number",
-      "value": 2739,
+      "value": 2744,
       "id": "review_count",
       "description": "About 2,681 reviews",
       "verified": true,
@@ -63,8 +63,8 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-12-01T08:26:11Z",
-      "evidence": "getReviews: average=4.8, count=2739, recommendPercent=71",
+      "fetched_at": "2026-12-03T03:09:48Z",
+      "evidence": "getReviews: average=4.8, count=2744, recommendPercent=71",
       "evidence_file": "lib_galaxy-z-fold8_reviews.json",
       "tolerance_pct": 0.1,
       "near": [
@@ -79,7 +79,7 @@
         "family": "galaxy-z-fold8",
         "field": "count"
       },
-      "collectedAt": "2026-12-01T08:26:11Z"
+      "collectedAt": "2026-12-03T03:09:48Z"
     },
     {
       "kind": "number",
@@ -91,8 +91,8 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "fetched_at": "2026-12-01T08:26:11Z",
-      "evidence": "getReviews: average=4.8, count=2739, recommendPercent=71",
+      "fetched_at": "2026-12-03T03:09:48Z",
+      "evidence": "getReviews: average=4.8, count=2744, recommendPercent=71",
       "evidence_file": "lib_galaxy-z-fold8_reviews.json",
       "tolerance": 1,
       "near": [
@@ -107,7 +107,7 @@
         "family": "galaxy-z-fold8",
         "field": "recommendPercent"
       },
-      "collectedAt": "2026-12-01T08:26:11Z"
+      "collectedAt": "2026-12-03T03:09:48Z"
     }
   ],
   "rubric": [

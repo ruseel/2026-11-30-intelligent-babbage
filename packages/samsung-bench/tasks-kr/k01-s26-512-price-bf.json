@@ -24,7 +24,7 @@
   "expected_facts": [
     {
       "kind": "number",
-      "value": 979.99,
+      "value": 1199.99,
       "id": "price",
       "description": "Galaxy S26 512GB unlocked price on samsung.com/us",
       "verified": true,
@@ -32,8 +32,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-12-01T08:26:00Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=512GB (6 SKUs): currentPrice=979.99",
+      "fetched_at": "2026-12-03T03:09:30Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=512GB (6 SKUs): currentPrice=1199.99",
       "evidence_file": "next-data_galaxy-s26_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -44,7 +44,7 @@
         "field": "currentPrice"
       },
       "unit": "USD",
-      "collectedAt": "2026-12-01T08:26:00Z"
+      "collectedAt": "2026-12-03T03:09:30Z"
     },
     {
       "kind": "number",
@@ -56,7 +56,7 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-12-01T08:26:00Z",
+      "fetched_at": "2026-12-03T03:09:30Z",
       "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=512GB (6 SKUs): msrpPrice=1199.99",
       "evidence_file": "next-data_galaxy-s26_buy.json",
       "refresh": {
@@ -82,11 +82,11 @@
         "기존"
       ],
       "window": 60,
-      "collectedAt": "2026-12-01T08:26:00Z"
+      "collectedAt": "2026-12-03T03:09:30Z"
     },
     {
       "kind": "number",
-      "value": 220,
+      "value": 0,
       "id": "savings",
       "description": "Galaxy S26 512GB unlocked savings vs list price",
       "verified": true,
@@ -94,8 +94,8 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-12-01T08:26:00Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=512GB (6 SKUs): savings=220",
+      "fetched_at": "2026-12-03T03:09:30Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26\", Carrier=Unlocked, Storage=512GB (6 SKUs): savings=0",
       "evidence_file": "next-data_galaxy-s26_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -122,7 +122,7 @@
         "차이"
       ],
       "window": 50,
-      "collectedAt": "2026-12-01T08:26:00Z"
+      "collectedAt": "2026-12-03T03:09:30Z"
     },
     {
       "kind": "regex",
@@ -135,7 +135,7 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
-      "fetched_at": "2026-12-01T08:26:06Z",
+      "fetched_at": "2026-12-03T03:09:39Z",
       "evidence": "getProduct(Galaxy S26) Unlocked 512GB (6 variants): badge=\"CYBER WEEK\" badgeEnds=\"2026-12-06T07:00:00\"",
       "evidence_file": "lib_galaxy-s26_product.json",
       "refresh": {
@@ -145,7 +145,7 @@
         "carrier": "Unlocked",
         "field": "badgeEnds"
       },
-      "collectedAt": "2026-12-01T08:26:06Z"
+      "collectedAt": "2026-12-03T03:09:39Z"
     }
   ],
   "rubric": [

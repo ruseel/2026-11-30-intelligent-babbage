@@ -24,7 +24,7 @@
   "expected_facts": [
     {
       "kind": "number",
-      "value": 339.99,
+      "value": 489.99,
       "id": "price",
       "description": "Galaxy A37 5G 128GB unlocked price on samsung.com/us",
       "verified": true,
@@ -32,8 +32,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:08Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A37 5G\", Carrier=Unlocked, Storage=128GB (2 SKUs): currentPrice=339.99",
+      "fetched_at": "2026-12-03T03:09:41Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A37 5G\", Carrier=Unlocked, Storage=128GB (2 SKUs): currentPrice=489.99",
       "evidence_file": "next-data_galaxy-a37-5g_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -44,11 +44,11 @@
         "field": "currentPrice"
       },
       "unit": "USD",
-      "collectedAt": "2026-12-01T08:26:08Z"
+      "collectedAt": "2026-12-03T03:09:41Z"
     },
     {
       "kind": "number",
-      "value": 150,
+      "value": 0,
       "id": "savings",
       "description": "Galaxy A37 5G 128GB unlocked savings vs list price",
       "verified": true,
@@ -56,8 +56,8 @@
       "weight": 1,
       "critical": false,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:08Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A37 5G\", Carrier=Unlocked, Storage=128GB (2 SKUs): savings=150",
+      "fetched_at": "2026-12-03T03:09:41Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A37 5G\", Carrier=Unlocked, Storage=128GB (2 SKUs): savings=0",
       "evidence_file": "next-data_galaxy-a37-5g_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -84,7 +84,7 @@
         "차이"
       ],
       "window": 50,
-      "collectedAt": "2026-12-01T08:26:08Z"
+      "collectedAt": "2026-12-03T03:09:41Z"
     },
     {
       "kind": "number",
@@ -96,8 +96,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:09Z",
-      "evidence": "getOffers: maxTradeInCredit=205; \"Galaxy A-Series Everyday TI\" maxCredit=205; \"Galaxy A37 No Trade-in Discount\" maxCredit=150; \"Galaxy A37 No Trade-in Discount\" value=150 cannotCombineWith=[\"Galaxy A-Series Everyday TI\"]",
+      "fetched_at": "2026-12-03T03:09:43Z",
+      "evidence": "getOffers: maxTradeInCredit=205; \"Galaxy A-Series Everyday TI\" maxCredit=205; ",
       "evidence_file": "lib_galaxy-a37-5g_offers.json",
       "unit": "USD",
       "near": [
@@ -113,7 +113,7 @@
         "family": "galaxy-a37-5g",
         "field": "maxTradeInCredit"
       },
-      "collectedAt": "2026-12-01T08:26:09Z"
+      "collectedAt": "2026-12-03T03:09:43Z"
     }
   ],
   "rubric": [

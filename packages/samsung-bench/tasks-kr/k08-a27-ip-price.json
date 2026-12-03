@@ -42,7 +42,7 @@
     },
     {
       "kind": "number",
-      "value": 229.99,
+      "value": 379.99,
       "id": "price",
       "description": "Galaxy A27 5G 128GB unlocked price on samsung.com/us",
       "verified": true,
@@ -50,8 +50,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/",
-      "fetched_at": "2026-12-01T08:26:10Z",
-      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A27 5G\", Carrier=Unlocked, Storage=128GB (1 SKUs): currentPrice=229.99",
+      "fetched_at": "2026-12-03T03:09:44Z",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A27 5G\", Carrier=Unlocked, Storage=128GB (1 SKUs): currentPrice=379.99",
       "evidence_file": "next-data_galaxy-a27-5g_buy.json",
       "refresh": {
         "kind": "next_data",
@@ -62,7 +62,7 @@
         "field": "currentPrice"
       },
       "unit": "USD",
-      "collectedAt": "2026-12-01T08:26:10Z"
+      "collectedAt": "2026-12-03T03:09:44Z"
     }
   ],
   "rubric": [

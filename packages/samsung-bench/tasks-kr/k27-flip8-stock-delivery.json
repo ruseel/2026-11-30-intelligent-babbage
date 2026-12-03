@@ -33,8 +33,8 @@
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
-      "fetched_at": "2026-12-01T08:26:13Z",
-      "evidence": "getProduct(Galaxy Z Flip8) Unlocked any storage (8 variants): Mint: In stock, Get it by Dec. 3; Mint: In stock, Get it by Dec. 3; Pink: In stock, Get it by Dec. 3; Pink: In stock, Get it by Dec. 3; Graphite: In stock, Get it by Dec. 3; Graphite: In stock, Get it by Dec. 3; Cream: In stock, Get it by Dec. 3; Cream: In stock, Get it by Dec. 3",
+      "fetched_at": "2026-12-03T03:09:51Z",
+      "evidence": "getProduct(Galaxy Z Flip8) Unlocked any storage (8 variants): Mint: In stock, Get it by Dec. 7; Mint: In stock, Get it by Dec. 7; Pink: In stock, Get it by Dec. 7; Pink: In stock, Get it by Dec. 7; Graphite: In stock, Get it by Dec. 7; Graphite: In stock, Get it by Dec. 7; Cream: In stock, Get it by Dec. 7; Cream: In stock, Get it by Dec. 7",
       "evidence_file": "lib_galaxy-z-flip8_product.json",
       "refresh": {
         "kind": "library_product",
@@ -42,21 +42,21 @@
         "field": "inStock",
         "carrier": "Unlocked"
       },
-      "collectedAt": "2026-12-01T08:26:13Z"
+      "collectedAt": "2026-12-03T03:09:51Z"
     },
     {
       "kind": "regex",
-      "pattern": "12\\s*월\\s*3\\s*일|Dec(?:ember|\\.)?\\s*3(?!\\d)|12\\s*/\\s*3(?!\\d)",
+      "pattern": "12\\s*월\\s*7\\s*일|Dec(?:ember|\\.)?\\s*7(?!\\d)|12\\s*/\\s*7(?!\\d)",
       "flags": "i",
       "id": "delivery_dec1",
-      "description": "Delivery estimate 'Get it by Dec. 3'",
+      "description": "Delivery estimate 'Get it by Dec. 7'",
       "verified": true,
       "volatile": true,
       "weight": 1,
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
-      "fetched_at": "2026-12-01T08:26:13Z",
-      "evidence": "getProduct(Galaxy Z Flip8) Unlocked any storage (8 variants): Mint: Get it by Dec. 3; Mint: Get it by Dec. 3; Pink: Get it by Dec. 3; Pink: Get it by Dec. 3; Graphite: Get it by Dec. 3; Graphite: Get it by Dec. 3; Cream: Get it by Dec. 3; Cream: Get it by Dec. 3",
+      "fetched_at": "2026-12-03T03:09:51Z",
+      "evidence": "getProduct(Galaxy Z Flip8) Unlocked any storage (8 variants): Mint: Get it by Dec. 7; Mint: Get it by Dec. 7; Pink: Get it by Dec. 7; Pink: Get it by Dec. 7; Graphite: Get it by Dec. 7; Graphite: Get it by Dec. 7; Cream: Get it by Dec. 7; Cream: Get it by Dec. 7",
       "evidence_file": "lib_galaxy-z-flip8_product.json",
       "refresh": {
         "kind": "library_product",
@@ -64,7 +64,7 @@
         "field": "delivery",
         "carrier": "Unlocked"
       },
-      "collectedAt": "2026-12-01T08:26:13Z"
+      "collectedAt": "2026-12-03T03:09:51Z"
     }
   ],
   "rubric": [

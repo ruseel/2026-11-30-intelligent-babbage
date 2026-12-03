@@ -3,7 +3,8 @@
 > The `raw/` and `raw-kr/` files this manifest lists are verbatim Samsung content and are **not committed** to the repository (git-ignored).
 > Regenerate with `npm run refresh -- --write` (us) and `npm run snapshot:kr` (kr). The task files keep the `evidence` quotes.
 
-All values come from live samsung.com/us pages fetched on 2026-11-24/25 (UTC; 08:48–09:10 KST on 2026-11-25).
+All values come from live samsung.com/us pages. The first capture was 2026-11-24/25 (UTC; 08:48–09:10 KST on 2026-11-25).
+Volatile prices, delivery dates, review counts and offers were re-collected on 2026-12-03T03:09Z with `npm run refresh -- --write --suite all` (Cyber Week sale prices had ended; most phones are back at list). Each fact keeps its own `collectedAt`.
 Nothing is invented: every verified fact in `tasks/*.json` has `source_url`, `fetched_at` (UTC), a verbatim `evidence`
 string and an `evidence_file` in `raw/`.
 
