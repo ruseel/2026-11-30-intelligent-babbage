@@ -22,6 +22,9 @@ export const fakeFetch = (async (input: string | URL | Request) => {
     if (p === "/us/smartphones/galaxy-a57-5g/buy/") return "buy-galaxy-a57-5g.html";
     if (p === "/us/smartphones/galaxy-z-fold8-ultra/") return "landing-galaxy-z-fold8-ultra.html";
     if (p === "/us/trade-in/") return "trade-in.html";
+    if (p === "/us/samsung-card/") return "galaxy-card.html";
+    if (p === "/us/support/answer/ANS10013111/") return "galaxy-card-benefits.html";
+    if (p === "/us/support/answer/ANS10013094/") return "galaxy-card-apply.html";
     if (url.hostname === "asset.ecom.samsung.com" && p === "/public/configurator-pdp/features/smartphones.json") return "compare-features-smartphones.json";
     if (p.endsWith("/cacheable/ecom-data") && q.get("component") === "catalog,inventory,pricing,paymentOptions") return `ecom-data-${q.get("group_id")}.json`;
     if (p.endsWith("/cacheable/bridge-data")) {

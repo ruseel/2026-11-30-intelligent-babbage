@@ -225,6 +225,32 @@ export const tradeInInfoSchema = obj({
   faq: qa,
 });
 
+export const galaxyCardSchema = obj({
+  url: str({ description: "Landing page (samsung.com/us/samsung-card/)" }),
+  fetchedAt: str(),
+  issuer: opt(str({ description: "Card issuer, e.g. Barclays Bank Delaware (not Synchrony)" })),
+  network: opt(str({ description: "Payment network, e.g. Visa" })),
+  annualFee: opt(num({ description: "USD" })),
+  apr: opt(
+    obj({
+      purchasesMin: num({ description: "Variable APR for purchases and balance transfers, low end, percent" }),
+      purchasesMax: num({ description: "high end, percent (depends on creditworthiness; varies with the Prime Rate)" }),
+      cashAdvance: opt(num({ description: "percent" })),
+      minimumInterestCharge: opt(num({ description: "USD per month when interest is charged" })),
+    }),
+  ),
+  fees: obj({ balanceTransfer: opt(str()), cashAdvance: opt(str()), foreignTransaction: opt(str()) }),
+  welcomeBonus: opt(obj({ amount: num({ description: "USD cash rewards" }), minSpend: num({ description: "USD" }), days: num({ description: "From account opening" }) })),
+  rewards: arr(obj({ ratePct: num({ description: "Cash rewards percent" }), category: str() })),
+  vipAdvantage: opt(obj({ price: opt(num({ description: "Annual membership, USD" })), cardDiscountPct: opt(num({ description: "Percent off when paying with the card" })), rewardsPct: opt(num({ description: "Cash rewards percent on buying/renewing it" })) })),
+  redemption: arr(obj({ method: str(), where: arr(str({ description: "Channels: Samsung Wallet, Samsung.com, Samsung Shop App, Barclays Servicing, ..." })) })),
+  applyUrl: opt(str()),
+  prequalifyNoCreditImpact: bool({ description: "The page says pre-qualifying does not affect the credit score" }),
+  minAge: opt(num()),
+  terms: arr(str({ description: "Legal footnotes of the landing page" })),
+  faq: arr(obj({ question: str(), answer: str(), source: str({ description: "Support answer URL" }) })),
+});
+
 export const skuInfoSchema = obj({
   sku: str({ description: "Model code, e.g. SM-S948UZVEXAA" }),
   groupId: str({ description: "BuySpaId (== group_id for bridge-data / ecom-data)" }),

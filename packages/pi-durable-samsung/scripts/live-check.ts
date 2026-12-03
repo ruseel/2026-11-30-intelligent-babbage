@@ -11,4 +11,6 @@ if (process.argv[3] === "extras") {
   console.log(f.name, f.ipRating, f.sPen, f.storageOptions);
   console.log((await s.getFaq({ family: p.family }, { query: "s pen" })).faq[0]);
   console.log((await s.getTradeInInfo()).promos.slice(0, 2));
+  const card = await s.getGalaxyCard();
+  console.log(card.rewards, card.welcomeBonus, card.annualFee, card.apr, card.redemption.map((r) => r.method));
 }

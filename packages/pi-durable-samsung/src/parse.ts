@@ -4,7 +4,7 @@
  */
 import type { CompareDevice, CompareFeatures, ContentFragmentItem, StaticData } from "./api/types.ts";
 import { decodeEntities, htmlLines, htmlToText, stripHtml } from "./text.ts";
-import type { DeviceFacts, Footnote, TradeInInfo, WaterResistance } from "./views.ts";
+import type { DeviceFacts, Footnote, GalaxyCard, TradeInInfo, WaterResistance } from "./views.ts";
 
 // ───────────────────────────── Time ─────────────────────────────
 
@@ -184,5 +184,85 @@ export function parseTradeInPage(html: string, url: string, fetchedAt: string): 
   const out: TradeInInfo = { url, fetchedAt, promos, keyTerms, faq: parseFaqJsonLd(html) };
   if (days) out.shipBackWindowDays = Number(days[1]);
   if (minus) out.rejectedDeviceDeduction = Number(minus[1]);
+  return out;
+}
+
+// ───────────────────────────── Samsung Galaxy Card ─────────────────────────────
+
+const num = (s: string) => Number(s.replace(/,/g, ""));
+
+/** Q&A of a samsung.com/us/support/answer page (AEM accordion): every `<h2>` question with its answer, as text and as HTML. */
+export function parseSupportAnswers(html: string): { title: string; items: { question: string; answer: string; answerHtml: string }[] } {
+  const title = decodeEntities(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "").replace(/\s+/g, " ").trim();
+  const items: { question: string; answer: string; answerHtml: string }[] = [];
+  const re = /<div class="article-accordian-main-split-acc">\s*<h2>([\s\S]*?)<\/h2>[\s\S]*?<div class="article-accordian-main-split-text ?">([\s\S]*?)<\/div>/g;
+  for (const m of html.matchAll(re)) {
+    const question = stripHtml(m[1]!);
+    const answer = htmlToText(m[2]!);
+    if (question && answer) items.push({ question, answer, answerHtml: m[2]! });
+  }
+  return { title, items };
+}
+
+/** The first `<table>` of an HTML fragment as rows of cell texts. */
+function tableRows(html: string): string[][] {
+  const table = /<table[\s\S]*?<\/table>/i.exec(html)?.[0] ?? "";
+  return [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((r) => [...r[1]!.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => stripHtml(c[1]!)));
+}
+
+/**
+ * Samsung Galaxy Card from three samsung.com/us pages: the card landing page (annual fee, APRs, fees, issuer, VIP perk, pre-qualify link,
+ * all from its legal footnotes), the "Benefits & Cash Rewards" support answers (rates, bonus, redemption) and "Application & Issuance".
+ * Every field is optional when its sentence is missing, so a reworded page loses a field instead of failing the call; `terms` and `faq`
+ * always carry the page text.
+ */
+export function parseGalaxyCard(pages: { landing: string; benefits: string; apply: string }, urls: { landing: string; benefits: string; apply: string }, fetchedAt: string): GalaxyCard {
+  const paragraphs = [...pages.landing.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => htmlToText(m[1]!).replace(/[\u200b\ufeff]/g, "").replace(/\n/g, " ").trim()).filter(Boolean);
+  const terms = paragraphs.filter((p) => /^\d\.\s?\S/.test(p) || /Annual Fee is|is issued by|Must be 18/.test(p));
+  const legal = terms.join(" ");
+  const landingText = stripHtml(pages.landing);
+
+  const out: GalaxyCard = { url: urls.landing, fetchedAt, fees: {}, rewards: [], redemption: [], prequalifyNoCreditImpact: /no impact to your credit score/i.test(landingText), terms, faq: [] };
+  const issuer = /issued by ([^.]+?) pursuant to a license from (Visa)/i.exec(legal);
+  if (issuer) (out.issuer = issuer[1]!), (out.network = issuer[2]!);
+  const fee = /Annual Fee is \$([\d,.]+)/i.exec(legal);
+  if (fee) out.annualFee = num(fee[1]!);
+  const apr = /variable APR is ([\d.]+)% to ([\d.]+)%/i.exec(legal);
+  if (apr) {
+    const cash = /variable APR for cash advances is ([\d.]+)%/i.exec(legal);
+    const min = /minimum monthly interest charge will be \$([\d.]+)/i.exec(legal);
+    out.apr = { purchasesMin: Number(apr[1]), purchasesMax: Number(apr[2]), ...(cash ? { cashAdvance: Number(cash[1]) } : {}), ...(min ? { minimumInterestCharge: Number(min[1]) } : {}) };
+  }
+  const fee3 = (label: string) => new RegExp(`${label} fee: (\\d+(?:\\.\\d+)?%(?:\\s*\\(min\\. \\$[\\d,.]+\\))?)`, "i").exec(legal)?.[1];
+  const [bt, ca, fx] = [fee3("Balance transfer"), fee3("Cash advance"), fee3("Foreign transaction")];
+  if (bt) out.fees.balanceTransfer = bt;
+  if (ca) out.fees.cashAdvance = ca;
+  if (fx) out.fees.foreignTransaction = fx;
+  const age = /Must be (\d+) or older/i.exec(legal);
+  if (age) out.minAge = Number(age[1]);
+  const apply = /href="(https:\/\/card\.samsung\.com\/application)"/.exec(pages.landing);
+  if (apply) out.applyUrl = apply[1]!;
+
+  const vipPrice = /Samsung VIP Advantage is a \$([\d,.]+) annual membership/i.exec(legal);
+  const vipOff = /(\d+)% off Samsung VIP Advantage/i.exec(landingText);
+  const vipRewards = /earn (\d+)% cash rewards[^.]*?(?:purchase|renew)[^.]*?membership/i.exec(landingText);
+  if (vipPrice || vipOff || vipRewards) out.vipAdvantage = { ...(vipPrice ? { price: num(vipPrice[1]!) } : {}), ...(vipOff ? { cardDiscountPct: Number(vipOff[1]) } : {}), ...(vipRewards ? { rewardsPct: Number(vipRewards[1]) } : {}) };
+
+  const benefits = parseSupportAnswers(pages.benefits).items;
+  const earn = benefits.find((q) => /what rewards do i earn/i.test(q.question));
+  for (const line of (earn?.answer ?? "").split("\n")) {
+    const r = /^(\d+(?:\.\d+)?)% cash rewards on (.+?)\.?$/i.exec(line.trim());
+    if (r) out.rewards.push({ ratePct: Number(r[1]), category: r[2]! });
+    const b = /^Earn \$([\d,]+) in bonus cash rewards after spending \$([\d,]+) on purchases in the first (\d+) days/i.exec(line.trim());
+    if (b) out.welcomeBonus = { amount: num(b[1]!), minSpend: num(b[2]!), days: Number(b[3]) };
+  }
+  const redeem = benefits.find((q) => /how do i redeem my cash rewards\?/i.test(q.question));
+  const [head, ...rows] = tableRows(redeem?.answerHtml ?? "");
+  for (const row of rows) {
+    const where = row.slice(1).flatMap((cell, i) => (cell.toUpperCase() === "X" && head?.[i + 1] ? [head[i + 1]!] : []));
+    if (row[0]) out.redemption.push({ method: row[0].replace(/\s*\*$/, ""), where });
+  }
+  for (const [pageHtml, url] of [[pages.benefits, urls.benefits], [pages.apply, urls.apply]] as const)
+    for (const q of parseSupportAnswers(pageHtml).items) out.faq.push({ question: q.question, answer: q.answer, source: url });
   return out;
 }

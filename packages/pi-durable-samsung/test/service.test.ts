@@ -236,6 +236,30 @@ test("trade-in page: max credit, promo window, 15-day ship-back rule and $25 ded
   assert.ok(t.faq.some((q) => /15 days/.test(q.answer)));
 });
 
+test("galaxy card: rewards, bonus, fees/APR, redemption table and FAQ come from the landing page and two support answers", async () => {
+  const c = await svc().getGalaxyCard();
+  assert.deepEqual([c.issuer, c.network, c.annualFee, c.minAge], ["Barclays Bank Delaware", "Visa", 0, 18]);
+  assert.deepEqual(c.apr, { purchasesMin: 23.74, purchasesMax: 32.49, cashAdvance: 33.49, minimumInterestCharge: 2 });
+  assert.deepEqual(c.fees, { balanceTransfer: "5% (min. $5)", cashAdvance: "5% (min. $10)", foreignTransaction: "0%" });
+  assert.deepEqual(c.welcomeBonus, { amount: 200, minSpend: 2000, days: 90 });
+  assert.deepEqual(c.rewards.map((r) => r.ratePct), [5, 3, 2, 1]);
+  assert.match(c.rewards[1]!.category, /Samsung Wallet/);
+  assert.deepEqual(c.vipAdvantage, { price: 149.99, cardDiscountPct: 20, rewardsPct: 5 });
+  assert.equal(c.applyUrl, "https://card.samsung.com/application");
+  assert.equal(c.prequalifyNoCreditImpact, true);
+  assert.deepEqual(c.redemption.find((r) => r.method === "Direct Deposit (ACH)")?.where, ["Samsung Wallet", "Samsung Servicing", "Barclays Servicing"]);
+  assert.deepEqual(c.redemption.find((r) => /towards purchase/.test(r.method))?.where, ["Samsung Wallet", "Samsung.com", "Samsung Shop App"]);
+  assert.deepEqual(c.redemption.find((r) => /Gift Cards/.test(r.method))?.where, ["Barclays Servicing"]);
+  assert.ok(c.faq.some((q) => /Samsung device/.test(q.question) && /only be added to Samsung Wallet|only Samsung Wallet|exclusively on supported Samsung devices/.test(q.answer) && q.source.endsWith("/ANS10013094/")));
+  assert.ok(c.faq.some((q) => /redeem/.test(q.question) && /2 business days/.test(q.answer)));
+  assert.equal(c.fetchedAt, "2026-11-25T00:00:00.000Z");
+});
+
+test("galaxy card: a failing support page is an error, not a half-empty card", async () => {
+  const flaky: typeof fetch = async (input, init) => (String(input instanceof Request ? input.url : input).includes("ANS10013111") ? new Response("nope", { status: 500 }) : fakeFetch(input, init));
+  await assert.rejects(() => new SamsungService({ fetch: flaky, now, retry: { retries: 0 } }).getGalaxyCard());
+});
+
 test("reviews follow the page's gate (stock flag, pre-order flag, disableReviews)", async () => {
   const shown = await svc().getReviews({ family: "galaxy-a57-5g" });
   assert.equal(shown.shownOnSamsungCom, true);

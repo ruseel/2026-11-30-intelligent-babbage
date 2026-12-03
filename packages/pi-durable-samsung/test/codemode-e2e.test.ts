@@ -50,7 +50,7 @@ test("a codemode script uses tools.samsung_* to answer a comparison question", a
   assert.match(out, /mAh/);
 });
 
-test("codemode: the new tools answer the facts the spec table lacks (S Pen, exclusive color, IP rating, trade-in)", async () => {
+test("codemode: the new tools answer the facts the spec table lacks (S Pen, exclusive color, IP rating, trade-in, Galaxy Card)", async () => {
   const out = await runCodemode(
     `
     const fold = await tools.samsung_get_product({ family: "galaxy-z-fold8-ultra" });
@@ -58,6 +58,7 @@ test("codemode: the new tools answer the facts the spec table lacks (S Pen, excl
     const facts = await tools.samsung_get_device_facts({ family: "galaxy-a57-5g" });
     const a57 = await tools.samsung_get_product({ family: "galaxy-a57-5g", live: false });
     const ti = await tools.samsung_get_trade_in({});
+    const card = await tools.samsung_get_galaxy_card({});
     return {
       exclusive: fold.exclusiveColors,
       storages: fold.options.Storage,
@@ -66,9 +67,13 @@ test("codemode: the new tools answer the facts the spec table lacks (S Pen, excl
       depth: a57.waterResistance.depthMeters,
       maxInstant: ti.promos[0].maxInstantCredit,
       shipBackDays: ti.shipBackWindowDays,
+      cardRates: card.rewards.map((r) => r.ratePct),
+      cardBonus: card.welcomeBonus,
     };`,
     "Fold8 Ultra exclusive color / S Pen, A57 water resistance, trade-in?",
   );
+  assert.match(out, /"cardRates":\[5,3,2,1\]/);
+  assert.match(out, /"cardBonus":\{"amount":200,"minSpend":2000,"days":90\}/);
   assert.match(out, /"exclusive":\["Green Shadow"\]/);
   assert.match(out, /does not support S Pen/);
   assert.match(out, /"ip":"IP68"/);

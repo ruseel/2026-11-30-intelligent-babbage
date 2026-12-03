@@ -10,12 +10,15 @@ import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
 import { BuySpaCatalog } from "./buyspa.ts";
-import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
+import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
 import { SamsungLookupError, toToolError } from "./errors.ts";
-import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GroupInfo, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+
+const GALAXY_CARD_BENEFITS_ANSWER = "ANS10013111";
+const GALAXY_CARD_APPLY_ANSWER = "ANS10013094";
 
 export type ProductRef = { family: string; category?: string; sku?: string };
 export type SamsungServiceOptions = SamsungApiOptions & {
@@ -438,6 +441,17 @@ export class SamsungService {
   async getTradeInInfo(signal?: AbortSignal): Promise<TradeInInfo> {
     const load = async () => mapFetched(await this.api.getTradeInPage(signal), (html, at) => parseTradeInPage(html, endpoints.tradeInPage(), new Date(at).toISOString()));
     return (await this.#doc("trade-in", load)).value;
+  }
+
+  /** Samsung Galaxy Card (samsung.com/us/samsung-card/ + two support answers). Not live data: cached like the trade-in page. */
+  async getGalaxyCard(signal?: AbortSignal): Promise<GalaxyCard> {
+    const load = async () => {
+      const [landing, benefits, apply] = await Promise.all([this.api.getGalaxyCardPage(signal), this.api.getSupportAnswer(GALAXY_CARD_BENEFITS_ANSWER, signal), this.api.getSupportAnswer(GALAXY_CARD_APPLY_ANSWER, signal)]);
+      const fetchedAt = Math.min(landing.fetchedAt, benefits.fetchedAt, apply.fetchedAt);
+      const urls = { landing: endpoints.galaxyCardPage(), benefits: endpoints.supportAnswer(GALAXY_CARD_BENEFITS_ANSWER), apply: endpoints.supportAnswer(GALAXY_CARD_APPLY_ANSWER) };
+      return { value: parseGalaxyCard({ landing: landing.value, benefits: benefits.value, apply: apply.value }, urls, new Date(fetchedAt).toISOString()), fetchedAt };
+    };
+    return (await this.#doc("galaxy-card", load)).value;
   }
 
   async getFeatures(ref: ProductRef, signal?: AbortSignal): Promise<FeatureSheet> {

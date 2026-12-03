@@ -9,6 +9,7 @@ import {
   featureSheetSchema,
   footnoteSchema,
   footnoteSheetSchema,
+  galaxyCardSchema,
   groupInfoSchema,
   offerGateSchema,
   offerGroupSchema,
@@ -68,6 +69,9 @@ export type DeviceFacts = Static<typeof deviceFactsSchema>;
 export type FootnoteSheet = Static<typeof footnoteSheetSchema>;
 
 export type TradeInInfo = Static<typeof tradeInInfoSchema>;
+
+/** `samsung_get_galaxy_card` output: Samsung Galaxy Card (Barclays Visa) rewards, bonus, fees/APR, redemption and FAQ. */
+export type GalaxyCard = Static<typeof galaxyCardSchema>;
 
 /** `samsung_lookup_sku` output: product info, groupId (BuySpaId), and sibling SKUs from the cached BuySpaIds table. */
 export type SkuInfo = Static<typeof skuInfoSchema>;

@@ -15,6 +15,7 @@ import {
   faqSheetSchema,
   featureSheetSchema,
   footnoteSheetSchema,
+  galaxyCardSchema,
   groupInfoSchema,
   offerGuideSchema,
   productSchema,
@@ -27,7 +28,7 @@ import {
 
 export const SAMSUNG_NAMESPACE = {
   name: "samsung",
-  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare.",
+  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare, the Samsung Galaxy Card.",
   instructions: [
     "Hierarchy: groupId (BuySpaId) = one /buy/ page bundle; some groups host multiple models (e.g. S26 + S26+ + S26 FE share one groupId), while others are single-model (S26 Ultra, Z Fold8, Z Fold8 Ultra, Z Flip8 each have their own groupId). family = one model slug; sku (modelCode) = one exact variant (model + storage + color + carrier).",
     "Products are identified by { family, category?, sku? }: family = URL slug like 'galaxy-s26-ultra', category defaults to 'smartphones'.",
@@ -38,6 +39,7 @@ export const SAMSUNG_NAMESPACE = {
     "The spec table (samsung_get_specs) has NO water-resistance row and no S Pen row. For those use samsung_get_device_facts (IP rating, S Pen, storage/RAM options),",
     "samsung_get_product.waterResistance (legal footnote: depth, minutes, 'not for beach or pool'), and samsung_get_faq({ family, query: 's pen' }) (product Q&A from the landing page).",
     "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxTradeInCredit is the highest credit for that SKU.",
+    "samsung_get_galaxy_card: Samsung Galaxy Card (Barclays Visa credit card): cash-reward rates (5% Samsung / 3% Samsung Wallet / 2% streaming / 1% other), sign-up bonus, $0 annual fee, APR and fees, how rewards are redeemed, VIP Advantage perk, application FAQ.",
     "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
     "variant.samsungComExclusive / product.exclusiveColors = colors sold only at Samsung.com and Samsung Experience Stores.",
     "samsung_get_offers returns { summary, groups } ranked instant_discount, trade_in, addon_deals, app_perks, conditional (gated: campaign/carrier/tier/coupon, never a public price). Pass detail:true only when the user asks for the fine print (it adds the raw list).",
@@ -185,6 +187,14 @@ export function createSamsungTools(service: SamsungService) {
       structuredOutputSchema: withError(tradeInInfoSchema),
       replay: "safe",
       execute: async (_a, _api, ctx) => run(service, "samsung_get_trade_in", ctx, () => service.getTradeInInfo(ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_galaxy_card",
+      description: "Samsung Galaxy Card (Samsung's credit card, issued by Barclays on Visa; samsung.com/us/samsung-card): cash-reward rates by category, the sign-up bonus (spend and days), annual fee, APR range and other fees, how cash rewards are redeemed and where, the VIP Advantage perk, pre-qualify link, and the application/benefits FAQ.",
+      parameters: obj({}),
+      structuredOutputSchema: withError(galaxyCardSchema),
+      replay: "safe",
+      execute: async (_a, _api, ctx) => run(service, "samsung_get_galaxy_card", ctx, () => service.getGalaxyCard(ctx.abortSignal)),
     }),
     defineTool({
       name: "samsung_compare",

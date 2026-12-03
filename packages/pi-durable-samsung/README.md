@@ -55,6 +55,7 @@ src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespa
 | `samsung_get_footnotes` | buy page `staticData` content-fragment legal footnotes for the SKU (IP68, 1.5 m, "not for beach or pool") |
 | `samsung_get_offers` | `bridge-data?data_type=Offer,ExchangeDevices` (+ `AddOnData` for names and solo prices) with the page's rules, returned as an `OfferGuide`: `summary`, `groups` (instant_discount, trade_in, addon_deals, app_perks, conditional), `notes`; the raw list only with `detail:true` (`service.getOffers` still returns it). Gated offers sit in `conditional`, never as a public price |
 | `samsung_get_trade_in` | `/us/trade-in/` (headline credits, promo window, 15-day ship-back rule, $25 deduction, FAQ) |
+| `samsung_get_galaxy_card` | `/us/samsung-card/` (annual fee, APR, fees, issuer, VIP Advantage perk, pre-qualify link) + support answers `ANS10013111` (reward rates, $200 bonus, redemption table) and `ANS10013094` (application / Samsung device FAQ) |
 | `samsung_get_reviews` | `initialReviewsData` (page 1), `bv/reviews` beyond; flags `shownOnSamsungCom` |
 | `samsung_compare` | product + specs for 2–4 families → aligned rows |
 

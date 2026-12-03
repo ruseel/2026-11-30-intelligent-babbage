@@ -225,6 +225,12 @@ export class SamsungUsApi {
   getTradeInPage(signal?: AbortSignal) {
     return this.fetched(endpoints.tradeInPage(), signal, "text/html,application/xhtml+xml");
   }
+  getGalaxyCardPage(signal?: AbortSignal) {
+    return this.fetched(endpoints.galaxyCardPage(), signal, "text/html,application/xhtml+xml");
+  }
+  getSupportAnswer(id: string, signal?: AbortSignal) {
+    return this.fetched(endpoints.supportAnswer(id), signal, "text/html,application/xhtml+xml");
+  }
   getCompareFeatures(category: string, signal?: AbortSignal) {
     return this.json<CompareFeatures>(endpoints.compareFeatures(category), signal);
   }

@@ -14,7 +14,7 @@ benchmark for such agents.
 packages/
   pi-durable-samsung/   the library: a pi-durable Extension with 11 tools in the `samsung` namespace
                         (samsung_search, _get_product, _get_specs, _get_features, _get_offers, _get_reviews, _get_faq,
-                        _get_device_facts, _get_footnotes, _get_trade_in, _compare). Scripts call `await tools.samsung_*(...)`.
+                        _get_device_facts, _get_footnotes, _get_trade_in, _get_galaxy_card, _compare). Scripts call `await tools.samsung_*(...)`.
     src/                api client + endpoint builders, types modeled from real responses, service (merge/normalize), extension
     test/               offline tests against trimmed fixtures in test/fixtures
     research/           ANALYSIS.md (endpoints and UI mapping), FILTERING.md (the page's own filters), codemode-declarations.md

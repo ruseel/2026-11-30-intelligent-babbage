@@ -158,3 +158,19 @@ for x in d["data"]: x["paymentOptions"] = x["paymentOptions"][:2]
 dump("ecom-data-580878.json", d)
 sp = json.load(open(G + "specs-SM-S942ULBEXAA.json"))
 dump("specs-580878.json", [x for x in sp if x["modelCode"] in S26G])
+
+# --- Samsung Galaxy Card (captured 2026-12-03): landing page legal block + the two support answers (Benefits & Cash Rewards, Application & Issuance) ---
+land = open("research/impl/galaxy-card.html", encoding="utf8").read()
+legal = re.search(r'<div class="text-editor__column description-text-size--small">(.*?)</div>', land, re.S).group(1)
+vip = re.search(r"<p[^>]*>[^<]*Enjoy 20% off Samsung VIP Advantage.*?</p>", land, re.S).group(0)
+apply_link = re.search(r'<a[^>]*href="https://card\.samsung\.com/application"[^>]*>', land).group(0)
+open(os.path.join(OUT, "galaxy-card.html"), "w").write(
+    '<!DOCTYPE html><html><head><title>Samsung Galaxy Card | Samsung US</title></head><body>' + vip + apply_link + 'Pre-qualify now</a>'
+    '<p>with no impact to your credit score</p><div class="text-editor__column description-text-size--small">' + legal + "</div></body></html>")
+for src, dst, pat in (("galaxy-card-benefits.html", "galaxy-card-benefits.html", r"What rewards do I earn|How do I redeem my cash rewards\?"),
+                      ("galaxy-card-apply.html", "galaxy-card-apply.html", r"Do I need a Samsung device|How long does it take")):
+    s = open("research/impl/" + src, encoding="utf8").read()
+    title = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1).strip()
+    items = [m for m in re.finditer(r'<div class="article-accordian-main-split-acc">\s*<h2>(.*?)</h2>.*?<div class="article-accordian-main-split-text ?">(.*?)</div>', s, re.S) if re.search(pat, m.group(1))]
+    body = "".join(f'<div class="article-accordian-main-split-acc"><h2>{m.group(1)}</h2></div><div class="article-accordian-main-split-text ">{m.group(2)}</div>' for m in items)
+    open(os.path.join(OUT, dst), "w").write(f'<!DOCTYPE html><html><body><h1 class="su-article-hero-wrap-content-title-headline">{title}</h1>{body}</body></html>')

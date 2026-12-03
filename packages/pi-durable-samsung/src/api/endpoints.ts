@@ -30,6 +30,13 @@ export const endpoints = {
   landingPage: (category: string, family: string) => `${ORIGIN}/us/${seg(category)}/${seg(family)}/`,
   /** Samsung Trade-In program page: FAQPage JSON-LD, promo lines and legal terms (15-day rule, $25 deduction). */
   tradeInPage: () => `${ORIGIN}/us/trade-in/`,
+  /** Samsung Galaxy Card landing page (AEM HTML): fees/APR footnotes, VIP Advantage perk, pre-qualify link. Barclays is the issuer. */
+  galaxyCardPage: () => `${ORIGIN}/us/samsung-card/`,
+  /** Samsung Galaxy Card support answers (AEM accordion pages): ANS10013111 = Benefits & Cash Rewards, ANS10013094 = Application & Issuance. */
+  supportAnswer: (id: string) => {
+    if (!/^ANS\d+$/.test(id)) throw new Error(`Invalid support answer id: ${id}`);
+    return `${ORIGIN}/us/support/answer/${id}/`;
+  },
   /** Curated spec table behind the buy page's Compare section (public asset host, no robots file). */
   compareFeatures: (category: string) => `${ASSET_ORIGIN}/public/configurator-pdp/features/${seg(category)}.json`,
   /** ZIP-aware delivery modes, dates, store pickup, and installation/haul-away/white-glove service prices (Toko Commerce). */
