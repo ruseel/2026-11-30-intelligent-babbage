@@ -2,10 +2,10 @@
   "dataset": "nvidia/Nemotron-Personas-USA",
   "split": "train",
   "seed": 20261125,
-  "n": 18,
+  "n": 19,
   "min_age": 18,
   "prng": "mulberry32",
-  "sampledAt": "2026-12-03T02:58:28.894Z",
+  "sampledAt": "2026-12-04T01:40:44.041Z",
   "personas": [
     {
       "row_offset": 273871,
@@ -312,6 +312,23 @@
       "hobbies_and_interests_list": "['Volunteering at local food bank', 'Hiking the Kalamazoo River Trail', 'Attending community theater productions', 'Cooking and hosting potluck dinners', 'Board game nights with friends', 'Improvisational comedy workshops', 'Yoga']",
       "skills_and_expertise_list": "['Office Administration', 'Front‑Desk Management', 'Customer Service', 'Microsoft Office Suite', 'Google Workspace', 'Data Entry', 'Basic Bookkeeping (QuickBooks)', 'Event Coordination', 'Team Collaboration', 'Conflict Resolution', 'Staff Mentoring', 'Volunteer Coordination']",
       "career_goals_and_ambitions": "Natalie's immediate goal is to earn the Certified Administrative Professional (CAP) credential and to streamline her department's workflow by introducing flexible, technology‑enhanced scheduling that preserves reliability while allowing spontaneous adjustments. She aims to move into an office‑manager role within the next two years, overseeing a small team and taking on budgeting responsibilities. Long‑term, Natalie dreams of transitioning to a community‑services or nonprofit administrative leadership position where she can blend her organizational expertise with her passion for helping others. She sees herself fostering inclusive workplace cultures, designing employee‑wellness initiatives, and eventually managing a regional outreach program that supports local health and social‑service charities."
+    },
+    {
+      "row_offset": 462431,
+      "uuid": "e1f29f4d06df49b9a79d745ea2809453",
+      "persona": "Maria Rodriguez balances a disciplined, data‑driven work ethic with a spontaneous love for gardening and cooking, often juggling spreadsheets while forgetting to water plants, and they savor quiet moments of mindfulness amid a bustling family life.",
+      "professional_persona": "Maria Rodriguez, a 40‑year‑old manufacturing operations manager, blends Six Sigma rigor with a collaborative, hands‑on leadership style; they deliver lean production schedules while flexibly adapting to on‑the‑fly changes, and they use structured training programs to harmonize frontline teams despite a habit of occasionally letting paperwork pile up.",
+      "occupation": "industrial_production_manager",
+      "age": 40,
+      "sex": "Female",
+      "marital_status": "married_present",
+      "education_level": "bachelors",
+      "city": "Orlando",
+      "state": "FL",
+      "zipcode": "32837",
+      "hobbies_and_interests_list": "['Gardening', 'Cooking', 'Yoga', 'Hiking', 'Historical Fiction Reading', 'Volunteer Tutoring', 'Traveling', 'Board Games']",
+      "skills_and_expertise_list": "['Production Scheduling', 'Lean Manufacturing', 'Six Sigma Process Improvement', 'Team Leadership', 'Training & Development', 'Quality Assurance', 'Safety Compliance (OSHA)', 'Data Analysis', 'ERP Systems (SAP)', 'Budget Management']",
+      "career_goals_and_ambitions": "Maria aims to advance to a Director of Operations role within the next five years, spearheading initiatives that integrate sustainable production practices and employee development programs. She plans to earn a Six Sigma Black Belt and pursue an MBA to strengthen her strategic and financial acumen. Ultimately, she aspires to mentor emerging talent, especially women and underserved workers, and to shape a production culture that balances efficiency with employee well‑being."
     }
   ],
   "skipped": [
@@ -355,6 +372,18 @@
       "row_offset": 995292,
       "uuid": "a00d7defb2ea432ab0b357037e407179",
       "age": 5,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 943112,
+      "uuid": "0a821b3c247d4e82b34514d1b2181dcc",
+      "age": 0,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 23391,
+      "uuid": "7230b2cde2c444b882bbc75c739123b6",
+      "age": 11,
       "reason": "age < 18"
     }
   ]

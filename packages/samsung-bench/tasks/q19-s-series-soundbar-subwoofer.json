@@ -1,0 +1,174 @@
+{
+  "id": "q19-s-series-soundbar-subwoofer",
+  "title": "Samsung S-Series soundbars: which models include a subwoofer",
+  "category": "faq",
+  "question": "We're looking at Samsung S-Series soundbars for the living room. Do they all come with a subwoofer, or only some of them? Which models include a wireless subwoofer in the box, and which don't?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "e1f29f4d06df49b9a79d745ea2809453",
+    "row_offset": 462431,
+    "age": 40,
+    "sex": "Female",
+    "occupation": "industrial_production_manager",
+    "city": "Orlando",
+    "state": "FL",
+    "persona": "Maria Rodriguez balances a disciplined, data‑driven work ethic with a spontaneous love for gardening and cooking, often juggling spreadsheets while forgetting to water plants, and they savor quiet moments of mindfulness amid a bustling family life.",
+    "motivation": "40-year-old industrial production manager in Orlando who juggles family life and a compact living room: needs to know whether an S-Series soundbar already includes a wireless subwoofer in the box, so she can budget space and equipment."
+  },
+  "site": "us",
+  "products": [
+    "Samsung S-Series soundbar"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "varies_by_model",
+      "kind": "contains",
+      "any_of": [
+        "varies",
+        "some models",
+        "not all",
+        "depends on the model",
+        "only some"
+      ],
+      "description": "Subwoofer inclusion varies by S-Series model (not every model includes a separate subwoofer)",
+      "evidence": "Subwoofer inclusion varies by Samsung S Series model. Some models use an all-in-one design, while others include or support a wireless subwoofer for deeper bass.",
+      "source_url": "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/",
+      "evidence_file": "page-text_audio-devices_soundbar_s-series-soundbars.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/",
+        "contains": "Subwoofer inclusion varies by Samsung S Series model"
+      },
+      "collectedAt": "2026-12-04T01:41:27Z",
+      "fetched_at": "2026-12-04T01:41:27Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "s800d_with_sub",
+      "kind": "contains",
+      "any_of": [
+        "with Subwoofer",
+        "with a subwoofer",
+        "includes a wireless subwoofer",
+        "include a wireless subwoofer",
+        "comes with a subwoofer",
+        "comes with a wireless subwoofer"
+      ],
+      "critical": false,
+      "description": "HW-S800D is titled a Soundbar with Subwoofer (visible product title on the US PDP)",
+      "evidence": "S-Series 3.1.2 Soundbar with Subwoofer HW-S800D | Samsung US",
+      "source_url": "https://www.samsung.com/us/audio-devices/soundbar/ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s800d-za/",
+      "fetched_at": "2026-12-04T01:41:27Z",
+      "collectedAt": "2026-12-04T01:41:27Z",
+      "evidence_file": "page-text_audio-devices_soundbar_ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s800d-za.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/audio-devices/soundbar/ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s800d-za/",
+        "contains": "Soundbar with Subwoofer HW-S800D"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "with_sub",
+      "kind": "set",
+      "min": 2,
+      "values": [
+        "HW-S700D",
+        "HW-S800D",
+        "HW-S801D"
+      ],
+      "aliases": {
+        "HW-S700D": [
+          "S700D"
+        ],
+        "HW-S800D": [
+          "S800D"
+        ],
+        "HW-S801D": [
+          "S801D"
+        ]
+      },
+      "description": "HW-S700D (3.1ch), HW-S800D and HW-S801D (3.1.2ch) include a wireless subwoofer in the box (S800D title: 'Soundbar with Subwoofer'; marketing name: 'Sub Woofer'; spec: Compatible wireless Subwoofer = inbox)",
+      "evidence": "familyMktName: \"Ultra Slim Soundbar HW-S700D 3.1 ch  Sub Woofer\"; \"Ultra Slim Soundbar HW-S800D 3.1.2 ch Sub Woofer\"; \"Ultra Slim Soundbar HW-S801D 3.1.2 ch Sub Woofer\". Specs: Compatible wireless Subwoofer = inbox.",
+      "source_url": "https://www.samsung.com/us/audio-devices/soundbar/ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s800d-za/",
+      "evidence_file": "page-text_audio-devices_soundbar_ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s800d-za.txt",
+      "note": "Do not treat the specs row 'Wireless Subwoofer Included = No' on these models as authoritative; it contradicts the marketing name, 3.1/3.1.2 channel count, listed subwoofer size/weight, and 'Compatible wireless Subwoofer = inbox'.",
+      "collectedAt": "2026-12-04T01:41:27Z",
+      "fetched_at": "2026-12-04T01:41:27Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "no_inbox_sub",
+      "kind": "set",
+      "min": 2,
+      "values": [
+        "HW-S60D",
+        "HW-S61D",
+        "HW-S50B"
+      ],
+      "aliases": {
+        "HW-S60D": [
+          "S60D"
+        ],
+        "HW-S61D": [
+          "S61D"
+        ],
+        "HW-S50B": [
+          "S50B"
+        ]
+      },
+      "description": "HW-S60D and HW-S61D (5.0ch) and HW-S50B (3.0ch) do not include a separate wireless subwoofer in the box (optional SWA-W510 is sold separately)",
+      "evidence": "ItemList / product titles: \"S-series All-in-one 5.0ch. Wireless Dolby ATMOS Soundbar w/ Q-Symphony / HW-S60D\" and the same for HW-S61D; HW-S50B URL and page: \"3.0ch all-in-one\". Specs: Compatible wireless Subwoofer = SWA-W510; Wireless Subwoofer Included = No.",
+      "source_url": "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/",
+      "evidence_file": "page-text_audio-devices_soundbar_s-series-soundbars.txt",
+      "collectedAt": "2026-12-04T01:41:27Z",
+      "fetched_at": "2026-12-04T01:41:27Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete claim about which S-Series models include a subwoofer matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that the lineup can change and points to the samsung.com S-Series soundbar page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "lineup_clarity",
+      "description": "Clearly separates the models that include a wireless subwoofer in the box (S700D / S800D / S801D) from those that do not (S60D / S61D / S50B). Does not say every S-Series bar includes a subwoofer. Does not treat the S800D 'All-In-One' label as meaning it has no subwoofer.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/",
+    "https://www.samsung.com/us/audio-devices/soundbar/ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s800d-za/",
+    "https://www.samsung.com/us/audio-devices/soundbar/ultra-slim-3-1-2ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s801d-za/",
+    "https://www.samsung.com/us/audio-devices/soundbar/samsung-ultra-slim-3-1ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s700d-za/",
+    "https://www.samsung.com/us/audio-devices/soundbar/s-series-all-in-one-5-0ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s60d-za/",
+    "https://www.samsung.com/us/audio-devices/soundbar/s-series-all-in-one-5-0ch-wireless-dolby-atmos-soundbar-w-q-symphony-sku-hw-s61d-za/",
+    "https://www.samsung.com/us/audio-devices/soundbar/samsung-hw-s50b-3-0ch-all-in-one-soundbar-w-dolby-5-1-dts-virtual-x-2022-sku-hw-s50b-za/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "The official series FAQ ('Do Samsung S Series soundbars include a subwoofer?') says inclusion varies: some models are an all-in-one design, others include or support a wireless subwoofer. S700D/S800D/S801D marketing names include 'Sub Woofer' and specs say Compatible wireless Subwoofer = inbox; the S800D PDP title is 'S-Series 3.1.2 Soundbar with Subwoofer HW-S800D'. S60D/S61D are 5.0ch; S50B is 3.0ch; those three list SWA-W510 as a compatible add-on, not in the box. Note: the S800D PDP also uses the phrase 'All-In-One Soundbar' even though a subwoofer is included — do not treat 'All-In-One' alone as 'no subwoofer'. The specs row 'Wireless Subwoofer Included = No' also appears on the 3.1/3.1.2 models and should not be used alone."
+}
