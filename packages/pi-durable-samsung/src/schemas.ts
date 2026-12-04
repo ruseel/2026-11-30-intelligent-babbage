@@ -186,6 +186,7 @@ export const faqSheetSchema = obj({
   url: str(),
   faq: qa,
   total: num(),
+  listedProducts: opt(arr(obj({ name: str(), url: str() }), { description: "ItemList on a series/landing page (e.g. each S-Series soundbar)" })),
   fetchedAt: str(),
 });
 

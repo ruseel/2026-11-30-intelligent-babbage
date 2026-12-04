@@ -10,7 +10,7 @@ import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
 import { BuySpaCatalog } from "./buyspa.ts";
-import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
+import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
@@ -419,9 +419,18 @@ export class SamsungService {
     const category = ref.category ?? "smartphones";
     const url = endpoints.landingPage(category, ref.family);
     const key = `landing:${category}/${ref.family}`;
-    const { value: faq, fetchedAt } = await this.#doc(key, async () => mapFetched(await this.api.getLandingPage(category, ref.family, opts.signal), parseFaqJsonLd));
-    if (!faq.length) throw new SamsungLookupError("no_data", `No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
-    return { family: ref.family, url, faq: matchBy(faq, opts.query, (f) => `${f.question} ${f.answer}`), total: faq.length, fetchedAt: new Date(fetchedAt).toISOString() };
+    const { value: page, fetchedAt } = await this.#doc(key, async () =>
+      mapFetched(await this.api.getLandingPage(category, ref.family, opts.signal), (html) => ({ faq: parseFaqJsonLd(html), listedProducts: parseItemListJsonLd(html) })),
+    );
+    if (!page.faq.length && !page.listedProducts.length) throw new SamsungLookupError("no_data", `No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
+    return {
+      family: ref.family,
+      url,
+      faq: matchBy(page.faq, opts.query, (f) => `${f.question} ${f.answer}`),
+      total: page.faq.length,
+      ...(page.listedProducts.length ? { listedProducts: page.listedProducts } : {}),
+      fetchedAt: new Date(fetchedAt).toISOString(),
+    };
   }
 
   /** Curated Compare-table facts for a SKU's device (IP rating, S Pen, display, storage/RAM options), from the Compare iframe JSON. */

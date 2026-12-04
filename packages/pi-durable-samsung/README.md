@@ -50,7 +50,7 @@ src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespa
 | `samsung_get_product` | buy page `__NEXT_DATA__` (+ `staticData`: exclusive colors, footnotes) + `ecom-data` (live price/stock) |
 | `samsung_get_specs` | `bridge-data?data_type=Specs`, selected by SKU (non-US SKUs ignored) |
 | `samsung_get_features` | `bridge-data?data_type=FeatureBenefits` (in the box, generic buying FAQ) |
-| `samsung_get_faq` | landing page `/us/<category>/<family>/` FAQPage JSON-LD (S Pen, colors/exclusivity, storage) |
+| `samsung_get_faq` | landing/series page `/us/<category>/<family>/` FAQPage JSON-LD (S Pen, colors/exclusivity, storage; soundbar series also return `listedProducts`). Audio category is `audio-devices/soundbar` (no `/buy/`). |
 | `samsung_get_device_facts` | Compare iframe JSON `asset.ecom.samsung.com/public/configurator-pdp/features/<category>.json` (IP rating, S Pen, storage/RAM options) |
 | `samsung_get_footnotes` | buy page `staticData` content-fragment legal footnotes for the SKU (IP68, 1.5 m, "not for beach or pool") |
 | `samsung_get_offers` | `bridge-data?data_type=Offer,ExchangeDevices` (+ `AddOnData` for names and solo prices) with the page's rules, returned as an `OfferGuide`: `summary`, `groups` (instant_discount, trade_in, addon_deals, app_perks, conditional), `notes`; the raw list only with `detail:true` (`service.getOffers` still returns it). Gated offers sit in `conditional`, never as a public price |

@@ -1,6 +1,6 @@
 /** Family discovery from the public sitemap tree (www.samsung.com/us/sitemap.xml → b2c-sitemap.xml → im-sitemap.xml …). */
 import type { SamsungUsApi } from "./api/client.ts";
-import { endpoints, ORIGIN } from "./api/endpoints.ts";
+import { endpoints, ORIGIN, NESTED_DEPARTMENTS } from "./api/endpoints.ts";
 import type { FamilyHit } from "./views.ts";
 import { TtlCache } from "./cache.ts";
 
@@ -50,8 +50,13 @@ export class Catalog {
           continue;
         }
         const parts = new URL(loc).pathname.split("/").filter(Boolean); // us, category, family, …
-        const [site, category, family] = parts;
-        if (site !== "us" || !category || !family || category.includes("accessor") || NOT_FAMILY.test(family)) continue;
+        const [site, dept, mid, nestedFamily] = parts;
+        if (site !== "us" || !dept) continue;
+        // Audio (and similar) live at /us/<dept>/<kind>/<family>/; phones stay /us/<category>/<family>/.
+        const nested = NESTED_DEPARTMENTS.has(dept) && mid && nestedFamily && nestedFamily !== "buy";
+        const category = nested ? `${dept}/${mid}` : dept;
+        const family = nested ? nestedFamily : mid;
+        if (!family || category.includes("accessor") || mid?.includes("accessor") || /buying-guide/.test(category) || NOT_FAMILY.test(family)) continue;
         found.set(`${category}/${family}`, { family, category });
       }
     }

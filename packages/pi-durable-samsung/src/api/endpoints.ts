@@ -12,7 +12,8 @@ const qs = (params: Record<string, string>) => new URLSearchParams(params).toStr
 
 export const endpoints = {
   /** Family buy page (HTML with __NEXT_DATA__). `category` e.g. "smartphones", `family` e.g. "galaxy-s26-ultra". */
-  buyPage: (category: string, family: string) => `${ORIGIN}/us/${seg(category)}/${seg(family)}/buy/`,
+  /** Family buy page, or the product/series page itself when the department has no /buy/ (soundbars). */
+  buyPage: (category: string, family: string) => (isNestedCategory(category) ? shopPath(category, family) : `${shopPath(category, family)}buy/`),
   /** Live price / stock / carrier per SKU of a family. Observed exactly with these params. */
   ecomData: (groupId: string) =>
     `${BRIDGE}/ecom-data?${qs({ group_id: groupId, component: "catalog,inventory,pricing,paymentOptions", site_id: "0", store_type: "B2C", version: "v2" })}`,
@@ -27,7 +28,7 @@ export const endpoints = {
   bvReviews: (productId: string, page = 1, limit = 8, sort = "relevancy:a1") =>
     `${BRIDGE}/bv/reviews?${qs({ productId, locale: "en_US", page: String(page), limit: String(limit), sort })}`,
   /** Product landing page (AEM HTML, ~4 MB): FAQPage JSON-LD with product-specific Q&A (S Pen, colors, storage). Allowed by robots.txt. */
-  landingPage: (category: string, family: string) => `${ORIGIN}/us/${seg(category)}/${seg(family)}/`,
+  landingPage: (category: string, family: string) => shopPath(category, family),
   /** Samsung Trade-In program page: FAQPage JSON-LD, promo lines and legal terms (15-day rule, $25 deduction). */
   tradeInPage: () => `${ORIGIN}/us/trade-in/`,
   /** Samsung Galaxy Card landing page (AEM HTML): fees/APR footnotes, VIP Advantage perk, pre-qualify link. Barclays is the issuer. */
@@ -66,4 +67,25 @@ export type BridgeDataType = "Specs" | "FeatureBenefits" | "Offer,ExchangeDevice
 function seg(s: string): string {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(s)) throw new Error(`Invalid URL segment: ${s}`);
   return s;
+}
+
+/** One or more `/`-separated segments, each passing `seg` (e.g. "audio-devices/soundbar"). */
+function segs(path: string): string {
+  const parts = path.split("/").filter(Boolean);
+  if (!parts.length) throw new Error(`Invalid URL path: ${path}`);
+  return parts.map(seg).join("/");
+}
+
+/**
+ * Shop departments whose product pages live one level deeper than phones/TVs:
+ * `/us/audio-devices/soundbar/<family>/` rather than `/us/<category>/<family>/`.
+ * The product/series page itself carries __NEXT_DATA__ / FAQ JSON-LD; there is no `/buy/` URL (404).
+ */
+export const NESTED_DEPARTMENTS = new Set(["audio-devices"]);
+
+/** True when `category` is a two-level shop path such as "audio-devices/soundbar". */
+export const isNestedCategory = (category: string) => category.includes("/");
+
+export function shopPath(category: string, family: string): string {
+  return `${ORIGIN}/us/${segs(category)}/${seg(family)}/`;
 }

@@ -39,6 +39,7 @@ export const SAMSUNG_NAMESPACE = {
     "The spec table (samsung_get_specs) has NO water-resistance row and no S Pen row. For those use samsung_get_device_facts (IP rating, S Pen, storage/RAM options),",
     "samsung_get_product.waterResistance (legal footnote: depth, minutes, 'not for beach or pool'), and samsung_get_faq({ family, query: 's pen' }) (product Q&A from the landing page).",
     "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxTradeInCredit is the highest credit for that SKU.",
+    "Audio (soundbars, Music Frame, Wi-Fi speakers): category is the two-level path audio-devices/soundbar (or audio-devices/music-frame, …). samsung_search finds series pages (s-series-soundbars) and model slugs; there is no /buy/ URL. samsung_get_faq returns the series FAQ and listedProducts (model name + url) — use that to see which models include a subwoofer versus all-in-one.",
     "samsung_get_galaxy_card: Samsung Galaxy Card (Barclays Visa credit card): cash-reward rates (5% Samsung / 3% Samsung Wallet / 2% streaming / 1% other), sign-up bonus, $0 annual fee, APR and fees, how rewards are redeemed, VIP Advantage perk, application FAQ.",
     "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
     "variant.samsungComExclusive / product.exclusiveColors = colors sold only at Samsung.com and Samsung Experience Stores.",
@@ -69,7 +70,7 @@ export const SAMSUNG_CODEMODE_TIPS = [
 
 const ref = {
   family: str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "Family slug from samsung_search hits[].family or product.relatedFamilies; never guessed" }),
-  category: opt(str({ pattern: "^[a-z0-9-]+$", description: "URL category, default smartphones (also tablets, watches, …)" })),
+  category: opt(str({ pattern: "^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*$", description: "URL category, default smartphones. Audio uses a two-level path such as audio-devices/soundbar." })),
   sku: opt(str({ description: "Model code from product.variants[].sku. Default: the family's default SKU" })),
 };
 const toRef = (a: { family: string; category?: string | undefined; sku?: string | undefined }): ProductRef => ({
@@ -158,7 +159,7 @@ export function createSamsungTools(service: SamsungService) {
     }),
     defineTool({
       name: "samsung_get_faq",
-      description: "Product-specific Q&A from the product landing page (FAQPage): S Pen support, colors and exclusivity, storage options, water resistance, battery, … Use `query` keywords (e.g. 's pen', 'storage') to keep only matching Q&As.",
+      description: "Product or series-page Q&A from FAQPage JSON-LD (S Pen, colors, storage, soundbar subwoofer inclusion, …). `query` keeps matching Q&As. Series pages (e.g. S-Series soundbars) also return `listedProducts` (model name + url).",
       parameters: obj({ family: ref.family, category: ref.category, query: opt(str({ maxLength: 120, description: "Keywords; matches question or answer" })) }),
       structuredOutputSchema: withError(faqSheetSchema),
       replay: "safe",

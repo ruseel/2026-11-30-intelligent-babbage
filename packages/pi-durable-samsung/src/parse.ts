@@ -47,6 +47,25 @@ export function jsonLdBlocks(html: string): unknown[] {
   return out;
 }
 
+/** Product ItemList JSON-LD on a series or listing page (name + url for each model). */
+export function parseItemListJsonLd(html: string): { name: string; url: string }[] {
+  const out: { name: string; url: string }[] = [];
+  const seen = new Set<string>();
+  for (const b of jsonLdBlocks(html)) {
+    const o = b as { "@type"?: string; itemListElement?: { item?: { name?: string; url?: string }; name?: string; url?: string }[] };
+    if (o?.["@type"] !== "ItemList" || !Array.isArray(o.itemListElement)) continue;
+    for (const el of o.itemListElement) {
+      const item = el.item ?? el;
+      const name = item.name ? htmlToText(item.name).replace(/\n/g, " ") : "";
+      const url = (item.url ?? "").trim();
+      if (!name || !url || seen.has(url)) continue;
+      seen.add(url);
+      out.push({ name, url });
+    }
+  }
+  return out;
+}
+
 export function parseFaqJsonLd(html: string): { question: string; answer: string }[] {
   const faqs: { question: string; answer: string }[] = [];
   for (const b of jsonLdBlocks(html)) {

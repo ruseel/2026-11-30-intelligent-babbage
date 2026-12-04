@@ -13,6 +13,9 @@ test("endpoint URLs match the captured requests byte for byte", () => {
   assert.equal(endpoints.bridgeData("Offer,ExchangeDevices", "579584"), "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=Offer,ExchangeDevices&store_type=B2C&group_id=579584&version=v2");
   assert.equal(endpoints.pricingPromotion("579584"), "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=PricingPromotion&store_type=B2C&group_id=579584&site_id=us&channel_code=Web&version=v2&multistore=us");
   assert.throws(() => endpoints.buyPage("smartphones", "../etc"));
+  assert.equal(endpoints.buyPage("audio-devices/soundbar", "s-series-soundbars"), "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/");
+  assert.equal(endpoints.landingPage("audio-devices/soundbar", "s-series-soundbars"), "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/");
+  assert.throws(() => endpoints.buyPage("audio-devices/soundbar", "s-series-soundbars/../x"));
 });
 
 test("search finds families from the sitemap tree", async () => {
@@ -20,6 +23,27 @@ test("search finds families from the sitemap tree", async () => {
   assert.equal(hits[0]?.family, "galaxy-s26-ultra");
   assert.equal(hits[0]?.buyUrl, "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/");
   assert.ok(!hits.some((h) => h.family === "all-smartphones"));
+});
+
+test("search finds an S-Series soundbar line under the two-level audio-devices/soundbar category", async () => {
+  const hits = await svc().search("s series soundbar");
+  const series = hits.find((h) => h.family === "s-series-soundbars");
+  assert.ok(series, `expected s-series-soundbars in ${hits.map((h) => h.family).join(", ")}`);
+  assert.equal(series!.category, "audio-devices/soundbar");
+  assert.equal(series!.buyUrl, "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/");
+  assert.ok(!hits.some((h) => h.family === "whats-a-soundbar"), "buying-guide articles are not families");
+});
+
+test("S-Series soundbar FAQ: subwoofer inclusion varies, and listedProducts names each model", async () => {
+  const f = await svc().getFaq({ family: "s-series-soundbars", category: "audio-devices/soundbar" }, { query: "subwoofer" });
+  assert.equal(f.url, "https://www.samsung.com/us/audio-devices/soundbar/s-series-soundbars/");
+  assert.ok(f.faq.some((q) => /subwoofer/i.test(q.question) && /varies by .*model/i.test(q.answer)));
+  const names = (f.listedProducts ?? []).map((p) => p.name).join(" | ");
+  assert.match(names, /HW-S800D/);
+  assert.match(names, /HW-S700D/);
+  assert.match(names, /All-in-one 5\.0ch.*HW-S60D/);
+  assert.match(names, /HW-S50B/);
+  assert.equal(f.listedProducts?.length, 6);
 });
 
 test("product overview merges SSR variants with live ecom-data prices", async () => {
