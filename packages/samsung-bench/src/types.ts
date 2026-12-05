@@ -123,7 +123,8 @@ export type PersonaRef = {
 export type Task = {
   id: string;
   title: string;
-  category: "price_deals" | "options" | "specs" | "spec_comparison" | "availability" | "reviews" | "trade_in" | "accessibility" | "faq" | "offers";
+  category: "price_deals" | "options" | "specs" | "spec_comparison" | "availability" | "reviews" | "trade_in" | "accessibility" | "faq" | "offers"
+    | "false_premise" | "abstain" | "installation_fit" | "compatibility" | "recommendation" | "returns_policy" | "warranty" | "care_plus" | "energy" | "software_updates";
   question: string;
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */

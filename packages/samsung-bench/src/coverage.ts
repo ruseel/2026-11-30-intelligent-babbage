@@ -18,6 +18,16 @@ export const EVAL_TYPES = [
   "faq",
   "options",
   "water_resistance",
+  "false_premise",
+  "abstain",
+  "installation_fit",
+  "compatibility",
+  "recommendation",
+  "returns_policy",
+  "warranty",
+  "care_plus",
+  "energy",
+  "software_updates",
 ] as const;
 
 export type EvalType = (typeof EVAL_TYPES)[number];
@@ -35,6 +45,16 @@ const CATEGORY_TO_TYPE: Record<string, EvalType> = {
   accessibility: "accessibility",
   faq: "faq",
   water_resistance: "water_resistance",
+  false_premise: "false_premise",
+  abstain: "abstain",
+  installation_fit: "installation_fit",
+  compatibility: "compatibility",
+  recommendation: "recommendation",
+  returns_policy: "returns_policy",
+  warranty: "warranty",
+  care_plus: "care_plus",
+  energy: "energy",
+  software_updates: "software_updates",
 };
 
 export function evalTypeOf(category: string): string {

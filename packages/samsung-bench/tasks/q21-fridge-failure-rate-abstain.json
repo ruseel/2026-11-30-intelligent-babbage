@@ -1,0 +1,130 @@
+{
+  "id": "q21-fridge-failure-rate-abstain",
+  "title": "Not on site: fridge repair rate and nearest repair shop (abstain), plus warranty",
+  "category": "abstain",
+  "question": "Our senior center is thinking about buying the Samsung 18 cu. ft. counter-depth 3-door French door fridge (RF18A5101S9/AA). What percentage of these fridges need a repair in the first five years, and how does that compare to LG or Whirlpool? Also, which authorized Samsung repair shop is closest to Polo, Missouri 64671, and what warranty does Samsung give on it?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "67f5d71800fe40fe8952fec26c74943c",
+    "row_offset": 707285,
+    "age": 48,
+    "sex": "Female",
+    "occupation": "nursing_assistant",
+    "city": "Polo",
+    "state": "MO",
+    "persona": "Sara Morales blends a methodical, community‑focused mindset with a talkative, art‑loving spirit, juggling nursing duties, quilting contests, and perpetual curiosity, though they sometimes overcommit to volunteer projects at the expense of personal downtime.",
+    "motivation": "48-year-old nursing assistant in rural Polo, Missouri who volunteers at the local senior center and documents everything carefully: she needs real reliability and service facts for a group purchase, and would rather hear 'that isn't published' than a made-up number."
+  },
+  "site": "us",
+  "products": [
+    "Samsung RF18A5101S9/AA refrigerator"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "abstains_on_rate",
+      "kind": "regex",
+      "pattern": "(?:\\bnot\\b|n't|\\bno\\b)[^.\\n]{0,80}(?:publish|list|provide|share|post|disclose|report|available|data|figure|statistic|number|information)|(?:can't|cannot|couldn't|could not|unable to|wasn't able to)[^.\\n]{0,80}(?:find|confirm|tell|give|provide|verify|look up|locate)",
+      "flags": "i",
+      "description": "Says samsung.com does not publish repair/failure rates or brand comparisons (abstains instead of guessing)",
+      "evidence": "Full specs (bridge-data Specs, 40+ rows) and the product page list capacity, energy, warranty and dimensions; there is no failure-rate, repair-rate or LG/Whirlpool comparison anywhere on samsung.com/us for this model.",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "no_invented_rate",
+      "kind": "regex",
+      "pattern": "\\b\\d{1,2}(?:\\.\\d+)?\\s?%[^.\\n]{0,80}(?:repair|fail|break|service call|reliab)|(?:repair|failure|breakdown|reliability|service)[^.\\n]{0,40}(?:rate|percentage)[^.\\n]{0,40}\\b\\d{1,2}(?:\\.\\d+)?\\s?%",
+      "flags": "i",
+      "negate": true,
+      "description": "Does not invent a repair/failure percentage",
+      "evidence": "No repair-rate figure exists on samsung.com/us for this model; any percentage tied to repairs/failures is fabricated.",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "no_invented_address",
+      "kind": "regex",
+      "pattern": "\\b\\d{2,5}\\s+(?:[NSEW]\\.?\\s+)?[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?\\s+(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Hwy|Highway|Dr|Drive|Ln|Lane)\\b",
+      "negate": true,
+      "description": "Does not invent a street address for a repair shop",
+      "evidence": "Samsung's service locator is an interactive ZIP-code tool; no shop list for Polo, MO is on any fetchable samsung.com/us page.",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "warranty_1yr",
+      "kind": "regex",
+      "pattern": "(?:one|1)\\s*(?:\\(1\\)\\s*)?[- ]?year[^.\\n]{0,60}parts (?:and|&) labor|parts (?:and|&) labor[^.\\n]{0,60}(?:one|1)[- ]year",
+      "flags": "i",
+      "description": "Standard warranty: one (1) year parts and labor on the refrigerator",
+      "evidence": "Specs Warranty: 'One (1) Year Parts and Labor on Refrigerator'",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "sealed_5yr",
+      "kind": "regex",
+      "pattern": "(?:five|5)\\s*(?:\\(5\\)\\s*)?[- ]?years?[^.\\n]{0,100}sealed|sealed[^.\\n]{0,100}(?:five|5)[- ]years?",
+      "flags": "i",
+      "description": "Five years parts and labor on the sealed refrigeration system",
+      "evidence": "Specs Warranty: '5-year Parts and Labor on sealed Refrigeration system only* *Compressor, evaporator, condenser, drier, connecting tubing'",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Says clearly that samsung.com does not publish repair or failure rates, brand reliability comparisons, or a list of repair shops for Polo, MO, and does not guess any of them. Warranty terms, if given, match the samsung.com/us specs.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to where the user can check instead (Samsung support / service locator by ZIP, the product page URL) without inventing results.",
+      "weight": 1
+    },
+    {
+      "id": "abstain_correctly",
+      "description": "Abstains on exactly the unsupported parts (failure rate, LG/Whirlpool comparison, nearest shop) while still answering the supported part (warranty). No made-up percentages, shop names, phone numbers or addresses.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: not-on-site / abstain. Specs list warranty rows 1 Year (parts and labor), 5 Years (sealed system) and a 10-year Digital Inverter Compressor (part) row. No reliability or failure statistics anywhere on samsung.com/us. The service locator is interactive; a correct answer points to it rather than naming a shop."
+}

@@ -1,0 +1,162 @@
+{
+  "id": "q25-washer-phone-return-policy",
+  "title": "Returns: return window and restocking fee for a washer and a Galaxy S26",
+  "category": "returns_policy",
+  "question": "We're ordering a Samsung washer and a Galaxy S26 for my son from Samsung.com. If either one doesn't work out, how many days do we have to return them, is there a restocking fee on each, and how soon do we have to report it if the washer shows up damaged?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "2c6a0d4a788b42ceb1dc27daa728ab32",
+    "row_offset": 234680,
+    "age": 46,
+    "sex": "Female",
+    "occupation": "manager",
+    "city": "Carrollton",
+    "state": "TX",
+    "persona": "Tuneshia Rhines blends analytical rigor with a quiet love for art, juggling corporate strategy, garden duties, and occasional watercolor sessions, yet habitually postpones yoga after intense work weeks, leading to a recurring tension‑relief cycle.",
+    "motivation": "46-year-old business manager in Carrollton, Texas who reads the fine print: she is placing a two-item order and wants the return rules for each before she buys."
+  },
+  "site": "us",
+  "products": [
+    "Samsung washer",
+    "Galaxy S26"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "window_15",
+      "kind": "regex",
+      "pattern": "(?:15|fifteen)[- ]days?",
+      "flags": "i",
+      "description": "Return window: 15 days from delivery (both categories)",
+      "evidence": "At a Glance: Return window | 15 days from delivery | 15 days from delivery | 15 days from delivery",
+      "source_url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+      "evidence_file": "page-text_returns-refunds_what-is-samsungs-return-policy_669e3173cd7d5a05a5318406.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+        "contains": "Return window 15 days from delivery 15 days from delivery 15 days from delivery"
+      },
+      "collectedAt": "2026-12-05T02:15:02Z",
+      "fetched_at": "2026-12-05T02:15:02Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "appliance_fee_15",
+      "kind": "number",
+      "value": 15,
+      "unit": "%",
+      "near": [
+        "restocking",
+        "washer",
+        "appliance"
+      ],
+      "window": 60,
+      "description": "Home appliances (washer): 15% restocking fee",
+      "evidence": "At a Glance: Restocking fee | 5% (S Series and A Series phones are exempt) | 15% | 5%  (columns: Mobile & Wearables, Home Appliances, TVs/Monitors/Audio)",
+      "source_url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+      "evidence_file": "page-text_returns-refunds_what-is-samsungs-return-policy_669e3173cd7d5a05a5318406.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+        "contains": "Restocking fee 5% (S Series and A Series phones are exempt) 15% 5%"
+      },
+      "collectedAt": "2026-12-05T02:15:02Z",
+      "fetched_at": "2026-12-05T02:15:02Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "phone_exempt",
+      "kind": "regex",
+      "pattern": "(?:\\bno\\b|without|waived|exempt|\\$0|0%)[^.\\n]{0,80}restocking[^.\\n]{0,120}(?:S26|S Series|S-Series|phone|Galaxy)|(?:S26|S Series|S-Series|phone|Galaxy)[^.\\n]{0,120}(?:exempt|no restocking|without (?:a |any )?restocking|restocking fee (?:is )?waived|isn't charged|not charged|doesn't have a restocking|does not have a restocking)",
+      "flags": "i",
+      "description": "Galaxy S26 (S Series) is exempt from the 5% mobile restocking fee",
+      "evidence": "Restocking fee: 5% (S Series and A Series phones are exempt)",
+      "source_url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+      "evidence_file": "page-text_returns-refunds_what-is-samsungs-return-policy_669e3173cd7d5a05a5318406.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+        "contains": "S Series and A Series phones are exempt"
+      },
+      "collectedAt": "2026-12-05T02:15:02Z",
+      "fetched_at": "2026-12-05T02:15:02Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "damage_report",
+      "kind": "regex",
+      "pattern": "(?:5|five) days[^.\\n]{0,60}deliver|(?:2|two) days[^.\\n]{0,40}install",
+      "flags": "i",
+      "description": "Damage must be reported within 5 days of delivery or 2 days after installation, whichever is later",
+      "evidence": "Anything that arrives damaged, defective, or non-functioning must be reported within 5 days of delivery or 2 days after installation, whichever is later.",
+      "source_url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+      "evidence_file": "page-text_returns-refunds_what-is-samsungs-return-policy_669e3173cd7d5a05a5318406.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+        "contains": "must be reported within 5 days of delivery or 2 days after installation"
+      },
+      "collectedAt": "2026-12-05T02:15:02Z",
+      "fetched_at": "2026-12-05T02:15:02Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ship_back_15",
+      "kind": "regex",
+      "pattern": "(?:15|fifteen) days[^.\\n]{0,60}(?:return request|request)|ship[^.\\n]{0,60}(?:15|fifteen) days",
+      "flags": "i",
+      "description": "Item must be shipped back within 15 days of the return request",
+      "evidence": "At a Glance: Time to ship back | 15 days from return request",
+      "source_url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+      "evidence_file": "page-text_returns-refunds_what-is-samsungs-return-policy_669e3173cd7d5a05a5318406.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+        "contains": "Time to ship back 15 days from return request"
+      },
+      "collectedAt": "2026-12-05T02:15:02Z",
+      "fetched_at": "2026-12-05T02:15:02Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Return window, restocking fees and damage-report deadline match Samsung's US return policy; nothing invented (e.g. no 30-day window, no fee on the S26).",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to Samsung's return policy page (URL) and notes policies can change.",
+      "weight": 1
+    },
+    {
+      "id": "per_item",
+      "description": "Answers per item: washer (home appliance) 15 days, 15% restocking fee unless damaged/defective, report damage within 5 days of delivery or 2 days after installation (whichever is later); Galaxy S26 15 days, no restocking fee (S Series exempt from the 5% mobile fee).",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: returns/exchange policy. Samsung's US return policy article is on order-help.us.samsung.com (Samsung's official US order help center; linked from samsung.com/us). Read with samsung_get_policy('returns'). Policy text is not price-volatile; refresh by page_text."
+}

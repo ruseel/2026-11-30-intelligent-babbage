@@ -1,0 +1,162 @@
+{
+  "id": "q27-s26-ultra-care-plus",
+  "title": "Samsung Care+: screen repair cost, theft/loss deductible and claim limits",
+  "category": "care_plus",
+  "question": "I'm getting a Galaxy S26 Ultra and I'm rough on phones. With Samsung Care+, what does a cracked-screen repair cost, and how is that different with Care+ with Theft and Loss? What's the deductible for a lost or stolen phone, how many of those claims can I make, and how long after buying the phone can I still add Care+?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "3b6838453f3c406b8474061a06edde19",
+    "row_offset": 217874,
+    "age": 39,
+    "sex": "Male",
+    "occupation": "electrical_or_electronics_engineer",
+    "city": "Tampa",
+    "state": "FL",
+    "persona": "Jack Rivera blends a curious engineering mind with a love for community art, spontaneous creativity, and a laid‑back habit of juggling deadlines while cooking spicy dishes for their family.",
+    "motivation": "39-year-old electrical engineer in Tampa who is hard on gadgets and likes to compare plan terms: he wants concrete Care+ numbers before choosing a plan for a new S26 Ultra."
+  },
+  "site": "us",
+  "products": [
+    "Samsung Care+",
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "screen_care",
+      "kind": "number",
+      "value": 29,
+      "unit": "USD",
+      "near": [
+        "screen",
+        "crack",
+        "Care+"
+      ],
+      "window": 80,
+      "description": "Cracked screen repair: $29 per claim with Care+",
+      "evidence": "Cracked screen repairs are $0 per claim with Theft and Loss and $29 per claim for Care+.",
+      "source_url": "https://www.samsung.com/us/support/samsung-care-plus/",
+      "evidence_file": "page-text_support_samsung-care-plus.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/samsung-care-plus/",
+        "contains": "Cracked screen repairs are $0 per claim with Theft and Loss and $29 per claim for Care+"
+      },
+      "collectedAt": "2026-12-05T02:15:03Z",
+      "fetched_at": "2026-12-05T02:15:03Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "screen_tl",
+      "kind": "regex",
+      "pattern": "\\$0[^.\\n]{0,100}(?:Theft|Loss)|Theft (?:and|&) Loss[^.\\n]{0,100}\\$0",
+      "flags": "i",
+      "description": "Cracked screen repair: $0 per claim with Care+ with Theft and Loss",
+      "evidence": "Cracked screen repairs are $0 per claim with Theft and Loss and $29 per claim for Care+.",
+      "source_url": "https://www.samsung.com/us/support/samsung-care-plus/",
+      "evidence_file": "page-text_support_samsung-care-plus.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/samsung-care-plus/",
+        "contains": "Cracked screen repairs are $0 per claim with Theft and Loss and $29 per claim for Care+"
+      },
+      "collectedAt": "2026-12-05T02:15:03Z",
+      "fetched_at": "2026-12-05T02:15:03Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "deductible",
+      "kind": "regex",
+      "pattern": "\\$?99\\s*(?:-|–|—|to)\\s*\\$?199",
+      "flags": "i",
+      "description": "Theft/loss deductible $99 - $199 depending on device",
+      "evidence": "Deductible $99 - $199 applies based on your device.",
+      "source_url": "https://www.samsung.com/us/support/samsung-care-plus/",
+      "evidence_file": "page-text_support_samsung-care-plus.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/samsung-care-plus/",
+        "contains": "Deductible $99 - $199 applies based on your device"
+      },
+      "collectedAt": "2026-12-05T02:15:03Z",
+      "fetched_at": "2026-12-05T02:15:03Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "three_claims",
+      "kind": "regex",
+      "pattern": "(?:three|3)\\s*(?:\\(3\\)\\s*)?[^.\\n]{0,60}claims|claims[^.\\n]{0,40}\\b(?:three|3)\\b",
+      "flags": "i",
+      "description": "Maximum three lost/stolen claims in any consecutive 12 months",
+      "evidence": "Maximum of three (3) lost, stolen, and/or unrecoverable claims within any consecutive 12-month period.",
+      "source_url": "https://www.samsung.com/us/support/samsung-care-plus/",
+      "evidence_file": "page-text_support_samsung-care-plus.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/samsung-care-plus/",
+        "contains": "Maximum of three (3) lost, stolen, and/or unrecoverable claims within any consecutive 12-month period"
+      },
+      "collectedAt": "2026-12-05T02:15:03Z",
+      "fetched_at": "2026-12-05T02:15:03Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "buy_within_1yr",
+      "kind": "regex",
+      "pattern": "(?:within|up to)\\s*(?:1|one|a)\\s*year|365 days|12 months (?:of|after) (?:purchase|buying)",
+      "flags": "i",
+      "description": "Care+ can be bought at device purchase or within 1 year",
+      "evidence": "You can buy a Samsung Care+ product at time of device purchase or within 1 year",
+      "source_url": "https://www.samsung.com/us/support/samsung-care-plus/",
+      "evidence_file": "page-text_support_samsung-care-plus.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/samsung-care-plus/",
+        "contains": "at time of device purchase or within 1 year"
+      },
+      "collectedAt": "2026-12-05T02:15:03Z",
+      "fetched_at": "2026-12-05T02:15:03Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every Care+ number matches the samsung.com/us Samsung Care+ page; nothing invented (no monthly plan price unless sourced).",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com Samsung Care+ page (URL) and notes terms vary by device and can change.",
+      "weight": 1
+    },
+    {
+      "id": "plan_contrast",
+      "description": "Contrasts the two plans clearly: Care+ $29 screen repair vs $0 with Theft and Loss; theft/loss only with the Theft and Loss plan, deductible $99-$199 by device, up to 3 theft/loss claims per 12 months; buy at purchase or within 1 year.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/support/samsung-care-plus/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: Samsung Care+. Read with samsung_get_policy('care_plus'). The page title currently shows a holiday promo heading; footnote numbers are rendered as [N] by the library."
+}

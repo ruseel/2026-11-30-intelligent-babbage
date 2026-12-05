@@ -1,0 +1,116 @@
+{
+  "id": "q22-qn1eh-65-wall-recess-fit",
+  "title": "Space and installation fit: 65\" QN1EH in a 58-inch recess on an existing mount",
+  "category": "installation_fit",
+  "question": "I'm building out a wall niche for the 65-inch Neo QLED QN1EH (model QN65QN1EHAFXZA). The opening between the trim is 58 inches wide. The wall mount I already own handles VESA patterns up to 400 x 400 and is rated for 60 lb. Will the TV fit the opening, does the mount pattern match, and what does the TV weigh without its stand?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "1ef115cee420448aa1fa09795937149f",
+    "row_offset": 710688,
+    "age": 57,
+    "sex": "Male",
+    "occupation": "drywall_installer_ceiling_tile_installer_or_taper",
+    "city": "Bradenton",
+    "state": "FL",
+    "persona": "Scott Cox is a meticulous, competitive tradesman who balances a hands‑on love of drywall, classic cars, and solo early‑morning fishing trips with a restless curiosity, a pragmatic yet slightly anxious approach to life, and an occasional splurge on premium gear that reflects both their critical eye and their need for personal reward.",
+    "motivation": "57-year-old drywall and ceiling specialist in Bradenton who measures everything twice: he is framing a recess for a new TV and needs exact width, VESA pattern and weight before he finishes the wall."
+  },
+  "site": "us",
+  "products": [
+    "Samsung 65\" Neo QLED 4K QN1EH (QN65QN1EHAFXZA)"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "width",
+      "kind": "number",
+      "value": 57.12,
+      "tolerance": 0.15,
+      "unit": "in",
+      "near": [
+        "wide",
+        "width",
+        "inch",
+        "in.",
+        "\""
+      ],
+      "window": 40,
+      "description": "Width without stand 57.12 in",
+      "evidence": "Specs Dimensions: Set Size without Stand (WxHxD) = 57.12 x 32.75 x 1.01 in",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza/",
+      "evidence_file": "lib_qn65qn1eh_specs.json",
+      "collectedAt": "2026-12-05T02:14:12Z",
+      "fetched_at": "2026-12-05T02:14:12Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "vesa",
+      "kind": "regex",
+      "pattern": "400\\s*(?:mm\\s*)?(?:x|×|by)\\s*300",
+      "flags": "i",
+      "description": "VESA 400 x 300 mm",
+      "evidence": "Specs Dimensions: VESA Spec = 400 x 300 mm",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza/",
+      "evidence_file": "lib_qn65qn1eh_specs.json",
+      "collectedAt": "2026-12-05T02:14:12Z",
+      "fetched_at": "2026-12-05T02:14:12Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "weight",
+      "kind": "number",
+      "value": 45.86,
+      "tolerance": 0.1,
+      "unit": "lb",
+      "near": [
+        "lb",
+        "pound",
+        "weigh"
+      ],
+      "window": 40,
+      "description": "Weight without stand 45.86 lb",
+      "evidence": "Specs Weight: Set Weight without Stand (lb) = 45.86 lb",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza/",
+      "evidence_file": "lib_qn65qn1eh_specs.json",
+      "collectedAt": "2026-12-05T02:14:12Z",
+      "fetched_at": "2026-12-05T02:14:12Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Width, VESA and weight match the samsung.com/us specs for QN65QN1EHAFXZA; nothing invented.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com product page (URL) for the full spec sheet.",
+      "weight": 1
+    },
+    {
+      "id": "fit_verdict",
+      "description": "Gives a verdict for each check: 57.12 in fits a 58 in opening but with under an inch total (~0.4 in per side) and suggests allowing for trim/ventilation; VESA 400 x 300 is within a 400 x 400-max mount if the mount supports that pattern (most adjustable mounts do; check the mount's spec); 45.86 lb is under the 60 lb rating.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: space & installation fit. Specs via BuySpaIds (group 583932) + bridge-data Specs, since TV PDPs have no /buy/ page. Specs are stable, so not volatile; refresh is manual (values are not in the PDP's visible HTML)."
+}

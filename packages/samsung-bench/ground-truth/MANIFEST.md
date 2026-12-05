@@ -5,6 +5,7 @@
 
 All values come from live samsung.com/us pages. The first capture was 2026-11-24/25 (UTC; 08:48–09:10 KST on 2026-11-25).
 Volatile prices, delivery dates, review counts and offers were re-collected on 2026-12-03T03:09Z with `npm run refresh -- --write --suite all` (Cyber Week sale prices had ended; most phones are back at list). Each fact keeps its own `collectedAt`.
+q20–q30 (question directions beyond specs/prices) were collected on 2026-12-05T02:13–02:16Z (11:13–11:16 KST).
 Nothing is invented: every verified fact in `tasks/*.json` has `source_url`, `fetched_at` (UTC), a verbatim `evidence`
 string and an `evidence_file` in `raw/`.
 
@@ -24,6 +25,20 @@ string and an `evidence_file` in `raw/`.
 | `page-text_samsung-card.txt` | /us/samsung-card/ (Galaxy Card fees, APR, issuer; q17) | Node fetch, tags stripped | 2026-12-03T03:03Z |
 | `page-text_support_answer_ANS10013111.txt` | /us/support/answer/ANS10013111/ (Galaxy Card rewards, bonus, redemption; q16, q18) | same | 2026-12-03T03:03Z |
 | `page-text_support_answer_ANS10013094.txt` | /us/support/answer/ANS10013094/ (Galaxy Card application, Samsung device; q18) | same | 2026-12-03T03:03Z |
+| `lib_galaxy-s26-ultra_features.json` | /us/smartphones/galaxy-s26-ultra/buy/ What's in the box (`getFeatures`; q20) | pi-durable-samsung | 2026-12-05T02:14Z |
+| `page-text_smartphones_galaxy-s26-ultra.txt` (refetched) | /us/smartphones/galaxy-s26-ultra/ FAQ "built-in S Pen" (q20) | Node fetch, tags stripped | 2026-12-05T02:14Z |
+| `lib_rf18a5101s9_specs.json` | RF18A5101S9/AA full specs (energy, warranty, power; q21, q28) | pi-durable-samsung `getSpecs` with sku (BuySpaIds + bridge-data Specs) | 2026-12-05T02:14Z |
+| `page-text_refrigerators_french-door_18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa.txt` | RF18A5101S9/AA product page (ENERGY STAR badge; q28) | Node fetch, tags stripped | 2026-12-05T02:15Z |
+| `lib_qn65qn1eh_specs.json` | QN65QN1EHAFXZA full specs (width, VESA, weight; q22) | `getSpecs` with sku | 2026-12-05T02:14Z |
+| `lib_qn55qn70h_specs.json` | QN55QN70HAFXZA full specs (Accessibility group; q30) | `getSpecs` with sku | 2026-12-05T02:14Z |
+| `lib_wf45b6300aw_specs.json` | WF45B6300AW/US full specs (warranty rows; q26) | `getSpecs` with sku | 2026-12-05T02:14Z |
+| `page-text_watches_galaxy-watch8.txt` | /us/watches/galaxy-watch8/ (FAQ: compatible smartphones; q23) | Node fetch, tags stripped | 2026-12-05T02:14Z |
+| `page-text_support_troubleshoot_TSG10007320.txt` | /us/support/troubleshoot/TSG10007320/ (Galaxy Watch compatibility table, iOS not supported; q23) | same | 2026-12-05T02:16Z |
+| `lib_galaxy-a{17,27,37,57}-5g_{product,specs,device-facts}.json` | A-series buy pages and spec sheets (prices, IP rating, security update period; q24, q29) | pi-durable-samsung | 2026-12-05T02:13–02:14Z |
+| `lib_galaxy-a{26,36}_{product,device-facts}.json` | older A26 5G / A36 5G buy pages (under $400, IP67, Out of Stock; q24) | pi-durable-samsung | 2026-12-05T02:31Z |
+| `page-text_returns-refunds_what-is-samsungs-return-policy_669e3173cd7d5a05a5318406.txt` | order-help.us.samsung.com return policy article (q25) | Node fetch, tags stripped | 2026-12-05T02:15Z |
+| `page-text_support_samsung-care-plus.txt` | /us/support/samsung-care-plus/ (q27) | same | 2026-12-05T02:15Z |
+| `lib_policy_{returns,care_plus}.json` | the same two pages as sections | pi-durable-samsung `getPolicy` | 2026-12-05T02:14Z |
 | `webfetch_*` | the same pages, first pass | WebFetch (rendered markdown) while the box could not reach samsung.com | 2026-11-24T23:54–23:56Z |
 | `next-data_galaxy-s26-ultra_buy_subset.json` | S26 Ultra buy page | copied read-only from `the library's local research/raw/ capture` (Sunny's capture) | 2026-11-24T23:48Z |
 

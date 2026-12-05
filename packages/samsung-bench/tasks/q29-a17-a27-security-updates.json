@@ -1,0 +1,86 @@
+{
+  "id": "q29-a17-a27-security-updates",
+  "title": "Software/security update period: Galaxy A17 5G vs A27 5G",
+  "category": "software_updates",
+  "question": "I keep phones until they die, and I want security updates the whole time. Between the Galaxy A17 5G and the Galaxy A27 5G, until when does Samsung say each one will get security updates?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "53748661741c4d1daa6616a241adf395",
+    "row_offset": 617604,
+    "age": 24,
+    "sex": "Male",
+    "occupation": "manager",
+    "city": "Brooklyn",
+    "state": "NY",
+    "persona": "Lawrence Groff is a methodical, curiosity‑driven 24‑year‑old who blends disciplined retail management, data‑savvy budgeting, proactive health tracking, solitary fitness, keen street photography, and purposeful travel while occasionally indulging in impulsive coffee‑maker purchases; they embody a reliable yet innovative approach to life.",
+    "motivation": "24-year-old retail floor manager in Brooklyn who budgets with spreadsheets: he wants the official security-update end dates to compare the true lifespan of two budget phones."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A17 5G",
+    "Galaxy A27 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "a17_until",
+      "kind": "regex",
+      "pattern": "Aug(?:ust)?\\.?\\s+(?:31,?\\s+)?2031|31\\s+Aug(?:ust)?\\.?,?\\s+2031|0?8/31/2031|2031-08-31",
+      "flags": "i",
+      "description": "Galaxy A17 5G security updates until 31 August 2031",
+      "evidence": "Specs (A17 5G 128GB unlocked): Security Update Period (Valid until) = 31 August 2031",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/galaxy-a17-5g-128gb-unlocked-sku-sm-a176uzkaxaa",
+      "evidence_file": "lib_galaxy-a17-5g_specs.json",
+      "collectedAt": "2026-12-05T02:13:54Z",
+      "fetched_at": "2026-12-05T02:13:54Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "a27_until",
+      "kind": "regex",
+      "pattern": "Jul(?:y)?\\.?\\s+(?:31,?\\s+)?2032|31\\s+Jul(?:y)?\\.?,?\\s+2032|0?7/31/2032|2032-07-31",
+      "flags": "i",
+      "description": "Galaxy A27 5G security updates until 31 July 2032",
+      "evidence": "Specs (A27 5G 128GB unlocked): Security Update Period (Valid until) = 31 July 2032",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/galaxy-a27-5g-128gb-unlocked-sku-sm-a276uzkaxaa",
+      "evidence_file": "lib_galaxy-a27-5g_specs.json",
+      "collectedAt": "2026-12-05T02:13:57Z",
+      "fetched_at": "2026-12-05T02:13:57Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "End dates match the samsung.com/us spec rows; does not invent a number of OS upgrades or years beyond the stated dates.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com spec pages (URLs).",
+      "weight": 1
+    },
+    {
+      "id": "comparison",
+      "description": "States both dates and that the A27 5G is supported about 11 months longer (to July 2032 vs August 2031).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/galaxy-a17-5g-128gb-unlocked-sku-sm-a176uzkaxaa",
+    "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/galaxy-a27-5g-128gb-unlocked-sku-sm-a276uzkaxaa"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: software/security update period. Spec row 'Security Update Period (Valid until)' via samsung_get_specs. Stable; manual refresh."
+}

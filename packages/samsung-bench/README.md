@@ -12,7 +12,7 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 samsung-bench/
   personas/sampled.json          10 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
-  tasks/q01…q19-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks/q01…q30-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
@@ -161,8 +161,8 @@ near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/
 ## Personas and questions
 
 `scripts/sample-personas.ts` draws row offsets from the 1,000,000-row train split with mulberry32(seed 20261125) via the
-Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (three minors were skipped and are logged), and stores
-uuid, offset and the relevant fields. Each of the 10 sampled personas got exactly one question written for its situation
+Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 12 for the first 30 adults), and stores
+uuid, offset and the relevant fields. Each sampled persona (30 in the us suite, in sampling order q01…q30) got exactly one question written for its situation
 (occupation, hobbies, location, temperament); the task records the uuid, the dataset persona text and a one-line
 `motivation`. The persona summary is sent to the agent, so it can tailor the answer; the rubric checks that it did.
 
@@ -182,6 +182,17 @@ uuid, offset and the relevant fields. Each of the 10 sampled personas got exactl
 | q17 | 72, retired tinkerer who reads fine print, Humboldt KS (76b6ab58) | faq | Samsung Galaxy Card: $0 annual fee, 23.74%-32.49% APR, no foreign fee, Barclays |
 | q18 | 32, office administrator and community organizer, Kalamazoo MI (fe0a9031) | faq | Samsung Galaxy Card: redeeming cash rewards, checkout use, Samsung Wallet / device needed |
 | q19 | 40, industrial production manager, family/gardening, Orlando FL (e1f29f4d) | faq | S-Series soundbars: which models include a subwoofer vs all-in-one |
+| q20 | 45, automotive instructor who checks claims, Anniston AL (93b57fad) | false_premise | "S26 Ultra has a charger in the box and the S Pen costs extra" — both wrong: no charger, S Pen built in |
+| q21 | 48, nursing assistant / senior-center volunteer, Polo MO (67f5d718) | abstain | RF18A5101S9 fridge 5-year repair rate vs LG/Whirlpool and nearest repair shop (not on site: abstain), plus warranty |
+| q22 | 57, drywall installer, Bradenton FL (1ef115ce) | installation_fit | 65" QN1EH in a 58" recess on a 400x400/60 lb mount: 57.12 in wide, VESA 400 x 300, 45.86 lb |
+| q23 | 59, retiree buying a gift, Claremore OK (d30b67fd) | compatibility | Galaxy Watch8 with an iPhone: not supported; needs Android 12+ (Galaxy) |
+| q24 | 26, painter on job sites, Clinton Township MI (aba90c2f) | recommendation | new unlocked Galaxy orderable now, ≤ $400, best dust/water rating: A17 5G $269.99 IP54, A27 5G $379.99 IP64 (A26/A36 IP67 but out of stock) |
+| q25 | 46, business manager, Carrollton TX (2c6a0d4a) | returns_policy | washer + Galaxy S26 returns: 15 days, 15% appliance restocking, S Series exempt, damage report deadline |
+| q26 | 33, warehouse worker on a tight budget, Earlville NY (34462cf7) | warranty | WF45B6300AW washer: 10-year motor, 3-year stainless tub (part only) |
+| q27 | 39, electrical engineer rough on phones, Tampa FL (3b683845) | care_plus | Samsung Care+: $29 vs $0 screen repair, $99-$199 theft/loss deductible, 3 claims/12 months, buy within 1 year |
+| q28 | 25, press operator watching the power bill, Hillsboro OR (ec687385) | energy | RF18A5101S9 fridge: 540 kWh/yr, ENERGY STAR, 115V |
+| q29 | 24, retail manager who budgets, Brooklyn NY (53748661) | software_updates | security updates until: A17 5G 31 Aug 2031 vs A27 5G 31 Jul 2032 |
+| q30 | 53, heavy-equipment operator caring for her father, West Hamlin WV (fa653a61) | accessibility | QN70H TV for a hard-of-hearing, low-vision parent: Multi-output Audio, captions, Voice Guide, Zoom/High Contrast |
 
 Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
 

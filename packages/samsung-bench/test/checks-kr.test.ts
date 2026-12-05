@@ -33,8 +33,8 @@ test("set/enum values accept Korean spellings; near words accept Korean", () => 
 test("kr suite: 35 tasks, Korean persona summaries", () => {
   assert.equal(tasks.length, 35);
   assert.match(personaSummary(tasks[0]!), /세 .* 거주 \(대한민국\)/);
-  assert.equal(loadSuite(ROOT, "all").length, 54);
-  assert.equal(loadSuite(ROOT, "us").length, 19);
+  assert.equal(loadSuite(ROOT, "all").length, 65);
+  assert.equal(loadSuite(ROOT, "us").length, 30);
 });
 
 for (const t of tasks) {

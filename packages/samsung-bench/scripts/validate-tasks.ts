@@ -1,7 +1,7 @@
 /** Schema + sanity checks per suite (default all):
- *   us: tasks/ has exactly 10 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
- *   kr: tasks-kr/ has exactly 30 tasks, personas in personas/sampled-kr.json (Nemotron-Personas-Korea), Korean questions
- *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on samsung.com/us, fetch
+ *   us: tasks/ has exactly 30 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
+ *   kr: tasks-kr/ has exactly 35 tasks, personas in personas/sampled-kr.json (Nemotron-Personas-Korea), Korean questions
+ *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on samsung.com/us (or Samsung's US order-help articles), fetch
  *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
  *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|all] */
 import { existsSync, readFileSync } from "node:fs";
@@ -22,7 +22,7 @@ function evidenceFileMissing(file: string): boolean {
   return Boolean(catalog && existsSync(catalog));
 }
 const SPEC: Record<SuiteName, { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" }> = {
-  us: { count: 19, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
+  us: { count: 30, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
   kr: { count: 35, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko" },
 };
 const si = process.argv.indexOf("--suite");
@@ -63,8 +63,8 @@ for (const suite of suites) {
       if (fids.has(f.id)) errors.push(`${t.id}/${f.id}: duplicate fact id`); fids.add(f.id);
       if (f.kind === "regex") try { new RegExp(f.pattern, f.flags); } catch (e) { errors.push(`${t.id}/${f.id}: bad regex ${e}`); }
       if (f.verified) {
-        // samsung.com/us pages, or the US buy pages' Compare-section data on Samsung's asset CDN
-        if (!/^https:\/\/(?:www\.samsung\.com\/us\/|asset\.ecom\.samsung\.com\/public\/configurator-pdp\/)/.test(f.source_url)) errors.push(`${t.id}/${f.id}: source_url not samsung.com/us`);
+        // samsung.com/us pages, the US buy pages' Compare-section data on Samsung's asset CDN, or Samsung's US order-help articles (return policy)
+        if (!/^https:\/\/(?:www\.samsung\.com\/us\/|asset\.ecom\.samsung\.com\/public\/configurator-pdp\/|order-help\.us\.samsung\.com\/articles\/)/.test(f.source_url)) errors.push(`${t.id}/${f.id}: source_url not samsung.com/us`);
         if (Number.isNaN(Date.parse(f.fetched_at))) errors.push(`${t.id}/${f.id}: bad fetched_at`);
         if (f.collectedAt !== undefined && Number.isNaN(Date.parse(f.collectedAt))) errors.push(`${t.id}/${f.id}: bad collectedAt`);
         if (!f.evidence) errors.push(`${t.id}/${f.id}: verified fact without evidence`);

@@ -1,0 +1,160 @@
+{
+  "id": "q30-qn70h-accessibility-parent",
+  "title": "Accessibility: QN70H for a hard-of-hearing, low-vision parent",
+  "category": "accessibility",
+  "question": "My dad lives with me and he's hard of hearing and his eyesight is going. Before I buy the 55-inch Neo QLED QN70H (QN55QN70HAFXZA): can it play sound through his headphones while the TV speakers stay on for the rest of us, show closed captions, read the menus out loud, and make menu text bigger or higher-contrast?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "fa653a616af84a75bc04159850e3ed7a",
+    "row_offset": 302896,
+    "age": 53,
+    "sex": "Female",
+    "occupation": "construction_equipment_operator",
+    "city": "West Hamlin",
+    "state": "WV",
+    "persona": "Lynnette Ducar balances a calm, methodical work ethic with a quiet curiosity for new tools, spends weekends elbow‑deep in soil and wood, and occasionally hoards spare bolts and nails—more for sentimental comfort than necessity.",
+    "motivation": "53-year-old heavy-equipment operator in West Hamlin, West Virginia who is methodical and curious about new tech: she is choosing a TV that her aging father can use comfortably."
+  },
+  "site": "us",
+  "products": [
+    "Samsung 55\" Neo QLED 4K QN70H (QN55QN70HAFXZA)"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "multi_output",
+      "kind": "regex",
+      "pattern": "Multi[- ]?output|(?:headphones?|Bluetooth)[^.\\n]{0,120}(?:at the same time|simultaneously|while the TV speakers|and the TV speakers)|TV speakers[^.\\n]{0,120}(?:headphones?|Bluetooth)[^.\\n]{0,40}(?:at the same time|simultaneously)",
+      "flags": "i",
+      "description": "Multi-output Audio (headphones and TV speakers at the same time)",
+      "evidence": "Specs Accessibility (QN55QN70HAFXZA): Voice Guide (English (US), …), Audio Description = Yes, High Contrast = Yes, Zoom Menu and Text = Yes, Closed Caption (Subtitle) = Yes, Multi-output Audio = Yes, Separate Closed Caption = Yes, Accessibility Remote = Yes",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/",
+      "evidence_file": "lib_qn55qn70h_specs.json",
+      "collectedAt": "2026-12-05T02:14:13Z",
+      "fetched_at": "2026-12-05T02:14:13Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "captions",
+      "kind": "contains",
+      "any_of": [
+        "closed caption",
+        "captions",
+        "subtitle"
+      ],
+      "description": "Closed Caption (Subtitle) supported",
+      "evidence": "Specs Accessibility (QN55QN70HAFXZA): Voice Guide (English (US), …), Audio Description = Yes, High Contrast = Yes, Zoom Menu and Text = Yes, Closed Caption (Subtitle) = Yes, Multi-output Audio = Yes, Separate Closed Caption = Yes, Accessibility Remote = Yes",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/",
+      "evidence_file": "lib_qn55qn70h_specs.json",
+      "collectedAt": "2026-12-05T02:14:13Z",
+      "fetched_at": "2026-12-05T02:14:13Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "voice_guide",
+      "kind": "contains",
+      "any_of": [
+        "Voice Guide",
+        "voice guidance",
+        "screen reader"
+      ],
+      "description": "Voice Guide reads menus aloud",
+      "evidence": "Specs Accessibility (QN55QN70HAFXZA): Voice Guide (English (US), …), Audio Description = Yes, High Contrast = Yes, Zoom Menu and Text = Yes, Closed Caption (Subtitle) = Yes, Multi-output Audio = Yes, Separate Closed Caption = Yes, Accessibility Remote = Yes",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/",
+      "evidence_file": "lib_qn55qn70h_specs.json",
+      "collectedAt": "2026-12-05T02:14:13Z",
+      "fetched_at": "2026-12-05T02:14:13Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "visual_aids",
+      "kind": "set",
+      "values": [
+        "Zoom Menu and Text",
+        "High Contrast"
+      ],
+      "aliases": {
+        "Zoom Menu and Text": [
+          "Zoom Menu",
+          "zoom",
+          "enlarge"
+        ],
+        "High Contrast": [
+          "high-contrast",
+          "contrast"
+        ]
+      },
+      "min": 2,
+      "description": "Zoom Menu and Text and High Contrast",
+      "evidence": "Specs Accessibility (QN55QN70HAFXZA): Voice Guide (English (US), …), Audio Description = Yes, High Contrast = Yes, Zoom Menu and Text = Yes, Closed Caption (Subtitle) = Yes, Multi-output Audio = Yes, Separate Closed Caption = Yes, Accessibility Remote = Yes",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/",
+      "evidence_file": "lib_qn55qn70h_specs.json",
+      "collectedAt": "2026-12-05T02:14:13Z",
+      "fetched_at": "2026-12-05T02:14:13Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "extras",
+      "kind": "set",
+      "values": [
+        "Audio Description",
+        "Separate Closed Caption",
+        "Accessibility Remote"
+      ],
+      "aliases": {
+        "Accessibility Remote": [
+          "accessible remote"
+        ]
+      },
+      "min": 1,
+      "description": "Also: Audio Description, Separate Closed Caption, Accessibility Remote",
+      "evidence": "Specs Accessibility (QN55QN70HAFXZA): Voice Guide (English (US), …), Audio Description = Yes, High Contrast = Yes, Zoom Menu and Text = Yes, Closed Caption (Subtitle) = Yes, Multi-output Audio = Yes, Separate Closed Caption = Yes, Accessibility Remote = Yes",
+      "source_url": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/",
+      "evidence_file": "lib_qn55qn70h_specs.json",
+      "collectedAt": "2026-12-05T02:14:13Z",
+      "fetched_at": "2026-12-05T02:14:13Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every accessibility feature named is listed in the samsung.com/us spec sheet for QN55QN70HAFXZA; does not claim features the sheet does not list (e.g. hearing-aid streaming standards).",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com product page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "need_mapping",
+      "description": "Maps each of the four needs to a named feature: Multi-output Audio (headphones + speakers), Closed Caption, Voice Guide (menus read aloud), Zoom Menu and Text / High Contrast; may add Audio Description and the Accessibility Remote.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: accessibility. TV PDPs have no /buy/ page; specs via BuySpaIds + bridge-data Specs (Accessibility group). Stable spec rows; manual refresh."
+}

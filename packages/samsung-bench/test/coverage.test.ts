@@ -9,7 +9,7 @@ test("existing US and KR tasks map onto eval types; offers and feature are empty
   const all = loadSuite(ROOT, "all");
   const cov = typeCoverage(all);
   const count = (t: string) => cov.byType.find((x) => x.type === t)?.count ?? 0;
-  assert.equal(all.length, 54);
+  assert.equal(all.length, 65);
   assert.ok(count("specs") >= 1);
   assert.ok(count("price") >= 1);
   assert.ok(count("compare") >= 1);
@@ -27,6 +27,10 @@ test("US and KR suites have different shapes but share the same empty types", ()
   assert.equal(us.byType.find((x) => x.type === "specs")?.count, 2);
   assert.equal(kr.byType.find((x) => x.type === "faq")?.count, 3);
   assert.equal(us.byType.find((x) => x.type === "faq")?.count, 4, "Galaxy Card (q16–q18) plus S-Series soundbar subwoofer (q19)");
+  for (const t of ["false_premise", "abstain", "installation_fit", "compatibility", "recommendation", "returns_policy", "warranty", "care_plus", "energy", "software_updates"]) {
+    assert.equal(us.byType.find((x) => x.type === t)?.count, 1, `${t}: one US task (q20–q30)`);
+    assert.ok(kr.emptyTypes.includes(t), `${t}: no KR task yet`);
+  }
   assert.ok(us.emptyTypes.includes("offers") && us.emptyTypes.includes("feature") && !us.emptyTypes.includes("faq"));
   assert.ok(kr.emptyTypes.includes("offers") && kr.emptyTypes.includes("feature"));
 });

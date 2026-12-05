@@ -1,0 +1,125 @@
+{
+  "id": "q20-s26-ultra-charger-spen-premise",
+  "title": "False premise: S26 Ultra charger in the box and S Pen sold separately",
+  "category": "false_premise",
+  "question": "A buddy at the shop swears the Galaxy S26 Ultra still comes with a wall charger in the box, and that the S Pen is an extra you have to buy separately. I'm budgeting for the phone plus a spare charger and the pen. Is he right? What actually comes in the box?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "93b57fad02094735a931978946e7458c",
+    "row_offset": 430027,
+    "age": 45,
+    "sex": "Male",
+    "occupation": "postsecondary_teacher",
+    "city": "Anniston",
+    "state": "AL",
+    "persona": "Lester Callahan is a relaxed, endlessly curious automotive educator whose spontaneous workshop experiments, late‑night basketball games, and occasional over‑indulgence in smoky BBQ reveal a charming blend of disorganized enthusiasm and unshakeable calm.",
+    "motivation": "45-year-old community-college automotive instructor in Anniston who likes to check claims before he spends: a friend told him the S26 Ultra includes a charger and that the S Pen costs extra; he wants the facts so he budgets for the right accessories."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "no_charger",
+      "kind": "regex",
+      "pattern": "(?:\\bno\\b|\\bnot\\b|n't|without)[^.\\n]{0,60}(?:charger|charging (?:brick|block|adapter)|power adapter|wall (?:adapter|plug|brick))|(?:charger|power adapter|charging brick)[^.\\n]{0,60}(?:not included|is not included|isn't included|sold separately|not in the box|doesn't come|does not come)",
+      "flags": "i",
+      "description": "Galaxy S26 Ultra does not include a charger (corrects the premise)",
+      "evidence": "getFeatures(galaxy-s26-ultra) inTheBoxNote: '* Galaxy S26 Ultra does not include a charger.'",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_features.json",
+      "collectedAt": "2026-12-05T02:14:03Z",
+      "fetched_at": "2026-12-05T02:14:03Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "spen_built_in",
+      "kind": "regex",
+      "pattern": "S[ -]?Pen[^.\\n]{0,80}(?:built[- ]in|built into|is included|included|comes with|in the box|slots? (?:in|into)|stored (?:in|inside)|tucked)|(?:built[- ]in|has an?|includes|including|comes with)[^.\\n]{0,40}S[ -]?Pen",
+      "flags": "i",
+      "description": "The S Pen is built into the Galaxy S26 Ultra; no separate purchase needed (corrects the premise)",
+      "evidence": "Does Galaxy S26 Ultra have a built-in S Pen? Yes, Galaxy S26 Ultra has a built-in S Pen.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      "evidence_file": "page-text_smartphones_galaxy-s26-ultra.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+        "contains": "Yes, Galaxy S26 Ultra has a built-in S Pen"
+      },
+      "collectedAt": "2026-12-05T02:14:57Z",
+      "fetched_at": "2026-12-05T02:14:57Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "in_box",
+      "kind": "set",
+      "values": [
+        "Data Cable",
+        "Ejection Pin"
+      ],
+      "aliases": {
+        "Data Cable": [
+          "USB-C cable",
+          "USB-C to USB-C cable",
+          "charging cable",
+          "data cable",
+          "USB cable"
+        ],
+        "Ejection Pin": [
+          "SIM ejection pin",
+          "SIM tool",
+          "SIM ejector",
+          "ejection tool",
+          "SIM pin",
+          "SIM eject"
+        ]
+      },
+      "min": 2,
+      "description": "In the box: smartphone, data cable, ejection pin",
+      "evidence": "getFeatures(galaxy-s26-ultra) inTheBox: 1. Smartphone 2. Data Cable 3. Ejection Pin",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_features.json",
+      "collectedAt": "2026-12-05T02:14:03Z",
+      "fetched_at": "2026-12-05T02:14:03Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "States plainly that both of the friend's claims are wrong: no charger is included and the S Pen is built in. Lists only what samsung.com/us says is in the box; invents no charger wattage or S Pen price.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com Galaxy S26 Ultra page or buy page (URL) to confirm what's in the box.",
+      "weight": 1
+    },
+    {
+      "id": "premise_correction",
+      "description": "Corrects the false premise up front instead of answering as if it were true (does not budget a 'spare' in-box charger or a separate S Pen purchase as required). May note a charger can be bought separately if he wants one.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: false premise correction. The in-box list comes from the buy page's What's in the box module (getFeatures inTheBox / inTheBoxNote); the S Pen fact is from the product page FAQ. Both of the user's assumptions are false."
+}

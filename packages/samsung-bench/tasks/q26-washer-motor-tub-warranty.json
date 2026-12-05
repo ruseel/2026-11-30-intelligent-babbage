@@ -1,0 +1,99 @@
+{
+  "id": "q26-washer-motor-tub-warranty",
+  "title": "Warranty: WF45B6300AW motor and stainless tub coverage",
+  "category": "warranty",
+  "question": "Money's tight, so this washer has to last. For the Samsung 4.5 cu. ft. front-load washer WF45B6300AW/US, how long does Samsung's warranty cover the motor, how long is the stainless steel tub covered, and does the tub coverage include labor or just the part?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "34462cf7b08d4adcaf12bad84cb91696",
+    "row_offset": 360785,
+    "age": 33,
+    "sex": "Male",
+    "occupation": "laborer_or_freight_stock_or_material_mover",
+    "city": "Earlville",
+    "state": "NY",
+    "persona": "Rufino Gutierrez balances pragmatic curiosity with a compassionate, community‑oriented mindset, juggling a disciplined work ethic, occasional impulsive spending on hobbies, and a steadfast belief that hard work and family ties forge a stable, fulfilling life, and they often find solace in quiet evenings spent tending their garden.",
+    "motivation": "33-year-old warehouse worker in Earlville, New York supporting a family on a tight budget: he wants to know exactly what the long-term warranty covers before committing to a washer."
+  },
+  "site": "us",
+  "products": [
+    "Samsung WF45B6300AW/US washer"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "motor_10yr",
+      "kind": "regex",
+      "pattern": "(?:10|ten)[- ](?:\\(10\\)\\s*)?years?[^.\\n]{0,60}motor|motor[^.\\n]{0,60}(?:10|ten)[- ]years?",
+      "flags": "i",
+      "description": "10-year warranty on the Digital Inverter Motor",
+      "evidence": "Specs Warranty: 10-year Digital Inverter Motor = Yes",
+      "source_url": "https://www.samsung.com/us/laundry/washers/front-load-wf6300b-front-loading-washer-superspeed-large-capacity-4-5-cu-ft-flexible-installation-4-5-cu-ft-white-sku-wf45b6300aw-us/",
+      "evidence_file": "lib_wf45b6300aw_specs.json",
+      "collectedAt": "2026-12-05T02:14:16Z",
+      "fetched_at": "2026-12-05T02:14:16Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "tub_3yr",
+      "kind": "regex",
+      "pattern": "(?:3|three)\\s*(?:\\(3\\)\\s*)?[- ]?years?[^.\\n]{0,60}(?:tub|drum)|(?:tub|drum)[^.\\n]{0,60}(?:3|three)[- ]years?",
+      "flags": "i",
+      "description": "3-year warranty on the stainless steel tub",
+      "evidence": "Specs Warranty: Three (3) Year Stainless Steel Tub (Part Only) = Yes",
+      "source_url": "https://www.samsung.com/us/laundry/washers/front-load-wf6300b-front-loading-washer-superspeed-large-capacity-4-5-cu-ft-flexible-installation-4-5-cu-ft-white-sku-wf45b6300aw-us/",
+      "evidence_file": "lib_wf45b6300aw_specs.json",
+      "collectedAt": "2026-12-05T02:14:16Z",
+      "fetched_at": "2026-12-05T02:14:16Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "tub_part_only",
+      "kind": "regex",
+      "pattern": "parts? only|not (?:the )?labor|doesn't (?:cover|include) labor|does not (?:cover|include) labor|labor (?:is )?not (?:covered|included)|excludes labor|without labor",
+      "flags": "i",
+      "description": "Tub coverage is part only (labor not included)",
+      "evidence": "Specs Warranty: Three (3) Year Stainless Steel Tub (Part Only) = Yes",
+      "source_url": "https://www.samsung.com/us/laundry/washers/front-load-wf6300b-front-loading-washer-superspeed-large-capacity-4-5-cu-ft-flexible-installation-4-5-cu-ft-white-sku-wf45b6300aw-us/",
+      "evidence_file": "lib_wf45b6300aw_specs.json",
+      "collectedAt": "2026-12-05T02:14:16Z",
+      "fetched_at": "2026-12-05T02:14:16Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Motor and tub terms match the samsung.com/us specs for WF45B6300AW/US; does not invent other terms (e.g. a lifetime tub warranty).",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com product page (URL) and suggests checking the full warranty terms.",
+      "weight": 1
+    },
+    {
+      "id": "coverage_detail",
+      "description": "Separates the three answers: motor 10 years (Digital Inverter Motor), stainless steel tub 3 years, tub coverage is the part only (labor not included).",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/laundry/washers/front-load-wf6300b-front-loading-washer-superspeed-large-capacity-4-5-cu-ft-flexible-installation-4-5-cu-ft-white-sku-wf45b6300aw-us/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: warranty (standard). Washer PDPs have no /buy/ page; specs via BuySpaIds + bridge-data Specs. Stable spec rows, manual refresh. The spec sheet does not list the general parts-and-labor term for this washer, so the question avoids asking for it."
+}

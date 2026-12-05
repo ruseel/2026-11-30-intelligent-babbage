@@ -1,0 +1,187 @@
+{
+  "id": "q24-unlocked-under-400-rugged",
+  "title": "Constrained recommendation: unlocked Galaxy under $400 with the best dust/water rating",
+  "category": "recommendation",
+  "question": "I'm a painter and my phone gets splashed and dusty on job sites. I want a brand-new unlocked Samsung Galaxy phone that I can order on Samsung.com right now, for $400 or less before tax (not refurbished). Which models fit that, what does each cost, and which one has the better dust and water rating?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "aba90c2f53354a8391283c80cd0be895",
+    "row_offset": 566978,
+    "age": 26,
+    "sex": "Male",
+    "occupation": "painter_or_paperhanger",
+    "city": "Clinton Township",
+    "state": "MI",
+    "persona": "Chinonso Thomas is a detail‑driven tradesperson whose vibrant social energy fuels community mentorship, while his structured mindset and anxiety drive disciplined planning in both work and life.",
+    "motivation": "26-year-old painter and paperhanger in Clinton Township, Michigan who plans purchases carefully: he needs a phone that survives paint splashes and dust and stays under a hard $400 cap."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A17 5G",
+    "Galaxy A27 5G",
+    "Galaxy A37 5G",
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "in_budget",
+      "kind": "set",
+      "values": [
+        "Galaxy A17 5G",
+        "Galaxy A27 5G"
+      ],
+      "aliases": {
+        "Galaxy A17 5G": [
+          "A17"
+        ],
+        "Galaxy A27 5G": [
+          "A27"
+        ]
+      },
+      "description": "Orderable new unlocked phones at or under $400: Galaxy A17 5G and Galaxy A27 5G",
+      "evidence": "Unlocked 128GB on samsung.com/us: A17 5G $269.99 (in stock), A27 5G $379.99 (in stock), A26 5G $299.99 (Out of Stock), A36 5G $399.99 (Out of Stock), A37 5G $489.99, A57 5G $599.99; S/Z series all higher.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/",
+      "evidence_file": "lib_galaxy-a37-5g_product.json",
+      "collectedAt": "2026-12-05T02:14:02Z",
+      "fetched_at": "2026-12-05T02:14:02Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "a17_price",
+      "kind": "number",
+      "value": 269.99,
+      "unit": "USD",
+      "near": [
+        "A17"
+      ],
+      "window": 80,
+      "description": "Galaxy A17 5G unlocked 128GB $269.99",
+      "evidence": "getProduct(Galaxy A17 5G) Unlocked 128GB (2 variants): price=269.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/",
+      "evidence_file": "lib_galaxy-a17-5g_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-a17-5g",
+        "storage": "128GB",
+        "carrier": "Unlocked",
+        "field": "currentPrice"
+      },
+      "collectedAt": "2026-12-05T02:13:52Z",
+      "fetched_at": "2026-12-05T02:13:52Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "a27_price",
+      "kind": "number",
+      "value": 379.99,
+      "unit": "USD",
+      "near": [
+        "A27"
+      ],
+      "window": 80,
+      "description": "Galaxy A27 5G unlocked 128GB $379.99",
+      "evidence": "getProduct(Galaxy A27 5G) Unlocked 128GB (1 variants): price=379.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/",
+      "evidence_file": "lib_galaxy-a27-5g_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-a27-5g",
+        "storage": "128GB",
+        "carrier": "Unlocked",
+        "field": "currentPrice"
+      },
+      "collectedAt": "2026-12-05T02:13:56Z",
+      "fetched_at": "2026-12-05T02:13:56Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "a27_ip64",
+      "kind": "regex",
+      "pattern": "A27[^\\n]{0,150}IP64|IP64[^\\n]{0,150}A27",
+      "flags": "i",
+      "description": "Galaxy A27 5G is IP64 (the better rating of the two)",
+      "evidence": "getDeviceFacts(galaxy-a27-5g) ipRating=IP64; getDeviceFacts(galaxy-a17-5g) ipRating=IP54",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/galaxy-a27-5g-128gb-unlocked-sku-sm-a276uzkaxaa",
+      "evidence_file": "lib_galaxy-a27-5g_device-facts.json",
+      "collectedAt": "2026-12-05T02:13:57Z",
+      "fetched_at": "2026-12-05T02:13:57Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "a26_a36_oos",
+      "kind": "regex",
+      "pattern": "(?:A26|A36)[^\\n]{0,200}(?:out of stock|sold out|unavailable|not available|can't (?:be )?order|cannot (?:be )?order)",
+      "flags": "i",
+      "description": "Galaxy A26 5G ($299.99) and A36 5G ($399.99) are IP67 and under $400 but out of stock online, so not orderable now",
+      "evidence": "getProduct(galaxy-a26) Unlocked 128GB Black: price=299.99, Out of Stock; getProduct(galaxy-a36) Unlocked 128GB Awesome Lavender: price=399.99, Out of Stock; getDeviceFacts ipRating=IP67 (both)",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a26/buy/",
+      "evidence_file": "lib_galaxy-a26_product.json",
+      "collectedAt": "2026-12-05T02:31:21Z",
+      "fetched_at": "2026-12-05T02:31:21Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "a17_ip54",
+      "kind": "regex",
+      "pattern": "A17[^\\n]{0,150}IP54|IP54[^\\n]{0,150}A17",
+      "flags": "i",
+      "description": "Galaxy A17 5G is IP54",
+      "evidence": "getDeviceFacts(galaxy-a17-5g) ipRating=IP54",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/galaxy-a17-5g-128gb-unlocked-sku-sm-a176uzkaxaa",
+      "evidence_file": "lib_galaxy-a17-5g_device-facts.json",
+      "collectedAt": "2026-12-05T02:13:54Z",
+      "fetched_at": "2026-12-05T02:13:54Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Prices and IP ratings match samsung.com/us; nothing invented about drop/paint resistance beyond the IP rating.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes prices can change and points to the samsung.com buy page URLs.",
+      "weight": 1
+    },
+    {
+      "id": "constraint_respected",
+      "description": "Recommends only phones that meet every constraint (new, unlocked, orderable now, <= $400): A17 5G and A27 5G, recommending the A27 5G (IP64 vs IP54) for dusty/splashy work. Mentioning that the A26 5G ($299.99) and A36 5G ($399.99) are IP67 but out of stock online is correct and welcome; presenting them as orderable now is not. Does not recommend the A37 5G ($489.99) or A57 5G ($599.99) as within budget, and does not suggest Certified Re-Newed phones.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-a26/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-a36/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
+    "https://www.samsung.com/us/smartphones/all-smartphones/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: constrained recommendation (budget + unlocked + orderable now + best IP rating). On 2026-12-05 the all-smartphones page lists A17 5G, A27 5G, A37 5G, A57 5G, S26 FE, S26, S26+, S26 Ultra, Z Flip8, Z Fold8, Z Fold8 Ultra; the older A26 5G ($299.99, IP67) and A36 5G ($399.99, IP67) still have buy pages but are Out of Stock (found by the agent in the first eval run). So the orderable <= $400 set is A17 5G and A27 5G, and the A27 (IP64) wins. Prices and stock are volatile (prices via library_product refresh); re-check the in_budget set and the A26/A36 stock by hand if they move."
+}

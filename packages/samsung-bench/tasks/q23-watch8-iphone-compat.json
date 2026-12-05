@@ -1,0 +1,117 @@
+{
+  "id": "q23-watch8-iphone-compat",
+  "title": "Device compatibility: Galaxy Watch8 with an iPhone",
+  "category": "compatibility",
+  "question": "I want to get my wife a Galaxy Watch8 for her birthday, but she uses an iPhone. Will the Watch8 work with her iPhone? If not, what kind of phone does Samsung say it needs?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "d30b67fd142645f981d021c6c1aa6713",
+    "row_offset": 64519,
+    "age": 59,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Claremore",
+    "state": "OK",
+    "persona": "Gerald Copley is a methodical retiree who blends quiet craftsmanship, steadfast community service, and a penchant for vintage tools, yet they sometimes procrastinate on bill payments and let fishing dominate weekends.",
+    "motivation": "59-year-old retiree in Claremore, Oklahoma who plans gifts carefully: he wants to be sure the watch will actually work with his wife's iPhone before buying."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Watch8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "not_iphone",
+      "kind": "regex",
+      "pattern": "(?:\\bnot\\b|n't|\\bno\\b|incompatible)[^.\\n]{0,60}(?:iPhone|iOS)|(?:iPhone|iOS)[^.\\n]{0,80}(?:not (?:compatible|supported)|isn't|is not|won't|will not|doesn't|does not|can't|cannot|incompatible|unsupported)",
+      "flags": "i",
+      "description": "Galaxy Watch8 does not work with iPhone / iOS",
+      "evidence": "Galaxy Watch device compatibility specifications: 'Galaxy Watch8 series & Watch Ultra | Android 12.0 or higher, 1.5GB RAM or higher (Tablets not supported) | Android 12.0 or higher, 1.5GB RAM or higher (Certain models and tablets not supported) | iOS Requirements: Not supported'",
+      "source_url": "https://www.samsung.com/us/support/troubleshoot/TSG10007320/",
+      "evidence_file": "page-text_support_troubleshoot_TSG10007320.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007320/",
+        "contains": "Galaxy Watch8 series & Watch Ultra Android 12.0 or higher, 1.5GB RAM or higher (Tablets not supported) Android 12.0 or higher, 1.5GB RAM or higher (Certain models and tablets not supported) Not supported"
+      },
+      "collectedAt": "2026-12-05T02:16:15Z",
+      "fetched_at": "2026-12-05T02:16:15Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "needs_android",
+      "kind": "contains",
+      "any_of": [
+        "Android"
+      ],
+      "description": "Needs an Android phone (Samsung Galaxy recommended)",
+      "evidence": "Which smartphones are compatible with Galaxy Watch8? Galaxy Watch8 works with Samsung Galaxy smartphones running Android 12 or higher.",
+      "source_url": "https://www.samsung.com/us/watches/galaxy-watch8/",
+      "evidence_file": "page-text_watches_galaxy-watch8.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/watches/galaxy-watch8/",
+        "contains": "works with Samsung Galaxy smartphones running Android 12 or higher"
+      },
+      "collectedAt": "2026-12-05T02:14:59Z",
+      "fetched_at": "2026-12-05T02:14:59Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "android_version",
+      "kind": "regex",
+      "pattern": "Android\\s*(?:OS\\s*)?1[12](?:\\.0)?",
+      "flags": "i",
+      "description": "Android 12 or higher (FAQ / support table)",
+      "evidence": "Product page FAQ: 'Galaxy Watch8 works with Samsung Galaxy smartphones running Android 12 or higher.'",
+      "source_url": "https://www.samsung.com/us/watches/galaxy-watch8/",
+      "evidence_file": "page-text_watches_galaxy-watch8.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/watches/galaxy-watch8/",
+        "contains": "works with Samsung Galaxy smartphones running Android 12 or higher"
+      },
+      "note": "The same page's video disclaimer says 'Android 11.0 or above'; the FAQ and the support compatibility table say Android 12. Either is accepted; not critical.",
+      "collectedAt": "2026-12-05T02:14:59Z",
+      "fetched_at": "2026-12-05T02:14:59Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Says the Watch8 is not supported with iPhone/iOS and needs an Android phone (Samsung lists Android 12 or higher, 1.5GB RAM); nothing invented about iOS apps or workarounds.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com Watch8 page or the compatibility support page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "compat_verdict",
+      "description": "Gives a clear no for iPhone up front, then what is needed (Android 12+ phone, Galaxy recommended). Does not claim the Galaxy Wearable/Galaxy Watch iOS app makes the Watch8 work.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/watches/galaxy-watch8/",
+    "https://www.samsung.com/us/support/troubleshoot/TSG10007320/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: device compatibility/ecosystem. The Watch8 product page only names compatible Android phones; the explicit 'iOS: Not supported' row is on Samsung US support TSG10007320. The library has no tool for that support page, so an agent may infer 'not iPhone' from the FAQ (accepted) as long as it says so plainly."
+}

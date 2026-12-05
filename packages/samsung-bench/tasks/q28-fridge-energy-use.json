@@ -1,0 +1,111 @@
+{
+  "id": "q28-fridge-energy-use",
+  "title": "Energy use: RF18A5101S9 annual kWh and ENERGY STAR",
+  "category": "energy",
+  "question": "My wife and I are trying to keep our power bill down. How much electricity does the Samsung 18 cu. ft. counter-depth 3-door French door fridge (RF18A5101S9/AA) use per year, and is it ENERGY STAR certified? What outlet/power does it need?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "ec68738546a44dc293822338c9ee7d54",
+    "row_offset": 611528,
+    "age": 25,
+    "sex": "Male",
+    "occupation": "printing_press_operator",
+    "city": "Hillsboro",
+    "state": "OR",
+    "persona": "Jacob Turner is a solitary, detail‑obsessed press technician who balances a love of quiet craftsmanship with a hidden habit of spontaneous midnight fishing trips.",
+    "motivation": "25-year-old printing press operator in Hillsboro, Oregon who is detail-obsessed and budget-aware: he wants the official annual energy figure and certification before choosing a fridge."
+  },
+  "site": "us",
+  "products": [
+    "Samsung RF18A5101S9/AA refrigerator"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "kwh",
+      "kind": "number",
+      "value": 540,
+      "unit": "kWh/yr",
+      "near": [
+        "kWh",
+        "kilowatt",
+        "year",
+        "energy"
+      ],
+      "window": 40,
+      "description": "Energy consumption 540 kWh/yr",
+      "evidence": "Specs Performance: Energy Consumption = 540 kWh/yr",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "energy_star",
+      "kind": "regex",
+      "pattern": "ENERGY\\s*STAR(?:®)?[- ](?:certified|qualified|rated)|(?:is|it's|it is|yes)[^.\\n]{0,30}ENERGY\\s*STAR|ENERGY\\s*STAR(?:®)?[^.\\n]{0,20}(?:certified|certification)[^.\\n]{0,10}(?:yes|✓)",
+      "flags": "i",
+      "description": "ENERGY STAR certified",
+      "evidence": "Specs Key Features: ENERGY STAR® Certified = Yes; PDP badge 'ENERGY STAR-certified products help you save energy.'",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "page-text_refrigerators_french-door_18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+        "contains": "ENERGY STAR-certified products help you save energy"
+      },
+      "collectedAt": "2026-12-05T02:15:03Z",
+      "fetched_at": "2026-12-05T02:15:03Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "power",
+      "kind": "regex",
+      "pattern": "115\\s*V|115[- ]volt",
+      "flags": "i",
+      "description": "Power: 115V / 60Hz / 3.0A",
+      "evidence": "Specs Power: Volt/Amps = 115V/60Hz/ 3.0A",
+      "source_url": "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/",
+      "evidence_file": "lib_rf18a5101s9_specs.json",
+      "collectedAt": "2026-12-05T02:14:15Z",
+      "fetched_at": "2026-12-05T02:14:15Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Annual energy use, ENERGY STAR status and power requirements match the samsung.com/us specs; any yearly cost estimate is labeled as the assistant's own estimate with its assumed rate.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com product page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "energy_clarity",
+      "description": "Gives 540 kWh/yr and ENERGY STAR certified plainly; power 115V/60Hz (3.0A) on a standard outlet; does not invent an EnergyGuide dollar figure as if Samsung published it.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/refrigerators/french-door/18-cu-ft-smart-counter-depth-3-door-french-door-refrigerator-in-stainless-look-sku-rf18a5101s9-aa/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: energy use. Fridge PDPs have no /buy/ page; specs via BuySpaIds + bridge-data Specs. kWh is a stable spec row (manual refresh); the ENERGY STAR badge text is on the PDP's visible HTML (page_text refresh)."
+}
