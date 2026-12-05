@@ -59,7 +59,11 @@ test("codemode: the new tools answer the facts the spec table lacks (S Pen, excl
     const a57 = await tools.samsung_get_product({ family: "galaxy-a57-5g", live: false });
     const ti = await tools.samsung_get_trade_in({});
     const card = await tools.samsung_get_galaxy_card({});
+    const tv = await tools.samsung_get_specs({ family: "qled-tv", category: "tvs", sku: "QN65QN1EHAFXZA" });
+    const ret = await tools.samsung_get_policy({ topic: "returns", query: "restocking fee" });
     return {
+      vesa: tv.groups.find((g) => g.group === "Dimensions").specs.find((x) => x.name === "VESA Spec").value,
+      noFee: ret.sections.some((x) => x.text.includes("S Series and A Series phones | No restocking fee")),
       exclusive: fold.exclusiveColors,
       storages: fold.options.Storage,
       sPen: faq.faq[0].answer,
@@ -73,6 +77,8 @@ test("codemode: the new tools answer the facts the spec table lacks (S Pen, excl
     "Fold8 Ultra exclusive color / S Pen, A57 water resistance, trade-in?",
   );
   assert.match(out, /"cardRates":\[5,3,2,1\]/);
+  assert.match(out, /"vesa":"400 x 300 mm"/);
+  assert.match(out, /"noFee":true/);
   assert.match(out, /"cardBonus":\{"amount":200,"minSpend":2000,"days":90\}/);
   assert.match(out, /"exclusive":\["Green Shadow"\]/);
   assert.match(out, /does not support S Pen/);

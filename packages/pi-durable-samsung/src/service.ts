@@ -10,12 +10,12 @@ import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
 import { BuySpaCatalog } from "./buyspa.ts";
-import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
+import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parsePolicySections, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
 import { SamsungLookupError, toToolError } from "./errors.ts";
-import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, PolicyPage, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, Variant } from "./views.ts";
 
 const GALAXY_CARD_BENEFITS_ANSWER = "ANS10013111";
 const GALAXY_CARD_APPLY_ANSWER = "ANS10013094";
@@ -44,6 +44,10 @@ export type OfferOptions = {
   includeGated?: boolean;
   signal?: AbortSignal;
 };
+
+export const POLICY_TOPICS = ["returns", "care_plus"] as const;
+export type PolicyTopic = (typeof POLICY_TOPICS)[number];
+const POLICY_URLS: Record<PolicyTopic, () => string> = { returns: endpoints.returnPolicy, care_plus: endpoints.carePlusPage };
 
 type OfferData = { pp: BuyPageProps; p: SsrProduct; res: OfferExchangeResponse; kept: Offer[]; excluded: OfferSummary["excluded"]; now: number; fetchedAt: string };
 
@@ -382,7 +386,14 @@ export class SamsungService {
   }
 
   async getSpecs(ref: ProductRef, signal?: AbortSignal): Promise<SpecSheet> {
-    const pp = await this.#page(ref, signal);
+    let pp: BuyPageProps;
+    try {
+      pp = await this.#page(ref, signal);
+    } catch (e) {
+      // TVs, refrigerators, washers… have a product page per SKU (…-sku-<sku>) and no /buy/ page: read the spec table by groupId instead.
+      if (ref.sku && e instanceof SamsungLookupError && (e.code === "no_data" || e.code === "unknown_family")) return this.#specsBySku(ref.sku, signal);
+      throw e;
+    }
     const p = this.#sku(pp, ref);
     // Cached for the page TTL (samsung.com sends cache-control max-age 190-900 s): a hit keeps its real fetch time.
     const specsKey = `specs:${pp.groupId}:${p.modelCode}`;
@@ -392,26 +403,16 @@ export class SamsungService {
     const us = all.filter((x) => known.has(x.modelCode));
     const s = us.find((x) => x.modelCode === p.modelCode);
     if (!s) throw new SamsungLookupError("no_data", `No specs returned for ${p.modelCode} (${all.length} SKUs in the response, ${all.length - us.length} non-US ignored)`);
-    const groups = s.fullSpecs.map((g) => ({ group: g.groupName, specs: g.specList.map((x) => ({ name: x.name, value: x.value })) }));
-    const out: SpecSheet = {
-      sku: s.modelCode,
-      highlights: (s.specHighlights ?? []).map((h) => ({ name: h.name ?? h.desc ?? "", value: h.value })),
-      groups,
-      url: `${ORIGIN}${p.pagePath}`,
-      fetchedAt: new Date(fetchedAt).toISOString(),
-    };
-    const mem = groups.find((g) => /storage\/memory|memory/i.test(g.group))?.specs ?? [];
-    const size = (re: RegExp) => {
-      const r = mem.find((x) => re.test(x.name));
-      if (!r) return undefined;
-      const unit = /\((GB|TB)\)/i.exec(r.name)?.[1]?.toUpperCase();
-      return unit ? `${r.value}${unit}` : r.value;
-    };
-    const storage = size(/^storage\b(?!.*available)/i);
-    const ram = size(/^(memory|ram)(?![a-z])/i);
-    if (storage) out.storage = storage;
-    if (ram) out.ram = ram;
-    return out;
+    return specSheet(s, `${ORIGIN}${p.pagePath}`, fetchedAt);
+  }
+
+  /** Spec table of a SKU whose product page is not a /buy/ page (TVs, appliances): BuySpaIds gives the groupId, bridge-data the specs. */
+  async #specsBySku(sku: string, signal?: AbortSignal): Promise<SpecSheet> {
+    const info = await this.buySpa.lookupSku(sku, signal);
+    const { value: all, fetchedAt } = await this.#doc(`specs:${info.groupId}:${info.sku}`, () => this.api.getSpecs(info.groupId, info.sku, signal), this.#pageTtl);
+    const s = all.find((x) => x.modelCode.toUpperCase() === info.sku.toUpperCase());
+    if (!s) throw new SamsungLookupError("no_data", `No specs returned for ${info.sku} in group ${info.groupId}`);
+    return specSheet(s, info.url, fetchedAt);
   }
 
   /** Product-specific Q&A from the landing page's FAQPage JSON-LD (S Pen support, colors, storage options…). `query` keeps matching Q&As. */
@@ -461,6 +462,26 @@ export class SamsungService {
       return { value: parseGalaxyCard({ landing: landing.value, benefits: benefits.value, apply: apply.value }, urls, new Date(fetchedAt).toISOString()), fetchedAt };
     };
     return (await this.#doc("galaxy-card", load)).value;
+  }
+
+  /**
+   * A purchase policy page as sections: `returns` = Samsung's return policy (Order Help article: return window, restocking fee by
+   * product category, damage reporting), `care_plus` = Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when to buy).
+   * `query` keeps sections whose heading or text has any of its words. Not live data: cached like the trade-in page.
+   */
+  async getPolicy(topic: PolicyTopic, opts: { query?: string; signal?: AbortSignal } = {}): Promise<PolicyPage> {
+    const url = POLICY_URLS[topic]?.();
+    if (!url) throw new SamsungLookupError("no_data", `Unknown policy topic '${topic}'. Topics: ${Object.keys(POLICY_URLS).join(", ")}`, Object.keys(POLICY_URLS));
+    const { value: page, fetchedAt } = await this.#doc(`policy:${topic}`, async () => mapFetched(await this.api.getPolicyPage(url, opts.signal), (html) => parsePolicySections(html)));
+    if (!page.sections.length) throw new SamsungLookupError("no_data", `No policy sections found on ${url}`);
+    return {
+      topic,
+      ...(page.title ? { title: page.title } : {}),
+      url,
+      fetchedAt: new Date(fetchedAt).toISOString(),
+      sections: matchBy(page.sections, opts.query, (x) => `${x.heading} ${x.text}`),
+      total: page.sections.length,
+    };
   }
 
   async getFeatures(ref: ProductRef, signal?: AbortSignal): Promise<FeatureSheet> {
@@ -803,3 +824,27 @@ const isLookup = (e: unknown) => e instanceof SamsungLookupError;
 const slugOf = (p: SsrProduct): string | undefined => p.pagePath?.split("/")[3];
 
 export { stripHtml };
+
+/** One SKU's spec table as a SpecSheet (storage/RAM lifted out of the memory group when present). */
+function specSheet(s: { modelCode: string; specHighlights?: { name?: string; desc?: string; value: string }[]; fullSpecs: { groupName: string; specList: { name: string; value: string }[] }[] }, url: string, fetchedAt: number): SpecSheet {
+  const groups = s.fullSpecs.map((g) => ({ group: g.groupName, specs: g.specList.map((x) => ({ name: x.name, value: x.value })) }));
+  const out: SpecSheet = {
+    sku: s.modelCode,
+    highlights: (s.specHighlights ?? []).map((h) => ({ name: h.name ?? h.desc ?? "", value: h.value })),
+    groups,
+    url,
+    fetchedAt: new Date(fetchedAt).toISOString(),
+  };
+    const mem = groups.find((g) => /storage\/memory|memory/i.test(g.group))?.specs ?? [];
+    const size = (re: RegExp) => {
+      const r = mem.find((x) => re.test(x.name));
+      if (!r) return undefined;
+      const unit = /\((GB|TB)\)/i.exec(r.name)?.[1]?.toUpperCase();
+      return unit ? `${r.value}${unit}` : r.value;
+    };
+    const storage = size(/^storage\b(?!.*available)/i);
+    const ram = size(/^(memory|ram)(?![a-z])/i);
+    if (storage) out.storage = storage;
+    if (ram) out.ram = ram;
+  return out;
+}

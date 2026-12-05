@@ -41,14 +41,14 @@ src/catalog.ts         family discovery from the sitemap tree
 src/service.ts         SamsungService: merges SSR + ecom-data, normalizes specs/offers/reviews, compare()
 src/schemas.ts, views.ts  pi-schema for tool output; view types are Static of those schemas
 src/parse.ts, text.ts  pure parsers: JSON-LD FAQ, legal footnotes, Compare JSON, trade-in page, HTML→text
-src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespace "samsung"
+src/extension.ts       createSamsungExtension(): 16 replay-safe tools in namespace "samsung"
 ```
 
 | Tool | Backed by |
 |---|---|
 | `samsung_search` | sitemap tree (`/sitemap.xml` → `/us/sitemap*.xml`) |
 | `samsung_get_product` | buy page `__NEXT_DATA__` (+ `staticData`: exclusive colors, footnotes) + `ecom-data` (live price/stock) |
-| `samsung_get_specs` | `bridge-data?data_type=Specs`, selected by SKU (non-US SKUs ignored) |
+| `samsung_get_specs` | `bridge-data?data_type=Specs`, selected by SKU (non-US SKUs ignored). TVs / refrigerators / washers have a per-SKU product page and no `/buy/` page: with a `sku`, the groupId comes from BuySpaIds (dimensions, VESA, weight, energy, warranty, accessibility rows) |
 | `samsung_get_features` | `bridge-data?data_type=FeatureBenefits` (in the box, generic buying FAQ) |
 | `samsung_get_faq` | landing/series page `/us/<category>/<family>/` FAQPage JSON-LD (S Pen, colors/exclusivity, storage; soundbar series also return `listedProducts`). Audio category is `audio-devices/soundbar` (no `/buy/`). |
 | `samsung_get_device_facts` | Compare iframe JSON `asset.ecom.samsung.com/public/configurator-pdp/features/<category>.json` (IP rating, S Pen, storage/RAM options) |
@@ -56,6 +56,7 @@ src/extension.ts       createSamsungExtension(): 11 replay-safe tools in namespa
 | `samsung_get_offers` | `bridge-data?data_type=Offer,ExchangeDevices` (+ `AddOnData` for names and solo prices) with the page's rules, returned as an `OfferGuide`: `summary`, `groups` (instant_discount, trade_in, addon_deals, app_perks, conditional), `notes`; the raw list only with `detail:true` (`service.getOffers` still returns it). Gated offers sit in `conditional`, never as a public price |
 | `samsung_get_trade_in` | `/us/trade-in/` (headline credits, promo window, 15-day ship-back rule, $25 deduction, FAQ) |
 | `samsung_get_galaxy_card` | `/us/samsung-card/` (annual fee, APR, fees, issuer, VIP Advantage perk, pre-qualify link) + support answers `ANS10013111` (reward rates, $200 bonus, redemption table) and `ANS10013094` (application / Samsung device FAQ) |
+| `samsung_get_policy` | `topic: returns` = Order Help article “What is Samsung's return policy?” on `order-help.us.samsung.com` (return window, restocking fee by category, damage reporting); `topic: care_plus` = `/us/support/samsung-care-plus/` (cracked-screen fee, theft/loss deductible and claim limit, when to buy). Heading → text sections, tables as `cell \| cell` lines, `query` filter |
 | `samsung_get_reviews` | `initialReviewsData` (page 1), `bv/reviews` beyond; flags `shownOnSamsungCom` |
 | `samsung_compare` | product + specs for 2–4 families → aligned rows |
 

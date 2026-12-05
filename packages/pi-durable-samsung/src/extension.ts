@@ -4,7 +4,7 @@
  * tools with `structuredOutputSchema`; scripts call `await tools.samsung_get_specs({...})` and get typed objects.
  */
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
-import { arr, bool, int, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
+import { arr, bool, int, obj, oneOf, opt, str, union, type Schema } from "@earendil-works/pi-schema";
 import { toToolError } from "./errors.ts";
 import { SamsungService, type ProductRef, type SamsungServiceOptions } from "./service.ts";
 import {
@@ -16,6 +16,7 @@ import {
   featureSheetSchema,
   footnoteSheetSchema,
   galaxyCardSchema,
+  policyPageSchema,
   groupInfoSchema,
   offerGuideSchema,
   productSchema,
@@ -28,7 +29,7 @@ import {
 
 export const SAMSUNG_NAMESPACE = {
   name: "samsung",
-  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare, the Samsung Galaxy Card.",
+  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare, the Samsung Galaxy Card, return policy and Samsung Care+.",
   instructions: [
     "Hierarchy: groupId (BuySpaId) = one /buy/ page bundle; some groups host multiple models (e.g. S26 + S26+ + S26 FE share one groupId), while others are single-model (S26 Ultra, Z Fold8, Z Fold8 Ultra, Z Flip8 each have their own groupId). family = one model slug; sku (modelCode) = one exact variant (model + storage + color + carrier).",
     "Products are identified by { family, category?, sku? }: family = URL slug like 'galaxy-s26-ultra', category defaults to 'smartphones'.",
@@ -41,6 +42,8 @@ export const SAMSUNG_NAMESPACE = {
     "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxTradeInCredit is the highest credit for that SKU.",
     "Audio (soundbars, Music Frame, Wi-Fi speakers): category is the two-level path audio-devices/soundbar (or audio-devices/music-frame, …). samsung_search finds series pages (s-series-soundbars) and model slugs; there is no /buy/ URL. samsung_get_faq returns the series FAQ and listedProducts (model name + url) — use that to see which models include a subwoofer versus all-in-one.",
     "samsung_get_galaxy_card: Samsung Galaxy Card (Barclays Visa credit card): cash-reward rates (5% Samsung / 3% Samsung Wallet / 2% streaming / 1% other), sign-up bonus, $0 annual fee, APR and fees, how rewards are redeemed, VIP Advantage perk, application FAQ.",
+    "TVs, refrigerators, washers have a product page per SKU and no /buy/ page: samsung_lookup_sku({ sku }) then samsung_get_specs({ family, category, sku }) (dimensions, VESA, weight, energy kWh/yr, ENERGY STAR, warranty, accessibility rows).",
+    "samsung_get_policy({ topic: 'returns' | 'care_plus', query? }): Samsung's return policy (return window, restocking fee by category, damage reporting) and Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when you can buy it).",
     "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
     "variant.samsungComExclusive / product.exclusiveColors = colors sold only at Samsung.com and Samsung Experience Stores.",
     "samsung_get_offers returns { summary, groups } ranked instant_discount, trade_in, addon_deals, app_perks, conditional (gated: campaign/carrier/tier/coupon, never a public price). Pass detail:true only when the user asks for the fine print (it adds the raw list).",
@@ -113,7 +116,7 @@ export function createSamsungTools(service: SamsungService) {
     }),
     defineTool({
       name: "samsung_get_specs",
-      description: "Full spec sheet of one SKU (groups like Processor, Display, Camera, Battery, Physical specification) plus 2 highlights.",
+      description: "Full spec sheet of one SKU (groups like Processor, Display, Camera, Battery, Physical specification; for TVs/appliances also Dimensions, Weight, Energy, Warranty, Accessibility) plus 2 highlights. TVs and appliances need the sku (no /buy/ page).",
       parameters: obj(ref),
       structuredOutputSchema: withError(specSheetSchema),
       replay: "safe",
@@ -188,6 +191,15 @@ export function createSamsungTools(service: SamsungService) {
       structuredOutputSchema: withError(tradeInInfoSchema),
       replay: "safe",
       execute: async (_a, _api, ctx) => run(service, "samsung_get_trade_in", ctx, () => service.getTradeInInfo(ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_policy",
+      description: "Samsung.com purchase policies as sections. topic 'returns': return window, time to ship back, restocking fee by product category (phones, appliances, TVs), damage/defect reporting deadline. topic 'care_plus': Samsung Care+ / Care+ with Theft and Loss (cracked-screen repair fee, theft/loss deductible and claim limit, eligible devices, when you can buy it). `query` filters sections by keywords.",
+      parameters: obj({ topic: oneOf(["returns", "care_plus"]), query: opt(str({ maxLength: 120 })) }),
+      structuredOutputSchema: withError(policyPageSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        run(service, "samsung_get_policy", ctx, () => service.getPolicy(a.topic, { ...(a.query ? { query: a.query } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
     defineTool({
       name: "samsung_get_galaxy_card",

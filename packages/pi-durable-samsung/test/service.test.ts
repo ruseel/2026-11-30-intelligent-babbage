@@ -307,3 +307,46 @@ test("host allow-list: only www.samsung.com and the Compare JSON path", async ()
   await assert.rejects(api.text("https://example.com/x"), /allowed/);
   assert.ok((await api.getCompareFeatures("smartphones")).value.devices.length >= 4);
 });
+
+test("specs: a TV SKU has no /buy/ page, so its spec table comes from BuySpaIds (groupId) + bridge-data Specs", async () => {
+  const s = await svc().getSpecs({ family: "qled-tv", category: "tvs", sku: "QN65QN1EHAFXZA" });
+  const row = (group: string, name: string) => s.groups.find((g) => g.group === group)?.specs.find((x) => x.name === name)?.value;
+  assert.equal(s.sku, "QN65QN1EHAFXZA");
+  assert.equal(row("Dimensions", "VESA Spec"), "400 x 300 mm");
+  assert.equal(row("Weight", "Set Weight without Stand (lb)"), "45.86 lb");
+  assert.equal(row("Dimensions", "Set Size without Stand (WxHxD)"), "57.12 x 32.75 x 1.01 in");
+  assert.equal(row("Accessibility", "Multi-output Audio"), "Yes");
+  assert.equal(s.url, "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn1eh-sku-qn65qn1ehafxza");
+  await assert.rejects(() => svc().getSpecs({ family: "qled-tv", category: "tvs" }), /qled-tv/, "without a SKU there is nothing to fall back on");
+});
+
+test("policy: returns = Order Help return-policy article, table rows kept as 'cell | cell' lines", async () => {
+  const r = await svc().getPolicy("returns");
+  assert.equal(r.url, endpoints.returnPolicy());
+  assert.equal(r.title, "What is Samsung's return policy?");
+  const glance = r.sections.find((x) => x.heading === "Return Policy at a Glance")!.text;
+  assert.match(glance, /^Return window \| 15 days from delivery \| 15 days from delivery \| 15 days from delivery$/m);
+  assert.match(glance, /^Restocking fee \| 5% \(S Series and A Series phones are exempt\) \| 15% \| 5%$/m);
+  const fees = await svc().getPolicy("returns", { query: "restocking fee" });
+  assert.ok(fees.sections.length < fees.total);
+  assert.ok(fees.sections.some((x) => /^S Series and A Series phones \| No restocking fee$/m.test(x.text)));
+  assert.ok(!r.sections.some((x) => /helpful|Articles in this section/i.test(x.heading)), "page chrome is dropped");
+});
+
+test("policy: care_plus = Samsung Care+ page; footnotes are searchable and the footer is cut off", async () => {
+  const c = await svc().getPolicy("care_plus");
+  assert.equal(c.url, "https://www.samsung.com/us/support/samsung-care-plus/");
+  const all = c.sections.map((x) => `${x.heading}\n${x.text}`).join("\n");
+  assert.match(all, /Cracked screen repairs are \$0 per claim with Theft and Loss and \$29 per claim for Care\+/);
+  assert.match(all, /Maximum of three \(3\) lost, stolen, and\/or unrecoverable claims within any consecutive 12-month period/);
+  assert.match(all, /within 1 year/);
+  assert.ok(!/Popular Searches|^Shop$/m.test(c.sections.map((x) => x.heading).join("\n")));
+  const d = await svc().getPolicy("care_plus", { query: "deductible" });
+  assert.ok(d.sections.some((x) => /\[4\] Deductible \$99 - \$199 applies based on your device/.test(x.text)));
+  await assert.rejects(() => svc().getPolicy("warranty" as never), /Unknown policy topic/);
+});
+
+test("client: order-help.us.samsung.com is allowed for articles only", async () => {
+  const s = svc();
+  await assert.rejects(() => s.api.text("https://order-help.us.samsung.com/login"), /allowed/);
+});

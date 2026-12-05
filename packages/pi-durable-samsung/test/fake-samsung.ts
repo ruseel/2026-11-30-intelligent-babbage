@@ -24,6 +24,8 @@ export const fakeFetch = (async (input: string | URL | Request) => {
     if (p === "/us/trade-in/") return "trade-in.html";
     if (p === "/us/audio-devices/soundbar/s-series-soundbars/") return "s-series-soundbars.html";
     if (p === "/us/samsung-card/") return "galaxy-card.html";
+    if (p === "/us/support/samsung-care-plus/") return "care-plus.html";
+    if (url.hostname === "order-help.us.samsung.com" && p === "/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406") return "return-policy.html";
     if (p === "/us/support/answer/ANS10013111/") return "galaxy-card-benefits.html";
     if (p === "/us/support/answer/ANS10013094/") return "galaxy-card-apply.html";
     if (url.hostname === "asset.ecom.samsung.com" && p === "/public/configurator-pdp/features/smartphones.json") return "compare-features-smartphones.json";

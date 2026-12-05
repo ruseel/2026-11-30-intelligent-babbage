@@ -252,6 +252,17 @@ export const galaxyCardSchema = obj({
   faq: arr(obj({ question: str(), answer: str(), source: str({ description: "Support answer URL" }) })),
 });
 
+export const policySectionSchema = obj({ heading: str(), text: str({ description: "Section text; table rows as 'cell | cell' lines" }) });
+
+export const policyPageSchema = obj({
+  topic: str({ description: "returns | care_plus" }),
+  title: opt(str()),
+  url: str(),
+  fetchedAt: str(),
+  sections: arr(policySectionSchema, { description: "Matching sections (all when no query)" }),
+  total: num({ description: "Sections on the page" }),
+});
+
 export const skuInfoSchema = obj({
   sku: str({ description: "Model code, e.g. SM-S948UZVEXAA" }),
   groupId: str({ description: "BuySpaId (== group_id for bridge-data / ecom-data)" }),

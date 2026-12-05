@@ -4,7 +4,7 @@
  */
 import type { CompareDevice, CompareFeatures, ContentFragmentItem, StaticData } from "./api/types.ts";
 import { decodeEntities, htmlLines, htmlToText, stripHtml } from "./text.ts";
-import type { DeviceFacts, Footnote, GalaxyCard, TradeInInfo, WaterResistance } from "./views.ts";
+import type { DeviceFacts, Footnote, GalaxyCard, PolicySection, TradeInInfo, WaterResistance } from "./views.ts";
 
 // ───────────────────────────── Time ─────────────────────────────
 
@@ -284,4 +284,49 @@ export function parseGalaxyCard(pages: { landing: string; benefits: string; appl
   for (const [pageHtml, url] of [[pages.benefits, urls.benefits], [pages.apply, urls.apply]] as const)
     for (const q of parseSupportAnswers(pageHtml).items) out.faq.push({ question: q.question, answer: q.answer, source: url });
   return out;
+}
+
+// ───────────────────────────── Policy pages ─────────────────────────────
+
+/** Page chrome headings (search overlay, footer, redirect dialogs) that are not policy content. */
+const POLICY_NOISE = /^(no suggestions|suggested searches|popular searches|recent searches|related products|recommended|was this article helpful\??|articles in this section|service at your fingertips!?|redirect notification|you are about to be redirected.*)$/i;
+
+/**
+ * A policy / help page (Samsung order-help article, Samsung Care+ page) as heading -> text sections.
+ * Table cells become "a | b | c" lines so a return-policy table keeps its rows. Stops at the site footer.
+ */
+export function parsePolicySections(html: string): { title?: string; sections: PolicySection[] } {
+  const body = html
+    .replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<sup[^>]*>\s*(\d+)\s*<\/sup>/gi, "[$1] ")
+    .replace(/<table[\s\S]*?<\/table>/gi, (t) => t.replace(/<\/?(?:p|div|span)\b[^>]*>|<br\s*\/?>/gi, " "))
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, " | ")
+    .replace(/<\/tr>/gi, "\n");
+  const re = /<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  const heads: { heading: string; start: number; end: number }[] = [];
+  // An empty heading (<h3></h3> under a pricing <h2>) is markup, not a section: its text stays with the heading above.
+  for (const m of body.matchAll(re)) {
+    const heading = stripHtml(m[2]!);
+    if (heading) heads.push({ heading, start: m.index!, end: m.index! + m[0].length });
+  }
+  const sections: PolicySection[] = [];
+  let title: string | undefined;
+  for (let i = 0; i < heads.length; i++) {
+    const h = heads[i]!;
+    if (/^footer navigation$/i.test(h.heading)) break;
+    if (POLICY_NOISE.test(h.heading)) continue;
+    title ??= h.heading;
+    const text = htmlToText(body.slice(h.end, heads[i + 1]?.start ?? body.length));
+    // Long sections (legal footnotes) are split at line breaks so a `query` can pick the paragraph that matters.
+    const parts: string[] = [];
+    for (const raw of text ? text.split("\n") : []) {
+      const line = raw.length > 1500 ? `${raw.slice(0, 1500)}…` : raw;
+      const last = parts.at(-1);
+      if (last !== undefined && last.length + line.length < 1500) parts[parts.length - 1] = `${last}\n${line}`;
+      else parts.push(line);
+    }
+    parts.forEach((t, k) => sections.push({ heading: k ? `${h.heading} (cont.)` : h.heading, text: t }));
+  }
+  return { ...(title ? { title } : {}), sections };
 }

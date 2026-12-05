@@ -6,6 +6,8 @@
 export const ORIGIN = "https://www.samsung.com";
 export const ASSET_ORIGIN = "https://asset.ecom.samsung.com";
 export const SHOP_ORIGIN = "https://p1-smu-api-cdn.shop.samsung.com";
+/** Samsung US Order Help center (returns, restocking fees, order support articles). Allowed by its robots.txt. */
+export const HELP_ORIGIN = "https://order-help.us.samsung.com";
 const BRIDGE = `${ORIGIN}/us/gapi/v1/bridge/cacheable`;
 
 const qs = (params: Record<string, string>) => new URLSearchParams(params).toString().replace(/%2C/g, ",");
@@ -34,6 +36,10 @@ export const endpoints = {
   /** Samsung Galaxy Card landing page (AEM HTML): fees/APR footnotes, VIP Advantage perk, pre-qualify link. Barclays is the issuer. */
   galaxyCardPage: () => `${ORIGIN}/us/samsung-card/`,
   /** Samsung Galaxy Card support answers (AEM accordion pages): ANS10013111 = Benefits & Cash Rewards, ANS10013094 = Application & Issuance. */
+  /** Order Help article "What is Samsung's return policy?" (return window, restocking fees by category, damage reporting). */
+  returnPolicy: () => `${HELP_ORIGIN}/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406`,
+  /** Samsung Care+ overview (plans, cracked-screen fee, theft/loss deductible, when you can buy it). */
+  carePlusPage: () => `${ORIGIN}/us/support/samsung-care-plus/`,
   supportAnswer: (id: string) => {
     if (!/^ANS\d+$/.test(id)) throw new Error(`Invalid support answer id: ${id}`);
     return `${ORIGIN}/us/support/answer/${id}/`;

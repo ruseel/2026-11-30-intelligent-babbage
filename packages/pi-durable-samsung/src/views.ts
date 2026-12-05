@@ -10,6 +10,8 @@ import {
   footnoteSchema,
   footnoteSheetSchema,
   galaxyCardSchema,
+  policyPageSchema,
+  policySectionSchema,
   groupInfoSchema,
   offerGateSchema,
   offerGroupSchema,
@@ -83,3 +85,5 @@ export type SkuDeliveryOption = Static<typeof skuDeliveryOptionSchema>;
 
 /** `samsung_get_delivery_options` output: live delivery, pickup, white-glove/installation and stock info from ecom-data. */
 export type DeliveryOptions = Static<typeof deliveryOptionsSchema>;
+export type PolicySection = Static<typeof policySectionSchema>;
+export type PolicyPage = Static<typeof policyPageSchema>;

@@ -1,7 +1,7 @@
 /**
  * Typed fetch client for the observed samsung.com/us endpoints. Pure `fetch` (Workers, Node, Bun); no DOM, no fs.
  */
-import { ASSET_ORIGIN, endpoints, ORIGIN, SHOP_ORIGIN, type BridgeDataType } from "./endpoints.ts";
+import { ASSET_ORIGIN, endpoints, HELP_ORIGIN, ORIGIN, SHOP_ORIGIN, type BridgeDataType } from "./endpoints.ts";
 import { realSleep, type RequestLimiter } from "./limiter.ts";
 import { getHttpCacheOutcome } from "./http-cache-outcome.ts";
 import type { SamsungObserver } from "./observe.ts";
@@ -109,9 +109,10 @@ export class SamsungUsApi {
     if (
       !url.startsWith(`${ORIGIN}/`) &&
       !url.startsWith(`${ASSET_ORIGIN}/public/configurator-pdp/`) &&
-      !url.startsWith(`${SHOP_ORIGIN}/tokocommercewebservices/v2/`)
+      !url.startsWith(`${SHOP_ORIGIN}/tokocommercewebservices/v2/`) &&
+      !url.startsWith(`${HELP_ORIGIN}/articles/`)
     )
-      throw new SamsungApiError("Only www.samsung.com, asset.ecom.samsung.com Compare JSON, and p1-smu-api-cdn.shop.samsung.com Toko URLs are allowed", url);
+      throw new SamsungApiError("Only www.samsung.com, asset.ecom.samsung.com Compare JSON, p1-smu-api-cdn.shop.samsung.com Toko URLs, and order-help.us.samsung.com articles are allowed", url);
     const cached = await this.#cache?.get(url);
     if (this.#cache) this.observe?.({ type: "cache", layer: "http", key: url, hit: cached !== undefined });
     if (cached !== undefined) return { value: cached, fetchedAt: this.#now() };
@@ -227,6 +228,9 @@ export class SamsungUsApi {
   }
   getGalaxyCardPage(signal?: AbortSignal) {
     return this.fetched(endpoints.galaxyCardPage(), signal, "text/html,application/xhtml+xml");
+  }
+  getPolicyPage(url: string, signal?: AbortSignal) {
+    return this.fetched(url, signal, "text/html,application/xhtml+xml");
   }
   getSupportAnswer(id: string, signal?: AbortSignal) {
     return this.fetched(endpoints.supportAnswer(id), signal, "text/html,application/xhtml+xml");
