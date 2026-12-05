@@ -166,8 +166,8 @@ export function gradeFacts(facts: ExpectedFact[], answer: string, opts: Determin
   return { score: den > 0 ? num / den : null, passed, graded, facts: results };
 }
 
-/** samsung.com URLs in the answer or the adapter's citations. */
+/** samsung.com URLs (including Samsung subdomains such as order-help.us.samsung.com) in the answer or the adapter's citations. */
 export function findSamsungUrls(answer: string, citations: string[] = []): string[] {
-  const urls = [...answer.matchAll(/https?:\/\/(?:www\.)?samsung\.com\/[^\s)\]>"'`]+/g)].map((m) => m[0].replace(/[.,;:]+$/, ""));
+  const urls = [...answer.matchAll(/https?:\/\/(?:[a-z0-9-]+\.)*samsung\.com\/[^\s)\]>"'`]+/g)].map((m) => m[0].replace(/[.,;:]+$/, ""));
   return [...new Set([...urls, ...citations.filter((c) => /samsung\.com/.test(c))])];
 }

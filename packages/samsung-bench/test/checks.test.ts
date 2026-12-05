@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { checkFact, extractNumbers, gradeFacts } from "../src/checks.ts";
+import { checkFact, extractNumbers, findSamsungUrls, gradeFacts } from "../src/checks.ts";
 import { loadTasks } from "../src/tasks.ts";
 import type { ExpectedFact } from "../src/types.ts";
 
@@ -39,4 +39,11 @@ test("stale volatile facts are skipped, not failed", () => {
   const r = gradeFacts(t.expected_facts, "nothing", { maxAgeDays: 3, strictStale: false, now: new Date("2027-01-01T00:00:00Z") });
   assert.ok(r.facts.every((f) => f.status === "skipped_stale"));
   assert.equal(r.score, null);
+});
+
+test("Samsung subdomain URLs count as samsung.com sources; look-alike hosts do not", () => {
+  const ret = "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406";
+  assert.deepEqual(findSamsungUrls(`See ${ret}.`), [ret]);
+  assert.deepEqual(findSamsungUrls("See https://www.samsung.com/us/support/samsung-care-plus/"), ["https://www.samsung.com/us/support/samsung-care-plus/"]);
+  assert.deepEqual(findSamsungUrls("See https://samsung.com.evil.example/us/ or https://notsamsung.com/us/"), []);
 });
