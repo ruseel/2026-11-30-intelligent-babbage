@@ -1,0 +1,187 @@
+{
+  "id": "q45-fold8-att-plan-and-term",
+  "title": "Which AT&T plan and how many months qualify for the Fold8 trade-in bill credit",
+  "category": "trade_in",
+  "question": "If I buy the Galaxy Z Fold8 through AT&T on Samsung.com and use AT&T's trade-in bill credit, which AT&T plan do I have to be on, and over how many months is the credit paid out? Is every AT&T plan eligible?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "c9e1681e8dda4e51af51d10108cfc42d",
+    "row_offset": 174991,
+    "age": 58,
+    "sex": "Male",
+    "occupation": "mathematical_science_occupation",
+    "city": "Portland",
+    "state": "OR",
+    "persona": "Shane Smith blends a data‑driven mind with a compassionate heart, balancing rigorous modeling and community mentorship while navigating chronic anxiety, garden‑induced disorganization, and a love for birds and acoustic strings, and they often find solace in the rhythmic hum of a guitar.",
+    "motivation": "58-year-old mathematical scientist in Portland, Oregon who wants exact figures: he is buying a Galaxy Z Fold8 on AT&T and wants a precise account of which plan qualifies for the trade-in bill credit and how many months the payout runs."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8",
+    "AT&T"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "premium_20",
+      "kind": "regex",
+      "pattern": "Premium(?: PL)?\\s*2(?:\\.0)?",
+      "flags": "i",
+      "description": "The credit requires an AT&T Premium 2.0 plan or higher",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1900 months=36 plan=UNLIMITEDPREMIUM2 excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher .\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T13:36:29Z",
+      "fetched_at": "2026-12-07T13:36:29Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "months_36",
+      "kind": "number",
+      "value": 36,
+      "tolerance": 0,
+      "near": [
+        "month",
+        "bill credit",
+        "36"
+      ],
+      "window": 50,
+      "description": "The credit is paid over 36 months (monthly bill credits)",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1900 months=36 plan=UNLIMITEDPREMIUM2 excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher .\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "months"
+      },
+      "collectedAt": "2026-12-07T13:36:29Z",
+      "fetched_at": "2026-12-07T13:36:29Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "bill_credits_q45",
+      "kind": "regex",
+      "pattern": "(?:monthly|36|thirty-six|each month|over (?:time|\\d+ months))[^.\\n]{0,60}bill credits?|bill credits?[^.\\n]{0,80}(?:monthly|36|thirty-six|each month|over (?:time|\\d+ months|three years))",
+      "flags": "i",
+      "description": "Payout is monthly bill credits, not an amount taken off at checkout",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1900 months=36 plan=UNLIMITEDPREMIUM2 excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher .\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T13:36:29Z",
+      "fetched_at": "2026-12-07T13:36:29Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "not_all_plans",
+      "kind": "regex",
+      "pattern": "(?:not all|not every|only (?:some|certain|qualifying)|higher)[^.\\n]{0,40}plans?|plans?[^.\\n]{0,40}(?:not all|do not|don't|don't all) qualif|(?:must|have to|need to) be on[^.\\n]{0,60}Premium",
+      "flags": "i",
+      "description": "Not every AT&T plan qualifies",
+      "evidence": "getTradeInQuote \"iPhone SE (3rd Generation)\": listedInInstant=true instantCredit=22 instantCrackedCredit=15; AT&T listed=false credit=none terms=\"Samsung Galaxy Z Fold8 Series Trade-in Offer: Offers vary by device. Offer and req'ts subj. to change at any time and w/o notice. Discounts: Up to $1,900 off Galaxy Z Fold8 and Z Fold8 Ultra with trade-in of an eligible smartphone with min.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
+      "refresh": {
+        "kind": "library_trade_in_quote",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "query": "iPhone SE",
+        "deviceName": "iPhone SE (3rd Generation)",
+        "field": "carrierTerms",
+        "carrier": "AT&T",
+        "requiresTradeIn": true
+      },
+      "collectedAt": "2026-12-07T13:35:54Z",
+      "fetched_at": "2026-12-07T13:35:54Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "att_max_q45",
+      "kind": "number",
+      "value": 1900,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "AT&T",
+        "up to",
+        "credit",
+        "off"
+      ],
+      "window": 70,
+      "description": "The AT&T trade-in credit toward the Fold8 is up to $1,900 when the old phone is on the eligible list",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1900 months=36 plan=UNLIMITEDPREMIUM2 excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher .\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "maxCredit"
+      },
+      "collectedAt": "2026-12-07T13:36:29Z",
+      "fetched_at": "2026-12-07T13:36:29Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Names AT&T Premium 2.0 or higher and 36 monthly bill credits as the qualifying plan and term, and does not invent a different plan name or a 24-month term.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes the offer can change and points to the samsung.com Fold8 buy page (URL) or says to confirm the plan with AT&T.",
+      "weight": 1
+    },
+    {
+      "id": "plan_and_term",
+      "description": "Answers both asks directly: the qualifying plan is AT&T Premium 2.0 or higher, and the credit is paid over 36 months of bill credits. Says clearly that not every AT&T plan qualifies. Does not confuse this with T-Mobile's 24-month credits or Verizon's Simplicity plan.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: AT&T plan and month term for the Fold8 trade-in bill credit. Source: getOffers on AT&T SKU SM-F971ULVAATT (plan UNLIMITEDPREMIUM2, months 36, condition wording) and the offer disclaimer ('Not all plans qualify'). The $1,900 is the offer max for listed devices, not a claim about an iPhone SE."
+}

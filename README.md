@@ -18,7 +18,7 @@ packages/
     src/                api client + endpoint builders, types modeled from real responses, service (merge/normalize), extension
     test/               offline tests against trimmed fixtures in test/fixtures
     research/           ANALYSIS.md (endpoints and UI mapping), FILTERING.md (the page's own filters), codemode-declarations.md
-  samsung-bench/        the benchmark: us suite (42 tasks), kr suite (35 Korean-persona tasks), checks, grader, LLM judge, adapters
+  samsung-bench/        the benchmark: us suite (46 tasks), kr suite (35 Korean-persona tasks), checks, grader, LLM judge, adapters
 ```
 
 ## Quickstart

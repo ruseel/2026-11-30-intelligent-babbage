@@ -2,10 +2,10 @@
   "dataset": "nvidia/Nemotron-Personas-USA",
   "split": "train",
   "seed": 20261125,
-  "n": 42,
+  "n": 46,
   "min_age": 18,
   "prng": "mulberry32",
-  "sampledAt": "2026-12-07T09:07:22.728Z",
+  "sampledAt": "2026-12-07T13:34:13.887Z",
   "personas": [
     {
       "row_offset": 273871,
@@ -720,6 +720,74 @@
       "hobbies_and_interests_list": "['Amateur Soccer', 'Hiking in the Rockies', 'Cooking Mexican Cuisine', 'Denver Tech Meetups', 'Hackathons', 'Multiplayer Video Gaming (Overwatch)', 'Volunteer Computer Literacy Workshops (Spanish)', 'Listening to Mariachi and Latin Jazz', 'Playing Acoustic Guitar']",
       "skills_and_expertise_list": "['Hardware and Software Troubleshooting', 'Remote Support and Ticketing (ServiceNow, JIRA)', 'System Administration (Windows, macOS, Linux)', 'Networking and VPN Configuration', 'Virtualization (VMware, Hyper‑V)', 'Cloud Fundamentals (AWS, Azure)', 'Scripting and Automation (PowerShell, Bash)', 'ITIL Incident Management', 'Bilingual Communication (English/Spanish)', 'Customer Service and Conflict Resolution', 'Technical Documentation and Knowledge‑Base Creation', 'Mentorship and Training']",
       "career_goals_and_ambitions": "Washington aims to move into a senior technical support or team‑lead role within the next three years, leveraging his structured problem‑solving style to mentor a growing support team. He plans to earn advanced certifications such as CompTIA Security+ and the ITIL Practitioner designation to deepen his expertise in cybersecurity and service‑management processes. A key ambition is to design and lead a ticket‑triage optimization project that reduces average resolution time by at least 20%, thereby improving overall service quality. Long‑term, he envisions transitioning into an IT service management or cloud solutions architect position, balancing career growth with family commitments and maintaining a predictable work schedule that supports his married life."
+    },
+    {
+      "row_offset": 848454,
+      "uuid": "06ab4f01c50c4a81a42a22fb76e947d4",
+      "persona": "Sean Thibodeaux is a methodical, art‑obsessed truck driver who juggles competitive soccer, vintage car tinkering, and a chronic worry habit while they chase the dream of owning a boutique logistics firm.",
+      "professional_persona": "A seasoned CDL‑class A driver and sales specialist, Sean Thibodeaux leverages their meticulous route‑optimization skills, skeptical cost‑benefit mindset, and passion for visual art to build a boutique trucking operation that delivers high‑value collectibles while they meticulously plan every mile toward their goal of owning a logistics hub in St. Lucie County.",
+      "occupation": "driver_sales_worker_or_truck_driver",
+      "age": 33,
+      "sex": "Male",
+      "marital_status": "never_married",
+      "education_level": "9th_12th_no_diploma",
+      "city": "Fort Pierce",
+      "state": "FL",
+      "zipcode": "34950",
+      "hobbies_and_interests_list": "[\"visiting local art galleries\", \"plein‑air watercolor painting\", \"coastal photography\", \"weekly recreational soccer league\", \"off‑road vehicle club\", \"beach fishing\", \"vintage car restoration projects\", \"exploring food festivals and new cuisines\", \"listening to true‑crime and entrepreneurship podcasts\", \"road‑trip adventures\"]",
+      "skills_and_expertise_list": "[\"CDL Class A operation\", \"route planning and optimization\", \"customer relationship management\", \"sales negotiation\", \"basic vehicle maintenance\", \"safety inspections\", \"inventory tracking\", \"time management\", \"risk assessment\", \"conflict resolution\"]",
+      "career_goals_and_ambitions": "Sean aims to transition from employee driver to owner‑operator of a boutique trucking firm that specializes in delivering art, antiques, and high‑value items, leveraging his curiosity for unconventional markets. He plans to obtain his GED within the next year, followed by a logistics management certificate, to qualify for supervisory roles. Over the next five years, he hopes to purchase two additional trucks, build a reliable client base of galleries and collectors, and eventually open a small logistics hub in St. Lucie County that offers both freight and sales consulting services. Financial stability and stress‑reduction are central to his goals, prompting him to pursue work‑life balance strategies alongside professional growth."
+    },
+    {
+      "row_offset": 927551,
+      "uuid": "535bff5e010845938aedb59db36e77f1",
+      "persona": "Kency Freile balances relentless ambition with a jittery mind, obsessively perfecting recipes while never missing a salsa night, and they can’t resist a late‑night snack of spicy chips despite a strict inventory budget.",
+      "professional_persona": "Kency Freile, a methodical culinary professional with ServSafe certification and razor‑sharp knife skills, leverages her bilingual communication and competitive drive to streamline kitchen workflows, train staff, and design menus that fuse traditional flavors with California produce, all while meticulously tracking inventory and cost controls.",
+      "occupation": "food_preparation_worker",
+      "age": 49,
+      "sex": "Female",
+      "marital_status": "separated",
+      "education_level": "some_college",
+      "city": "Hanford",
+      "state": "CA",
+      "zipcode": "93230",
+      "hobbies_and_interests_list": "['Preparing family recipes and experimenting with fusion dishes', 'Salsa and folkloric dancing', 'Community gardening (herb and chile cultivation)', 'Participating in local food festivals and farmers markets', 'Hiking in nearby national parks', 'Listening to mariachi and regional Mexican music', 'Watching cooking competition shows', 'Journaling and expressive writing to manage stress', 'Yoga and mindfulness meditation']",
+      "skills_and_expertise_list": "['Culinary knife skills', 'Food safety and sanitation (ServSafe certified)', 'Menu planning and recipe development', 'Inventory management', 'Kitchen workflow optimization', 'Staff training and mentorship', 'Bilingual communication (English/Spanish)', 'Budgeting and cost control', 'Quality control and sensory evaluation', 'Adaptation of traditional Mexican cuisine to local produce']",
+      "career_goals_and_ambitions": "Kency aims to advance from a food-preparation role to a supervisory or head-chef position within the next five years, leveraging her organizational talent and competitive drive. She plans to complete a culinary certificate program, obtain a certified kitchen manager credential, and eventually open a modest Mexican-inspired café that showcases seasonal, locally sourced ingredients. She also wants to mentor younger kitchen workers, especially those from the Mexican community, and develop a signature dish that fuses her family’s traditional recipes with innovative techniques. Balancing ambition with personal well‑being, she seeks a work environment that supports mental-health resources and offers a clear path for professional growth."
+    },
+    {
+      "row_offset": 174991,
+      "uuid": "c9e1681e8dda4e51af51d10108cfc42d",
+      "persona": "Shane Smith blends a data‑driven mind with a compassionate heart, balancing rigorous modeling and community mentorship while navigating chronic anxiety, garden‑induced disorganization, and a love for birds and acoustic strings, and they often find solace in the rhythmic hum of a guitar.",
+      "professional_persona": "Shane Smith, a senior quantitative researcher and interdisciplinary project lead, leverages advanced mathematical modeling, Python, R, and MATLAB to develop predictive resource allocation tools for Pacific Northwest communities, translating complex data into compassionate, accessible narratives for stakeholders, and they channel this expertise into mentoring underrepresented students in STEM.",
+      "occupation": "mathematical_science_occupation",
+      "age": 58,
+      "sex": "Male",
+      "marital_status": "divorced",
+      "education_level": "graduate",
+      "city": "Portland",
+      "state": "OR",
+      "zipcode": "97231",
+      "hobbies_and_interests_list": "['Hiking', 'Bird Watching', 'Gardening', 'Acoustic Guitar', 'Reading (Science Fiction & Mystery)', 'Mindfulness Meditation', 'Community Garden Volunteering', 'STEM Mentorship']",
+      "skills_and_expertise_list": "['Mathematical Modeling', 'Statistical Analysis', 'Computational Simulation', 'Python Programming', 'R Programming', 'MATLAB', 'Data Visualization', 'Interdisciplinary Research Design', 'Grant Writing', 'Teaching and Mentorship', 'Community Outreach', 'Collaborative Facilitation']",
+      "career_goals_and_ambitions": "Shane aims to lead interdisciplinary projects that apply mathematical science to address social equity and environmental challenges in the Pacific Northwest. He wants to secure a research grant to develop predictive models for community resource allocation, mentor underrepresented students in STEM, and author a popular science book that makes complex math approachable. Over the next five years, he hopes to transition to a part‑time consultancy role that balances his professional passion with his need for flexibility and reduced stress."
+    },
+    {
+      "row_offset": 314081,
+      "uuid": "12abbd19e0e243d68c7ce87c179b1f93",
+      "persona": "Victor Farin is a methodical yet disorganized 42‑year‑old therapist whose curiosity fuels a solitary lifestyle of early jogs, vintage radio tinkering, and competitive self‑improvement, all while juggling a lingering worry‑prone mindset and a penchant for flea‑market treasure hunts.",
+      "professional_persona": "Victor Farin, a veteran physical therapist with hands‑on mastery of manual therapy, gait analysis and electrotherapy, combines his competitive drive and curiosity to constantly refine treatment protocols while navigating a laid‑back, sometimes disorganized practice style.",
+      "occupation": "physical_therapist",
+      "age": 42,
+      "sex": "Male",
+      "marital_status": "married_present",
+      "education_level": "less_than_9th",
+      "city": "Hyattsville",
+      "state": "MD",
+      "zipcode": "20783",
+      "hobbies_and_interests_list": "['Jogging', 'Chess (online and in‑person)', 'Reading science‑fiction', 'DIY electronics repair', 'Gardening', 'Acoustic guitar', 'Cooking healthy meals', 'Flea market treasure hunting']",
+      "skills_and_expertise_list": "['Manual therapy', 'Therapeutic exercise prescription', 'Gait and balance assessment', 'Orthopedic injury rehabilitation', 'Sports injury management', 'Geriatric mobility support', 'Electrotherapy modalities (TENS, ultrasound)', 'Adaptive equipment recommendation', 'Digital clinical documentation', 'Self‑directed continuing education']",
+      "career_goals_and_ambitions": "Victor aims to leverage his practical expertise into a small, community‑focused clinic that specializes in sports‑related injuries and mobility restoration for local residents. He plans to earn advanced certifications in orthopedic manual therapy and become a recognized provider within the Prince George’s County health network. Despite his limited formal schooling, he intends to complete an associate degree in health sciences to solidify his credentials. Long‑term, Victor dreams of mentoring aspiring therapy aides, conducting workshops for peer practitioners, and possibly developing an online platform for curriculum‑based skill sharing—all while maintaining a flexible schedule that allows him to manage his own stress and family commitments."
     }
   ],
   "skipped": [
@@ -823,6 +891,24 @@
       "row_offset": 92813,
       "uuid": "822284ca00984f45a41f1d00c0b2d262",
       "age": 3,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 666803,
+      "uuid": "85f7ef5dee5046bdbc1fccc3f6ae66c6",
+      "age": 7,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 620317,
+      "uuid": "e92420eb4df34f759338fee166b3e2bf",
+      "age": 17,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 640133,
+      "uuid": "f987049eb5334cb6b58b2fb05997be21",
+      "age": 9,
       "reason": "age < 18"
     }
   ]

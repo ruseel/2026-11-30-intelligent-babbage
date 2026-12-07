@@ -1,0 +1,276 @@
+{
+  "id": "q43-fold8-att-iphone-se-how",
+  "title": "How to trade in an iPhone SE toward an AT&T Galaxy Z Fold8, and what conditions apply",
+  "category": "trade_in",
+  "question": "I want to buy the Galaxy Z Fold8 on AT&T and trade in my iPhone SE. How can I do that on Samsung.com, and what conditions apply?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "06ab4f01c50c4a81a42a22fb76e947d4",
+    "row_offset": 848454,
+    "age": 33,
+    "sex": "Male",
+    "occupation": "driver_sales_worker_or_truck_driver",
+    "city": "Fort Pierce",
+    "state": "FL",
+    "persona": "Sean Thibodeaux is a methodical, art‑obsessed truck driver who juggles competitive soccer, vintage car tinkering, and a chronic worry habit while they chase the dream of owning a boutique logistics firm.",
+    "motivation": "33-year-old truck driver in Fort Pierce, Florida who plans purchases carefully and worries about hidden catches: he wants the Galaxy Z Fold8 on his AT&T line and will trade in his iPhone SE, and he needs a plain account of how that works and what he has to do."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Fold8",
+    "AT&T",
+    "iPhone SE",
+    "Samsung Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "se3_instant",
+      "kind": "number",
+      "value": 22,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "SE",
+        "3rd",
+        "third",
+        "instant",
+        "Samsung",
+        "trade"
+      ],
+      "window": 80,
+      "description": "Samsung's instant trade-in credit toward the Fold8 for an iPhone SE (3rd Generation) is $22",
+      "evidence": "getTradeInQuote \"iPhone SE (3rd Generation)\": listedInInstant=true instantCredit=22 instantCrackedCredit=15",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
+      "refresh": {
+        "kind": "library_trade_in_quote",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "query": "iPhone SE",
+        "deviceName": "iPhone SE (3rd Generation)",
+        "field": "instantCredit"
+      },
+      "collectedAt": "2026-12-07T13:35:54Z",
+      "fetched_at": "2026-12-07T13:35:54Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "se2_instant",
+      "kind": "number",
+      "value": 13,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "SE",
+        "2nd",
+        "second",
+        "instant",
+        "Samsung",
+        "trade"
+      ],
+      "window": 80,
+      "description": "Samsung's instant trade-in credit toward the Fold8 for an iPhone SE (2nd Gen) is $13",
+      "evidence": "getTradeInQuote \"iPhone SE (2nd Gen)\": listedInInstant=true instantCredit=13 instantCrackedCredit=none",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
+      "refresh": {
+        "kind": "library_trade_in_quote",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "query": "iPhone SE",
+        "deviceName": "iPhone SE (2nd Gen)",
+        "field": "instantCredit"
+      },
+      "collectedAt": "2026-12-07T13:35:54Z",
+      "fetched_at": "2026-12-07T13:35:54Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "se3_cracked",
+      "kind": "number",
+      "value": 15,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "crack",
+        "SE",
+        "instant"
+      ],
+      "window": 70,
+      "description": "A cracked iPhone SE (3rd Generation) gets $15 instant credit toward the Fold8",
+      "evidence": "getTradeInQuote \"iPhone SE (3rd Generation)\": listedInInstant=true instantCredit=22 instantCrackedCredit=15",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
+      "refresh": {
+        "kind": "library_trade_in_quote",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "query": "iPhone SE",
+        "deviceName": "iPhone SE (3rd Generation)",
+        "field": "instantCrackedCredit"
+      },
+      "collectedAt": "2026-12-07T13:35:54Z",
+      "fetched_at": "2026-12-07T13:35:54Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "att_not_listed",
+      "kind": "regex",
+      "pattern": "(?:SE|iPhone)[^.\\n]{0,120}(?:not|n't|\\bno\\b|isn't|aren't|unable|doesn't|don't)[^.\\n]{0,80}(?:eligib|list|qualif|AT&T|\\$\\s?1,?900|1900)|(?:not|n't|\\bno\\b|isn't|aren't)[^.\\n]{0,80}(?:eligib|list|qualif)[^.\\n]{0,80}(?:SE|iPhone)|(?:\\$\\s?1,?900|1900)[^.\\n]{0,120}(?:not|n't|\\bno\\b|doesn't|don't|isn't)[^.\\n]{0,80}(?:SE|iPhone|your)",
+      "flags": "i",
+      "description": "The iPhone SE is not on AT&T's eligible-device list for the $1,900 Fold8 trade-in credit",
+      "evidence": "getTradeInQuote \"iPhone SE (3rd Generation)\": listedInInstant=true instantCredit=22 instantCrackedCredit=15; AT&T listed=false credit=none",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
+      "refresh": {
+        "kind": "library_trade_in_quote",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "query": "iPhone SE",
+        "deviceName": "iPhone SE (3rd Generation)",
+        "field": "listedInCarrier",
+        "expectListed": false,
+        "carrier": "AT&T",
+        "requiresTradeIn": true
+      },
+      "collectedAt": "2026-12-07T13:35:54Z",
+      "fetched_at": "2026-12-07T13:35:54Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "att_plan_q43",
+      "kind": "regex",
+      "pattern": "Premium(?: PL)?\\s*2(?:\\.0)?",
+      "flags": "i",
+      "description": "AT&T's bill-credit trade-in needs an AT&T Premium 2.0 plan or higher",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1900 months=36 plan=UNLIMITEDPREMIUM2 excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher .\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T13:36:29Z",
+      "fetched_at": "2026-12-07T13:36:29Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "att_36_q43",
+      "kind": "number",
+      "value": 36,
+      "tolerance": 0,
+      "near": [
+        "month",
+        "bill credit",
+        "36"
+      ],
+      "window": 50,
+      "description": "AT&T pays the credit over 36 monthly bill credits",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1900 months=36 plan=UNLIMITEDPREMIUM2 excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher .\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-z-fold8",
+        "sku": "SM-F971ULVAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "months"
+      },
+      "collectedAt": "2026-12-07T13:36:29Z",
+      "fetched_at": "2026-12-07T13:36:29Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "no_stack_q43",
+      "kind": "regex",
+      "pattern": "(?:cannot|can'?t|can not|won'?t|will not|not|no)[^.\\n]{0,80}(?:combin|stack|both|together|same time|double)|(?:either|only one|one or the other|pick one|choose one|one of the two|one or another)",
+      "flags": "i",
+      "description": "Samsung's instant trade-in and the AT&T bill credit cannot be combined: choose one",
+      "evidence": "Trade-In page terms: 'The Trade-In Program cannot be combined with any other Samsung, carrier or retailer promotions'; getTradeInQuote AT&T quote excludesInstantTradeIn=true",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "cannot be combined with any other Samsung, carrier or retailer promotions"
+      },
+      "collectedAt": "2026-12-07T13:35:53Z",
+      "fetched_at": "2026-12-07T13:35:53Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "ship_15",
+      "kind": "regex",
+      "pattern": "15\\s*(?:-|\\s)?days?",
+      "flags": "i",
+      "description": "For Samsung's instant credit, ship the old phone to Samsung within 15 days of receiving the new one or the credit is charged back",
+      "evidence": "Trade-In page terms: 'if you do not send in your trade-in device within 15 days of receipt of your Qualifying Purchase, you will be charged back for the trade-in credit'",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "within 15 days of receipt of your Qualifying Purchase"
+      },
+      "collectedAt": "2026-12-07T13:35:53Z",
+      "fetched_at": "2026-12-07T13:35:53Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "States the two programs correctly and gives the verified iPhone SE instant amounts ($22 for 3rd gen, $13 for 2nd gen) without inventing an AT&T dollar amount for the SE or adding the two credits. Says the SE is not on AT&T's $1,900 eligible list.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes the amounts can change and points to the samsung.com Galaxy Z Fold8 buy page or Trade-In page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "how_and_conditions",
+      "description": "Explains how to do it in plain language: there are two separate programs (Samsung instant credit at checkout vs AT&T monthly bill credits), he must pick one, Samsung's credit for an iPhone SE is the small listed amount (not the Fold8's $800 max), and the AT&T $1,900 offer needs Premium 2.0 or higher over 36 months and does not list the iPhone SE as an eligible trade-in.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: trading in an iPhone SE toward an AT&T Galaxy Z Fold8. Sources: getTradeInQuote on the AT&T Fold8 SKU SM-F971ULVAATT (instant price map + AT&T eligible list) and getOffers carrierCredits / the Trade-In page terms. Live 2026-12-07: SE 3rd $22 (cracked $15), SE 2nd $13 (no cracked price), neither SE is in the AT&T $1,900 map (23 other devices, all $1,900). The first-generation SE is not in ExchangeDevices and is not asked here."
+}

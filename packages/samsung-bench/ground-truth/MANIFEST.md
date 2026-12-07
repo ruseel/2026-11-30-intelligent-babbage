@@ -8,6 +8,7 @@ Volatile prices, delivery dates, review counts and offers were re-collected on 2
 q20–q30 (question directions beyond specs/prices) were collected on 2026-12-05T02:13–02:16Z (11:13–11:16 KST).
 q31–q35 (trade-in questions) were collected on 2026-12-07T02:26–02:33Z (11:26–11:33 KST).
 q36–q42 (carrier-dependent trade-in questions) were collected on 2026-12-07T09:13–09:15Z (18:13–18:15 KST), the bound facts by `npm run refresh -- --write`.
+q43–q46 (iPhone SE trade-in toward an AT&T Galaxy Z Fold8) were collected on 2026-12-07T13:30–13:40Z (22:30–22:40 KST), the bound facts by `npm run refresh -- --write`.
 Note: q10's Black Friday facts (`bf_350`, `promo_end`) no longer appear on the trade-in page (it now shows a $300 Fold8 promo, 12/01/26 – 12/13/26) and are reported as EVIDENCE MISSING by `npm run refresh`.
 Nothing is invented: every verified fact in `tasks/*.json` has `source_url`, `fetched_at` (UTC), a verbatim `evidence`
 string and an `evidence_file` in `raw/`.
@@ -46,6 +47,8 @@ string and an `evidence_file` in `raw/`.
 | `lib_trade-in_info.json` | the same page as parsed by `getTradeInInfo` (promos, key terms, 37 FAQ entries) | pi-durable-samsung | 2026-12-07T02:26Z |
 | `page-text_tv-trade-in_terms-and-conditions.txt` | /us/tv-trade-in/terms-and-conditions/ (TV haul-away terms; q35) | Node fetch, tags stripped | 2026-12-07T02:27Z |
 | `lib_galaxy-{watch9,watch-ultra2,z-flip8,s26}_offers.json` | `getOffers` (trade-in maxCredit, tradeInBrands; cross-check for q32–q33) | pi-durable-samsung | 2026-12-07T02:26Z |
+| `lib_galaxy-z-fold8_<sku>_trade-in-quote_iphone-se.json` | `getTradeInQuote` for the AT&T Fold8 SKU and query "iPhone SE" / "iPhone SE (1st Generation)" (q43–q46) | pi-durable-samsung | 2026-12-07T13:32Z |
+| `lib_galaxy-z-fold8_<sku>_offers.json` | `getOffers` for the AT&T Fold8 SKU: `maxInstantTradeInCredit` and `carrierCredits` (q43–q45) | pi-durable-samsung | 2026-12-07T13:32Z |
 | `lib_galaxy-{s26-ultra,z-fold8-ultra}_<sku>_offers.json` | `getOffers` for one carrier SKU (AT&T, Verizon, T-Mobile): `maxInstantTradeInCredit` and `carrierCredits` (q36–q40) | pi-durable-samsung | 2026-12-07T09:14Z |
 | `next-data_galaxy-{s26-ultra,z-flip8}_buy.json` (refetched) | buy page product lists: colours and purchase options per Carrier (q41, q42) | fetch + `__NEXT_DATA__` | 2026-12-07T09:14Z |
 | `lib_policy_tv_trade_in.json` | TV trade-in terms as sections | `getPolicy('tv_trade_in')` | 2026-12-07T02:27Z |
