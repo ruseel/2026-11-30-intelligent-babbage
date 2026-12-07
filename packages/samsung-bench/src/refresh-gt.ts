@@ -74,6 +74,7 @@ export type OfferItemSnap = { type: string; title: string; public?: boolean; val
 export type OfferSnap = {
   asOf?: string;
   maxInstantTradeInCredit?: number;
+  carrierCredits?: CarrierCreditSnap[];
   notes?: string[];
   /** OfferSummary from getOffers puts the list here. OfferGuide nests it under details.offers. */
   offers?: OfferItemSnap[];
@@ -122,6 +123,53 @@ export function productValue(product: ProductSnap, sel: VariantSel, field: "curr
     case "badge": { const value = one((v) => v.badge ?? null, field); return { value, evidence: `${prefix}: badge=${JSON.stringify(value)}` }; }
     case "badgeEnds": { const value = one((v) => v.badgeEnds ?? null, field); return { value, evidence: `${prefix}: badge=${JSON.stringify(selV[0]?.badge ?? null)} badgeEnds=${JSON.stringify(value)}` }; }
   }
+}
+
+export type CarrierCreditSnap = {
+  offerId: string;
+  carrier?: string;
+  requiresTradeIn: boolean;
+  maxCredit: number;
+  months?: number;
+  plan?: string;
+  condition: string;
+  excludesInstantTradeIn: boolean;
+  validUntil: string;
+};
+export type CarrierCreditSel = { carrier: string; requiresTradeIn: boolean; plan?: string };
+
+/**
+ * One carrier bill credit of a SKU (getOffers().carrierCredits), picked by carrier, trade-in requirement and optional plan.
+ * `offered` never throws on a miss: it is the claim "this credit exists" (or, with expectOffered false, "it does not").
+ */
+export function carrierCreditValue(
+  credits: CarrierCreditSnap[],
+  sel: CarrierCreditSel,
+  field: "maxCredit" | "months" | "condition" | "excludesInstant" | "offered",
+  expectOffered = true,
+): { value: unknown; evidence: string } {
+  const hit = credits.filter((c) => c.carrier === sel.carrier && c.requiresTradeIn === sel.requiresTradeIn && (sel.plan === undefined || c.plan === sel.plan));
+  const what = `${sel.carrier} ${sel.requiresTradeIn ? "trade-in" : "no-trade-in"} bill credit${sel.plan ? ` (plan ${sel.plan})` : ""}`;
+  if (field === "offered") {
+    const value = (hit.length > 0) === expectOffered;
+    return { value, evidence: `getOffers carrierCredits: ${hit.length ? hit.map((c) => `${what} $${c.maxCredit}`).join("; ") : `no ${what} among ${credits.length} carrier credits (${credits.map((c) => `${c.carrier} ${c.requiresTradeIn ? "TI" : "noTI"}`).join(", ") || "none"})`}` };
+  }
+  if (hit.length !== 1) throw new Error(`${what}: ${hit.length} matching carrier credits${hit.length ? " (add plan)" : ""}`);
+  const c = hit[0]!;
+  const ev = `getOffers carrierCredits: ${what}: maxCredit=${c.maxCredit} months=${c.months ?? "?"} plan=${c.plan ?? "?"} excludesInstantTradeIn=${c.excludesInstantTradeIn} validUntil=${c.validUntil} "${c.condition}"`;
+  switch (field) {
+    case "maxCredit": return { value: c.maxCredit, evidence: ev };
+    case "months": if (c.months === undefined) throw new Error(`${what}: no month count`); return { value: c.months, evidence: ev };
+    case "condition": return { value: c.condition, evidence: ev };
+    case "excludesInstant": return { value: c.excludesInstantTradeIn, evidence: ev };
+  }
+}
+
+/** Colours sold only under `carrier` within one family: absent from every other carrier's SKUs. */
+export function carrierExclusiveColors(rows: { carrier?: string; color?: string }[], carrier: string): string[] {
+  const colors = (pick: (c: string | undefined) => boolean) => new Set(rows.filter((r) => pick(r.carrier) && r.color).map((r) => r.color!));
+  const elsewhere = colors((c) => c !== carrier);
+  return [...colors((c) => c === carrier)].filter((c) => !elsewhere.has(c));
 }
 
 export function offerValues(offers: OfferSnap): { maxInstantTradeInCredit: number | undefined; instantDiscount: number | undefined; cannotCombine: boolean; evidence: string } {

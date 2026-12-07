@@ -6,7 +6,7 @@
  * Every fact with a `refresh` binding is re-derived. Bindings:
  *  - next_data: buy page __NEXT_DATA__ (currentPrice, msrpPrice, savings, stock, deliveryDate, colors, ...)
  *  - page_text: the page text must still contain `contains`
- *  - library_product / library_offers / library_reviews: SamsungService.getProduct / getOffers / getReviews
+ *  - library_product / library_offers / library_carrier_credit / library_reviews: SamsungService.getProduct / getOffers (default SKU, or one SKU for carrier credits) / getReviews
  *  - computed subtract: left minus right (same-task number facts), after those facts are refreshed
  *  - computed min_is: live library prices; the claim holds when `expect` is uniquely cheapest
  *
@@ -22,7 +22,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { importSamsungLib, samsungHttpFetch } from "../src/adapters/pi-import.ts";
 import {
-  applyNumber, applyObservation, applySet, cheapestOf, isoNow, monthDayDisplay, monthDayPattern,
+  applyNumber, applyObservation, applySet, carrierCreditValue, carrierExclusiveColors, cheapestOf, isoNow, monthDayDisplay, monthDayPattern,
   offerValues, parseMonthDay, patternHolds, priceGap, productValue, reviewValues, stampCollected,
   type OfferSnap, type ProductSnap, type ReviewSnap,
 } from "../src/refresh-gt.ts";
@@ -100,6 +100,12 @@ async function deriveNextData(b: Extract<RefreshBinding, { kind: "next_data" }>)
     case "deliveryDate": value = mode(sel.map((s) => (s.deliveryDate ?? "").trim())); break;
     case "colors": value = [...new Set(sel.map((s) => s.attributes.Color))]; break;
     case "storages": value = [...new Set(sel.map((s) => s.attributes.Storage))]; break;
+    case "carriers": value = [...new Set(skus.filter((s) => s.familyMktName === b.family).map((s) => s.attributes?.Carrier ?? s.attributes?.Connectivity))]; break;
+    case "carrierExclusiveColors": {
+      if (!b.carrier) throw new Error("carrierExclusiveColors needs a carrier");
+      value = carrierExclusiveColors(skus.filter((s) => s.familyMktName === b.family).map((s) => ({ carrier: s.attributes?.Carrier ?? s.attributes?.Connectivity, color: s.attributes?.Color })), b.carrier);
+      break;
+    }
     case "starRating": value = Math.round(Number(mode(sel.map((s) => s.reviews?.starRating))) * 100) / 100; break;
     case "reviewCount": value = Number(mode(sel.map((s) => s.reviews?.reviewCount))); break;
   }
@@ -153,6 +159,22 @@ function getOffers(family: string): Promise<OfferSnap & { at: string; url: strin
     return { ...(r as OfferSnap), at, url: `https://www.samsung.com/us/smartphones/${family}/buy/` };
   })());
   return offerCache.get(family)!;
+}
+
+const skuOfferCache = new Map<string, Promise<OfferSnap & { at: string; url: string }>>();
+/** getOffers for one SKU (carrier SKUs carry the gated bill credits); the family call above only sees the default SKU. */
+function getOffersForSku(family: string, sku: string): Promise<OfferSnap & { at: string; url: string }> {
+  const key = `${family}|${sku}`;
+  if (!skuOfferCache.has(key)) skuOfferCache.set(key, (async () => {
+    const { svc } = await service();
+    const r = await paced(() => svc.getOffers({ family, category: "smartphones", sku }));
+    const rec = r as unknown as { asOf?: string };
+    const at = rec.asOf ? isoNow(new Date(rec.asOf)) : isoNow();
+    writeFileSync(join(RAW, `lib_${family}_${sku}_offers.json`), JSON.stringify({ snapshotAt: at, result: r }, null, 2));
+    if (!r || typeof r !== "object" || "error" in (r as object)) throw new Error(`getOffers(${family}, ${sku}): ${JSON.stringify(r).slice(0, 200)}`);
+    return { ...(r as OfferSnap), at, url: `https://www.samsung.com/us/smartphones/${family}/buy/` };
+  })());
+  return skuOfferCache.get(key)!;
 }
 
 function getReviews(family: string): Promise<ReviewSnap & { at: string; url: string }> {
@@ -216,6 +238,11 @@ async function deriveLibrary(b: RefreshBinding): Promise<{ value: unknown; at: s
     const value = b.field === "maxInstantTradeInCredit" ? v.maxInstantTradeInCredit : b.field === "instantDiscount" ? v.instantDiscount : v.cannotCombine;
     if (value === undefined) throw new Error(`getOffers(${b.family}): no ${b.field}`);
     return { value, at: o.at, url: o.url, evidence: v.evidence, evidence_file: `lib_${b.family}_offers.json` };
+  }
+  if (b.kind === "library_carrier_credit") {
+    const o = await getOffersForSku(b.family, b.sku);
+    const v = carrierCreditValue(o.carrierCredits ?? [], { carrier: b.carrier, requiresTradeIn: b.requiresTradeIn, plan: b.plan }, b.field, b.expectOffered);
+    return { value: v.value, at: o.at, url: o.url, evidence: v.evidence, evidence_file: `lib_${b.family}_${b.sku}_offers.json` };
   }
   if (b.kind === "library_reviews") {
     const r = await getReviews(b.family);

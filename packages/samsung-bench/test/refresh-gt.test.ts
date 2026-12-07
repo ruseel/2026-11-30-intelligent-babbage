@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  applyNumber, applyObservation, applySet, cheapestOf, monthDayDisplay, monthDayPattern,
+  applyNumber, applyObservation, applySet, carrierCreditValue, carrierExclusiveColors, cheapestOf, monthDayDisplay, monthDayPattern,
   offerValues, parseMonthDay, patternHolds, pickVariants, priceGap, productValue, reviewValues, stampCollected,
   type ProductSnap,
 } from "../src/refresh-gt.ts";
@@ -155,4 +155,31 @@ test("an ISO badgeEnds date holds against a pattern already rewritten to that ca
   assert.equal(r.status, "same");
   assert.equal(badge.verified, true);
   assert.equal(badge.note, undefined);
+});
+
+test("carrierCreditValue picks one carrier bill credit by carrier, trade-in need and plan, and 'offered' states the claim", () => {
+  const credits = [
+    { offerId: "att", carrier: "AT&T", requiresTradeIn: true, maxCredit: 1200, months: 36, plan: "UNLIMITEDPREMIUM", condition: "via 36 monthly bill credits with trade-in", excludesInstantTradeIn: true, validUntil: "2026-12-31T12:00:00.000Z" },
+    { offerId: "t1", carrier: "T-Mobile", requiresTradeIn: true, maxCredit: 1000, months: 24, plan: "GO5GPLUS", condition: "x", excludesInstantTradeIn: true, validUntil: "2026-12-31T12:00:00.000Z" },
+    { offerId: "t2", carrier: "T-Mobile", requiresTradeIn: true, maxCredit: 300, months: 24, plan: "ALL", condition: "y", excludesInstantTradeIn: true, validUntil: "2026-12-31T12:00:00.000Z" },
+  ];
+  assert.equal(carrierCreditValue(credits, { carrier: "AT&T", requiresTradeIn: true }, "maxCredit").value, 1200);
+  assert.equal(carrierCreditValue(credits, { carrier: "AT&T", requiresTradeIn: true }, "months").value, 36);
+  assert.equal(carrierCreditValue(credits, { carrier: "AT&T", requiresTradeIn: true }, "excludesInstant").value, true);
+  assert.equal(carrierCreditValue(credits, { carrier: "T-Mobile", requiresTradeIn: true, plan: "GO5GPLUS" }, "maxCredit").value, 1000);
+  assert.throws(() => carrierCreditValue(credits, { carrier: "T-Mobile", requiresTradeIn: true }, "maxCredit"), /2 matching.*add plan/);
+  assert.throws(() => carrierCreditValue(credits, { carrier: "Verizon", requiresTradeIn: false }, "maxCredit"), /0 matching/);
+  assert.equal(carrierCreditValue(credits, { carrier: "Verizon", requiresTradeIn: false }, "offered").value, false);
+  assert.equal(carrierCreditValue(credits, { carrier: "Verizon", requiresTradeIn: false }, "offered", false).value, true, "expectOffered:false holds when there is no such credit");
+  assert.equal(carrierCreditValue(credits, { carrier: "AT&T", requiresTradeIn: true }, "offered", false).value, false);
+  assert.match(carrierCreditValue(credits, { carrier: "AT&T", requiresTradeIn: true }, "condition").evidence, /maxCredit=1200 months=36 plan=UNLIMITEDPREMIUM/);
+});
+
+test("carrierExclusiveColors lists colours sold under one carrier and no other", () => {
+  const rows = [
+    { carrier: "Unlocked", color: "Black" }, { carrier: "Unlocked", color: "Pink Gold" }, { carrier: "Unlocked", color: "Silver Shadow" },
+    { carrier: "Verizon", color: "Black" }, { carrier: "AT&T", color: "Black" }, { carrier: "T-Mobile", color: "Black" },
+  ];
+  assert.deepEqual(carrierExclusiveColors(rows, "Unlocked"), ["Pink Gold", "Silver Shadow"]);
+  assert.deepEqual(carrierExclusiveColors(rows, "Verizon"), []);
 });
