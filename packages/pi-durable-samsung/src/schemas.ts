@@ -231,6 +231,36 @@ export const footnoteSheetSchema = obj({
   fetchedAt: str(),
 });
 
+export const tradeInDeviceQuoteSchema = obj({
+  brand: str(),
+  name: str(),
+  listedInInstant: bool({ description: "true if this device is in Samsung's public instant trade-in price map for the SKU" }),
+  instantCredit: opt(num({ description: "Samsung instant credit USD for a non-cracked device; absent if not listed" })),
+  instantCrackedCredit: opt(num({ description: "Samsung instant credit USD for a cracked device; absent if no cracked price is listed (not the same as $0)" })),
+  carrierQuotes: arr(obj({
+    carrier: opt(str()),
+    requiresTradeIn: bool(),
+    plan: opt(str()),
+    months: opt(num()),
+    offerMaxCredit: num({ description: "The offer's own maximum, not this device's credit" }),
+    listed: bool({ description: "true if this device is in the carrier offer's eligible-device price map" }),
+    credit: opt(num({ description: "This device's credit under the carrier offer; absent if not listed. Do not assume the offer max" })),
+    condition: opt(str()),
+    terms: opt(str({ description: "Offer disclaimer, HTML stripped" })),
+    excludesInstantTradeIn: bool(),
+    validUntil: str(),
+  })),
+});
+
+export const tradeInQuoteSchema = obj({
+  sku: str(),
+  asOf: str({ description: "ISO time of this read" }),
+  query: str(),
+  matches: arr(tradeInDeviceQuoteSchema, { description: "Named devices in ExchangeDevices that match query (phrase first, then whole-word tokens). Empty if the catalog does not list that device" }),
+  maxInstantTradeInCredit: opt(num({ description: "Samsung's public instant max for the SKU (best device), not the matched device's credit" })),
+  tradeInBrands: arr(str()),
+});
+
 export const tradeInInfoSchema = obj({
   url: str(),
   fetchedAt: str(),

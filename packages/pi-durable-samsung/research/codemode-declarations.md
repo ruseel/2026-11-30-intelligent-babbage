@@ -418,6 +418,62 @@ declare const tools: { samsung_get_trade_in(args: {}): Promise<{
   url: string;
 } | { error: { code: string; didYouMean?: Array<string>; message: string; }; }>; };
 ```
+Look up a named old device (e.g. 'iPhone SE') in this SKU's Samsung instant trade-in price map and in each gated carrier TradeIn offer's eligible-device list. instantCredit is that device's credit, not the SKU maximum. listed:false on a carrier quote means the device is not in that offer's list: do not assume it gets the offer maximum. An empty matches list means the catalog does not name that device (including a generation that is not listed).
+
+codemode tool declaration:
+```ts
+declare const tools: { samsung_get_trade_in_quote(args: {
+  // URL category, default smartphones. Audio uses a two-level path such as audio-devices/soundbar.
+  // @pattern ^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*$
+  category?: string;
+  // Family slug from samsung_search hits[].family or product.relatedFamilies; never guessed
+  // @pattern ^[a-z0-9][a-z0-9-]*$
+  family: string;
+  // Default true; false drops gated carrier quotes
+  includeGated?: boolean;
+  // Old device name, e.g. 'iPhone SE' or 'iPhone SE (3rd Generation)'
+  // @minLength 1 @maxLength 120
+  query: string;
+  // Model code from product.variants[].sku. Default: the family's default SKU
+  sku?: string;
+}): Promise<{
+  // ISO time of this read
+  asOf: string;
+  // Named devices in ExchangeDevices that match query (phrase first, then whole-word tokens). Empty if the catalog does not list that device
+  matches: Array<{
+    brand: string;
+    carrierQuotes: Array<{
+      carrier?: string;
+      condition?: string;
+      // This device's credit under the carrier offer; absent if not listed. Do not assume the offer max
+      credit?: number;
+      excludesInstantTradeIn: boolean;
+      // true if this device is in the carrier offer's eligible-device price map
+      listed: boolean;
+      months?: number;
+      // The offer's own maximum, not this device's credit
+      offerMaxCredit: number;
+      plan?: string;
+      requiresTradeIn: boolean;
+      // Offer disclaimer, HTML stripped
+      terms?: string;
+      validUntil: string;
+    }>;
+    // Samsung instant credit USD for a cracked device; absent if no cracked price is listed (not the same as $0)
+    instantCrackedCredit?: number;
+    // Samsung instant credit USD for a non-cracked device; absent if not listed
+    instantCredit?: number;
+    // true if this device is in Samsung's public instant trade-in price map for the SKU
+    listedInInstant: boolean;
+    name: string;
+  }>;
+  // Samsung's public instant max for the SKU (best device), not the matched device's credit
+  maxInstantTradeInCredit?: number;
+  query: string;
+  sku: string;
+  tradeInBrands: Array<string>;
+} | { error: { code: string; didYouMean?: Array<string>; message: string; }; }>; };
+```
 Samsung.com purchase policies as sections. topic 'returns': return window, time to ship back, restocking fee by product category (phones, appliances, TVs), damage/defect reporting deadline. topic 'care_plus': Samsung Care+ / Care+ with Theft and Loss (cracked-screen repair fee, theft/loss deductible and claim limit, eligible devices, when you can buy it). topic 'tv_trade_in': TV trade-in haul-away and recycling terms (old TV picked up at delivery, factory reset, one TV per purchase, no return of the old TV). `query` filters sections by keywords.
 
 codemode tool declaration:

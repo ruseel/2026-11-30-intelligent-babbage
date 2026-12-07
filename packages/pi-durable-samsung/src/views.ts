@@ -24,6 +24,8 @@ import {
   skuDeliveryOptionSchema,
   skuInfoSchema,
   specSheetSchema,
+  tradeInDeviceQuoteSchema,
+  tradeInQuoteSchema,
   tradeInInfoSchema,
   variantSchema,
   waterResistanceSchema,
@@ -75,6 +77,10 @@ export type DeviceFacts = Static<typeof deviceFactsSchema>;
 export type FootnoteSheet = Static<typeof footnoteSheetSchema>;
 
 export type TradeInInfo = Static<typeof tradeInInfoSchema>;
+
+/** Per-device trade-in quote (`getTradeInQuote`): instant and carrier price-map lookup for a named old device. */
+export type TradeInQuote = Static<typeof tradeInQuoteSchema>;
+export type TradeInDeviceQuote = Static<typeof tradeInDeviceQuoteSchema>;
 
 /** `samsung_get_galaxy_card` output: Samsung Galaxy Card (Barclays Visa) rewards, bonus, fees/APR, redemption and FAQ. */
 export type GalaxyCard = Static<typeof galaxyCardSchema>;

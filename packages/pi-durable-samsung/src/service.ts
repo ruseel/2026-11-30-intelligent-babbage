@@ -12,10 +12,11 @@ import { Catalog } from "./catalog.ts";
 import { BuySpaCatalog } from "./buyspa.ts";
 import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parsePolicySections, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, carrierCredits, maxInstantTradeIn, skuNames, tradeInMax } from "./offers.ts";
+import { tradeInQuote } from "./trade-in-quote.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
 import { SamsungLookupError, toToolError } from "./errors.ts";
-import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, PolicyPage, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, Variant } from "./views.ts";
+import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, PolicyPage, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, TradeInQuote, Variant } from "./views.ts";
 
 const GALAXY_CARD_BENEFITS_ANSWER = "ANS10013111";
 const GALAXY_CARD_APPLY_ANSWER = "ANS10013094";
@@ -452,6 +453,21 @@ export class SamsungService {
     const load = async () => mapFetched(await this.api.getTradeInPage(signal), (html, at) => parseTradeInPage(html, endpoints.tradeInPage(), new Date(at).toISOString()));
     return (await this.#doc("trade-in", load)).value;
   }
+
+  /**
+   * Look up a named old device (e.g. "iPhone SE") in this SKU's instant and carrier TradeIn price maps.
+   * `matches` is empty when ExchangeDevices does not list that name. A carrier quote with listed:false
+   * means the device is not in that offer's eligible list: do not assume it gets the offer maximum.
+   */
+  async getTradeInQuote(ref: ProductRef, opts: OfferOptions & { query: string }): Promise<TradeInQuote> {
+    const data = await this.#offerData(ref, opts);
+    const { p, res, kept } = data;
+    const active = new Set(opts.campaigns ?? []);
+    const gates = new Map(kept.map((o) => [o.offer_id, offerGate(o, active)]));
+    const shown = kept.filter((o) => opts.includeGated !== false || !gates.get(o.offer_id));
+    return tradeInQuote({ sku: p.modelCode, query: opts.query, asOf: data.fetchedAt, offers: shown, gates, brands: res.ExchangeDevices });
+  }
+
 
   /** Samsung Galaxy Card (samsung.com/us/samsung-card/ + two support answers). Not live data: cached like the trade-in page. */
   async getGalaxyCard(signal?: AbortSignal): Promise<GalaxyCard> {

@@ -24,6 +24,7 @@ import {
   skuInfoSchema,
   specSheetSchema,
   toolErrorSchema,
+  tradeInQuoteSchema,
   tradeInInfoSchema,
 } from "./schemas.ts";
 
@@ -39,7 +40,7 @@ export const SAMSUNG_NAMESPACE = {
     "Starting from a SKU or groupId (B2C): samsung_lookup_sku({ sku }) resolves family/groupFamilies/sharedBuyPage, URL, groupId and sibling SKUs from cached BuySpaIds; samsung_get_group_skus({ groupId }) lists every family and SKU in a group; samsung_get_delivery_options({ sku | groupId | family }) reads live delivery date, in-store pickup (BOPIS), white-glove/installation services and stock directly from ecom-data.",
     "The spec table (samsung_get_specs) has NO water-resistance row and no S Pen row. For those use samsung_get_device_facts (IP rating, S Pen, storage/RAM options),",
     "samsung_get_product.waterResistance (legal footnote: depth, minutes, 'not for beach or pool'), and samsung_get_faq({ family, query: 's pen' }) (product Q&A from the landing page).",
-    "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxInstantTradeInCredit is Samsung's instant credit for that SKU (all carriers, applied at checkout); carrierCredits are separate gated monthly bill credits (carrier, plan, months, needs a trade-in or not) that the instant credit cannot be combined with.",
+    "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxInstantTradeInCredit is Samsung's instant credit for that SKU (all carriers, applied at checkout); carrierCredits are separate gated monthly bill credits (carrier, plan, months, needs a trade-in or not) that the instant credit cannot be combined with. samsung_get_trade_in_quote({ family, query }) looks up one named old device in that SKU's instant and carrier price maps: instantCredit is that device's credit, not the SKU max; a carrier quote with listed:false is not eligible for that offer's maximum.",
     "Audio (soundbars, Music Frame, Wi-Fi speakers): category is the two-level path audio-devices/soundbar (or audio-devices/music-frame, …). samsung_search finds series pages (s-series-soundbars) and model slugs; there is no /buy/ URL. samsung_get_faq returns the series FAQ and listedProducts (model name + url) — use that to see which models include a subwoofer versus all-in-one.",
     "samsung_get_galaxy_card: Samsung Galaxy Card (Barclays Visa credit card): cash-reward rates (5% Samsung / 3% Samsung Wallet / 2% streaming / 1% other), sign-up bonus, $0 annual fee, APR and fees, how rewards are redeemed, VIP Advantage perk, application FAQ.",
     "TVs, refrigerators, washers have a product page per SKU and no /buy/ page: samsung_lookup_sku({ sku }) then samsung_get_specs({ family, category, sku }) (dimensions, VESA, weight, energy kWh/yr, ENERGY STAR, warranty, accessibility rows).",
@@ -191,6 +192,25 @@ export function createSamsungTools(service: SamsungService) {
       structuredOutputSchema: withError(tradeInInfoSchema),
       replay: "safe",
       execute: async (_a, _api, ctx) => run(service, "samsung_get_trade_in", ctx, () => service.getTradeInInfo(ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_trade_in_quote",
+      description: "Look up a named old device (e.g. 'iPhone SE') in this SKU's Samsung instant trade-in price map and in each gated carrier TradeIn offer's eligible-device list. instantCredit is that device's credit, not the SKU maximum. listed:false on a carrier quote means the device is not in that offer's list: do not assume it gets the offer maximum. An empty matches list means the catalog does not name that device (including a generation that is not listed).",
+      parameters: obj({
+        ...ref,
+        query: str({ minLength: 1, maxLength: 120, description: "Old device name, e.g. 'iPhone SE' or 'iPhone SE (3rd Generation)'" }),
+        includeGated: opt(bool({ description: "Default true; false drops gated carrier quotes" })),
+      }),
+      structuredOutputSchema: withError(tradeInQuoteSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        run(service, "samsung_get_trade_in_quote", ctx, () =>
+          service.getTradeInQuote(toRef(a), {
+            query: a.query,
+            ...(a.includeGated === false ? { includeGated: false } : {}),
+            ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}),
+          }),
+        ),
     }),
     defineTool({
       name: "samsung_get_policy",
