@@ -39,7 +39,7 @@
       ],
       "window": 80,
       "description": "Galaxy Watch9: up to $250 instant trade-in credit",
-      "evidence": "Trade-In page promo carousel: Galaxy Watch9 'Your health, your way. Get up to $250 instant trade-in credit.' (getTradeInInfo promos: maxInstantCredit=250); getOffers(galaxy-watch9) maxTradeInCredit=250",
+      "evidence": "Trade-In page promo carousel: Galaxy Watch9 'Your health, your way. Get up to $250 instant trade-in credit.' (getTradeInInfo promos: maxInstantCredit=250); getOffers(galaxy-watch9) maxInstantTradeInCredit=250",
       "source_url": "https://www.samsung.com/us/trade-in/",
       "evidence_file": "page-text_trade-in.txt",
       "refresh": {
@@ -155,5 +155,5 @@
   ],
   "verified": true,
   "require_source_url": true,
-  "notes": "Direction: trade-in value conditions + trading multiple devices (watch and tablet as trade-in types). The $250 figure is the Trade-In page's Watch9 headline; refresh binding is page_text because library_offers refresh covers phones only (getOffers(galaxy-watch9) also reports maxTradeInCredit 250, 'Watch9 Enhanced Trade-in', cannotCombineWith ME eCert on child; not asked)."
+  "notes": "Direction: trade-in value conditions + trading multiple devices (watch and tablet as trade-in types). The $250 figure is the Trade-In page's Watch9 headline; refresh binding is page_text because library_offers refresh covers phones only (getOffers(galaxy-watch9) also reports maxInstantTradeInCredit 250, 'Watch9 Enhanced Trade-in', cannotCombineWith ME eCert on child; not asked)."
 }

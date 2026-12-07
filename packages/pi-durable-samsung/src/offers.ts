@@ -13,7 +13,7 @@
  */
 import type { AddOnDataResponse, Offer } from "./api/types.ts";
 import { stripHtml } from "./text.ts";
-import type { OfferGate, OfferGroup, OfferGuide, OfferItem } from "./views.ts";
+import type { CarrierCredit, OfferGate, OfferGroup, OfferGuide, OfferItem } from "./views.ts";
 
 const cents = (n: number) => Math.round(n * 100) / 100;
 export const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
@@ -90,6 +90,75 @@ function gateText(g: OfferGate): string {
   return parts.join(" and ");
 }
 
+/** Highest credit of a TradeIn offer's device price map, non-cracked devices only. */
+export function tradeInMax(o: Offer): number | undefined {
+  const vals = Object.entries(o.price ?? {})
+    .filter(([k, v]) => !k.endsWith("-CRACKED") && typeof v === "number")
+    .map(([, v]) => v);
+  return vals.length ? Math.max(...vals) : undefined;
+}
+
+/** Samsung's own instant trade-in credit: the best public (ungated) TradeIn offer. Gated carrier bill credits never count. */
+export function maxInstantTradeIn(offers: Offer[], gates: Map<string, OfferGate | undefined>): number | undefined {
+  const vals = offers.filter((o) => o.type === "TradeIn" && !gates.get(o.offer_id)).map((o) => tradeInMax(o) ?? 0);
+  const max = Math.max(0, ...vals);
+  return max > 0 ? max : undefined;
+}
+
+const CARRIER_BY_ID: [RegExp, string][] = [[/TMO_/i, "T-Mobile"], [/VZW/i, "Verizon"], [/ATT/i, "AT&T"]];
+
+function carrierOf(o: Offer): string | undefined {
+  const named = o.applicableCarrier?.find((c) => typeof c === "string" && c);
+  if (named) return named;
+  const ids = [...(o.trigger_tags ?? []), ...(o.carfin_trigger?.plan_ids ?? [])].join(" ");
+  return CARRIER_BY_ID.find(([re]) => re.test(ids))?.[1];
+}
+
+function monthsOf(o: Offer): number | undefined {
+  const fromPlan = /(\d+)\s*_?mo/i.exec((o.carfin_trigger?.plan_ids ?? []).join(" "))?.[1];
+  const fromText = /(\d+)\s*(?:monthly|mo\b|month)/i.exec(stripHtml(o.description ?? ""))?.[1];
+  const n = Number(fromPlan ?? fromText);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
+/**
+ * Carrier bill credits for one SKU: gated TradeIn offers (credit for an old device sent to the carrier) and gated Discounts
+ * (credit with no trade-in). Both are paid as monthly bill credits on a carrier plan, so they are kept apart from the instant
+ * credit. Offers without a dollar amount for this SKU are left out.
+ */
+export function carrierCredits(offers: Offer[], gates: Map<string, OfferGate | undefined>, sku: string): CarrierCredit[] {
+  const instantIds = new Set(offers.filter((o) => o.type === "TradeIn" && !gates.get(o.offer_id)).map((o) => o.offer_id));
+  const lists = (o: Offer, ids: Set<string>) => (o.offer_id_restriction ?? []).some((id) => ids.has(id));
+  const out: CarrierCredit[] = [];
+  for (const o of offers) {
+    if (!gates.get(o.offer_id)?.carrierPlan || (o.type !== "TradeIn" && o.type !== "Discount")) continue;
+    const maxCredit =
+      o.type === "TradeIn"
+        ? (tradeInMax(o) ?? o.max_offer_price)
+        : (o.discount_description ?? []).find((d) => d.value !== undefined && (!d.skus || d.skus.includes(sku)))?.value;
+    if (maxCredit === undefined) continue;
+    const carrier = carrierOf(o);
+    const months = monthsOf(o);
+    const excludesInstant = lists(o, instantIds) || offers.some((x) => instantIds.has(x.offer_id) && lists(x, new Set([o.offer_id])));
+    out.push({
+      offerId: o.offer_id,
+      title: stripHtml(o.title),
+      ...(carrier ? { carrier } : {}),
+      requiresTradeIn: o.type === "TradeIn",
+      maxCredit,
+      ...(months ? { months } : {}),
+      ...(o.plan ? { plan: o.plan } : {}),
+      condition: stripHtml(o.description ?? "").slice(0, 300),
+      excludesInstantTradeIn: excludesInstant,
+      validUntil: o.end_date,
+    });
+  }
+  return out.sort((a, b) => (a.carrier ?? "~").localeCompare(b.carrier ?? "~") || b.maxCredit - a.maxCredit);
+}
+
+const carrierCreditLine = (c: CarrierCredit) =>
+  `${c.carrier ?? "carrier"} up to ${usd(c.maxCredit)}${c.months ? ` over ${c.months} monthly bill credits` : " as bill credits"}, ${c.requiresTradeIn ? "needs a trade-in" : "no trade-in needed"}${c.plan && c.plan !== "ALL" ? `, plan ${c.plan}` : ""}`;
+
 export type GuideInput = {
   sku: string;
   offers: Offer[]; // already filtered to the SKU's active offers (service.getOffers rules)
@@ -100,7 +169,8 @@ export type GuideInput = {
   prices: Map<string, number>;
   now: number;
   asOf: string;
-  maxTradeInCredit?: number;
+  maxInstantTradeInCredit?: number;
+  carrierCredits: CarrierCredit[];
   tradeInBrands: string[];
   excludedCount: number;
   /** Gated offers omitted because includeGated was false. */
@@ -254,11 +324,11 @@ export function buildOfferGuide(i: GuideInput): OfferGuide {
 
   // 2. trade-in credit
   const ti = pub.find((o) => o.type === "TradeIn");
-  if (ti && i.maxTradeInCredit !== undefined) {
+  if (ti && i.maxInstantTradeInCredit !== undefined) {
     const exclusive = exclusiveWith(ti, i, publicIds);
     const item: OfferItem = {
-      headline: `Up to ${usd(i.maxTradeInCredit)} instant trade-in credit for the best eligible, non-cracked device; the actual credit depends on the device`,
-      saves: i.maxTradeInCredit,
+      headline: `Up to ${usd(i.maxInstantTradeInCredit)} instant trade-in credit for the best eligible, non-cracked device; the actual credit depends on the device`,
+      saves: i.maxInstantTradeInCredit,
       saveKind: "up_to",
       ...endFields(ti.end_date, i.now),
       ...(exclusive ? { exclusiveWith: exclusive } : {}),
@@ -326,7 +396,7 @@ export function buildOfferGuide(i: GuideInput): OfferGuide {
   const bits: string[] = [];
   for (const x of groups.find((g) => g.kind === "instant_discount")?.items ?? []) bits.push(x.headline);
   const t = groups.find((g) => g.kind === "trade_in")?.items[0];
-  if (t) bits.push(`up to ${usd(t.saves!)} trade-in credit`);
+  if (t) bits.push(`up to ${usd(t.saves!)} instant trade-in credit`);
   const a = groups.find((g) => g.kind === "addon_deals");
   if (a) {
     const priced = bestAddons.slice(0, 3);
@@ -334,7 +404,11 @@ export function buildOfferGuide(i: GuideInput): OfferGuide {
   }
   const p = groups.find((g) => g.kind === "app_perks");
   if (p) bits.push(`${p.items.length} app perks`);
-  const summary = `Public offers for ${i.sku}: ${bits.join("; ")}.${pairNotes ? ` ${notes.slice(0, pairNotes).join(" ")}` : ""}${gated.length ? ` ${gated.length} more exist only with a special code or plan (not public prices; do not add them to the above).` : ""}`;
+  const cc = i.carrierCredits;
+  const carrierSentence = cc.length
+    ? ` Carrier bill credits (monthly credits on a carrier plan, not instant${cc.some((c) => c.excludesInstantTradeIn) ? "; listed as not combinable with the instant trade-in credit" : ""}): ${cc.slice(0, 6).map(carrierCreditLine).join("; ")}${cc.length > 6 ? `; ${cc.length - 6} more` : ""}.`
+    : "";
+  const summary = `Public offers for ${i.sku}: ${bits.join("; ")}.${pairNotes ? ` ${notes.slice(0, pairNotes).join(" ")}` : ""}${gated.length ? ` ${gated.length} more exist only with a special code or plan (not public prices; do not add them to the above).` : ""}${carrierSentence}`;
 
   const excluded = i.excludedCount;
   const hidden = i.gatedHidden ?? 0;
@@ -346,7 +420,8 @@ export function buildOfferGuide(i: GuideInput): OfferGuide {
     summary,
     groups,
     ...(notes.length ? { notes } : {}),
-    ...(i.maxTradeInCredit !== undefined ? { maxTradeInCredit: i.maxTradeInCredit } : {}),
+    ...(i.maxInstantTradeInCredit !== undefined ? { maxInstantTradeInCredit: i.maxInstantTradeInCredit } : {}),
+    carrierCredits: i.carrierCredits,
     tradeInBrands: i.tradeInBrands,
     excludedCount: excluded,
     dropped,

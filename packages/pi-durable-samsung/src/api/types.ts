@@ -264,9 +264,15 @@ export interface Offer {
     bundleSkusPrices?: { modelCode: string; currentPrice: number; msrpPrice: number }[];
   }[];
   discount_description?: { type: string; value: number; skus?: string[] }[];
-  /** Carrier deals carry trigger_tags / carfin_trigger / applicableCarrier. */
-  applicableCarrier?: unknown;
+  /** Carrier deals carry trigger_tags / carfin_trigger / applicableCarrier ("AT&T", "T-Mobile"; absent on Verizon and on the bill-credit Discounts). */
+  applicableCarrier?: string[];
   trigger_tags?: string[];
+  /** Carrier plan code the credit needs ("GO5GPLUS", "UNLIMITEDPREMIUM", "SIMPLICITY", "ALL"). */
+  plan?: string;
+  /** Carrier financing plan ids; the term is in the id ("TMO_EIP_24_mo_phone", "…_36MO"). */
+  carfin_trigger?: { plan_ids?: string[] };
+  /** TradeIn offers: Samsung's own top credit across devices. */
+  max_offer_price?: number;
   /** Audience tiers; only enforced by the page for tiers listed in `staticData.features.rewardTiers`. */
   customer_tiers?: string[];
   /** Campaign ids, comma-separated string or array (`?offerCID=` / bs_offerCID cookie). Empty = public; "publicPreorder" = public. */

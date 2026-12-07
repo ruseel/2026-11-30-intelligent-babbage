@@ -44,7 +44,7 @@ export type RefreshBinding =
   | { kind: "next_data"; page: string; family: string; carrier?: string; storage?: string; field: "currentPrice" | "msrpPrice" | "savings" | "stock" | "deliveryDate" | "colors" | "storages" | "starRating" | "reviewCount" }
   | { kind: "page_text"; url: string; contains: string }
   | { kind: "library_product"; family: string; storage?: string; carrier?: string; color?: string; field: "currentPrice" | "msrpPrice" | "savings" | "monthlyPrice" | "inStock" | "delivery" | "badge" | "badgeEnds" }
-  | { kind: "library_offers"; family: string; field: "maxTradeInCredit" | "instantDiscount" | "cannotCombine" }
+  | { kind: "library_offers"; family: string; field: "maxInstantTradeInCredit" | "instantDiscount" | "cannotCombine" }
   | { kind: "library_reviews"; family: string; field: "average" | "count" | "recommendPercent" }
   | { kind: "computed"; op: "subtract"; left: string; right: string }
   | { kind: "computed"; op: "min_is"; expect: string; candidates: { family: string; name: string; storage?: string; carrier?: string }[] };

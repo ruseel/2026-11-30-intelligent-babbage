@@ -97,7 +97,7 @@
       "critical": true,
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
       "fetched_at": "2026-12-03T03:09:43Z",
-      "evidence": "getOffers: maxTradeInCredit=205; \"Galaxy A-Series Everyday TI\" maxCredit=205; ",
+      "evidence": "getOffers: maxInstantTradeInCredit=205; \"Galaxy A-Series Everyday TI\" maxCredit=205; ",
       "evidence_file": "lib_galaxy-a37-5g_offers.json",
       "unit": "USD",
       "near": [
@@ -111,7 +111,7 @@
       "refresh": {
         "kind": "library_offers",
         "family": "galaxy-a37-5g",
-        "field": "maxTradeInCredit"
+        "field": "maxInstantTradeInCredit"
       },
       "collectedAt": "2026-12-03T03:09:43Z"
     }

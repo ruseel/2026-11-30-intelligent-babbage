@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { SamsungService } from "../src/service.ts";
 import { offerGuideSchema } from "../src/schemas.ts";
 import { fakeFetch } from "./fake-samsung.ts";
-import { etDate, endsInDays, isCodeTitle, usd } from "../src/offers.ts";
+import { carrierCredits, etDate, endsInDays, isCodeTitle, maxInstantTradeIn, usd } from "../src/offers.ts";
 
 const now = () => new Date("2026-11-25T22:50:00Z"); // 2026-11-26 07:50 KST
 const svc = (fetch: typeof globalThis.fetch = fakeFetch) => new SamsungService({ fetch, now });
@@ -18,9 +18,10 @@ test("S26 live sample: groups are ranked and the summary is quotable", async () 
   assert.deepEqual(g.groups.map((x) => x.kind), ["instant_discount", "trade_in", "addon_deals", "app_perks", "conditional"]);
   assert.match(g.summary, /\$150 instant discount when you do NOT trade in a device \(ends 2026-11-26\)/);
   assert.ok(!g.summary.includes("2026-11-27"), "summary must use the US Eastern date, not the UTC date");
-  assert.match(g.summary, /up to \$570 trade-in credit/);
+  assert.match(g.summary, /up to \$570 instant trade-in credit/);
   assert.match(g.summary, /cannot be combined/);
-  assert.equal(g.maxTradeInCredit, 570);
+  assert.equal(g.maxInstantTradeInCredit, 570);
+  assert.deepEqual(g.carrierCredits, []);
   assert.equal(g.asOf, "2026-11-25T22:50:00.000Z");
   assert.deepEqual(g.dropped, { total: 0 });
   // the old raw list is gone from the default view, kept as `details` on request
@@ -159,11 +160,27 @@ test("every offer of the live S26 sample (test/fixtures/offers-s26-sample.json) 
   assert.equal(group(g, "addon_deals").items.length, count((o) => o.type === "Combo" && o.category !== "Freebies"));
   assert.equal(group(g, "app_perks").items.length, count((o) => o.category === "Freebies"));
   assert.equal(group(g, "conditional").items.length, count((o) => !o.public));
-  assert.equal(g.maxTradeInCredit, sample.maxTradeInCredit);
+  assert.equal(g.maxInstantTradeInCredit, sample.maxInstantTradeInCredit);
   assert.deepEqual(g.tradeInBrands, sample.tradeInBrands);
 });
 
 test("the add-on group says a bundle price covers the whole bundle, so its parts are not summed", async () => {
   const g = await svc().getOfferGuide(S26);
   assert.match(group(g, "addon_deals").headline, /bundle price is for the whole bundle \(do not add up its parts\)/);
+});
+
+test("carrierCredits: Verizon no-trade Simplicity credit and T-Mobile plan tiers (live S26 Ultra offers), apart from the instant credit", () => {
+  const fx = JSON.parse(readFileSync(new URL("./fixtures/offers-carrier-s26-ultra.json", import.meta.url), "utf8"));
+  const gates = new Map<string, any>(fx.offers.map((o: any) => [o.offer_id, o.trigger_tags?.length ? { carrierPlan: o.trigger_tags } : undefined]));
+  const slim = (c: any) => [c.carrier, c.requiresTradeIn, c.maxCredit, c.months, c.plan];
+  const forSku = (sku: string) => fx.offers.filter((o: any) => fx.skuOfferIdMapping[sku].includes(o.offer_id));
+  assert.deepEqual(carrierCredits(forSku("SM-S948ULBAVZW"), gates, "SM-S948ULBAVZW").map(slim), [["Verizon", false, 296, 36, "SIMPLICITY"]]);
+  assert.deepEqual(carrierCredits(forSku("SM-S948ULBAXAU"), gates, "SM-S948ULBAXAU").filter((c) => c.requiresTradeIn).map(slim), [
+    ["T-Mobile", true, 1200, 24, "GO5GNEXTEXPBEYOND"],
+    ["T-Mobile", true, 1000, 24, "GO5GPLUS"],
+    ["T-Mobile", true, 300, 24, "ALL"],
+  ]);
+  assert.ok(carrierCredits(forSku("SM-S948ULBAXAU"), gates, "SM-S948ULBAXAU").every((c) => c.carrier === "T-Mobile" && c.months === 24 && c.excludesInstantTradeIn));
+  assert.equal(maxInstantTradeIn(fx.offers, gates), 720, "the instant max ignores every gated carrier offer");
+  assert.equal(maxInstantTradeIn(fx.offers.filter((o: any) => gates.get(o.offer_id)), gates), undefined);
 });

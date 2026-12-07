@@ -137,7 +137,7 @@ export async function createPiRetrievalAdapter(): Promise<Adapter> {
           }
           if (WANTS_OFFERS.test(req.question)) {
             const offers: any = await safe(trace, `getOffers(${hit.family})`, () => svc.getOffers(ref, { signal }));
-            if (offers?.maxTradeInCredit !== undefined) L.push(`Highest instant trade-in credit for this model: $${offers.maxTradeInCredit}`);
+            if (offers?.maxInstantTradeInCredit !== undefined) L.push(`Highest instant trade-in credit for this model: $${offers.maxInstantTradeInCredit}`);
             const fmt = (d: string) => { const t = new Date(d); return `${t.getUTCMonth() + 1}/${t.getUTCDate()}`; };
             // Trade-in credits and instant discounts first: they answer price questions; accessory combos come after.
             const rank = (o: any) => (o.type === "TradeIn" ? 0 : o.type === "Discount" ? 1 : 2);

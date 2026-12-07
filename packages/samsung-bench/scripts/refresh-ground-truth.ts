@@ -213,7 +213,7 @@ async function deriveLibrary(b: RefreshBinding): Promise<{ value: unknown; at: s
   if (b.kind === "library_offers") {
     const o = await getOffers(b.family);
     const v = offerValues(o);
-    const value = b.field === "maxTradeInCredit" ? v.maxTradeInCredit : b.field === "instantDiscount" ? v.instantDiscount : v.cannotCombine;
+    const value = b.field === "maxInstantTradeInCredit" ? v.maxInstantTradeInCredit : b.field === "instantDiscount" ? v.instantDiscount : v.cannotCombine;
     if (value === undefined) throw new Error(`getOffers(${b.family}): no ${b.field}`);
     return { value, at: o.at, url: o.url, evidence: v.evidence, evidence_file: `lib_${b.family}_offers.json` };
   }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { SamsungService } from "../src/service.ts";
 import { endpoints } from "../src/api/endpoints.ts";
@@ -212,7 +213,8 @@ test("Compare JSON: S26 Ultra has S Pen, the S26+ record (id '-galaxy-s26+') is 
 test("offers: public vs gated, max trade-in credit, cannot-combine, and the page's start/expiry/web/site rules", async () => {
   const sku = "SM-F976UDGEXAA";
   const o = await svc().getOffers({ family: "galaxy-z-fold8-ultra", sku });
-  assert.equal(o.maxTradeInCredit, 800);
+  assert.equal(o.maxInstantTradeInCredit, 800);
+  assert.deepEqual(o.carrierCredits, [], "an unlocked SKU has no carrier bill credits");
   const ti = o.offers.find((x) => x.type === "TradeIn")!;
   assert.deepEqual([ti.public, ti.maxCredit], [true, 800]);
   const pub = o.offers.find((x) => x.type === "Discount" && x.value === 350)!;
@@ -249,6 +251,38 @@ test("offers: public vs gated, max trade-in credit, cannot-combine, and the page
   assert.match(why("ADDON-BUDS4"), /not applicable to site 7/);
   assert.match(why("Google AI Pro"), /excluded for site 7/);
   assert.equal(r.offers.length, o.offers.length - 5);
+});
+
+// Live S26 Ultra offers (trimmed, test/fixtures/offers-carrier-s26-ultra.json): the carrier SKUs carry gated bill credits next to the public $720 instant credit.
+const withCarrierOffers = () => {
+  const fx = JSON.parse(readFileSync(new URL("./fixtures/offers-carrier-s26-ultra.json", import.meta.url), "utf8"));
+  return svcWith([{ match: /data_type=Offer/, edit: json((j) => {
+    j.Offer.offers.push(...fx.offers.filter((o: any) => !j.Offer.offers.some((x: any) => x.offer_id === o.offer_id)));
+    for (const [sku, ids] of Object.entries<string[]>(fx.skuOfferIdMapping)) j.Offer.skuOfferIdMapping[sku] = [...new Set([...(j.Offer.skuOfferIdMapping[sku] ?? []), ...ids])];
+  }) }], () => new Date("2026-12-01T00:00:00Z"));
+};
+const slim = (c: any) => [c.carrier, c.requiresTradeIn, c.maxCredit, c.months, c.plan];
+
+test("carrier SKUs: the instant trade-in max stays Samsung's $720; carrier bill credits are listed apart with carrier, plan and months", async () => {
+  const s = withCarrierOffers();
+  const att = await s.getOffers({ family: "galaxy-s26-ultra", sku: "SM-S948ULBAATT" });
+  assert.equal(att.maxInstantTradeInCredit, 720, "the AT&T $1,200 bill credit is not an instant credit");
+  assert.deepEqual(att.carrierCredits.map(slim), [["AT&T", true, 1200, 36, "UNLIMITEDPREMIUM"]]);
+  assert.match(att.carrierCredits[0]!.condition, /Premium 2\.0 plan or higher/);
+  assert.equal(att.carrierCredits[0]!.excludesInstantTradeIn, true);
+  assert.ok(att.offers.filter((o) => o.type === "TradeIn" && !o.public).every((o) => o.maxCredit === undefined), "gated carrier TradeIn offers carry no maxCredit");
+
+  const unlocked = await s.getOffers({ family: "galaxy-s26-ultra", sku: "SM-S948UZKAXAA" });
+  assert.deepEqual([unlocked.maxInstantTradeInCredit, unlocked.carrierCredits], [720, []]);
+
+  const hidden = await s.getOffers({ family: "galaxy-s26-ultra", sku: "SM-S948ULBAATT" }, { includeGated: false });
+  assert.deepEqual(hidden.carrierCredits, [], "includeGated:false hides gated carrier credits too");
+
+  const guide = await s.getOfferGuide({ family: "galaxy-s26-ultra", sku: "SM-S948ULBAATT" });
+  assert.equal(guide.maxInstantTradeInCredit, 720);
+  assert.deepEqual(guide.carrierCredits.map(slim), [["AT&T", true, 1200, 36, "UNLIMITEDPREMIUM"]]);
+  assert.match(guide.summary, /up to \$720 instant trade-in credit/);
+  assert.match(guide.summary, /Carrier bill credits \(monthly credits on a carrier plan, not instant[^)]*\): AT&T up to \$1,200 over 36 monthly bill credits, needs a trade-in, plan UNLIMITEDPREMIUM/);
 });
 
 test("trade-in page: max credit, promo window, 15-day ship-back rule and $25 deduction", async () => {

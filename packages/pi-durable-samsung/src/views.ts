@@ -1,6 +1,7 @@
 /** Agent-facing view types. Each alias is `Static` of the matching schema in src/schemas.ts. Do not redeclare the shapes here. */
 import type { Static } from "@earendil-works/pi-schema";
 import {
+  carrierCreditSchema,
   comparisonSchema,
   deliveryOptionsSchema,
   deviceFactsSchema,
@@ -47,6 +48,9 @@ export type SpecSheet = Static<typeof specSheetSchema>;
 export type FeatureSheet = Static<typeof featureSheetSchema>;
 
 export type OfferGate = Static<typeof offerGateSchema>;
+
+/** A carrier bill credit for one SKU: paid monthly on a carrier plan, gated, and separate from Samsung's instant trade-in credit. */
+export type CarrierCredit = Static<typeof carrierCreditSchema>;
 
 /** Raw per-offer list (`getOffers`, or `details` on an OfferGuide when `detail:true`). */
 export type OfferSummary = Static<typeof offerSummarySchema>;

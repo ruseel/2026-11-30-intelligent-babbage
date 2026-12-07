@@ -175,7 +175,7 @@
         "choose one"
       ],
       "description": "Whether the $800 trade-in credit and the no-trade-in instant discount stack",
-      "evidence": "getOffers: maxTradeInCredit=800; \"Galaxy Z Fold8 TI\" maxCredit=800; \"Galaxy Z Fold8 No Trade-in Instant Discount\" maxCredit=300; \"Galaxy Z Fold8 No Trade-in Instant Discount\" value=300 cannotCombineWith=[\"Galaxy Z Fold8 TI\"]",
+      "evidence": "getOffers: maxInstantTradeInCredit=800; \"Galaxy Z Fold8 TI\" maxCredit=800; \"Galaxy Z Fold8 No Trade-in Instant Discount\" maxCredit=300; \"Galaxy Z Fold8 No Trade-in Instant Discount\" value=300 cannotCombineWith=[\"Galaxy Z Fold8 TI\"]",
       "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
       "fetched_at": "2026-12-03T03:09:36Z",
       "evidence_file": "lib_galaxy-z-fold8_offers.json",

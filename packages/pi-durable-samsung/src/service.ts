@@ -11,7 +11,7 @@ import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData
 import { Catalog } from "./catalog.ts";
 import { BuySpaCatalog } from "./buyspa.ts";
 import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parsePolicySections, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
-import { addonPrices, buildOfferGuide, skuNames } from "./offers.ts";
+import { addonPrices, buildOfferGuide, carrierCredits, maxInstantTradeIn, skuNames, tradeInMax } from "./offers.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./cache.ts";
 import { SamsungLookupError, toToolError } from "./errors.ts";
@@ -534,7 +534,7 @@ export class SamsungService {
     const addons = await this.#doc(`addons:${pp.groupId}`, () => this.api.getAddOns(pp.groupId, opts.signal)).then((d) => d.value, () => undefined);
     const gates = new Map(kept.map((o) => [o.offer_id, offerGate(o, active)]));
     const shown = kept.filter((o) => opts.includeGated !== false || !gates.get(o.offer_id));
-    const maxTradeIn = Math.max(0, ...kept.filter((o) => o.type === "TradeIn" && !gates.get(o.offer_id)).map((o) => maxTradeInCredit(o) ?? 0));
+    const instant = maxInstantTradeIn(kept, gates);
     const guide = buildOfferGuide({
       sku: p.modelCode,
       offers: shown,
@@ -544,7 +544,8 @@ export class SamsungService {
       prices: addonPrices(addons),
       now,
       asOf: data.fetchedAt,
-      ...(maxTradeIn > 0 ? { maxTradeInCredit: maxTradeIn } : {}),
+      ...(instant !== undefined ? { maxInstantTradeInCredit: instant } : {}),
+      carrierCredits: opts.includeGated === false ? [] : carrierCredits(kept, gates, p.modelCode),
       tradeInBrands: (res.ExchangeDevices ?? []).map((b) => b.name),
       excludedCount: excluded.length,
       ...(opts.includeGated === false ? { gatedHidden: kept.length - shown.length } : {}),
@@ -564,15 +565,14 @@ export class SamsungService {
   #offerView({ p, res, kept, excluded }: OfferData, opts: OfferOptions): OfferSummary {
     const active = new Set(opts.campaigns ?? []);
     const titles = new Map(kept.map((o) => [o.offer_id, stripHtml(o.title)]));
-    let maxTradeIn: number | undefined;
+    const gates = new Map(kept.map((o) => [o.offer_id, offerGate(o, active)]));
     const offers = kept
       .sort((a, b) => b.priority - a.priority)
       .map((o) => {
         const value = o.discount_description?.find((d) => d.value !== undefined && (!d.skus || d.skus.includes(p.modelCode)))?.value;
-        const gated = offerGate(o, active);
+        const gated = gates.get(o.offer_id);
         const conflicts = [...new Set((o.offer_id_restriction ?? []).map((id) => titles.get(id)).filter((t): t is string => !!t))].slice(0, 6);
-        const maxCredit = o.type === "TradeIn" ? maxTradeInCredit(o) : undefined;
-        if (maxCredit !== undefined) maxTradeIn = Math.max(maxTradeIn ?? 0, maxCredit);
+        const maxCredit = o.type === "TradeIn" && !gated ? tradeInMax(o) : undefined;
         return {
           id: o.offer_id,
           type: o.type,
@@ -591,11 +591,13 @@ export class SamsungService {
         };
       })
       .filter((o) => opts.includeGated !== false || o.public);
+    const instant = maxInstantTradeIn(kept, gates);
     return {
       sku: p.modelCode,
       offers,
       excluded,
-      ...(maxTradeIn !== undefined ? { maxTradeInCredit: maxTradeIn } : {}),
+      ...(instant !== undefined ? { maxInstantTradeInCredit: instant } : {}),
+      carrierCredits: opts.includeGated === false ? [] : carrierCredits(kept, gates, p.modelCode),
       tradeInBrands: (res.ExchangeDevices ?? []).map((b) => b.name),
     };
   }
@@ -769,13 +771,6 @@ function offerGate(o: Offer, activeCampaigns: Set<string>): OfferGate | undefine
   if (o.customer_tiers?.length) gate.customerTier = o.customer_tiers;
   if (o.coupon_code_triggered === true && !camps.length) gate.couponCode = true; // with campaign ids, the campaign is the gate
   return Object.keys(gate).length ? gate : undefined;
-}
-
-function maxTradeInCredit(o: Offer): number | undefined {
-  const vals = Object.entries(o.price ?? {})
-    .filter(([k, v]) => !k.endsWith("-CRACKED") && typeof v === "number")
-    .map(([, v]) => v);
-  return vals.length ? Math.max(...vals) : undefined;
 }
 
 /** Keep items matching `query` (whole-phrase hit first, then whole-word keyword hits of 3+ letters); no query = all. */

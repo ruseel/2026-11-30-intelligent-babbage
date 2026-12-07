@@ -156,9 +156,9 @@ task(2, "a57-screen-weight", "b2bce396", "accessibility", "A57 5G screen size an
 # ======================= k03 A37 price + trade-in max =======================
 v, pf = price_facts("galaxy-a37-5g", "Galaxy A37 5G 128GB", "galaxy-a37-5g", "Galaxy A37 5G", "128GB")
 o, r, at = offer("galaxy-a37-5g", "Galaxy A-Series Everyday TI")
-assert r["maxTradeInCredit"] == 205 == o["maxCredit"]
+assert r["maxInstantTradeInCredit"] == 205 == o["maxCredit"]
 pf.append(num("trade_in_max", "Highest instant trade-in credit toward the A37 5G is $205", 205, unit="USD", near=["trade", "보상", "트레이드", "credit", "크레딧"], window=50, critical=True, volatile=True,
-              src=buy("galaxy-a37-5g"), at=at, ev=f'Offer API (bridge data_type=Offer,ExchangeDevices) for {r["sku"]}: offer "{o["title"]}" maxCredit={o["maxCredit"]}, validUntil {o["validUntil"]}; maxTradeInCredit={r["maxTradeInCredit"]}', file=efile("lib_galaxy-a37-5g_offers")))
+              src=buy("galaxy-a37-5g"), at=at, ev=f'Offer API (bridge data_type=Offer,ExchangeDevices) for {r["sku"]}: offer "{o["title"]}" maxCredit={o["maxCredit"]}, validUntil {o["validUntil"]}; maxInstantTradeInCredit={r["maxInstantTradeInCredit"]}', file=efile("lib_galaxy-a37-5g_offers")))
 pf = [f for f in pf if f["id"] != "list_price"]
 task(3, "a37-price-trade-in", "446e217a", "trade_in", "A37 5G 128GB price and max trade-in credit",
      "미국 출장 가는 김에 애 폰으로 갤럭시 A37 5G 128GB 자급제를 사 올까 해요. 삼성닷컴 미국 사이트에서 지금 얼마예요? 쓰던 폰을 보상판매하면 최대 얼마까지 깎아줘요?",

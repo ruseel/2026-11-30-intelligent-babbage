@@ -1,0 +1,457 @@
+{
+ "capturedAt": "2026-12-07T09:00:50.771Z",
+ "group": "579584",
+ "offers": [
+  {
+   "type": "Discount",
+   "offer_id": "SCOM-156486-TMO-1200-BC",
+   "start_date": "2026-11-06T21:54:48.000Z",
+   "end_date": "2027-01-06T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Bill Credit",
+   "priority": 880000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "TMO_CARFIN_GO5GNEXTEXPBEYOND_AAL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "TMO_EIP_24_mo_phone"
+    ]
+   },
+   "offer_id_restriction": [
+    "SCOM-157443-TMO-600-BC",
+    "SCOM-157447-TMO-1000-BC",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026",
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-157444-TMO-300-TI"
+   ],
+   "discount_description": [
+    {
+     "type": "Rebate",
+     "value": 1200,
+     "skus": [
+      "SM-S948UZKFXAU",
+      "SM-S948UZVAXAU",
+      "SM-S948UZWAXAU",
+      "SM-S948ULBAXAU",
+      "SM-S948UZKAXAU",
+      "SM-S948UZKEXAU",
+      "SM-S948ULBEXAU",
+      "SM-S948UZWEXAU",
+      "SM-S948UZVEXAU"
+     ]
+    }
+   ],
+   "title": "Get up to $1200 off. <sup>T2</sup>",
+   "description": "<p>via 24 monthly bill credits with new line activation on an Experience More, Experience Beyond, Go5G Plus, or Go5G Next plan.</p>",
+   "disclaimer": " T2 Contact T-Mobile before cancelling entire account to continue remaining bill credits, or credits stop &amp; balance on required finance agreement is due (e.",
+   "showOfferCard": true,
+   "discountCategory": "BillCredit",
+   "plan": "GO5GNEXTEXPBEYOND",
+   "value": 1200,
+   "category": "Rebate"
+  },
+  {
+   "type": "Discount",
+   "offer_id": "SCOM-157447-TMO-1000-BC",
+   "start_date": "2026-11-25T12:42:20.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Bill Credit",
+   "priority": 880000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "TMO_CARFIN_GO5PLUSEXPMORE_AAL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "TMO_EIP_24_mo_phone"
+    ]
+   },
+   "offer_id_restriction": [
+    "SCOM-156486-TMO-1200-BC",
+    "SCOM-157443-TMO-600-BC",
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+   ],
+   "discount_description": [
+    {
+     "type": "Rebate",
+     "value": 1000,
+     "skus": [
+      "SM-S948UZKFXAU",
+      "SM-S948UZVAXAU",
+      "SM-S948UZWAXAU",
+      "SM-S948ULBAXAU",
+      "SM-S948UZKAXAU",
+      "SM-S948UZKEXAU",
+      "SM-S948ULBEXAU",
+      "SM-S948UZWEXAU",
+      "SM-S948UZVEXAU"
+     ]
+    }
+   ],
+   "title": "Get up to $1000 off. <sup>T5</sup>",
+   "description": "<p>With up to 24 monthly bill credits when you add a line on an Experience More or Go5G Plus plan.</p>",
+   "disclaimer": " T5 Contact T-Mobile cancelling entire account to continue remaining bill credits, or credits stop &amp;&nbsp;balance on required finance agreement is due (e.g.",
+   "showOfferCard": true,
+   "discountCategory": "BillCredit",
+   "plan": "GO5PLUSEXPMORE",
+   "value": 1000,
+   "category": "Rebate"
+  },
+  {
+   "type": "Discount",
+   "offer_id": "SCOM-157443-TMO-600-BC",
+   "start_date": "2026-11-25T16:03:13.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Bill Credit",
+   "priority": 880000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "TMO_CARFIN_ALL_AAL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "TMO_EIP_24_mo_phone"
+    ]
+   },
+   "offer_id_restriction": [
+    "SCOM-157447-TMO-1000-BC",
+    "SCOM-156486-TMO-1200-BC",
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+   ],
+   "discount_description": [
+    {
+     "type": "Rebate",
+     "value": 600,
+     "skus": [
+      "SM-S948UZKFXAU",
+      "SM-S948UZVAXAU",
+      "SM-S948UZKAXAU",
+      "SM-S948ULBAXAU",
+      "SM-S948UZWAXAU",
+      "SM-S948UZWEXAU",
+      "SM-S948ULBEXAU",
+      "SM-S948UZKEXAU",
+      "SM-S948UZVEXAU"
+     ]
+    }
+   ],
+   "title": "Get up to $600 off. <sup>T10</sup>",
+   "description": "<p>With up to 24 monthly bill credits when you add a line on qualifying plans</p>",
+   "disclaimer": " T10 Contact T-Mobile before cancelling entire account to continue remaining bill credits, or&nbsp;credits stop &amp; balance on required finance agreement is d",
+   "showOfferCard": true,
+   "discountCategory": "BillCredit",
+   "plan": "ALL",
+   "value": 600,
+   "category": "Rebate"
+  },
+  {
+   "type": "Discount",
+   "offer_id": "SCOM-154421-VZW-296-BC",
+   "start_date": "2026-11-17T16:00:58.000Z",
+   "end_date": "2026-12-30T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Bill Credit",
+   "priority": 880000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "VZW_CARFIN_SIMPLICITY_ALL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "VZWPLAN_36"
+    ]
+   },
+   "discount_description": [
+    {
+     "type": "Rebate",
+     "value": 296,
+     "skus": [
+      "SM-S948UZVAVZW",
+      "SM-S948ULBEVZW",
+      "SM-S948ULBAVZW",
+      "SM-S948UZWEVZW",
+      "SM-S948UZKFVZW",
+      "SM-S948UZKAVZW",
+      "SM-S948UZVEVZW",
+      "SM-S948UZWAVZW",
+      "SM-S948UZKEVZW"
+     ]
+    }
+   ],
+   "title": "Switch or Upgrade to the Simplicity plan and Save up to $296 on Samsung Galaxy S26 Ultra. <sup>VS3</sup>",
+   "description": "<p>Via bill credits over 36 mo. No trade-in needed.</p>",
+   "disclaimer": " VS3 S26 Ultra: (256 GB only) w/ 36 month device payment purchase w/ upgrade smartphone line on Simplicity Plan req&#39;d. Less $296 promo credit applied over 3",
+   "showOfferCard": true,
+   "noTradeIn": true,
+   "discountCategory": "BillCredit",
+   "plan": "SIMPLICITY",
+   "value": 296,
+   "category": "Rebate",
+   "offer_id_restriction": [
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+   ]
+  },
+  {
+   "type": "TradeIn",
+   "offer_id": "SCOM-157444-TMO-300-TI",
+   "start_date": "2026-11-30T05:00:00.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Trade-in",
+   "priority": 890000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "TMO_CARFIN_ALL_ALL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "TMO_EIP_24_mo_phone"
+    ]
+   },
+   "title": "Get up to $300 off with trade-in. <sup>T11</sup>",
+   "description": "<p>With up to 24 monthly bill credits when you trade in an eligible device on a qualifying plan.</p>",
+   "disclaimer": " T11 Contact T-Mobile before cancelling entire account to continue remaining bill credits, or credits stop &amp;&nbsp;balance on required finance agreement is d",
+   "showOfferCard": true,
+   "applicableCarrier": [
+    "T-Mobile"
+   ],
+   "category": "carrier",
+   "use_case": "ALL",
+   "plan": "ALL",
+   "price": {
+    "9A78E079-F2F0-4466-9412-22B48569530B": 300,
+    "3A7DAAE7-3EEA-4880-BC01-4F738C03750D": 300,
+    "268AD81E-F67E-452E-9442-A652E0323C5D": 300
+   },
+   "max_offer_price": 300,
+   "min_offer_price": 150,
+   "offer_id_restriction": [
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026",
+    "SCOM-156486-TMO-1200-BC",
+    "SCOM-157447-TMO-1000-BC",
+    "SCOM-157443-TMO-600-BC",
+    "SCOM-154421-VZW-296-BC"
+   ]
+  },
+  {
+   "type": "TradeIn",
+   "offer_id": "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+   "start_date": "2026-11-26T18:28:00.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Trade-in",
+   "priority": 890000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "CARFIN_ATT_CARFIN_UNLIMITEDPREMIUM_ALL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "ATTInstallmentPlanwithoutUpgrade_36MO",
+     "ATTInstallmentPlanwithNextUpAnytime_36MO"
+    ]
+   },
+   "title": "Get up to $1200 off. With an eligible trade-in.<sup>A1</sup>",
+   "description": "<p>via 36 monthly bill credits with trade-in <strong>on AT&amp;T Premium 2.0 plan or higher. Galaxy S, Z, and N devices are eligible in ANY condition.</strong></p>",
+   "disclaimer": " A1 T&amp;C:&nbsp; Samsung Galaxy S26 Series Trade-In Offer: Offers vary by device. Offer and req&rsquo;ts subj. to change at any time and w/o notice. Discounts",
+   "showOfferCard": true,
+   "applicableCarrier": [
+    "AT&T"
+   ],
+   "category": "carrier",
+   "use_case": "ALL",
+   "plan": "UNLIMITEDPREMIUM",
+   "price": {
+    "E03FAF00-24CF-4452-8940-7B475650091A": 1200,
+    "B48B14DC-8827-49F9-9DB1-0AC5512275BA": 1200,
+    "2E0E6897-F6D3-4E86-B7D5-785C5E05A872": 1200
+   },
+   "max_offer_price": 1200,
+   "min_offer_price": 1000,
+   "offer_id_restriction": [
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-156486-TMO-1200-BC",
+    "SCOM-157447-TMO-1000-BC",
+    "SCOM-157443-TMO-600-BC",
+    "SCOM-154421-VZW-296-BC"
+   ]
+  },
+  {
+   "type": "TradeIn",
+   "offer_id": "SCOM-157446-TMO-1000-TI",
+   "start_date": "2026-11-20T13:46:00.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Trade-in",
+   "priority": 890000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "TMO_CARFIN_GO5GPLUS_ALL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "TMO_EIP_24_mo_phone"
+    ]
+   },
+   "title": "Get up to $1000 off with trade-in. <sup>T4</sup>",
+   "description": "<p>With up to 24 monthly bill credits when you trade in an eligible device on an Experience More or Go5G Plus plan.</p>",
+   "disclaimer": " T4 Contact T-Mobile before cancelling entire account to continue remaining bill credits, or credits stop &amp;&nbsp;balance on required finance agreement is du",
+   "showOfferCard": true,
+   "applicableCarrier": [
+    "T-Mobile"
+   ],
+   "category": "carrier",
+   "use_case": "ALL",
+   "plan": "GO5GPLUS",
+   "price": {
+    "9A78E079-F2F0-4466-9412-22B48569530B": 1000,
+    "8125BCB6-AAC7-4743-B775-424EA56BCC7A": 1000,
+    "3A7DAAE7-3EEA-4880-BC01-4F738C03750D": 1000
+   },
+   "max_offer_price": 1000,
+   "min_offer_price": 500,
+   "offer_id_restriction": [
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-156486-TMO-1200-BC",
+    "SCOM-157447-TMO-1000-BC",
+    "SCOM-157443-TMO-600-BC",
+    "SCOM-154421-VZW-296-BC"
+   ]
+  },
+  {
+   "type": "TradeIn",
+   "offer_id": "SCOM-157445-TMO-1200-TI",
+   "start_date": "2026-11-20T13:44:00.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Flagship Trade-in",
+   "priority": 890000,
+   "multistores": [
+    "us"
+   ],
+   "trigger_tags": [
+    "TMO_CARFIN_GO5GNEXTEXPBEYOND_ALL"
+   ],
+   "carfin_trigger": {
+    "plan_ids": [
+     "TMO_EIP_24_mo_phone"
+    ]
+   },
+   "title": "Get up to $1200 off with trade-in. <sup>T3</sup>",
+   "description": "<p>With up to 24 monthly bill credits when you trade in an eligible device on an Experience Beyond or Go5G Next plan.</p>",
+   "disclaimer": " T3 Contact T-Mobile before cancelling entire account to continue remaining bill credits, or credits stop &amp;&nbsp;balance on required finance agreement is du",
+   "showOfferCard": true,
+   "applicableCarrier": [
+    "T-Mobile"
+   ],
+   "category": "carrier",
+   "use_case": "ALL",
+   "plan": "GO5GNEXTEXPBEYOND",
+   "price": {
+    "9A78E079-F2F0-4466-9412-22B48569530B": 1200,
+    "8125BCB6-AAC7-4743-B775-424EA56BCC7A": 1200,
+    "3A7DAAE7-3EEA-4880-BC01-4F738C03750D": 1200
+   },
+   "max_offer_price": 1200,
+   "min_offer_price": 600,
+   "offer_id_restriction": [
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-B2C-HHP-Everyday Trade in-S26U-2026",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-156486-TMO-1200-BC",
+    "SCOM-157447-TMO-1000-BC",
+    "SCOM-157443-TMO-600-BC",
+    "SCOM-154421-VZW-296-BC"
+   ]
+  },
+  {
+   "type": "TradeIn",
+   "offer_id": "SCOM-B2C-HHP-Everyday Trade in-S26U-2026",
+   "start_date": "2026-06-08T10:30:00.000Z",
+   "end_date": "2026-12-31T12:00:00.000Z",
+   "ruleGroup": "HHP_Everyday Trade-In",
+   "priority": 885000,
+   "multistores": [
+    "us"
+   ],
+   "title": "Galaxy S26 Ultra TI",
+   "description": "<p>Never pay in full upfront. Your trade-in value is automatically applied when you shop with Samsung and is eligible for all carrier rate plans.</p>",
+   "disclaimer": " For a limited time only, on Samsung.com/Shop Samsung App, or purchase a new qualifying Galaxy device (&quot;Qualifying Purchase&quot;), send in your qualifying",
+   "default": true,
+   "n-1DeviceId": "377ADFC2-C8F2-4A8D-99A7-1D384CFDA471",
+   "category": "everyday",
+   "price": {
+    "B569B824-C8EA-48CE-BD46-74407B60C5F5": 720,
+    "377ADFC2-C8F2-4A8D-99A7-1D384CFDA471": 720,
+    "12DE387A-0491-4034-B1B9-F177E3FEA9DA": 600,
+    "377ADFC2-C8F2-4A8D-99A7-1D384CFDA471-CRACKED": 460,
+    "B569B824-C8EA-48CE-BD46-74407B60C5F5-CRACKED": 410
+   },
+   "max_offer_price": 720,
+   "min_offer_price": 13,
+   "offer_id_restriction": [
+    "SCOM-157445-TMO-1200-TI",
+    "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+    "SCOM-157446-TMO-1000-TI",
+    "SCOM-157444-TMO-300-TI",
+    "SCOM-154421-VZW-296-BC"
+   ]
+  }
+ ],
+ "skuOfferIdMapping": {
+  "SM-S948ULBAATT": [
+   "SCOM-158686-HHP-CMO-ATT-S26F ZF8 1200-2026",
+   "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+  ],
+  "SM-S948ULBAVZW": [
+   "SCOM-154421-VZW-296-BC",
+   "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+  ],
+  "SM-S948ULBAXAU": [
+   "SCOM-156486-TMO-1200-BC",
+   "SCOM-157443-TMO-600-BC",
+   "SCOM-157444-TMO-300-TI",
+   "SCOM-157445-TMO-1200-TI",
+   "SCOM-157446-TMO-1000-TI",
+   "SCOM-157447-TMO-1000-BC",
+   "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+  ],
+  "SM-S948ULBAXAA": [
+   "SCOM-B2C-HHP-Everyday Trade in-S26U-2026"
+  ]
+ }
+}

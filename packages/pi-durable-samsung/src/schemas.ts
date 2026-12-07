@@ -85,6 +85,19 @@ export const offerGateSchema = obj({
   couponCode: opt(bool()),
 });
 
+export const carrierCreditSchema = obj({
+  offerId: str(),
+  title: str(),
+  carrier: opt(str({ description: "AT&T | Verizon | T-Mobile (as Samsung labels the offer); absent if the data does not say" })),
+  requiresTradeIn: bool({ description: "true: the credit needs an eligible trade-in shipped to the carrier. false: no trade-in needed (new line, switch or upgrade)" }),
+  maxCredit: num({ description: "USD, the most the offer pays in total. Paid as monthly bill credits over `months`, never at checkout" }),
+  months: opt(num({ description: "Number of monthly bill credits; leaving the plan early forfeits the rest" })),
+  plan: opt(str({ description: "Carrier plan the credit needs, as Samsung codes it (e.g. GO5GPLUS, UNLIMITEDPREMIUM, SIMPLICITY; ALL = any eligible plan)" })),
+  condition: str({ description: "The offer's own wording: plan, line type, device condition" }),
+  excludesInstantTradeIn: bool({ description: "true: the offers list says this credit cannot be combined with Samsung's instant trade-in credit (choose one)" }),
+  validUntil: str(),
+});
+
 export const offerSummarySchema = obj({
   sku: str(),
   offers: arr(
@@ -98,7 +111,7 @@ export const offerSummarySchema = obj({
       validUntil: str(),
       value: opt(num()),
       giftSku: opt(str()),
-      maxCredit: opt(num({ description: "TradeIn: highest instant credit (non-cracked device)" })),
+      maxCredit: opt(num({ description: "Samsung instant TradeIn only: highest credit (non-cracked device). Carrier credits are in carrierCredits" })),
       public: bool({ description: "false = gated (campaign / carrier / tier / coupon): do not present as a public price" }),
       gated: opt(offerGateSchema),
       showCard: bool(),
@@ -106,7 +119,8 @@ export const offerSummarySchema = obj({
     }),
   ),
   excluded: arr(obj({ id: str(), reason: str() }), { description: "Mapped to the SKU but dropped by the page's rules" }),
-  maxTradeInCredit: opt(num()),
+  maxInstantTradeInCredit: opt(num({ description: "Samsung's public instant trade-in: highest credit, non-cracked device, any carrier, applied at checkout. Excludes gated carrier bill credits" })),
+  carrierCredits: arr(carrierCreditSchema, { description: "Gated carrier bill credits for this SKU (not instant, not public prices), carrier then amount order. Empty on unlocked SKUs" }),
   tradeInBrands: arr(str()),
 });
 
@@ -143,7 +157,8 @@ export const offerGuideSchema = obj({
   summary: str({ description: "Almost quotable overview of the public offers" }),
   groups: arr(offerGroupSchema),
   notes: opt(arr(str(), { description: "Offers that cannot be combined" })),
-  maxTradeInCredit: opt(num()),
+  maxInstantTradeInCredit: opt(num({ description: "Samsung's public instant trade-in: highest credit, non-cracked device, any carrier, applied at checkout. Excludes carrier bill credits" })),
+  carrierCredits: arr(carrierCreditSchema, { description: "Gated carrier bill credits for this SKU (monthly credits on a carrier plan, not instant). Empty on unlocked SKUs" }),
   tradeInBrands: arr(str()),
   excludedCount: num({ description: "Offers mapped to the SKU but dropped by the page's rules" }),
   dropped: obj({

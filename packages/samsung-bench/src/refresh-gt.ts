@@ -73,7 +73,7 @@ export type ProductSnap = { name: string; url?: string; fetchedAt?: string; vari
 export type OfferItemSnap = { type: string; title: string; public?: boolean; value?: number; maxCredit?: number; cannotCombineWith?: string[] };
 export type OfferSnap = {
   asOf?: string;
-  maxTradeInCredit?: number;
+  maxInstantTradeInCredit?: number;
   notes?: string[];
   /** OfferSummary from getOffers puts the list here. OfferGuide nests it under details.offers. */
   offers?: OfferItemSnap[];
@@ -124,18 +124,18 @@ export function productValue(product: ProductSnap, sel: VariantSel, field: "curr
   }
 }
 
-export function offerValues(offers: OfferSnap): { maxTradeInCredit: number | undefined; instantDiscount: number | undefined; cannotCombine: boolean; evidence: string } {
+export function offerValues(offers: OfferSnap): { maxInstantTradeInCredit: number | undefined; instantDiscount: number | undefined; cannotCombine: boolean; evidence: string } {
   const publicOffers = (offers.details?.offers ?? offers.offers ?? []).filter((o) => o.public !== false);
   const trade = publicOffers.filter((o) => o.type === "TradeIn" || /trade-?in/i.test(o.title));
   const discounts = publicOffers.filter((o) => o.type === "Discount" || /no trade/i.test(o.title));
-  const maxTradeInCredit = offers.maxTradeInCredit ?? (trade.length ? Math.max(...trade.map((o) => o.maxCredit ?? o.value ?? 0)) : undefined);
+  const maxInstantTradeInCredit = offers.maxInstantTradeInCredit ?? (trade.length ? Math.max(...trade.map((o) => o.maxCredit ?? o.value ?? 0)) : undefined);
   const instantDiscount = discounts.length ? Math.max(...discounts.map((o) => o.value ?? 0)) : undefined;
   const cannotCombine = trade.some((o) => (o.cannotCombineWith ?? []).some((t) => discounts.some((d) => d.title === t)))
     || discounts.some((o) => (o.cannotCombineWith ?? []).some((t) => trade.some((d) => d.title === t)))
     || (offers.notes ?? []).some((n) => /cannot be combined|can't be combined|not combinable|can't stack|cannot stack/i.test(n));
   const evTrade = trade.map((o) => `"${o.title}" maxCredit=${o.maxCredit ?? o.value}`).join("; ");
   const evDisc = discounts.map((o) => `"${o.title}" value=${o.value} cannotCombineWith=${JSON.stringify(o.cannotCombineWith ?? [])}`).join("; ");
-  return { maxTradeInCredit, instantDiscount, cannotCombine, evidence: `getOffers: maxTradeInCredit=${maxTradeInCredit}; ${evTrade}; ${evDisc}` };
+  return { maxInstantTradeInCredit, instantDiscount, cannotCombine, evidence: `getOffers: maxInstantTradeInCredit=${maxInstantTradeInCredit}; ${evTrade}; ${evDisc}` };
 }
 
 export function reviewValues(reviews: ReviewSnap): { average: number; count: number; recommendPercent: number | undefined; evidence: string } {

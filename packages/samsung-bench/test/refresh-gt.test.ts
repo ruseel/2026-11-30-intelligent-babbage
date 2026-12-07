@@ -92,17 +92,17 @@ test("productValue reads a variant's price, monthly, stock and delivery; mixed s
 test("offerValues and reviewValues surface trade-in, instant discount, stacking, and review figures", () => {
   const o = offerValues({
     asOf: "2026-12-01T08:00:00Z",
-    maxTradeInCredit: 720,
+    maxInstantTradeInCredit: 720,
     details: { offers: [
       { type: "TradeIn", title: "Galaxy S26 Ultra TI", public: true, maxCredit: 720, cannotCombineWith: ["Galaxy S26 Ultra No Trade-in Instant Discount"] },
       { type: "Discount", title: "Galaxy S26 Ultra No Trade-in Instant Discount", public: true, value: 350, cannotCombineWith: ["Galaxy S26 Ultra TI"] },
     ] },
   });
-  assert.equal(o.maxTradeInCredit, 720);
+  assert.equal(o.maxInstantTradeInCredit, 720);
   assert.equal(o.instantDiscount, 350);
   assert.equal(o.cannotCombine, true);
   const fromSummary = offerValues({
-    maxTradeInCredit: 720,
+    maxInstantTradeInCredit: 720,
     offers: [
       { type: "TradeIn", title: "Galaxy S26 Ultra TI", public: true, maxCredit: 720, cannotCombineWith: ["Galaxy S26 Ultra No Trade-in Instant Discount"] },
       { type: "Discount", title: "Galaxy S26 Ultra No Trade-in Instant Discount", public: true, value: 400, cannotCombineWith: ["Galaxy S26 Ultra TI"] },
