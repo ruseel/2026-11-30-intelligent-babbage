@@ -346,6 +346,22 @@ test("policy: care_plus = Samsung Care+ page; footnotes are searchable and the f
   await assert.rejects(() => svc().getPolicy("warranty" as never), /Unknown policy topic/);
 });
 
+test("policy: tv_trade_in = TV haul-away terms; page chrome is dropped, key terms are searchable", async () => {
+  const t = await svc().getPolicy("tv_trade_in");
+  assert.equal(t.url, "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/");
+  assert.ok(!t.sections.some((x) => /global navigation bar/i.test(x.heading)));
+  assert.match(t.title ?? "", /TV TRADE-IN/);
+  const all = t.sections.map((x) => x.text).join("\n");
+  assert.match(all, /Samsung will haul away your Qualifying Trade-In TV/);
+  assert.match(all, /must be ready for pick up at the time of delivery/);
+  assert.match(all, /return the TV to its factory settings/);
+  assert.match(all, /only one \(1\) Qualifying Trade-In TV/);
+  assert.match(all, /even if you return your new Qualifying Purchase/);
+  assert.ok(!/SHOP open Shop Home/.test(all), "footer is cut off");
+  const q = await svc().getPolicy("tv_trade_in", { query: "cables accessories" });
+  assert.ok(q.sections.length >= 1 && q.sections.length < t.sections.length);
+});
+
 test("client: order-help.us.samsung.com is allowed for articles only", async () => {
   const s = svc();
   await assert.rejects(() => s.api.text("https://order-help.us.samsung.com/login"), /allowed/);

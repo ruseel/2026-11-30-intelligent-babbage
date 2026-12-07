@@ -255,7 +255,7 @@ export const galaxyCardSchema = obj({
 export const policySectionSchema = obj({ heading: str(), text: str({ description: "Section text; table rows as 'cell | cell' lines" }) });
 
 export const policyPageSchema = obj({
-  topic: str({ description: "returns | care_plus" }),
+  topic: str({ description: "returns | care_plus | tv_trade_in" }),
   title: opt(str()),
   url: str(),
   fetchedAt: str(),

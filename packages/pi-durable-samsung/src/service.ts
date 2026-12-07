@@ -45,9 +45,9 @@ export type OfferOptions = {
   signal?: AbortSignal;
 };
 
-export const POLICY_TOPICS = ["returns", "care_plus"] as const;
+export const POLICY_TOPICS = ["returns", "care_plus", "tv_trade_in"] as const;
 export type PolicyTopic = (typeof POLICY_TOPICS)[number];
-const POLICY_URLS: Record<PolicyTopic, () => string> = { returns: endpoints.returnPolicy, care_plus: endpoints.carePlusPage };
+const POLICY_URLS: Record<PolicyTopic, () => string> = { returns: endpoints.returnPolicy, care_plus: endpoints.carePlusPage, tv_trade_in: endpoints.tvTradeInTerms };
 
 type OfferData = { pp: BuyPageProps; p: SsrProduct; res: OfferExchangeResponse; kept: Offer[]; excluded: OfferSummary["excluded"]; now: number; fetchedAt: string };
 
@@ -466,7 +466,8 @@ export class SamsungService {
 
   /**
    * A purchase policy page as sections: `returns` = Samsung's return policy (Order Help article: return window, restocking fee by
-   * product category, damage reporting), `care_plus` = Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when to buy).
+   * product category, damage reporting), `care_plus` = Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when to buy),
+   * `tv_trade_in` = the TV trade-in haul-away and recycling terms (how the old TV is picked up, what to do before).
    * `query` keeps sections whose heading or text has any of its words. Not live data: cached like the trade-in page.
    */
   async getPolicy(topic: PolicyTopic, opts: { query?: string; signal?: AbortSignal } = {}): Promise<PolicyPage> {

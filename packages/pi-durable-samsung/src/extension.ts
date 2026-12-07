@@ -43,7 +43,7 @@ export const SAMSUNG_NAMESPACE = {
     "Audio (soundbars, Music Frame, Wi-Fi speakers): category is the two-level path audio-devices/soundbar (or audio-devices/music-frame, …). samsung_search finds series pages (s-series-soundbars) and model slugs; there is no /buy/ URL. samsung_get_faq returns the series FAQ and listedProducts (model name + url) — use that to see which models include a subwoofer versus all-in-one.",
     "samsung_get_galaxy_card: Samsung Galaxy Card (Barclays Visa credit card): cash-reward rates (5% Samsung / 3% Samsung Wallet / 2% streaming / 1% other), sign-up bonus, $0 annual fee, APR and fees, how rewards are redeemed, VIP Advantage perk, application FAQ.",
     "TVs, refrigerators, washers have a product page per SKU and no /buy/ page: samsung_lookup_sku({ sku }) then samsung_get_specs({ family, category, sku }) (dimensions, VESA, weight, energy kWh/yr, ENERGY STAR, warranty, accessibility rows).",
-    "samsung_get_policy({ topic: 'returns' | 'care_plus', query? }): Samsung's return policy (return window, restocking fee by category, damage reporting) and Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when you can buy it).",
+    "samsung_get_policy({ topic: 'returns' | 'care_plus' | 'tv_trade_in', query? }): Samsung's return policy (return window, restocking fee by category, damage reporting), Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when you can buy it) and the TV trade-in haul-away terms (old TV pickup at delivery).",
     "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
     "variant.samsungComExclusive / product.exclusiveColors = colors sold only at Samsung.com and Samsung Experience Stores.",
     "samsung_get_offers returns { summary, groups } ranked instant_discount, trade_in, addon_deals, app_perks, conditional (gated: campaign/carrier/tier/coupon, never a public price). Pass detail:true only when the user asks for the fine print (it adds the raw list).",
@@ -194,8 +194,8 @@ export function createSamsungTools(service: SamsungService) {
     }),
     defineTool({
       name: "samsung_get_policy",
-      description: "Samsung.com purchase policies as sections. topic 'returns': return window, time to ship back, restocking fee by product category (phones, appliances, TVs), damage/defect reporting deadline. topic 'care_plus': Samsung Care+ / Care+ with Theft and Loss (cracked-screen repair fee, theft/loss deductible and claim limit, eligible devices, when you can buy it). `query` filters sections by keywords.",
-      parameters: obj({ topic: oneOf(["returns", "care_plus"]), query: opt(str({ maxLength: 120 })) }),
+      description: "Samsung.com purchase policies as sections. topic 'returns': return window, time to ship back, restocking fee by product category (phones, appliances, TVs), damage/defect reporting deadline. topic 'care_plus': Samsung Care+ / Care+ with Theft and Loss (cracked-screen repair fee, theft/loss deductible and claim limit, eligible devices, when you can buy it). topic 'tv_trade_in': TV trade-in haul-away and recycling terms (old TV picked up at delivery, factory reset, one TV per purchase, no return of the old TV). `query` filters sections by keywords.",
+      parameters: obj({ topic: oneOf(["returns", "care_plus", "tv_trade_in"]), query: opt(str({ maxLength: 120 })) }),
       structuredOutputSchema: withError(policyPageSchema),
       replay: "safe",
       execute: async (a, _api, ctx) =>

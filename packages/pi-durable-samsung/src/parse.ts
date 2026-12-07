@@ -289,7 +289,7 @@ export function parseGalaxyCard(pages: { landing: string; benefits: string; appl
 // ───────────────────────────── Policy pages ─────────────────────────────
 
 /** Page chrome headings (search overlay, footer, redirect dialogs) that are not policy content. */
-const POLICY_NOISE = /^(no suggestions|suggested searches|popular searches|recent searches|related products|recommended|was this article helpful\??|articles in this section|service at your fingertips!?|redirect notification|you are about to be redirected.*)$/i;
+const POLICY_NOISE = /^(global navigation bar|no suggestions|suggested searches|popular searches|recent searches|related products|recommended|was this article helpful\??|articles in this section|service at your fingertips!?|redirect notification|you are about to be redirected.*)$/i;
 
 /**
  * A policy / help page (Samsung order-help article, Samsung Care+ page) as heading -> text sections.

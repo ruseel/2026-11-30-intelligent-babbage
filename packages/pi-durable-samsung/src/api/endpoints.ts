@@ -40,6 +40,7 @@ export const endpoints = {
   returnPolicy: () => `${HELP_ORIGIN}/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406`,
   /** Samsung Care+ overview (plans, cracked-screen fee, theft/loss deductible, when you can buy it). */
   carePlusPage: () => `${ORIGIN}/us/support/samsung-care-plus/`,
+  tvTradeInTerms: () => `${ORIGIN}/us/tv-trade-in/terms-and-conditions/`,
   supportAnswer: (id: string) => {
     if (!/^ANS\d+$/.test(id)) throw new Error(`Invalid support answer id: ${id}`);
     return `${ORIGIN}/us/support/answer/${id}/`;
