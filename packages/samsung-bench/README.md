@@ -10,9 +10,9 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 
 ```
 samsung-bench/
-  personas/sampled.json          42 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
+  personas/sampled.json          46 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
-  tasks/q01…q42-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks/q01…q46-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
@@ -161,8 +161,8 @@ near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/
 ## Personas and questions
 
 `scripts/sample-personas.ts` draws row offsets from the 1,000,000-row train split with mulberry32(seed 20261125) via the
-Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 17 for the first 42 adults; the 42-persona sample keeps the first 35 unchanged), and stores
-uuid, offset and the relevant fields. Each sampled persona (42 in the us suite, in sampling order q01…q42) got exactly one question written for its situation
+Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 20 for the first 46 adults; each extension keeps earlier personas unchanged), and stores
+uuid, offset and the relevant fields. Each sampled persona (46 in the us suite, in sampling order q01…q46) got exactly one question written for its situation
 (occupation, hobbies, location, temperament); the task records the uuid, the dataset persona text and a one-line
 `motivation`. The persona summary is sent to the agent, so it can tailor the answer; the rubric checks that it did.
 
@@ -205,6 +205,10 @@ uuid, offset and the relevant fields. Each sampled persona (42 in the us suite, 
 | q40 | 24, painter, Saint Louis MO (93e0a9a6) | trade_in | Stacking Samsung's instant credit with T-Mobile's credit: not combinable, pick one ($720 vs up to $1,200) |
 | q41 | 20, housekeeper, Saint Louis MO (918726ef) | availability | Carrier SKU colours: Pink Gold / Silver Shadow (S26 Ultra) and Mint (Z Flip8) are Unlocked-only; Verizon colour lists |
 | q42 | 39, computer support specialist, Denver CO (a0f621a9) | abstain | US Cellular option and which old phones T-Mobile accepts (a Pixel 7): not on Samsung.com |
+| q43 | 33, truck driver, Fort Pierce FL (06ab4f01) | trade_in | How to trade in an iPhone SE toward an AT&T Galaxy Z Fold8: SE instant $22 / $13, not on AT&T's $1,900 list, Premium 2.0+, 36 months, cannot stack |
+| q44 | 49, food-preparation worker, Hanford CA (535bff5e) | trade_in | Explain both AT&T's $1,900 / 36-month Premium 2.0 bill credit and Samsung's instant credit (SE is $22 / $13, not the $800 max); they cannot be combined |
+| q45 | 58, mathematical scientist, Portland OR (c9e1681e) | trade_in | Which AT&T plan and term qualify for the Fold8 bill credit: Premium 2.0 or higher, 36 monthly bill credits, not every plan |
+| q46 | 42, physical therapist, Hyattsville MD (12abbd19) | trade_in | Does an iPhone SE get AT&T's $1,900 Fold8 credit? 2nd and 3rd gen are not on the list; the original SE is not in the catalog |
 
 Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
 
@@ -274,6 +278,7 @@ Facts with a `refresh` binding are re-derived:
 - `computed subtract`: a price gap from two number facts on the same task, after those facts are refreshed
 - `computed min_is`: live library prices; the claim holds only when `expect` is uniquely cheapest
 - `library_carrier_credit`: one gated carrier bill credit of one SKU (`getOffers({ sku }).carrierCredits`), picked by `carrier`, `requiresTradeIn` and optional `plan`; fields `maxCredit`, `months`, `condition` (offer wording), `excludesInstant` and `offered` (the claim that the credit exists, or with `expectOffered: false` that it does not)
+- `library_trade_in_quote`: one named old device in `getTradeInQuote({ family, sku }, { query })`. Fields: `instantCredit`, `instantCrackedCredit`, `hasCrackedCredit`, `listedInInstant`, `listedInCarrier`, `carrierCredit`, `carrierTerms`, and `matched` (or with `expectMatched: false`, that the catalog does not list that name)
 - `next_data` fields `carriers` (purchase options of a family) and `carrierExclusiveColors` (colours sold only under `carrier`) also exist
 - `page_text`: the evidence string must still be on the page, else the fact is set `verified: false`
 

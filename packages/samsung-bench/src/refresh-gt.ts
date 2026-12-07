@@ -172,6 +172,67 @@ export function carrierExclusiveColors(rows: { carrier?: string; color?: string 
   return [...colors((c) => c === carrier)].filter((c) => !elsewhere.has(c));
 }
 
+
+export type TradeInQuoteSnap = {
+  query?: string;
+  matches: {
+    name: string;
+    listedInInstant: boolean;
+    instantCredit?: number;
+    instantCrackedCredit?: number;
+    carrierQuotes: { carrier?: string; requiresTradeIn: boolean; listed: boolean; credit?: number; terms?: string; condition?: string }[];
+  }[];
+};
+
+export type TradeInQuoteSel = { deviceName: string; carrier?: string; requiresTradeIn?: boolean };
+
+/**
+ * One named device in getTradeInQuote().matches, plus optional carrier quote fields.
+ * `matched` never throws on a miss: it is the claim "the catalog lists this device name"
+ * (or, with expectMatched false, that it does not).
+ */
+export function tradeInQuoteValue(
+  quote: TradeInQuoteSnap,
+  sel: TradeInQuoteSel,
+  field: "instantCredit" | "instantCrackedCredit" | "hasCrackedCredit" | "listedInInstant" | "listedInCarrier" | "carrierCredit" | "carrierTerms" | "matched",
+  expectMatched = true,
+  expectListed = true,
+): { value: unknown; evidence: string } {
+  const hit = quote.matches.filter((m) => m.name === sel.deviceName);
+  if (field === "matched") {
+    const value = (hit.length > 0) === expectMatched;
+    return { value, evidence: `getTradeInQuote query=${JSON.stringify(quote.query)} device=${JSON.stringify(sel.deviceName)}: ${hit.length ? "listed" : `not in matches (${quote.matches.map((m) => m.name).join(", ") || "none"})`}` };
+  }
+  if (hit.length !== 1) throw new Error(`getTradeInQuote device ${JSON.stringify(sel.deviceName)}: ${hit.length} matches`);
+  const m = hit[0]!;
+  const evBase = `getTradeInQuote "${m.name}": listedInInstant=${m.listedInInstant} instantCredit=${m.instantCredit ?? "none"} instantCrackedCredit=${m.instantCrackedCredit ?? "none"}`;
+  if (field === "listedInInstant") return { value: m.listedInInstant === expectListed, evidence: evBase };
+  if (field === "hasCrackedCredit") return { value: m.instantCrackedCredit !== undefined, evidence: evBase };
+  if (field === "instantCredit") {
+    if (m.instantCredit === undefined) throw new Error(`${m.name}: not in the instant price map`);
+    return { value: m.instantCredit, evidence: evBase };
+  }
+  if (field === "instantCrackedCredit") {
+    if (m.instantCrackedCredit === undefined) throw new Error(`${m.name}: no cracked instant credit listed`);
+    return { value: m.instantCrackedCredit, evidence: evBase };
+  }
+  const cqs = m.carrierQuotes.filter((c) => (sel.carrier === undefined || c.carrier === sel.carrier) && (sel.requiresTradeIn === undefined || c.requiresTradeIn === sel.requiresTradeIn));
+  if (cqs.length !== 1) throw new Error(`${m.name}: ${cqs.length} carrier quotes for ${sel.carrier ?? "any"}`);
+  const c = cqs[0]!;
+  const evC = `${evBase}; ${c.carrier ?? "carrier"} listed=${c.listed} credit=${c.credit ?? "none"}`;
+  if (field === "listedInCarrier") return { value: c.listed === expectListed, evidence: evC };
+  if (field === "carrierCredit") {
+    if (c.credit === undefined) throw new Error(`${m.name}: not in the ${c.carrier ?? "carrier"} price map`);
+    return { value: c.credit, evidence: evC };
+  }
+  if (field === "carrierTerms") {
+    const text = c.terms ?? c.condition ?? "";
+    if (!text) throw new Error(`${m.name}: no carrier terms`);
+    return { value: text, evidence: evC + ` terms="${text.slice(0, 240)}"` };
+  }
+  throw new Error(`unknown field ${field}`);
+}
+
 export function offerValues(offers: OfferSnap): { maxInstantTradeInCredit: number | undefined; instantDiscount: number | undefined; cannotCombine: boolean; evidence: string } {
   const publicOffers = (offers.details?.offers ?? offers.offers ?? []).filter((o) => o.public !== false);
   const trade = publicOffers.filter((o) => o.type === "TradeIn" || /trade-?in/i.test(o.title));

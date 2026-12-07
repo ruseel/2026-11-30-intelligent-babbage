@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  applyNumber, applyObservation, applySet, carrierCreditValue, carrierExclusiveColors, cheapestOf, monthDayDisplay, monthDayPattern,
+  applyNumber, applyObservation, applySet, carrierCreditValue, carrierExclusiveColors, cheapestOf, tradeInQuoteValue, monthDayDisplay, monthDayPattern,
   offerValues, parseMonthDay, patternHolds, pickVariants, priceGap, productValue, reviewValues, stampCollected,
   type ProductSnap,
 } from "../src/refresh-gt.ts";
@@ -182,4 +182,20 @@ test("carrierExclusiveColors lists colours sold under one carrier and no other",
   ];
   assert.deepEqual(carrierExclusiveColors(rows, "Unlocked"), ["Pink Gold", "Silver Shadow"]);
   assert.deepEqual(carrierExclusiveColors(rows, "Verizon"), []);
+});
+
+test("tradeInQuoteValue reads instant and carrier price-map fields for one named device", () => {
+  const quote = { query: "iPhone SE", matches: [
+    { name: "iPhone SE (3rd Generation)", listedInInstant: true, instantCredit: 22, instantCrackedCredit: 15, carrierQuotes: [{ carrier: "AT&T", requiresTradeIn: true, listed: false, terms: "min. trade-in value of $290 or more. Any condition does not apply to this credit." }] },
+    { name: "iPhone SE (2nd Gen)", listedInInstant: true, instantCredit: 13, carrierQuotes: [{ carrier: "AT&T", requiresTradeIn: true, listed: false }] },
+  ] };
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (3rd Generation)" }, "instantCredit").value, 22);
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (3rd Generation)" }, "instantCrackedCredit").value, 15);
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (2nd Gen)" }, "hasCrackedCredit").value, false);
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (3rd Generation)", carrier: "AT&T", requiresTradeIn: true }, "listedInCarrier").value, false);
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (3rd Generation)", carrier: "AT&T", requiresTradeIn: true }, "listedInCarrier", true, false).value, true, "expectListed:false holds when the device is not in the carrier map");
+  assert.throws(() => tradeInQuoteValue(quote, { deviceName: "iPhone SE (3rd Generation)", carrier: "AT&T", requiresTradeIn: true }, "carrierCredit"), /not in the AT&T price map/);
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (1st Generation)" }, "matched").value, false);
+  assert.equal(tradeInQuoteValue(quote, { deviceName: "iPhone SE (1st Generation)" }, "matched", false).value, true);
+  assert.match(String(tradeInQuoteValue(quote, { deviceName: "iPhone SE (3rd Generation)", carrier: "AT&T" }, "carrierTerms").value), /\$290/);
 });

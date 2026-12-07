@@ -36,7 +36,7 @@ export type FactBase = {
  *   Fields: currentPrice, msrpPrice, savings (msrp - current), stock ("Y" when every matching SKU has stockFlag Y),
  *   deliveryDate (most common), colors, storages, starRating, reviewCount.
  * page_text: the page's text (tags stripped, entities decoded) must still contain `contains`.
- * library_product / library_offers / library_carrier_credit / library_reviews: pi-durable-samsung SamsungService views (getProduct, getOffers, getReviews; carrier credits are per SKU).
+ * library_product / library_offers / library_carrier_credit / library_trade_in_quote / library_reviews: pi-durable-samsung SamsungService views (getProduct, getOffers, getReviews; carrier credits are per SKU).
  * computed subtract: left fact minus right fact (same task), for a price gap.
  * computed min_is: live library prices for `candidates`; the claim holds when `expect` is uniquely cheapest.
  */
@@ -46,6 +46,7 @@ export type RefreshBinding =
   | { kind: "library_product"; family: string; storage?: string; carrier?: string; color?: string; field: "currentPrice" | "msrpPrice" | "savings" | "monthlyPrice" | "inStock" | "delivery" | "badge" | "badgeEnds" }
   | { kind: "library_offers"; family: string; field: "maxInstantTradeInCredit" | "instantDiscount" | "cannotCombine" }
   | { kind: "library_carrier_credit"; family: string; sku: string; carrier: string; requiresTradeIn: boolean; plan?: string; field: "maxCredit" | "months" | "condition" | "excludesInstant" | "offered"; /** field "offered": the claim holds when the credit exists (default) or, with false, when it does not */ expectOffered?: boolean }
+  | { kind: "library_trade_in_quote"; family: string; sku?: string; query: string; deviceName: string; field: "instantCredit" | "instantCrackedCredit" | "hasCrackedCredit" | "listedInInstant" | "listedInCarrier" | "carrierCredit" | "carrierTerms" | "matched"; carrier?: string; requiresTradeIn?: boolean; /** field "matched": the claim holds when the named device is in the catalog (default) or, with false, when it is not */ expectMatched?: boolean; /** field "listedInCarrier" / "listedInInstant": with false, the claim holds when the device is not listed */ expectListed?: boolean }
   | { kind: "library_reviews"; family: string; field: "average" | "count" | "recommendPercent" }
   | { kind: "computed"; op: "subtract"; left: string; right: string }
   | { kind: "computed"; op: "min_is"; expect: string; candidates: { family: string; name: string; storage?: string; carrier?: string }[] };
