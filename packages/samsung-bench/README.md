@@ -10,9 +10,9 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 
 ```
 samsung-bench/
-  personas/sampled.json          10 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
+  personas/sampled.json          42 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
-  tasks/q01…q35-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks/q01…q42-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
@@ -161,8 +161,8 @@ near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/
 ## Personas and questions
 
 `scripts/sample-personas.ts` draws row offsets from the 1,000,000-row train split with mulberry32(seed 20261125) via the
-Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 15 for the first 35 adults), and stores
-uuid, offset and the relevant fields. Each sampled persona (35 in the us suite, in sampling order q01…q35) got exactly one question written for its situation
+Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 17 for the first 42 adults; the 42-persona sample keeps the first 35 unchanged), and stores
+uuid, offset and the relevant fields. Each sampled persona (42 in the us suite, in sampling order q01…q42) got exactly one question written for its situation
 (occupation, hobbies, location, temperament); the task records the uuid, the dataset persona text and a one-line
 `motivation`. The persona summary is sent to the agent, so it can tailor the answer; the rubric checks that it did.
 
@@ -198,6 +198,13 @@ uuid, offset and the relevant fields. Each sampled persona (35 in the us suite, 
 | q33 | 18, musician / music-tech student, Ridley Park PA (5f5b5443) | trade_in | old tablet + watch toward a Watch9: both eligible types, up to $250, limit 1 trade-in per purchase |
 | q34 | 29, retail salesperson who reads policies, Grand Blanc MI (ee2399e9) | trade_in | Tab S12 Ultra: up to $550, charge-back if not shipped in 15 days, rejected = $0 and 7 days to request it back |
 | q35 | 48, finance manager replacing a living-room TV, Malverne NY (d656fa11) | trade_in | TV trade-in: Samsung hauls the old TV away at delivery, factory reset, one TV per purchase, not returned |
+| q36 | 51, housekeeping supervisor, Alpharetta GA (96bd683d) | trade_in | AT&T customer: Samsung's $720 instant credit vs AT&T's $1,200 bill credit on the S26 Ultra (two programs, 36 monthly credits, Premium 2.0) |
+| q37 | 71, retiree, Fergus Falls MN (b79576d1) | trade_in | Verizon S26 Ultra credit with no trade-in: up to $296, Simplicity plan, 36 months of bill credits |
+| q38 | 45, machinery mechanic, Baldwin Park CA (47f6d1d2) | trade_in | AT&T Premium 2.0 on the Z Fold8 Ultra: up to $1,900 over 36 months vs Samsung's $800 instant credit |
+| q39 | 77, retired engineer, Essex Junction VT (a4afbde2) | trade_in | T-Mobile plan tiers on the S26 Ultra: $1,000 Go5G Plus / Experience More, $1,200 Experience Beyond / Go5G Next, $300 other, 24 months |
+| q40 | 24, painter, Saint Louis MO (93e0a9a6) | trade_in | Stacking Samsung's instant credit with T-Mobile's credit: not combinable, pick one ($720 vs up to $1,200) |
+| q41 | 20, housekeeper, Saint Louis MO (918726ef) | availability | Carrier SKU colours: Pink Gold / Silver Shadow (S26 Ultra) and Mint (Z Flip8) are Unlocked-only; Verizon colour lists |
+| q42 | 39, computer support specialist, Denver CO (a0f621a9) | abstain | US Cellular option and which old phones T-Mobile accepts (a Pixel 7): not on Samsung.com |
 
 Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
 
@@ -266,6 +273,8 @@ Facts with a `refresh` binding are re-derived:
 - `library_product` / `library_offers` / `library_reviews`: `SamsungService.getProduct`, `getOffers`, and `getReviews` (live prices, stock, delivery, badges, monthly, trade-in, review figures)
 - `computed subtract`: a price gap from two number facts on the same task, after those facts are refreshed
 - `computed min_is`: live library prices; the claim holds only when `expect` is uniquely cheapest
+- `library_carrier_credit`: one gated carrier bill credit of one SKU (`getOffers({ sku }).carrierCredits`), picked by `carrier`, `requiresTradeIn` and optional `plan`; fields `maxCredit`, `months`, `condition` (offer wording), `excludesInstant` and `offered` (the claim that the credit exists, or with `expectOffered: false` that it does not)
+- `next_data` fields `carriers` (purchase options of a family) and `carrierExclusiveColors` (colours sold only under `carrier`) also exist
 - `page_text`: the evidence string must still be on the page, else the fact is set `verified: false`
 
 A fetch/parse failure leaves the fact unchanged and is reported; values are never guessed. When a date-bearing regex

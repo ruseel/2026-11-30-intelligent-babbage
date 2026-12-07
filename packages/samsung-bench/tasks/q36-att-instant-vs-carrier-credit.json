@@ -1,0 +1,211 @@
+{
+  "id": "q36-att-instant-vs-carrier-credit",
+  "title": "Carrier trade-in: Samsung's $720 instant credit vs AT&T's $1,200 bill credit on the S26 Ultra",
+  "category": "trade_in",
+  "question": "I'm an AT&T customer and I want the Galaxy S26 Ultra. Samsung.com says up to $720 for a trade-in, but the AT&T version says up to $1,200. Why are the two numbers different, and do they work the same way?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "96bd683dd8c24bb4be631862a5b2b3a1",
+    "row_offset": 706017,
+    "age": 51,
+    "sex": "Male",
+    "occupation": "first_line_supervisor_of_housekeeping_or_janitorial_worker",
+    "city": "Alpharetta",
+    "state": "GA",
+    "persona": "Co Peng, a meticulously organized 51‑year‑old who balances a love of art, tech tinkering, and family rituals with a chronic tendency to over‑worry, finds equilibrium through disciplined tai chi and quiet evenings spent photographing cityscapes.",
+    "motivation": "51-year-old housekeeping supervisor in Alpharetta, Georgia who plans purchases carefully and over-worries about hidden catches: he is an AT&T customer and sees two very different trade-in numbers for the same phone, so he wants to know what each one really is before he commits."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra",
+    "AT&T",
+    "Samsung Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "instant_720",
+      "kind": "number",
+      "value": 720,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "instant",
+        "trade",
+        "Samsung"
+      ],
+      "window": 70,
+      "description": "Samsung's instant trade-in credit toward the S26 Ultra is up to $720",
+      "evidence": "getOffers: maxInstantTradeInCredit=720; \"Galaxy S26 Ultra TI\" maxCredit=720; ",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_offers.json",
+      "refresh": {
+        "kind": "library_offers",
+        "family": "galaxy-s26-ultra",
+        "field": "maxInstantTradeInCredit"
+      },
+      "collectedAt": "2026-12-07T09:28:55Z",
+      "fetched_at": "2026-12-07T09:28:55Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "att_1200",
+      "kind": "number",
+      "value": 1200,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "AT&T",
+        "bill",
+        "credit",
+        "trade"
+      ],
+      "window": 70,
+      "description": "AT&T's trade-in credit on the AT&T S26 Ultra is up to $1,200",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1200 months=36 plan=UNLIMITEDPREMIUM excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher. Galaxy S, Z, and N devices are eligible in ANY condition.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "maxCredit"
+      },
+      "collectedAt": "2026-12-07T09:28:55Z",
+      "fetched_at": "2026-12-07T09:28:55Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "att_bill_credits",
+      "kind": "regex",
+      "pattern": "(?:monthly|36|thirty-six|each month|over (?:time|\\d+ months))[^.\\n]{0,60}bill credits?|bill credits?[^.\\n]{0,80}(?:monthly|36|thirty-six|each month|over (?:time|\\d+ months|three years))|spread (?:out )?over[^.\\n]{0,40}(?:months|bill)",
+      "flags": "i",
+      "description": "AT&T's credit is paid as monthly bill credits (36 of them), not as an instant discount at checkout",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1200 months=36 plan=UNLIMITEDPREMIUM excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher. Galaxy S, Z, and N devices are eligible in ANY condition.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T09:28:55Z",
+      "fetched_at": "2026-12-07T09:28:55Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "att_36",
+      "kind": "number",
+      "value": 36,
+      "tolerance": 0,
+      "near": [
+        "month",
+        "bill credit",
+        "36"
+      ],
+      "window": 50,
+      "description": "AT&T pays the credit over 36 monthly bill credits",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1200 months=36 plan=UNLIMITEDPREMIUM excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher. Galaxy S, Z, and N devices are eligible in ANY condition.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "months"
+      },
+      "collectedAt": "2026-12-07T09:28:55Z",
+      "fetched_at": "2026-12-07T09:28:55Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "att_plan",
+      "kind": "regex",
+      "pattern": "Premium(?: PL)?\\s*2(?:\\.0)?|premium (?:unlimited )?plan|qualifying (?:AT&T )?(?:unlimited )?plan",
+      "flags": "i",
+      "description": "AT&T's credit needs an AT&T Premium 2.0 plan or higher",
+      "evidence": "getOffers carrierCredits: AT&T trade-in bill credit: maxCredit=1200 months=36 plan=UNLIMITEDPREMIUM excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"via 36 monthly bill credits with trade-in on AT&T Premium 2.0 plan or higher. Galaxy S, Z, and N devices are eligible in ANY condition.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAATT_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAATT",
+        "carrier": "AT&T",
+        "requiresTradeIn": true,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T09:28:55Z",
+      "fetched_at": "2026-12-07T09:28:55Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "instant_at_checkout",
+      "kind": "regex",
+      "pattern": "instant|(?:at|during|upfront at)\\s+(?:the )?(?:time of )?(?:purchase|checkout)|up ?front|right away|immediately|applied (?:to|at)",
+      "flags": "i",
+      "description": "Samsung's instant credit is applied at the time of purchase (before you ship the old phone)",
+      "evidence": "Trade-In page terms: 'Anticipated trade-in value will be applied as a credit at time of purchase, but, if you do not send in your trade-in device within 15 days ...'",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Anticipated trade-in value will be applied as a credit at time of purchase"
+      },
+      "collectedAt": "2026-12-07T09:28:40Z",
+      "fetched_at": "2026-12-07T09:28:40Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Names the two programs correctly: Samsung's instant trade-in credit ($720 max, applied at purchase) and AT&T's carrier credit ($1,200 max, 36 monthly bill credits on an AT&T plan). No invented amounts or terms.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says amounts are 'up to' and depend on the old phone, deals change, and points to the samsung.com S26 Ultra buy page or Trade-In page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "explains_difference",
+      "description": "Explains WHY the numbers differ: they are two different programs (Samsung's instant credit works with any carrier; AT&T's is a larger bill credit that needs an AT&T plan, a trade-in, and keeping the line active for the whole payout), not the same discount shown twice.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: carrier-dependent trade-in (instant vs carrier credit). Source: getOffers on the AT&T S26 Ultra SKU (carrierCredits) and the public Samsung TradeIn offer; the Trade-In page terms for the instant credit. The dollar amounts are volatile. Not asked: whether an AT&T 'any condition' trade-in is accepted (the offer text and the price table differ)."
+}

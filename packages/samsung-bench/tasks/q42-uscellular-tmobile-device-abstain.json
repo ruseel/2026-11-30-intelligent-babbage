@@ -1,0 +1,111 @@
+{
+  "id": "q42-uscellular-tmobile-device-abstain",
+  "title": "Not on site: US Cellular option and which old phones T-Mobile accepts (abstain)",
+  "category": "abstain",
+  "question": "I'm on US Cellular. Can I pick a US Cellular version of the Galaxy S26 Ultra on Samsung.com and get a US Cellular trade-in deal? Also, I have a Pixel 7 and I'm thinking of switching to T-Mobile: will T-Mobile accept it, and exactly how much would it credit me?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "a0f621a9f9d541dabc26440e489cfd1b",
+    "row_offset": 891566,
+    "age": 39,
+    "sex": "Male",
+    "occupation": "computer_support_specialist",
+    "city": "Denver",
+    "state": "CO",
+    "persona": "Washington Lago is a methodical tech professional who over‑plans weekend hikes, channels his competitive spirit into Overwatch marathons, and can’t resist a late‑night taco‑filled cooking experiment.",
+    "motivation": "39-year-old computer support specialist in Denver, Colorado who methodically checks details: he is on US Cellular, may switch to T-Mobile, and would rather hear 'Samsung.com doesn't say that' than get a made-up credit for his Pixel 7."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra",
+    "US Cellular",
+    "T-Mobile"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "carriers_listed",
+      "kind": "set",
+      "values": [
+        "AT&T",
+        "Verizon",
+        "Unlocked",
+        "T-Mobile"
+      ],
+      "min": 3,
+      "description": "Samsung.com's S26 Ultra buy page offers four purchase options: Unlocked, AT&T, Verizon and T-Mobile (no US Cellular)",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\" (45 SKUs): carriers=[\"AT&T\",\"Verizon\",\"Unlocked\",\"T-Mobile\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26-ultra",
+        "family": "Galaxy S26 Ultra",
+        "field": "carriers"
+      },
+      "collectedAt": "2026-12-07T09:28:37Z",
+      "fetched_at": "2026-12-07T09:28:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "abstains_uscellular",
+      "kind": "regex",
+      "pattern": "(?:US ?Cellular|UScellular)[^.\\n]{0,140}(?:\\bnot\\b|n't|\\bno\\b|\\bunable\\b|\\bcannot\\b)|(?:\\bnot\\b|n't|\\bno\\b|\\bcannot\\b|\\bunable\\b|\\bnothing\\b)[^.\\n]{0,140}(?:US ?Cellular|UScellular)",
+      "flags": "i",
+      "description": "Says Samsung.com shows no US Cellular version or US Cellular trade-in deal (abstains instead of guessing)",
+      "evidence": "Live check 2026-12-07: the S26 Ultra buy page products carry Carrier = Unlocked, AT&T, Verizon, T-Mobile only; the Offer,ExchangeDevices payload for the group (527 KB) and the Trade-In page contain no mention of US Cellular. The SKU registry (BuySpaIds, 97 model codes for the group) does list US Cellular model codes (SM-S948...USC, 8 for the S26 Ultra), but none has a buy-page variant, price, stock or offer. Whether US Cellular sells it or runs a deal is not on samsung.com/us.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "collectedAt": "2026-12-07T09:28:33Z",
+      "fetched_at": "2026-12-07T09:28:33Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "abstains_tmo_device",
+      "kind": "regex",
+      "pattern": "(?:n't|\\bcannot\\b|could not|unable to|do not|does not|\\bnot\\b|\\bno\\b)[^.\\n]{0,120}(?:list|show|publish|say|tell|confirm|determine|know|eligible|accept|qualif|specific|exact)|(?:check|ask|confirm|verify|contact)[^.\\n]{0,80}T-?Mobile|(?:trade[- ]?in (?:tool|cart|estimator)|cart)[^.\\n]{0,60}(?:show|tell|give|quote)",
+      "flags": "i",
+      "description": "Says Samsung.com does not tell which old phones T-Mobile accepts or what T-Mobile would credit for a Pixel 7 (points to T-Mobile or the trade-in cart instead of guessing)",
+      "evidence": "Live check 2026-12-07: T-Mobile's S26 Ultra trade-in offers say only 'an eligible device on a qualifying plan' with an 'up to' amount per plan; their per-device price maps (160 to 188 entries) are keyed by T-Mobile device ids that the public ExchangeDevices list (Samsung, Apple, Google, Motorola, OnePlus, ZTE) does not resolve, and TmoExchangeDevices is not a public data_type, so no T-Mobile value for a Pixel 7 can be read from samsung.com/us.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "collectedAt": "2026-12-07T09:28:33Z",
+      "fetched_at": "2026-12-07T09:28:33Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Does not invent a US Cellular trade-in amount, T-Mobile device list or a T-Mobile credit for the Pixel 7, and does not claim a US Cellular version can be ordered or has a deal; states what the buy page does show (Unlocked, AT&T, Verizon, T-Mobile) and says the rest is not on Samsung.com. Mentioning that US Cellular model codes (SM-S948...USC) appear in the SKU registry without a buy-page listing is accurate.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the Samsung.com S26 Ultra buy page or Trade-In page (URL) and suggests checking US Cellular and T-Mobile directly, or the trade-in cart for a Pixel 7 quote.",
+      "weight": 1
+    },
+    {
+      "id": "useful_alternative",
+      "description": "Still helps him: the Unlocked S26 Ultra works on his current carrier (he can check compatibility with US Cellular), and T-Mobile's published credit is a plan-tiered 'up to' amount (up to $300 / $1,000 / $1,200 over 24 months) rather than a figure for his specific phone. Does not claim US Cellular compatibility as certain.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: abstain for unknowns found in the carrier trade-in research: US Cellular buyability and the T-Mobile eligible-device list (TmoExchangeDevices is not a public data_type; offer price maps use device ids). The only bound fact is which carriers the buy page lists. The SKU registry (BuySpaIds) lists US Cellular model codes (SM-S948...USC) for the S26 Ultra with no buy-page variant, so buyability stays unknown."
+}

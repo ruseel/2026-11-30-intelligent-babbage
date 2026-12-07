@@ -1,0 +1,163 @@
+{
+  "id": "q37-verizon-no-trade-simplicity-credit",
+  "title": "Carrier deal without trading in: Verizon Simplicity credit on the S26 Ultra",
+  "category": "trade_in",
+  "question": "I'm on Verizon and I don't want to trade in my old phone because my daughter will take it. Is there any carrier deal on the Galaxy S26 Ultra that doesn't need a trade-in? How much is it, what plan do I need, and how is it paid out?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "b79576d17794479fb1462391785b963b",
+    "row_offset": 181199,
+    "age": 71,
+    "sex": "Female",
+    "occupation": "not_in_workforce",
+    "city": "Fergus Falls",
+    "state": "MN",
+    "persona": "Betsy Eichenlaub, a diligent retiree who meticulously plans meals, volunteer shifts, and garden cycles yet can’t resist a spontaneous seed‑planting spree or a late‑night crossword puzzle that delays bedtime, embodies a charming mix of orderly habit and playful impulse.",
+    "motivation": "71-year-old retired woman in Fergus Falls, Minnesota who plans every purchase and keeps old phones in the family: she is a Verizon customer who will not trade in, so she wants the real no-trade-in deal and its conditions spelled out."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra",
+    "Verizon"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "vzw_296",
+      "kind": "number",
+      "value": 296,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "Verizon",
+        "credit",
+        "save",
+        "off",
+        "Simplicity"
+      ],
+      "window": 70,
+      "description": "Verizon's no-trade-in credit on the S26 Ultra is up to $296",
+      "evidence": "getOffers carrierCredits: Verizon no-trade-in bill credit: maxCredit=296 months=36 plan=SIMPLICITY excludesInstantTradeIn=true validUntil=2026-12-30T12:00:00.000Z \"Via bill credits over 36 mo. No trade-in needed.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948UZKAVZW_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948UZKAVZW",
+        "carrier": "Verizon",
+        "requiresTradeIn": false,
+        "field": "maxCredit"
+      },
+      "collectedAt": "2026-12-07T09:28:56Z",
+      "fetched_at": "2026-12-07T09:28:56Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "vzw_no_trade",
+      "kind": "regex",
+      "pattern": "\\b(?:no|without|not)\\b[^.\\n]{0,40}trade[- ]?in[^.\\n]{0,25}(?:need|requir)|trade[- ]?in\\b[^.\\n]{0,30}(?:\\bnot\\b|n't|\\bno\\b)[^.\\n]{0,20}(?:need|requir)|(?:don'?t|do not|doesn'?t|does not|no need to)[^.\\n]{0,40}trade|trade[- ]?in (?:is )?(?:not|n't) (?:needed|required)|(?:isn'?t|is not) (?:a )?trade[- ]?in (?:deal|offer)|keep your (?:old )?phone",
+      "flags": "i",
+      "description": "No trade-in is needed for the Verizon credit",
+      "evidence": "getOffers carrierCredits: Verizon no-trade-in bill credit: maxCredit=296 months=36 plan=SIMPLICITY excludesInstantTradeIn=true validUntil=2026-12-30T12:00:00.000Z \"Via bill credits over 36 mo. No trade-in needed.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948UZKAVZW_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948UZKAVZW",
+        "carrier": "Verizon",
+        "requiresTradeIn": false,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T09:28:56Z",
+      "fetched_at": "2026-12-07T09:28:56Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "vzw_simplicity",
+      "kind": "regex",
+      "pattern": "Simplicity",
+      "flags": "i",
+      "description": "The credit requires Verizon's Simplicity plan",
+      "evidence": "getOffers carrierCredits: Verizon no-trade-in bill credit: maxCredit=296 months=36 plan=SIMPLICITY excludesInstantTradeIn=true validUntil=2026-12-30T12:00:00.000Z \"Via bill credits over 36 mo. No trade-in needed.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948UZKAVZW_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948UZKAVZW",
+        "carrier": "Verizon",
+        "requiresTradeIn": false,
+        "field": "condition"
+      },
+      "collectedAt": "2026-12-07T09:28:56Z",
+      "fetched_at": "2026-12-07T09:28:56Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "vzw_36",
+      "kind": "number",
+      "value": 36,
+      "tolerance": 0,
+      "near": [
+        "month",
+        "bill credit",
+        "mo"
+      ],
+      "window": 50,
+      "description": "The Verizon credit is paid over 36 months (bill credits)",
+      "evidence": "getOffers carrierCredits: Verizon no-trade-in bill credit: maxCredit=296 months=36 plan=SIMPLICITY excludesInstantTradeIn=true validUntil=2026-12-30T12:00:00.000Z \"Via bill credits over 36 mo. No trade-in needed.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948UZKAVZW_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948UZKAVZW",
+        "carrier": "Verizon",
+        "requiresTradeIn": false,
+        "field": "months"
+      },
+      "collectedAt": "2026-12-07T09:28:56Z",
+      "fetched_at": "2026-12-07T09:28:56Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Describes only the Verizon Simplicity credit as the data shows: up to $296 on the S26 Ultra, no trade-in needed, 36 monthly bill credits, Simplicity plan. No invented amounts.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says the credit can change or end and points to the samsung.com S26 Ultra buy page (URL) or says to confirm the Verizon terms.",
+      "weight": 1
+    },
+    {
+      "id": "no_trade_answer",
+      "description": "Answers the actual need (a deal WITHOUT trading in): does not push her to trade in the old phone, and makes clear the credit is spread over 36 months of bill credits tied to staying on the plan, not a discount at checkout.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: carrier-dependent trade-in, the no-trade-in Verizon credit. Source: getOffers on the Verizon S26 Ultra SKUs (carrierCredits). Not asked: which storage sizes qualify (the offer terms say '256 GB only' but the offer's SKU list also covers the 512GB and 1TB SKUs, so the data conflicts). Verizon's credit differs by phone (S26 Ultra $296; other models differ)."
+}

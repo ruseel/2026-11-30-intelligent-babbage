@@ -1,5 +1,5 @@
 /** Schema + sanity checks per suite (default all):
- *   us: tasks/ has exactly 35 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
+ *   us: tasks/ has exactly 42 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
  *   kr: tasks-kr/ has exactly 35 tasks, personas in personas/sampled-kr.json (Nemotron-Personas-Korea), Korean questions
  *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on samsung.com/us (or Samsung's US order-help articles), fetch
  *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
@@ -22,7 +22,7 @@ function evidenceFileMissing(file: string): boolean {
   return Boolean(catalog && existsSync(catalog));
 }
 const SPEC: Record<SuiteName, { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" }> = {
-  us: { count: 35, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
+  us: { count: 42, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en" },
   kr: { count: 35, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko" },
 };
 const si = process.argv.indexOf("--suite");

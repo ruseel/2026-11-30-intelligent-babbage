@@ -1,0 +1,163 @@
+{
+  "id": "q41-carrier-sku-exclusive-colors",
+  "title": "Carrier SKU colours: Pink Gold S26 Ultra and Mint Z Flip8 vs the Verizon versions",
+  "category": "availability",
+  "question": "I have my heart set on a colour I saw on Samsung.com: Pink Gold on the Galaxy S26 Ultra or Mint on the Galaxy Z Flip8. I'm on Verizon and want to finance through them with their deal. Can I get either of those colours on the Verizon version? Which colours does Verizon actually offer for each phone?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "918726ef970b4ee4a4e67b0967de3481",
+    "row_offset": 308759,
+    "age": 20,
+    "sex": "Female",
+    "occupation": "maid_or_housekeeping_cleaner",
+    "city": "Saint Louis",
+    "state": "MO",
+    "persona": "Stacey Hughes is a curiosity‑driven, art‑obsessed cleaner who swaps spreadsheets for sketchbooks, bursts into spontaneous dance at every chance, and occasionally lets her love of thrifted treasures derail her budgeting.",
+    "motivation": "20-year-old art-loving housekeeper in Saint Louis, Missouri who is on a tight budget and picks phones by colour: she has her heart set on Pink Gold or Mint, wants to finance through Verizon, and needs to know whether those colours come on the carrier version."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra",
+    "Galaxy Z Flip8",
+    "Verizon"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "s26u_unlocked_only",
+      "kind": "set",
+      "values": [
+        "Pink Gold",
+        "Silver Shadow"
+      ],
+      "min": 1,
+      "description": "On the Galaxy S26 Ultra, Pink Gold and Silver Shadow are sold only as the Unlocked model (not on the AT&T, Verizon or T-Mobile versions)",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Unlocked (18 SKUs): carrierExclusiveColors=[\"Pink Gold\",\"Silver Shadow\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26-ultra",
+        "family": "Galaxy S26 Ultra",
+        "field": "carrierExclusiveColors",
+        "carrier": "Unlocked"
+      },
+      "collectedAt": "2026-12-07T09:28:37Z",
+      "fetched_at": "2026-12-07T09:28:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "flip8_unlocked_only",
+      "kind": "set",
+      "values": [
+        "Mint"
+      ],
+      "description": "On the Galaxy Z Flip8, Mint is sold only as the Unlocked model",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\", Carrier=Unlocked (8 SKUs): carrierExclusiveColors=[\"Mint\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "evidence_file": "next-data_galaxy-z-flip8_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-z-flip8",
+        "family": "Galaxy Z Flip8",
+        "field": "carrierExclusiveColors",
+        "carrier": "Unlocked"
+      },
+      "collectedAt": "2026-12-07T09:28:38Z",
+      "fetched_at": "2026-12-07T09:28:38Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "vzw_s26u_colors",
+      "kind": "set",
+      "values": [
+        "Sky Blue",
+        "Black",
+        "Cobalt Violet",
+        "White"
+      ],
+      "min": 3,
+      "description": "Verizon's Galaxy S26 Ultra comes in Black, Cobalt Violet, Sky Blue and White",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 Ultra\", Carrier=Verizon (9 SKUs): colors=[\"Sky Blue\",\"Black\",\"Cobalt Violet\",\"White\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26-ultra",
+        "family": "Galaxy S26 Ultra",
+        "field": "colors",
+        "carrier": "Verizon"
+      },
+      "collectedAt": "2026-12-07T09:28:37Z",
+      "fetched_at": "2026-12-07T09:28:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "vzw_flip8_colors",
+      "kind": "set",
+      "values": [
+        "Pink",
+        "Graphite",
+        "Cream"
+      ],
+      "min": 2,
+      "description": "Verizon's Galaxy Z Flip8 comes in Cream, Graphite and Pink",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy Z Flip8\", Carrier=Verizon (6 SKUs): colors=[\"Pink\",\"Graphite\",\"Cream\"]",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "evidence_file": "next-data_galaxy-z-flip8_buy.json",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-z-flip8",
+        "family": "Galaxy Z Flip8",
+        "field": "colors",
+        "carrier": "Verizon"
+      },
+      "collectedAt": "2026-12-07T09:28:38Z",
+      "fetched_at": "2026-12-07T09:28:38Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Says neither colour comes on the Verizon version (Pink Gold, and Silver Shadow, are Unlocked-only on the S26 Ultra; Mint is Unlocked-only on the Z Flip8) and lists Verizon's actual colours. No colour is invented for Verizon.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes colour availability can change and points to the samsung.com buy pages (URLs).",
+      "weight": 1
+    },
+    {
+      "id": "neither_on_verizon",
+      "description": "Says clearly that neither Pink Gold (S26 Ultra) nor Mint (Z Flip8) is offered on the Verizon version; they are Unlocked-only. Does not suggest either colour exists on Verizon.",
+      "weight": 2
+    },
+    {
+      "id": "options_offered",
+      "description": "Offers her a real way forward: pick a Verizon colour, or buy the Unlocked model in the colour she wants (and says the Unlocked model does not come with Verizon's carrier deal as such, without inventing terms).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: carrier-SKU colour availability. Source: each buy page's __NEXT_DATA__ product list (Color per Carrier attribute). Unlocked-only colours are derived (colours present only under Carrier=Unlocked). Product availability and colours are volatile."
+}

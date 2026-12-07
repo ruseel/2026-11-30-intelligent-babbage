@@ -1,0 +1,210 @@
+{
+  "id": "q39-tmobile-plan-tiered-trade-in",
+  "title": "T-Mobile trade-in credit by plan tier on the S26 Ultra",
+  "category": "trade_in",
+  "question": "I'm on T-Mobile Go5G Plus and I'm thinking about the Galaxy S26 Ultra from T-Mobile with a trade-in. How much would T-Mobile credit me at most? Would I get more on a different plan, or less on a basic one, and how long is the credit paid out?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "a4afbde284b64046966e07f972c1c753",
+    "row_offset": 556373,
+    "age": 77,
+    "sex": "Female",
+    "occupation": "not_in_workforce",
+    "city": "Essex Junction",
+    "state": "VT",
+    "persona": "Kimberly Shuler blends methodical engineering precision with a lifelong curiosity, channeling it into community mentorship, meticulous gardening, and a disciplined yet occasionally indulgent lifestyle.",
+    "motivation": "77-year-old retired woman engineer in Essex Junction, Vermont who reads the fine print: she is on T-Mobile Go5G Plus and wants to know how her plan changes the trade-in credit on a Galaxy S26 Ultra and how long it takes to receive it."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra",
+    "T-Mobile"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "tmo_plus_1000",
+      "kind": "number",
+      "value": 1000,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "Go5G Plus",
+        "Experience More",
+        "your plan",
+        "T-Mobile",
+        "credit"
+      ],
+      "window": 80,
+      "description": "On T-Mobile Go5G Plus (or Experience More) the trade-in credit is up to $1,000",
+      "evidence": "getOffers carrierCredits: T-Mobile trade-in bill credit (plan GO5GPLUS): maxCredit=1000 months=24 plan=GO5GPLUS excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"With up to 24 monthly bill credits when you trade in an eligible device on an Experience More or Go5G Plus plan.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAXAU_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAXAU",
+        "carrier": "T-Mobile",
+        "requiresTradeIn": true,
+        "field": "maxCredit",
+        "plan": "GO5GPLUS"
+      },
+      "collectedAt": "2026-12-07T09:28:59Z",
+      "fetched_at": "2026-12-07T09:28:59Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "tmo_beyond_1200",
+      "kind": "number",
+      "value": 1200,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "Experience Beyond",
+        "Go5G Next",
+        "higher",
+        "more",
+        "top"
+      ],
+      "window": 80,
+      "description": "On Experience Beyond or Go5G Next the trade-in credit is up to $1,200",
+      "evidence": "getOffers carrierCredits: T-Mobile trade-in bill credit (plan GO5GNEXTEXPBEYOND): maxCredit=1200 months=24 plan=GO5GNEXTEXPBEYOND excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"With up to 24 monthly bill credits when you trade in an eligible device on an Experience Beyond or Go5G Next plan.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAXAU_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAXAU",
+        "carrier": "T-Mobile",
+        "requiresTradeIn": true,
+        "field": "maxCredit",
+        "plan": "GO5GNEXTEXPBEYOND"
+      },
+      "collectedAt": "2026-12-07T09:28:59Z",
+      "fetched_at": "2026-12-07T09:28:59Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "tmo_other_300",
+      "kind": "number",
+      "value": 300,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "other",
+        "qualifying",
+        "basic",
+        "lower",
+        "any",
+        "cheaper"
+      ],
+      "window": 80,
+      "description": "On other qualifying plans the trade-in credit is up to $300",
+      "evidence": "getOffers carrierCredits: T-Mobile trade-in bill credit (plan ALL): maxCredit=300 months=24 plan=ALL excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"With up to 24 monthly bill credits when you trade in an eligible device on a qualifying plan.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAXAU_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAXAU",
+        "carrier": "T-Mobile",
+        "requiresTradeIn": true,
+        "field": "maxCredit",
+        "plan": "ALL"
+      },
+      "collectedAt": "2026-12-07T09:28:59Z",
+      "fetched_at": "2026-12-07T09:28:59Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "tmo_24",
+      "kind": "number",
+      "value": 24,
+      "tolerance": 0,
+      "near": [
+        "month",
+        "bill credit",
+        "24"
+      ],
+      "window": 50,
+      "description": "T-Mobile pays the credit as 24 monthly bill credits",
+      "evidence": "getOffers carrierCredits: T-Mobile trade-in bill credit (plan GO5GPLUS): maxCredit=1000 months=24 plan=GO5GPLUS excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"With up to 24 monthly bill credits when you trade in an eligible device on an Experience More or Go5G Plus plan.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAXAU_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAXAU",
+        "carrier": "T-Mobile",
+        "requiresTradeIn": true,
+        "field": "months",
+        "plan": "GO5GPLUS"
+      },
+      "collectedAt": "2026-12-07T09:28:59Z",
+      "fetched_at": "2026-12-07T09:28:59Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "tmo_bill_credits",
+      "kind": "regex",
+      "pattern": "(?:monthly|24|each month|over (?:time|\\d+ months))[^.\\n]{0,60}bill credits?|bill credits?[^.\\n]{0,80}(?:monthly|24|each month|over (?:time|\\d+ months|two years))",
+      "flags": "i",
+      "description": "The T-Mobile credit is paid as monthly bill credits, not at checkout",
+      "evidence": "getOffers carrierCredits: T-Mobile trade-in bill credit (plan GO5GPLUS): maxCredit=1000 months=24 plan=GO5GPLUS excludesInstantTradeIn=true validUntil=2026-12-31T12:00:00.000Z \"With up to 24 monthly bill credits when you trade in an eligible device on an Experience More or Go5G Plus plan.\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "evidence_file": "lib_galaxy-s26-ultra_SM-S948ULBAXAU_offers.json",
+      "refresh": {
+        "kind": "library_carrier_credit",
+        "family": "galaxy-s26-ultra",
+        "sku": "SM-S948ULBAXAU",
+        "carrier": "T-Mobile",
+        "requiresTradeIn": true,
+        "field": "condition",
+        "plan": "GO5GPLUS"
+      },
+      "collectedAt": "2026-12-07T09:28:59Z",
+      "fetched_at": "2026-12-07T09:28:59Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Gives the three T-Mobile tiers exactly as the data shows ($1,000 Go5G Plus / Experience More, $1,200 Experience Beyond / Go5G Next, $300 other qualifying plans, 24 monthly bill credits) and labels them as maximums. No invented amounts.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says the amounts are 'up to', depend on the old phone and change, and points to the samsung.com S26 Ultra buy page (URL) or says to confirm with T-Mobile.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_device_list",
+      "description": "Does not claim which old phones T-Mobile accepts or what a specific old phone is worth (Samsung.com shows the amount per device only in the trade-in cart); says the $1,000 is the most for her plan, not a guaranteed amount.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: carrier-dependent trade-in, T-Mobile plan tiers. Source: getOffers on the T-Mobile S26 Ultra SKU (carrierCredits, plan codes GO5GPLUS / GO5GNEXTEXPBEYOND / ALL). The eligible-device list is not published on samsung.com (device ids are not resolvable to names), so it is not asked."
+}
