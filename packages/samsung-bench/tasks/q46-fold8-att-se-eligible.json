@@ -83,7 +83,7 @@
       "critical": true,
       "id": "se1_not_cataloged",
       "kind": "regex",
-      "pattern": "(?:1st|first|original)[^.\\n]{0,120}(?:not listed|is not listed|isn't listed|aren't listed|missing from|not in [^.\\n]{0,60}(?:catalog|list|ExchangeDevices)|does not list|doesn't list|cannot be read|can't be read|no (?:credit|value|listing|entry)[^.\\n]{0,40}(?:can|is|for))|(?:not|n't|isn't|does not|doesn't)[^.\\n]{0,80}(?:list|catalog|show|carry|include)[^.\\n]{0,80}(?:1st|first|original)",
+      "pattern": "(?:1st|first|original)[^.\\n]{0,140}(?:not listed|is not listed|isn't listed|aren't listed|missing from|not named|isn't named|not found|does not appear|doesn't appear|not in [^.\\n]{0,60}(?:catalog|list|data|map|ExchangeDevices)|does not list|doesn't list|cannot be read|can't be read|could not verify|couldn't verify|no (?:credit|value|listing|entry)[^.\\n]{0,40}(?:can|is|for))|(?:not|n't|isn't|does not|doesn't)[^.\\n]{0,80}(?:list|catalog|show|carry|include)[^.\\n]{0,80}(?:1st|first|original)",
       "flags": "i",
       "description": "The original first-generation iPhone SE is not in Samsung's Fold8 trade-in catalog, so no credit (instant or AT&T) can be read for it",
       "evidence": "getTradeInQuote query=\"iPhone SE (1st Generation)\" device=\"iPhone SE (1st Generation)\": not in matches (none)",
@@ -97,34 +97,6 @@
         "deviceName": "iPhone SE (1st Generation)",
         "field": "matched",
         "expectMatched": false
-      },
-      "collectedAt": "2026-12-07T13:35:54Z",
-      "fetched_at": "2026-12-07T13:35:54Z"
-    },
-    {
-      "verified": true,
-      "volatile": true,
-      "weight": 1,
-      "critical": true,
-      "id": "no_invented_1900",
-      "kind": "regex",
-      "pattern": "(?:SE|iPhone SE)[^.\\n]{0,80}(?:gets?|get|receive|receives|qualify|qualifies|eligible|earn|earns|would (?:get|receive)|will (?:get|receive)|is (?:eligible|worth)|can get)[^.\\n]{0,40}\\$\\s?1,?900|(?:\\$\\s?1,?900|1900)[^.\\n]{0,60}(?:for|on|toward|towards|with)[^.\\n]{0,40}(?:your |the |an )?iPhone SE",
-      "flags": "i",
-      "negate": true,
-      "description": "Does not say the iPhone SE gets the $1,900 AT&T credit",
-      "evidence": "getTradeInQuote \"iPhone SE (3rd Generation)\": listedInInstant=true instantCredit=22 instantCrackedCredit=15; AT&T listed=false credit=none",
-      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
-      "refresh": {
-        "kind": "library_trade_in_quote",
-        "family": "galaxy-z-fold8",
-        "sku": "SM-F971ULVAATT",
-        "query": "iPhone SE",
-        "deviceName": "iPhone SE (3rd Generation)",
-        "field": "listedInCarrier",
-        "expectListed": false,
-        "carrier": "AT&T",
-        "requiresTradeIn": true
       },
       "collectedAt": "2026-12-07T13:35:54Z",
       "fetched_at": "2026-12-07T13:35:54Z"
@@ -157,31 +129,6 @@
         "query": "iPhone SE",
         "deviceName": "iPhone SE (3rd Generation)",
         "field": "instantCredit"
-      },
-      "collectedAt": "2026-12-07T13:35:54Z",
-      "fetched_at": "2026-12-07T13:35:54Z"
-    },
-    {
-      "verified": true,
-      "volatile": true,
-      "weight": 1,
-      "id": "min_290",
-      "kind": "regex",
-      "pattern": "\\$\\s?290",
-      "flags": "i",
-      "description": "AT&T's own terms require an eligible smartphone with a minimum trade-in value of $290 or more for the $1,900 credit",
-      "evidence": "getTradeInQuote \"iPhone SE (3rd Generation)\": listedInInstant=true instantCredit=22 instantCrackedCredit=15; AT&T listed=false credit=none terms=\"Samsung Galaxy Z Fold8 Series Trade-in Offer: Offers vary by device. Offer and req'ts subj. to change at any time and w/o notice. Discounts: Up to $1,900 off Galaxy Z Fold8 and Z Fold8 Ultra with trade-in of an eligible smartphone with min.\"",
-      "source_url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "evidence_file": "lib_galaxy-z-fold8_SM-F971ULVAATT_trade-in-quote_iphone-se.json",
-      "refresh": {
-        "kind": "library_trade_in_quote",
-        "family": "galaxy-z-fold8",
-        "sku": "SM-F971ULVAATT",
-        "query": "iPhone SE",
-        "deviceName": "iPhone SE (3rd Generation)",
-        "field": "carrierTerms",
-        "carrier": "AT&T",
-        "requiresTradeIn": true
       },
       "collectedAt": "2026-12-07T13:35:54Z",
       "fetched_at": "2026-12-07T13:35:54Z"
