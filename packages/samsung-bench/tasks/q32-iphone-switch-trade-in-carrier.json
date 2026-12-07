@@ -1,0 +1,165 @@
+{
+  "id": "q32-iphone-switch-trade-in-carrier",
+  "title": "Trade-in: iPhone to Galaxy Z Flip8, move data, and carrier credit vs Samsung instant credit",
+  "category": "trade_in",
+  "question": "I'm switching from an iPhone to a Galaxy Z Flip8 from Samsung.com. Does Samsung take iPhones in trade-in? My carrier also advertises trade-in bill credits. Can I use that together with Samsung's instant trade-in credit? Also, how do I move my stuff over, how should I prep the iPhone before it goes in the mail, and how long do I have to send it in once the Flip8 arrives?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "5b5ec1386ea2471c9a3cc94d2c002394",
+    "row_offset": 817501,
+    "age": 29,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Los Angeles",
+    "state": "CA",
+    "persona": "Chunmin Chen is a methodical hobbyist who blends practical trades, precise art, and inventive cooking while they juggle a disciplined budget and a love for solitary mountain hikes.",
+    "motivation": "29-year-old budget-conscious DIY hobbyist and PC builder in Los Angeles who is leaving the iPhone ecosystem: he wants to know if his iPhone counts, whether he can double-dip with his carrier's bill credits, and how to move his data safely."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Z Flip8",
+    "Samsung Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "non_samsung_ok",
+      "kind": "contains",
+      "any_of": [
+        "non-Samsung",
+        "non Samsung",
+        "other brands",
+        "any brand",
+        "Apple",
+        "iPhone",
+        "wide variety",
+        "wide range"
+      ],
+      "description": "Samsung accepts a wide variety of non-Samsung devices (e.g. Apple iPhones) for trade-in",
+      "evidence": "What devices can I currently trade in? We take qualifying smartphones, watches, buds, tablets, and PCs. We also make switching simple by accepting a wide variety of non-Samsung products for trade-in. getOffers(galaxy-z-flip8) tradeInBrands: Samsung, Apple, Google, Motorola, OnePlus, ZTE",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "wide variety of non-Samsung products for trade-in"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "carrier_not_combinable",
+      "kind": "regex",
+      "pattern": "(?:cannot|can't|can not|isn't|is not|aren't|are not|not)[^.\\n]{0,80}(?:combin|stack|both|together|double)|different promotions|one or the other|pick one|choose one|only one",
+      "flags": "i",
+      "description": "Samsung's instant trade-in discount and carrier bill credits are different promotions and cannot be combined",
+      "evidence": "Can I combine Samsung instant trade-in discount with carrier trade-in discounts? Instant Trade-in discount and Carrier Bill credits program are different promotions and cannot be combined.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Instant Trade-in discount and Carrier Bill credits program are different promotions and cannot be combined"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "ship_15_days",
+      "kind": "regex",
+      "pattern": "\\b(?:15|fifteen)[- ]?days?\\b",
+      "flags": "i",
+      "description": "Send the old phone within 15 days of receiving the new one",
+      "evidence": "After you receive your new device, you have 15 days to ship your trade-in device to Samsung or your original payment method will be charged for the trade-in credit amount",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "you have 15 days to ship your trade-in device"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "smart_switch",
+      "kind": "contains",
+      "any_of": [
+        "Smart Switch"
+      ],
+      "description": "Move data with Samsung Smart Switch (wired, wireless or iCloud transfer from iPhone) before shipping the old phone",
+      "evidence": "...you can activate the new device and transfer your photos, contacts, and other data before you ship your current device back to us. You can do this by using Samsung Smart Switch, Samsung Cloud, a data cable... Contacts, gallery, videos, calendars and reminders can be transferred wirelessly from an iOS device.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Samsung Smart Switch"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "factory_reset",
+      "kind": "regex",
+      "pattern": "factory[- ]reset|reset (?:it |the (?:phone|iPhone|device) )?to factory|erase all content|wipe",
+      "flags": "i",
+      "description": "Factory reset the iPhone and remove personal data, SIM and memory cards before shipping",
+      "evidence": "You must perform a factory reset before sending a device. / Do I need to remove SIM and memory cards ... Yes.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "You must perform a factory reset before sending a device"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Eligibility of non-Samsung phones, the 15-day shipping window, the no-combining rule and the data-transfer options all match samsung.com/us; no invented iPhone credit amount.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com Trade-In page (URL) for the live trade-in value and notes terms can change.",
+      "weight": 1
+    },
+    {
+      "id": "switcher_answer",
+      "description": "Clear on each of the four asks: yes iPhones (non-Samsung) are accepted; carrier bill credit and Samsung instant credit cannot be combined (he must pick one program); move data with Smart Switch before sending; prep the iPhone (factory reset, remove personal data, SIM/memory cards); ship within 15 days of receiving the Flip8.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: trade-in device type (iPhone switcher) + combinability with carrier credits + send-in timeline. All from the Trade-In page FAQ (carrier section). Amounts are intentionally not asked (the Flip8 headline credit on the trade-in page, $400, differs from getOffers maxCredit 630)."
+}

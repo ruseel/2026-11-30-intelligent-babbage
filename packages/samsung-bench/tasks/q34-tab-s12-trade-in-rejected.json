@@ -1,0 +1,184 @@
+{
+  "id": "q34-tab-s12-trade-in-rejected",
+  "title": "Trade-in: Galaxy Tab S12 Ultra credit, and what if Samsung rejects the old device or it isn't shipped",
+  "category": "trade_in",
+  "question": "I'm buying a Galaxy Tab S12 Ultra on Samsung.com and plan to trade in my old device for the instant credit. What's the most credit I can get? I'm nervous about the fine print: if Samsung inspects it and decides it isn't in good enough shape, what happens to the credit I already got at checkout, and can I get my device back? And if I forget to mail it, what then?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "ee2399e9084a466d83b88ea6a4865d13",
+    "row_offset": 561664,
+    "age": 29,
+    "sex": "Male",
+    "occupation": "retail_salesperson",
+    "city": "Grand Blanc",
+    "state": "MI",
+    "persona": "Christopher Bolton blends a practical Midwestern work ethic with quiet compassion, balancing routine retail duties, spontaneous fishing trips, and a habit of fixing anything broken around the house, all while striving toward a modest entrepreneurial dream.",
+    "motivation": "29-year-old retail salesperson in Grand Blanc, Michigan who reads policies for a living and worries about surprise charges: before he lets a trade-in credit come off a big tablet purchase, he wants to know exactly what happens if the old device is rejected or not sent."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Tab S12 Ultra",
+    "Samsung Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "tab_credit",
+      "kind": "number",
+      "value": 550,
+      "unit": "USD",
+      "near": [
+        "Tab",
+        "credit",
+        "up to",
+        "max",
+        "trade-in"
+      ],
+      "window": 80,
+      "description": "Galaxy Tab S12 Ultra: up to $550 instant trade-in credit",
+      "evidence": "Trade-In page promo carousel: Galaxy Tab S12 Ultra 'Get up to $1,095 in total savings with up to $550 instant trade-in' (getTradeInInfo promos: maxInstantCredit=550)",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "up to $550 instant trade-in"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "ship_15_charged",
+      "kind": "regex",
+      "pattern": "(?:15|fifteen)[- ]?days?[^.\\n]{0,160}(?:charg|bill)|(?:charg|bill)[^.\\n]{0,160}(?:15|fifteen)[- ]?days?",
+      "flags": "i",
+      "description": "Not shipping within 15 days of receiving the new device: the credit is charged back",
+      "evidence": "if you do not send in your trade-in device within 15 days of receipt of your Qualifying Purchase, you will be charged back for the trade-in credit applied to your purchase",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "if you do not send in your trade-in device within 15 days of receipt of your Qualifying Purchase, you will be charged back"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "rejected_zero_charged",
+      "kind": "regex",
+      "pattern": "(?:\\$\\s?0\\b|zero|no value|worth nothing)[^.\\n]{0,200}|(?:charg|bill)(?:ed|e)?[^.\\n]{0,100}(?:back|full|credit|trade-?in value)",
+      "flags": "i",
+      "description": "If the device doesn't meet the conditions it is valued at $0 and the credit is charged back (terms: credit minus $25)",
+      "evidence": "Samsung will value it at $0. / If Samsung rejects my trade-in device and returns it to me will I still get the trade-in value? No. ... we will charge your payment account for the full trade-in value received during your purchase.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Samsung will value it at $0"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "return_in_7_days",
+      "kind": "regex",
+      "pattern": "\\b(?:7|seven)[- ]days?\\b",
+      "flags": "i",
+      "description": "If rejected, you have 7 days to request the device back (free, via My Orders)",
+      "evidence": "If Samsung determines the device does not meet the minimum conditions, you will have seven days to request your device to be sent back to the original shipping address on file, free of charge, by visiting the My Orders page.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "you will have seven days to request your device to be sent back"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "minus_25",
+      "kind": "regex",
+      "pattern": "\\$\\s?25\\b",
+      "flags": "i",
+      "description": "Terms: if the device is sent in on time but rejected, the charge-back is the credit minus $25",
+      "evidence": "if you send in your trade-in device within 15 days of receipt of your Qualifying Purchase but Samsung determines your device does not meet all eligibility requirements, you will be charged back for the trade-in credit applied to your purchase minus $25",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "you will be charged back for the trade-in credit applied to your purchase minus $25"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "accepted_final",
+      "kind": "regex",
+      "pattern": "(?:cannot|can't|can not|won't|will not|no longer|not)[^.\\n]{0,80}(?:return|get (?:it|the device|your device) back|be returned)",
+      "flags": "i",
+      "description": "Once accepted, the old device cannot be returned (even if you return the new one)",
+      "evidence": "If my device qualifies for the trade-in but I decide I want it back, can it be returned? No. ... Can I get my trade-in device back if I decide to return my new Samsung device? No.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "We cannot return any trade-in device accepted by the program"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Credit amount, 15-day deadline, $0 valuation, 7-day return request window and the charge-back rule match samsung.com/us; no invented partial-value re-assessment (the FAQ describes only accept or $0).",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes terms can change and points to the samsung.com Trade-In page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "risk_walkthrough",
+      "description": "Walks through both failure paths: (1) not shipped within 15 days of receiving the new device -> credit charged back; (2) shipped but rejected -> valued $0, 7 days to request it back free, credit charged back (terms mention minus $25). Also says an accepted device can't be returned. Does not claim Samsung re-prices a rejected device at a lower non-zero value.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: trade-in value conditions / re-assessment risk and send-in deadline. The page says the device is valued at $0 if it fails the conditions; there is no 'lower re-assessed value' wording, so the question does not assume one. Credit amount is the Tab S12 Ultra headline ('up to $550 instant trade-in'). Distinct from q10, which asks for the max credit, BF discount and the generic 'forget to send' case on the Fold8."
+}

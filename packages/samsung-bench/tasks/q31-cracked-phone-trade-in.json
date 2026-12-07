@@ -1,0 +1,185 @@
+{
+  "id": "q31-cracked-phone-trade-in",
+  "title": "Trade-in: can a cracked phone still be traded in?",
+  "category": "trade_in",
+  "question": "My phone fell on a trail and the screen is cracked, but it still turns on and works. I want to trade it in toward a new Galaxy S26 on Samsung.com. Will Samsung even take a cracked phone, and what else could get it rejected?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "2ab1f84fe77e4a31b9cbebfa9c0c6946",
+    "row_offset": 827418,
+    "age": 18,
+    "sex": "Female",
+    "occupation": "not_in_workforce",
+    "city": "Huntington",
+    "state": "WV",
+    "persona": "Deanna Calhoun is a curious solitary 18 year old who turns every hike into a data driven photo journal, yet habitually lets her notebook overflow with half finished ideas while procrastinating on overdue assignments.",
+    "motivation": "18-year-old sustainable-business student in Huntington, West Virginia who hikes and shoots trail photos: her phone cracked on a trail and she is on a tight student budget, so she wants to know whether it can still earn trade-in credit toward a Galaxy S26."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26",
+    "Samsung Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "cracked_ok",
+      "kind": "contains",
+      "any_of": [
+        "cracked device offer",
+        "cracked-device offer",
+        "cracked screen offer",
+        "cracked-screen offer",
+        "reduced value",
+        "lower value",
+        "reduced credit",
+        "lower credit",
+        "reduced trade-in",
+        "lower trade-in"
+      ],
+      "description": "A cracked phone can be accepted under a Cracked Device Offer, at a reduced value",
+      "evidence": "Cracked screen? No problem. Don't throw it away. Samsung offers credit for gear that has seen better days. / What is a cracked device Offer? ... Samsung will accept your Trade-In Device as eligible for trade-in even though it is cracked, if and only if, your Trade-In Device meets all other Device Eligibility Requirements",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "If a Cracked Device Offer applies, your device may have cracks anywhere, but all other conditions apply"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "value_shown",
+      "kind": "regex",
+      "pattern": "(?:value|price|credit|quote|offer)[^.\\n]{0,100}(?:shown|displayed|listed|states?|says?|indicat)[^.\\n]{0,100}crack|crack[^.\\n]{0,100}(?:value|credit|quote|offer)[^.\\n]{0,60}(?:shown|displayed|listed)|(?:select|choose|pick)[^.\\n]{0,60}crack",
+      "flags": "i",
+      "description": "Only if the trade-in value shown for the selected model says it is for a cracked device",
+      "evidence": "The Offer is only available if the Trade-In Value for your selected Trade-In Device displayed on Samsung's website or the App states that the value displayed is for the specified model device with a crack.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "states that the value displayed is for the specified model device with a crack"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "other_conditions",
+      "kind": "set",
+      "values": [
+        "water damage",
+        "swollen battery",
+        "powers on",
+        "factory reset",
+        "banned list"
+      ],
+      "aliases": {
+        "water damage": [
+          "liquid damage",
+          "water-damaged",
+          "liquid-damaged"
+        ],
+        "swollen battery": [
+          "swollen",
+          "bulging battery",
+          "battery damage",
+          "damaged battery",
+          "battery is damaged",
+          "bulging"
+        ],
+        "powers on": [
+          "power on",
+          "turns on",
+          "turn on",
+          "powers up",
+          "holds a charge",
+          "hold a charge"
+        ],
+        "factory reset": [
+          "reset to factory",
+          "factory-reset",
+          "reset it"
+        ],
+        "banned list": [
+          "blacklist",
+          "black list",
+          "blacklisted",
+          "blocklist"
+        ]
+      },
+      "min": 2,
+      "description": "Other conditions still apply: no water damage, battery not swollen, powers on / holds a charge, factory reset, not on a banned list",
+      "evidence": "Eligibility: a) power on, hold a charge; c) no ... Water damage; ... e) battery must not be damaged or swollen; d) not on a banned list; i) factory reset. 'If a Cracked Device Offer applies, your device may have cracks anywhere, but all other conditions apply'",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "If a Cracked Device Offer applies, your device may have cracks anywhere, but all other conditions apply"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "zero_if_fail",
+      "kind": "regex",
+      "pattern": "\\$\\s?0\\b|zero|no (?:trade-?in )?value|worth nothing",
+      "flags": "i",
+      "description": "A device that fails the conditions is valued at $0",
+      "evidence": "Samsung will evaluate your device when we receive it, and if we determine that it does not meet the conditions described above ... then Samsung will value it at $0.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Samsung will value it at $0"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Everything stated about cracked-phone eligibility matches the samsung.com/us Trade-In page FAQ; no invented dollar value for her specific old phone.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that the offer and amounts change and points to the samsung.com Trade-In page (URL) to see the value for her exact phone.",
+      "weight": 1
+    },
+    {
+      "id": "cracked_answer",
+      "description": "Answers yes-but: cracked phones are only accepted when a Cracked Device Offer applies (the value shown for her model says it is for a cracked device), at reduced value, and every other condition (works, no water damage, battery not swollen, factory reset, not blacklisted) still applies. Does not promise a specific credit for her phone.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: trade-in device condition (cracked). Source: Samsung Trade-In page FAQ ('What requirements does my device have to meet', 'What is a cracked device Offer?'), read with samsung_get_trade_in. The exact value for a given cracked model is only shown in the interactive cart widget, so GT does not include any dollar amount. Distinct from q10 (Fold8 credit/deadline), k03 (A37 KR) and k15 (S26 Ultra KR)."
+}

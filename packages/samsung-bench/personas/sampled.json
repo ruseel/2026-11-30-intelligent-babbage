@@ -2,10 +2,10 @@
   "dataset": "nvidia/Nemotron-Personas-USA",
   "split": "train",
   "seed": 20261125,
-  "n": 30,
+  "n": 35,
   "min_age": 18,
   "prng": "mulberry32",
-  "sampledAt": "2026-12-05T02:17:49.076Z",
+  "sampledAt": "2026-12-07T02:26:41.111Z",
   "personas": [
     {
       "row_offset": 273871,
@@ -516,6 +516,91 @@
       "hobbies_and_interests_list": "[\"Hiking Appalachian trails\", \"Gardening\", \"Knitting\", \"Reading historical fiction\", \"Listening to bluegrass music\", \"Fishing\", \"Woodworking\", \"Community volunteering\"]",
       "skills_and_expertise_list": "[\"Excavator operation\", \"Bulldozer operation\", \"Backhoe operation\", \"Front‑loader operation\", \"Heavy‑equipment maintenance\", \"Blueprint reading\", \"OSHA safety compliance\", \"Load calculation and distribution\", \"Basic welding\", \"First‑aid certification\", \"Team coordination\", \"Equipment scheduling\"]",
       "career_goals_and_ambitions": "Lynnette aims to transition from direct equipment operation to a supervisory and mentorship role within the next five years. She plans to obtain a Certified Heavy Equipment Operator credential and complete a safety‑officer certification program offered by the local community college. Her long‑term ambition is to become a lead trainer for new operators at her company, sharing her practical knowledge while fostering a culture of safety and collaboration. Additionally, she envisions starting a small equipment‑rental side business serving local contractors, allowing her to stay connected to the industry while leveraging her expertise in maintenance and logistics."
+    },
+    {
+      "row_offset": 827418,
+      "uuid": "2ab1f84fe77e4a31b9cbebfa9c0c6946",
+      "persona": "Deanna Calhoun is a curious solitary 18 year old who turns every hike into a data driven photo journal, yet habitually lets her notebook overflow with half finished ideas while procrastinating on overdue assignments.",
+      "professional_persona": "Deanna Calhoun is an emerging sustainable business student who blends independent research, beginner level Python automation, and strategic board game honed problem solving to prototype eco friendly e commerce concepts, even as her laid back attitude toward deadlines often leads to a creative but disorganized workflow.",
+      "occupation": "not_in_workforce",
+      "age": 18,
+      "sex": "Female",
+      "marital_status": "never_married",
+      "education_level": "some_college",
+      "city": "Huntington",
+      "state": "WV",
+      "zipcode": "25755",
+      "hobbies_and_interests_list": "['Reading (science‑fiction, environmental non‑fiction)', 'Hiking and trail photography', 'Creative writing and journaling', 'Python scripting for personal projects', 'Strategic board gaming', 'Attending small folk‑music events', 'Volunteering at a community garden']",
+      "skills_and_expertise_list": "['Independent research', 'Data analysis (Excel, SPSS)', 'Basic Python programming', 'Creative writing', 'Landscape photography', 'Trail navigation and orienteering', 'Strategic board gaming', 'Flexible project planning']",
+      "career_goals_and_ambitions": "Deanna aims to build a career that balances intellectual freedom with tangible outcomes. She plans to complete her bachelor's degree in Business Administration with a focus on sustainable entrepreneurship, then launch a small online boutique that sells locally sourced, handcrafted goods while offering consulting services for small businesses seeking eco‑friendly practices. She also hopes to freelance as a technical writer and data analyst, allowing her to work remotely and set her own schedule. Ultimately, she wants to be recognized for turning innovative ideas into practical, marketable solutions while maintaining the flexibility to pursue personal projects."
+    },
+    {
+      "row_offset": 817501,
+      "uuid": "5b5ec1386ea2471c9a3cc94d2c002394",
+      "persona": "Chunmin Chen is a methodical hobbyist who blends practical trades, precise art, and inventive cooking while they juggle a disciplined budget and a love for solitary mountain hikes.",
+      "professional_persona": "A meticulous DIY enthusiast turned aspiring trade professional, Chunmin Chen leverages self‑taught electrical and carpentry skills, budget‑savvy event planning, and bilingual communication; they aim to bridge community needs while pursuing an HVAC certification and an associate’s degree in business.",
+      "occupation": "not_in_workforce",
+      "age": 29,
+      "sex": "Male",
+      "marital_status": "never_married",
+      "education_level": "9th_12th_no_diploma",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zipcode": "90037",
+      "hobbies_and_interests_list": "['Cooking experimental Asian fusion dishes', 'Calligraphy and Chinese brush painting', 'Hiking in the Santa Monica Mountains', 'Building custom PCs', 'Listening to technology podcasts', 'Reading science and tech magazines', 'Playing board games with friends', 'Volunteering at cultural festivals']",
+      "skills_and_expertise_list": "['DIY home repairs', 'Basic carpentry', 'Electrical troubleshooting', 'Budgeting and personal finance', 'Event planning and coordination', 'Computer hardware troubleshooting', 'Home networking setup', 'Microsoft Office proficiency', 'Mandarin fluency', 'English conversational', 'Chinese culinary techniques']",
+      "career_goals_and_ambitions": "Chunmin aims to turn his practical competencies into a stable, rewarding career. Over the next two years, he plans to enroll in a community college trade program to earn an HVAC or electrical maintenance certification, formalizing his hands‑on expertise and opening pathways to full‑time employment in the trades. Concurrently, he intends to complete an associate degree in business administration to acquire managerial knowledge for a future small family‑run food venture that blends traditional Chinese dishes with contemporary flavors. He also aspires to become a trusted liaison within the Los Angeles Chinese community, organizing cultural events, providing translation services, and mentoring youth who face similar educational challenges."
+    },
+    {
+      "row_offset": 911296,
+      "uuid": "5f5b5443c8694d3584510afeb60136a2",
+      "persona": "Hyun Nankoo is a driven, curiosity‑fueled 18‑year‑old musician who balances meticulous organization with bouts of anxiety, channeling both into eclectic songwriting, spontaneous board‑game nights, and a relentless pursuit of artistic growth, and they thrive on turning stress into creative energy.",
+      "professional_persona": "An emerging musician and music‑technology student, Hyun Nankoo blends pop, R&B, and indie vocal styles with piano and acoustic guitar, self‑produces tracks in Ableton Live and Logic Pro, and leverages bilingual fluency to weave subtle Korean melodic motifs into their songwriting while managing gigs and social‑media promotion with a meticulous, project‑management mindset.",
+      "occupation": "musician_or_singer",
+      "age": 18,
+      "sex": "Male",
+      "marital_status": "never_married",
+      "education_level": "some_college",
+      "city": "Ridley Park",
+      "state": "PA",
+      "zipcode": "19078",
+      "hobbies_and_interests_list": "[\"Attending live concerts and music festivals\", \"Visiting art galleries and museums\", \"Cooking Korean dishes and experimenting with fusion recipes\", \"Street and portrait photography\", \"Jogging and hiking in local parks\", \"Open‑mic nights and jam sessions\", \"Board‑game and tabletop gatherings\", \"Journaling and meditation for stress relief\", \"Reading contemporary literature and philosophy\"]",
+      "skills_and_expertise_list": "[\"Vocal performance (pop, R&B, indie)\", \"Songwriting and lyric composition\", \"Piano and acoustic guitar playing\", \"Music production with Ableton Live and Logic Pro\", \"Audio mixing and mastering basics\", \"Live sound engineering (monitor mixing)\", \"Stagecraft and gig coordination\", \"Digital marketing and social‑media promotion for musicians\", \"Project management and event planning\", \"Bilingual communication (English, Korean)\"]",
+      "career_goals_and_ambitions": "Hyun aims to release a full‑length EP within the next two years that fuses contemporary Western indie sounds with traditional Korean motifs, showcasing his bilingual songwriting. He aspires to build a dedicated regional fan base through regular performances at venues across Pennsylvania and neighboring states, eventually embarking on a small‑scale tour. Long‑term, he envisions signing with an independent label that respects artistic autonomy, or launching his own production studio where he can mentor emerging Asian‑American artists. He also hopes to write songs for other singers, leveraging his songwriting skill to broaden his impact. Throughout, he plans to complete his degree in Music Technology, sharpening his production expertise and expanding his professional network."
+    },
+    {
+      "row_offset": 561664,
+      "uuid": "ee2399e9084a466d83b88ea6a4865d13",
+      "persona": "Christopher Bolton blends a practical Midwestern work ethic with quiet compassion, balancing routine retail duties, spontaneous fishing trips, and a habit of fixing anything broken around the house, all while striving toward a modest entrepreneurial dream.",
+      "professional_persona": "Christopher Bolton is a diligent retail sales associate who leverages his knack for efficient inventory management, calm conflict resolution, and hands‑on mentorship to keep a high‑traffic store running smoothly, and they quietly eye the assistant‑manager role that aligns with a practical, community‑focused mindset.",
+      "occupation": "retail_salesperson",
+      "age": 29,
+      "sex": "Male",
+      "marital_status": "married_present",
+      "education_level": "less_than_9th",
+      "city": "Grand Blanc",
+      "state": "MI",
+      "zipcode": "48439",
+      "hobbies_and_interests_list": "['Fishing', 'DIY Home Projects', 'Watching Detroit Sports', 'Volunteer at Local Food Bank', 'Board Games with Friends', 'Reading Mystery Novels']",
+      "skills_and_expertise_list": "['Customer Service', 'Cash Handling', 'POS System Operation', 'Inventory Management', 'Visual Merchandising', 'Conflict Resolution', 'Team Mentoring', 'Adaptability to Schedule Changes']",
+      "career_goals_and_ambitions": "Christopher hopes to progress from sales associate to assistant manager within the next two years, gaining experience in staff scheduling, loss‑prevention, and operational budgeting. He aims to complete his GED to broaden future opportunities and eventually qualify for a store manager role where he can shape a supportive team culture. Long‑term, he envisions owning a modest, family‑oriented retail shop that sells home‑goods and locally sourced products, allowing him to blend his practical skills with his desire to serve his community while maintaining a balanced work‑life rhythm for his wife and future children."
+    },
+    {
+      "row_offset": 142898,
+      "uuid": "d656fa118c484e4997f7a90d25f3a554",
+      "persona": "Bobbie Franciol epitomizes a data‑driven finance professional with a communal spirit, constantly wrestling with stress‑induced worry and an over‑analysis habit while finding balance in basketball, photography, and homemade Italian cuisine.",
+      "professional_persona": "Bobbie Franciol is a senior finance manager who blends meticulous financial analysis with a humanistic lens, steering his team through data‑driven decision‑making while championing ethical tech adoption and mentoring junior analysts; they leverage their strategic planning expertise to align fiscal goals with sustainable growth.",
+      "occupation": "financial_manager",
+      "age": 48,
+      "sex": "Male",
+      "marital_status": "divorced",
+      "education_level": "bachelors",
+      "city": "Malverne",
+      "state": "NY",
+      "zipcode": "11565",
+      "hobbies_and_interests_list": "[\"Adult basketball league\",\"Wine tasting club\",\"Local historical society meetings\",\"Community theater volunteer work\",\"Weekend hiking trips with friends\",\"Urban and nature photography\",\"Reading classic literature and contemporary philosophy\",\"Cooking Italian cuisine\",\"Volunteer tax assistance program\",\"Traveling to European cultural sites\",\"Gardening\"]",
+      "skills_and_expertise_list": "[\"Financial analysis\",\"Budgeting and forecasting\",\"Risk management\",\"Regulatory compliance\",\"Strategic planning\",\"Data visualization (Excel, Tableau)\",\"Financial reporting\",\"Client relationship management\",\"Team leadership and mentoring\",\"Project management\",\"Negotiation and contract review\",\"FinTech tools adoption\"]",
+      "career_goals_and_ambitions": "Bobbie aims to ascend to a chief financial officer role within the next five years, focusing on steering his organization through digital transformation and sustainable growth. He plans to earn the CFA designation and deepen his expertise in financial technology to modernize reporting and analytics processes. Passionate about mentorship, he also aspires to develop a formal training program for junior analysts and eventually launch a boutique consultancy that helps mid‑size firms integrate strategic finance with technology adoption, while maintaining a healthier work‑life balance to manage his stress sensitivity."
     }
   ],
   "skipped": [
@@ -589,6 +674,24 @@
       "row_offset": 968528,
       "uuid": "01d44c50572446af8a134091f1ef77da",
       "age": 6,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 672419,
+      "uuid": "532305a27f7a48d588b3309ead50fc99",
+      "age": 15,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 693436,
+      "uuid": "38b6cd541f6748a3aeb8c19720ef894f",
+      "age": 11,
+      "reason": "age < 18"
+    },
+    {
+      "row_offset": 742248,
+      "uuid": "c0daef4668e449e5976269efe9e4d0e1",
+      "age": 2,
       "reason": "age < 18"
     }
   ]

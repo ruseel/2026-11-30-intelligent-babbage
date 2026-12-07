@@ -12,7 +12,7 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 samsung-bench/
   personas/sampled.json          10 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
-  tasks/q01…q30-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks/q01…q35-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
@@ -161,8 +161,8 @@ near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/
 ## Personas and questions
 
 `scripts/sample-personas.ts` draws row offsets from the 1,000,000-row train split with mulberry32(seed 20261125) via the
-Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 12 for the first 30 adults), and stores
-uuid, offset and the relevant fields. Each sampled persona (30 in the us suite, in sampling order q01…q30) got exactly one question written for its situation
+Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 15 for the first 35 adults), and stores
+uuid, offset and the relevant fields. Each sampled persona (35 in the us suite, in sampling order q01…q35) got exactly one question written for its situation
 (occupation, hobbies, location, temperament); the task records the uuid, the dataset persona text and a one-line
 `motivation`. The persona summary is sent to the agent, so it can tailor the answer; the rubric checks that it did.
 
@@ -193,6 +193,11 @@ uuid, offset and the relevant fields. Each sampled persona (30 in the us suite, 
 | q28 | 25, press operator watching the power bill, Hillsboro OR (ec687385) | energy | RF18A5101S9 fridge: 540 kWh/yr, ENERGY STAR, 115V |
 | q29 | 24, retail manager who budgets, Brooklyn NY (53748661) | software_updates | security updates until: A17 5G 31 Aug 2031 vs A27 5G 31 Jul 2032 |
 | q30 | 53, heavy-equipment operator caring for her father, West Hamlin WV (fa653a61) | accessibility | QN70H TV for a hard-of-hearing, low-vision parent: Multi-output Audio, captions, Voice Guide, Zoom/High Contrast |
+| q31 | 18, student who hikes and shoots trail photos, Huntington WV (2ab1f84f) | trade_in | cracked phone toward a Galaxy S26: Cracked Device Offer at reduced value, other conditions still apply |
+| q32 | 29, budget DIY / PC builder switching from iPhone, Los Angeles CA (5b5ec138) | trade_in | iPhone to Z Flip8: non-Samsung phones accepted, carrier bill credit and instant credit can't be combined, Smart Switch, 15 days |
+| q33 | 18, musician / music-tech student, Ridley Park PA (5f5b5443) | trade_in | old tablet + watch toward a Watch9: both eligible types, up to $250, limit 1 trade-in per purchase |
+| q34 | 29, retail salesperson who reads policies, Grand Blanc MI (ee2399e9) | trade_in | Tab S12 Ultra: up to $550, charge-back if not shipped in 15 days, rejected = $0 and 7 days to request it back |
+| q35 | 48, finance manager replacing a living-room TV, Malverne NY (d656fa11) | trade_in | TV trade-in: Samsung hauls the old TV away at delivery, factory reset, one TV per purchase, not returned |
 
 Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
 

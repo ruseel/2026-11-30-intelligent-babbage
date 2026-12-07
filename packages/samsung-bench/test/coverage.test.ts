@@ -9,7 +9,7 @@ test("existing US and KR tasks map onto eval types; offers and feature are empty
   const all = loadSuite(ROOT, "all");
   const cov = typeCoverage(all);
   const count = (t: string) => cov.byType.find((x) => x.type === t)?.count ?? 0;
-  assert.equal(all.length, 65);
+  assert.equal(all.length, 70);
   assert.ok(count("specs") >= 1);
   assert.ok(count("price") >= 1);
   assert.ok(count("compare") >= 1);

@@ -1,0 +1,178 @@
+{
+  "id": "q35-tv-trade-in-haul-away",
+  "title": "Trade-in: old TV haul-away when buying a new Samsung TV",
+  "category": "trade_in",
+  "question": "We're replacing our old living-room TV with a new Samsung TV from Samsung.com and I saw you can trade in the old one. Do I have to box it up and ship it, or does someone come get it? What do I need to do to the old TV beforehand, can I trade in more than one, and if I end up returning the new TV can I get the old one back?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "d656fa118c484e4997f7a90d25f3a554",
+    "row_offset": 142898,
+    "age": 48,
+    "sex": "Male",
+    "occupation": "financial_manager",
+    "city": "Malverne",
+    "state": "NY",
+    "persona": "Bobbie Franciol epitomizes a data‑driven finance professional with a communal spirit, constantly wrestling with stress‑induced worry and an over‑analysis habit while finding balance in basketball, photography, and homemade Italian cuisine.",
+    "motivation": "48-year-old finance manager in Malverne, New York who analyzes every term before spending: replacing an aging living-room TV, he needs to know how the old set leaves the house, what prep is required and what happens if he later returns the new TV."
+  },
+  "site": "us",
+  "products": [
+    "Samsung TV",
+    "Samsung TV Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "haul_away",
+      "kind": "regex",
+      "pattern": "\\bhaul(?:s|ed|ing)?\\b|picked? up|pick(?:s|ing)? (?:it )?up|come(?:s)? (?:to )?(?:get|collect|pick)|collect",
+      "flags": "i",
+      "description": "Samsung hauls away the old TV when the new TV is delivered (no shipping it yourself)",
+      "evidence": "When your new Qualifying Purchase is delivered to you, Samsung will haul away your Qualifying Trade-In TV.",
+      "source_url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+      "evidence_file": "page-text_tv-trade-in_terms-and-conditions.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+        "contains": "When your new Qualifying Purchase is delivered to you, Samsung will haul away your Qualifying Trade-In TV"
+      },
+      "collectedAt": "2026-12-07T02:27:40Z",
+      "fetched_at": "2026-12-07T02:27:40Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "ready_at_delivery",
+      "kind": "regex",
+      "pattern": "(?:ready|available|set)[^.\\n]{0,60}(?:deliver|pick)|(?:at|when|on|during|same)[^.\\n]{0,40}deliver",
+      "flags": "i",
+      "description": "The old TV must be ready for pickup at the time the new TV is delivered",
+      "evidence": "Your Qualifying Trade-In TV must be ready for pick up at the time of delivery of your new Qualifying Purchase.",
+      "source_url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+      "evidence_file": "page-text_tv-trade-in_terms-and-conditions.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+        "contains": "must be ready for pick up at the time of delivery"
+      },
+      "collectedAt": "2026-12-07T02:27:40Z",
+      "fetched_at": "2026-12-07T02:27:40Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "factory_reset_tv",
+      "kind": "regex",
+      "pattern": "factory[- ](?:reset|settings)|reset (?:it |the (?:TV|set) )?to factory",
+      "flags": "i",
+      "description": "Factory reset the old TV and remove data first",
+      "evidence": "You must remove all data ... To do so, you should return the TV to its factory settings.",
+      "source_url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+      "evidence_file": "page-text_tv-trade-in_terms-and-conditions.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+        "contains": "return the TV to its factory settings"
+      },
+      "collectedAt": "2026-12-07T02:27:40Z",
+      "fetched_at": "2026-12-07T02:27:40Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "not_returned",
+      "kind": "regex",
+      "pattern": "(?:cannot|can't|can not|won't|will not|not)[^.\\n]{0,80}(?:return|give|get)[^.\\n]{0,60}(?:back|TV|you|it)",
+      "flags": "i",
+      "description": "The old TV can't be returned to you, even if you return the new TV",
+      "evidence": "Your Trade-In TV Cannot Be Returned to You: Samsung cannot return your Qualifying Trade-In TV to you, even if you return your new Qualifying Purchase within the applicable return period.",
+      "source_url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+      "evidence_file": "page-text_tv-trade-in_terms-and-conditions.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+        "contains": "Samsung cannot return your Qualifying Trade-In TV to you, even if you return your new Qualifying Purchase"
+      },
+      "collectedAt": "2026-12-07T02:27:40Z",
+      "fetched_at": "2026-12-07T02:27:40Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "one_tv",
+      "kind": "regex",
+      "pattern": "(?:only )?(?:one|1|single)[^.\\n]{0,40}(?:TV|television|trade-?in)[^.\\n]{0,40}(?:per|each|for)|(?:limit|only)[^.\\n]{0,30}(?:one|1)",
+      "flags": "i",
+      "description": "Only one trade-in TV per qualifying purchase",
+      "evidence": "You may trade in only one (1) Qualifying Trade-In TV under this Promotion for each Qualifying Purchase.",
+      "source_url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+      "evidence_file": "page-text_tv-trade-in_terms-and-conditions.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+        "contains": "You may trade in only one (1) Qualifying Trade-In TV under this Promotion for each Qualifying Purchase"
+      },
+      "collectedAt": "2026-12-07T02:27:40Z",
+      "fetched_at": "2026-12-07T02:27:40Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "remove_cables",
+      "kind": "regex",
+      "pattern": "cables?|wires?|accessories",
+      "flags": "i",
+      "description": "Remove cables/accessories first (they are not returned)",
+      "evidence": "make sure that you remove all accessories (such as cables and wires) before Samsung picks up the TV. Any such items sent with your Qualifying Trade-In TV will not be returned.",
+      "source_url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+      "evidence_file": "page-text_tv-trade-in_terms-and-conditions.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+        "contains": "remove all accessories (such as cables and wires) before Samsung picks up the TV"
+      },
+      "collectedAt": "2026-12-07T02:27:40Z",
+      "fetched_at": "2026-12-07T02:27:40Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Pickup at delivery, prep steps, the one-TV limit and no-return rule match the TV Trade-In Haul Away terms on samsung.com/us; does not invent a credit amount (the credit appears in the cart by old TV brand and screen size).",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Points to the samsung.com TV trade-in terms page (URL) and notes terms can change.",
+      "weight": 1
+    },
+    {
+      "id": "tv_answer",
+      "description": "Answers all four asks: no shipping, Samsung hauls the old TV away when the new one is delivered (it must be ready then); factory reset and remove cables/accessories; one old TV per qualifying purchase; the old TV can't be returned even if the new TV is returned. Notes the credit is shown at checkout based on brand and screen size.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/tv-trade-in/terms-and-conditions/",
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: trade-in for TVs/appliances (haul-away rather than ship-in). Source: TV Trade-In Haul Away (and Recycling) Program terms (samsung.com/us/tv-trade-in/terms-and-conditions/), read with samsung_get_policy('tv_trade_in'). The Trade-In page lists TVs and home appliances as 'free recycling'; appliance haul-away fees are per-product and left out."
+}

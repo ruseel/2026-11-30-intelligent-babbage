@@ -1,0 +1,159 @@
+{
+  "id": "q33-tablet-watch-toward-watch9",
+  "title": "Trade-in: old tablet and watch toward a Galaxy Watch9, how much, and how many devices",
+  "category": "trade_in",
+  "question": "I have an old Galaxy tablet and an old Galaxy Watch in a drawer, and I want a new Galaxy Watch9 from Samsung.com. Will Samsung take a tablet or a watch toward it? What's the most instant credit I can get on the Watch9, and can I trade in both old devices on the same order?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "5f5b5443c8694d3584510afeb60136a2",
+    "row_offset": 911296,
+    "age": 18,
+    "sex": "Male",
+    "occupation": "musician_or_singer",
+    "city": "Ridley Park",
+    "state": "PA",
+    "persona": "Hyun Nankoo is a driven, curiosity‑fueled 18‑year‑old musician who balances meticulous organization with bouts of anxiety, channeling both into eclectic songwriting, spontaneous board‑game nights, and a relentless pursuit of artistic growth, and they thrive on turning stress into creative energy.",
+    "motivation": "18-year-old musician and music-tech student in Ridley Park, Pennsylvania who wants a Watch9 for tracking health during gigs: he has two unused old devices and a small budget, so he wants to know how much credit he can stack from them."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy Watch9",
+    "Samsung Trade-In"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "id": "watch9_credit",
+      "kind": "number",
+      "value": 250,
+      "unit": "USD",
+      "near": [
+        "Watch9",
+        "up to",
+        "credit",
+        "most",
+        "max"
+      ],
+      "window": 80,
+      "description": "Galaxy Watch9: up to $250 instant trade-in credit",
+      "evidence": "Trade-In page promo carousel: Galaxy Watch9 'Your health, your way. Get up to $250 instant trade-in credit.' (getTradeInInfo promos: maxInstantCredit=250); getOffers(galaxy-watch9) maxTradeInCredit=250",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Get up to $250 instant trade-in credit"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "limit_one",
+      "kind": "regex",
+      "pattern": "(?:limit|only)[^.\\n]{0,40}(?:1|one)[^.\\n]{0,60}(?:trade-?in|device)|(?:1|one|single)[^.\\n]{0,40}(?:trade-?in|device)[^.\\n]{0,30}(?:per|each|for (?:each|every|one|a))[^.\\n]{0,30}(?:purchase|order)|(?:can't|cannot|can not|not)[^.\\n]{0,60}(?:both|two|more than one)",
+      "flags": "i",
+      "description": "Limit 1 trade-in per qualifying purchase (only one of the two devices on one order)",
+      "evidence": "Limit 1 trade-in per Qualifying Purchase. / You should ship one device per trade-in label. We cannot offer a trade-in value for anything other than the one trade-in device your agreed to send when placing the order.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "Limit 1 trade-in per Qualifying Purchase"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "id": "tablets_watches_ok",
+      "kind": "set",
+      "values": [
+        "tablet",
+        "watch"
+      ],
+      "aliases": {
+        "tablet": [
+          "tablets",
+          "Galaxy Tab"
+        ],
+        "watch": [
+          "watches",
+          "smartwatch",
+          "smartwatches",
+          "wearable"
+        ]
+      },
+      "min": 2,
+      "description": "Smartwatches and tablets are eligible trade-in device types (also phones, earbuds, PCs)",
+      "evidence": "What devices can I currently trade in? We take qualifying smartphones, watches, buds, tablets, and PCs. / What is the Samsung Trade-In Program? ... eligible devices such as smartphones, tablets, smartwatches, PCs & earbuds",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "We take qualifying smartphones, watches, buds, tablets, and PCs"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "one_label",
+      "kind": "regex",
+      "pattern": "one device per|separate (?:label|box|trade)|(?:own|individual|each)[^.\\n]{0,40}(?:label|box)",
+      "flags": "i",
+      "description": "Each trade-in device ships on its own label (one device per label)",
+      "evidence": "Can I trade in more than one device with the shipping label I received for my trade in? No. You should ship one device per trade-in label.",
+      "source_url": "https://www.samsung.com/us/trade-in/",
+      "evidence_file": "page-text_trade-in.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/trade-in/",
+        "contains": "You should ship one device per trade-in label"
+      },
+      "collectedAt": "2026-12-07T02:27:37Z",
+      "fetched_at": "2026-12-07T02:27:37Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Eligible device types, the $250 Watch9 headline credit, and the one-trade-in-per-purchase limit match samsung.com/us; says the actual value depends on the old device's model and condition and does not invent amounts for the tablet or watch.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Notes that credits change and points to the samsung.com Trade-In page (URL).",
+      "weight": 1
+    },
+    {
+      "id": "multi_device",
+      "description": "States that both a tablet and a watch are eligible types, that the Watch9 credit is 'up to' $250, and that only one device can be traded in per purchase (one label per device), so the second device would need a separate qualifying purchase or order.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/trade-in/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Direction: trade-in value conditions + trading multiple devices (watch and tablet as trade-in types). The $250 figure is the Trade-In page's Watch9 headline; refresh binding is page_text because library_offers refresh covers phones only (getOffers(galaxy-watch9) also reports maxTradeInCredit 250, 'Watch9 Enhanced Trade-in', cannotCombineWith ME eCert on child; not asked)."
+}
