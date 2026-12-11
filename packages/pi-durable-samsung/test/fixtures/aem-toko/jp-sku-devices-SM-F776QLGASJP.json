@@ -1,0 +1,125 @@
+[
+ {
+  "id": "F7C3EFF4-A602-47CD-B76B-50E4C630CA17",
+  "category": "Smartphone",
+  "brand": "Samsung",
+  "name": "Galaxy Z Fold7 1TB",
+  "memory": "1TB",
+  "model": "Galaxy Z Fold7",
+  "estimated_discount": {
+   "exchange_value": {
+    "amount": 161600,
+    "currency": "JPY"
+   },
+   "exchange_discount": {
+    "amount": 0,
+    "currency": "JPY"
+   },
+   "total": {
+    "amount": 161600,
+    "currency": "JPY"
+   }
+  },
+  "tenant_id": "JPN",
+  "discount_range": {
+   "recycle": {
+    "amount": 100,
+    "currency": "JPY"
+   },
+   "fair": {
+    "amount": 39400,
+    "currency": "JPY"
+   },
+   "good": {
+    "amount": 111700,
+    "currency": "JPY"
+   },
+   "upto": {
+    "amount": 161600,
+    "currency": "JPY"
+   }
+  }
+ },
+ {
+  "id": "C9BC1162-99CF-45FD-95E8-214A10C82EB8",
+  "category": "Smartphone",
+  "brand": "Apple",
+  "name": "iPhone 17 Pro Max 2TB",
+  "memory": "2TB",
+  "model": "iPhone 17 Pro Max",
+  "estimated_discount": {
+   "exchange_value": {
+    "amount": 157800,
+    "currency": "JPY"
+   },
+   "exchange_discount": {
+    "amount": 0,
+    "currency": "JPY"
+   },
+   "total": {
+    "amount": 157800,
+    "currency": "JPY"
+   }
+  },
+  "tenant_id": "JPN",
+  "discount_range": {
+   "recycle": {
+    "amount": 100,
+    "currency": "JPY"
+   },
+   "fair": {
+    "amount": 68625,
+    "currency": "JPY"
+   },
+   "good": {
+    "amount": 137250,
+    "currency": "JPY"
+   },
+   "upto": {
+    "amount": 157800,
+    "currency": "JPY"
+   }
+  }
+ },
+ {
+  "id": "CE64DC96-B517-4026-9A2D-D3C8D698354E",
+  "category": "Watch",
+  "brand": "Samsung",
+  "name": "Galaxy Watch 8 Classic (LTE)",
+  "memory": "ストレージ不問/なし",
+  "model": "Galaxy Watch 8 Classic (LTE 46mm)",
+  "estimated_discount": {
+   "exchange_value": {
+    "amount": 26700,
+    "currency": "JPY"
+   },
+   "exchange_discount": {
+    "amount": 0,
+    "currency": "JPY"
+   },
+   "total": {
+    "amount": 26700,
+    "currency": "JPY"
+   }
+  },
+  "tenant_id": "JPN",
+  "discount_range": {
+   "recycle": {
+    "amount": 100,
+    "currency": "JPY"
+   },
+   "fair": {
+    "amount": 100,
+    "currency": "JPY"
+   },
+   "good": {
+    "amount": 17900,
+    "currency": "JPY"
+   },
+   "upto": {
+    "amount": 26700,
+    "currency": "JPY"
+   }
+  }
+ }
+]

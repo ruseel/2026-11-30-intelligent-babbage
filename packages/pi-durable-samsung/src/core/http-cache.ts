@@ -19,7 +19,7 @@ import { setHttpCacheOutcome, type HttpCacheOutcome } from "./http-cache-outcome
  */
 export function isLiveData(pathAndQuery: string): boolean {
   const u = new URL(pathAndQuery, "https://www.samsung.com");
-  if (u.pathname.includes("/getEddForProductsAndDeliveryModes") || TOKO_LIVE.test(u.pathname)) return true;
+  if (u.pathname.includes("/getEddForProductsAndDeliveryModes") || TOKO_LIVE.test(u.pathname) || GPV_SKU_DEVICES.test(u.pathname)) return true;
   if (!u.pathname.includes("/gapi/v1/bridge/cacheable/")) return false;
   if (u.pathname.endsWith("/ecom-data") || u.pathname.includes("/cacheable/bv/")) return true;
   return u.pathname.endsWith("/bridge-data") && LIVE_BRIDGE.has(u.searchParams.get("data_type") ?? "");
@@ -27,6 +27,8 @@ export function isLiveData(pathAndQuery: string): boolean {
 const LIVE_BRIDGE = new Set(["Offer,ExchangeDevices", "PricingPromotion", "Promotions", "AddOnData"]);
 /** Toko Commerce price + stock (`products?productCodes=…`) and stock only (`products/stockinfo`), on any site code. */
 const TOKO_LIVE = /^\/tokocommercewebservices\/v2\/[^/]+\/products(?:\/stockinfo)?\/?$/;
+/** GPV trade-in price map for one SKU: the AEM-storefront counterpart of bridge-data Offer,ExchangeDevices. */
+const GPV_SKU_DEVICES = /^\/v1\/exchange\/api\/[^/]+\/trade-in\/sku-devices\//;
 
 /** Freshness lifetime written onto GET responses. Origin max-age / missing cache-control is replaced with this. */
 export const DEFAULT_HTTP_CACHE_TTL_SECONDS = 86_400;

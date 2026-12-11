@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./api": "./src/api/client.ts",
     "./service": "./src/service.ts",
+    "./aem-toko": "./src/platforms/aem-toko/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
   },
   "files": [

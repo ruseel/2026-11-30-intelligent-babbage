@@ -37,6 +37,9 @@ src/api/endpoints.ts   exact URL builders for the observed endpoints only
 src/api/types.ts       response models from real samples (optional/uncertain fields marked)
 src/core/              market-neutral infrastructure: http.ts SamsungHttpClient (URL allow-list, timeout, retry, limiter, optional cache),
                        ttl-cache, errors, limiter, observe
+src/platforms/aem-toko/ AEM + Toko Commerce storefronts (jp, cn) in the APIs' own field names: parseBcGroup (buy page
+                       BC_GROUP), Toko products SIMPLE_INFO / stockinfo, GPV trade-in sku-devices. Export "pi-durable-samsung/aem-toko".
+                       Fixtures: scripts/make-aem-toko-fixtures.py
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
