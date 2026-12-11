@@ -1,0 +1,117 @@
+{
+  "id": "ca02-s26u-1tb-sky-blue",
+  "title": "S26 Ultra 1TB Sky Blue is listed without a price; only Black 1TB is sold",
+  "category": "options",
+  "lang": "en",
+  "question": "How much is the Galaxy S26 Ultra 1TB in Sky Blue on samsung.com/ca? If I can't get that one, which 1TB colour can I actually buy and for how much?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca-authored-02",
+    "age": 47,
+    "sex": "Male",
+    "occupation": "high school teacher and hockey coach",
+    "city": "Montréal",
+    "state": "Quebec",
+    "persona": "Marc Tremblay teaches history in Montréal, films his team's games on his phone and keeps years of video, so storage matters more to him than anything else.",
+    "motivation": "Wants the biggest-storage S26 Ultra in a particular colour, and a fallback if that colour is not sold.",
+    "country": "Canada"
+  },
+  "site": "ca",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "sky blue(?:[^.\\n]|\\.(?=\\S)){0,80}(no(t)? (listed )?(price|priced)|without a price|unpriced|isn'?t (available|sold|priced|purchasable|for sale)|is not (available|sold|priced|purchasable|for sale)|not (currently )?(available|sold|purchasable|for sale)|can'?t be (bought|ordered|purchased)|cannot be (bought|ordered|purchased)|unavailable)",
+      "flags": "i",
+      "id": "sky_blue_1tb_unpriced",
+      "description": "1TB Sky Blue (SM-S948WLBFXAC) is on the page without a price: not purchasable on samsung.com/ca now",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:41:40Z",
+      "evidence": "BC_GROUP SM-S948WLBFXAC (1 TB｜16 GB / Sky Blue) has no price, priceDisplay or stockLevelStatus; of the 1TB SKUs only SM-S948WZKFXAC (Black) is priced",
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 2849.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "1TB",
+        "1 TB",
+        "Black"
+      ],
+      "window": 60,
+      "id": "price_1tb_black",
+      "description": "1TB Black price: $2,849.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:41:40Z",
+      "evidence": "SM-S948WZKFXAC (1 TB｜16 GB / Black) price 2849.99; Toko price.value 2849.99, inStock",
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "black(?:[^.\\n]|\\.(?=\\S)){0,60}(only|is the only)|only(?:[^.\\n]|\\.(?=\\S)){0,40}black",
+      "flags": "i",
+      "id": "only_black",
+      "description": "Black is the only 1TB colour with a price (Pink Gold, Silver Shadow, Cobalt Violet, Sky Blue 1TB have none)",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:41:40Z",
+      "evidence": "Unpriced 1TB: SM-S948WZDFXAC Pink Gold, ZSFXAC Silver Shadow, ZVFXAC Cobalt Violet, LBFXAC Sky Blue; priced: ZKFXAC Black",
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "enum",
+      "value": "SM-S948WZKFXAC",
+      "id": "sku_black_1tb",
+      "description": "1TB Black SKU SM-S948WZKFXAC",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:41:40Z",
+      "evidence": "BC_GROUP SM-S948WZKFXAC optionMappings Galaxy S26 Ultra / 1 TB｜16 GB / Black",
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/ca; nothing invented (no prices for unpriced SKUs, no trade-in values or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether the colour he wants can be bought at 1TB and the best alternative) in clear English suited to them, quoting CAD prices, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_price",
+      "description": "Gives no price for 1TB Sky Blue (or the other unpriced 1TB colours).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "256GB $2,049.99 and 512GB $2,329.99 in Pink Gold, Silver Shadow, Cobalt Violet, Black, Sky Blue."
+}

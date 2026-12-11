@@ -1,0 +1,104 @@
+{
+  "id": "ca03-s26-512-vs-plus-256",
+  "title": "S26 512GB and S26+ 256GB cost the same",
+  "category": "price_deals",
+  "lang": "en",
+  "question": "I have about $1,680 to spend. Should I get the Galaxy S26 with 512GB or the S26+ with 256GB? What does each cost on Samsung Canada?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca-authored-03",
+    "age": 38,
+    "sex": "Female",
+    "occupation": "accountant",
+    "city": "Vancouver",
+    "state": "British Columbia",
+    "persona": "Jenny Liu is a CPA in Vancouver who budgets every purchase to the dollar and compares options side by side before buying.",
+    "motivation": "Has a fixed budget and wants to know which of two S26 configurations it buys.",
+    "country": "Canada"
+  },
+  "site": "ca",
+  "products": [
+    "Galaxy S26",
+    "Galaxy S26+"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 1679.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar"
+      ],
+      "window": 40,
+      "id": "price_both",
+      "description": "S26 512GB and S26+ 256GB are both $1,679.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T22:41:41Z",
+      "evidence": "galaxy-s26 buy page BC_GROUP: SM-S942W?FXAC (Galaxy S26 / 512 GB) 1679.99 and SM-S947W?AXAC (Galaxy S26+ / 256 GB) 1679.99; Toko price.value 1679.99, inStock",
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(same|identical|equal)(?:[^.\\n]|\\.(?=\\S)){0,25}price|priced (the )?same|both(?:[^.\\n]|\\.(?=\\S)){0,60}1,?679\\.99|1,?679\\.99(?:[^.\\n]|\\.(?=\\S)){0,40}(each|both)",
+      "flags": "i",
+      "id": "same_price",
+      "description": "Says the two configurations cost the same",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T22:41:41Z",
+      "evidence": "Both SKUs price 1679.99 CAD",
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 1399.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "256"
+      ],
+      "window": 60,
+      "id": "price_s26_256",
+      "description": "S26 256GB: $1,399.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T22:41:41Z",
+      "evidence": "SM-S942W?EXAC (Galaxy S26 / 256 GB｜12 GB) 1399.99",
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/ca; nothing invented (no prices for unpriced SKUs, no trade-in values or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (which of the two configurations her budget buys and the trade-off between them) in clear English suited to them, quoting CAD prices, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The galaxy-s26 buy page also sells S26+ (SM-S947W, 256GB $1,679.99, 512GB $1,959.99) and S26 FE (SM-S741W, 128GB $1,049.99, 256GB $1,189.99)."
+}

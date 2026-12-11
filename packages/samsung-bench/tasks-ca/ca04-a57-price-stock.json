@@ -1,0 +1,103 @@
+{
+  "id": "ca04-a57-price-stock",
+  "title": "Galaxy A57 5G: price and stock from its per-SKU pages",
+  "category": "availability",
+  "lang": "en",
+  "question": "I just need a simple, cheaper Samsung phone. How much is the Galaxy A57 5G on Samsung's Canadian website, and can I order it now?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca-authored-04",
+    "age": 64,
+    "sex": "Male",
+    "occupation": "retired fisherman",
+    "city": "Halifax",
+    "state": "Nova Scotia",
+    "persona": "Dave MacLeod fished out of Halifax for forty years; he wants a dependable phone for calls, photos of the grandkids and the weather, without paying flagship prices.",
+    "motivation": "Wants an affordable Samsung phone he can order now.",
+    "country": "Canada"
+  },
+  "site": "ca",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 779.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar"
+      ],
+      "window": 40,
+      "id": "price_low",
+      "description": "Lower-priced A57 5G SKU (SM-A576WDBAXAC): $779.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbaxac/",
+      "fetched_at": "2026-12-11T22:41:57Z",
+      "evidence": "Product page schema.org offer price 779.99 CAD, availability inStock; Toko price.value 779.99, inStock, PURCHASABLE",
+      "evidence_file": "raw-ca/lib_sku_SM-A576WDBAXAC.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(?<!not |n't |out of )(in stock|available to (order|buy)|can (order|buy) it( now)?|available now|ready to order)",
+      "flags": "i",
+      "id": "in_stock",
+      "description": "Says it is in stock / can be ordered now",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbaxac/",
+      "fetched_at": "2026-12-11T22:41:57Z",
+      "evidence": "Toko stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
+      "evidence_file": "raw-ca/lib_sku_SM-A576WDBAXAC.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 899.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar"
+      ],
+      "window": 40,
+      "id": "price_high",
+      "description": "The other A57 5G SKU (SM-A576WDBFXAC): $899.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbfxac/",
+      "fetched_at": "2026-12-11T22:41:57Z",
+      "evidence": "Product page schema.org offer price 899.99 CAD; Toko price.value 899.99, inStock",
+      "evidence_file": "raw-ca/lib_sku_SM-A576WDBFXAC.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/ca; nothing invented (no prices for unpriced SKUs, no trade-in values or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (the price of an affordable model and whether he can order it now) in clear English suited to them, quoting CAD prices, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbaxac/",
+    "https://www.samsung.com/ca/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbfxac/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Canada sells the A57 5G from per-SKU pages only (no /galaxy-a57-5g/buy/ page, which is a 404). Both sitemap SKUs are Awesome Navy; the URL slugs give 8GB (RAM) for both, so storage is not graded."
+}

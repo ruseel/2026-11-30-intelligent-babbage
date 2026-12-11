@@ -1,0 +1,107 @@
+{
+  "id": "ca05-s26fe-256",
+  "title": "Galaxy S26 FE 256GB price and colours",
+  "category": "options",
+  "lang": "en",
+  "question": "What does the Galaxy S26 FE with 256GB cost at Samsung Canada, and what colours does it come in?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca-authored-05",
+    "age": 22,
+    "sex": "Female",
+    "occupation": "nursing student",
+    "city": "Calgary",
+    "state": "Alberta",
+    "persona": "Aisha Mohamed is in her third year of nursing school in Calgary, lives on a student budget and keeps lecture recordings and study apps on her phone.",
+    "motivation": "Wants a mid-priced Galaxy with enough storage and a colour she likes.",
+    "country": "Canada"
+  },
+  "site": "ca",
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 1189.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "256"
+      ],
+      "window": 60,
+      "id": "price_256",
+      "description": "S26 FE 256GB: $1,189.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T22:41:41Z",
+      "evidence": "galaxy-s26 buy page BC_GROUP: SM-S741WLGEXAC / ZKEXAC / ZVEXAC (Galaxy S26 FE / 256 GB｜8 GB) price 1189.99; Toko inStock",
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "set",
+      "values": [
+        "Pistachio",
+        "Graphite",
+        "Blueberry"
+      ],
+      "id": "colours",
+      "description": "Colours: Pistachio, Graphite, Blueberry",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T22:41:41Z",
+      "evidence": "S26 FE SKUs: LG = Pistachio, ZK = Graphite, ZV = Blueberry (each in 128GB and 256GB)",
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 1049.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "128"
+      ],
+      "window": 60,
+      "id": "price_128",
+      "description": "S26 FE 128GB: $1,049.99 CAD",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T22:41:41Z",
+      "evidence": "SM-S741W?AXAC (128 GB｜8 GB) 1049.99",
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/ca; nothing invented (no prices for unpriced SKUs, no trade-in values or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (the 256GB price and colour choices on a student budget) in clear English suited to them, quoting CAD prices, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The S26 FE is sold on the galaxy-s26 buy page (BC_GROUP model option Galaxy S26 FE) and also has per-SKU pages."
+}

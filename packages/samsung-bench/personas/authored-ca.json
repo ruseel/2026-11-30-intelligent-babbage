@@ -1,0 +1,77 @@
+{
+  "dataset": "authored",
+  "note": "There is no Nemotron-Personas Canada dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12). These seven personas were written for the ca suite; they have no row_offset.",
+  "authoredAt": "2026-12-12",
+  "personas": [
+    {
+      "uuid": "ca-authored-01",
+      "age": 31,
+      "sex": "Female",
+      "occupation": "UX designer",
+      "city": "Toronto",
+      "state": "Ontario",
+      "persona": "Priya Sharma designs banking apps at a Toronto agency, notices colours before specs, and double-checks model numbers before she orders anything online.",
+      "motivation": "Wants a specific colour and storage of the Flip8 and needs the exact model code so the order is right."
+    },
+    {
+      "uuid": "ca-authored-02",
+      "age": 47,
+      "sex": "Male",
+      "occupation": "high school teacher and hockey coach",
+      "city": "Montréal",
+      "state": "Quebec",
+      "persona": "Marc Tremblay teaches history in Montréal, films his team's games on his phone and keeps years of video, so storage matters more to him than anything else.",
+      "motivation": "Wants the biggest-storage S26 Ultra in a particular colour, and a fallback if that colour is not sold."
+    },
+    {
+      "uuid": "ca-authored-03",
+      "age": 38,
+      "sex": "Female",
+      "occupation": "accountant",
+      "city": "Vancouver",
+      "state": "British Columbia",
+      "persona": "Jenny Liu is a CPA in Vancouver who budgets every purchase to the dollar and compares options side by side before buying.",
+      "motivation": "Has a fixed budget and wants to know which of two S26 configurations it buys."
+    },
+    {
+      "uuid": "ca-authored-04",
+      "age": 64,
+      "sex": "Male",
+      "occupation": "retired fisherman",
+      "city": "Halifax",
+      "state": "Nova Scotia",
+      "persona": "Dave MacLeod fished out of Halifax for forty years; he wants a dependable phone for calls, photos of the grandkids and the weather, without paying flagship prices.",
+      "motivation": "Wants an affordable Samsung phone he can order now."
+    },
+    {
+      "uuid": "ca-authored-05",
+      "age": 22,
+      "sex": "Female",
+      "occupation": "nursing student",
+      "city": "Calgary",
+      "state": "Alberta",
+      "persona": "Aisha Mohamed is in her third year of nursing school in Calgary, lives on a student budget and keeps lecture recordings and study apps on her phone.",
+      "motivation": "Wants a mid-priced Galaxy with enough storage and a colour she likes."
+    },
+    {
+      "uuid": "ca-authored-06",
+      "age": 55,
+      "sex": "Male",
+      "occupation": "electrician",
+      "city": "Winnipeg",
+      "state": "Manitoba",
+      "persona": "Tom Kowalski runs a two-person electrical contracting business in Winnipeg and likes to know the real cost of an upgrade before committing.",
+      "motivation": "Wants to know how much his old phone is worth as a trade-in toward a new flip phone."
+    },
+    {
+      "uuid": "ca-authored-07",
+      "age": 29,
+      "sex": "Female",
+      "occupation": "paramedic",
+      "city": "Ottawa",
+      "state": "Ontario",
+      "persona": "Sarah Thompson is a paramedic in Ottawa who heard about new phones from coworkers on night shifts and does not want to pay for something that is not real.",
+      "motivation": "Heard a rumour about a new flip model and wants its price and colours."
+    }
+  ]
+}

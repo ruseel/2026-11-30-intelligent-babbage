@@ -85,6 +85,17 @@ Source URLs: www.samsung.com/jp/ buy pages and p1.ecom.samsung.com/v1/exchange/a
 
 Not graded: CN coupons and offers (out of scope), carrier prices that Samsung JP does not list (j03 only checks that the answer says so).
 
+## Canada suite (tasks-ca/) — raw-ca/
+
+Fetched 2026-12-11 22:41:38–22:41:58 UTC (2026-12-12 07:41–07:42 KST) with GET requests only, through `CaSamsungService`
+(`scripts/snapshot-ca.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26-ultra, galaxy-s26 (also sells S26+ and S26 FE)
+and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json` (family and per-SKU page searches), and `lib_sku_SM-A576WDBAXAC.json`,
+`lib_sku_SM-A576WDBFXAC.json` (Galaxy A57 5G per-SKU pages: schema.org offer + Toko). 21 facts, all verified. Source URLs:
+www.samsung.com/ca/ buy pages and per-SKU pages.
+
+Not graded: the A57 SKUs' storage (both URL slugs say 8GB, the RAM), trade-in amounts (only served by Toko servicesv2, which
+robots.txt disallows), installments and offers.
+
 ## Korean suite (tasks-kr/) — raw-kr/
 
 Fetched 2026-11-25 10:17–10:22 UTC (19:17–19:22 KST) through pi-durable-samsung's `SamsungService` (the same code the agent's tools

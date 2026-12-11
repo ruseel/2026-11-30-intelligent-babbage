@@ -33,18 +33,23 @@ The question, persona and answer may be in Korean: grade the content the same wa
 Reply with ONLY a JSON object: {"criteria":[{"id":"<criterion id>","score":0|1|2,"reason":"<one sentence>"}],"comment":"<one or two sentences>"}`;
 
 /** Storefront wording per site; us keeps JUDGE_SYSTEM as is. */
-const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: string }> = {
+const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: string; langLine?: string }> = {
   jp: { store: "samsung.com/jp (Samsung Japan; prices in JPY, tax included)", lang: "Japanese" },
   cn: { store: "samsung.com.cn (Samsung China; prices in CNY)", lang: "Simplified Chinese" },
+  ca: {
+    store: "samsung.com/ca (Samsung Canada; prices in CAD before sales tax)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in Canada, so an answer about the Canadian store in clear English (CAD prices) counts toward persona_fit.",
+  },
 };
 
 /** The judge's system prompt for a task's storefront. */
 export function judgeSystem(site: Task["site"] = "us"): string {
   if (site === "us") return JUDGE_SYSTEM;
-  const { store, lang } = SITE_JUDGE[site];
+  const { store, lang, langLine } = SITE_JUDGE[site];
   return JUDGE_SYSTEM.replace("samsung.com/us.", `${store}.`).replace(
     /The question, persona and answer may be in Korean:[^\n]*/,
-    `The question, persona and answer may be in ${lang}: grade the content the same way in any language, and for a ${lang}-speaking persona an answer in natural ${lang} counts toward persona_fit.`,
+    () => langLine ?? `The question, persona and answer may be in ${lang}: grade the content the same way in any language, and for a ${lang}-speaking persona an answer in natural ${lang} counts toward persona_fit.`,
   );
 }
 

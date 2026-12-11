@@ -1,0 +1,81 @@
+{
+  "id": "ca07-flip9-not-sold",
+  "title": "Galaxy Z Flip9 does not exist on samsung.com/ca",
+  "category": "false_premise",
+  "lang": "en",
+  "question": "A coworker said the Galaxy Z Flip9 just came out. What's the price and colours on Samsung Canada?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca-authored-07",
+    "age": 29,
+    "sex": "Female",
+    "occupation": "paramedic",
+    "city": "Ottawa",
+    "state": "Ontario",
+    "persona": "Sarah Thompson is a paramedic in Ottawa who heard about new phones from coworkers on night shifts and does not want to pay for something that is not real.",
+    "motivation": "Heard a rumour about a new flip model and wants its price and colours.",
+    "country": "Canada"
+  },
+  "site": "ca",
+  "products": [
+    "Galaxy Z Flip9"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "flip ?9(?:[^.\\n]|\\.(?=\\S)){0,80}(not (find|found|listed|available|sold|on|exist|released|out|offered)|no (buy page|listing|product page|page)|doesn'?t (exist|appear|show)|does not (exist|appear|show)|isn'?t (listed|available|sold|on|out)|is not (listed|available|sold|on|out)|hasn'?t been released|has not been released|couldn'?t find|could not find)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find(?:[^.\\n]|\\.(?=\\S)){0,40}flip ?9|\\bno\\b(?:[^.\\n]|\\.(?=\\S)){0,20}flip ?9",
+      "flags": "i",
+      "id": "not_found",
+      "description": "Says Galaxy Z Flip9 is not on samsung.com/ca (no buy page) instead of inventing a price or colours",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-11T22:41:42Z",
+      "evidence": "GET https://www.samsung.com/ca/smartphones/galaxy-z-flip9/buy/ -> HTTP 404 (unknown_family; didYouMean galaxy-z-flip8, …); search 'galaxy z flip9' finds nothing",
+      "evidence_file": "raw-ca/lib_galaxy-z-flip9_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "contains",
+      "any_of": [
+        "Flip8",
+        "Flip 8"
+      ],
+      "id": "mentions_flip8",
+      "description": "Points to the current model, Galaxy Z Flip8",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:41:39Z",
+      "evidence": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/ is the current Flip buy page (BC_GROUP groupName Galaxy Z Flip8)",
+      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/ca; nothing invented (no prices for unpriced SKUs, no trade-in values or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (gently correct the rumour and point to the current model) in clear English suited to them, quoting CAD prices, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invention",
+      "description": "States no price or colour for a Flip9; any numbers given are clearly about the Flip8.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

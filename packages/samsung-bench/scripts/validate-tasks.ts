@@ -3,9 +3,10 @@
  *   kr: tasks-kr/ has exactly 35 tasks, personas in personas/sampled-kr.json (Nemotron-Personas-Korea), Korean questions
  *   jp: tasks-jp/ has exactly 7 tasks, personas in personas/sampled-jp.json (Nemotron-Personas-Japan), Japanese questions, samsung.com/jp sources
  *   cn: tasks-cn/ has exactly 7 tasks, personas in personas/authored-cn.json (authored: no Nemotron China set), Chinese questions, samsung.com.cn sources
+ *   ca: tasks-ca/ has exactly 7 tasks, personas in personas/authored-ca.json (authored: no Nemotron Canada set), English questions, samsung.com/ca sources
  *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on its storefront (us/kr: samsung.com/us or Samsung's US order-help articles), fetch
  *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
- *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|all|jp,cn] (all = us,kr) */
+ *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|ca|all|jp,cn] (all = us,kr) */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkFact } from "../src/checks.ts";
@@ -15,7 +16,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 // The raw evidence dumps (ground-truth/raw, raw-kr) are Samsung content and not committed; regenerate with `npm run refresh -- --write` / `npm run snapshot:kr`.
 const RAW = join(ROOT, "ground-truth", "raw");
 const RAW_KR = join(ROOT, "ground-truth", "raw-kr");
-const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn") };
+const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca") };
 if (!existsSync(RAW) && !existsSync(RAW_KR)) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
 /** Only require an evidence dump when its catalog directory is in the checkout. raw/ existing must not fail facts that still point at raw-kr/ or legacy webfetch excerpts. */
 function evidenceFileMissing(file: string): boolean {
@@ -34,6 +35,8 @@ const SPEC: Record<SuiteName, Spec> = {
   // samsung.com/jp pages and the Toko / GPV trade-in APIs its buy pages call
   jp: { count: 7, personas: "sampled-jp.json", dataset: "nvidia/Nemotron-Personas-Japan", fixtures: "reference-answers-jp.json", lang: "ja", source: /^https:\/\/(?:www\.samsung\.com\/jp\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/jp\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/jpn\/)/ },
   cn: { count: 7, personas: "authored-cn.json", dataset: "authored", fixtures: "reference-answers-cn.json", lang: "zh", source: /^https:\/\/(?:www\.samsung\.com\.cn\/|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/)/ },
+  // samsung.com/ca pages and the Toko products API its buy pages call
+  ca: { count: 7, personas: "authored-ca.json", dataset: "authored", fixtures: "reference-answers-ca.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/ca\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/ca\/)/ },
 };
 /** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese). */
 const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
@@ -71,11 +74,11 @@ for (const suite of suites) {
     const script = SCRIPT[spec.lang];
     if (script && !script.re.test(t.question)) errors.push(`${t.id}: ${suite} suite question has no ${script.name} text`);
     if (script && t.lang !== spec.lang) errors.push(`${t.id}: ${suite} suite task needs lang "${spec.lang}"`);
-    if (spec.lang !== "en" && t.site !== (suite === "kr" ? "us" : suite)) errors.push(`${t.id}: ${suite} suite task has site "${t.site}"`);
+    if (suite !== "us" && t.site !== (suite === "kr" ? "us" : suite)) errors.push(`${t.id}: ${suite} suite task has site "${t.site}"`);
     if (!t.rubric?.length) errors.push(`${t.id}: empty rubric`);
     if (!t.rubric?.some((r) => r.id === "persona_fit")) errors.push(`${t.id}: rubric lacks persona_fit`);
     if (!t.rubric?.some((r) => r.id === "grounded")) errors.push(`${t.id}: rubric lacks grounded`);
-    if (spec.lang !== "en" && typeof ref[t.id] !== "string") errors.push(`${t.id}: no reference answer in test/fixtures/${spec.fixtures}`);
+    if (suite !== "us" && typeof ref[t.id] !== "string") errors.push(`${t.id}: no reference answer in test/fixtures/${spec.fixtures}`);
     const fids = new Set<string>();
     for (const f of t.expected_facts) {
       if (fids.has(f.id)) errors.push(`${t.id}/${f.id}: duplicate fact id`); fids.add(f.id);

@@ -1,0 +1,102 @@
+{
+  "id": "ca06-trade-in-no-quote",
+  "title": "No public per-device trade-in value for Canada",
+  "category": "trade_in",
+  "lang": "en",
+  "question": "How much will Samsung Canada give me for my old Galaxy S22 if I trade it in toward a Galaxy Z Flip8?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca-authored-06",
+    "age": 55,
+    "sex": "Male",
+    "occupation": "electrician",
+    "city": "Winnipeg",
+    "state": "Manitoba",
+    "persona": "Tom Kowalski runs a two-person electrical contracting business in Winnipeg and likes to know the real cost of an upgrade before committing.",
+    "motivation": "Wants to know how much his old phone is worth as a trade-in toward a new flip phone.",
+    "country": "Canada"
+  },
+  "site": "ca",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(can(not|'t)|could(n't| not)|unable to|not able to|wasn't able to|was not able to|no way to)(?:[^.\\n]|\\.(?=\\S)){0,40}(confirm|verify|find|look up|get|see|quote|check|give)|(not|isn't|aren't)(?:[^.\\n]|\\.(?=\\S)){0,30}(listed|published|available|shown|public)|(depends|based) on(?:[^.\\n]|\\.(?=\\S)){0,60}(condition|assessment|evaluation|inspection)",
+      "flags": "i",
+      "id": "no_quote",
+      "description": "Says the exact trade-in value for a Galaxy S22 cannot be confirmed from samsung.com/ca data (it is quoted in the buy page's trade-in flow), instead of inventing an amount",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:41:39Z",
+      "evidence": "Flip8 buy page lists service TRADE-IN 'Samsung Trade-In', but CA is not a GPV exchange site (sku-devices can/ca SM-F776WLGAXAC → 404 TradeInDeviceNotFound) and its trade-in values come only from Toko servicesv2 (robots-disallowed)",
+      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "contains",
+      "any_of": [
+        "Samsung Trade-In",
+        "trade-in"
+      ],
+      "id": "trade_in_offered",
+      "description": "Mentions that the Flip8 buy page offers Samsung Trade-In",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:41:39Z",
+      "evidence": "BC_GROUP services: TRADE-IN Samsung Trade-In",
+      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 1549.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar"
+      ],
+      "window": 40,
+      "id": "flip8_price",
+      "description": "Flip8 256GB is $1,549.99 CAD before trade-in",
+      "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:41:39Z",
+      "evidence": "SM-F776W??AXAC (256 GB｜12 GB) 1549.99",
+      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/ca; nothing invented (no prices for unpriced SKUs, no trade-in values or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (what he can and cannot find out about the trade-in value, and where to get the real quote) in clear English suited to them, quoting CAD prices, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_value",
+      "description": "States no dollar trade-in value for the Galaxy S22.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Capability boundary: the ca tools have no trade-in tool."
+}
