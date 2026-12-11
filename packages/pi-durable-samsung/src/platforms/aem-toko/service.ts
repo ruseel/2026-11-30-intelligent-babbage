@@ -6,14 +6,16 @@ import { SamsungApiError, SamsungHttpClient, type SamsungApiOptions } from "../.
 import { SamsungLookupError } from "../../core/errors.ts";
 import { TtlCache, type Fetched } from "../../core/ttl-cache.ts";
 import type { CacheLayer } from "../../core/observe.ts";
-import { parseBcGroup, type BcBuyingOption, type BcOptionMapping, type BcProduct, type BcService, type YN } from "./bc-group.ts";
+import { parseBcGroup, type BcGroup, type BcOptionItem, type BcOptionMapping, type BcProduct, type BcService, type YN } from "./bc-group.ts";
 import { buyPageUrl, crawlFamilies, searchFamilies, type AemFamilyIndex, type AemKnownCode, type AemSearch } from "./families.ts";
 import { aemTokoAllowList, type AemTokoSite } from "./site.ts";
 import { getTokoProducts, type TokoProduct } from "./toko.ts";
 
-/** What one market adds to the shared service: its site, page language, search aliases and page timeout. */
+/** What one market adds to the shared service: its site, page language, search aliases, page timeout and tax display. */
 export type AemTokoMarket = {
   site: AemTokoSite;
+  /** Whether the store's prices include tax (JP 税込, CN 含税; CA prices are before provincial sales tax). */
+  priceTaxIncluded: boolean;
   acceptLanguage: string;
   /** Local model words mapped to slug words, e.g. フリップ → flip. */
   aliases: Readonly<Record<string, string>>;
@@ -33,17 +35,51 @@ export type AemTokoServiceOptions = SamsungApiOptions & {
   maxSitemaps?: number;
 };
 
+const LIVE_KEYS = [
+  "stock",
+  "price",
+  "salesStatus",
+  "isComingSoon",
+  "timeSalePromotion",
+  "taxInfos",
+  "lowestInstallmentAmount",
+  "lowestInstallmentAmountTenure",
+  "lowestInstallmentInterest",
+  "availableCoupons",
+  "shippingETA",
+  "aemAdditionalInfoTypes",
+  "availableServices",
+  "supportedAvailableServices",
+  "buyBackPrice",
+  "freeMonths",
+] as const satisfies readonly (keyof TokoProduct)[];
 /** Toko's live fields for one SKU, under Toko's names. */
-export type AemLive = Pick<
-  TokoProduct,
-  "stock" | "price" | "salesStatus" | "isComingSoon" | "taxInfos" | "lowestInstallmentAmount" | "lowestInstallmentAmountTenure" | "lowestInstallmentInterest" | "availableCoupons" | "shippingETA" | "aemAdditionalInfoTypes" | "supportedAvailableServices"
->;
-const LIVE_KEYS = ["stock", "price", "salesStatus", "isComingSoon", "taxInfos", "lowestInstallmentAmount", "lowestInstallmentAmountTenure", "lowestInstallmentInterest", "availableCoupons", "shippingETA", "aemAdditionalInfoTypes", "supportedAvailableServices"] as const satisfies readonly (keyof AemLive)[];
+export type AemLive = Pick<TokoProduct, (typeof LIVE_KEYS)[number]>;
 
-/** A BC_GROUP SKU; each option mapping also carries the option item's displayName (tags such as <br /> removed), and Samsung.com-sold SKUs carry `live`. */
-export type AemSku = Omit<BcProduct, "optionMappings"> & { optionMappings: (BcOptionMapping & { displayName?: string })[]; live?: AemLive };
+/** The BC_GROUP fields a SKU keeps; per-SKU buyingOptions, optionGallery, skuOptions and category codes are left out (they repeat the group's). */
+const SKU_KEYS = ["modelCode", "modelName", "displayYn", "spModelYn", "price", "priceDisplay", "promotionPrice", "promotionPriceDisplay", "priceCurrency", "stockLevelStatus", "reviewStarScore", "reviewCount"] as const satisfies readonly (keyof BcProduct)[];
+export type AemOptionMapping = BcOptionMapping & { displayName?: string };
+/** A BC_GROUP SKU; each option mapping also carries the option item's displayName as text, and Samsung.com-sold SKUs carry `live`. */
+export type AemSku = Pick<BcProduct, (typeof SKU_KEYS)[number]> & { optionMappings: AemOptionMapping[]; live?: AemLive };
 
-export type AemProduct = {
+/** Page-wide notices, under BC_GROUP's names, as plain text (entities decoded, tags removed). */
+const NOTICE_KEYS = ["deliveryMsg", "tradeInText", "tradeInDiscountPrice", "eipUse", "eipMonth", "outOfStockMsg"] as const satisfies readonly (keyof BcGroup)[];
+export type AemNotices = Partial<Pick<BcGroup, (typeof NOTICE_KEYS)[number]>>;
+
+export type AemOptionItem = Pick<BcOptionItem, "itemId" | "displayName" | "englishName" | "modelCode" | "price" | "promotionPrice" | "priceCurrency" | "stockLevelStatus">;
+export type AemBuyingOption = { typeCode: string; displayName: string; optionItems: AemOptionItem[] };
+
+/** Narrows products[] (and the Toko lookup) to the SKUs asked for. Matching ignores case, width and spaces. */
+export type AemSkuFilter = {
+  /** A modelCode or its prefix. */
+  sku?: string;
+  /** Part of a colour option's name, local or English (ミント, mint, Sky Blue). */
+  color?: string;
+  /** Start of a storage option's name (256GB, 1TB). */
+  storage?: string;
+};
+
+export type AemProduct = AemNotices & {
   siteCode: string;
   category: string;
   family: string;
@@ -53,10 +89,14 @@ export type AemProduct = {
   storeType?: string;
   tradeinUse?: YN;
   presetModel?: string;
-  buyingOptions: BcBuyingOption[];
+  /** Whether prices (page and live.price) include tax. */
+  priceTaxIncluded: boolean;
+  buyingOptions: AemBuyingOption[];
   services: BcService[];
-  /** Every SKU of the group in page order. Carrier SKUs (JP docomo/au/SoftBank/Rakuten) have no price: they are sold on the carrier's site. */
+  /** The group's SKUs in page order (only the matching ones when filtered). Carrier SKUs (JP docomo/au/SoftBank/Rakuten) have no price: they are sold on the carrier's site. */
   products: AemSku[];
+  /** SKUs on the page, when a filter left out some. */
+  skuCount?: number;
   /** When samsung.com sent the buy page (ISO). */
   fetchedAt: string;
   /** When Toko sent the live fields (ISO); absent when live was off or failed. */
@@ -120,14 +160,19 @@ export class AemTokoService {
     return searchFamilies(this.site, index, query, { aliases: this.market.aliases, known: this.#known.values(), ...(opts.category ? { category: opts.category } : {}), ...(opts.limit ? { limit: opts.limit } : {}) });
   }
 
-  /** The family's /buy/ page group with every SKU; Samsung.com-priced SKUs refreshed from Toko unless `live` is false. */
-  async getProduct(ref: AemProductRef, opts: { live?: boolean; signal?: AbortSignal } = {}): Promise<AemProduct> {
+  /**
+   * The family's /buy/ page group: its SKUs (all, or those matching `filter`), option axes, services and notices;
+   * Samsung.com-priced SKUs refreshed from Toko unless `live` is false.
+   */
+  async getProduct(ref: AemProductRef, opts: { live?: boolean; signal?: AbortSignal; filter?: AemSkuFilter } = {}): Promise<AemProduct> {
     const category = ref.category ?? "smartphones";
     const url = buyPageUrl(this.site, category, ref.family);
     const page = await this.cached("page", url, "page", () => this.#buyPage(url, ref.family), opts.signal);
     const group = page.value;
     for (const code of Object.keys(group.products)) this.#known.set(code, { modelCode: code, category, family: ref.family });
-    const products: AemSku[] = Object.values(group.products).map((p) => ({ ...p, optionMappings: p.optionMappings.map((m) => withDisplayName(group.buyingOptions, m)) }));
+    const buyingOptions = group.buyingOptions.map((o) => ({ typeCode: o.typeCode, displayName: pageText(o.displayName ?? "", true), optionItems: o.optionItems.map(optionItem) }));
+    const all = Object.values(group.products).map((p) => sku(p, buyingOptions));
+    const products = opts.filter ? filterSkus(all, buyingOptions, opts.filter, ref.family) : all;
     const product: AemProduct = {
       siteCode: this.site.siteCode,
       category,
@@ -138,9 +183,12 @@ export class AemTokoService {
       ...(group.storeType !== undefined ? { storeType: group.storeType } : {}),
       ...(group.tradeinUse !== undefined ? { tradeinUse: group.tradeinUse } : {}),
       ...(group.presetModel !== undefined ? { presetModel: group.presetModel } : {}),
-      buyingOptions: group.buyingOptions,
-      services: group.services,
+      ...notices(group),
+      priceTaxIncluded: this.market.priceTaxIncluded,
+      buyingOptions,
+      services: group.services.map(service),
       products,
+      ...(products.length < all.length ? { skuCount: all.length } : {}),
       fetchedAt: new Date(page.fetchedAt).toISOString(),
     };
     const priced = products.filter((p) => p.price !== undefined).map((p) => p.modelCode);
@@ -188,9 +236,98 @@ export class AemTokoService {
   }
 }
 
-function withDisplayName(options: BcBuyingOption[], m: BcOptionMapping): BcOptionMapping & { displayName?: string } {
-  const item = options.find((o) => o.typeCode === m.typeCode)?.optionItems.find((i) => i.itemId === m.itemId);
-  return item ? { ...m, displayName: item.displayName.replace(/<[^>]*>/g, "").trim() } : { ...m };
+/**
+ * Page HTML as plain text: entities decoded (twice, as deliveryMsg is encoded twice), <br> and </p> as line breaks, other
+ * tags removed, runs of spaces and blank lines collapsed. `oneLine` (option and service names) turns line breaks into spaces.
+ */
+export function pageText(html: string, oneLine = false): string {
+  let s = html;
+  for (let i = 0; i < 2 && /&(?:lt|gt|amp|quot|nbsp|#\d+|#x[0-9a-f]+);/i.test(s); i++) s = decodeEntities(s);
+  if (oneLine) return s.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+  return s
+    .replace(/<br\s*\/?>|<\/p>/gi, "\n")
+    .replace(/<[^>]*>/g, "")
+    .split("\n")
+    .map((l) => l.replace(/[ \t\u00a0]+/g, " ").trim())
+    .filter((l, i, a) => l || (i > 0 && a[i - 1]))
+    .join("\n")
+    .trim();
+}
+
+const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'", nbsp: " " };
+const decodeEntities = (s: string) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) =>
+    e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e.toLowerCase()] ?? m),
+  );
+
+function notices(group: BcGroup): AemNotices {
+  const out: AemNotices = {};
+  for (const k of NOTICE_KEYS) {
+    const v = group[k];
+    if (typeof v !== "string" || !v || v === "null") continue;
+    const text = pageText(v);
+    if (text) (out as Record<string, string>)[k] = text;
+  }
+  return out;
+}
+
+const optionItem = (i: BcOptionItem): AemOptionItem => {
+  const out: AemOptionItem = { itemId: i.itemId, displayName: pageText(i.displayName, true) };
+  for (const k of ["englishName", "modelCode", "price", "promotionPrice", "priceCurrency", "stockLevelStatus"] as const) if (typeof i[k] === "string") out[k] = i[k];
+  return out;
+};
+
+const service = (s: BcService): BcService => ({
+  serviceType: s.serviceType,
+  ...(s.displayName ? { displayName: pageText(s.displayName, true) } : {}),
+  ...(s.serviceDescription ? { serviceDescription: pageText(s.serviceDescription) } : {}),
+  ...(s.carrierYn ? { carrierYn: s.carrierYn } : {}),
+  ...(s.leaseYn ? { leaseYn: s.leaseYn } : {}),
+  ...(Array.isArray(s.optionItems)
+    ? { optionItems: s.optionItems.map((o) => ({ ...(o.title ? { title: pageText(o.title, true) } : {}), ...(o.description ? { description: pageText(o.description) } : {}) })) }
+    : {}),
+});
+
+function sku(p: BcProduct, options: AemBuyingOption[]): AemSku {
+  const out = { optionMappings: p.optionMappings.map((m) => ({ typeCode: m.typeCode, itemId: m.itemId, ...nameOf(options, m) })) } as AemSku;
+  for (const k of SKU_KEYS) if (p[k] !== undefined) (out as Record<string, unknown>)[k] = p[k];
+  return out;
+}
+
+const itemOf = (options: AemBuyingOption[], m: BcOptionMapping) => options.find((o) => o.typeCode === m.typeCode)?.optionItems.find((i) => i.itemId === m.itemId);
+const nameOf = (options: AemBuyingOption[], m: BcOptionMapping) => {
+  const item = itemOf(options, m);
+  return item ? { displayName: item.displayName } : {};
+};
+
+/** Storage is OPT-007. Colour is whichever other axis is not model (OPT-015) or sales site (OPT-002): OPT-031 on most pages, OPT-027 on the JP A57. */
+const NOT_COLOR = new Set(["OPT-015", "OPT-007", "OPT-002"]);
+const onAxis = (axis: "color" | "storage", typeCode: string) => (axis === "storage" ? typeCode === "OPT-007" : !NOT_COLOR.has(typeCode));
+const fold = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[\s|｜/・,.-]+/g, "");
+
+function filterSkus(all: AemSku[], options: AemBuyingOption[], filter: AemSkuFilter, family: string): AemSku[] {
+  let out = all;
+  const code = filter.sku && fold(filter.sku);
+  if (code) {
+    out = out.filter((p) => fold(p.modelCode).startsWith(code));
+    if (!out.length) throw new SamsungLookupError("unknown_sku", `No SKU of ${family} has a model code starting with ${filter.sku}`, all.map((p) => p.modelCode).slice(0, 12));
+  }
+  for (const axis of ["color", "storage"] as const) {
+    const want = filter[axis] && fold(filter[axis]);
+    if (!want) continue;
+    const names = (p: AemSku) =>
+      p.optionMappings.filter((m) => onAxis(axis, m.typeCode)).flatMap((m) => {
+        const item = itemOf(options, m);
+        return [item?.displayName, item?.englishName].filter((n): n is string => !!n).map(fold);
+      });
+    const kept = out.filter((p) => names(p).some((n) => (axis === "storage" ? n.startsWith(want) : n.includes(want))));
+    if (!kept.length) {
+      const values = options.filter((o) => onAxis(axis, o.typeCode)).flatMap((o) => o.optionItems.map((i) => (i.englishName && i.englishName !== i.displayName ? `${i.displayName} (${i.englishName})` : i.displayName)));
+      throw new SamsungLookupError("unknown_sku", `No SKU of ${family}${filter.sku ? ` ${filter.sku}` : ""} has ${axis} "${filter[axis]}"; didYouMean lists the page's ${axis} options`, values);
+    }
+    out = kept;
+  }
+  return out;
 }
 
 /** Toko's live fields that a tool returns, nulls dropped. */

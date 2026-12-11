@@ -25,6 +25,13 @@ export async function runTool<T>(service: AemTokoService, tool: string, ctx: { a
 
 const open = { open: true } as const;
 
+/** Namespace instruction lines every AEM + Toko market shares. */
+export const AEM_TOKO_GUIDANCE = [
+  "get_product takes sku, color or storage to return only the SKUs asked about (smaller output, fewer live lookups).",
+  "products[].live (Toko, at most 60 s old) is current: use live.price / live.stock / live.salesStatus first; the page's price and stockLevelStatus can be 10 min old and lose when they differ.",
+  "deliveryMsg, tradeInText, tradeInDiscountPrice, eipUse/eipMonth and outOfStockMsg are the page's own notices as text: quote deliveryMsg for delivery questions instead of guessing dates.",
+].join("\n");
+
 export const familyHitSchema = obj({
   category: str(),
   family: str(),
@@ -48,6 +55,7 @@ export const tokoLiveSchema = obj(
     price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com price (JP, CN: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
     salesStatus: opt(str({ description: "PURCHASABLE when it can be bought now" })),
     isComingSoon: opt(bool()),
+    timeSalePromotion: opt(bool({ description: "A time-limited sale price applies" })),
     taxInfos: opt(arr(obj({ code: str(), value: num(), absolute: opt(bool()) }, open))),
     lowestInstallmentAmount: opt(str()),
     lowestInstallmentAmountTenure: opt(num()),
@@ -55,7 +63,10 @@ export const tokoLiveSchema = obj(
     availableCoupons: opt(arr(obj({ name: nullable(str()), code: str(), couponCode: opt(nullable(str())), amount: opt(nullable(num())), endDate: opt(nullable(str())), exclusive: opt(bool()) }, open))),
     shippingETA: opt(str({ description: "CN delivery promise; empty when none" })),
     aemAdditionalInfoTypes: opt(arr(obj({ type: str(), aemAdditionalInfos: arr(obj({ key: str(), value: str(), description: opt(nullable(str())) }, open)) }, open))),
+    availableServices: opt(arr(obj({ serviceCategory: obj({ code: str(), name: str() }, open), validity: bool({ description: "Whether the service (e.g. tradein) can be added to this SKU now" }) }, open))),
     supportedAvailableServices: opt(arr(str())),
+    buyBackPrice: opt(num()),
+    freeMonths: opt(num()),
   },
   open,
 );
@@ -70,8 +81,15 @@ export const aemProductSchema = obj({
   storeType: opt(str()),
   tradeinUse: opt(str()),
   presetModel: opt(str({ description: "Default SKU of the page" })),
+  priceTaxIncluded: bool({ description: "Whether page and live prices include tax" }),
+  deliveryMsg: opt(str({ description: "The page's shipping notes as text, e.g. no shipping on weekends, holidays or the year end" })),
+  tradeInText: opt(str({ description: "The page's trade-in conditions as text" })),
+  tradeInDiscountPrice: opt(str({ description: "The page's headline trade-in amount" })),
+  eipUse: opt(str({ description: "Y when installments are offered" })),
+  eipMonth: opt(str({ description: "Installment months" })),
+  outOfStockMsg: opt(str()),
   buyingOptions: arr(obj({ typeCode: str({ description: "OPT-015 model, OPT-007 storage, OPT-031 color, OPT-002 sales site (JP)" }), displayName: str(), optionItems: arr(optionItemSchema) }, open)),
-  services: arr(obj({ serviceType: str(), displayName: opt(str()), carrierYn: opt(str()), leaseYn: opt(str()), optionItems: opt(arr(obj({ title: opt(str()), description: opt(str()) }, open))) }, open)),
+  services: arr(obj({ serviceType: str(), displayName: opt(str()), serviceDescription: opt(str()), carrierYn: opt(str()), leaseYn: opt(str()), optionItems: opt(arr(obj({ title: opt(str()), description: opt(str()) }, open))) }, open)),
   products: arr(
     obj(
       {
@@ -80,7 +98,7 @@ export const aemProductSchema = obj({
         displayYn: str(),
         spModelYn: str(),
         optionMappings: arr(obj({ typeCode: str(), itemId: str(), displayName: opt(str()) }, open)),
-        price: opt(str({ description: "Page price as a string; absent on carrier SKUs" })),
+        price: opt(str({ description: "Page price as a string (page cached up to 10 min; live.price is current); absent on carrier SKUs" })),
         priceDisplay: opt(str()),
         promotionPrice: opt(str()),
         promotionPriceDisplay: opt(str()),
@@ -93,6 +111,7 @@ export const aemProductSchema = obj({
       open,
     ),
   ),
+  skuCount: opt(num({ description: "SKUs on the page when a filter left out some" })),
   fetchedAt: str(),
   liveFetchedAt: opt(str()),
   liveUnknown: opt(arr(str())),
@@ -116,13 +135,32 @@ export function aemTokoTools(service: AemTokoService, prefix: string, label: str
     }),
     defineTool({
       name: `${prefix}_get_product`,
-      description: `${label} buy page for one family: BC_GROUP options (buyingOptions), services, every SKU (products[]: modelCode, optionMappings with displayName, page price strings) and, for SKUs sold on Samsung.com, live Toko fields under products[].live (price.value, stock, salesStatus, coupons, installments). SKUs without price are sold elsewhere (carriers) or not priced; keep them.`,
-      parameters: obj({ family: familyParam, category: categoryParam, live: opt(bool({ description: "Refresh Samsung.com SKUs from Toko (default true)" })) }),
+      description: [
+        `${label} buy page for one family: option axes (buyingOptions), services, page notices and the SKUs (products[]: modelCode, optionMappings[].displayName, page price strings). Pass sku, color or storage to get only the SKUs you need.`,
+        "For SKUs sold on Samsung.com, products[].live holds Toko's current fields (price.value, stock.stockLevelStatus, salesStatus, coupons, installments, availableServices). Use live first: it is at most 60 s old, while the page price/stockLevelStatus can be 10 min old; when they differ, live is right.",
+        "priceTaxIncluded says whether prices include tax. Notices keep the page's names, as text: deliveryMsg (shipping notes such as no shipping on weekends, holidays or the year end), tradeInText, tradeInDiscountPrice, eipUse/eipMonth, outOfStockMsg; quote deliveryMsg for delivery questions.",
+        "SKUs without price are sold elsewhere (carriers) or not priced; keep them.",
+      ].join(" "),
+      parameters: obj({
+        family: familyParam,
+        category: categoryParam,
+        live: opt(bool({ description: "Refresh Samsung.com SKUs from Toko (default true)" })),
+        sku: opt(str({ minLength: 3, maxLength: 40, description: "Only SKUs whose modelCode starts with this" })),
+        color: opt(str({ minLength: 1, maxLength: 40, description: "Only SKUs whose colour option contains this (local or English name)" })),
+        storage: opt(str({ minLength: 1, maxLength: 20, description: "Only SKUs whose storage option starts with this, e.g. 256GB, 1TB" })),
+      }),
       structuredOutputSchema: withError(aemProductSchema),
       replay: "safe",
       execute: async (a, _api, ctx) =>
         runTool(service, `${prefix}_get_product`, ctx, () =>
-          service.getProduct({ family: a.family, ...(a.category ? { category: a.category } : {}) }, { ...(a.live === false ? { live: false } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) }),
+          service.getProduct(
+            { family: a.family, ...(a.category ? { category: a.category } : {}) },
+            {
+              ...(a.live === false ? { live: false } : {}),
+              ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}),
+              ...(a.sku || a.color || a.storage ? { filter: { ...(a.sku ? { sku: a.sku } : {}), ...(a.color ? { color: a.color } : {}), ...(a.storage ? { storage: a.storage } : {}) } } : {}),
+            },
+          ),
         ),
     }),
   ] as const;

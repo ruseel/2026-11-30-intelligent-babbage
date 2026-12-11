@@ -20,7 +20,7 @@ export const ZH_ALIASES: Readonly<Record<string, string>> = {
   戒指: "ring",
 };
 
-export const CN_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.cn, acceptLanguage: "zh-CN,zh;q=0.9", aliases: ZH_ALIASES, timeoutMs: 45_000 };
+export const CN_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.cn, priceTaxIncluded: true, acceptLanguage: "zh-CN,zh;q=0.9", aliases: ZH_ALIASES, timeoutMs: 45_000 };
 
 export type CnSamsungServiceOptions = AemTokoServiceOptions;
 

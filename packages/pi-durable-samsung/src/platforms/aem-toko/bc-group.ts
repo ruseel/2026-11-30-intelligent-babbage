@@ -11,7 +11,7 @@ export type YN = "Y" | "N";
 export type BcOptionMapping = { typeCode: string; itemId: string };
 export type BcOptionItem = { itemId: string; displayName: string; englishName?: string; modelCode?: string; price?: string; promotionPrice?: string; priceCurrency?: string; stockLevelStatus?: string };
 export type BcBuyingOption = { typeCode: string; displayName: string; optionItems: BcOptionItem[] };
-export type BcService = { serviceType: string; displayName?: string; carrierYn?: YN; leaseYn?: YN; optionItems?: { title?: string; description?: string }[] };
+export type BcService = { serviceType: string; displayName?: string; serviceDescription?: string; carrierYn?: YN; leaseYn?: YN; optionItems?: { title?: string; description?: string }[] };
 /** Per-SKU extra panels, e.g. SUM-WIB = what's in the box. */
 export type BcSkuOption = { optionType: string; optionTitle?: string; optionDesc?: string };
 
@@ -48,6 +48,17 @@ export type BcGroup = {
   presetModel?: string;
   preSelectedSkuList?: string[];
   groupCategoryType?: string;
+  /** Shipping notes for the whole page, as HTML that may be entity-encoded twice (JP: no shipping on weekends, holidays and the year end). */
+  deliveryMsg?: string;
+  /** Trade-in conditions shown above the trade-in step (JP S26 Ultra: credit card or Samsung Credit only). */
+  tradeInText?: string;
+  /** Headline trade-in amount of the page, a string. */
+  tradeInDiscountPrice?: string;
+  /** Installments (EIP) offered, and over how many months. */
+  eipUse?: YN;
+  eipMonth?: string;
+  /** Label the page shows for an out-of-stock SKU. */
+  outOfStockMsg?: string;
   buyingOptions: BcBuyingOption[];
   services: BcService[];
   products: Record<string, BcProduct>;

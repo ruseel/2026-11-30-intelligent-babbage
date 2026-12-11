@@ -5,7 +5,7 @@
  */
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, bool, int, num, obj, opt, str } from "@earendil-works/pi-schema";
-import { aemTokoTools, runTool, tokoLiveSchema, withError } from "../../platforms/aem-toko/tools.ts";
+import { AEM_TOKO_GUIDANCE, aemTokoTools, runTool, tokoLiveSchema, withError } from "../../platforms/aem-toko/tools.ts";
 import { CaSamsungService, type CaSamsungServiceOptions } from "./service.ts";
 
 export const SAMSUNG_CA_NAMESPACE = {
@@ -18,6 +18,7 @@ export const SAMSUNG_CA_NAMESPACE = {
     "Option axes are in buyingOptions by typeCode: OPT-015 model, OPT-007 storage, OPT-031 colour. products[].optionMappings[].displayName names a SKU's options.",
     "live.price.value is the current price in CAD before sales tax (taxInfos is empty; tax depends on the province). live.stock.stockLevelStatus is inStock / lowStock / outOfStock.",
     "There is no trade-in tool for Canada: trade-in values are only shown in the buy page's interactive flow.",
+    AEM_TOKO_GUIDANCE,
   ].join("\n"),
 } as const;
 

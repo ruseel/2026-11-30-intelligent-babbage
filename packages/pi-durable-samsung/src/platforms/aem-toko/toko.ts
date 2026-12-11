@@ -37,6 +37,12 @@ export type TokoProduct = {
   aemAdditionalInfoTypes?: TokoAdditionalInfoType[];
   availableServices?: TokoAvailableService[];
   supportedAvailableServices?: string[];
+  /** True while a time-limited sale price applies. */
+  timeSalePromotion?: boolean;
+  /** Buy-back amount Toko attaches to the SKU (0 when none). */
+  buyBackPrice?: number;
+  /** Free months of a bundled service (0 when none). */
+  freeMonths?: number;
 };
 
 /** One entry of `products/stockinfo?productCodes=…`. */

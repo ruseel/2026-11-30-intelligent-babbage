@@ -31,7 +31,7 @@ export const JA_ALIASES: Readonly<Record<string, string>> = {
   ミニ: "mini",
 };
 
-export const JP_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.jp, acceptLanguage: "ja-JP,ja;q=0.9", aliases: JA_ALIASES, timeoutMs: 60_000 };
+export const JP_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.jp, priceTaxIncluded: true, acceptLanguage: "ja-JP,ja;q=0.9", aliases: JA_ALIASES, timeoutMs: 60_000 };
 
 export type JpTradeInDevices = {
   siteCode: string;

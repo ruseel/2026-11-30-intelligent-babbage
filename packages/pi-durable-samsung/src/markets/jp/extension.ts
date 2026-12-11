@@ -1,7 +1,7 @@
 /** pi-durable integration for Samsung Japan: tools.samsung_jp_* in a `samsung_jp` namespace. */
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, int, num, obj, opt, str } from "@earendil-works/pi-schema";
-import { aemTokoTools, runTool, withError } from "../../platforms/aem-toko/tools.ts";
+import { AEM_TOKO_GUIDANCE, aemTokoTools, runTool, withError } from "../../platforms/aem-toko/tools.ts";
 import { JpSamsungService, type JpSamsungServiceOptions } from "./service.ts";
 
 export const SAMSUNG_JP_NAMESPACE = {
@@ -11,9 +11,10 @@ export const SAMSUNG_JP_NAMESPACE = {
     "Flow: samsung_jp_search({ query }) -> samsung_jp_get_product({ family }) -> pick a Samsung.com SKU (modelCode ends in SJP, has live.price) -> samsung_jp_get_trade_in({ sku, query }).",
     "Search takes English (galaxy z flip8), katakana (ギャラクシー フリップ8) or a model-code prefix (SM-F776).",
     "products[] keeps every SKU of the page. Carrier SKUs (docomo DCM, au KDI, SoftBank SBM, Rakuten RKT) have no price: they are sold on the carrier's site; say so, do not drop them.",
-    "Option axes are in buyingOptions by typeCode: OPT-015 model, OPT-007 storage, OPT-031 color, OPT-002 sales site. products[].optionMappings[].displayName names a SKU's options.",
+    "Option axes are in buyingOptions by typeCode: OPT-015 model, OPT-007 storage, OPT-031 (A57: OPT-027) color, OPT-002 sales site. products[].optionMappings[].displayName names a SKU's options.",
     "live.price.value is the current Samsung.com price in JPY, tax included (taxInfos gives the rate); quote fetchedAt / liveFetchedAt.",
     "samsung_jp_get_trade_in lists old devices Samsung takes toward that SKU: estimated_discount.total is the maximum credit (= discount_range.upto); good and fair are lower amounts by condition, recycle is the floor.",
+    AEM_TOKO_GUIDANCE,
   ].join("\n"),
 } as const;
 

@@ -1,6 +1,6 @@
 /** pi-durable integration for Samsung China: tools.samsung_cn_* in a `samsung_cn` namespace. No trade-in tool: samsung.com.cn has no trade-in price map. */
 import { defineExtension, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
-import { aemTokoTools } from "../../platforms/aem-toko/tools.ts";
+import { AEM_TOKO_GUIDANCE, aemTokoTools } from "../../platforms/aem-toko/tools.ts";
 import { CnSamsungService, type CnSamsungServiceOptions } from "./service.ts";
 
 export const SAMSUNG_CN_NAMESPACE = {
@@ -13,6 +13,7 @@ export const SAMSUNG_CN_NAMESPACE = {
     "Option axes are in buyingOptions by typeCode: OPT-015 model, OPT-007 storage, OPT-031 color. products[].optionMappings[].displayName names a SKU's options.",
     "live.price.value is the current price in CNY; live.availableCoupons, live.shippingETA (empty = no promised date) and services[].optionItems text come from the store as written.",
     "There is no trade-in tool for China.",
+    AEM_TOKO_GUIDANCE,
   ].join("\n"),
 } as const;
 

@@ -17,7 +17,7 @@ export const EN_CA_ALIASES: Readonly<Record<string, string>> = {
   earbuds: "buds",
 };
 
-export const CA_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.ca, acceptLanguage: "en-CA,en;q=0.9", aliases: EN_CA_ALIASES, timeoutMs: 45_000 };
+export const CA_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.ca, priceTaxIncluded: false, acceptLanguage: "en-CA,en;q=0.9", aliases: EN_CA_ALIASES, timeoutMs: 45_000 };
 
 export type CaSamsungServiceOptions = AemTokoServiceOptions;
 
