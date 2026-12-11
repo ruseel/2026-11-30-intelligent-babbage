@@ -27,7 +27,7 @@ export const skuDevicesBase = (exchange: NonNullable<AemTokoSite["exchange"]>, s
 
 export function skuDevicesUrl(site: AemTokoSite, sku: string): string {
   if (!site.exchange) throw new SamsungLookupError("no_data", `${site.siteCode} has no GPV trade-in exchange`);
-  if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(sku)) throw new Error(`Invalid SKU: ${sku}`);
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(sku)) throw new SamsungLookupError("unknown_sku", `Invalid SKU: ${sku}`);
   return `${skuDevicesBase(site.exchange, site.siteCode)}/${sku}`;
 }
 
@@ -39,15 +39,23 @@ export async function getSkuDevices(http: SamsungHttpClient, site: AemTokoSite, 
   const url = skuDevicesUrl(site, sku);
   try {
     const { value, fetchedAt } = await http.json<unknown>(url, signal);
-    return { value: parseSkuDevices(value), fetchedAt };
+    return { value: parseSkuDevices(value, url), fetchedAt };
   } catch (e) {
-    if (e instanceof SamsungApiError && e.status === 404) throw new SamsungLookupError("no_data", `No trade-in device list for ${sku} at store ${site.siteCode} (HTTP 404)`);
+    if (e instanceof SamsungApiError && e.status === 404)
+      throw new SamsungLookupError("no_data", `No trade-in device list for ${sku} at store ${site.siteCode} (HTTP 404). Only Samsung.com SKUs have one; carrier SKUs are traded in through the carrier.`);
     throw e;
   }
 }
 
-export function parseSkuDevices(body: unknown): GpvSkuDevice[] {
-  if (!Array.isArray(body)) throw new Error(`sku-devices answered ${typeof body}, not a device list`);
-  for (const d of body) if (typeof d?.id !== "string" || typeof d?.estimated_discount?.total?.amount !== "number") throw new Error("sku-devices entry without id or estimated_discount.total");
-  return body as GpvSkuDevice[];
+/** A body that is not a list is an upstream fault (SamsungApiError); entries without an id, a name or the credit amounts are dropped. */
+export function parseSkuDevices(body: unknown, url = ""): GpvSkuDevice[] {
+  if (!Array.isArray(body)) throw new SamsungApiError(`sku-devices answered ${body === null ? "null" : typeof body}, not a device list`, url);
+  return body.filter(isDevice);
+}
+
+const amount = (a: unknown) => typeof (a as GpvAmount | undefined)?.amount === "number";
+function isDevice(d: unknown): d is GpvSkuDevice {
+  const x = d as Partial<GpvSkuDevice> | null;
+  const r = x?.discount_range;
+  return typeof x?.id === "string" && typeof x.name === "string" && amount(x.estimated_discount?.total) && !!r && amount(r.upto) && amount(r.good) && amount(r.fair) && amount(r.recycle);
 }

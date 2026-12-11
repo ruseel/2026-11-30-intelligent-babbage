@@ -35,6 +35,12 @@ export const familyHitSchema = obj({
   modelCodes: opt(arr(str(), { description: "Model codes that matched a model-code query" })),
 });
 
+export const familySearchSchema = obj({
+  hits: arr(familyHitSchema),
+  note: opt(str({ description: "Why hits is empty, or how a model code was matched" })),
+  didYouMean: opt(arr(str(), { description: "Family slugs sharing some query words" })),
+});
+
 const optionItemSchema = obj({ itemId: str(), displayName: str(), englishName: opt(str()), modelCode: opt(str()), price: opt(str()), promotionPrice: opt(str()), priceCurrency: opt(str()), stockLevelStatus: opt(str()) }, open);
 export const tokoLiveSchema = obj(
   {
@@ -101,9 +107,9 @@ export function aemTokoTools(service: AemTokoService, prefix: string, label: str
   return [
     defineTool({
       name: `${prefix}_search`,
-      description: `Find ${label} product families by name (English or local words) or by model-code prefix (SM-F776…). Returns family slugs and buy URLs from the sitemap and home page.`,
+      description: `Find ${label} product families by name (English or local words) or by model-code prefix (SM-F776…). Returns { hits } with family slugs and buy URLs from the sitemap and home page; an empty hits comes with a note (and didYouMean slugs) saying why.`,
       parameters: obj({ query: str({ minLength: 1, maxLength: 120 }), category: categoryParam, limit: opt(int({ minimum: 1, maximum: 20 })) }),
-      structuredOutputSchema: withError(arr(familyHitSchema)),
+      structuredOutputSchema: withError(familySearchSchema),
       replay: "safe",
       execute: async (a, _api, ctx) =>
         runTool(service, `${prefix}_search`, ctx, () => service.search(a.query, { ...(a.category ? { category: a.category } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),

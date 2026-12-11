@@ -56,6 +56,8 @@ export type BcGroup = {
 /**
  * Throws `no_data` when the page has no BC_GROUP (not an AEM buy page) or one without products, and SamsungApiError
  * (an outage, worth retrying) when the object is cut off or not JSON, as a truncated download is.
+ * The fields the service reads are made safe here: SKUs without a modelCode are dropped, a missing optionMappings,
+ * buyingOptions, optionItems or services becomes an empty list, and option items without a displayName are dropped.
  */
 export function parseBcGroup(html: string, url = ""): BcGroup {
   const m = /var\s+BC_GROUP\s*=\s*/.exec(html);
@@ -68,8 +70,18 @@ export function parseBcGroup(html: string, url = ""): BcGroup {
   if (!group) throw new SamsungApiError("BC_GROUP is cut off or not JSON", url);
   if (typeof group.groupId !== "string" || !group.products || typeof group.products !== "object")
     throw new SamsungLookupError("no_data", `${url} has a BC_GROUP without groupId or products`);
-  return { buyingOptions: [], services: [], ...group } as BcGroup;
+  const products: Record<string, BcProduct> = {};
+  for (const [code, p] of Object.entries(group.products as Record<string, Partial<BcProduct> | null>)) {
+    if (typeof p?.modelCode !== "string") continue;
+    products[code] = { ...p, modelName: typeof p.modelName === "string" ? p.modelName : p.modelCode, optionMappings: list(p.optionMappings).filter((m) => typeof m?.typeCode === "string" && typeof m.itemId === "string") } as BcProduct;
+  }
+  const buyingOptions = list(group.buyingOptions)
+    .filter((o) => typeof o?.typeCode === "string")
+    .map((o) => ({ ...o, optionItems: list(o.optionItems).filter((i) => typeof i?.itemId === "string" && typeof i.displayName === "string") }));
+  return { ...group, buyingOptions, services: list(group.services).filter((s) => typeof s?.serviceType === "string"), products } as BcGroup;
 }
+
+const list = <T>(v: T[] | undefined | null): T[] => (Array.isArray(v) ? v : []);
 
 /** The JSON object that starts at `start`, or undefined if it never closes. */
 function objectAt(text: string, start: number): string | undefined {

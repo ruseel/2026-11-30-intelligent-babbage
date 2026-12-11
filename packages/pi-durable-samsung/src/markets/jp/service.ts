@@ -62,7 +62,7 @@ export class JpSamsungService extends AemTokoService {
    */
   async getTradeInDevices(sku: string, opts: { query?: string; limit?: number; signal?: AbortSignal } = {}): Promise<JpTradeInDevices> {
     const code = sku.trim().toUpperCase();
-    const { value: all, fetchedAt } = await this.cached("live", `sku-devices:${code}`, "live", () => getSkuDevices(this.http, this.site, code, opts.signal));
+    const { value: all, fetchedAt } = await this.cached("live", `sku-devices:${code}`, "live", () => getSkuDevices(this.http, this.site, code), opts.signal);
     const tokens = opts.query ? queryTokens(opts.query, JA_ALIASES) : [];
     if (opts.query && !tokens.length) throw new SamsungLookupError("no_data", `Query "${opts.query}" has no device words`);
     const compact = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, "");

@@ -5,10 +5,9 @@
  * from per-SKU pages only (no BC_GROUP), read here through their schema.org Product.
  * There is no trade-in price map: CA trade-in values are only served by Toko's servicesv2, which robots.txt disallows.
  */
-import { SamsungApiError } from "../../core/http.ts";
 import { SamsungLookupError } from "../../core/errors.ts";
 import { AemTokoService, pickLive, type AemLive, type AemTokoMarket, type AemTokoServiceOptions } from "../../platforms/aem-toko/service.ts";
-import { familyName, queryTokens, type AemSkuPage } from "../../platforms/aem-toko/families.ts";
+import { familyName, modelCodeQuery, queryTokens, scoreWords, type AemSkuPage } from "../../platforms/aem-toko/families.ts";
 import { parseSkuPage, type SkuPageOffer } from "../../platforms/aem-toko/sku-page.ts";
 import { AEM_TOKO_SITES } from "../../platforms/aem-toko/site.ts";
 
@@ -50,19 +49,16 @@ export class CaSamsungService extends AemTokoService {
     const seen = new Set<string>();
     // The sitemap and home page can list one SKU twice (also as …/buy/); keep its first page.
     const pages = skuPages.filter((p) => (!opts.category || p.category === opts.category) && !seen.has(p.modelCode) && seen.add(p.modelCode));
-    const code = query.normalize("NFKC").trim().toUpperCase();
+    const code = modelCodeQuery(query);
     const hits: CaSkuPageHit[] = [];
-    if (/^SM-[A-Z0-9]{3,}/.test(code)) {
+    if (code) {
       for (const p of pages) if (p.modelCode.startsWith(code)) hits.push(hit(p, 100));
     } else {
       const tokens = queryTokens(query, this.market.aliases);
       if (!tokens.length) return [];
-      const need = Math.max(1, Math.ceil(tokens.length / 2));
-      const numeric = tokens.filter((t) => /[a-z]\d/.test(t));
       for (const p of pages) {
-        const words = new Set(slugOf(p).split("-"));
-        const matched = tokens.filter((t) => words.has(t)).length;
-        if (matched >= need && numeric.every((t) => words.has(t))) hits.push(hit(p, matched * 10 - Math.min(9, words.size - matched)));
+        const score = scoreWords(tokens, slugOf(p).split("-"));
+        if (score !== undefined) hits.push(hit(p, score));
       }
     }
     return hits.sort((a, b) => b.score - a.score || a.modelCode.localeCompare(b.modelCode)).slice(0, opts.limit ?? 20);
@@ -77,10 +73,16 @@ export class CaSamsungService extends AemTokoService {
       const near = skuPages.map((p) => p.modelCode).filter((c) => c.startsWith(code.slice(0, 8)));
       throw new SamsungLookupError("unknown_sku", `No product page for ${code} in the samsung.com/ca sitemap`, [...new Set(near)].slice(0, 8));
     }
-    const loaded = await this.cached("page", page.url, "page", async () => {
-      const { value, fetchedAt } = await this.http.fetched(page.url, opts.signal, "text/html,application/xhtml+xml");
-      return { value: parseSkuPage(value, page.url), fetchedAt };
-    });
+    const loaded = await this.cached(
+      "page",
+      page.url,
+      "page",
+      async () => {
+        const { value, fetchedAt } = await this.http.fetched(page.url, undefined, "text/html,application/xhtml+xml");
+        return { value: parseSkuPage(value, page.url), fetchedAt };
+      },
+      opts.signal,
+    );
     const out: CaSkuPage = {
       siteCode: this.site.siteCode,
       category: page.category,
@@ -97,8 +99,8 @@ export class CaSamsungService extends AemTokoService {
       if (t) out.live = pickLive(t);
       out.liveFetchedAt = new Date(live.fetchedAt).toISOString();
     } catch (e) {
-      if (opts.signal?.aborted || !(e instanceof SamsungApiError)) throw e;
-      out.liveError = e.message;
+      if (opts.signal?.aborted) throw e;
+      out.liveError = e instanceof Error ? e.message : String(e);
     }
     return out;
   }

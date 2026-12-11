@@ -1,8 +1,9 @@
 /**
  * A lookup that samsung.com answered with "no such thing": an answer to report, not an outage.
  * `code` is what a caller branches on; `didYouMean` lists real family slugs or SKUs to retry with.
+ * `discontinued`: the page exists but redirects away (end of sale), as /jp/smartphones/galaxy-z-flip7/buy/ does.
  */
-export type LookupCode = "unknown_family" | "unknown_sku" | "no_data";
+export type LookupCode = "unknown_family" | "unknown_sku" | "no_data" | "discontinued";
 
 export class SamsungLookupError extends Error {
   readonly code: LookupCode;

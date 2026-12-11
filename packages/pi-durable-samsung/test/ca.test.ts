@@ -11,10 +11,13 @@ function service(routes = caRoutes()) {
 
 test("ca search: family buy pages come from top_sitemap.xml; business and support maps are not read", async () => {
   const { svc, asked } = service();
-  assert.deepEqual((await svc.search("galaxy s26")).map((h) => h.family), ["galaxy-s26", "galaxy-s26-ultra"]);
-  assert.equal((await svc.search("S26 Ultra"))[0]?.buyUrl, `${CA_ROOT}smartphones/galaxy-s26-ultra/buy/`);
-  assert.equal((await svc.search("galaxy z fold8"))[0]?.family, "galaxy-z-fold8", "home page link");
-  assert.deepEqual(await svc.search("galaxy z flip9"), []);
+  assert.deepEqual((await svc.search("galaxy s26")).hits.map((h) => h.family), ["galaxy-s26", "galaxy-s26-ultra"]);
+  assert.equal((await svc.search("S26 Ultra")).hits[0]?.buyUrl, `${CA_ROOT}smartphones/galaxy-s26-ultra/buy/`);
+  assert.equal((await svc.search("galaxy z fold8")).hits[0]?.family, "galaxy-z-fold8", "home page link");
+  const flip9 = await svc.search("galaxy z flip9");
+  assert.deepEqual(flip9.hits, []);
+  assert.match(flip9.note ?? "", /No https:\/\/www\.samsung\.com\/ca\/ family matches/);
+  assert.ok(flip9.didYouMean?.includes("galaxy-z-flip8"));
   assert.deepEqual(asked, [`${CA_ROOT}sitemap.xml`, `${CA_ROOT}b2c-sitemap.xml`, `${CA_ROOT}top_sitemap.xml`, `${CA_ROOT}im-sitemap.xml`, CA_ROOT]);
 });
 

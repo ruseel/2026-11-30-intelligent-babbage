@@ -17,6 +17,10 @@ export type AemFamily = {
 export type AemSkuPage = { category: string; family?: string; modelCode: string; url: string };
 export type AemFamilyIndex = { families: AemFamily[]; skuPages: AemSkuPage[] };
 export type AemFamilyHit = AemFamily & { name: string; buyUrl: string; score: number; modelCodes?: string[] };
+/** Search hits, best first. With no hit, `note` says why and `didYouMean` lists family slugs that share some words. */
+export type AemSearch = { hits: AemFamilyHit[]; note?: string; didYouMean?: string[] };
+/** A model code seen on a buy page already read: finds a family whose SKUs have no per-SKU page in the sitemap (JP S26 Ultra). */
+export type AemKnownCode = { modelCode: string; category: string; family: string };
 
 export const AEM_PRODUCT_CATEGORIES = ["smartphones", "tablets", "watches", "audio-sound", "rings"] as const;
 /** Listing pages that sit where a family would: all-smartphones, compare, others, series pages like galaxy-z or galaxy-tab-s. */
@@ -115,11 +119,44 @@ export function queryTokens(query: string, aliases: Readonly<Record<string, stri
 
 export const familyName = (family: string) => family.split("-").map((w) => (/\d/.test(w) || w.length <= 2 ? w.toUpperCase() : w[0]!.toUpperCase() + w.slice(1))).join(" ");
 
+/** Query words that name a distinct model: a family without one is another model (Galaxy S25 FE is not galaxy-s25 or galaxy-s25-ultra). */
+const VARIANT = new Set(["fe", "plus", "ultra", "edge", "pro", "classic", "mini", "max", "lite", "slim", "fold", "flip", "trifold"]);
+
+/** A query word matches a slug word exactly, or as its stem when the rest is a model number (flip → flip8, fold → fold8). */
+const wordMatches = (t: string, w: string) => w === t || (/^[a-z]{3,}$/.test(t) && w.startsWith(t) && /^\d+$/.test(w.slice(t.length)));
+
 /**
- * Keyword match over family slugs (s26, fold8 and other model numbers must match), or, for a query that looks like a
- * model code (SM-F776…), a prefix match over the SKU pages in the sitemap.
+ * Score of slug words `words` for query words `tokens`, or undefined when they do not match: half of the words must match,
+ * model numbers (s26, a57) must match exactly, and a variant word (fe, ultra, plus, …) the slug lacks rules it out.
+ * Unmatched query words cost 3 each, slug words the query did not ask for 1 each (up to 9).
  */
-export function searchFamilies(site: AemTokoSite, index: AemFamilyIndex, query: string, opts: { aliases?: Readonly<Record<string, string>>; category?: string; limit?: number } = {}): AemFamilyHit[] {
+export function scoreWords(tokens: readonly string[], words: readonly string[]): number | undefined {
+  const ok = (t: string) => words.some((w) => wordMatches(t, w));
+  const matched = tokens.filter(ok).length;
+  const missed = tokens.filter((t) => !ok(t));
+  if (matched < Math.max(1, Math.ceil(tokens.length / 2))) return undefined;
+  if (tokens.some((t) => /[a-z]\d/.test(t) && !words.includes(t))) return undefined;
+  if (missed.some((t) => VARIANT.has(t))) return undefined;
+  const extra = words.filter((w) => !tokens.some((t) => wordMatches(t, w))).length;
+  return matched * 10 - missed.length * 3 - Math.min(9, extra);
+}
+
+/** "SM-A576", "SM A576", "SMA576", "ｓｍ－ａ５７６" → "SM-A576"; undefined when the query is not a model code. */
+export function modelCodeQuery(query: string): string | undefined {
+  const m = /^SM[-\s]?([A-Z]\d{3}[A-Z0-9]*)$/.exec(query.normalize("NFKC").trim().toUpperCase());
+  return m ? `SM-${m[1]}` : undefined;
+}
+
+/**
+ * Keyword match over family slugs (see `scoreWords`), or, for a model-code query (SM-F776…), a prefix match over the sitemap's
+ * SKU pages and the `known` codes of buy pages already read; when no code has the whole prefix, the model prefix (SM-S948) is tried.
+ */
+export function searchFamilies(
+  site: AemTokoSite,
+  index: AemFamilyIndex,
+  query: string,
+  opts: { aliases?: Readonly<Record<string, string>>; category?: string; limit?: number; known?: Iterable<AemKnownCode> } = {},
+): AemSearch {
   const limit = opts.limit ?? 8;
   const inCategory = (c: string) => !opts.category || c === opts.category;
   const hit = (f: AemFamily, score: number, modelCodes?: string[]): AemFamilyHit => ({
@@ -129,23 +166,36 @@ export function searchFamilies(site: AemTokoSite, index: AemFamilyIndex, query: 
     score,
     ...(modelCodes ? { modelCodes } : {}),
   });
-  const code = query.normalize("NFKC").trim().toUpperCase();
-  if (/^SM-[A-Z0-9]{3,}/.test(code)) {
-    const byFamily = new Map<string, string[]>();
-    for (const p of index.skuPages) if (p.family && inCategory(p.category) && p.modelCode.startsWith(code)) byFamily.set(`${p.category}/${p.family}`, [...(byFamily.get(`${p.category}/${p.family}`) ?? []), p.modelCode]);
-    return index.families.filter((f) => byFamily.has(`${f.category}/${f.family}`)).map((f) => hit(f, 100, byFamily.get(`${f.category}/${f.family}`)!)).slice(0, limit);
+  const code = modelCodeQuery(query);
+  if (code) {
+    const codes = [...index.skuPages, ...(opts.known ?? [])].filter((p): p is AemKnownCode => p.family !== undefined && inCategory(p.category));
+    for (let len = code.length; len >= "SM-A123".length; len--) {
+      const prefix = code.slice(0, len);
+      const byFamily = new Map<string, Set<string>>();
+      for (const p of codes) if (p.modelCode.startsWith(prefix)) byFamily.set(`${p.category}/${p.family}`, (byFamily.get(`${p.category}/${p.family}`) ?? new Set()).add(p.modelCode));
+      const families = new Map(index.families.map((f) => [`${f.category}/${f.family}`, f]));
+      for (const k of byFamily.keys()) if (!families.has(k)) families.set(k, { category: k.split("/")[0]!, family: k.split("/")[1]!, listedBuyPage: false });
+      const hits = [...byFamily].map(([k, set]) => hit(families.get(k)!, 100, [...set])).slice(0, limit);
+      if (hits.length) return len === code.length ? { hits } : { hits, note: `No known model code starts with ${code}; these families have codes starting with ${prefix}.` };
+    }
+    return { hits: [], note: `No SKU page in the sitemap, and no buy page read so far, has a model code starting with ${code}. Search by model name (e.g. galaxy s26 ultra); get_product lists every SKU code of a family.` };
   }
   const tokens = queryTokens(query, opts.aliases);
-  if (!tokens.length) return [];
-  const need = Math.max(1, Math.ceil(tokens.length / 2));
-  const numeric = tokens.filter((t) => /[a-z]\d/.test(t));
+  if (!tokens.length) return { hits: [], note: `"${query}" has no model words this store's family slugs use. Use a Galaxy model name (galaxy z flip8, s26 ultra) or a model code (SM-F776); samsung.com sells Samsung products only.` };
   const hits: AemFamilyHit[] = [];
   for (const f of index.families) {
     if (!inCategory(f.category)) continue;
-    const words = new Set(f.family.split("-"));
-    const matched = tokens.filter((t) => words.has(t)).length;
-    if (matched < need || !numeric.every((t) => words.has(t))) continue;
-    hits.push(hit(f, matched * 10 - Math.min(9, words.size - matched)));
+    const score = scoreWords(tokens, f.family.split("-"));
+    if (score !== undefined) hits.push(hit(f, score));
   }
-  return hits.sort((a, b) => b.score - a.score || Number(b.listedBuyPage) - Number(a.listedBuyPage) || a.family.length - b.family.length).slice(0, limit);
+  hits.sort((a, b) => b.score - a.score || Number(b.listedBuyPage) - Number(a.listedBuyPage) || a.family.length - b.family.length);
+  if (hits.length) return { hits: hits.slice(0, limit) };
+  const near = index.families
+    .filter((f) => inCategory(f.category))
+    .map((f) => ({ f, n: tokens.filter((t) => f.family.split("-").some((w) => wordMatches(t, w))).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n || a.f.family.length - b.f.family.length)
+    .slice(0, 5)
+    .map((x) => x.f.family);
+  return { hits: [], note: `No ${site.pageRoot} family matches every model word of "${query}"${near.length ? "; didYouMean lists families that share some of them" : ""}.`, ...(near.length ? { didYouMean: near } : {}) };
 }

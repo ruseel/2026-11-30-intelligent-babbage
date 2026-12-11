@@ -12,19 +12,19 @@ function service(routes = jpRoutes()) {
 
 test("jp search walks sitemap.xml -> b2c -> im-sitemap plus the home page, and finds flagships the sitemap lacks", async () => {
   const { svc, asked } = service();
-  const flip = await svc.search("galaxy z flip8");
+  const flip = (await svc.search("galaxy z flip8")).hits;
   assert.equal(flip[0]?.family, "galaxy-z-flip8");
   assert.equal(flip[0]?.buyUrl, `${JP_ROOT}smartphones/galaxy-z-flip8/buy/`);
   assert.equal(flip[0]?.listedBuyPage, false);
   assert.deepEqual(asked, [`${JP_ROOT}sitemap.xml`, `${JP_ROOT}b2c-sitemap.xml`, `${JP_ROOT}im-sitemap.xml`, JP_ROOT]);
 
-  assert.equal((await svc.search("ギャラクシー フリップ8"))[0]?.family, "galaxy-z-flip8");
-  assert.equal((await svc.search("Ｚ Ｆｏｌｄ ８"))[0]?.family, "galaxy-z-fold8");
-  assert.equal((await svc.search("s26 ウルトラ"))[0]?.family, "galaxy-s26-ultra");
-  assert.equal((await svc.search("タブ s11"))[0]?.family, "galaxy-tab-s11");
-  const a57 = await svc.search("galaxy a57");
+  assert.equal((await svc.search("ギャラクシー フリップ8")).hits[0]?.family, "galaxy-z-flip8");
+  assert.equal((await svc.search("Ｚ Ｆｏｌｄ ８")).hits[0]?.family, "galaxy-z-fold8");
+  assert.equal((await svc.search("s26 ウルトラ")).hits[0]?.family, "galaxy-s26-ultra");
+  assert.equal((await svc.search("タブ s11")).hits[0]?.family, "galaxy-tab-s11");
+  const a57 = (await svc.search("galaxy a57")).hits;
   assert.deepEqual(a57.map((h) => [h.family, h.listedBuyPage]), [["galaxy-a57-5g", true]]);
-  assert.deepEqual((await svc.search("SM-A576Q"))[0], { ...a57[0], score: 100, modelCodes: ["SM-A576QZAASJP"] });
+  assert.deepEqual((await svc.search("SM-A576Q")).hits[0], { ...a57[0], score: 100, modelCodes: ["SM-A576QZAASJP"] });
   assert.equal(asked.length, 4, "the family list is crawled once");
 
   const all = (await svc.families()).families.map((f) => `${f.category}/${f.family}`).sort();
@@ -102,7 +102,7 @@ test("jp extension registers samsung_jp_* tools that return values or { error }"
   assert.deepEqual(tools.map((t) => t.name), ["samsung_jp_search", "samsung_jp_get_product", "samsung_jp_get_trade_in"]);
   const ctx = {} as never;
   const search = await tools[0].execute({ query: "flip8" }, undefined as never, ctx);
-  assert.equal((search.structuredOutput as { family: string }[])[0]?.family, "galaxy-z-flip8");
+  assert.equal((search.structuredOutput as { hits: { family: string }[] }).hits[0]?.family, "galaxy-z-flip8");
   const trade = await tools[2].execute({ sku: "SM-F776QLGASJP", query: "Fold7" }, undefined as never, ctx);
   assert.equal((trade.structuredOutput as { devices: { name: string }[] }).devices[0]?.name, "Galaxy Z Fold7 1TB");
   const missing = await tools[1].execute({ family: "galaxy-x1" }, undefined as never, ctx);

@@ -18,7 +18,7 @@ export const SAMSUNG_JP_NAMESPACE = {
 } as const;
 
 export const SAMSUNG_JP_CODEMODE_TIPS = [
-  "Samsung Japan: take family slugs from samsung_jp_search (h.family); never guess. Print only the fields the question needs, with fetchedAt and the url.",
+  "Samsung Japan: take family slugs from samsung_jp_search (r.hits[].family; r.note says why hits is empty); never guess. Print only the fields the question needs, with fetchedAt and the url.",
   "  const p = await tools.samsung_jp_get_product({ family: \"galaxy-z-flip8\" });",
   "  console.log(p.url, p.liveFetchedAt, p.products.filter((s) => s.live).map((s) => ({ sku: s.modelCode, options: s.optionMappings.map((m) => m.displayName), price: s.live.price?.value, stock: s.live.stock?.stockLevelStatus })));",
   "A failed call resolves to { error: { code, message, didYouMean } }; check r.error.",

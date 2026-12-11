@@ -7,7 +7,7 @@ import { SamsungLookupError } from "../../core/errors.ts";
 import { TtlCache, type Fetched } from "../../core/ttl-cache.ts";
 import type { CacheLayer } from "../../core/observe.ts";
 import { parseBcGroup, type BcBuyingOption, type BcOptionMapping, type BcProduct, type BcService, type YN } from "./bc-group.ts";
-import { buyPageUrl, crawlFamilies, searchFamilies, type AemFamilyHit, type AemFamilyIndex } from "./families.ts";
+import { buyPageUrl, crawlFamilies, searchFamilies, type AemFamilyIndex, type AemKnownCode, type AemSearch } from "./families.ts";
 import { aemTokoAllowList, type AemTokoSite } from "./site.ts";
 import { getTokoProducts, type TokoProduct } from "./toko.ts";
 
@@ -80,6 +80,8 @@ export class AemTokoService {
   readonly #liveTtl: number;
   readonly #familiesTtl: number;
   readonly #maxSitemaps: number | undefined;
+  /** Model codes of the buy pages read so far, for model-code search. */
+  readonly #known = new Map<string, AemKnownCode>();
 
   constructor(market: AemTokoMarket, options: AemTokoServiceOptions = {}) {
     this.market = market;
@@ -97,30 +99,34 @@ export class AemTokoService {
     return this.market.site;
   }
 
-  /** Cached load; a lookup error (404, not a buy page) is an answer and is cached too. */
-  protected cached<T>(layer: CacheLayer, key: string, ttl: "page" | "live" | "families", load: () => Promise<T>): Promise<T> {
+  /**
+   * Cached load; a lookup error (404, not a buy page) is an answer and is cached too. `load` is shared by concurrent callers,
+   * so it gets no caller's signal: `signal` only stops this caller's wait.
+   */
+  protected cached<T>(layer: CacheLayer, key: string, ttl: "page" | "live" | "families", load: () => Promise<T>, signal?: AbortSignal): Promise<T> {
     const ms = ttl === "page" ? this.#pageTtl : ttl === "live" ? this.#liveTtl : this.#familiesTtl;
-    const { hit, value } = this.#cache.get(`${layer}:${key}`, ms, load, (e) => e instanceof SamsungLookupError);
+    const { hit, value } = this.#cache.get(`${layer}:${key}`, ms, load, (e) => e instanceof SamsungLookupError, signal);
     this.http.observe?.({ type: "cache", layer, key, hit });
     return value;
   }
 
   families(signal?: AbortSignal): Promise<AemFamilyIndex> {
-    return this.cached("sitemap", "families", "families", () => crawlFamilies(this.http, this.site, { ...(this.#maxSitemaps ? { maxSitemaps: this.#maxSitemaps } : {}), ...(signal ? { signal } : {}) }));
+    return this.cached("sitemap", "families", "families", () => crawlFamilies(this.http, this.site, this.#maxSitemaps ? { maxSitemaps: this.#maxSitemaps } : {}), signal);
   }
 
-  /** Families by name words (English, or the market's aliases) or by model-code prefix (SM-F776). */
-  async search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<AemFamilyHit[]> {
+  /** Families by name words (English, or the market's aliases) or by model-code prefix (SM-F776); `note` explains an empty result. */
+  async search(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<AemSearch> {
     const index = await this.families(opts.signal);
-    return searchFamilies(this.site, index, query, { aliases: this.market.aliases, ...(opts.category ? { category: opts.category } : {}), ...(opts.limit ? { limit: opts.limit } : {}) });
+    return searchFamilies(this.site, index, query, { aliases: this.market.aliases, known: this.#known.values(), ...(opts.category ? { category: opts.category } : {}), ...(opts.limit ? { limit: opts.limit } : {}) });
   }
 
   /** The family's /buy/ page group with every SKU; Samsung.com-priced SKUs refreshed from Toko unless `live` is false. */
   async getProduct(ref: AemProductRef, opts: { live?: boolean; signal?: AbortSignal } = {}): Promise<AemProduct> {
     const category = ref.category ?? "smartphones";
     const url = buyPageUrl(this.site, category, ref.family);
-    const page = await this.cached("page", url, "page", () => this.#buyPage(url, ref.family, opts.signal));
+    const page = await this.cached("page", url, "page", () => this.#buyPage(url, ref.family), opts.signal);
     const group = page.value;
+    for (const code of Object.keys(group.products)) this.#known.set(code, { modelCode: code, category, family: ref.family });
     const products: AemSku[] = Object.values(group.products).map((p) => ({ ...p, optionMappings: p.optionMappings.map((m) => withDisplayName(group.buyingOptions, m)) }));
     const product: AemProduct = {
       siteCode: this.site.siteCode,
@@ -149,8 +155,8 @@ export class AemTokoService {
       product.liveFetchedAt = new Date(live.fetchedAt).toISOString();
       if (live.value.unknown.length) product.liveUnknown = live.value.unknown;
     } catch (e) {
-      if (opts.signal?.aborted || !(e instanceof SamsungApiError)) throw e;
-      product.liveError = e.message;
+      if (opts.signal?.aborted) throw e;
+      product.liveError = e instanceof Error ? e.message : String(e); // the page fields stand on their own
     }
     return product;
   }
@@ -159,19 +165,26 @@ export class AemTokoService {
   async liveProducts(codes: string[], signal?: AbortSignal): Promise<Fetched<{ found: TokoProduct[]; unknown: string[] }>> {
     const batches: string[][] = [];
     for (let i = 0; i < codes.length; i += TOKO_BATCH) batches.push(codes.slice(i, i + TOKO_BATCH));
-    const parts = await Promise.all(batches.map((b) => this.cached("live", `toko:${b.join(",")}`, "live", () => getTokoProducts(this.http, this.site, b, signal))));
+    const parts = await Promise.all(batches.map((b) => this.cached("live", `toko:${b.join(",")}`, "live", () => getTokoProducts(this.http, this.site, b), signal)));
     return { value: { found: parts.flatMap((p) => p.value.found), unknown: parts.flatMap((p) => p.value.unknown) }, fetchedAt: Math.min(...parts.map((p) => p.fetchedAt)) };
   }
 
-  async #buyPage(url: string, family: string, signal?: AbortSignal) {
+  /** The page's BC_GROUP. A 404 is `unknown_family`; a redirect off the family's /buy/ path (end of sale) is `discontinued`. */
+  async #buyPage(url: string, family: string) {
+    const near = async () => {
+      const index = await this.families().catch(() => undefined);
+      return index ? nearFamilies(index, family) : [];
+    };
+    let got;
     try {
-      const { value, fetchedAt } = await this.http.fetched(url, signal, "text/html,application/xhtml+xml");
-      return { value: parseBcGroup(value, url), fetchedAt };
+      got = await this.http.fetched(url, undefined, "text/html,application/xhtml+xml");
     } catch (e) {
       if (!(e instanceof SamsungApiError && e.status === 404)) throw e;
-      const index = await this.families(signal).catch(() => undefined);
-      throw new SamsungLookupError("unknown_family", `No buy page for ${family} at ${url} (HTTP 404)`, index ? nearFamilies(index, family) : []);
+      throw new SamsungLookupError("unknown_family", `No buy page for ${family} at ${url} (HTTP 404)`, await near());
     }
+    if (!new URL(got.url).pathname.startsWith(new URL(url).pathname))
+      throw new SamsungLookupError("discontinued", `${url} redirects to ${got.url}: ${family} is no longer sold on ${this.site.pageRoot}`, await near());
+    return { value: parseBcGroup(got.value, url), fetchedAt: got.fetchedAt };
   }
 }
 
@@ -194,6 +207,6 @@ function nearFamilies(index: AemFamilyIndex, family: string): string[] {
     while (i < a.length && a[i] === family[i]) i++;
     return i;
   };
-  const scored = [...new Set(index.families.map((f) => f.family))].map((f) => [f, common(f)] as const).filter(([, n]) => n > "galaxy-".length);
+  const scored = [...new Set(index.families.map((f) => f.family))].filter((f) => f !== family).map((f) => [f, common(f)] as const).filter(([, n]) => n > "galaxy-".length);
   return scored.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([f]) => f);
 }

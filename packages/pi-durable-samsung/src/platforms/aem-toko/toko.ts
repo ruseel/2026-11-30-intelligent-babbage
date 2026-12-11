@@ -3,7 +3,8 @@
  * Only `products?fields=SIMPLE_INFO` and `products/stockinfo`: both are GET and allowed by Toko's robots.txt
  * (which disallows /*\/servicesv2, carts and checkout).
  */
-import type { SamsungHttpClient } from "../../core/http.ts";
+import { SamsungApiError, type SamsungHttpClient } from "../../core/http.ts";
+import { SamsungLookupError } from "../../core/errors.ts";
 import type { Fetched } from "../../core/ttl-cache.ts";
 import type { AemTokoSite } from "./site.ts";
 
@@ -56,18 +57,21 @@ export const tokoUrls = {
 
 /** Live price, stock, sales status, tax, installments, coupons and delivery notes per Samsung.com SKU. */
 export async function getTokoProducts(http: SamsungHttpClient, site: AemTokoSite, codes: string[], signal?: AbortSignal): Promise<Fetched<TokoLookup<TokoProduct>>> {
-  const { value, fetchedAt } = await http.json<unknown>(tokoUrls.products(site, codes), signal);
-  return { value: parseTokoLookup<TokoProduct>(value, codes), fetchedAt };
+  const url = tokoUrls.products(site, codes);
+  const { value, fetchedAt } = await http.json<unknown>(url, signal);
+  return { value: parseTokoLookup<TokoProduct>(value, codes, url), fetchedAt };
 }
 
 /** Stock only (cheaper than SIMPLE_INFO). */
 export async function getTokoStockInfo(http: SamsungHttpClient, site: AemTokoSite, codes: string[], signal?: AbortSignal): Promise<Fetched<TokoLookup<TokoStockInfo>>> {
-  const { value, fetchedAt } = await http.json<unknown>(tokoUrls.stockInfo(site, codes), signal);
-  return { value: parseTokoLookup<TokoStockInfo>(value, codes), fetchedAt };
+  const url = tokoUrls.stockInfo(site, codes);
+  const { value, fetchedAt } = await http.json<unknown>(url, signal);
+  return { value: parseTokoLookup<TokoStockInfo>(value, codes, url), fetchedAt };
 }
 
-export function parseTokoLookup<T extends { code: string }>(body: unknown, requested: string[]): TokoLookup<T> {
-  if (!Array.isArray(body)) throw new Error(`Toko answered ${typeof body}, not a product list`);
+/** A body that is not a list is an upstream fault (SamsungApiError), so a live refresh degrades to `liveError`. */
+export function parseTokoLookup<T extends { code: string }>(body: unknown, requested: string[], url = ""): TokoLookup<T> {
+  if (!Array.isArray(body)) throw new SamsungApiError(`Toko answered ${body === null ? "null" : typeof body}, not a product list`, url);
   const found = body.filter((e): e is T => typeof e?.code === "string");
   const known = new Set(found.map((e) => e.code.toUpperCase()));
   return { found, unknown: requested.filter((c) => !known.has(c.toUpperCase())) };
@@ -75,6 +79,6 @@ export function parseTokoLookup<T extends { code: string }>(body: unknown, reque
 
 function codeList(codes: string[]): string {
   if (!codes.length) throw new Error("Toko lookup needs at least one product code");
-  for (const c of codes) if (!/^[A-Za-z0-9][A-Za-z0-9/-]*$/.test(c)) throw new Error(`Invalid product code: ${c}`);
+  for (const c of codes) if (!/^[A-Za-z0-9][A-Za-z0-9/-]*$/.test(c)) throw new SamsungLookupError("unknown_sku", `Invalid product code: ${c}`);
   return codes.map(encodeURIComponent).join(",");
 }

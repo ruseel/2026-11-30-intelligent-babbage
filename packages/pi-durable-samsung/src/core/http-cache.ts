@@ -150,7 +150,8 @@ export function createHttpCache(options: HttpCacheOptions = {}): HttpCache {
     const box: Attempt = { network: false };
     const res = await pending.run(box, () => undiciFetch(input as never, { ...(init as object), dispatcher: agent } as never));
     const outcome: HttpCacheOutcome = !box.network ? "hit" : box.status === 304 ? "revalidated" : "miss";
-    setHttpCacheOutcome(res as unknown as Response, outcome);
+    const u = new URL(String(input instanceof Request ? input.url : input));
+    setHttpCacheOutcome(res as unknown as Response, outcome, () => void store.delete({ origin: u.origin, method: "GET", path: u.pathname + u.search }));
     return res as unknown as Response;
   }) as typeof fetch;
   return {

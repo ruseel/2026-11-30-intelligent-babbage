@@ -10,15 +10,15 @@ function service(routes = cnRoutes()) {
 
 test("cn search: pages have no site prefix; sitemap, home page, Chinese words and model codes", async () => {
   const { svc, asked } = service();
-  const flip = await svc.search("小折叠8");
+  const flip = (await svc.search("小折叠8")).hits;
   assert.equal(flip[0]?.family, "galaxy-z-flip8");
   assert.equal(flip[0]?.buyUrl, "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/");
   assert.deepEqual(asked, [`${CN_ROOT}sitemap.xml`, `${CN_ROOT}b2c-sitemap.xml`, `${CN_ROOT}im-sitemap.xml`, CN_ROOT], "vd-sitemap is not read");
-  assert.equal((await svc.search("心系天下 W26"))[0]?.family, "samsung-w26");
-  assert.equal((await svc.search("盖乐世 S26 Ultra"))[0]?.family, "galaxy-s26-ultra");
-  assert.equal((await svc.search("三折叠"))[0]?.family, "galaxy-z-trifold");
-  assert.equal((await svc.search("手表6"))[0]?.family, "galaxy-watch6");
-  assert.deepEqual((await svc.search("SM-A5760"))[0]?.modelCodes, ["SM-A5760ZABCHC"]);
+  assert.equal((await svc.search("心系天下 W26")).hits[0]?.family, "samsung-w26");
+  assert.equal((await svc.search("盖乐世 S26 Ultra")).hits[0]?.family, "galaxy-s26-ultra");
+  assert.equal((await svc.search("三折叠")).hits[0]?.family, "galaxy-z-trifold");
+  assert.equal((await svc.search("手表6")).hits[0]?.family, "galaxy-watch6");
+  assert.deepEqual((await svc.search("SM-A5760")).hits[0]?.modelCodes, ["SM-A5760ZABCHC"]);
   const all = (await svc.families()).families.map((f) => f.family).sort();
   assert.deepEqual(all, ["galaxy-a57-5g", "galaxy-s24", "galaxy-s26-ultra", "galaxy-watch6", "galaxy-z-flip8", "galaxy-z-fold8", "galaxy-z-trifold", "samsung-w26"]);
 });
