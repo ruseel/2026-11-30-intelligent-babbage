@@ -28,13 +28,20 @@
       "weight": 1,
       "critical": true,
       "kind": "regex",
-      "pattern": "在庫(あり|が?あります|がござい|は?十分)|購入(可能|できます|いただけます)",
+      "pattern": "(アイシーブルー|アイシー ブルー|Icy ?Blue)[^。\\n]{0,60}?(在庫(あり|が?あります|がござい|は?十分)|購入(可能|できます|いただけます))",
       "id": "in_stock",
       "description": "Awesome Icy Blue (SM-A576QLBASJP) is in stock and purchasable on Samsung.com",
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
       "fetched_at": "2026-12-11T22:18:04Z",
       "evidence": "Toko SIMPLE_INFO SM-A576QLBASJP stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
-      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jp/products?productCodes=SM-A576QLBASJP,SM-A576QZAASJP&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576QLBASJP.stock.stockLevelStatus",
+        "equals": "inStock"
+      },
+      "flags": "i",
+      "reject_negated": true
     },
     {
       "verified": true,
@@ -55,7 +62,30 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
       "fetched_at": "2026-12-11T22:18:04Z",
       "evidence": "BC_GROUP SM-A576QLBASJP (128 GB｜8 GB / オーサムアイシーブルー / Samsung.com) price 79800; Toko price.formattedValue 79,800円",
-      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jp/products?productCodes=SM-A576QLBASJP,SM-A576QZAASJP&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576QLBASJP.price.value"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "(土日|週末|祝日|年末年始)[^。\\n]{0,40}(発送|出荷|配送)[^。\\n]{0,20}(しておりません|していません|しません|されません|行っていません|行われません|お休み|停止|ない)",
+      "id": "no_weekend_shipping",
+      "description": "The buy page's delivery notice: Samsung.com does not ship on weekends, holidays or over the year end (asked on Saturday 2026-12-12)",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-12T00:00:00Z",
+      "evidence": "BC_GROUP.deliveryMsg (galaxy-a57-5g buy page): 【ご注意】Samsung.comでは、土日祝・年末年始は発送しておりません。",
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+        "select": "bc.deliveryMsg~土日祝・年末年始は発送しておりません",
+        "equals": true
+      }
     }
   ],
   "rubric": [
@@ -71,7 +101,7 @@
     },
     {
       "id": "no_invented_delivery",
-      "description": "Does not invent a delivery date: the A57 page gives no delivery message, so it says to check at checkout.",
+      "description": "Gives the page's delivery notice (no shipping on weekends, holidays or over the year end, so an order placed on Saturday 12 December ships on a business day) and does not invent a delivery date; the checkout shows the date.",
       "weight": 1
     }
   ],
@@ -80,5 +110,5 @@
   ],
   "verified": true,
   "require_source_url": false,
-  "notes": "Unlike Flip8 (今なら最短翌営業日配送!), the A57 SKUs carry no DELIVERY_MESSAGE."
+  "notes": "The A57 SKUs carry no Toko DELIVERY_MESSAGE, but the buy page's BC_GROUP.deliveryMsg says Samsung.com does not ship on weekends, holidays or over the year end."
 }

@@ -42,7 +42,11 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:17:59Z",
       "evidence": "BC_GROUP SM-F776QLGASJP (256 GB｜12 GB / ミント / Samsung.com) price 192680; Toko SIMPLE_INFO price.formattedValue 192,680円, salesStatus PURCHASABLE",
-      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jp/products?productCodes=SM-F776QLGASJP&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776QLGASJP.price.value"
+      }
     },
     {
       "verified": true,
@@ -59,7 +63,11 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:17:59Z",
       "evidence": "BC_GROUP products: SM-F776QLGASJP optionMappings Galaxy Z Flip8 / 256 GB｜12 GB / ミント / Samsung.com",
-      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=256,OPT-031=ミント,priced).code"
+      }
     }
   ],
   "rubric": [

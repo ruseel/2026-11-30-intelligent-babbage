@@ -46,7 +46,15 @@
       "source_url": "https://www.samsung.com.cn/smartphones/samsung-w26/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "buyingOptions OPT-007 存储丨内存: '512GB | 16GB', '1TB | 16GB'",
-      "evidence_file": "raw-cn/lib_samsung-w26_product.json"
+      "evidence_file": "raw-cn/lib_samsung-w26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/samsung-w26/buy/",
+        "select": "bc.where(unpriced).option.OPT-007",
+        "equals": [
+          "1TB | 16GB",
+          "512GB | 16GB"
+        ]
+      }
     },
     {
       "verified": true,
@@ -63,7 +71,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/samsung-w26/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "buyingOptions OPT-027 颜色: 玄曜黑 (black), 丹曦红 (Red)",
-      "evidence_file": "raw-cn/lib_samsung-w26_product.json"
+      "evidence_file": "raw-cn/lib_samsung-w26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/samsung-w26/buy/",
+        "select": "bc.where(unpriced).option.OPT-027"
+      }
     },
     {
       "verified": true,
@@ -77,7 +89,12 @@
       "source_url": "https://www.samsung.com.cn/smartphones/samsung-w26/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "BC_GROUP SM-W9026AKDCHC, DRDCHC, AKHCHC, DRHCHC: no price, priceDisplay or promotionPrice",
-      "evidence_file": "raw-cn/lib_samsung-w26_product.json"
+      "evidence_file": "raw-cn/lib_samsung-w26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/samsung-w26/buy/",
+        "select": "bc.where(priced).code",
+        "equals": []
+      }
     }
   ],
   "rubric": [

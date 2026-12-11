@@ -34,7 +34,12 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:41:40Z",
       "evidence": "BC_GROUP SM-S948WLBFXAC (1 TB｜16 GB / Sky Blue) has no price, priceDisplay or stockLevelStatus; of the 1TB SKUs only SM-S948WZKFXAC (Black) is priced",
-      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,OPT-031=Sky Blue,priced).code",
+        "equals": []
+      }
     },
     {
       "verified": true,
@@ -59,7 +64,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:41:40Z",
       "evidence": "SM-S948WZKFXAC (1 TB｜16 GB / Black) price 2849.99; Toko price.value 2849.99, inStock",
-      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,priced).price"
+      }
     },
     {
       "verified": true,
@@ -74,7 +83,14 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:41:40Z",
       "evidence": "Unpriced 1TB: SM-S948WZDFXAC Pink Gold, ZSFXAC Silver Shadow, ZVFXAC Cobalt Violet, LBFXAC Sky Blue; priced: ZKFXAC Black",
-      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,priced).option.OPT-031",
+        "equals": [
+          "Black"
+        ]
+      }
     },
     {
       "verified": true,
@@ -88,7 +104,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:41:40Z",
       "evidence": "BC_GROUP SM-S948WZKFXAC optionMappings Galaxy S26 Ultra / 1 TB｜16 GB / Black",
-      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,priced).code"
+      }
     }
   ],
   "rubric": [

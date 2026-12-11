@@ -28,7 +28,18 @@ export type FactBase = {
   note?: string;
   /** How scripts/refresh-ground-truth.ts re-derives this fact from live samsung.com. */
   refresh?: RefreshBinding;
+  /** regex / contains / enum / set: an occurrence in a negated clause ("在庫ありません", "not in stock", "没有货") does not count. */
+  reject_negated?: boolean;
+  /** JP / CN / CA: where scripts/crosscheck-raw.ts re-reads the value in the raw HTTP body, without pi-durable-samsung. */
+  raw?: RawBinding;
 };
+
+/**
+ * An independent derivation of a fact from one raw GET body (see src/raw-crosscheck.ts for `select`). The expected value is
+ * `equals` when set, else the fact's own value (number and enum facts).
+ */
+export type RawBinding = { url: string; select: string; equals?: RawValue };
+export type RawValue = string | number | boolean | null | string[];
 
 /**
  * next_data: a field of the buy page's __NEXT_DATA__ product list (props.pageProps.productData.products), filtered by
@@ -62,6 +73,10 @@ export type NumberFact = FactBase & {
   unit?: string;
   near?: string[];
   window?: number;
+  /** Words that label other values (good vs fair vs maximum). With rivals, the label nearest the number, in its clause first, must be a `near` word. */
+  rivals?: string[];
+  /** Wrong values (a confusable device's credit, a pre-tax price): the fact fails when one appears near a `near` word. */
+  forbidden?: number[];
 };
 
 /** Each value (or one of its aliases) must appear in the answer. `min` = how many must appear (default all). */

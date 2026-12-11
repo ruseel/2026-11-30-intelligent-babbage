@@ -6,10 +6,11 @@ import type { ExpectedFact, FactResult, NumberFact } from "./types.ts";
  *  ("2억 화소" -> "200MP", "5천만 화소" -> "50MP", "1,200만 화소" -> "12MP"), and "5천" before mAh/달러 becomes 5000. */
 export function normalize(text: string): string {
   return text
-    .replace(/[\u00a0\u2007\u202f]/g, " ")
+    .replace(/[\u00a0\u2007\u202f\u3000]/g, " ")
     .replace(/[\u2010-\u2015]/g, "-")
     .replace(/[\u2018\u2019]/g, "'")
-    .replace(/[\uff10-\uff19]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0)) // full-width digits
+    .replace(/[\uff01-\uff5e]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)) // full-width ASCII: １９２，６８０ → 192,680, ＄ → $
+    .replace(/\uffe5/g, "¥")
     .replace(/\*\*|__/g, "") // markdown bold
     .replace(/(\d)\s*(?:기가바이트|기가)/g, "$1GB")
     .replace(/(\d)\s*(?:테라바이트|테라)/g, "$1TB")
@@ -87,38 +88,112 @@ function nearOk(text: string, hit: NumberHit, near: string[] | undefined, window
   return near.flatMap((w) => spellings(w)).some((w) => ctx.includes(w.toLowerCase()));
 }
 
-const has = (hay: string, needle: string) => hay.toLowerCase().includes(needle.toLowerCase());
+const has = (hay: string, needle: string) => hay.toLowerCase().includes(normalize(needle).toLowerCase());
+
+/** Where a clause ends: Japanese / Chinese punctuation, a line break, a comma that is not inside a number, a sentence stop. */
+const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
+const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
+/** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无/i;
+/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer"). */
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of)\s*$/i;
+
+/** True when the phrase at [index, index+length) sits in a negated clause. */
+export function negatedAt(text: string, index: number, length: number): boolean {
+  const after = text.slice(index + length);
+  const end = after.search(CLAUSE_END);
+  const rest = end < 0 ? after : after.slice(0, end);
+  const head = text.slice(Math.max(0, index - 12), index).split(CLAUSE_END_G).pop() ?? "";
+  return NEG_AFTER.test(rest) || NEG_BEFORE.test(head);
+}
+
+/** Start indexes of `needle` in `hay`, ignoring case. */
+function occurrences(hay: string, needle: string): number[] {
+  const h = hay.toLowerCase();
+  const n = normalize(needle).toLowerCase();
+  const out: number[] = [];
+  if (!n) return out;
+  for (let i = h.indexOf(n); i >= 0; i = h.indexOf(n, i + 1)) out.push(i);
+  return out;
+}
+
+/** `needle` appears; with `affirmed`, at least once outside a negated clause. */
+const states = (hay: string, needle: string, affirmed: boolean | undefined) =>
+  affirmed ? occurrences(hay, needle).some((i) => !negatedAt(hay, i, normalize(needle).length)) : has(hay, needle);
+
+/** The clause around [index, index+length): from the last clause end before it to the first one after it. */
+function clauseAround(text: string, index: number, length: number): [number, number] {
+  let lo = 0;
+  for (const m of text.slice(0, index).matchAll(CLAUSE_END_G)) lo = m.index! + m[0].length;
+  const end = text.slice(index + length).search(CLAUSE_END);
+  return [lo, end < 0 ? text.length : index + length + end];
+}
+
+/**
+ * The label word nearest the number: first among the words in its clause, else within `window`. A label before the number
+ * wins a tie. Returns undefined when no label is around.
+ */
+function nearestLabel(text: string, hit: NumberHit, labels: string[], window: number): string | undefined {
+  const lower = text.toLowerCase();
+  const find = (lo: number, hi: number) => {
+    let best: { word: string; gap: number } | undefined;
+    for (const word of labels)
+      for (const i of occurrences(lower.slice(lo, hi), word)) {
+        const at = lo + i;
+        const end = at + normalize(word).length;
+        const gap = end <= hit.index ? hit.index - end : at >= hit.index + hit.raw.length ? at - (hit.index + hit.raw.length) + 0.5 : Infinity;
+        if (gap !== Infinity && (!best || gap < best.gap)) best = { word, gap };
+      }
+    return best?.word;
+  };
+  const [lo, hi] = clauseAround(text, hit.index, hit.raw.length);
+  return find(lo, hi) ?? find(Math.max(0, hit.index - window), Math.min(text.length, hit.index + hit.raw.length + window));
+}
 
 export function checkFact(fact: ExpectedFact, answerRaw: string): { pass: boolean; detail: string } {
   const answer = normalize(answerRaw);
   switch (fact.kind) {
     case "number": {
-      const hits = extractNumbers(answer).filter((h) => within(fact, h.value));
-      const ok = hits.filter((h) => nearOk(answer, h, fact.near, fact.window ?? 40));
+      const window = fact.window ?? 40;
+      const all = extractNumbers(answer);
+      const wrong = (fact.forbidden ?? []).flatMap((v) => all.filter((h) => within({ ...fact, value: v }, h.value) && nearOk(answer, h, fact.near, window)));
+      if (wrong.length) return { pass: false, detail: `states forbidden value ${wrong[0]!.raw.trim()}` };
+      const hits = all.filter((h) => within(fact, h.value));
+      const near = fact.near ?? [];
+      const labelOk = (h: NumberHit) => {
+        if (!fact.rivals?.length) return true;
+        const spelled = (ws: string[]) => ws.flatMap((w) => spellings(w));
+        const label = nearestLabel(answer, h, [...spelled(near), ...spelled(fact.rivals)], window);
+        return label !== undefined && spelled(near).includes(label);
+      };
+      const ok = hits.filter((h) => nearOk(answer, h, fact.near, window) && labelOk(h));
       if (ok.length > 0) return { pass: true, detail: `found ${ok[0]!.raw.trim()}` };
-      if (hits.length > 0) return { pass: false, detail: `found ${hits[0]!.raw.trim()} but not near any of [${fact.near?.join(", ")}]` };
+      if (hits.length > 0) return { pass: false, detail: `found ${hits[0]!.raw.trim()} but not labelled by any of [${fact.near?.join(", ")}]` };
       return { pass: false, detail: `no number within tolerance of ${fact.value}${fact.unit ? " " + fact.unit : ""}` };
     }
     case "set": {
-      const found = fact.values.filter((v) => spellings(v, fact.aliases?.[v]).some((a) => has(answer, a)));
+      const found = fact.values.filter((v) => spellings(v, fact.aliases?.[v]).some((a) => states(answer, a, fact.reject_negated)));
       const need = fact.min ?? fact.values.length;
       const missing = fact.values.filter((v) => !found.includes(v));
       return { pass: found.length >= need, detail: `${found.length}/${fact.values.length} found (need ${need})${missing.length ? `; missing: ${missing.join(", ")}` : ""}` };
     }
     case "enum": {
-      const ok = spellings(fact.value, fact.aliases).some((a) => has(answer, a));
+      const ok = spellings(fact.value, fact.aliases).some((a) => states(answer, a, fact.reject_negated));
       const bad = (fact.forbidden ?? []).filter((x) => spellings(x).some((a) => has(answer, a)));
       if (!ok) return { pass: false, detail: `"${fact.value}" not stated` };
       if (bad.length) return { pass: false, detail: `states forbidden value(s): ${bad.join(", ")}` };
       return { pass: true, detail: `states "${fact.value}"` };
     }
     case "regex": {
-      const m = new RegExp(fact.pattern, fact.flags ?? "").exec(answer);
+      const flags = fact.flags ?? "";
+      const matches = [...answer.matchAll(new RegExp(fact.pattern, flags.includes("g") ? flags : flags + "g"))];
+      const m = fact.reject_negated ? matches.find((x) => !negatedAt(answer, x.index!, x[0].length)) : matches[0];
       if (fact.negate) return m ? { pass: false, detail: `forbidden match "${m[0]}"` } : { pass: true, detail: "no forbidden match" };
-      return m ? { pass: true, detail: `matched "${m[0].slice(0, 80)}"` } : { pass: false, detail: `no match for /${fact.pattern}/${fact.flags ?? ""}` };
+      if (m) return { pass: true, detail: `matched "${m[0].slice(0, 80)}"` };
+      return { pass: false, detail: matches.length ? `only negated matches, e.g. "${matches[0]![0].slice(0, 80)}"` : `no match for /${fact.pattern}/${flags}` };
     }
     case "contains": {
-      const hit = fact.any_of.find((s) => spellings(s).some((a) => has(answer, a)));
+      const hit = fact.any_of.find((s) => spellings(s).some((a) => states(answer, a, fact.reject_negated)));
       return hit ? { pass: true, detail: `contains "${hit}"` } : { pass: false, detail: `none of [${fact.any_of.join(", ")}]` };
     }
   }

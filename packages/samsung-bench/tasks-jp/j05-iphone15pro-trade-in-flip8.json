@@ -30,19 +30,37 @@
       "kind": "number",
       "value": 61100,
       "near": [
-        "円",
-        "¥",
-        "下取り",
         "最大",
-        "最高"
+        "最高",
+        "上限",
+        "upto",
+        "up to",
+        "maximum"
       ],
-      "window": 60,
+      "window": 40,
       "id": "upto",
       "description": "Maximum trade-in credit for iPhone 15 Pro 1TB toward SM-F776QLGASJP: 61,100 JPY (estimated_discount.total = discount_range.upto)",
       "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
       "fetched_at": "2026-12-11T22:18:08Z",
       "evidence": "Apple | iPhone 15 Pro 1TB | 1TB: estimated_discount.total 61100 JPY; discount_range upto 61100, good 51900, fair 24400, recycle 100",
-      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json"
+      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json",
+      "raw": {
+        "url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
+        "select": "gpv.iPhone 15 Pro 1TB.estimated_discount.total.amount"
+      },
+      "rivals": [
+        "良好",
+        "良い",
+        "good",
+        "可",
+        "普通",
+        "fair",
+        "リサイクル",
+        "recycle"
+      ],
+      "forbidden": [
+        76400
+      ]
     },
     {
       "verified": true,
@@ -52,16 +70,34 @@
       "kind": "number",
       "value": 51900,
       "near": [
-        "円",
-        "¥"
+        "良好",
+        "良い",
+        "good"
       ],
-      "window": 30,
+      "window": 40,
       "id": "good",
       "description": "Lower condition tier 'good': 51,900 JPY",
       "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
       "fetched_at": "2026-12-11T22:18:08Z",
       "evidence": "discount_range.good 51900 JPY",
-      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json"
+      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json",
+      "raw": {
+        "url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
+        "select": "gpv.iPhone 15 Pro 1TB.discount_range.good.amount"
+      },
+      "rivals": [
+        "最大",
+        "最高",
+        "上限",
+        "upto",
+        "up to",
+        "maximum",
+        "可",
+        "普通",
+        "fair",
+        "リサイクル",
+        "recycle"
+      ]
     },
     {
       "verified": true,
@@ -71,16 +107,34 @@
       "kind": "number",
       "value": 24400,
       "near": [
-        "円",
-        "¥"
+        "可",
+        "普通",
+        "fair"
       ],
-      "window": 30,
+      "window": 40,
       "id": "fair",
       "description": "Tier 'fair': 24,400 JPY",
       "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
       "fetched_at": "2026-12-11T22:18:08Z",
       "evidence": "discount_range.fair 24400 JPY",
-      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json"
+      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json",
+      "raw": {
+        "url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
+        "select": "gpv.iPhone 15 Pro 1TB.discount_range.fair.amount"
+      },
+      "rivals": [
+        "最大",
+        "最高",
+        "上限",
+        "upto",
+        "up to",
+        "maximum",
+        "良好",
+        "良い",
+        "good",
+        "リサイクル",
+        "recycle"
+      ]
     }
   ],
   "rubric": [

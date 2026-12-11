@@ -1,0 +1,145 @@
+/**
+ * Ground truth for the JP, CN and CA suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
+ * must not be the only witness of the values it is graded on. Pure functions over a body; scripts/crosscheck-raw.ts
+ * fetches the bodies (GET) and writes ground-truth/raw-crosscheck.json, which validate-tasks checks offline.
+ *
+ * `select` grammar (one per fact.raw):
+ *   status                                   HTTP status of the GET (redirects not followed)
+ *   contains:<text>                          the body, entities decoded, contains <text>
+ *   bc.<field>                               a top-level BC_GROUP field (groupName, tradeinUse, …), as text
+ *   bc.<field>~<text>                        the field, as text, contains <text>
+ *   bc.sku.<modelCode>.<field>               a SKU field (price, stockLevelStatus); null when absent
+ *   bc.sku.<modelCode>.option.<typeCode>     the displayName of the SKU's option on that axis
+ *   bc.where(<cond>,…).<what>                SKUs matching every cond, then <what> as a sorted unique list:
+ *                                              conds: <typeCode>=<name>, <typeCode>^=<name prefix>, code$=<suffix>, <field>=<value>, priced, unpriced
+ *                                              what: code | option.<typeCode> | <field>
+ *   toko.<code>.<path>                       a Toko products entry field (price.value, stock.stockLevelStatus); null when absent
+ *   gpv.<device name>.<path>                 a GPV sku-devices entry by exact name (discount_range.good.amount)
+ *   ld.<path>                                the page's schema.org Product JSON-LD (offers.price, offers.availability)
+ */
+import type { ExpectedFact, RawBinding, RawValue } from "./types.ts";
+
+export type RawBody = { status: number; body: string };
+
+export function selectRaw(select: string, raw: RawBody): RawValue {
+  if (select === "status") return raw.status;
+  if (select.startsWith("contains:")) return text(raw.body).includes(select.slice("contains:".length));
+  const [head, ...rest] = select.split(".");
+  switch (head) {
+    case "bc":
+      return selectBc(bcGroup(raw.body), select.slice(3));
+    case "toko": {
+      const [code, ...path] = rest;
+      const list = JSON.parse(raw.body) as Record<string, unknown>[];
+      return scalar(at(list.find((e) => e.code === code), path));
+    }
+    case "gpv": {
+      const m = /^gpv\.(.+?)\.((?:discount_range|estimated_discount)\..+)$/.exec(select);
+      if (!m) throw new Error(`bad gpv select ${select}`);
+      const list = JSON.parse(raw.body) as Record<string, unknown>[];
+      return scalar(at(list.find((d) => d.name === m[1]), m[2]!.split(".")));
+    }
+    case "ld":
+      return scalar(at(jsonLdProduct(raw.body), rest));
+  }
+  throw new Error(`unknown select ${select}`);
+}
+
+/** The value a fact's raw binding must find: `equals`, else the fact's own value (a set's values, sorted). */
+export function expectedRaw(fact: ExpectedFact & { raw: RawBinding }): RawValue {
+  if (fact.raw.equals !== undefined) return fact.raw.equals;
+  if (fact.kind === "number" || fact.kind === "enum") return fact.value;
+  if (fact.kind === "set") return [...fact.values].sort();
+  throw new Error(`${fact.id}: a ${fact.kind} fact needs raw.equals`);
+}
+
+/** Equal values; a one-item list equals its item, numbers compare to the cent. */
+export function sameRaw(a: RawValue, b: RawValue): boolean {
+  const one = (v: RawValue): RawValue => (Array.isArray(v) && v.length === 1 ? v[0]! : v);
+  a = one(a);
+  b = one(b);
+  if (Array.isArray(a) || Array.isArray(b)) return JSON.stringify(a) === JSON.stringify(b);
+  if (typeof a === "number" || typeof b === "number") return a !== null && b !== null && Math.abs(Number(a) - Number(b)) < 0.005;
+  return a === b;
+}
+
+type Sku = { modelCode: string; optionMappings?: { typeCode: string; itemId: string }[]; [k: string]: unknown };
+type Group = { buyingOptions?: { typeCode: string; optionItems?: { itemId: string; displayName?: string }[] }[]; products: Record<string, Sku>; [k: string]: unknown };
+
+function selectBc(g: Group, path: string): RawValue {
+  const option = (s: Sku, type: string) => {
+    const m = s.optionMappings?.find((o) => o.typeCode === type);
+    const item = g.buyingOptions?.find((o) => o.typeCode === type)?.optionItems?.find((i) => i.itemId === m?.itemId);
+    return item?.displayName === undefined ? null : text(item.displayName, true);
+  };
+  const where = /^where\(([^)]*)\)\.(.+)$/.exec(path);
+  if (where) {
+    const conds = where[1]!.split(",").map((c) => c.trim());
+    const skus = Object.values(g.products).filter((s) =>
+      conds.every((c) => {
+        if (c === "priced") return s.price !== undefined;
+        if (c === "unpriced") return s.price === undefined;
+        if (c.startsWith("code$=")) return s.modelCode.endsWith(c.slice(6));
+        const f = /^([a-zA-Z]+)=(.+)$/.exec(c);
+        if (f) return String(s[f[1]!]) === f[2];
+        const m = /^(OPT-\d+)(\^?=)(.+)$/.exec(c);
+        if (!m) throw new Error(`bad where condition ${c}`);
+        const name = option(s, m[1]!);
+        return name !== null && (m[2] === "=" ? name === m[3] : name.startsWith(m[3]!));
+      }),
+    );
+    const what = where[2]!;
+    const values = skus.map((s) => (what === "code" ? s.modelCode : what.startsWith("option.") ? option(s, what.slice(7)) : scalar(s[what])));
+    return [...new Set(values.filter((v): v is string | number | boolean => v !== null).map(String))].sort();
+  }
+  const sku = /^sku\.([A-Z0-9-]+)\.(.+)$/.exec(path);
+  if (sku) {
+    const s = g.products[sku[1]!];
+    if (!s) return null;
+    return sku[2]!.startsWith("option.") ? option(s, sku[2]!.slice(7)) : scalar(s[sku[2]!]);
+  }
+  const has = /^([A-Za-z]+)~(.+)$/.exec(path);
+  if (has) return typeof g[has[1]!] === "string" && text(g[has[1]!] as string).includes(has[2]!);
+  const v = g[path];
+  return typeof v === "string" ? text(v) : scalar(v);
+}
+
+function bcGroup(html: string): Group {
+  const m = /var\s+BC_GROUP\s*=\s*/.exec(html);
+  if (!m) throw new Error("no BC_GROUP in body");
+  const start = m.index + m[0].length;
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < html.length; i++) {
+    const c = html[i];
+    if (inString) {
+      if (c === "\\") i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return JSON.parse(html.slice(start, i + 1)) as Group;
+  }
+  throw new Error("BC_GROUP never closes");
+}
+
+function jsonLdProduct(html: string): unknown {
+  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const j = JSON.parse(m[1]!) as { "@type"?: unknown };
+      if (j["@type"] === "Product") return j;
+    } catch {}
+  }
+  return undefined;
+}
+
+const at = (v: unknown, path: string[]): unknown => path.reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), v);
+const scalar = (v: unknown): RawValue => (typeof v === "string" || typeof v === "number" || typeof v === "boolean" ? v : null);
+
+const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'", nbsp: " " };
+/** Entities decoded twice, tags removed; `oneLine` also folds whitespace. */
+function text(html: string, oneLine = false): string {
+  let s = html;
+  for (let i = 0; i < 2; i++) s = s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => (e[0] === "#" ? String.fromCodePoint(e[1]?.toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e.toLowerCase()] ?? m)));
+  s = s.replace(/<br\s*\/?>/gi, oneLine ? " " : "\n").replace(/<[^>]*>/g, "");
+  return oneLine ? s.replace(/\s+/g, " ").trim() : s;
+}

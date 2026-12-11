@@ -53,7 +53,12 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:18:12Z",
       "evidence": "services SS-ADVNTG 以旧换新: 旧机金额直接抵扣，至高享600元换新补贴，价格更优惠",
-      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+        "select": "contains:至高享600元换新补贴",
+        "equals": true
+      }
     }
   ],
   "rubric": [

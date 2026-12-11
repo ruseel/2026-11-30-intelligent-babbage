@@ -6,10 +6,15 @@
  *   ca: tasks-ca/ has exactly 7 tasks, personas in personas/authored-ca.json (authored: no Nemotron Canada set), English questions, samsung.com/ca sources
  *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on its storefront (us/kr: samsung.com/us or Samsung's US order-help articles), fetch
  *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
+ *  jp/cn/ca: every critical number or enum fact carries a raw binding, and ground-truth/raw-crosscheck.json (written by scripts/crosscheck-raw.ts
+ *  from plain GETs of the storefront) holds a passing entry for every bound fact whose expected value is the fact's current value.
+ *  The digest check is offline: it proves the task values were cross-checked against the raw storefront responses, not against the tool under test.
  *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|ca|all|jp,cn] (all = us,kr) */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkFact } from "../src/checks.ts";
+import { expectedRaw, sameRaw } from "../src/raw-crosscheck.ts";
+import type { RawValue } from "../src/types.ts";
 import { loadTasks, SUITES, SUITE_NAMES, type SuiteName } from "../src/tasks.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -44,6 +49,10 @@ const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
   ja: { re: /[\u3040-\u30ff]/, name: "Japanese" },
   zh: { re: /[\u4e00-\u9fff]/, name: "Chinese" },
 };
+type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue; ok: boolean };
+const DIGEST_PATH = join(ROOT, "ground-truth", "raw-crosscheck.json");
+const digest: Record<string, DigestEntry> = existsSync(DIGEST_PATH) ? JSON.parse(readFileSync(DIGEST_PATH, "utf8")).entries : {};
+const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca"]);
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";
 const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];
@@ -82,6 +91,16 @@ for (const suite of suites) {
     const fids = new Set<string>();
     for (const f of t.expected_facts) {
       if (fids.has(f.id)) errors.push(`${t.id}/${f.id}: duplicate fact id`); fids.add(f.id);
+      if (RAW_SUITES.has(suite)) {
+        if (f.critical && (f.kind === "number" || f.kind === "enum") && !f.raw) errors.push(`${t.id}/${f.id}: critical ${f.kind} fact without a raw binding`);
+        if (f.raw) {
+          const e = digest[`${t.id}/${f.id}`];
+          if (!e) errors.push(`${t.id}/${f.id}: not in ground-truth/raw-crosscheck.json (run scripts/crosscheck-raw.ts)`);
+          else if (e.url !== f.raw.url || e.select !== f.raw.select) errors.push(`${t.id}/${f.id}: raw binding differs from the cross-checked one`);
+          else if (!e.ok || !sameRaw(e.expected, e.got)) errors.push(`${t.id}/${f.id}: raw cross-check failed (expected ${JSON.stringify(e.expected)}, got ${JSON.stringify(e.got)})`);
+          else if (!sameRaw(e.expected, expectedRaw(f as typeof f & { raw: NonNullable<typeof f.raw> }))) errors.push(`${t.id}/${f.id}: fact value changed since the raw cross-check`);
+        }
+      }
       if (f.kind === "regex") try { new RegExp(f.pattern, f.flags); } catch (e) { errors.push(`${t.id}/${f.id}: bad regex ${e}`); }
       if (f.verified) {
         if (!spec.source.test(f.source_url)) errors.push(`${t.id}/${f.id}: source_url not on the ${suite} storefront`);
@@ -95,6 +114,10 @@ for (const suite of suites) {
     const crit = t.expected_facts.filter((f) => f.critical);
     if (!crit.length) errors.push(`${t.id}: no critical fact`);
     if (t.verified !== crit.every((f) => f.verified)) errors.push(`${t.id}: verified flag inconsistent with critical facts`);
+  }
+  if (RAW_SUITES.has(suite)) {
+    const live = new Set(tasks.flatMap((t) => t.expected_facts.filter((f) => f.raw).map((f) => `${t.id}/${f.id}`)));
+    for (const [k, e] of Object.entries(digest)) if (e.suite === suite && !live.has(k)) errors.push(`${k}: stale entry in ground-truth/raw-crosscheck.json`);
   }
   const pids = tasks.map((t) => t.persona.uuid);
   if (new Set(pids).size !== pids.length) errors.push(`${suite}: a persona is used by more than one task`);

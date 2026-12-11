@@ -33,7 +33,12 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "BC_GROUP SM-S9480LBWCHC (1TB | 16GB / 浅云蓝) has no price, priceDisplay or stockLevelStatus; 14 of 18 SKUs are priced",
-      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1TB,OPT-031=浅云蓝,priced).code",
+        "equals": []
+      }
     },
     {
       "verified": true,
@@ -55,7 +60,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "1TB SKUs ZSW, ZKW, ZVW, ZWW CHC price 15799; Toko ¥15799 inStock",
-      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1TB,priced).price"
+      }
     },
     {
       "verified": true,
@@ -75,7 +84,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "Priced 1TB: SM-S9480ZSWCHC 镜月银, ZKWCHC 旷宇黑, ZVWCHC 幽夜紫, ZWWCHC 映雪白; unpriced: ZDWCHC 绯霞金, LBWCHC 浅云蓝",
-      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1TB,priced).option.OPT-031"
+      }
     }
   ],
   "rubric": [

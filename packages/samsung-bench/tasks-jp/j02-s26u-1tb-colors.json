@@ -42,7 +42,11 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:03Z",
       "evidence": "BC_GROUP SM-S948Q??FSJP (1 TB｜16 GB / Samsung.com) price 334200; Toko price.formattedValue 334,200円",
-      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,code$=SJP).price"
+      }
     },
     {
       "verified": true,
@@ -88,7 +92,12 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:03Z",
       "evidence": "Samsung.com 1TB SKUs: SM-S948QZDFSJP ピンクゴールド, QZSFSJP シルバーシャドウ, QZVFSJP コバルトバイオレット, QZKFSJP ブラック, QLBFSJP スカイブルー, QZWFSJP ホワイト",
-      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,code$=SJP).option.OPT-031"
+      },
+      "reject_negated": true
     },
     {
       "verified": true,
@@ -108,7 +117,14 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:03Z",
       "evidence": "buyingOptions OPT-007 ストレージ: '256 GB｜12 GB', '512 GB｜12 GB', '1 TB｜16 GB'",
-      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,code$=SJP).option.OPT-007",
+        "equals": [
+          "1 TB｜16 GB"
+        ]
+      }
     }
   ],
   "rubric": [

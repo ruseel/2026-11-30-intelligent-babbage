@@ -73,7 +73,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:41:39Z",
       "evidence": "SM-F776W??AXAC (256 GB｜12 GB) 1549.99",
-      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=256,priced).price"
+      }
     }
   ],
   "rubric": [

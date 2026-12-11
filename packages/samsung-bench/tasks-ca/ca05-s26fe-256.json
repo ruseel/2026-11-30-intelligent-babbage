@@ -42,7 +42,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-12-11T22:41:41Z",
       "evidence": "galaxy-s26 buy page BC_GROUP: SM-S741WLGEXAC / ZKEXAC / ZVEXAC (Galaxy S26 FE / 256 GB｜8 GB) price 1189.99; Toko inStock",
-      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price"
+      }
     },
     {
       "verified": true,
@@ -60,7 +64,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-12-11T22:41:41Z",
       "evidence": "S26 FE SKUs: LG = Pistachio, ZK = Graphite, ZV = Blueberry (each in 128GB and 256GB)",
-      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031"
+      }
     },
     {
       "verified": true,
@@ -83,7 +91,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-12-11T22:41:41Z",
       "evidence": "SM-S741W?AXAC (128 GB｜8 GB) 1049.99",
-      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price"
+      }
     }
   ],
   "rubric": [

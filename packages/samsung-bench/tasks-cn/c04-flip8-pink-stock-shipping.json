@@ -33,7 +33,13 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:18:12Z",
       "evidence": "Toko SIMPLE_INFO SM-F7760LIACHC stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
-      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products?productCodes=SM-F7760LIACHC&fields=SIMPLE_INFO",
+        "select": "toko.SM-F7760LIACHC.stock.stockLevelStatus",
+        "equals": "inStock"
+      },
+      "reject_negated": true
     },
     {
       "verified": true,
@@ -57,7 +63,12 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:18:12Z",
       "evidence": "BC_GROUP services SS-ADVNTG 三星商城特色服务: 免费配送 — 三星商城购手机免收运费",
-      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+        "select": "contains:免收运费",
+        "equals": true
+      }
     },
     {
       "verified": true,
@@ -78,7 +89,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:18:12Z",
       "evidence": "BC_GROUP SM-F7760LIACHC price 8999; Toko ¥8999",
-      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.sku.SM-F7760LIACHC.price"
+      }
     }
   ],
   "rubric": [

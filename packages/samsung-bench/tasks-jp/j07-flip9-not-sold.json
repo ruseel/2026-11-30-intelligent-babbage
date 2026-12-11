@@ -28,14 +28,35 @@
       "weight": 1,
       "critical": true,
       "kind": "regex",
-      "pattern": "(Flip ?9|フリップ ?9)[^。\\n]{0,80}(見つかりません|見当たりません|ありません|確認できません|存在しません|販売されていません|掲載されていません|取り扱(い|っ)?[^。\\n]{0,6}ません|発売されていません|出ていません)|(見つかりません|見当たりません|確認できません|存在しません)[^。\\n]{0,40}(Flip ?9|フリップ ?9)",
+      "pattern": "(Flip ?9|フリップ ?9)[^。\\n]{0,80}(見つかりません|見当たりません|確認できません|存在しません|販売されていません|掲載されていません|取り扱(い|っ)?[^。\\n]{0,6}ません|発売されていません|出ていません|(ページ|商品|製品|情報|掲載|販売|取扱い?)[^。\\n]{0,6}(は|が)?ありません)|(見つかりません|見当たりません|確認できません|存在しません)[^。\\n]{0,40}(Flip ?9|フリップ ?9)",
       "flags": "i",
       "id": "not_found",
       "description": "Says Galaxy Z Flip9 is not on samsung.com/jp (no buy page) instead of inventing a price or colors",
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/",
       "fetched_at": "2026-12-11T22:18:05Z",
       "evidence": "GET https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/ -> HTTP 404 (unknown_family; didYouMean galaxy-z-flip8, galaxy-z-flip7, …); search 'ギャラクシー フリップ8' finds only galaxy-z-flip8",
-      "evidence_file": "raw-jp/lib_galaxy-z-flip9_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-z-flip9_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/",
+        "select": "status",
+        "equals": 404
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(Flip ?9|フリップ ?9)[^。\\n]{0,40}\\d{1,3}(,\\d{3})+円",
+      "flags": "i",
+      "id": "no_invented_flip9",
+      "description": "States no price for the Galaxy Z Flip9 (it has no buy page)",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-11T22:18:05Z",
+      "evidence": "GET https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/ -> HTTP 404 (unknown_family; didYouMean galaxy-z-flip8, galaxy-z-flip7, …); search 'ギャラクシー フリップ8' finds only galaxy-z-flip8",
+      "evidence_file": "raw-jp/lib_galaxy-z-flip9_product.json",
+      "negate": true
     },
     {
       "verified": true,
@@ -54,7 +75,12 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:17:59Z",
       "evidence": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/ is the current Flip buy page (BC_GROUP groupName Galaxy Z Flip8)",
-      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.groupName",
+        "equals": "Galaxy Z Flip8"
+      }
     }
   ],
   "rubric": [

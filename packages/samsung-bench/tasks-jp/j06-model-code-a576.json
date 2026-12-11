@@ -35,7 +35,12 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
       "fetched_at": "2026-12-11T22:18:04Z",
       "evidence": "BC_GROUP (groupName Galaxy A57 5G) products: SM-A576QZAASJP Galaxy A57 5G / 128 GB｜8 GB / オーサムグレー / Samsung.com",
-      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+        "select": "bc.sku.SM-A576QZAASJP.option.OPT-015",
+        "equals": "Galaxy A57 5G"
+      }
     },
     {
       "verified": true,
@@ -47,7 +52,8 @@
       "aliases": [
         "Awesome Gray",
         "Awesome Grey",
-        "オーサム グレー"
+        "オーサム グレー",
+        "グレー"
       ],
       "forbidden": [
         "オーサムネイビー",
@@ -59,7 +65,11 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
       "fetched_at": "2026-12-11T22:18:04Z",
       "evidence": "SM-A576QZAASJP optionMappings OPT-027 カラー = オーサムグレー",
-      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+        "select": "bc.sku.SM-A576QZAASJP.option.OPT-027"
+      }
     },
     {
       "verified": true,
@@ -80,7 +90,11 @@
       "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
       "fetched_at": "2026-12-11T22:18:04Z",
       "evidence": "Toko price.formattedValue 79,800円 for SM-A576QZAASJP",
-      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jp/products?productCodes=SM-A576QLBASJP,SM-A576QZAASJP&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576QZAASJP.price.value"
+      }
     }
   ],
   "rubric": [

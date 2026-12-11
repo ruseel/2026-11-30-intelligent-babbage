@@ -41,7 +41,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:18:12Z",
       "evidence": "BC_GROUP SM-F7760LGECHC (512GB | 12GB / 清柚绿) price 10599 CNY; Toko price.formattedValue ¥10599, inStock",
-      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products?productCodes=SM-F7760LGECHC&fields=SIMPLE_INFO",
+        "select": "toko.SM-F7760LGECHC.price.value"
+      }
     },
     {
       "verified": true,
@@ -58,7 +62,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:18:12Z",
       "evidence": "BC_GROUP products: SM-F7760LGECHC Galaxy Z Flip8 / 512GB | 12GB / 清柚绿",
-      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=512,OPT-031=清柚绿).code"
+      }
     }
   ],
   "rubric": [

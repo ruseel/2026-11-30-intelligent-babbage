@@ -80,7 +80,7 @@ is 2026-11-16 to 2026-11-29. The grader skips volatile facts older than `GT_MAX_
 Fetched 2026-12-11 22:17–22:18 UTC (2026-12-12 07:17–07:18 KST) with GET requests only, through `JpSamsungService` /
 `CnSamsungService` (`scripts/snapshot-jp-cn.ts`). JP: `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26-ultra, galaxy-a57-5g
 and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, `lib_trade-in_SM-F776QLGASJP_all.json`. CN: the same for galaxy-z-flip8,
-galaxy-s26-ultra, samsung-w26 and galaxy-z-flip9 (404), plus `lib_search.json`. jp: 19 facts, cn: 18 facts, all verified.
+galaxy-s26-ultra, samsung-w26 and galaxy-z-flip9 (404), plus `lib_search.json`. jp: 22 facts, cn: 18 facts, all verified.
 Source URLs: www.samsung.com/jp/ buy pages and p1.ecom.samsung.com/v1/exchange/api/jpn/ (trade-in); www.samsung.com.cn/ buy pages.
 
 Not graded: CN coupons and offers (out of scope), carrier prices that Samsung JP does not list (j03 only checks that the answer says so).
@@ -95,6 +95,19 @@ www.samsung.com/ca/ buy pages and per-SKU pages.
 
 Not graded: the A57 SKUs' storage (both URL slugs say 8GB, the RAM), trade-in amounts (only served by Toko servicesv2, which
 robots.txt disallows), installments and offers.
+
+## Raw cross-check (jp, cn, ca) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN and CA
+fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
+`scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
+pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
+the body) and saves the bodies under `ground-truth/raw-<suite>/http/` (not committed); `--offline` re-runs the selectors on them.
+`validate-tasks` checks the digest offline: every critical number or enum fact is bound, every bound fact has a passing entry
+with the same selector, and the fact's value has not changed since. Run 2026-12-11 23:23:46–23:24:49 UTC (2026-12-12
+08:23–08:24 KST): 55 bindings, all match.
+
+j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/
 

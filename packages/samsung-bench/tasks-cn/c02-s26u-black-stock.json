@@ -33,7 +33,12 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "BC_GROUP SM-S9480ZKDCHC stockLevelStatus outOfStock; Toko stock.stockLevelStatus outOfStock",
-      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products?productCodes=SM-S9480ZKDCHC&fields=SIMPLE_INFO",
+        "select": "toko.SM-S9480ZKDCHC.stock.stockLevelStatus",
+        "equals": "outOfStock"
+      }
     },
     {
       "verified": true,
@@ -55,7 +60,11 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "256GB SKUs (ZDD, ZSD, ZKD, ZVD, ZWD CHC) price 10999 CNY; Toko ¥10999",
-      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=256,priced).price"
+      }
     },
     {
       "verified": true,
@@ -75,7 +84,12 @@
       "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
       "fetched_at": "2026-12-11T22:18:14Z",
       "evidence": "Toko inStock: SM-S9480ZDDCHC 绯霞金, ZSDCHC 镜月银, ZVDCHC 幽夜紫, ZWDCHC 映雪白; SM-S9480LBDCHC 浅云蓝 has no price",
-      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=256,stockLevelStatus=inStock).option.OPT-031"
+      },
+      "reject_negated": true
     }
   ],
   "rubric": [

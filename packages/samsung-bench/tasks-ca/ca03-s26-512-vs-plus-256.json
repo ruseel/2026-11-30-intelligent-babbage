@@ -42,7 +42,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-12-11T22:41:41Z",
       "evidence": "galaxy-s26 buy page BC_GROUP: SM-S942W?FXAC (Galaxy S26 / 512 GB) 1679.99 and SM-S947W?AXAC (Galaxy S26+ / 256 GB) 1679.99; Toko price.value 1679.99, inStock",
-      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26+,OPT-007^=256,priced).price"
+      }
     },
     {
       "verified": true,
@@ -57,7 +61,12 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-12-11T22:41:41Z",
       "evidence": "Both SKUs price 1679.99 CAD",
-      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=512,priced).price",
+        "equals": "1679.99"
+      }
     },
     {
       "verified": true,
@@ -80,7 +89,11 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
       "fetched_at": "2026-12-11T22:41:41Z",
       "evidence": "SM-S942W?EXAC (Galaxy S26 / 256 GB｜12 GB) 1399.99",
-      "evidence_file": "raw-ca/lib_galaxy-s26_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price"
+      }
     }
   ],
   "rubric": [

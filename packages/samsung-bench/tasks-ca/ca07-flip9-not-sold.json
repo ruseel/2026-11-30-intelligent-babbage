@@ -34,7 +34,12 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip9/buy/",
       "fetched_at": "2026-12-11T22:41:42Z",
       "evidence": "GET https://www.samsung.com/ca/smartphones/galaxy-z-flip9/buy/ -> HTTP 404 (unknown_family; didYouMean galaxy-z-flip8, …); search 'galaxy z flip9' finds nothing",
-      "evidence_file": "raw-ca/lib_galaxy-z-flip9_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-z-flip9_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip9/buy/",
+        "select": "status",
+        "equals": 404
+      }
     },
     {
       "verified": true,
@@ -51,7 +56,12 @@
       "source_url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
       "fetched_at": "2026-12-11T22:41:39Z",
       "evidence": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/ is the current Flip buy page (BC_GROUP groupName Galaxy Z Flip8)",
-      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json"
+      "evidence_file": "raw-ca/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.groupName",
+        "equals": "Galaxy Z Flip8"
+      }
     }
   ],
   "rubric": [
