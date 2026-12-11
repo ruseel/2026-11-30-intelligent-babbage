@@ -46,6 +46,8 @@ export {
   type AemProductRef,
   type AemSku,
   type AemSkuFilter,
+  type AemSkuPageHit,
+  type AemSkuPageProduct,
   type AemTokoMarket,
   type AemTokoServiceOptions,
 } from "./service.ts";

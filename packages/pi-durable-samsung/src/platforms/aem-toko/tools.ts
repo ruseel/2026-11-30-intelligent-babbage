@@ -1,6 +1,6 @@
 /**
- * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA). Each market names its own tools
- * (samsung_jp_*, samsung_cn_*, samsung_ca_*) and writes its own namespace text; the shapes are the platform's native ones.
+ * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE). Each market names its own tools
+ * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*) and writes its own namespace text; the shapes are the platform's native ones.
  */
 import { defineTool } from "@earendil-works/pi-durable";
 import { arr, bool, int, nullable, num, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
@@ -35,6 +35,7 @@ export const AEM_TOKO_GUIDANCE = [
 export const familyHitSchema = obj({
   category: str(),
   family: str(),
+  series: opt(str({ description: "Series page the family sits under (DE galaxy-a); buyUrl already includes it" })),
   listedBuyPage: bool({ description: "The sitemap or home page links the /buy/ page itself" }),
   name: str(),
   buyUrl: str(),
@@ -52,7 +53,8 @@ const optionItemSchema = obj({ itemId: str(), displayName: str(), englishName: o
 export const tokoLiveSchema = obj(
   {
     stock: opt(obj({ stockLevelStatus: str(), stockLevel: opt(num()), isValueRounded: opt(bool()) }, open)),
-    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com price (JP, CN: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
+    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com list price (JP, CN, DE: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
+    promotionPrice: opt(obj({ currencyIso: str(), value: num({ description: "Price during a running store promotion; what the store charges when it is below price.value" }), formattedValue: str() }, open)),
     salesStatus: opt(str({ description: "PURCHASABLE when it can be bought now" })),
     isComingSoon: opt(bool()),
     timeSalePromotion: opt(bool({ description: "A time-limited sale price applies" })),
@@ -61,7 +63,7 @@ export const tokoLiveSchema = obj(
     lowestInstallmentAmountTenure: opt(num()),
     lowestInstallmentInterest: opt(num()),
     availableCoupons: opt(arr(obj({ name: nullable(str()), code: str(), couponCode: opt(nullable(str())), amount: opt(nullable(num())), endDate: opt(nullable(str())), exclusive: opt(bool()) }, open))),
-    shippingETA: opt(str({ description: "CN delivery promise; empty when none" })),
+    shippingETA: opt(str({ description: "CN delivery promise or DE pre-order shipping note, as written; empty when none" })),
     aemAdditionalInfoTypes: opt(arr(obj({ type: str(), aemAdditionalInfos: arr(obj({ key: str(), value: str(), description: opt(nullable(str())) }, open)) }, open))),
     availableServices: opt(arr(obj({ serviceCategory: obj({ code: str(), name: str() }, open), validity: bool({ description: "Whether the service (e.g. tradein) can be added to this SKU now" }) }, open))),
     supportedAvailableServices: opt(arr(str())),
@@ -162,6 +164,57 @@ export function aemTokoTools(service: AemTokoService, prefix: string, label: str
             },
           ),
         ),
+    }),
+  ] as const;
+}
+
+const skuCategoryParam = opt(str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "URL category, default all (smartphones, tablets, watches, audio-sound, rings)" }));
+const skuPageHitSchema = obj({
+  category: str(),
+  family: opt(str()),
+  modelCode: str(),
+  url: str(),
+  name: str({ description: "From the URL slug: model, colour and a size (storage or RAM)" }),
+  score: num(),
+});
+const skuPageSchema = obj(
+  {
+    siteCode: str(),
+    category: str(),
+    modelCode: str(),
+    url: str(),
+    name: str(),
+    offers: opt(obj({ price: opt(str({ description: "Page price as a string" })), priceCurrency: opt(str()), availability: opt(str()), url: opt(str()) }, open)),
+    fetchedAt: str(),
+    live: opt(tokoLiveSchema),
+    liveFetchedAt: opt(str()),
+    liveError: opt(str()),
+  },
+  open,
+);
+
+/** samsung_<market>_search_sku_pages and samsung_<market>_get_sku_page, for stores that sell some models from per-SKU pages only (CA, DE). */
+export function aemSkuPageTools(service: AemTokoService, prefix: string, label: string, example: { query: string; modelCode: string }) {
+  return [
+    defineTool({
+      name: `${prefix}_search_sku_pages`,
+      description: `Find ${label} per-SKU product pages (models sold without a family buy page) by name words (${example.query}) or model-code prefix (${example.modelCode.slice(0, 7)}). Returns modelCode, url and a name from the URL.`,
+      parameters: obj({ query: str({ minLength: 1, maxLength: 120 }), category: skuCategoryParam, limit: opt(int({ minimum: 1, maximum: 40 })) }),
+      structuredOutputSchema: withError(arr(skuPageHitSchema)),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        runTool(service, `${prefix}_search_sku_pages`, ctx, () =>
+          service.searchSkuPages(a.query, { ...(a.category ? { category: a.category } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) }),
+        ),
+    }),
+    defineTool({
+      name: `${prefix}_get_sku_page`,
+      description: `One ${label} SKU from its own product page: the schema.org Product (name, and the offer price/availability when the page embeds one) and live Toko fields (live.price.value, live.promotionPrice, live.stock, salesStatus). No live means Toko does not sell the code online.`,
+      parameters: obj({ modelCode: str({ pattern: "^[A-Za-z0-9][A-Za-z0-9-]*$", description: `Model code from ${prefix}_search_sku_pages, e.g. ${example.modelCode}` }), live: opt(bool({ description: "Add Toko live fields (default true)" })) }),
+      structuredOutputSchema: withError(skuPageSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        runTool(service, `${prefix}_get_sku_page`, ctx, () => service.getSkuPage(a.modelCode, { ...(a.live === false ? { live: false } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
     }),
   ] as const;
 }

@@ -6,10 +6,14 @@
 import type { SamsungHttpClient } from "../../core/http.ts";
 import type { AemTokoSite } from "./site.ts";
 
-/** One model family: the second path segment under a product category, as in /jp/smartphones/galaxy-z-flip8/buy/. */
+/**
+ * One model family: the second path segment under a product category, as in /jp/smartphones/galaxy-z-flip8/buy/, or the
+ * third under a series page, as in /de/smartphones/galaxy-a/galaxy-a57-5g/buy/ (series "galaxy-a").
+ */
 export type AemFamily = {
   category: string;
   family: string;
+  series?: string;
   /** True when some crawled URL is the family's /buy/ page itself; a family seen only as a landing or review page may still have one. */
   listedBuyPage: boolean;
 };
@@ -24,12 +28,14 @@ export type AemKnownCode = { modelCode: string; category: string; family: string
 
 export const AEM_PRODUCT_CATEGORIES = ["smartphones", "tablets", "watches", "audio-sound", "rings"] as const;
 /** Listing pages that sit where a family would: all-smartphones, compare, others, series pages like galaxy-z or galaxy-tab-s. */
-const NOT_FAMILY = /^(?:all-|compare$|others$|galaxy-(?:tab-)?[a-z]$)/;
+const NOT_FAMILY = /^(?:all-|compare$|others$|galaxy-(?:tab-)?[a-z]$|rewarded-|[a-z]*reviews)/;
+/** Series pages that can hold family pages one level down (DE: /smartphones/galaxy-a/galaxy-a57-5g/buy/). */
+const SERIES = /^galaxy-(?:tab-)?[a-z]$/;
 /** Child sitemaps worth reading, relative to the page root: the B2C index and the IM (mobile) urlset. Business, support, TV and appliance maps are skipped. */
 const FOLLOW = /^(?:b2c-sitemap|im-sitemap)\.xml$/;
 
-export function buyPageUrl(site: AemTokoSite, category: string, family: string): string {
-  return `${site.pageRoot}${category}/${family}/buy/`;
+export function buyPageUrl(site: AemTokoSite, category: string, family: string, series?: string): string {
+  return `${site.pageRoot}${category}/${series ? `${series}/` : ""}${family}/buy/`;
 }
 
 /** The `<loc>`s of a sitemap or sitemap index, and whether it is an index. */
@@ -57,18 +63,24 @@ export function familyIndex(site: AemTokoSite, urls: Iterable<string>): AemFamil
   for (const url of urls) {
     if (!url.startsWith(site.pageRoot)) continue;
     const parts = url.slice(site.pageRoot.length).split(/[?#]/)[0]!.split("/").filter(Boolean);
-    const [category, family, page] = parts;
+    let [category, family, page] = parts;
     if (!category || !family || !categories.has(category)) continue;
     const sku = parts.length === 3 && page ? /-(sm-[a-z0-9]+)$/.exec(page) : null;
     if (sku) {
       skus.push({ category, slug: page!, modelCode: sku[1]!.toUpperCase(), url }); // under a series page such as galaxy-a
       continue;
     }
-    if (NOT_FAMILY.test(family) || /[^a-z0-9-]/.test(family) || parts.length > 3 || (page && /\d/.test(page))) continue; // a sub-page with digits names another model
+    let series: string | undefined;
+    if (SERIES.test(family) && page && parts.length <= 4) {
+      if (/-sm-?[a-z0-9]+$|\d+(?:gb|tb)\b/.test(page)) continue; // a SKU's /buy/ page or a bundle page (…-512gb-galaxy-buds4-…-smf776wzwe14)
+      [series, family, page] = [family, page, parts[3]]; // a family under a series page
+    } else if (parts.length > 3) continue;
+    if (NOT_FAMILY.test(family) || /[^a-z0-9-]/.test(family) || (page && /\d/.test(page))) continue; // a sub-page with digits names another model
     const key = `${category}/${family}`;
     const prev = families.get(key);
     const listedBuyPage = (prev?.listedBuyPage ?? false) || page === "buy";
-    families.set(key, { category, family, listedBuyPage });
+    series ??= prev?.series;
+    families.set(key, { category, family, ...(series ? { series } : {}), listedBuyPage });
   }
   const list = [...families.values()];
   const skuPages = skus.map(({ category, slug, modelCode, url }) => {
@@ -125,6 +137,9 @@ const VARIANT = new Set(["fe", "plus", "ultra", "edge", "pro", "classic", "mini"
 /** A query word matches a slug word exactly, or as its stem when the rest is a model number (flip → flip8, fold → fold8). */
 const wordMatches = (t: string, w: string) => w === t || (/^[a-z]{3,}$/.test(t) && w.startsWith(t) && /^\d+$/.test(w.slice(t.length)));
 
+/** How close a query word is to a slug word: 2 when it matches, 1 for another number of a named model line (flip9 ~ flip8; not s25 ~ s26). */
+const nearness = (t: string, w: string) => (wordMatches(t, w) ? 2 : /^[a-z]{3,}\d+$/.test(t) && t.replace(/\d+$/, "") === w.replace(/\d+$/, "") && /\d$/.test(w) ? 1 : 0);
+
 /**
  * Score of slug words `words` for query words `tokens`, or undefined when they do not match: half of the words must match,
  * model numbers (s26, a57) must match exactly, and a variant word (fe, ultra, plus, …) the slug lacks rules it out.
@@ -162,7 +177,7 @@ export function searchFamilies(
   const hit = (f: AemFamily, score: number, modelCodes?: string[]): AemFamilyHit => ({
     ...f,
     name: familyName(f.family),
-    buyUrl: buyPageUrl(site, f.category, f.family),
+    buyUrl: buyPageUrl(site, f.category, f.family, f.series),
     score,
     ...(modelCodes ? { modelCodes } : {}),
   });
@@ -190,12 +205,18 @@ export function searchFamilies(
   }
   hits.sort((a, b) => b.score - a.score || Number(b.listedBuyPage) - Number(a.listedBuyPage) || a.family.length - b.family.length);
   if (hits.length) return { hits: hits.slice(0, limit) };
+  // A model sold as an option of another family's page (S26 FE on galaxy-s26) has per-SKU pages named after it.
+  const skuMatches = index.skuPages.filter((p) => inCategory(p.category) && scoreWords(tokens, p.url.split("/").filter(Boolean).pop()!.replace(/-sm-[a-z0-9]+$/, "").split("-")) !== undefined);
+  const owners = [...new Set(skuMatches.flatMap((p) => (p.family ? [p.family] : [])))];
   const near = index.families
     .filter((f) => inCategory(f.category))
-    .map((f) => ({ f, n: tokens.filter((t) => f.family.split("-").some((w) => wordMatches(t, w))).length }))
+    .map((f) => ({ f, n: tokens.reduce((n, t) => n + Math.max(0, ...f.family.split("-").map((w) => nearness(t, w))), 0) }))
     .filter((x) => x.n > 0)
-    .sort((a, b) => b.n - a.n || a.f.family.length - b.f.family.length)
-    .slice(0, 5)
+    .sort((a, b) => b.n - a.n || a.f.family.length - b.f.family.length || b.f.family.localeCompare(a.f.family, "en", { numeric: true }))
     .map((x) => x.f.family);
-  return { hits: [], note: `No ${site.pageRoot} family matches every model word of "${query}"${near.length ? "; didYouMean lists families that share some of them" : ""}.`, ...(near.length ? { didYouMean: near } : {}) };
+  const didYouMean = [...new Set([...owners, ...near])].slice(0, 5);
+  const skuNote = skuMatches.length
+    ? ` ${skuMatches.length} per-SKU pages match it (search_sku_pages lists them)${owners.length ? `; their slugs start with ${owners.join(", ")}, whose buy page may sell it as a model option (buyingOptions OPT-015)` : ""}.`
+    : "";
+  return { hits: [], note: `No ${site.pageRoot} family matches every model word of "${query}"${near.length ? "; didYouMean lists families that share some of them" : ""}.${skuNote}`, ...(didYouMean.length ? { didYouMean } : {}) };
 }

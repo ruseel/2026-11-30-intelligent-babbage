@@ -7,14 +7,15 @@ import { SamsungLookupError } from "../../core/errors.ts";
 import { TtlCache, type Fetched } from "../../core/ttl-cache.ts";
 import type { CacheLayer } from "../../core/observe.ts";
 import { parseBcGroup, type BcGroup, type BcOptionItem, type BcOptionMapping, type BcProduct, type BcService, type YN } from "./bc-group.ts";
-import { buyPageUrl, crawlFamilies, searchFamilies, type AemFamilyIndex, type AemKnownCode, type AemSearch } from "./families.ts";
+import { buyPageUrl, crawlFamilies, familyName, modelCodeQuery, queryTokens, scoreWords, searchFamilies, type AemFamilyIndex, type AemKnownCode, type AemSearch, type AemSkuPage } from "./families.ts";
+import { parseSkuPage, type SkuPageOffer } from "./sku-page.ts";
 import { aemTokoAllowList, type AemTokoSite } from "./site.ts";
 import { getTokoProducts, type TokoProduct } from "./toko.ts";
 
 /** What one market adds to the shared service: its site, page language, search aliases, page timeout and tax display. */
 export type AemTokoMarket = {
   site: AemTokoSite;
-  /** Whether the store's prices include tax (JP 税込, CN 含税; CA prices are before provincial sales tax). */
+  /** Whether the store's prices include tax (JP 税込, CN 含税, DE inkl. MwSt.; CA prices are before provincial sales tax). */
   priceTaxIncluded: boolean;
   acceptLanguage: string;
   /** Local model words mapped to slug words, e.g. フリップ → flip. */
@@ -38,6 +39,7 @@ export type AemTokoServiceOptions = SamsungApiOptions & {
 const LIVE_KEYS = [
   "stock",
   "price",
+  "promotionPrice",
   "salesStatus",
   "isComingSoon",
   "timeSalePromotion",
@@ -109,6 +111,23 @@ export type AemProduct = AemNotices & {
 
 export type AemProductRef = { family: string; category?: string };
 
+/** A per-SKU page from the sitemap or home page. `name` comes from the URL slug (model, colour, size), e.g. "Galaxy A57 5G Awesome Navy 8GB". */
+export type AemSkuPageHit = { category: string; family?: string; modelCode: string; url: string; name: string; score: number };
+
+/** One SKU from its own page: the page's schema.org Product (with its offer when the store embeds one), plus Toko's live fields. */
+export type AemSkuPageProduct = {
+  siteCode: string;
+  category: string;
+  modelCode: string;
+  url: string;
+  name: string;
+  offers?: SkuPageOffer;
+  fetchedAt: string;
+  live?: AemLive;
+  liveFetchedAt?: string;
+  liveError?: string;
+};
+
 const TOKO_BATCH = 20;
 
 export class AemTokoService {
@@ -162,12 +181,13 @@ export class AemTokoService {
 
   /**
    * The family's /buy/ page group: its SKUs (all, or those matching `filter`), option axes, services and notices;
-   * Samsung.com-priced SKUs refreshed from Toko unless `live` is false.
+   * Samsung.com-priced SKUs refreshed from Toko unless `live` is false. A family whose buy page sits under a series page
+   * (DE: /smartphones/galaxy-a/galaxy-a57-5g/buy/) is found through the family index after the flat URL's 404.
    */
   async getProduct(ref: AemProductRef, opts: { live?: boolean; signal?: AbortSignal; filter?: AemSkuFilter } = {}): Promise<AemProduct> {
     const category = ref.category ?? "smartphones";
-    const url = buyPageUrl(this.site, category, ref.family);
-    const page = await this.cached("page", url, "page", () => this.#buyPage(url, ref.family), opts.signal);
+    const page = await this.cached("page", buyPageUrl(this.site, category, ref.family), "page", () => this.#buyPage(category, ref.family), opts.signal);
+    const { url } = page;
     const group = page.value;
     for (const code of Object.keys(group.products)) this.#known.set(code, { modelCode: code, category, family: ref.family });
     const buyingOptions = group.buyingOptions.map((o) => ({ typeCode: o.typeCode, displayName: pageText(o.displayName ?? "", true), optionItems: o.optionItems.map(optionItem) }));
@@ -217,23 +237,104 @@ export class AemTokoService {
     return { value: { found: parts.flatMap((p) => p.value.found), unknown: parts.flatMap((p) => p.value.unknown) }, fetchedAt: Math.min(...parts.map((p) => p.fetchedAt)) };
   }
 
-  /** The page's BC_GROUP. A 404 is `unknown_family`; a redirect off the family's /buy/ path (end of sale) is `discontinued`. */
-  async #buyPage(url: string, family: string) {
+  /**
+   * The page's BC_GROUP. A 404 on the flat URL tries the family's series page (from the family index); a 404 there too is
+   * `unknown_family`; a redirect off the family's /buy/ path (end of sale) is `discontinued`.
+   */
+  async #buyPage(category: string, family: string) {
+    const index = () => this.families().catch(() => undefined);
     const near = async () => {
-      const index = await this.families().catch(() => undefined);
-      return index ? nearFamilies(index, family) : [];
+      const i = await index();
+      return i ? nearFamilies(i, family) : [];
     };
-    let got;
-    try {
-      got = await this.http.fetched(url, undefined, "text/html,application/xhtml+xml");
-    } catch (e) {
-      if (!(e instanceof SamsungApiError && e.status === 404)) throw e;
-      throw new SamsungLookupError("unknown_family", `No buy page for ${family} at ${url} (HTTP 404)`, await near());
+    const get = async (url: string) => {
+      try {
+        return { url, got: await this.http.fetched(url, undefined, "text/html,application/xhtml+xml") };
+      } catch (e) {
+        if (e instanceof SamsungApiError && e.status === 404) return { url };
+        throw e;
+      }
+    };
+    let res = await get(buyPageUrl(this.site, category, family));
+    if (!res.got) {
+      const series = (await index())?.families.find((f) => f.category === category && f.family === family && f.series)?.series;
+      if (series) res = await get(buyPageUrl(this.site, category, family, series));
     }
+    const { url, got } = res;
+    if (!got) throw new SamsungLookupError("unknown_family", `No buy page for ${family} at ${url} (HTTP 404)`, await near());
     if (!new URL(got.url).pathname.startsWith(new URL(url).pathname))
       throw new SamsungLookupError("discontinued", `${url} redirects to ${got.url}: ${family} is no longer sold on ${this.site.pageRoot}`, await near());
-    return { value: parseBcGroup(got.value, url), fetchedAt: got.fetchedAt };
+    return { value: parseBcGroup(got.value, url), fetchedAt: got.fetchedAt, url };
   }
+
+  /** Per-SKU product pages (models a store sells without a family buy page) by name words or model-code prefix (SM-A576), best match first. */
+  async searchSkuPages(query: string, opts: { category?: string; limit?: number; signal?: AbortSignal } = {}): Promise<AemSkuPageHit[]> {
+    const { skuPages } = await this.families(opts.signal);
+    const seen = new Set<string>();
+    // The sitemap and home page can list one SKU twice (also as …/buy/); keep its first page.
+    const pages = skuPages.filter((p) => (!opts.category || p.category === opts.category) && !seen.has(p.modelCode) && seen.add(p.modelCode));
+    const code = modelCodeQuery(query);
+    const hits: AemSkuPageHit[] = [];
+    if (code) {
+      for (const p of pages) if (p.modelCode.startsWith(code)) hits.push(skuHit(p, 100));
+    } else {
+      const tokens = queryTokens(query, this.market.aliases);
+      if (!tokens.length) return [];
+      for (const p of pages) {
+        const score = scoreWords(tokens, slugOf(p).split("-"));
+        if (score !== undefined) hits.push(skuHit(p, score));
+      }
+    }
+    return hits.sort((a, b) => b.score - a.score || a.modelCode.localeCompare(b.modelCode)).slice(0, opts.limit ?? 20);
+  }
+
+  /** One SKU's own page and its live Toko fields (unless `live` is false). */
+  async getSkuPage(modelCode: string, opts: { live?: boolean; signal?: AbortSignal } = {}): Promise<AemSkuPageProduct> {
+    const code = modelCode.normalize("NFKC").trim().toUpperCase();
+    const { skuPages } = await this.families(opts.signal);
+    const page = skuPages.find((p) => p.modelCode === code);
+    if (!page) {
+      const near = skuPages.map((p) => p.modelCode).filter((c) => c.startsWith(code.slice(0, 8)));
+      throw new SamsungLookupError("unknown_sku", `No product page for ${code} in the ${this.site.pageRoot} sitemap or home page`, [...new Set(near)].slice(0, 8));
+    }
+    const loaded = await this.cached(
+      "page",
+      page.url,
+      "page",
+      async () => {
+        const { value, fetchedAt } = await this.http.fetched(page.url, undefined, "text/html,application/xhtml+xml");
+        return { value: parseSkuPage(value, page.url), fetchedAt };
+      },
+      opts.signal,
+    );
+    const out: AemSkuPageProduct = {
+      siteCode: this.site.siteCode,
+      category: page.category,
+      modelCode: code,
+      url: page.url,
+      name: loaded.value.name,
+      ...(loaded.value.offers ? { offers: loaded.value.offers } : {}),
+      fetchedAt: new Date(loaded.fetchedAt).toISOString(),
+    };
+    if (opts.live === false) return out;
+    try {
+      const live = await this.liveProducts([code], opts.signal);
+      const t = live.value.found.find((p) => p.code.toUpperCase() === code);
+      if (t) out.live = pickLive(t);
+      out.liveFetchedAt = new Date(live.fetchedAt).toISOString();
+    } catch (e) {
+      if (opts.signal?.aborted) throw e;
+      out.liveError = e instanceof Error ? e.message : String(e);
+    }
+    return out;
+  }
+}
+
+const slugOf = (p: AemSkuPage) => p.url.split("/").filter(Boolean).pop()!;
+
+function skuHit(p: AemSkuPage, score: number): AemSkuPageHit {
+  const slug = slugOf(p).replace(/-sm-[a-z0-9]+$/, "");
+  return { category: p.category, ...(p.family ? { family: p.family } : {}), modelCode: p.modelCode, url: p.url, name: familyName(slug), score };
 }
 
 /**
@@ -243,6 +344,7 @@ export class AemTokoService {
 export function pageText(html: string, oneLine = false): string {
   let s = html;
   for (let i = 0; i < 2 && /&(?:lt|gt|amp|quot|nbsp|#\d+|#x[0-9a-f]+);/i.test(s); i++) s = decodeEntities(s);
+  s = s.replace(/<sup>[\s\d*¹²³,]*<\/sup>/gi, ""); // footnote markers ("Smartwatches.<sup>1</sup>")
   if (oneLine) return s.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
   return s
     .replace(/<br\s*\/?>|<\/p>/gi, "\n")
@@ -337,7 +439,7 @@ export function pickLive(t: TokoProduct): AemLive {
   return out as AemLive;
 }
 
-/** Known families sharing the longest slug prefix with `family` (galaxy-z-flip9 → galaxy-z-flip8, galaxy-z-flip7), past "galaxy-". */
+/** Known families sharing the longest slug prefix with `family` (galaxy-z-flip9 → galaxy-z-flip8, galaxy-z-flip7), past "galaxy-"; newest-looking first on ties. */
 function nearFamilies(index: AemFamilyIndex, family: string): string[] {
   const common = (a: string) => {
     let i = 0;
@@ -345,5 +447,5 @@ function nearFamilies(index: AemFamilyIndex, family: string): string[] {
     return i;
   };
   const scored = [...new Set(index.families.map((f) => f.family))].filter((f) => f !== family).map((f) => [f, common(f)] as const).filter(([, n]) => n > "galaxy-".length);
-  return scored.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([f]) => f);
+  return scored.sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0], "en", { numeric: true })).slice(0, 5).map(([f]) => f);
 }

@@ -8,13 +8,13 @@ import { skuDevicesBase } from "./gpv-exchange.ts";
 
 export type AemTokoSite = {
   siteCode: string;
-  /** Root of the AEM pages (sitemaps, home page, /buy/ pages). JP and CA pages live under /jp/ and /ca/; CN pages have no site prefix. */
+  /** Root of the AEM pages (sitemaps, home page, /buy/ pages). JP, CA and DE pages live under /jp/, /ca/ and /de/; CN pages have no site prefix. */
   pageRoot: string;
-  /** Toko Commerce origin. JP and CA: bcNewHyvStoreDomain; CN: newBcStoreDomain. */
+  /** Toko Commerce origin. JP, CA and DE: api.shop.samsung.com; CN: newBcStoreDomain. */
   tokoOrigin: string;
   /** GPV trade-in exchange API, only on sites in the page's newHybrisGpvTradein list. `country` is countryIsoCode lower-cased. */
   exchange?: { origin: string; country: string };
-  /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA lists its family /buy/ pages only in top_sitemap.xml. */
+  /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA and DE list their family /buy/ pages only in top_sitemap.xml. */
   extraSitemaps?: readonly string[];
 };
 
@@ -23,10 +23,14 @@ export type AemTokoSite = {
  * CA, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/ca; ca is not in the buying tool's
  * newHybrisGpvTradein list and sku-devices for can/ca is a 404 (TradeInDeviceNotFound). CA trade-in values only come
  * from servicesv2, which robots.txt disallows, so CA has no exchange entry.
+ * DE, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/de; de is not in the newHybrisGpvTradein list;
+ * sku-devices deu/de is a 404 (TradeInDeviceNotFound) and gbr/de a 404 (StorePromoDetailsNotFound). DE trade-in values only
+ * come from servicesv2, so DE has no exchange entry.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
   ca: { siteCode: "ca", pageRoot: "https://www.samsung.com/ca/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  de: { siteCode: "de", pageRoot: "https://www.samsung.com/de/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;
 

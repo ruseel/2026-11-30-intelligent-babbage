@@ -13,6 +13,7 @@
     "./jp": "./src/markets/jp/index.ts",
     "./cn": "./src/markets/cn/index.ts",
     "./ca": "./src/markets/ca/index.ts",
+    "./de": "./src/markets/de/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
   },
   "files": [

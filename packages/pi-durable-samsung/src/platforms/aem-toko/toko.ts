@@ -22,6 +22,8 @@ export type TokoProduct = {
   code: string;
   stock?: TokoStock;
   price?: TokoPrice;
+  /** The price after the store's running promotion, when one runs (DE A57: price 579, promotionPrice 521). */
+  promotionPrice?: TokoPrice;
   /** "PURCHASABLE" when it can be bought now. */
   salesStatus?: string;
   isComingSoon?: boolean;
@@ -31,7 +33,7 @@ export type TokoProduct = {
   lowestInstallmentAmountTenure?: number;
   lowestInstallmentInterest?: number;
   availableCoupons?: TokoCoupon[];
-  /** CN only; empty when no date is promised. */
+  /** CN delivery promise, DE pre-order note ("Voraussichtlicher Versand ab: …"); empty when none. */
   shippingETA?: string;
   /** JP carries a DELIVERY_MESSAGE here. */
   aemAdditionalInfoTypes?: TokoAdditionalInfoType[];

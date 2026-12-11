@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN and CA services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA and DE services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -19,6 +19,7 @@ export function routedFetch(routes: Record<string, [number, string]>) {
 export const JP_ROOT = "https://www.samsung.com/jp/";
 export const CN_ROOT = "https://www.samsung.com.cn/";
 export const CA_ROOT = "https://www.samsung.com/ca/";
+export const DE_ROOT = "https://www.samsung.com/de/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -49,4 +50,17 @@ export const caRoutes = (): Record<string, [number, string]> => ({
   [`${CA_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbaxac/`]: [200, fixture("ca-sku-sm-a576wdbaxac.html")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ca/products?productCodes=SM-A576WDBAXAC&fields=SIMPLE_INFO": [200, fixture("ca-products-a576.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ca/products?*": [200, fixture("ca-products-simple-info.json")],
+});
+
+export const deRoutes = (): Record<string, [number, string]> => ({
+  [`${DE_ROOT}sitemap.xml`]: [200, fixture("de-sitemap.xml")],
+  [`${DE_ROOT}b2c-sitemap.xml`]: [200, fixture("de-b2c-sitemap.xml")],
+  [`${DE_ROOT}top_sitemap.xml`]: [200, fixture("de-top-sitemap.xml")],
+  [`${DE_ROOT}im-sitemap.xml`]: [200, fixture("de-im-sitemap.xml")],
+  [DE_ROOT]: [200, fixture("de-home.html")],
+  [`${DE_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("de-buy-galaxy-z-flip8.html")],
+  [`${DE_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("de-buy-galaxy-a57-5g.html")],
+  [`${DE_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/`]: [200, fixture("de-sku-sm-a176bzkaeub.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO": [200, fixture("de-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?*": [200, fixture("de-products-simple-info.json")],
 });
