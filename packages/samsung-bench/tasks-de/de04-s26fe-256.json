@@ -1,0 +1,131 @@
+{
+  "id": "de04-s26fe-256",
+  "title": "Galaxy S26 FE 256 GB: price and colours (sold on the galaxy-s26 buy page)",
+  "category": "options",
+  "lang": "de",
+  "question": "Was kostet das Galaxy S26 FE mit 256 GB bei Samsung Deutschland, und in welchen Farben gibt es das?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "90ed9a41-e9ed-4824-82b9-f16239d6929a",
+    "row_offset": 263241,
+    "age": 54,
+    "sex": "Männlich",
+    "occupation": "Konstruktionsmechaniker Fachrichtung Metall- und Schiffbautechnik",
+    "city": "Düren",
+    "state": "Nordrhein-Westfalen",
+    "country": "Deutschland",
+    "persona": "Jes Winter ist ein geselliger Metallbau-Experte mit einer Vorliebe für avantgardistische Kunst, der eine charmante Unorganisiertheit an den Tag legt und das Leben lieber improvisiert als plant.",
+    "motivation": "Metallbauer mit Faible für avantgardistische Kunst: Farbe ist ihm wichtig, das Budget begrenzt."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 899,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR",
+        "Euro"
+      ],
+      "window": 40,
+      "id": "price_256",
+      "description": "Galaxy S26 FE 256 GB: 899 € (all colours)",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T23:41:43Z",
+      "evidence": "galaxy-s26 buy page BC_GROUP OPT-015 Galaxy S26 FE, 256GB | 8GB SKUs SM-S741BLGGEUB, SM-S741BZKGEUB, SM-S741BZVGEUB price 899; Toko 899 EUR",
+      "evidence_file": "raw-de/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "set",
+      "values": [
+        "Pistachio",
+        "Graphite",
+        "Blueberry"
+      ],
+      "aliases": {
+        "Pistachio": [
+          "Pistazie",
+          "Pistazien"
+        ],
+        "Graphite": [
+          "Graphit"
+        ],
+        "Blueberry": [
+          "Blaubeere"
+        ]
+      },
+      "min": 3,
+      "id": "colors",
+      "description": "S26 FE colours: Pistachio, Graphite, Blueberry",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T23:41:43Z",
+      "evidence": "galaxy-s26 buy page BC_GROUP OPT-031 of the Galaxy S26 FE SKUs: Pistachio, Graphite, Blueberry",
+      "evidence_file": "raw-de/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 799,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR",
+        "Euro"
+      ],
+      "window": 40,
+      "id": "price_128",
+      "description": "S26 FE 128 GB: 799 €",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-11T23:41:43Z",
+      "evidence": "BC_GROUP S26 FE 128GB | 8GB SKUs price 799",
+      "evidence_file": "raw-de/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (the 256 GB price and the colours to choose from) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-s26/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Samsung DE has no galaxy-s26-fe buy page (404); the S26 FE is a model option (OPT-015) of the galaxy-s26 buy page, next to S26 and S26+. Its per-SKU pages are in the sitemap too."
+}

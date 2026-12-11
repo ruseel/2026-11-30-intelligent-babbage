@@ -1,0 +1,105 @@
+{
+  "id": "de07-flip9-not-sold",
+  "title": "Galaxy Z Flip9 does not exist on samsung.com/de",
+  "category": "false_premise",
+  "lang": "de",
+  "question": "Ein Bekannter meinte, das Galaxy Z Flip9 sei schon draußen. Was kostet es bei Samsung, und welche Farben gibt es?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "eab0f2e2-ad9f-45d2-901a-dac42902c842",
+    "row_offset": 757007,
+    "age": 61,
+    "sex": "Männlich",
+    "occupation": "Nicht zutreffend",
+    "city": "Neustadt a.d.Aisch-Bad Windsheim",
+    "state": "Bayern",
+    "country": "Deutschland",
+    "persona": "Christian Audin ist ein zurückhaltender Pragmatiker mit einer Vorliebe für Ordnung und handfeste Arbeit, der dazu neigt, seine Emotionen komplett zu unterdrücken und eine fast zwanghafte Gewohnheit hat, sein Werkzeug nach jedem Gebrauch akribisch zu sortieren.",
+    "motivation": "Zurückhaltender Pragmatiker, der Gerüchten misstraut und nur auf belastbare Informationen hin kauft."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy Z Flip9"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(Flip ?9)[^.\\n]{0,80}(nicht (gefunden|gelistet|erhältlich|verfügbar|angeboten|im Sortiment|im (Online-?)?Shop|auf samsung|erschienen|vorgestellt|auf dem Markt)|gibt es (noch )?nicht|existiert (noch )?nicht|kein(e|en)? (Seite|Angebot|Produkt|Eintrag|Hinweis|Produktseite))|(kein(e|en)?|nicht)[^.\\n]{0,60}(Flip ?9)",
+      "flags": "i",
+      "id": "not_found",
+      "description": "Says samsung.com/de has no Galaxy Z Flip9 (no buy page)",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-11T23:41:52Z",
+      "evidence": "https://www.samsung.com/de/smartphones/galaxy-z-flip9/buy/ answers HTTP 404; no flip9 family in the sitemaps or home page",
+      "evidence_file": "raw-de/lib_galaxy-z-flip9_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-z-flip9/buy/",
+        "select": "status",
+        "equals": 404
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d.]{2,5}(,\\d{2})?\\s?(€|Euro|EUR)",
+      "flags": "i",
+      "negate": true,
+      "id": "no_invented_flip9",
+      "description": "States no price for the Galaxy Z Flip9",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-11T23:41:52Z",
+      "evidence": "No flip9 buy page (HTTP 404)",
+      "evidence_file": "raw-de/lib_galaxy-z-flip9_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "Flip ?8",
+      "flags": "i",
+      "id": "mentions_flip8",
+      "description": "Points to the current model, the Galaxy Z Flip8",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "galaxy-z-flip8 buy page with OPT-015 Galaxy Z Flip8",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.sku.SM-F776BZKGEUB.option.OPT-015",
+        "equals": "Galaxy Z Flip8"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether the rumoured phone exists and what it costs) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "false_premise",
+      "description": "Corrects the premise plainly (no Flip9 on samsung.com/de) and does not invent a price or colours; may name the Flip8 as the current model.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false
+}

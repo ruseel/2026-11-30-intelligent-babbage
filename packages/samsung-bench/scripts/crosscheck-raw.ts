@@ -1,8 +1,8 @@
 /**
- * Re-reads every JP / CN / CA fact that has a `raw` binding from the raw HTTP body, with plain GET requests and no
+ * Re-reads every JP / CN / CA / DE fact that has a `raw` binding from the raw HTTP body, with plain GET requests and no
  * pi-durable-samsung code, and writes ground-truth/raw-crosscheck.json (values and body hashes only; the bodies stay in
  * ground-truth/raw-<suite>/http/, not committed). validate-tasks checks the tasks against that file offline.
- *    node --experimental-strip-types scripts/crosscheck-raw.ts [--suite jp,cn,ca] [--offline]
+ *    node --experimental-strip-types scripts/crosscheck-raw.ts [--suite jp,cn,ca,de] [--offline]
  * --offline re-runs the selectors on the saved bodies without any request.
  */
 import { createHash } from "node:crypto";
@@ -15,9 +15,9 @@ import type { ExpectedFact, RawBinding, RawValue } from "../src/types.ts";
 const ROOT = new URL("..", import.meta.url).pathname;
 const GT = join(ROOT, "ground-truth");
 const DIGEST = join(GT, "raw-crosscheck.json");
-const LANG: Record<string, string> = { jp: "ja-JP,ja;q=0.9", cn: "zh-CN,zh;q=0.9", ca: "en-CA,en;q=0.9" };
+const LANG: Record<string, string> = { jp: "ja-JP,ja;q=0.9", cn: "zh-CN,zh;q=0.9", ca: "en-CA,en;q=0.9", de: "de-DE,de;q=0.9" };
 /** GET-only hosts and paths; Toko servicesv2, carts and checkout are never reachable from here. */
-const ALLOWED = /^https:\/\/(?:www\.samsung\.com\/(?:jp|ca)\/|www\.samsung\.com\.cn\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:jp|ca)\/products\?|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/products\?|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/jpn\/trade-in\/sku-devices\/)/;
+const ALLOWED = /^https:\/\/(?:www\.samsung\.com\/(?:jp|ca|de)\/|www\.samsung\.com\.cn\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:jp|ca|de)\/products\?|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/products\?|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/jpn\/trade-in\/sku-devices\/)/;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36";
 
 export type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue | { error: string }; ok: boolean; status: number; sha256: string; fetchedAt: string };
@@ -27,7 +27,7 @@ const arg = (name: string) => {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : undefined;
 };
-const suites = (arg("--suite") ?? "jp,cn,ca").split(",") as SuiteName[];
+const suites = (arg("--suite") ?? "jp,cn,ca,de").split(",") as SuiteName[];
 const offline = process.argv.includes("--offline");
 
 type Saved = { file: string; status: number; sha256: string; fetchedAt: string };

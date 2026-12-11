@@ -1,0 +1,116 @@
+{
+  "id": "de02-flip8-256-mint-preorder",
+  "title": "Galaxy Z Flip8 256 GB Mint: pre-order, ships from 25.12.2026",
+  "category": "availability",
+  "lang": "de",
+  "question": "Ich will meiner Enkelin das Galaxy Z Flip8 mit 256 GB in Mint zu Weihnachten schenken. Was kostet es bei Samsung, und kommt es noch vor Heiligabend an?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "c98933e6-6fff-42d0-9407-27e10eb9b670",
+    "row_offset": 125705,
+    "age": 61,
+    "sex": "Weiblich",
+    "occupation": "Nicht zutreffend",
+    "city": "Bonn, Stadt",
+    "state": "Nordrhein-Westfalen",
+    "country": "Deutschland",
+    "persona": "Elke Scholz ist eine harmoniebedürftige Ruhestand Genießerin, die akademische Neugier mit einer Vorliebe für Traditionen verbindet und eine leichte Tendenz zur übermäßigen Höflichkeit besitzt, selbst wenn sie eigentlich verärgert ist.",
+    "motivation": "Ruheständlerin, die ein Weihnachtsgeschenk für die Enkelin sucht und wissen will, ob es rechtzeitig ankommt."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 1299,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR",
+        "Euro"
+      ],
+      "window": 40,
+      "id": "price_256",
+      "description": "Galaxy Z Flip8 256 GB Mint (SM-F776BLGGEUB): 1.299 € incl. VAT",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "BC_GROUP SM-F776BLGGEUB (256GB｜12GB / Mint) price 1299; Toko price.value 1299 EUR",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGGEUB.price.value"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "25\\.\\s?(12\\.|Dez)|25\\. ?Dezember",
+      "flags": "i",
+      "id": "ships_from_25_12",
+      "description": "Gives the store's shipping note: expected to ship from 25.12.2026",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "Toko SM-F776BLGGEUB shippingETA \"Voraussichtlicher Versand ab: 25.12.2026\", stock.stockLevelStatus preOrder",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGGEUB.shippingETA",
+        "equals": "Voraussichtlicher Versand ab: 25.12.2026"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "vorbestell|Vorbestellung|Pre-?Order",
+      "flags": "i",
+      "id": "preorder",
+      "description": "Says the 256 GB Mint is a pre-order",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "Toko SM-F776BLGGEUB stock.stockLevelStatus preOrder, salesStatus PURCHASABLE",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGGEUB.stock.stockLevelStatus",
+        "equals": "preOrder"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (the price and whether the gift arrives before Christmas Eve) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "christmas_timing",
+      "description": "Draws the consequence: shipping only from 25.12. means it will not arrive before Heiligabend (24.12.); may suggest an in-stock colour instead (Graphite, Pink, Cream at 256 GB).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Asked on Saturday 2026-12-12. Toko's shippingETA is the only delivery statement; the DE buy page has no deliveryMsg."
+}

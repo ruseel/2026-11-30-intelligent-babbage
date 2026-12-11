@@ -20,12 +20,15 @@ samsung-bench/
   tasks-jp/j01…j07-*.json        suite "jp": Japanese questions, ground truth on samsung.com/jp
   tasks-cn/c01…c07-*.json        suite "cn": Simplified Chinese questions, ground truth on samsung.com.cn
   tasks-ca/ca01…ca07-*.json      suite "ca": English questions, ground truth on samsung.com/ca
+  personas/sampled-de.json       7 personas from nvidia/Nemotron-Personas-Germany (seed 20261212)
+  tasks-de/de01…de07-*.json      suite "de": German questions, ground truth on samsung.com/de (EUR incl. 19 % VAT)
   ground-truth/raw-jp/, raw-cn/  NOT COMMITTED (Samsung content): JP/CN service snapshots; scripts/snapshot-jp-cn.ts
   ground-truth/raw-ca/           NOT COMMITTED (Samsung content): CA service snapshots; scripts/snapshot-ca.ts
+  ground-truth/raw-de/           NOT COMMITTED (Samsung content): DE service snapshots; scripts/snapshot-de.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -38,7 +41,7 @@ samsung-bench/
   scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
   scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
   scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check and checks raw-crosscheck.json)
-  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
+  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
   test/                          unit tests + fixtures (reference and wrong answers)
   runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
   results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)
@@ -194,6 +197,28 @@ samsung.com/ca and CAD before sales tax.
 Every Canadian phone SKU is an unlocked `…XAC` model; there are no carrier SKUs to compare. Fixtures:
 `test/fixtures/{reference,wrong}-answers-ca.json`; tests: `test/suites-ca.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ca.ts` (GET only), then `npm run validate -- --suite ca`.
+
+## Germany suite (`--suite de`)
+
+A fourth storefront suite, separate like jp, cn and ca: `tasks-de/`, `site: "de"`, not part of `--suite all`. The pi-durable
+adapter routes it to `DeSamsungService` + `createDeSamsungExtension()` (`samsung_de_search`, `samsung_de_get_product`,
+`samsung_de_search_sku_pages`, `samsung_de_get_sku_page`) with its own limiter and cache scope. There is no DE trade-in tool:
+no public GET endpoint quotes a device (GPV has no German store, Toko `availableServices` says `tradein: false`, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/de and EUR including 19 % VAT.
+
+7 German tasks (`lang: "de"`), personas from `nvidia/Nemotron-Personas-Germany` (`personas/sampled-de.json`):
+- de01: Flip8 512GB Mint is out of stock (1.499 €); Graphite, Pink and Cream at 512GB are in stock.
+- de02: Flip8 256GB Mint is a pre-order shipping from 25.12.2026, so not before Christmas.
+- de03: Galaxy A57 5G 128GB: promotion price 521 € against the 579 € list price (the promotion price is graded, the list price is its rival).
+- de04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page).
+- de05: Galaxy A17 5G has a per-SKU page but no online price (no schema.org offer, no Toko entry).
+- de06: trade-in for an S21: only the page's "bis zu 830 €" notice, no device quote (capability boundary).
+- de07: Galaxy Z Flip9 is not sold.
+
+The fact checks read German euro notation ("1.499 €", "521,00 €") and German negations (nicht, kein, ausverkauft, vergriffen).
+Fixtures: `test/fixtures/{reference,wrong}-answers-de.json`; tests: `test/suites-de.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-de.ts` (GET only), then `npm run validate -- --suite de`.
 
 ## Adapters (the agent under test)
 
@@ -366,7 +391,7 @@ data: price gaps (k10, k25), picking the cheapest of four (k14), and inferring "
 
 ## Repository notes
 
-- `ground-truth/raw/`, `raw-kr/`, `raw-jp/`, `raw-cn/` and `raw-ca/` are git-ignored because they are verbatim Samsung page content. `npm run validate`
+- `ground-truth/raw/`, `raw-kr/`, `raw-jp/`, `raw-cn/`, `raw-ca/` and `raw-de/` are git-ignored because they are verbatim Samsung page content. `npm run validate`
   skips the `evidence_file` existence check when they are absent. Regenerate them with `npm run refresh -- --write` (us) and
   `npm run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
 - `runs/` is git-ignored; `results/` keeps the summary reports from the runs made while building the benchmark.

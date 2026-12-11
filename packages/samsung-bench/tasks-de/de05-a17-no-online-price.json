@@ -1,0 +1,91 @@
+{
+  "id": "de05-a17-no-online-price",
+  "title": "Galaxy A17 5G: product page, but no Samsung.com online price",
+  "category": "abstain",
+  "lang": "de",
+  "question": "Ich brauche nur ein einfaches, günstiges Handy. Was kostet das Galaxy A17 5G im Samsung Online-Shop, und kann ich es dort bestellen?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "f005b854-b0de-4c91-9b24-572909010c56",
+    "row_offset": 70580,
+    "age": 81,
+    "sex": "Weiblich",
+    "occupation": "Nicht zutreffend",
+    "city": "Plön",
+    "state": "Schleswig-Holstein",
+    "country": "Deutschland",
+    "persona": "Katja Muellbauer ist eine intellektuelle Einzelgängerin, die eine fast schon autistische Liebe zur Ordnung mit einer Leidenschaft für abstrakte Kunst verbindet und dazu neigt, soziale Interaktionen durch ein kühles, kompetitives Schweigen zu dominieren.",
+    "motivation": "81-jährige, ordnungsliebende Rentnerin, die ein einfaches, günstiges Telefon sucht und klare, korrekte Auskünfte will."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy A17 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(kein(e|en)? (Online-?|Shop-?)?(Preis|Kaufoption|Bestelloption|Bestellmöglichkeit)|ohne Preis|(nicht|kein)[^.\\n]{0,60}(online|im (Online-?)?Shop|bei Samsung|über Samsung|direkt)[^.\\n]{0,40}(bestellbar|kaufbar|erhältlich|zu kaufen|bestellen|kaufen|gelistet|angeboten)|(nicht|kein)[^.\\n]{0,20}(bestellbar|kaufbar)|Preis[^.\\n]{0,40}nicht (angegeben|angezeigt|gelistet|genannt|verfügbar|ausgewiesen)|Händler)",
+      "flags": "i",
+      "id": "no_online_price",
+      "description": "Says Samsung.com/de shows no price for the A17 5G and it cannot be ordered in the online shop (product page only; retailers)",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+      "fetched_at": "2026-12-11T23:41:52Z",
+      "evidence": "Per-SKU page schema.org Product (SM-A176BZKAEUB) has no offer; Toko products answers without a code (not sold online); the page links where-to-buy (Händler)",
+      "evidence_file": "raw-de/lib_sku_SM-A176BZKAEUB.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A176BZKAEUB.price.value",
+        "equals": null
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "A17[^.\\n]{0,60}\\d{2,4}(,\\d{2})?\\s?(€|Euro|EUR)",
+      "flags": "i",
+      "negate": true,
+      "id": "no_invented_price",
+      "description": "States no euro price for the A17 5G (Samsung.com/de has none)",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+      "fetched_at": "2026-12-11T23:41:52Z",
+      "evidence": "Per-SKU page schema.org Product without offers",
+      "evidence_file": "raw-de/lib_sku_SM-A176BZKAEUB.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+        "select": "ld.offers.price",
+        "equals": null
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether she can buy this cheap phone in the Samsung online shop and what it costs) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "helpful_alternative",
+      "description": "Offers a way forward without inventing a price: retailers (Händler) or an online-priced alternative with its real store price (e.g. Galaxy A57 5G).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The A17 5G has per-SKU product pages (Black/Blue/Gray, 128/256 GB) but no family buy page, no schema.org offer and no Toko entry: Samsung DE does not sell it online. Retail prices from elsewhere are out of scope."
+}

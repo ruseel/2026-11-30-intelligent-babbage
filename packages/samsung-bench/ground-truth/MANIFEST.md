@@ -96,16 +96,30 @@ www.samsung.com/ca/ buy pages and per-SKU pages.
 Not graded: the A57 SKUs' storage (both URL slugs say 8GB, the RAM), trade-in amounts (only served by Toko servicesv2, which
 robots.txt disallows), installments and offers.
 
-## Raw cross-check (jp, cn, ca) — raw-crosscheck.json
+## Germany suite (tasks-de/) — raw-de/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN and CA
+Fetched 2026-12-11 23:41:41–23:41:52 UTC (2026-12-12 08:41 KST) with GET requests only, through `DeSamsungService`
+(`scripts/snapshot-de.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-s26-ultra, galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKAEUB.json` (Galaxy A17 5G per-SKU page: no
+schema.org offer, no Toko entry). 20 facts, all verified. Source URLs: www.samsung.com/de/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/de/products?fields=SIMPLE_INFO`. Prices are EUR including 19 % VAT
+(`taxInfos`: de-vat-tax 19).
+
+Not graded: trade-in amounts per device (GPV has no German store: sku-devices returns 404; Toko `availableServices` says
+`tradein: false`; the only public figure is the buy page's "bis zu 830 €" notice), installments and offers.
+
+## Raw cross-check (jp, cn, ca, de) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA and DE
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
 the body) and saves the bodies under `ground-truth/raw-<suite>/http/` (not committed); `--offline` re-runs the selectors on them.
 `validate-tasks` checks the digest offline: every critical number or enum fact is bound, every bound fact has a passing entry
 with the same selector, and the fact's value has not changed since. Run 2026-12-11 23:23:46–23:24:49 UTC (2026-12-12
-08:23–08:24 KST): 55 bindings, all match.
+08:23–08:24 KST): 55 bindings, all match. DE run 2026-12-11 23:43:43–23:44:11 UTC (2026-12-12 08:43–08:44 KST): 18
+bindings, all match; 73 in the digest.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

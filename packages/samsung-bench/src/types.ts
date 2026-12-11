@@ -30,7 +30,7 @@ export type FactBase = {
   refresh?: RefreshBinding;
   /** regex / contains / enum / set: an occurrence in a negated clause ("在庫ありません", "not in stock", "没有货") does not count. */
   reject_negated?: boolean;
-  /** JP / CN / CA: where scripts/crosscheck-raw.ts re-reads the value in the raw HTTP body, without pi-durable-samsung. */
+  /** JP / CN / CA / DE: where scripts/crosscheck-raw.ts re-reads the value in the raw HTTP body, without pi-durable-samsung. */
   raw?: RawBinding;
 };
 
@@ -119,11 +119,11 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca";
+export type Site = "us" | "jp" | "cn" | "ca" | "de";
 
 export type PersonaRef = {
-  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada); such personas have no row_offset. */
-  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "authored";
+  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Germany); such personas have no row_offset. */
+  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "authored";
   uuid: string;
   row_offset?: number;
   age: number;
@@ -133,7 +133,7 @@ export type PersonaRef = {
   city: string;
   /** US: state. Korea: province ("서울"). */
   state: string;
-  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province). Absent for the US. */
+  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland). Absent for the US. */
   country?: string;
   /** One-paragraph persona text from the dataset (`persona` field). */
   persona: string;
@@ -149,8 +149,8 @@ export type Task = {
   question: string;
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
-  lang?: "en" | "ko" | "ja" | "zh";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca. */
+  lang?: "en" | "ko" | "ja" | "zh" | "de";
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];

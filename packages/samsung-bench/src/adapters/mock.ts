@@ -24,7 +24,7 @@ export function createMockAdapter(mode: string, tasksDir: string): Adapter {
       if (mode === "reference" || mode === "wrong") {
         // US fixtures in <mode>-answers.json, the other suites in <mode>-answers-<suite>.json.
         const fx: Record<string, unknown> = {};
-        for (const name of [`${mode}-answers.json`, `${mode}-answers-kr.json`, `${mode}-answers-jp.json`, `${mode}-answers-cn.json`, `${mode}-answers-ca.json`]) {
+        for (const name of [`${mode}-answers.json`, `${mode}-answers-kr.json`, `${mode}-answers-jp.json`, `${mode}-answers-cn.json`, `${mode}-answers-ca.json`, `${mode}-answers-de.json`]) {
           const file = join(tasksDir, "..", "test", "fixtures", name);
           if (existsSync(file)) Object.assign(fx, JSON.parse(readFileSync(file, "utf8")));
         }

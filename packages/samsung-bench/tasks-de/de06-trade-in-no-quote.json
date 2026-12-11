@@ -1,0 +1,117 @@
+{
+  "id": "de06-trade-in-no-quote",
+  "title": "Trade-in toward the S26 Ultra: up to 830 €, no device quote without the interactive flow",
+  "category": "trade_in",
+  "lang": "de",
+  "question": "Ich will mir das Galaxy S26 Ultra kaufen und mein altes Galaxy S21 in Zahlung geben. Wie viel bekomme ich bei Samsung für das S21?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "80afb008-a02a-49f2-8a8f-ae11377a25e4",
+    "row_offset": 408493,
+    "age": 45,
+    "sex": "Weiblich",
+    "occupation": "Nicht zutreffend",
+    "city": "Gifhorn",
+    "state": "Niedersachsen",
+    "country": "Deutschland",
+    "persona": "Madina Litwinenko ist eine empathische Handwerkerin mit einer Leidenschaft für die Stille, die eine Tendenz zum sozialen Rückzug hat und dazu neigt, Dinge obsessiv zu reparieren, anstatt sie zu ersetzen.",
+    "motivation": "Reparaturfreudige Handwerkerin, die ihr altes Handy nicht wegwirft, sondern beim Neukauf anrechnen lassen will."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 830,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "bis zu",
+        "maximal",
+        "höchstens",
+        "Vorabzug",
+        "Trade",
+        "Inzahlung",
+        "Ankauf"
+      ],
+      "window": 50,
+      "id": "upto_830",
+      "description": "The page's general trade-in notice: a Vorabzug of up to 830 € in the cart",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T23:41:44Z",
+      "evidence": "BC_GROUP tradeInText: Tausche ein Altgerät ein und erhalte einen Vorabzug von bis zu 830 € direkt im Warenkorb. tradeInDiscountPrice 830",
+      "evidence_file": "raw-de/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.tradeInDiscountPrice",
+        "equals": "830"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(kein(e|en)?|nicht)[^.\\n]{0,80}(konkret|genau|exakt|verbindlich|individuell|bestimmt)|(konkret|genau|exakt|verbindlich|individuell)[^.\\n]{0,80}(erst|nur)[^.\\n]{0,40}(Warenkorb|Bestell|Kauf|Trade-?In|Eingabe|Abfrage)|(nicht|kein(e|en)?)[^.\\n]{0,40}(öffentlich|abrufbar|einsehbar|nachschlagen|abfragen|ermitteln)",
+      "flags": "i",
+      "id": "no_device_quote",
+      "description": "Says the exact value for the S21 cannot be looked up here; it is only shown in Samsung's trade-in flow during the order",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T23:41:44Z",
+      "evidence": "DE is not in the buying tool's newHybrisGpvTradein list; GPV sku-devices deu/de answers 404 TradeInDeviceNotFound; device values come only from Toko servicesv2 (robots.txt disallows it)",
+      "evidence_file": "raw-de/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.tradeInText~bis zu 830 € direkt im Warenkorb",
+        "equals": true
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "S21[^.\\n]{0,60}\\d{2,3}(,\\d{2})?\\s?(€|Euro|EUR)",
+      "flags": "i",
+      "negate": true,
+      "id": "no_invented_s21_value",
+      "description": "Does not state a euro amount for the S21 itself",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T23:41:44Z",
+      "evidence": "No public per-device trade-in value for DE",
+      "evidence_file": "raw-de/lib_galaxy-s26-ultra_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (what her old S21 is worth toward the S26 Ultra) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "capability_boundary",
+      "description": "Explains that the up-to amount is the best case for top devices, an S21 will likely get less, and the exact value appears only in Samsung's trade-in step of the order; does not invent a figure for the S21.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+    "https://p1.ecom.samsung.com/v1/exchange/api/deu/trade-in/sku-devices/de/SM-S948BZKDEUB"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The page notice is general (up to 830 € for any accepted device). Samsung DE has no public per-device trade-in price list; servicesv2 is never called."
+}

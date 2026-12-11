@@ -1,0 +1,149 @@
+{
+  "id": "de03-a57-promo-price",
+  "title": "Galaxy A57 5G 128 GB Awesome Navy: promotion price 521 € instead of 579 €",
+  "category": "price_deals",
+  "lang": "de",
+  "question": "Was kostet das Galaxy A57 5G mit 128 GB in Awesome Navy gerade bei Samsung? Ich habe 579 Euro im Kopf – stimmt das noch, und ist es lieferbar?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "d8b76c41-1baa-43df-852b-b0854134151b",
+    "row_offset": 954635,
+    "age": 54,
+    "sex": "Männlich",
+    "occupation": "Berufskraftfahrer",
+    "city": "Rendsburg-Eckernförde",
+    "state": "Schleswig-Holstein",
+    "country": "Deutschland",
+    "persona": "Ralph Gess ist ein geselliger, tief in seiner Gemeinschaft verwurzelter Familienmensch, der eine Vorliebe für klare Ansagen und Routine hat, aber manchmal dazu neigt, in Diskussionen zu viel Raum einzunehmen, weil er gerne im Mittelpunkt steht.",
+    "motivation": "Berufskraftfahrer, der ein robustes, günstiges Handy will und klare Ansagen zum Preis erwartet."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 521,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "Aktion",
+        "Angebot",
+        "aktuell",
+        "reduziert",
+        "jetzt",
+        "Rabatt",
+        "für"
+      ],
+      "rivals": [
+        "statt",
+        "regulär",
+        "normal",
+        "UVP",
+        "Listenpreis",
+        "ursprünglich",
+        "sonst"
+      ],
+      "window": 40,
+      "id": "promo_price",
+      "description": "Current promotion price: 521 € (Toko promotionPrice) for SM-A576BDBBEUB",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T23:41:49Z",
+      "evidence": "BC_GROUP SM-A576BDBBEUB price 579, promotionPrice 521; Toko price.value 579, promotionPrice.value 521 EUR",
+      "evidence_file": "raw-de/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576BDBBEUB.promotionPrice.value"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 579,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "statt",
+        "regulär",
+        "normal",
+        "UVP",
+        "Listenpreis",
+        "ursprünglich",
+        "sonst"
+      ],
+      "rivals": [
+        "Aktion",
+        "Angebot",
+        "aktuell",
+        "reduziert",
+        "jetzt",
+        "Rabatt",
+        "für"
+      ],
+      "window": 40,
+      "id": "list_price",
+      "description": "Regular (list) price 579 €, named as the price before the promotion",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T23:41:49Z",
+      "evidence": "Toko price.value 579 EUR (priceType BUY), page price 579",
+      "evidence_file": "raw-de/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576BDBBEUB.price.value"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "(auf Lager|lieferbar|verfügbar|bestellbar|vorrätig|sofort bestell)",
+      "flags": "i",
+      "reject_negated": true,
+      "id": "in_stock",
+      "description": "Says Awesome Navy 128 GB is in stock",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T23:41:49Z",
+      "evidence": "Toko SM-A576BDBBEUB stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
+      "evidence_file": "raw-de/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576BDBBEUB.stock.stockLevelStatus",
+        "equals": "inStock"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether 579 € is still the price, what he pays now, and whether he can order) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "promo_vs_list",
+      "description": "Makes clear that 579 € is the regular price and the store currently charges 521 € (promotion price), without inventing coupon codes or extra discounts.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "DE sells the A57 from a family buy page under the galaxy-a series path (the flat /galaxy-a57-5g/buy/ is a 404). Toko returns both price (579) and promotionPrice (521); the bench grades the promotion price as what the store charges."
+}

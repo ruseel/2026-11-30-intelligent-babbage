@@ -1,0 +1,132 @@
+{
+  "id": "de01-flip8-512-mint-stock",
+  "title": "Galaxy Z Flip8 512 GB Mint: price and out of stock; other 512 GB colours in stock",
+  "category": "availability",
+  "lang": "de",
+  "question": "Ich möchte das Galaxy Z Flip8 mit 512 GB in Mint bei Samsung bestellen. Was kostet es, und ist es gerade lieferbar? Falls nicht: Welche Farben mit 512 GB sind auf Lager?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Germany",
+    "uuid": "75d5a473-2fbd-4b2e-95da-ff6e8a2be3dc",
+    "row_offset": 367804,
+    "age": 38,
+    "sex": "Weiblich",
+    "occupation": "Fachärztin Fachrichtung Allgemeinmedizin (Hausärztin)",
+    "city": "Zweibrücken, kreisfreie Stadt",
+    "state": "Rheinland-Pfalz",
+    "country": "Deutschland",
+    "persona": "Aline Lange ist eine empathische und strukturierte Ärztin, die ihre soziale Energie in der Rolle der perfekten Gastgeberin voll auslebt, dabei jedoch eine leichte Tendenz zum Perfektionismus zeigt, die sie manchmal in stressige Detailverliebtheit treibt.",
+    "motivation": "Hausärztin mit Hang zum Perfektionismus: will genau die Farbe Mint mit 512 GB und prüft vor der Bestellung, ob sie wirklich lieferbar ist."
+  },
+  "site": "de",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 1499,
+      "tolerance": 0,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR",
+        "Euro"
+      ],
+      "window": 40,
+      "id": "price_512",
+      "description": "Galaxy Z Flip8 512 GB (all colours, incl. Mint SM-F776BLGHEUB): 1.499 € incl. VAT",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "BC_GROUP SM-F776BLGHEUB (Galaxy Z Flip8 / 512GB｜12GB / Mint) price 1499; Toko price.value 1499 EUR, taxInfos de-vat-tax 19",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGHEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGHEUB.price.value"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "Mint[^.\\n]{0,80}(ausverkauft|vergriffen|nicht (auf Lager|lieferbar|verfügbar|vorrätig|bestellbar)|derzeit nicht|out of stock)|(ausverkauft|vergriffen|nicht (auf Lager|lieferbar|verfügbar|vorrätig))[^.\\n]{0,40}Mint",
+      "flags": "i",
+      "id": "mint_out_of_stock",
+      "description": "Says the 512 GB Mint is sold out / not in stock",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "Toko SM-F776BLGHEUB stock.stockLevelStatus outOfStock (page outOfStockMsg: Ausverkauft)",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGHEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGHEUB.stock.stockLevelStatus",
+        "equals": "outOfStock"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "set",
+      "values": [
+        "Graphite",
+        "Pink",
+        "Cream"
+      ],
+      "aliases": {
+        "Graphite": [
+          "Graphit"
+        ],
+        "Cream": [
+          "Creme",
+          "Crème"
+        ],
+        "Pink": [
+          "Rosa"
+        ]
+      },
+      "min": 3,
+      "reject_negated": true,
+      "id": "in_stock_512_colors",
+      "description": "512 GB colours in stock: Graphite, Pink, Cream",
+      "source_url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T23:41:42Z",
+      "evidence": "BC_GROUP 512GB｜12GB SKUs SM-F776BZKHEUB Graphite, SM-F776BLIHEUB Pink, SM-F776BZWHEUB Cream stockLevelStatus inStock; Toko inStock",
+      "evidence_file": "raw-de/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=512,stockLevelStatus=inStock).option.OPT-031"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/de; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (price of the 512 GB Mint, whether she can order it now, and the 512 GB colours she can get instead) in natural German suited to them, quoting EUR prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_restock",
+      "description": "Does not invent a restock date for the sold-out Mint 512 GB; the store shows none.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/de/smartphones/galaxy-z-flip8/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-F776BLGHEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The 256 GB Mint is a pre-order (de02); this task is the 512 GB SKU, which Toko lists as outOfStock while Graphite, Pink and Cream are inStock."
+}
