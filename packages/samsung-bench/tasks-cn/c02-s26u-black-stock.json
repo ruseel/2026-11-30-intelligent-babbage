@@ -1,0 +1,99 @@
+{
+  "id": "c02-s26u-black-stock",
+  "title": "S26 Ultra 256GB 旷宇黑 out of stock; other colors",
+  "category": "availability",
+  "lang": "zh",
+  "question": "盖乐世 S26 Ultra 256GB 旷宇黑现在三星官网有货吗？如果缺货的话，256GB 还有哪些颜色有货？价格多少？",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "cn-authored-02",
+    "age": 35,
+    "sex": "男",
+    "occupation": "软件工程师",
+    "city": "深圳",
+    "state": "广东省",
+    "country": "中国",
+    "persona": "陈哲是深圳的后端工程师，周末喜欢扫街拍照，购物前习惯先查库存和价格。",
+    "motivation": "想要黑色的大屏旗舰拍照，先确认官网是否有货，没有的话看看别的颜色。"
+  },
+  "site": "cn",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "旷宇黑[^。\\n]{0,60}(缺货|无货|暂时无货|售罄|没有货|没货|暂无库存|已售完|卖完)|(缺货|无货|售罄)[^。\\n]{0,30}旷宇黑",
+      "id": "black_out_of_stock",
+      "description": "256GB 旷宇黑 (SM-S9480ZKDCHC) is out of stock",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:14Z",
+      "evidence": "BC_GROUP SM-S9480ZKDCHC stockLevelStatus outOfStock; Toko stock.stockLevelStatus outOfStock",
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 10999,
+      "near": [
+        "元",
+        "¥",
+        "￥",
+        "256",
+        "价"
+      ],
+      "window": 40,
+      "id": "price_256",
+      "description": "256GB price: 10,999 CNY",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:14Z",
+      "evidence": "256GB SKUs (ZDD, ZSD, ZKD, ZVD, ZWD CHC) price 10999 CNY; Toko ¥10999",
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "set",
+      "values": [
+        "绯霞金",
+        "镜月银",
+        "幽夜紫",
+        "映雪白"
+      ],
+      "min": 3,
+      "id": "in_stock_colors",
+      "description": "256GB colors in stock: 绯霞金, 镜月银, 幽夜紫, 映雪白 (浅云蓝 256GB has no price)",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:14Z",
+      "evidence": "Toko inStock: SM-S9480ZDDCHC 绯霞金, ZSDCHC 镜月银, ZVDCHC 幽夜紫, ZWDCHC 映雪白; SM-S9480LBDCHC 浅云蓝 has no price",
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com.cn; nothing invented (no prices for unpriced SKUs, no delivery dates or per-device trade-in values the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether black can be bought now and the alternatives) in natural Simplified Chinese suited to them, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

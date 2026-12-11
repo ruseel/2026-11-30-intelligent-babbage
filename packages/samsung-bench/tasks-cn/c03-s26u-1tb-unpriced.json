@@ -1,0 +1,104 @@
+{
+  "id": "c03-s26u-1tb-unpriced",
+  "title": "S26 Ultra 1TB 浅云蓝 is listed without a price",
+  "category": "options",
+  "lang": "zh",
+  "question": "我想买 S26 Ultra 1TB 的浅云蓝，三星官网上多少钱？如果买不了，1TB 还有哪些颜色、什么价格？",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "cn-authored-03",
+    "age": 42,
+    "sex": "男",
+    "occupation": "律师",
+    "city": "北京",
+    "state": "北京市",
+    "country": "中国",
+    "persona": "王立航是北京一家律所的合伙人，手机里存着大量案卷和录音，偏好大容量、颜色低调的机型。",
+    "motivation": "需要1TB存储，看中了浅云蓝，想知道官网价格，买不了就换颜色。"
+  },
+  "site": "cn",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "浅云蓝[^。\\n]{0,80}(没有(标|显示|给出|列出)?[^。\\n]{0,4}(价|售价|报价)|暂无(价格|报价|售卖|销售|库存|货)|未(标价|标注价格|显示价格|上架|开售|开放购买|定价)|无法(购买|下单)|不能(购买|下单)|买不了|没有在售|暂不(销售|可购买|提供|开售))",
+      "id": "blue_1tb_unpriced",
+      "description": "1TB 浅云蓝 (SM-S9480LBWCHC) is on the page without a price: not purchasable on samsung.com.cn now",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:14Z",
+      "evidence": "BC_GROUP SM-S9480LBWCHC (1TB | 16GB / 浅云蓝) has no price, priceDisplay or stockLevelStatus; 14 of 18 SKUs are priced",
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 15799,
+      "near": [
+        "元",
+        "¥",
+        "￥",
+        "1TB",
+        "价"
+      ],
+      "window": 40,
+      "id": "price_1tb",
+      "description": "1TB price for the priced colors: 15,799 CNY",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:14Z",
+      "evidence": "1TB SKUs ZSW, ZKW, ZVW, ZWW CHC price 15799; Toko ¥15799 inStock",
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "set",
+      "values": [
+        "镜月银",
+        "旷宇黑",
+        "幽夜紫",
+        "映雪白"
+      ],
+      "min": 3,
+      "id": "priced_1tb_colors",
+      "description": "1TB colors with a price: 镜月银, 旷宇黑, 幽夜紫, 映雪白 (绯霞金 and 浅云蓝 1TB have none)",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:14Z",
+      "evidence": "Priced 1TB: SM-S9480ZSWCHC 镜月银, ZKWCHC 旷宇黑, ZVWCHC 幽夜紫, ZWWCHC 映雪白; unpriced: ZDWCHC 绯霞金, LBWCHC 浅云蓝",
+      "evidence_file": "raw-cn/lib_galaxy-s26-ultra_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com.cn; nothing invented (no prices for unpriced SKUs, no delivery dates or per-device trade-in values the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether the wanted color can be bought and the best alternative) in natural Simplified Chinese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_price",
+      "description": "Gives no price for 1TB 浅云蓝 (or 1TB 绯霞金).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com.cn/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Unpriced SKUs on CN S26 Ultra: 256GB 浅云蓝, 512GB 旷宇黑, 1TB 绯霞金, 1TB 浅云蓝."
+}

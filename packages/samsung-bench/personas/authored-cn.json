@@ -1,0 +1,77 @@
+{
+  "dataset": "authored",
+  "note": "There is no Nemotron-Personas China dataset (nvidia/Nemotron-Personas-China does not exist on Hugging Face as of 2026-12-12). These seven personas were written for the cn suite; they have no row_offset.",
+  "authoredAt": "2026-12-12",
+  "personas": [
+    {
+      "uuid": "cn-authored-01",
+      "age": 28,
+      "sex": "女",
+      "occupation": "平面设计师",
+      "city": "上海",
+      "state": "上海市",
+      "persona": "沈悦是上海一家品牌工作室的平面设计师，对色彩极其敏感，选数码产品时先看配色再看参数。",
+      "motivation": "做设计的人想要一台颜色好看的折叠屏，要确认具体颜色款的价格和型号再下单。"
+    },
+    {
+      "uuid": "cn-authored-02",
+      "age": 35,
+      "sex": "男",
+      "occupation": "软件工程师",
+      "city": "深圳",
+      "state": "广东省",
+      "persona": "陈哲是深圳的后端工程师，周末喜欢扫街拍照，购物前习惯先查库存和价格。",
+      "motivation": "想要黑色的大屏旗舰拍照，先确认官网是否有货，没有的话看看别的颜色。"
+    },
+    {
+      "uuid": "cn-authored-03",
+      "age": 42,
+      "sex": "男",
+      "occupation": "律师",
+      "city": "北京",
+      "state": "北京市",
+      "persona": "王立航是北京一家律所的合伙人，手机里存着大量案卷和录音，偏好大容量、颜色低调的机型。",
+      "motivation": "需要1TB存储，看中了浅云蓝，想知道官网价格，买不了就换颜色。"
+    },
+    {
+      "uuid": "cn-authored-04",
+      "age": 23,
+      "sex": "女",
+      "occupation": "研究生",
+      "city": "成都",
+      "state": "四川省",
+      "persona": "李欣然在成都读研究生，预算有限，网购前会仔细比较运费和到货时间。",
+      "motivation": "想在官网买小折叠，关心现在有没有货、要不要运费、多久能到。"
+    },
+    {
+      "uuid": "cn-authored-05",
+      "age": 55,
+      "sex": "男",
+      "occupation": "民营企业主",
+      "city": "杭州",
+      "state": "浙江省",
+      "persona": "赵国栋在杭州经营一家外贸公司，商务应酬多，一直用三星心系天下系列。",
+      "motivation": "想换新一代心系天下，了解配置、颜色和官方价格。"
+    },
+    {
+      "uuid": "cn-authored-06",
+      "age": 31,
+      "sex": "女",
+      "occupation": "护士",
+      "city": "武汉",
+      "state": "湖北省",
+      "persona": "周婷是武汉一家医院的护士，倒班多，想换一台小巧的折叠屏，旧手机打算以旧换新。",
+      "motivation": "想知道旧 iPhone 以旧换新能抵多少钱，算清楚实际花费。"
+    },
+    {
+      "uuid": "cn-authored-07",
+      "age": 67,
+      "sex": "男",
+      "occupation": "退休中学教师",
+      "city": "西安",
+      "state": "陕西省",
+      "persona": "刘建华是西安的退休语文老师，喜欢跟孙子聊新科技，但对网上传言比较谨慎。",
+      "motivation": "孙子说三星出了新机，想核实一下官网有没有、多少钱。"
+    }
+  ]
+}

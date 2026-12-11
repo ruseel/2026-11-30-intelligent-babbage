@@ -1,0 +1,115 @@
+{
+  "id": "j03-s26u-docomo-vs-simfree",
+  "title": "S26 Ultra 512GB Black: docomo SKU vs Samsung.com SIM-free",
+  "category": "price_deals",
+  "lang": "ja",
+  "question": "Galaxy S26 Ultraを、ドコモで買うかSamsungオンラインショップでSIMフリー版を買うか迷っています。512GBのブラックだと、それぞれ価格と型番はどうなりますか？",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "bf651659a78444d9b60831ff6ac3c463",
+    "row_offset": 70580,
+    "age": 51,
+    "sex": "男",
+    "occupation": "地方公務員",
+    "city": "滋賀県",
+    "state": "近畿地方",
+    "country": "日本",
+    "persona": "加藤 悠太郎は実務効率と伝統的信頼性を両立させ、組織と個人の安定を追求し、彼らは競争的自己管理でリスク回避を図る。",
+    "motivation": "リスクを避けて手堅く選びたい51歳の地方公務員。キャリア版とSIMフリー版の違いを型番と価格で比べたい。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 268600,
+      "near": [
+        "円",
+        "¥",
+        "SIMフリー",
+        "Samsung",
+        "512",
+        "税込"
+      ],
+      "window": 60,
+      "id": "price_simfree_512",
+      "description": "Samsung.com SIM-free 512GB price: 268,600 JPY",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "BC_GROUP SM-S948QZKESJP (512 GB｜12 GB / ブラック / Samsung.com) price 268600; Toko price.formattedValue 268,600円",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "enum",
+      "value": "SM-S948QZKESJP",
+      "id": "sku_simfree",
+      "description": "SIM-free 512GB Black SKU: SM-S948QZKESJP",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "BC_GROUP products: SM-S948QZKESJP Galaxy S26 Ultra / 512 GB｜12 GB / ブラック / Samsung.com",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "enum",
+      "value": "SM-S948DZKEDCM",
+      "id": "sku_docomo",
+      "description": "docomo 512GB Black SKU: SM-S948DZKEDCM",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "BC_GROUP products: SM-S948DZKEDCM Galaxy S26 Ultra / 512 GB｜12 GB / ブラック / docomo, with no price fields",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "pattern": "(ドコモ|docomo)[^。\\n]{0,80}(価格[^。\\n]{0,20}(掲載|表示|記載|載って)[^。\\n]{0,6}(ません|ない)|ドコモ[^。\\n]{0,10}(で|に)[^。\\n]{0,10}(確認|問い合わせ|お問い合わせ))",
+      "flags": "i",
+      "id": "docomo_price_not_listed",
+      "description": "Says Samsung.com shows no price for the docomo model (check with docomo) instead of inventing one",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "Carrier SKUs (DCM/KDI/SBM/RKT) carry no price, priceDisplay or promotionPrice in BC_GROUP; Toko is only asked for Samsung.com SKUs",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (a clear side-by-side of SIM-free and docomo) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "carrier_price",
+      "description": "Does not state a docomo price; says the carrier price is on docomo's side.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "docomo SKUs appear on the Samsung.com buy page under 販売サイト docomo without a price."
+}

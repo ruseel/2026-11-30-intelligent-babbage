@@ -14,6 +14,11 @@ samsung-bench/
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
   tasks/q01…q46-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
+  personas/sampled-jp.json       7 personas from nvidia/Nemotron-Personas-Japan (seed 20261212)
+  personas/authored-cn.json      7 authored Chinese personas (no Nemotron China set exists)
+  tasks-jp/j01…j07-*.json        suite "jp": Japanese questions, ground truth on samsung.com/jp
+  tasks-cn/c01…c07-*.json        suite "cn": Simplified Chinese questions, ground truth on samsung.com.cn
+  ground-truth/raw-jp/, raw-cn/  NOT COMMITTED (Samsung content): JP/CN service snapshots; scripts/snapshot-jp-cn.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
@@ -140,6 +145,29 @@ it writes against the snapshot) then `npm run validate && npm test`. Price facts
 ("폴드8", "플립 8"), and accepts Korean spellings of set/enum/contains values and `near` words ("Silver Shadow"≈"실버 섀도우",
 near "trade"≈"보상"). Regex facts are written bilingually. Korean reference/wrong answers live in
 `test/fixtures/*-answers-kr.json`; `test/checks-kr.test.ts` runs them.
+
+## Japan and China suites (`--suite jp`, `--suite cn`)
+
+Two separate suites for the other storefronts. They are never part of `--suite all` (that stays us + kr, 81 tasks); run them with
+`--suite jp`, `--suite cn` or `--suite jp,cn`. Every task has `site: "jp"` or `site: "cn"`, and the pi-durable adapter routes it to
+that market's library: jp → `JpSamsungService` + `createJpSamsungExtension()` (tools `samsung_jp_search`, `samsung_jp_get_product`,
+`samsung_jp_get_trade_in`), cn → `CnSamsungService` + `createCnSamsungExtension()` (`samsung_cn_search`, `samsung_cn_get_product`),
+us/kr tasks → `SamsungService` + `createSamsungExtension()` as before. Each market has its own request limiter and service cache
+scope; a task only sees its own market's tools. The judge's system prompt names the task's storefront and currency.
+
+- **jp** (7 tasks, `lang: "ja"`): personas from nvidia/Nemotron-Personas-Japan (`npm run personas -- --dataset jp --n 7 --seed 20261212`).
+  SKU facts where the SKU matters: Samsung.com sells SIM-free `…SJP` models next to carrier SKUs (`DCM` docomo, `KDI` au, `SBM`
+  SoftBank, `RKT` Rakuten) that it does not price. j01 grades the exact SIM-free SKU and fails the same-colour other-storage SKU;
+  j03 compares SIM-free with docomo; j05 grades trade-in tiers (`upto` is the maximum, then good / fair).
+- **cn** (7 tasks, `lang: "zh"`): authored personas (`personas/authored-cn.json`, `dataset: "authored"`). Facts cover
+  `…CHC` SKUs, stock and unpriced configurations (S26 Ultra 1TB 浅云蓝, W26 with no listed price), free shipping and the
+  trade-in page that has no per-device quote.
+- Both suites have a "not sold" task (Galaxy Z Flip9 returns `unknown_family`). Coupons and offers are not graded.
+
+`src/checks.ts` reads 万 amounts (19万2,680円, 1.06万元), ignores digits in フォールド/フリップ/折叠 model names and finds
+samsung.com.cn URLs. Fixtures: `test/fixtures/{reference,wrong}-answers-{jp,cn}.json`; tests: `test/suites-jp-cn.test.ts` and
+`test/adapter-routing.test.ts` (faux model, no network). Ground truth: `node --experimental-strip-types scripts/snapshot-jp-cn.ts`
+(GET only), then `npm run validate -- --suite jp,cn`.
 
 ## Adapters (the agent under test)
 
@@ -312,7 +340,7 @@ data: price gaps (k10, k25), picking the cheapest of four (k14), and inferring "
 
 ## Repository notes
 
-- `ground-truth/raw/` and `ground-truth/raw-kr/` are git-ignored because they are verbatim Samsung page content. `npm run validate`
+- `ground-truth/raw/`, `raw-kr/`, `raw-jp/` and `raw-cn/` are git-ignored because they are verbatim Samsung page content. `npm run validate`
   skips the `evidence_file` existence check when they are absent. Regenerate them with `npm run refresh -- --write` (us) and
   `npm run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
 - `runs/` is git-ignored; `results/` keeps the summary reports from the runs made while building the benchmark.

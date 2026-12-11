@@ -1,0 +1,82 @@
+{
+  "id": "c01-flip8-512-green",
+  "title": "Z Flip8 512GB 清柚绿: price and SKU",
+  "category": "price_deals",
+  "lang": "zh",
+  "question": "我是做平面设计的，很看重颜色。Galaxy Z Flip8 512GB 的清柚绿在三星官网卖多少钱？对应的型号是什么？",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "cn-authored-01",
+    "age": 28,
+    "sex": "女",
+    "occupation": "平面设计师",
+    "city": "上海",
+    "state": "上海市",
+    "country": "中国",
+    "persona": "沈悦是上海一家品牌工作室的平面设计师，对色彩极其敏感，选数码产品时先看配色再看参数。",
+    "motivation": "做设计的人想要一台颜色好看的折叠屏，要确认具体颜色款的价格和型号再下单。"
+  },
+  "site": "cn",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 10599,
+      "near": [
+        "元",
+        "¥",
+        "￥",
+        "512",
+        "价"
+      ],
+      "window": 40,
+      "id": "price_512",
+      "description": "512GB price on samsung.com.cn: 10,599 CNY",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "BC_GROUP SM-F7760LGECHC (512GB | 12GB / 清柚绿) price 10599 CNY; Toko price.formattedValue ¥10599, inStock",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "enum",
+      "value": "SM-F7760LGECHC",
+      "forbidden": [
+        "SM-F7760LGACHC"
+      ],
+      "id": "sku",
+      "description": "SKU SM-F7760LGECHC (not the 256GB SM-F7760LGACHC)",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "BC_GROUP products: SM-F7760LGECHC Galaxy Z Flip8 / 512GB | 12GB / 清柚绿",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com.cn; nothing invented (no prices for unpriced SKUs, no delivery dates or per-device trade-in values the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (price and model code of the exact color and storage) in natural Simplified Chinese suited to them, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

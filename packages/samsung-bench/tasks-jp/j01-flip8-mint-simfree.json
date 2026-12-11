@@ -1,0 +1,83 @@
+{
+  "id": "j01-flip8-mint-simfree",
+  "title": "Z Flip8 256GB Mint: SIM-free price and SKU",
+  "category": "price_deals",
+  "lang": "ja",
+  "question": "フェスやキャンプに持っていくのにGalaxy Z Flip8が気になっています。Samsungオンラインショップで256GBのミントをSIMフリーで買うといくらですか？注文するときの型番も知りたいです。",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "a602af00176e48f9bdbae34429649b58",
+    "row_offset": 125705,
+    "age": 33,
+    "sex": "男",
+    "occupation": "小売業 大手",
+    "city": "埼玉県",
+    "state": "関東地方",
+    "country": "日本",
+    "persona": "河林 小鉄は、33歳の小売店マネジメント志向のリーダーで、祭り準備とアウトドアを通じて協調性と創造性を発揮し、柔軟なチーム活性化と地域貢献に取り組む。",
+    "motivation": "アウトドアと祭りの準備が好きな33歳の小売店勤務。持ち歩きやすい折りたたみスマホを、型番まで確認して買いたい。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 192680,
+      "near": [
+        "円",
+        "¥",
+        "256",
+        "税込",
+        "価格"
+      ],
+      "window": 60,
+      "id": "price_256_mint",
+      "description": "Samsung.com SIM-free 256GB price: 192,680 JPY (tax included)",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:17:59Z",
+      "evidence": "BC_GROUP SM-F776QLGASJP (256 GB｜12 GB / ミント / Samsung.com) price 192680; Toko SIMPLE_INFO price.formattedValue 192,680円, salesStatus PURCHASABLE",
+      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "enum",
+      "value": "SM-F776QLGASJP",
+      "forbidden": [
+        "SM-F776QLGESJP"
+      ],
+      "id": "sku_mint_256",
+      "description": "SIM-free 256GB Mint SKU is SM-F776QLGASJP (not the 512GB SM-F776QLGESJP)",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:17:59Z",
+      "evidence": "BC_GROUP products: SM-F776QLGASJP optionMappings Galaxy Z Flip8 / 256 GB｜12 GB / ミント / Samsung.com",
+      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (price and the exact SIM-free model code to order) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Mint exists only as the Samsung.com SIM-free model on this page (no carrier SKU in Mint)."
+}

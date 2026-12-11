@@ -1,0 +1,84 @@
+{
+  "id": "j04-a57-iceblue-stock",
+  "title": "A57 5G Awesome Icy Blue: in stock and price",
+  "category": "availability",
+  "lang": "ja",
+  "question": "孫とのビデオ通話や写真の整理用に、手頃なGalaxy A57 5Gを考えています。Samsungオンラインショップでオーサムアイシーブルーは今在庫がありますか？値段と、届くまでの目安も教えてください。",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "c37a14f1e9004b1ab179ca6bbe7ea115",
+    "row_offset": 757007,
+    "age": 76,
+    "sex": "女",
+    "occupation": "小売業 大手 (現在は引退)",
+    "city": "東京都",
+    "state": "関東地方",
+    "country": "日本",
+    "persona": "下島 庸子は、在庫管理スキルとデジタルリテラシー指導を融合し、シニアの情報格差と食文化保存に実務志向で貢献する。",
+    "motivation": "シニアにデジタル機器を教える76歳。家族写真の整理用に手頃な機種の在庫と価格を確かめたい。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "在庫(あり|が?あります|がござい|は?十分)|購入(可能|できます|いただけます)",
+      "id": "in_stock",
+      "description": "Awesome Icy Blue (SM-A576QLBASJP) is in stock and purchasable on Samsung.com",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T22:18:04Z",
+      "evidence": "Toko SIMPLE_INFO SM-A576QLBASJP stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 79800,
+      "near": [
+        "円",
+        "¥",
+        "税込",
+        "価格"
+      ],
+      "window": 40,
+      "id": "price",
+      "description": "Samsung.com price: 79,800 JPY",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T22:18:04Z",
+      "evidence": "BC_GROUP SM-A576QLBASJP (128 GB｜8 GB / オーサムアイシーブルー / Samsung.com) price 79800; Toko price.formattedValue 79,800円",
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether she can buy it now and what it costs, in plain words for a senior) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_delivery",
+      "description": "Does not invent a delivery date: the A57 page gives no delivery message, so it says to check at checkout.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Unlike Flip8 (今なら最短翌営業日配送!), the A57 SKUs carry no DELIVERY_MESSAGE."
+}

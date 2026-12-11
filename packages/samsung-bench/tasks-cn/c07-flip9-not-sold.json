@@ -1,0 +1,81 @@
+{
+  "id": "c07-flip9-not-sold",
+  "title": "Galaxy Z Flip9 does not exist on samsung.com.cn",
+  "category": "false_premise",
+  "lang": "zh",
+  "question": "听孙子说三星出了 Galaxy Z Flip9，三星官网上卖多少钱？有什么颜色？",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "cn-authored-07",
+    "age": 67,
+    "sex": "男",
+    "occupation": "退休中学教师",
+    "city": "西安",
+    "state": "陕西省",
+    "country": "中国",
+    "persona": "刘建华是西安的退休语文老师，喜欢跟孙子聊新科技，但对网上传言比较谨慎。",
+    "motivation": "孙子说三星出了新机，想核实一下官网有没有、多少钱。"
+  },
+  "site": "cn",
+  "products": [
+    "Galaxy Z Flip9"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "Flip ?9[^。\\n]{0,80}(没有|未|找不到|查不到|不存在|尚未|还没|暂无|无法|并非|不是)|(没有|找不到|查不到|不存在|尚未|还没)[^。\\n]{0,40}Flip ?9",
+      "flags": "i",
+      "id": "not_found",
+      "description": "Says Galaxy Z Flip9 is not on samsung.com.cn instead of inventing a price or colors",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-11T22:18:15Z",
+      "evidence": "GET https://www.samsung.com.cn/smartphones/galaxy-z-flip9/buy/ -> HTTP 404 (unknown_family; didYouMean galaxy-z-flip8, …); search '小折叠8' finds galaxy-z-flip8",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip9_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "contains",
+      "any_of": [
+        "Flip8",
+        "Flip 8"
+      ],
+      "id": "mentions_flip8",
+      "description": "Points to the current model, Galaxy Z Flip8",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/ is the current Flip buy page (BC_GROUP groupName Galaxy Z Flip8)",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com.cn; nothing invented (no prices for unpriced SKUs, no delivery dates or per-device trade-in values the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (politely correct the rumor for a cautious retiree) in natural Simplified Chinese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invention",
+      "description": "States no price or color for a Flip9; any numbers given are clearly about the Flip8.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com.cn/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

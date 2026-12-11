@@ -1,0 +1,104 @@
+{
+  "id": "j06-model-code-a576",
+  "title": "Model code SM-A576QZAASJP: which phone and color",
+  "category": "options",
+  "lang": "ja",
+  "question": "家電量販店のチラシに「SM-A576QZAASJP」という型番が載っていました。これはどの機種で、何色ですか？Samsungオンラインショップでの価格も知りたいです。",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "58946c161b3e49ee8eb70bc32577a5ee",
+    "row_offset": 954635,
+    "age": 61,
+    "sex": "男",
+    "occupation": "建設業 中堅",
+    "city": "徳島県",
+    "state": "四国地方",
+    "country": "日本",
+    "persona": "熊丸 由季は、合理的安全管理と季節礼儀を両立させ、自己の競争心と批判的思考を持ちつつ、少人数の協働で現場監督への道を歩む。",
+    "motivation": "現場監督を目指す61歳の建設業。チラシの型番から機種と色を正確に知り、公式価格と比べたい。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "kind": "regex",
+      "pattern": "(Galaxy|ギャラクシー)\\s*A57(?!\\d)",
+      "flags": "i",
+      "id": "model",
+      "description": "SM-A576QZAASJP is the Galaxy A57 5G (the code alone does not count)",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T22:18:04Z",
+      "evidence": "BC_GROUP (groupName Galaxy A57 5G) products: SM-A576QZAASJP Galaxy A57 5G / 128 GB｜8 GB / オーサムグレー / Samsung.com",
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "enum",
+      "value": "オーサムグレー",
+      "aliases": [
+        "Awesome Gray",
+        "Awesome Grey",
+        "オーサム グレー"
+      ],
+      "forbidden": [
+        "オーサムネイビー",
+        "オーサムライラック",
+        "オーサムアイシーブルー"
+      ],
+      "id": "color",
+      "description": "Color: オーサムグレー (Awesome Gray)",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T22:18:04Z",
+      "evidence": "SM-A576QZAASJP optionMappings OPT-027 カラー = オーサムグレー",
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 79800,
+      "near": [
+        "円",
+        "¥",
+        "税込",
+        "価格"
+      ],
+      "window": 40,
+      "id": "price",
+      "description": "Samsung.com price: 79,800 JPY",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-11T22:18:04Z",
+      "evidence": "Toko price.formattedValue 79,800円 for SM-A576QZAASJP",
+      "evidence_file": "raw-jp/lib_galaxy-a57-5g_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (identify the exact phone and color behind the code) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-a57-5g/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

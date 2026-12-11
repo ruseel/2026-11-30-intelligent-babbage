@@ -75,6 +75,16 @@ Prices, list prices, savings, stock, the "Get it by Nov. 27" delivery estimate, 
 themes, the $800 trade-in maximum, the $350 promo and its 11/16/26–11/26/26 window. The Black Friday badge window on the buy pages
 is 2026-11-16 to 2026-11-29. The grader skips volatile facts older than `GT_MAX_AGE_DAYS` (default 3): refresh first.
 
+## Japan and China suites (tasks-jp/, tasks-cn/) — raw-jp/, raw-cn/
+
+Fetched 2026-12-11 22:17–22:18 UTC (2026-12-12 07:17–07:18 KST) with GET requests only, through `JpSamsungService` /
+`CnSamsungService` (`scripts/snapshot-jp-cn.ts`). JP: `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26-ultra, galaxy-a57-5g
+and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, `lib_trade-in_SM-F776QLGASJP_all.json`. CN: the same for galaxy-z-flip8,
+galaxy-s26-ultra, samsung-w26 and galaxy-z-flip9 (404), plus `lib_search.json`. jp: 19 facts, cn: 18 facts, all verified.
+Source URLs: www.samsung.com/jp/ buy pages and p1.ecom.samsung.com/v1/exchange/api/jpn/ (trade-in); www.samsung.com.cn/ buy pages.
+
+Not graded: CN coupons and offers (out of scope), carrier prices that Samsung JP does not list (j03 only checks that the answer says so).
+
 ## Korean suite (tasks-kr/) — raw-kr/
 
 Fetched 2026-11-25 10:17–10:22 UTC (19:17–19:22 KST) through pi-durable-samsung's `SamsungService` (the same code the agent's tools

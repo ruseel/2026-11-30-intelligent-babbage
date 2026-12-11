@@ -1,0 +1,132 @@
+{
+  "id": "j02-s26u-1tb-colors",
+  "title": "S26 Ultra 1TB: colors, price and RAM on Samsung.com",
+  "category": "options",
+  "lang": "ja",
+  "question": "郷土料理の写真を撮りためているので、Galaxy S26 Ultraの1TBモデルを考えています。Samsungオンラインショップで1TBは何色から選べて、価格はいくらですか？メモリ（RAM）は何GBですか？",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "d2ad5690790849ee995f9b6d999ad51b",
+    "row_offset": 367804,
+    "age": 57,
+    "sex": "男",
+    "occupation": "食料品製造業 大手",
+    "city": "鹿児島県",
+    "state": "九州地方",
+    "country": "日本",
+    "persona": "富名腰 一織は、作業効率・資金安定・健康安全・自然体験・食の芸術・季節旅と、幅広い実務と趣味を統合したバランス志向の57歳です。彼らは、オープンさと計画性の交差点で、現実的かつ創造的に人生を描きます。",
+    "motivation": "郷土料理と季節の風景を撮る57歳。写真を大量に保存するため大容量モデルの色と価格を知りたい。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 334200,
+      "near": [
+        "円",
+        "¥",
+        "1TB",
+        "税込",
+        "価格"
+      ],
+      "window": 60,
+      "id": "price_1tb",
+      "description": "Samsung.com SIM-free 1TB price: 334,200 JPY",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "BC_GROUP SM-S948Q??FSJP (1 TB｜16 GB / Samsung.com) price 334200; Toko price.formattedValue 334,200円",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "set",
+      "values": [
+        "ピンクゴールド",
+        "シルバーシャドウ",
+        "コバルトバイオレット",
+        "ブラック",
+        "スカイブルー",
+        "ホワイト"
+      ],
+      "aliases": {
+        "ピンクゴールド": [
+          "Pink Gold",
+          "ピンク ゴールド"
+        ],
+        "シルバーシャドウ": [
+          "Silver Shadow",
+          "シルバーシャドー",
+          "シルバー シャドウ"
+        ],
+        "コバルトバイオレット": [
+          "Cobalt Violet",
+          "コバルト バイオレット"
+        ],
+        "ブラック": [
+          "Black"
+        ],
+        "スカイブルー": [
+          "Sky Blue",
+          "スカイ ブルー"
+        ],
+        "ホワイト": [
+          "White"
+        ]
+      },
+      "id": "colors_1tb",
+      "description": "All six colors are offered at 1TB on Samsung.com: Pink Gold, Silver Shadow, Cobalt Violet, Black, Sky Blue, White",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "Samsung.com 1TB SKUs: SM-S948QZDFSJP ピンクゴールド, QZSFSJP シルバーシャドウ, QZVFSJP コバルトバイオレット, QZKFSJP ブラック, QLBFSJP スカイブルー, QZWFSJP ホワイト",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 16,
+      "near": [
+        "GB",
+        "RAM",
+        "メモリ"
+      ],
+      "window": 15,
+      "id": "ram_1tb",
+      "description": "The 1TB model has 16GB RAM (option '1 TB｜16 GB')",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-11T22:18:03Z",
+      "evidence": "buyingOptions OPT-007 ストレージ: '256 GB｜12 GB', '512 GB｜12 GB', '1 TB｜16 GB'",
+      "evidence_file": "raw-jp/lib_galaxy-s26-ultra_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (which colors exist at 1TB, the price and memory for a photo-heavy user) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

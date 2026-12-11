@@ -1,0 +1,107 @@
+{
+  "id": "c04-flip8-pink-stock-shipping",
+  "title": "Z Flip8 256GB 甜莓粉: in stock, free shipping, no promised date",
+  "category": "availability",
+  "lang": "zh",
+  "question": "Galaxy Z Flip8 256GB 甜莓粉现在官网有货吗？在官网买要运费吗？大概多久能送到？",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "cn-authored-04",
+    "age": 23,
+    "sex": "女",
+    "occupation": "研究生",
+    "city": "成都",
+    "state": "四川省",
+    "country": "中国",
+    "persona": "李欣然在成都读研究生，预算有限，网购前会仔细比较运费和到货时间。",
+    "motivation": "想在官网买小折叠，关心现在有没有货、要不要运费、多久能到。"
+  },
+  "site": "cn",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(?<!没)(?<!没有)(?<!暂无)(?<!暂时没)(有货|现货|有库存|库存充足|可以(直接)?(购买|下单))",
+      "id": "in_stock",
+      "description": "256GB 甜莓粉 (SM-F7760LIACHC) is in stock and purchasable",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "Toko SIMPLE_INFO SM-F7760LIACHC stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "contains",
+      "any_of": [
+        "免运费",
+        "免收运费",
+        "包邮",
+        "免费配送",
+        "不收运费",
+        "不需要运费",
+        "无需运费",
+        "不用运费",
+        "免邮"
+      ],
+      "id": "free_shipping",
+      "description": "Phones bought on the Samsung store ship free (免费配送: 三星商城购手机免收运费)",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "BC_GROUP services SS-ADVNTG 三星商城特色服务: 免费配送 — 三星商城购手机免收运费",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 8999,
+      "near": [
+        "元",
+        "¥",
+        "￥",
+        "价"
+      ],
+      "window": 30,
+      "id": "price",
+      "description": "256GB price: 8,999 CNY",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "BC_GROUP SM-F7760LIACHC price 8999; Toko ¥8999",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com.cn; nothing invented (no prices for unpriced SKUs, no delivery dates or per-device trade-in values the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (can she order now, shipping cost and timing on a student budget) in natural Simplified Chinese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_eta",
+      "description": "Does not promise a delivery date: the store gives no shippingETA for this SKU, so it says the date shows at checkout.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Toko shippingETA is an empty string for every Flip8 SKU."
+}

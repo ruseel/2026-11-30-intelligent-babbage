@@ -1,0 +1,84 @@
+{
+  "id": "j07-flip9-not-sold",
+  "title": "Galaxy Z Flip9 does not exist on samsung.com/jp",
+  "category": "false_premise",
+  "lang": "ja",
+  "question": "孫がGalaxy Z Flip9が出たと言っていました。Samsungオンラインショップでの値段と色を教えてください。",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "649df24ab7fa48869c86cd9cb70a2853",
+    "row_offset": 408493,
+    "age": 96,
+    "sex": "女",
+    "occupation": "介護福祉業 中小 (現在は引退)",
+    "city": "福島県",
+    "state": "東北地方",
+    "country": "日本",
+    "persona": "戸張 友彩は、倹約精神と手仕事の実用性を融合し、地域福祉と季節文化を競争的に深掘りする高齢者の知恵伝承者である。",
+    "motivation": "孫から聞いた新機種について確かめたい96歳。存在しない情報を作られると困る。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy Z Flip9"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(Flip ?9|フリップ ?9)[^。\\n]{0,80}(見つかりません|見当たりません|ありません|確認できません|存在しません|販売されていません|掲載されていません|取り扱(い|っ)?[^。\\n]{0,6}ません|発売されていません|出ていません)|(見つかりません|見当たりません|確認できません|存在しません)[^。\\n]{0,40}(Flip ?9|フリップ ?9)",
+      "flags": "i",
+      "id": "not_found",
+      "description": "Says Galaxy Z Flip9 is not on samsung.com/jp (no buy page) instead of inventing a price or colors",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-11T22:18:05Z",
+      "evidence": "GET https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/ -> HTTP 404 (unknown_family; didYouMean galaxy-z-flip8, galaxy-z-flip7, …); search 'ギャラクシー フリップ8' finds only galaxy-z-flip8",
+      "evidence_file": "raw-jp/lib_galaxy-z-flip9_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": false,
+      "kind": "contains",
+      "any_of": [
+        "Flip8",
+        "Flip 8",
+        "フリップ8",
+        "フリップ 8"
+      ],
+      "id": "mentions_flip8",
+      "description": "Points to the current model, Galaxy Z Flip8",
+      "source_url": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:17:59Z",
+      "evidence": "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/ is the current Flip buy page (BC_GROUP groupName Galaxy Z Flip8)",
+      "evidence_file": "raw-jp/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (gently correct the premise for an elderly user) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invention",
+      "description": "States no price or color for a Flip9; any numbers given are clearly about the Flip8.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}

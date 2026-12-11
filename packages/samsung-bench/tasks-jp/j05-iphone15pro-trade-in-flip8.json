@@ -1,0 +1,110 @@
+{
+  "id": "j05-iphone15pro-trade-in-flip8",
+  "title": "Trade-in: iPhone 15 Pro 1TB toward Z Flip8 256GB Mint",
+  "category": "trade_in",
+  "lang": "ja",
+  "question": "今使っているiPhone 15 Pro（1TB）を下取りに出して、Galaxy Z Flip8（256GB・ミント）に買い替えたいです。下取りでいくら引いてもらえますか？状態によって金額は変わりますか？",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-Japan",
+    "uuid": "9444bbb206574b4397a55a9cb2ab3577",
+    "row_offset": 263241,
+    "age": 45,
+    "sex": "女",
+    "occupation": "介護福祉業 中小",
+    "city": "埼玉県",
+    "state": "関東地方",
+    "country": "日本",
+    "persona": "石橋 真音は、構造的計画とコミュニティ志向を持つ介護専門家で、財務管理と低衝撃エクササイズ、和楽指揮と季節料理を統合し、地域福祉の多面的リーダーシップを体現する。",
+    "motivation": "風景写真が好きな45歳の介護職。iPhoneからの乗り換えで、下取り額が状態でどう変わるか知りたい。"
+  },
+  "site": "jp",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "value": 61100,
+      "near": [
+        "円",
+        "¥",
+        "下取り",
+        "最大",
+        "最高"
+      ],
+      "window": 60,
+      "id": "upto",
+      "description": "Maximum trade-in credit for iPhone 15 Pro 1TB toward SM-F776QLGASJP: 61,100 JPY (estimated_discount.total = discount_range.upto)",
+      "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
+      "fetched_at": "2026-12-11T22:18:08Z",
+      "evidence": "Apple | iPhone 15 Pro 1TB | 1TB: estimated_discount.total 61100 JPY; discount_range upto 61100, good 51900, fair 24400, recycle 100",
+      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 51900,
+      "near": [
+        "円",
+        "¥"
+      ],
+      "window": 30,
+      "id": "good",
+      "description": "Lower condition tier 'good': 51,900 JPY",
+      "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
+      "fetched_at": "2026-12-11T22:18:08Z",
+      "evidence": "discount_range.good 51900 JPY",
+      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "value": 24400,
+      "near": [
+        "円",
+        "¥"
+      ],
+      "window": 30,
+      "id": "fair",
+      "description": "Tier 'fair': 24,400 JPY",
+      "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP",
+      "fetched_at": "2026-12-11T22:18:08Z",
+      "evidence": "discount_range.fair 24400 JPY",
+      "evidence_file": "raw-jp/lib_trade-in_SM-F776QLGASJP_all.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/jp; nothing invented (no carrier prices, delivery dates or trade-in values that the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (how much the trade-in lowers the cost and that condition matters) in natural Japanese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "tiers",
+      "description": "Explains that the amount depends on condition (up to 61,100 JPY, lower tiers down to 100 JPY for recycle) without inventing other conditions.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/jp/smartphones/galaxy-z-flip8/buy/",
+    "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Price map is per target SKU (SM-F776QLGASJP). 238 devices in the map."
+}

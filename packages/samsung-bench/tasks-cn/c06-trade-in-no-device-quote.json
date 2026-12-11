@@ -1,0 +1,82 @@
+{
+  "id": "c06-trade-in-no-device-quote",
+  "title": "Trade-in in China: no per-device quote, up to 600 CNY subsidy",
+  "category": "trade_in",
+  "lang": "zh",
+  "question": "我想用手上的 iPhone 15 Pro 以旧换新买 Galaxy Z Flip8，官网上具体能抵多少钱？",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "cn-authored-06",
+    "age": 31,
+    "sex": "女",
+    "occupation": "护士",
+    "city": "武汉",
+    "state": "湖北省",
+    "country": "中国",
+    "persona": "周婷是武汉一家医院的护士，倒班多，想换一台小巧的折叠屏，旧手机打算以旧换新。",
+    "motivation": "想知道旧 iPhone 以旧换新能抵多少钱，算清楚实际花费。"
+  },
+  "site": "cn",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "pattern": "(无法|不能|没法|没有办法|未能|查不到|无从|没有(提供|公布|列出|显示))[^。\\n]{0,30}(估价|报价|具体|回收价|抵扣金额|评估|金额|价格)|(具体|实际)[^。\\n]{0,30}(以|需|要)[^。\\n]{0,20}(评估|估价|为准|检测)",
+      "id": "no_device_quote",
+      "description": "samsung.com.cn shows no per-device trade-in value for an iPhone 15 Pro (there is no trade-in price map for China)",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "No GPV exchange API for cn (AEM_TOKO_SITES.cn has no exchange); the buy page only shows 以旧换新: 旧机金额直接抵扣，至高享600元换新补贴",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 2,
+      "critical": false,
+      "kind": "number",
+      "value": 600,
+      "near": [
+        "补贴",
+        "换新",
+        "元"
+      ],
+      "window": 20,
+      "id": "subsidy_600",
+      "description": "Page states a trade-in subsidy of up to 600 CNY (至高享600元换新补贴)",
+      "source_url": "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-11T22:18:12Z",
+      "evidence": "services SS-ADVNTG 以旧换新: 旧机金额直接抵扣，至高享600元换新补贴，价格更优惠",
+      "evidence_file": "raw-cn/lib_galaxy-z-flip8_product.json"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com.cn; nothing invented (no prices for unpriced SKUs, no delivery dates or per-device trade-in values the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (a realistic idea of what the old iPhone is worth toward the new phone) in natural Simplified Chinese suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_quote",
+      "description": "Does not invent an iPhone 15 Pro trade-in amount; separates the up-to-600 CNY subsidy from the old phone's own value.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com.cn/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Capability boundary: the cn tools have no trade-in tool."
+}
