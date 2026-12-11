@@ -13,7 +13,7 @@ export const SAMSUNG_JP_NAMESPACE = {
     "products[] keeps every SKU of the page. Carrier SKUs (docomo DCM, au KDI, SoftBank SBM, Rakuten RKT) have no price: they are sold on the carrier's site; say so, do not drop them.",
     "Option axes are in buyingOptions by typeCode: OPT-015 model, OPT-007 storage, OPT-031 color, OPT-002 sales site. products[].optionMappings[].displayName names a SKU's options.",
     "live.price.value is the current Samsung.com price in JPY, tax included (taxInfos gives the rate); quote fetchedAt / liveFetchedAt.",
-    "samsung_jp_get_trade_in lists old devices Samsung takes toward that SKU: estimated_discount.total is the credit in good condition, discount_range gives good / fair / recycle.",
+    "samsung_jp_get_trade_in lists old devices Samsung takes toward that SKU: estimated_discount.total is the maximum credit (= discount_range.upto); good and fair are lower amounts by condition, recycle is the floor.",
   ].join("\n"),
 } as const;
 

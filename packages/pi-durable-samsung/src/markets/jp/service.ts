@@ -58,7 +58,7 @@ export class JpSamsungService extends AemTokoService {
 
   /**
    * Trade-in credit toward `sku` for the old devices Samsung Japan accepts, from the GPV sku-devices price map.
-   * `estimated_discount.total` is the credit for a device in good condition; `discount_range` gives it per condition.
+   * `estimated_discount.total` is the maximum credit (`discount_range.upto`); `discount_range` gives the lower tiers good / fair, and recycle.
    */
   async getTradeInDevices(sku: string, opts: { query?: string; limit?: number; signal?: AbortSignal } = {}): Promise<JpTradeInDevices> {
     const code = sku.trim().toUpperCase();

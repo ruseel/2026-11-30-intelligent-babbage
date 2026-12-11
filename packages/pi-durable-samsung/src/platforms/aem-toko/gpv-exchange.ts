@@ -9,7 +9,7 @@ import type { AemTokoSite } from "./site.ts";
 
 export type GpvAmount = { amount: number; currency: string };
 
-/** One device in the trade-in price map. `discount_range` is the credit by condition; `upto` equals `estimated_discount.total` in the samples. */
+/** One device in the trade-in price map. `discount_range` is the credit by condition: `upto` (the maximum, equal to `estimated_discount.total`), then good, fair and recycle. */
 export type GpvSkuDevice = {
   id: string;
   category: string;
