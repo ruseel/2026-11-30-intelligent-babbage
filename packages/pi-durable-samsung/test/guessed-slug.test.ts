@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SAMSUNG_CODEMODE_TIPS } from "../src/extension.ts";
-import { SamsungLookupError } from "../src/errors.ts";
+import { SamsungLookupError } from "../src/core/errors.ts";
 import { SamsungService } from "../src/service.ts";
 import { fakeFetch, requested } from "./fake-samsung.ts";
 

@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { test } from "node:test";
-import { createHttpCache } from "../src/api/http-cache.ts";
-import { setHttpCacheOutcome } from "../src/api/http-cache-outcome.ts";
+import { createHttpCache } from "../src/core/http-cache.ts";
+import { setHttpCacheOutcome } from "../src/core/http-cache-outcome.ts";
 import { SamsungService } from "../src/service.ts";
 import { fakeFetch } from "./fake-samsung.ts";
 

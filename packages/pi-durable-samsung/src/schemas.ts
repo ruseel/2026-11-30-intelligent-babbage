@@ -183,8 +183,8 @@ export const reviewSummarySchema = obj({
   hiddenReason: opt(str()),
 });
 
-/** A failed call's value (src/errors.ts ToolError): `{ error }` instead of a rejected promise. */
-// `code` is a plain string in the schema (ToolErrorCode in src/errors.ts): it is repeated in every tool's declaration, every turn.
+/** A failed call's value (src/core/errors.ts ToolError): `{ error }` instead of a rejected promise. */
+// `code` is a plain string in the schema (ToolErrorCode in src/core/errors.ts): it is repeated in every tool's declaration, every turn.
 export const toolErrorSchema = obj({ code: str(), message: str(), didYouMean: opt(arr(str())) });
 
 export const comparisonSchema = obj({

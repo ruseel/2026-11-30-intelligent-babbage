@@ -11,7 +11,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 
-/** The samsung.com client's events (pi-durable-samsung src/api/observe.ts), restated so this module needs no import of the library. */
+/** The samsung.com client's events (pi-durable-samsung src/core/observe.ts), restated so this module needs no import of the library. */
 export type SamsungEvent =
   | { type: "request"; url: string; attempt: number; status: number | "error"; waitMs: number; ms: number }
   | { type: "backoff"; url: string; ms: number }

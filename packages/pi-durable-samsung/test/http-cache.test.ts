@@ -7,9 +7,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { SamsungUsApi } from "../src/api/client.ts";
-import { createHttpCache, type HttpCache } from "../src/api/http-cache.ts";
-import { getHttpCacheOutcome } from "../src/api/http-cache-outcome.ts";
-import type { SamsungEvent } from "../src/api/observe.ts";
+import { createHttpCache, type HttpCache } from "../src/core/http-cache.ts";
+import { getHttpCacheOutcome } from "../src/core/http-cache-outcome.ts";
+import type { SamsungEvent } from "../src/core/observe.ts";
 
 type Hit = { path: string; inm?: string };
 type Server = { port: number; hits: Hit[]; url: (p: string) => string; close: () => Promise<void> };

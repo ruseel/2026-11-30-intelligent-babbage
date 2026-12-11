@@ -23,8 +23,9 @@ export async function importSamsungLib(): Promise<SamsungLib> {
 /** Node-only undici HTTP cache from the library. An older override checkout may not have it: callers fall back to plain fetch. */
 export async function importSamsungHttpCache(): Promise<SamsungHttpCache | undefined> {
   if (!process.env.PI_SAMSUNG_DIR) return { createHttpCache };
-  const p = join(process.env.PI_SAMSUNG_DIR, "src", "api", "http-cache.ts");
-  if (!existsSync(p)) return undefined;
+  // src/core/ since the core split; older checkouts keep it in src/api/.
+  const p = ["core", "api"].map((d) => join(process.env.PI_SAMSUNG_DIR!, "src", d, "http-cache.ts")).find((f) => existsSync(f));
+  if (!p) return undefined;
   return import(pathToFileURL(p).href) as Promise<SamsungHttpCache>;
 }
 

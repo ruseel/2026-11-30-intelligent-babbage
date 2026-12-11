@@ -12,5 +12,5 @@
     "target": "ES2022",
     "types": ["node"]
   },
-  "include": ["src/api/http-cache.ts", "src/api/http-cache-outcome.ts"]
+  "include": ["src/core/http-cache.ts", "src/core/http-cache-outcome.ts"]
 }

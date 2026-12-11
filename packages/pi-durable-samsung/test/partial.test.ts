@@ -1,7 +1,7 @@
 // One bad product in a compare costs only its own column.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SamsungLookupError } from "../src/errors.ts";
+import { SamsungLookupError } from "../src/core/errors.ts";
 import { SamsungService } from "../src/service.ts";
 import { fakeFetch } from "./fake-samsung.ts";
 

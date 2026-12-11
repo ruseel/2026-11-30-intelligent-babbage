@@ -5,7 +5,7 @@
  */
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, bool, int, obj, oneOf, opt, str, union, type Schema } from "@earendil-works/pi-schema";
-import { toToolError } from "./errors.ts";
+import { toToolError } from "./core/errors.ts";
 import { SamsungService, type ProductRef, type SamsungServiceOptions } from "./service.ts";
 import {
   comparisonSchema,

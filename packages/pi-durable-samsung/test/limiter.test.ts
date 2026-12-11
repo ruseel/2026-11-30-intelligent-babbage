@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { RequestLimiter } from "../src/api/limiter.ts";
+import { RequestLimiter } from "../src/core/limiter.ts";
 
 /** A fake clock: sleeping advances time, so the limiter runs without waiting. */
 function clock() {

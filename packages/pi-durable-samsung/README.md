@@ -35,8 +35,10 @@ Note `earendil-works/pi-durable` itself is not a public repo (404); the package 
 ```
 src/api/endpoints.ts   exact URL builders for the observed endpoints only
 src/api/types.ts       response models from real samples (optional/uncertain fields marked)
-src/api/client.ts      SamsungUsApi: typed fetch client (host allow-list, timeout, abort, optional cache, bot-wall detection)
-src/api/http-cache.ts  Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
+src/core/              market-neutral infrastructure: http.ts SamsungHttpClient (URL allow-list, timeout, retry, limiter, optional cache),
+                       ttl-cache, errors, limiter, observe
+src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
+src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
 src/service.ts         SamsungService: merges SSR + ecom-data, normalizes specs/offers/reviews, compare()
 src/schemas.ts, views.ts  pi-schema for tool output; view types are Static of those schemas

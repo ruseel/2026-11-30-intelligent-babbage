@@ -2,7 +2,7 @@
 import type { SamsungUsApi } from "./api/client.ts";
 import { endpoints, ORIGIN, NESTED_DEPARTMENTS } from "./api/endpoints.ts";
 import type { FamilyHit } from "./views.ts";
-import { TtlCache } from "./cache.ts";
+import { TtlCache } from "./core/ttl-cache.ts";
 
 const STOP = new Set(["samsung", "galaxy", "the", "a", "of", "for", "and", "with", "phone", "new"]);
 const SKIP = /\/business\/|\/support\/|top_sitemap|sustainability/;

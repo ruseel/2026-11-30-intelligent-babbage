@@ -9,7 +9,7 @@
     ".": "./src/index.ts",
     "./api": "./src/api/client.ts",
     "./service": "./src/service.ts",
-    "./http-cache": "./src/api/http-cache.ts"
+    "./http-cache": "./src/core/http-cache.ts"
   },
   "files": [
     "src",

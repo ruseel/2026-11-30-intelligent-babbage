@@ -14,8 +14,8 @@ import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, pa
 import { addonPrices, buildOfferGuide, carrierCredits, maxInstantTradeIn, skuNames, tradeInMax } from "./offers.ts";
 import { tradeInQuote } from "./trade-in-quote.ts";
 import { stripHtml } from "./text.ts";
-import { TtlCache, type Fetched } from "./cache.ts";
-import { SamsungLookupError, toToolError } from "./errors.ts";
+import { TtlCache, type Fetched } from "./core/ttl-cache.ts";
+import { SamsungLookupError, toToolError } from "./core/errors.ts";
 import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, PolicyPage, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, TradeInQuote, Variant } from "./views.ts";
 
 const GALAXY_CARD_BENEFITS_ANSWER = "ANS10013111";

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SamsungApiError, SamsungUsApi } from "../src/api/client.ts";
-import { RequestLimiter } from "../src/api/limiter.ts";
+import { RequestLimiter } from "../src/core/limiter.ts";
 
 const URL1 = "https://www.samsung.com/us/smartphones/galaxy-s26/buy/";
 /** Scripted responses, one per attempt; a function entry throws like a network failure. */

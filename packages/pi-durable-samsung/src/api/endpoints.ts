@@ -56,19 +56,6 @@ export const endpoints = {
   sitemap: () => `${ORIGIN}/us/sitemap.xml`,
 } as const;
 
-/**
- * Responses that carry price, stock, offers, bundle prices or reviews. They change during the day, so a long-lived
- * cache must not keep them (see http-cache.ts). `pathAndQuery` is a URL or its path + query.
- */
-export function isLiveData(pathAndQuery: string): boolean {
-  const u = new URL(pathAndQuery, ORIGIN);
-  if (u.pathname.includes("/getEddForProductsAndDeliveryModes")) return true;
-  if (!u.pathname.includes("/gapi/v1/bridge/cacheable/")) return false;
-  if (u.pathname.endsWith("/ecom-data") || u.pathname.includes("/cacheable/bv/")) return true;
-  return u.pathname.endsWith("/bridge-data") && LIVE_BRIDGE.has(u.searchParams.get("data_type") ?? "");
-}
-const LIVE_BRIDGE = new Set(["Offer,ExchangeDevices", "PricingPromotion", "Promotions", "AddOnData"]);
-
 export type BridgeDataType = "Specs" | "FeatureBenefits" | "Offer,ExchangeDevices" | "Promotions" | "AddOnData" | "BuySpaIds";
 
 function seg(s: string): string {

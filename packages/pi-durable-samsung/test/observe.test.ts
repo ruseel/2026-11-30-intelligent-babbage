@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SamsungUsApi } from "../src/api/client.ts";
-import type { SamsungEvent } from "../src/api/observe.ts";
+import type { SamsungEvent } from "../src/core/observe.ts";
 import { SamsungService } from "../src/service.ts";
 import { fakeFetch } from "./fake-samsung.ts";
 

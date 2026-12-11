@@ -1,9 +1,9 @@
 /**
- * Node-only RFC 9111 HTTP cache for SamsungUsApi, built on undici's cache interceptor.
+ * Node-only RFC 9111 HTTP cache for the samsung.com clients, built on undici's cache interceptor.
  * Origin cache-control is ignored: every successful GET is stored with a configurable
  * TTL (default 24 h) so a landing page without max-age and a buy page with max-age=442
  * are both served from cache with no network until that TTL elapses, then revalidated.
- * Live data (ecom-data price/stock, offers, pricing promotions, add-on prices, reviews:
+ * Live data (ecom-data and Toko price/stock, offers, pricing promotions, add-on prices, reviews:
  * `isLiveData`) is never stored: the service keeps it for seconds to minutes instead.
  *
  * Do not import this module from Workers. Use `createHttpCache` / `createHttpCacheFetch`
@@ -12,7 +12,21 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { Agent, fetch as undiciFetch, interceptors, cacheStores, type Dispatcher } from "undici";
 import { setHttpCacheOutcome, type HttpCacheOutcome } from "./http-cache-outcome.ts";
-import { isLiveData } from "./endpoints.ts";
+
+/**
+ * Responses that carry price, stock, offers, bundle prices or reviews. They change during the day, so this cache must
+ * not keep them. `pathAndQuery` is a URL or its path + query; only the path and query decide, so it covers every host.
+ */
+export function isLiveData(pathAndQuery: string): boolean {
+  const u = new URL(pathAndQuery, "https://www.samsung.com");
+  if (u.pathname.includes("/getEddForProductsAndDeliveryModes") || TOKO_LIVE.test(u.pathname)) return true;
+  if (!u.pathname.includes("/gapi/v1/bridge/cacheable/")) return false;
+  if (u.pathname.endsWith("/ecom-data") || u.pathname.includes("/cacheable/bv/")) return true;
+  return u.pathname.endsWith("/bridge-data") && LIVE_BRIDGE.has(u.searchParams.get("data_type") ?? "");
+}
+const LIVE_BRIDGE = new Set(["Offer,ExchangeDevices", "PricingPromotion", "Promotions", "AddOnData"]);
+/** Toko Commerce price + stock (`products?productCodes=…`) and stock only (`products/stockinfo`), on any site code. */
+const TOKO_LIVE = /^\/tokocommercewebservices\/v2\/[^/]+\/products(?:\/stockinfo)?\/?$/;
 
 /** Freshness lifetime written onto GET responses. Origin max-age / missing cache-control is replaced with this. */
 export const DEFAULT_HTTP_CACHE_TTL_SECONDS = 86_400;

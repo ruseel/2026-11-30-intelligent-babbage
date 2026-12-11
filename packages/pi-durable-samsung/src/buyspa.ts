@@ -13,8 +13,8 @@
 import type { SamsungUsApi } from "./api/client.ts";
 import { ORIGIN } from "./api/endpoints.ts";
 import type { BuySpaIdEntry } from "./api/types.ts";
-import { TtlCache } from "./cache.ts";
-import { SamsungLookupError } from "./errors.ts";
+import { TtlCache } from "./core/ttl-cache.ts";
+import { SamsungLookupError } from "./core/errors.ts";
 import type { GroupInfo, SkuInfo } from "./views.ts";
 
 export type BuySpaCatalogOptions = {

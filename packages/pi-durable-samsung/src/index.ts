@@ -1,6 +1,7 @@
 export { SamsungUsApi, SamsungApiError, parseNextData, type ApiStats, type RetryOptions, type SamsungApiOptions } from "./api/client.ts";
-export type { CacheLayer, SamsungEvent, SamsungObserver } from "./api/observe.ts";
-export { RequestLimiter, type LimiterOptions, type LimiterStats } from "./api/limiter.ts";
+export { SamsungHttpClient, type HttpClientOptions } from "./core/http.ts";
+export type { CacheLayer, SamsungEvent, SamsungObserver } from "./core/observe.ts";
+export { RequestLimiter, type LimiterOptions, type LimiterStats } from "./core/limiter.ts";
 export { endpoints, ORIGIN, type BridgeDataType } from "./api/endpoints.ts";
 export type * from "./api/types.ts";
 export { Catalog } from "./catalog.ts";

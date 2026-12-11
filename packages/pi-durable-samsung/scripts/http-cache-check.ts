@@ -8,8 +8,8 @@
  */
 import { SamsungUsApi } from "../src/api/client.ts";
 import { endpoints } from "../src/api/endpoints.ts";
-import { createHttpCache } from "../src/api/http-cache.ts";
-import type { SamsungEvent } from "../src/api/observe.ts";
+import { createHttpCache } from "../src/core/http-cache.ts";
+import type { SamsungEvent } from "../src/core/observe.ts";
 
 const family = process.argv[2] ?? "galaxy-s26";
 const events: SamsungEvent[] = [];
