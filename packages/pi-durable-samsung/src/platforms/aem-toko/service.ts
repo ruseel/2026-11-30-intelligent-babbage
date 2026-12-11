@@ -180,7 +180,8 @@ function withDisplayName(options: BcBuyingOption[], m: BcOptionMapping): BcOptio
   return item ? { ...m, displayName: item.displayName.replace(/<[^>]*>/g, "").trim() } : { ...m };
 }
 
-function pickLive(t: TokoProduct): AemLive {
+/** Toko's live fields that a tool returns, nulls dropped. */
+export function pickLive(t: TokoProduct): AemLive {
   const out: Record<string, unknown> = {};
   for (const k of LIVE_KEYS) if (t[k] !== undefined && t[k] !== null) out[k] = t[k];
   return out as AemLive;

@@ -15,6 +15,7 @@ export {
   type TokoTaxInfo,
 } from "./toko.ts";
 export { getSkuDevices, parseSkuDevices, skuDevicesUrl, type GpvAmount, type GpvSkuDevice } from "./gpv-exchange.ts";
+export { parseSkuPage, type SkuPageOffer, type SkuPageProduct } from "./sku-page.ts";
 export { AEM_TOKO_SITES, aemTokoAllowList, type AemTokoSite } from "./site.ts";
 export { buyPageUrl, crawlFamilies, familyIndex, pageLinks, parseSitemap, queryTokens, searchFamilies, AEM_PRODUCT_CATEGORIES, type AemFamily, type AemFamilyHit, type AemFamilyIndex, type AemSkuPage } from "./families.ts";
 export { AemTokoService, type AemLive, type AemProduct, type AemProductRef, type AemSku, type AemTokoMarket, type AemTokoServiceOptions } from "./service.ts";

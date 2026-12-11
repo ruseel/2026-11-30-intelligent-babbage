@@ -37,7 +37,7 @@ src/api/endpoints.ts   exact URL builders for the observed endpoints only
 src/api/types.ts       response models from real samples (optional/uncertain fields marked)
 src/core/              market-neutral infrastructure: http.ts SamsungHttpClient (URL allow-list, timeout, retry, limiter, optional cache),
                        ttl-cache, errors, limiter, observe
-src/platforms/aem-toko/ AEM + Toko Commerce storefronts (jp, cn) in the APIs' own field names: parseBcGroup (buy page
+src/platforms/aem-toko/ AEM + Toko Commerce storefronts (jp, cn, ca) in the APIs' own field names: parseBcGroup (buy page
                        BC_GROUP), Toko products SIMPLE_INFO / stockinfo, GPV trade-in sku-devices. Export "pi-durable-samsung/aem-toko".
                        Fixtures: scripts/make-aem-toko-fixtures.py. families.ts: sitemap.xml → b2c-sitemap.xml → im-sitemap.xml
                        plus the home page links (the JP/CN im-sitemaps leave out Z Flip8, Z Fold8 and S26); service.ts:
@@ -46,6 +46,10 @@ src/markets/jp/        JpSamsungService (+ getTradeInDevices on GPV sku-devices)
                        samsung_jp_search / samsung_jp_get_product / samsung_jp_get_trade_in. Export "pi-durable-samsung/jp".
 src/markets/cn/        CnSamsungService, createCnSamsungExtension(): samsung_cn_search / samsung_cn_get_product (no trade-in:
                        samsung.com.cn has no price map). Export "pi-durable-samsung/cn".
+src/markets/ca/        CaSamsungService, createCaSamsungExtension(): samsung_ca_search / samsung_ca_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_ca_search_sku_pages / samsung_ca_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A, S FE: schema.org Product offer + Toko live).
+                       CAD before sales tax. No trade-in: CA values only come from servicesv2. Export "pi-durable-samsung/ca".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
@@ -111,7 +115,7 @@ registry.install(createSamsungExtension()); // options: fetch, userAgent, timeou
 
 Full Durable Object composition: `examples/agent.ts`.
 
-Japan and China are separate extensions with their own namespaces (`tools.samsung_jp_*`, `tools.samsung_cn_*`):
+Japan, China and Canada are separate extensions with their own namespaces (`tools.samsung_jp_*`, `tools.samsung_cn_*`, `tools.samsung_ca_*`):
 
 ```ts
 import { createJpSamsungExtension } from "pi-durable-samsung/jp";
@@ -119,6 +123,7 @@ import { createCnSamsungExtension } from "pi-durable-samsung/cn";
 
 registry.install(createJpSamsungExtension()); // default timeout 60 s: JP buy pages are 4–5 MB
 registry.install(createCnSamsungExtension());
+registry.install(createCaSamsungExtension()); // import { createCaSamsungExtension } from "pi-durable-samsung/ca"
 ```
 
 They keep the sites' own vocabulary: `products[]` are BC_GROUP SKUs (modelCode, optionMappings with the option's
@@ -176,8 +181,8 @@ Workers should keep passing their own `fetch` and must not import that module. `
   against `test/fixtures/`. These are trimmed real responses (S26 Ultra 579584, Z Flip8 600309, Fold8 Ultra 600251, A57
   584976, Compare JSON, Fold8 Ultra landing FAQ, trade-in page), produced by `npm run fixtures` (`scripts/make-fixtures.py`) from local captures of those pages (not committed).
   The BazaarVoice fixtures are archived samples.
-- `test/jp.test.ts`, `test/cn.test.ts`: family discovery (small sitemap and home-page fixtures), search in English, katakana,
-  Chinese and model codes, the BC_GROUP + Toko merge, JP trade-in, the allow-list, and the market tools (CN has no trade-in tool),
+- `test/jp.test.ts`, `test/cn.test.ts`, `test/ca.test.ts`: family discovery (small sitemap and home-page fixtures), search in English, katakana,
+  Chinese and model codes, the BC_GROUP + Toko merge, JP trade-in, the allow-list, and the market tools (CN and CA have no trade-in tool), CA per-SKU pages,
   on `test/fixtures/aem-toko/` through `test/fake-aem-toko.ts`.
 - `test/codemode-e2e.test.ts`: a real Harness + `CodemodeSandbox` + faux model run a script that calls `tools.samsung_*`.
 

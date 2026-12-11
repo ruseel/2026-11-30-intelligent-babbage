@@ -1,6 +1,6 @@
 /**
- * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN). Each market names its own tools
- * (samsung_jp_*, samsung_cn_*) and writes its own namespace text; the shapes are the platform's native ones.
+ * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA). Each market names its own tools
+ * (samsung_jp_*, samsung_cn_*, samsung_ca_*) and writes its own namespace text; the shapes are the platform's native ones.
  */
 import { defineTool } from "@earendil-works/pi-durable";
 import { arr, bool, int, nullable, num, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
@@ -36,10 +36,10 @@ export const familyHitSchema = obj({
 });
 
 const optionItemSchema = obj({ itemId: str(), displayName: str(), englishName: opt(str()), modelCode: opt(str()), price: opt(str()), promotionPrice: opt(str()), priceCurrency: opt(str()), stockLevelStatus: opt(str()) }, open);
-const tokoLiveSchema = obj(
+export const tokoLiveSchema = obj(
   {
     stock: opt(obj({ stockLevelStatus: str(), stockLevel: opt(num()), isValueRounded: opt(bool()) }, open)),
-    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com price, tax included" }), priceType: str(), formattedValue: str() }, open)),
+    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com price (JP, CN: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
     salesStatus: opt(str({ description: "PURCHASABLE when it can be bought now" })),
     isComingSoon: opt(bool()),
     taxInfos: opt(arr(obj({ code: str(), value: num(), absolute: opt(bool()) }, open))),

@@ -12,6 +12,7 @@
     "./aem-toko": "./src/platforms/aem-toko/index.ts",
     "./jp": "./src/markets/jp/index.ts",
     "./cn": "./src/markets/cn/index.ts",
+    "./ca": "./src/markets/ca/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
   },
   "files": [

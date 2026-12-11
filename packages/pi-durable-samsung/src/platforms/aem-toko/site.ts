@@ -8,17 +8,25 @@ import { skuDevicesBase } from "./gpv-exchange.ts";
 
 export type AemTokoSite = {
   siteCode: string;
-  /** Root of the AEM pages (sitemaps, home page, /buy/ pages). JP pages live under /jp/; CN pages have no site prefix. */
+  /** Root of the AEM pages (sitemaps, home page, /buy/ pages). JP and CA pages live under /jp/ and /ca/; CN pages have no site prefix. */
   pageRoot: string;
-  /** Toko Commerce origin. JP: bcNewHyvStoreDomain, which the buying tool swaps in for jp; CN: newBcStoreDomain. */
+  /** Toko Commerce origin. JP and CA: bcNewHyvStoreDomain; CN: newBcStoreDomain. */
   tokoOrigin: string;
   /** GPV trade-in exchange API, only on sites in the page's newHybrisGpvTradein list. `country` is countryIsoCode lower-cased. */
   exchange?: { origin: string; country: string };
+  /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA lists its family /buy/ pages only in top_sitemap.xml. */
+  extraSitemaps?: readonly string[];
 };
 
-/** Checked by GET on 2026-12-11: Toko products/stockinfo answer on both hosts; sku-devices answers for jpn/jp (gbr/jp is a 404). */
+/**
+ * Checked by GET on 2026-12-11: Toko products/stockinfo answer on both hosts; sku-devices answers for jpn/jp (gbr/jp is a 404).
+ * CA, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/ca; ca is not in the buying tool's
+ * newHybrisGpvTradein list and sku-devices for can/ca is a 404 (TradeInDeviceNotFound). CA trade-in values only come
+ * from servicesv2, which robots.txt disallows, so CA has no exchange entry.
+ */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
+  ca: { siteCode: "ca", pageRoot: "https://www.samsung.com/ca/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;
 

@@ -1,4 +1,4 @@
-/** Offline routes for the JP and CN services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN and CA services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -18,6 +18,7 @@ export function routedFetch(routes: Record<string, [number, string]>) {
 
 export const JP_ROOT = "https://www.samsung.com/jp/";
 export const CN_ROOT = "https://www.samsung.com.cn/";
+export const CA_ROOT = "https://www.samsung.com/ca/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -36,4 +37,16 @@ export const cnRoutes = (): Record<string, [number, string]> => ({
   [CN_ROOT]: [200, fixture("cn-home.html")],
   [`${CN_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("cn-buy-galaxy-z-flip8.html")],
   "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products?*": [200, fixture("cn-products-simple-info.json")],
+});
+
+export const caRoutes = (): Record<string, [number, string]> => ({
+  [`${CA_ROOT}sitemap.xml`]: [200, fixture("ca-sitemap.xml")],
+  [`${CA_ROOT}b2c-sitemap.xml`]: [200, fixture("ca-b2c-sitemap.xml")],
+  [`${CA_ROOT}top_sitemap.xml`]: [200, fixture("ca-top-sitemap.xml")],
+  [`${CA_ROOT}im-sitemap.xml`]: [200, fixture("ca-im-sitemap.xml")],
+  [CA_ROOT]: [200, fixture("ca-home.html")],
+  [`${CA_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("ca-buy-galaxy-s26-ultra.html")],
+  [`${CA_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbaxac/`]: [200, fixture("ca-sku-sm-a576wdbaxac.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ca/products?productCodes=SM-A576WDBAXAC&fields=SIMPLE_INFO": [200, fixture("ca-products-a576.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ca/products?*": [200, fixture("ca-products-simple-info.json")],
 });

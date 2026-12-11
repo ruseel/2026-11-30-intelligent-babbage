@@ -77,6 +77,7 @@ export function familyIndex(site: AemTokoSite, urls: Iterable<string>): AemFamil
 
 /** Walks the sitemap tree from `${pageRoot}sitemap.xml` and reads the home page, then indexes every URL found. */
 export async function crawlFamilies(http: SamsungHttpClient, site: AemTokoSite, opts: { maxSitemaps?: number; signal?: AbortSignal } = {}): Promise<AemFamilyIndex> {
+  const follow = (rel: string) => FOLLOW.test(rel) || (site.extraSitemaps?.includes(rel) ?? false);
   const urls: string[] = [];
   const queue = [`${site.pageRoot}sitemap.xml`];
   const seen = new Set(queue);
@@ -85,7 +86,7 @@ export async function crawlFamilies(http: SamsungHttpClient, site: AemTokoSite, 
     const { index, locs } = parseSitemap(await http.text(queue.shift()!, opts.signal, "application/xml"));
     for (const loc of locs) {
       if (!index) urls.push(loc);
-      else if (loc.startsWith(site.pageRoot) && FOLLOW.test(loc.slice(site.pageRoot.length)) && !seen.has(loc)) (seen.add(loc), queue.push(loc));
+      else if (loc.startsWith(site.pageRoot) && follow(loc.slice(site.pageRoot.length)) && !seen.has(loc)) (seen.add(loc), queue.push(loc));
     }
   }
   urls.push(...pageLinks(await http.text(site.pageRoot, opts.signal, "text/html"), site.pageRoot));
