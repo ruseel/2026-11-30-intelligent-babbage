@@ -1,0 +1,123 @@
+/**
+ * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN). Each market names its own tools
+ * (samsung_jp_*, samsung_cn_*) and writes its own namespace text; the shapes are the platform's native ones.
+ */
+import { defineTool } from "@earendil-works/pi-durable";
+import { arr, bool, int, nullable, num, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
+import { toToolError } from "../../core/errors.ts";
+import type { AemTokoService } from "./service.ts";
+
+const toolErrorSchema = obj({ code: str(), message: str(), didYouMean: opt(arr(str())) });
+/** A tool's value is its result or `{ error }`: a failed call resolves in a script, so `Promise.all` siblings keep their results. */
+export const withError = <T>(schema: Schema<T>) => union([schema, obj({ error: toolErrorSchema })]);
+
+export async function runTool<T>(service: AemTokoService, tool: string, ctx: { abortSignal?: AbortSignal | undefined }, call: () => Promise<T>) {
+  try {
+    const value = await call();
+    return { output: [{ type: "text" as const, text: JSON.stringify(value) }], structuredOutput: value as never };
+  } catch (e) {
+    if (ctx.abortSignal?.aborted) throw e; // cancelled: not an answer
+    const value = { error: toToolError(e) };
+    service.http.observe?.({ type: "tool_error", tool, code: value.error.code });
+    return { output: [{ type: "text" as const, text: JSON.stringify(value) }], structuredOutput: value as never, isError: true };
+  }
+}
+
+const open = { open: true } as const;
+
+export const familyHitSchema = obj({
+  category: str(),
+  family: str(),
+  listedBuyPage: bool({ description: "The sitemap or home page links the /buy/ page itself" }),
+  name: str(),
+  buyUrl: str(),
+  score: num(),
+  modelCodes: opt(arr(str(), { description: "Model codes that matched a model-code query" })),
+});
+
+const optionItemSchema = obj({ itemId: str(), displayName: str(), englishName: opt(str()), modelCode: opt(str()), price: opt(str()), promotionPrice: opt(str()), priceCurrency: opt(str()), stockLevelStatus: opt(str()) }, open);
+const tokoLiveSchema = obj(
+  {
+    stock: opt(obj({ stockLevelStatus: str(), stockLevel: opt(num()), isValueRounded: opt(bool()) }, open)),
+    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com price, tax included" }), priceType: str(), formattedValue: str() }, open)),
+    salesStatus: opt(str({ description: "PURCHASABLE when it can be bought now" })),
+    isComingSoon: opt(bool()),
+    taxInfos: opt(arr(obj({ code: str(), value: num(), absolute: opt(bool()) }, open))),
+    lowestInstallmentAmount: opt(str()),
+    lowestInstallmentAmountTenure: opt(num()),
+    lowestInstallmentInterest: opt(num()),
+    availableCoupons: opt(arr(obj({ name: nullable(str()), code: str(), couponCode: opt(nullable(str())), amount: opt(nullable(num())), endDate: opt(nullable(str())), exclusive: opt(bool()) }, open))),
+    shippingETA: opt(str({ description: "CN delivery promise; empty when none" })),
+    aemAdditionalInfoTypes: opt(arr(obj({ type: str(), aemAdditionalInfos: arr(obj({ key: str(), value: str(), description: opt(nullable(str())) }, open)) }, open))),
+    supportedAvailableServices: opt(arr(str())),
+  },
+  open,
+);
+
+export const aemProductSchema = obj({
+  siteCode: str(),
+  category: str(),
+  family: str(),
+  url: str(),
+  groupId: str(),
+  groupName: str(),
+  storeType: opt(str()),
+  tradeinUse: opt(str()),
+  presetModel: opt(str({ description: "Default SKU of the page" })),
+  buyingOptions: arr(obj({ typeCode: str({ description: "OPT-015 model, OPT-007 storage, OPT-031 color, OPT-002 sales site (JP)" }), displayName: str(), optionItems: arr(optionItemSchema) }, open)),
+  services: arr(obj({ serviceType: str(), displayName: opt(str()), carrierYn: opt(str()), leaseYn: opt(str()), optionItems: opt(arr(obj({ title: opt(str()), description: opt(str()) }, open))) }, open)),
+  products: arr(
+    obj(
+      {
+        modelCode: str(),
+        modelName: str(),
+        displayYn: str(),
+        spModelYn: str(),
+        optionMappings: arr(obj({ typeCode: str(), itemId: str(), displayName: opt(str()) }, open)),
+        price: opt(str({ description: "Page price as a string; absent on carrier SKUs" })),
+        priceDisplay: opt(str()),
+        promotionPrice: opt(str()),
+        promotionPriceDisplay: opt(str()),
+        priceCurrency: opt(str()),
+        stockLevelStatus: opt(str()),
+        reviewStarScore: opt(str()),
+        reviewCount: opt(str()),
+        live: opt(tokoLiveSchema),
+      },
+      open,
+    ),
+  ),
+  fetchedAt: str(),
+  liveFetchedAt: opt(str()),
+  liveUnknown: opt(arr(str())),
+  liveError: opt(str()),
+});
+
+const familyParam = str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "Family slug from search hits[].family, e.g. galaxy-z-flip8" });
+const categoryParam = opt(str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "URL category, default smartphones (also tablets, watches, audio-sound, rings)" }));
+
+/** samsung_<market>_search and samsung_<market>_get_product. */
+export function aemTokoTools(service: AemTokoService, prefix: string, label: string) {
+  return [
+    defineTool({
+      name: `${prefix}_search`,
+      description: `Find ${label} product families by name (English or local words) or by model-code prefix (SM-F776…). Returns family slugs and buy URLs from the sitemap and home page.`,
+      parameters: obj({ query: str({ minLength: 1, maxLength: 120 }), category: categoryParam, limit: opt(int({ minimum: 1, maximum: 20 })) }),
+      structuredOutputSchema: withError(arr(familyHitSchema)),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        runTool(service, `${prefix}_search`, ctx, () => service.search(a.query, { ...(a.category ? { category: a.category } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
+    }),
+    defineTool({
+      name: `${prefix}_get_product`,
+      description: `${label} buy page for one family: BC_GROUP options (buyingOptions), services, every SKU (products[]: modelCode, optionMappings with displayName, page price strings) and, for SKUs sold on Samsung.com, live Toko fields under products[].live (price.value, stock, salesStatus, coupons, installments). SKUs without price are sold elsewhere (carriers) or not priced; keep them.`,
+      parameters: obj({ family: familyParam, category: categoryParam, live: opt(bool({ description: "Refresh Samsung.com SKUs from Toko (default true)" })) }),
+      structuredOutputSchema: withError(aemProductSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        runTool(service, `${prefix}_get_product`, ctx, () =>
+          service.getProduct({ family: a.family, ...(a.category ? { category: a.category } : {}) }, { ...(a.live === false ? { live: false } : {}), ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) }),
+        ),
+    }),
+  ] as const;
+}

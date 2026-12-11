@@ -111,7 +111,7 @@ test("toko: an unknown code comes back as an entry without code and is reported 
   assert.deepEqual(value.unknown, ["NOPE123"]);
 });
 
-test("aem-toko client: only Toko products and sku-devices are reachable (no servicesv2, no cart)", async () => {
+test("aem-toko client: only the AEM pages, Toko products and sku-devices are reachable (no servicesv2, no cart)", async () => {
   const jp = client(JP, {});
   for (const url of [
     "https://api.shop.samsung.com/tokocommercewebservices/v2/jp/servicesv2/getTradeInSimpleInfo?productCode=SM-F776QLGASJP",
@@ -121,7 +121,7 @@ test("aem-toko client: only Toko products and sku-devices are reachable (no serv
   ])
     await assert.rejects(jp.http.text(url), /allowed/, url);
   assert.deepEqual(jp.asked, []);
-  assert.deepEqual(aemTokoAllowList(CN), ["https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products?", "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products/"]);
+  assert.deepEqual(aemTokoAllowList(CN), ["https://www.samsung.com.cn/", "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products?", "https://p1-smz-api-cdn.shop.samsung.com.cn/tokocommercewebservices/v2/cn/products/"]);
 });
 
 test("gpv sku-devices: JP trade-in price map with condition ranges", async () => {

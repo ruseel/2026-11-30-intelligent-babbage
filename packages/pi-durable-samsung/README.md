@@ -39,7 +39,13 @@ src/core/              market-neutral infrastructure: http.ts SamsungHttpClient 
                        ttl-cache, errors, limiter, observe
 src/platforms/aem-toko/ AEM + Toko Commerce storefronts (jp, cn) in the APIs' own field names: parseBcGroup (buy page
                        BC_GROUP), Toko products SIMPLE_INFO / stockinfo, GPV trade-in sku-devices. Export "pi-durable-samsung/aem-toko".
-                       Fixtures: scripts/make-aem-toko-fixtures.py
+                       Fixtures: scripts/make-aem-toko-fixtures.py. families.ts: sitemap.xml → b2c-sitemap.xml → im-sitemap.xml
+                       plus the home page links (the JP/CN im-sitemaps leave out Z Flip8, Z Fold8 and S26); service.ts:
+                       AemTokoService (search, getProduct = BC_GROUP + live Toko fields on Samsung.com SKUs); tools.ts.
+src/markets/jp/        JpSamsungService (+ getTradeInDevices on GPV sku-devices), createJpSamsungExtension(): tools
+                       samsung_jp_search / samsung_jp_get_product / samsung_jp_get_trade_in. Export "pi-durable-samsung/jp".
+src/markets/cn/        CnSamsungService, createCnSamsungExtension(): samsung_cn_search / samsung_cn_get_product (no trade-in:
+                       samsung.com.cn has no price map). Export "pi-durable-samsung/cn".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
@@ -105,6 +111,21 @@ registry.install(createSamsungExtension()); // options: fetch, userAgent, timeou
 
 Full Durable Object composition: `examples/agent.ts`.
 
+Japan and China are separate extensions with their own namespaces (`tools.samsung_jp_*`, `tools.samsung_cn_*`):
+
+```ts
+import { createJpSamsungExtension } from "pi-durable-samsung/jp";
+import { createCnSamsungExtension } from "pi-durable-samsung/cn";
+
+registry.install(createJpSamsungExtension()); // default timeout 60 s: JP buy pages are 4–5 MB
+registry.install(createCnSamsungExtension());
+```
+
+They keep the sites' own vocabulary: `products[]` are BC_GROUP SKUs (modelCode, optionMappings with the option's
+displayName, page price strings) and `products[].live` holds Toko's SIMPLE_INFO fields (price.value, stock, salesStatus,
+coupons, installments, CN shippingETA). Carrier and unpriced SKUs stay in the list without `live`. Search takes English,
+katakana (JP), Chinese (CN) or a model-code prefix; model codes resolve only through per-SKU pages listed in the sitemap.
+
 ## What a script sees
 
 The rendered declarations are in `research/codemode-declarations.md` (`npm run declarations`). Example script:
@@ -155,6 +176,9 @@ Workers should keep passing their own `fetch` and must not import that module. `
   against `test/fixtures/`. These are trimmed real responses (S26 Ultra 579584, Z Flip8 600309, Fold8 Ultra 600251, A57
   584976, Compare JSON, Fold8 Ultra landing FAQ, trade-in page), produced by `npm run fixtures` (`scripts/make-fixtures.py`) from local captures of those pages (not committed).
   The BazaarVoice fixtures are archived samples.
+- `test/jp.test.ts`, `test/cn.test.ts`: family discovery (small sitemap and home-page fixtures), search in English, katakana,
+  Chinese and model codes, the BC_GROUP + Toko merge, JP trade-in, the allow-list, and the market tools (CN has no trade-in tool),
+  on `test/fixtures/aem-toko/` through `test/fake-aem-toko.ts`.
 - `test/codemode-e2e.test.ts`: a real Harness + `CodemodeSandbox` + faux model run a script that calls `tools.samsung_*`.
 
 ## Files
