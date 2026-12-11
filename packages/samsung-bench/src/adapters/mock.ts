@@ -22,9 +22,9 @@ export function createMockAdapter(mode: string, tasksDir: string): Adapter {
         await new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason ?? new Error("aborted")), { once: true }));
       }
       if (mode === "reference" || mode === "wrong") {
-        // US fixtures in <mode>-answers.json, Korean suite in <mode>-answers-kr.json.
+        // US fixtures in <mode>-answers.json, the other suites in <mode>-answers-<suite>.json.
         const fx: Record<string, unknown> = {};
-        for (const name of [`${mode}-answers.json`, `${mode}-answers-kr.json`]) {
+        for (const name of [`${mode}-answers.json`, `${mode}-answers-kr.json`, `${mode}-answers-jp.json`, `${mode}-answers-cn.json`]) {
           const file = join(tasksDir, "..", "test", "fixtures", name);
           if (existsSync(file)) Object.assign(fx, JSON.parse(readFileSync(file, "utf8")));
         }

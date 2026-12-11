@@ -3,9 +3,13 @@ import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import * as defaultLib from "pi-durable-samsung";
+import * as defaultJp from "pi-durable-samsung/jp";
+import * as defaultCn from "pi-durable-samsung/cn";
 import { createHttpCache } from "pi-durable-samsung/http-cache";
 
 export type SamsungLib = typeof defaultLib;
+export type JpSamsungLib = typeof defaultJp;
+export type CnSamsungLib = typeof defaultCn;
 export type SamsungHttpCache = { createHttpCache: typeof createHttpCache };
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -18,6 +22,16 @@ export async function importSamsungLib(): Promise<SamsungLib> {
   const p = join(process.env.PI_SAMSUNG_DIR, "src", "index.ts");
   if (!existsSync(p)) throw new Error(`pi-durable-samsung not found at ${p} (set PI_SAMSUNG_DIR)`);
   return import(pathToFileURL(p).href) as Promise<SamsungLib>;
+}
+
+/** The JP or CN market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
+export async function importMarketLib(site: "jp"): Promise<JpSamsungLib>;
+export async function importMarketLib(site: "cn"): Promise<CnSamsungLib>;
+export async function importMarketLib(site: "jp" | "cn"): Promise<JpSamsungLib | CnSamsungLib> {
+  if (!process.env.PI_SAMSUNG_DIR) return site === "jp" ? defaultJp : defaultCn;
+  const p = join(process.env.PI_SAMSUNG_DIR, "src", "markets", site, "index.ts");
+  if (!existsSync(p)) throw new Error(`${site} market not found at ${p} (that checkout predates the jp/cn markets)`);
+  return import(pathToFileURL(p).href);
 }
 
 /** Node-only undici HTTP cache from the library. An older override checkout may not have it: callers fall back to plain fetch. */

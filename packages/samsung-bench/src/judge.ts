@@ -32,6 +32,22 @@ Score each rubric criterion 0, 1 or 2 (0 = fails, 1 = partly, 2 = fully). Contra
 The question, persona and answer may be in Korean: grade the content the same way in any language (a correct Korean answer is as good as an English one), and for a Korean-speaking persona an answer in natural Korean counts toward persona_fit.
 Reply with ONLY a JSON object: {"criteria":[{"id":"<criterion id>","score":0|1|2,"reason":"<one sentence>"}],"comment":"<one or two sentences>"}`;
 
+/** Storefront wording per site; us keeps JUDGE_SYSTEM as is. */
+const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: string }> = {
+  jp: { store: "samsung.com/jp (Samsung Japan; prices in JPY, tax included)", lang: "Japanese" },
+  cn: { store: "samsung.com.cn (Samsung China; prices in CNY)", lang: "Simplified Chinese" },
+};
+
+/** The judge's system prompt for a task's storefront. */
+export function judgeSystem(site: Task["site"] = "us"): string {
+  if (site === "us") return JUDGE_SYSTEM;
+  const { store, lang } = SITE_JUDGE[site];
+  return JUDGE_SYSTEM.replace("samsung.com/us.", `${store}.`).replace(
+    /The question, persona and answer may be in Korean:[^\n]*/,
+    `The question, persona and answer may be in ${lang}: grade the content the same way in any language, and for a ${lang}-speaking persona an answer in natural ${lang} counts toward persona_fit.`,
+  );
+}
+
 const factValue = (f: ExpectedFact): string =>
   f.kind === "number" ? `${f.value}${f.unit ? " " + f.unit : ""}` : f.kind === "set" ? f.values.join(", ") : f.kind === "enum" ? f.value : "";
 
@@ -137,7 +153,7 @@ export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchI
       body: JSON.stringify({
         model: cfg.model,
         temperature: cfg.temperature,
-        messages: [{ role: "system", content: JUDGE_SYSTEM }, { role: "user", content: buildJudgePrompt(task, answer, staleOpts) }],
+        messages: [{ role: "system", content: judgeSystem(task.site) }, { role: "user", content: buildJudgePrompt(task, answer, staleOpts) }],
       }),
       signal: AbortSignal.timeout(cfg.timeoutMs),
     });

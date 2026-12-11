@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { createAdapter } from "../src/adapters/index.ts";
+import { PI_DIR } from "../src/adapters/pi-import.ts";
+import type { Site } from "../src/types.ts";
+
+const TASKS = new URL("../tasks", import.meta.url).pathname;
+const ENV = ["PI_PROVIDER", "PI_MODEL_ID", "PI_BASE_URL", "PI_FAUX_TEXT", "PI_FAUX_CODE"] as const;
+
+/** The faux model runs one codemode script that only lists the tools it was given: no samsung.com request. */
+test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
+  const prev = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
+  Object.assign(process.env, { PI_PROVIDER: "faux", PI_MODEL_ID: "faux-1", PI_FAUX_TEXT: "done", PI_FAUX_CODE: 'console.log("TOOLS=" + Object.keys(tools).sort().join(","))' });
+  delete process.env.PI_BASE_URL;
+  try {
+    const a = await createAdapter("pi-durable", TASKS);
+    const toolsFor = async (site: Site) => {
+      const r = await a.ask({ taskId: "x", question: "q", persona: { summary: "", age: 1, occupation: "", location: "" }, site }, { signal: new AbortController().signal, timeoutMs: 30000 });
+      return /TOOLS=([\w,]*)/.exec(JSON.stringify(r.trace))?.[1]?.split(",");
+    };
+    const us = await toolsFor("us");
+    assert.ok(us && us.includes("samsung_search") && us.includes("samsung_get_trade_in_quote"), "US tools");
+    assert.ok(!us.some((t) => /^samsung_(jp|cn)_/.test(t)), "no JP/CN tools on the US storefront");
+    assert.deepEqual(await toolsFor("jp"), ["samsung_jp_get_product", "samsung_jp_get_trade_in", "samsung_jp_search"]);
+    assert.deepEqual(await toolsFor("cn"), ["samsung_cn_get_product", "samsung_cn_search"]);
+    assert.deepEqual(await toolsFor("us"), us, "a JP/CN task leaves no tools behind");
+    const s = a.summary?.() as { samsung: { requests: number }; markets?: Record<string, { requests: number; services: number }> };
+    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["cn", "jp"], "each market has its own scope and limiter");
+    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests, 0, "no network");
+  } finally {
+    for (const k of ENV) if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k];
+  }
+});

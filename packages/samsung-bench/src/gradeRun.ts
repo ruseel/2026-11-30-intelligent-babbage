@@ -15,10 +15,13 @@ const readTranscript = (f: string): Transcript | undefined => {
   }
 };
 
-/** Suite name from the task ids when there is no meta.json: q* = us, k* = kr. */
+/** Suite name from the task ids when there is no meta.json: q* = us, k* = kr, j* = jp, c* = cn; us + kr alone = "all". */
 export const inferSuite = (ids: string[]): string => {
-  const us = ids.some((i) => /^q\d/.test(i)), kr = ids.some((i) => /^k\d/.test(i));
-  return us && kr ? "all" : kr ? "kr" : "us";
+  const has = (p: RegExp) => ids.some((i) => p.test(i));
+  const names = [["us", /^q\d/], ["kr", /^k\d/], ["jp", /^j\d/], ["cn", /^c\d/]].filter(([, p]) => has(p as RegExp)).map(([n]) => n as string);
+  if (names.length === 0) return "us";
+  if (names.join(",") === "us,kr") return "all";
+  return names.join(",");
 };
 
 export type GradedRun = { results: TaskResult[]; meta: RunMeta; ignored: string[] };

@@ -103,10 +103,14 @@ export type RubricCriterion = {
   weight?: number;
 };
 
+/** samsung.com storefronts with a tool set in pi-durable-samsung. */
+export type Site = "us" | "jp" | "cn";
+
 export type PersonaRef = {
-  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea";
+  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China); such personas have no row_offset. */
+  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "authored";
   uuid: string;
-  row_offset: number;
+  row_offset?: number;
   age: number;
   sex: string;
   occupation: string;
@@ -114,7 +118,7 @@ export type PersonaRef = {
   city: string;
   /** US: state. Korea: province ("서울"). */
   state: string;
-  /** Korea only: "대한민국". */
+  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province). Absent for the US. */
   country?: string;
   /** One-paragraph persona text from the dataset (`persona` field). */
   persona: string;
@@ -130,9 +134,9 @@ export type Task = {
   question: string;
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
-  lang?: "en" | "ko";
-  /** samsung.com storefront the answer must be about. */
-  site: "us";
+  lang?: "en" | "ko" | "ja" | "zh";
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn. */
+  site: Site;
   products: string[];
   expected_facts: ExpectedFact[];
   rubric: RubricCriterion[];
@@ -152,7 +156,8 @@ export type AgentRequest = {
   question: string;
   /** Persona summary, so agents can tailor tone; agents may ignore it. */
   persona: { summary: string; age: number; occupation: string; location: string };
-  site: "us";
+  /** Which storefront (and so which tool set) the agent must use. */
+  site: Site;
 };
 
 /** What an adapter returns. Only `answer` is required. */

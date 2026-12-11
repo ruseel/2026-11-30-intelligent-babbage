@@ -2,10 +2,18 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Task } from "./types.ts";
 
-/** Task suites: `us` = tasks/ (q01-q10, Nemotron-Personas-USA), `kr` = tasks-kr/ (k01-k30, Nemotron-Personas-Korea). */
-export const SUITES = { us: "tasks", kr: "tasks-kr" } as const;
+/**
+ * Task suites, each its own directory and storefront:
+ *   us = tasks/     (samsung.com/us, Nemotron-Personas-USA)
+ *   kr = tasks-kr/  (samsung.com/us asked in Korean, Nemotron-Personas-Korea)
+ *   jp = tasks-jp/  (samsung.com/jp in Japanese, Nemotron-Personas-Japan, samsung_jp_* tools)
+ *   cn = tasks-cn/  (samsung.com.cn in Simplified Chinese, authored personas, samsung_cn_* tools)
+ */
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp and cn storefront suites are run by name (`--suite jp`, `cn`, or a list). */
+export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
   const tasks = readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as Task);
@@ -13,9 +21,9 @@ export function loadTasks(dir: string, filter?: string[]): Task[] {
   return tasks.filter((t) => filter.some((x) => t.id === x || t.id.startsWith(x)));
 }
 
-/** Directories of a suite spec: "us" | "kr" | "all" (or a comma list "us,kr"). */
+/** Directories of a suite spec: "us" | "kr" | "jp" | "cn" | "all" (= us,kr), or a comma list "us,jp". */
 export function suiteDirs(root: string, suite: string): string[] {
-  const names = suite === "all" ? SUITE_NAMES : suite.split(",").map((s) => s.trim());
+  const names = suite === "all" ? ALL_SUITES : suite.split(",").map((s) => s.trim());
   return names.map((n) => {
     if (!(n in SUITES)) throw new Error(`unknown suite "${n}" (use ${SUITE_NAMES.join(" | ")} | all)`);
     return join(root, SUITES[n as SuiteName]);
@@ -28,17 +36,22 @@ export function loadSuite(root: string, suite: string, filter?: string[]): Task[
 
 /** Which tasks/ dir holds a task id (mock oracle reads the file). */
 export function taskFile(root: string, id: string): string | undefined {
-  for (const d of suiteDirs(root, "all")) { const f = join(d, `${id}.json`); if (existsSync(f)) return f; }
+  for (const d of suiteDirs(root, SUITE_NAMES.join(","))) { const f = join(d, `${id}.json`); if (existsSync(f)) return f; }
   return undefined;
 }
 
 export function personaLocation(t: Task): string {
   const p = t.persona;
-  return p.country === "대한민국" ? p.city : `${p.city}, ${p.state}`;
+  if (p.country === "대한민국") return p.city;
+  if (p.country === "日本") return `${p.city}（${p.state}）`;
+  if (p.country === "中国") return p.state.startsWith(p.city) ? p.city : `${p.state}${p.city}`; // 上海 (上海市) / 广东省深圳
+  return `${p.city}, ${p.state}`;
 }
 
 export function personaSummary(t: Task): string {
   const p = t.persona;
   if (p.country === "대한민국") return `${p.age}세 ${p.sex} ${p.occupation}, ${p.city} 거주 (대한민국). ${p.persona}`;
+  if (p.country === "日本") return `${p.age}歳 ${p.sex} ${p.occupation}、${personaLocation(t)}在住（日本）。${p.persona}`;
+  if (p.country === "中国") return `${p.age}岁 ${p.sex} ${p.occupation}，居住在${personaLocation(t)}（中国）。${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;
 }

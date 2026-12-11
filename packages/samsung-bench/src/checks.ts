@@ -19,7 +19,9 @@ export function normalize(text: string): string {
       `${+eok * 100 + (cheon ? +cheon * 10 : 0) + (baek ? +baek : 0) + (man ? +man / 100 : 0)}MP 화소`)
     .replace(/(\d+(?:\.\d+)?)\s*천\s*(?:(\d+)\s*백\s*)?만\s*화소/g, (_m, cheon: string, baek?: string) => `${+cheon * 10 + (baek ? +baek : 0)}MP 화소`)
     .replace(/(\d{1,3}(?:,\d{3})*|\d+)\s*만\s*화소/g, (_m, n: string) => `${+n.replace(/,/g, "") / 100}MP 화소`)
-    .replace(/(\d+(?:\.\d+)?)\s*천\s*(?=mAh|달러|\$)/g, (_m, n: string) => `${+n * 1000}`);
+    .replace(/(\d+(?:\.\d+)?)\s*천\s*(?=mAh|달러|\$)/g, (_m, n: string) => `${+n * 1000}`)
+    // Japanese / Chinese money in 万: "19万2,680円" -> "192680円", "1.06万元" -> "10600元"
+    .replace(/(\d+(?:\.\d+)?)\s*万\s*(\d{1,3},\d{3}|\d{1,4})?\s*(?=円|元|日元|人民币)/g, (_m, man: string, rest?: string) => `${Math.round(+man * 10000 + (rest ? +rest.replace(/,/g, "") : 0))}`);
 }
 
 /** English -> Korean spellings used to accept Korean phrasing of set/enum/contains values and `near` words
@@ -65,7 +67,7 @@ export function extractNumbers(text: string): NumberHit[] {
   const re = /(?<![A-Za-z0-9.,])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
   for (const m of text.matchAll(re)) {
     // model numbers written with a space or in Hangul: "Fold 8", "Z 폴드8", "플립 8"
-    if (/(?:폴드|플립|Fold|Flip)\s?$/i.test(text.slice(Math.max(0, m.index! - 6), m.index!))) continue;
+    if (/(?:폴드|플립|Fold|Flip|フォールド|フリップ|折叠)\s?$/i.test(text.slice(Math.max(0, m.index! - 6), m.index!))) continue;
     const value = Number(m[1]!.replace(/,/g, "") + (m[2] ?? ""));
     if (Number.isFinite(value)) out.push({ value, index: m.index!, raw: m[0] });
   }
@@ -166,8 +168,8 @@ export function gradeFacts(facts: ExpectedFact[], answer: string, opts: Determin
   return { score: den > 0 ? num / den : null, passed, graded, facts: results };
 }
 
-/** samsung.com URLs (including Samsung subdomains such as order-help.us.samsung.com) in the answer or the adapter's citations. */
+/** samsung.com and samsung.com.cn URLs (including Samsung subdomains such as order-help.us.samsung.com) in the answer or the adapter's citations. */
 export function findSamsungUrls(answer: string, citations: string[] = []): string[] {
-  const urls = [...answer.matchAll(/https?:\/\/(?:[a-z0-9-]+\.)*samsung\.com\/[^\s)\]>"'`]+/g)].map((m) => m[0].replace(/[.,;:]+$/, ""));
+  const urls = [...answer.matchAll(/https?:\/\/(?:[a-z0-9-]+\.)*samsung\.com(?:\.cn)?\/[^\s)\]>"'`）」。，、]+/g)].map((m) => m[0].replace(/[.,;:]+$/, ""));
   return [...new Set([...urls, ...citations.filter((c) => /samsung\.com/.test(c))])];
 }

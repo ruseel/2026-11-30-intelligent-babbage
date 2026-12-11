@@ -4,7 +4,8 @@
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
  *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
- *   --suite us|kr|all     task suite: us = tasks/ (default), kr = tasks-kr/, all = both
+ *   --suite us|kr|jp|cn|all  task suite: us = tasks/ (default), kr = tasks-kr/, jp = tasks-jp/ (samsung.com/jp), cn = tasks-cn/
+ *                         (samsung.com.cn), all = us + kr; a comma list (us,jp) runs several
  *   --tasks q01,q05       task id prefixes (default all in the suite)
  *   --repeats <n>         ask every task n times (default 1); grading reports mean, sd, 95% interval, per-task pass rate
  *   --timeout-ms <n>      per task (default 180000)
@@ -37,7 +38,7 @@ import { formatCompare, formatRun, profileFile, profileHeading, profileTaskId, t
 import { FIREWORKS_BASE_URL, FIREWORKS_MODEL, maxTurnsFromEnv, resolveModelSettings } from "./provider.ts";
 import { summarize, writeReports, type RunSummary } from "./report.ts";
 import { prepareRunDir, runTasks } from "./runner.ts";
-import { loadSuite } from "./tasks.ts";
+import { loadSuite, SUITE_NAMES } from "./tasks.ts";
 import type { CacheScope, Transcript } from "./types.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -106,7 +107,7 @@ function judgeConfigForRun(): JudgeConfig {
 async function doGrade(id: string) {
   const jc = judgeConfigForRun();
   const useJudge = !flag("--no-judge") && !!jc.apiKey;
-  const { results, meta } = await gradeRun(RUNS, id, loadSuite(ROOT, "all"), {
+  const { results, meta } = await gradeRun(RUNS, id, loadSuite(ROOT, SUITE_NAMES.join(",")), {
     judge: useJudge ? jc : null,
     maxAgeDays: Number(opt("--max-age-days", process.env.GT_MAX_AGE_DAYS ?? "3")),
     strictStale: flag("--strict-stale"),
@@ -143,7 +144,10 @@ const describe = (s: RunSummary) => {
 function writeEval(id: string): EvalReport {
   const f = join(RUNS, id, "grades.json");
   if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
-  const report = buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, meta: readMeta(RUNS, id), tasks: loadSuite(ROOT, "all") });
+  const meta = readMeta(RUNS, id);
+  // A jp / cn run is reported against its own suite; us and kr runs keep the us + kr task set.
+  const reportSuite = meta?.suite && /\b(?:jp|cn)\b/.test(meta.suite) ? meta.suite : "all";
+  const report = buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, ...(meta ? { meta } : {}), tasks: loadSuite(ROOT, reportSuite) });
   mkdirSync(join(RUNS, id), { recursive: true });
   writeFileSync(join(RUNS, id, "eval.json"), JSON.stringify(report, null, 2));
   return report;

@@ -22,6 +22,11 @@
  *
  * Default cacheScope is `task`: each question gets a fresh SamsungService, so page and doc caches are not shared across tasks. Use `repeat` or `run` to reuse a service and its caches.
  *
+ * Storefronts: a request's `site` picks the tool set. us (the us and kr suites) = SamsungService + createSamsungExtension() as
+ * before; jp = JpSamsungService + createJpSamsungExtension() (tools.samsung_jp_*); cn = CnSamsungService + createCnSamsungExtension()
+ * (tools.samsung_cn_*). A market is set up on its first request with its own limiter and service scope, so jp/cn share no cache,
+ * limiter or catalog with us or with each other. Only the optional on-disk HTTP cache (keyed by URL) is shared.
+ *
  * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
  * handed to Harness.open, and every samsung.com client reports to profile.ts's observer; the response carries a QuestionProfile.
  *
@@ -37,14 +42,39 @@ import { CodemodeSandbox } from "@earendil-works/pi-codemode";
 import * as durable from "@earendil-works/pi-durable";
 import { createCodemodeExtension } from "@earendil-works/pi-durable/codemode";
 import { InMemoryTelemetryContext, type TelemetryContext } from "@earendil-works/pi-telemetry";
-import type { Adapter, AdapterOptions, AgentResponse } from "../types.ts";
-import { importSamsungLib, samsungHttpFetch, type SamsungLib } from "./pi-import.ts";
-import { createServiceScope } from "./samsung-scope.ts";
+import type { Adapter, AdapterOptions, AgentResponse, Site } from "../types.ts";
+import { importMarketLib, importSamsungLib, samsungHttpFetch, type SamsungLib } from "./pi-import.ts";
+import { createServiceScope, type ServiceScope } from "./samsung-scope.ts";
 import { isTurnLimitReached, noteModelRetry, observeSamsung, profileQuestion, type Span } from "../profile.ts";
 import { resolveModelSettings } from "../provider.ts";
 
 const PREAMBLE =
   "You answer shopping questions about Samsung products on samsung.com/us. Use code mode and the samsung_* tools to look things up; never guess prices or specs. Prices live on /buy/ pages. Quote prices in USD with the fetchedAt time, cite the samsung.com URLs you used, and say when something could not be verified.";
+
+/** Preambles for the non-US storefronts (the US one above stays as it was). */
+const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
+  jp: "You answer shopping questions about Samsung products on samsung.com/jp (Samsung Japan). Use code mode and the samsung_jp_* tools to look things up; never guess prices, SKUs or trade-in values. Quote prices in JPY (tax included) with the fetchedAt time, cite the samsung.com/jp URLs you used, say when something could not be verified, and answer in the user's language.",
+  cn: "You answer shopping questions about Samsung products on samsung.com.cn (Samsung China). Use code mode and the samsung_cn_* tools to look things up; never guess prices, SKUs or stock. Quote prices in CNY with the fetchedAt time, cite the samsung.com.cn URLs you used, say when something could not be verified, and answer in the user's language.",
+};
+
+/** One storefront's tool set for a request: the extension to install and the scope that hands out its service. */
+type Market = { install(registry: ReturnType<typeof durable.createRegistry>): () => void; scope: ServiceScope<unknown>; limiter: { stats: { waitedMs: number; penalties: number; peakInFlight: number } } };
+
+/** JP and CN markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
+async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: AdapterOptions, fetch: typeof globalThis.fetch | undefined): Promise<Market> {
+  const o = opt.samsung;
+  const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
+  const options = { limiter, retry: { retries: o.retries }, observe: observeSamsung, ...(fetch ? { fetch } : {}) };
+  const stats = (svc: { http: { stats: { requests: number; retries: number; failures: number } } }) => ({ requests: svc.http.stats.requests, retries: svc.http.stats.retries, failures: svc.http.stats.failures });
+  if (site === "jp") {
+    const jp = await importMarketLib("jp");
+    const scope = createServiceScope(opt.cacheScope, () => new jp.JpSamsungService(options), stats);
+    return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(jp.createJpSamsungExtension({ service: lease.service })); return lease.release; } };
+  }
+  const cn = await importMarketLib("cn");
+  const scope = createServiceScope(opt.cacheScope, () => new cn.CnSamsungService(options), stats);
+  return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(cn.createCnSamsungExtension({ service: lease.service })); return lease.release; } };
+}
 
 const DEFAULTS: AdapterOptions = { cacheScope: "task", maxTurns: 12, samsung: { ratePerSec: 4, burst: 12, maxConcurrent: 4, retries: 2 } };
 
@@ -127,10 +157,21 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
     () => new lib.SamsungService({ limiter: infra.limiter, retry: { retries: opt.samsung.retries }, catalog: infra.catalog, buySpa: infra.buySpa, observe: observeSamsung, ...(infra.fetch ? { fetch: infra.fetch } : {}) }),
     (svc: InstanceType<SamsungLib["SamsungService"]>) => ({ requests: svc.api.stats.requests, retries: svc.api.stats.retries, failures: svc.api.stats.failures }),
   );
+  const markets = new Map<Exclude<Site, "us">, Promise<Market>>();
+  const marketFor = (site: Exclude<Site, "us">) => {
+    let m = markets.get(site);
+    if (!m) markets.set(site, (m = createMarket(site, lib, opt, infra.fetch)));
+    return m;
+  };
+  const settledMarkets: [Exclude<Site, "us">, Market][] = [];
 
   const adapter = {
-    ...(opt.cacheScope === "repeat" ? { newRepeat: (r: number) => scope.newRepeat(r) } : {}),
-    summary: () => ({ cacheScope: opt.cacheScope, model: { ...modelRetryStats }, samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight } }),
+    ...(opt.cacheScope === "repeat" ? { newRepeat: (r: number) => { scope.newRepeat(r); for (const [, m] of settledMarkets) m.scope.newRepeat(r); } } : {}),
+    summary: () => ({
+      cacheScope: opt.cacheScope, model: { ...modelRetryStats },
+      samsung: { ...scope.totals(), catalogRequests: infra.catalog.api.stats.requests, limiterWaitedMs: infra.limiter.stats.waitedMs, limiterPenalties: infra.limiter.stats.penalties, peakInFlight: infra.limiter.stats.peakInFlight },
+      ...(settledMarkets.length ? { markets: Object.fromEntries(settledMarkets.map(([site, m]) => [site, { ...m.scope.totals(), limiterWaitedMs: m.limiter.stats.waitedMs, limiterPenalties: m.limiter.stats.penalties, peakInFlight: m.limiter.stats.peakInFlight }])) } : {}),
+    }),
     name: `pi-durable:${provider}/${modelId}${process.env.PI_TOOL_MODE === "direct" ? "+direct" : ""}`,
     /** `telemetry` is the question's recorder when profiling. */
     async ask(req: Parameters<Adapter["ask"]>[0], { signal }: { signal: AbortSignal }, telemetry?: TelemetryContext): Promise<AgentResponse> {
@@ -181,9 +222,19 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
       const sandbox = new CodemodeSandbox({ memoryLimitBytes: 64 * 1024 * 1024 });
       const registry = durable.createRegistry();
       registry.install(createCodemodeExtension({ sandbox, models: false, inlineBudget: Number(process.env.PI_CODEMODE_BUDGET ?? 12000) }));
-      const lease = scope.acquire();
-      registry.install(createSamsungExtension({ service: lease.service }));
-      registry.install(durable.defineExtension({ name: "bench-persona", sections: [durable.section("preamble", () => process.env.PI_SYSTEM ?? PREAMBLE, { tag: false })] }));
+      const site: Site = req.site ?? "us";
+      let release: () => void;
+      if (site === "us") {
+        const lease = scope.acquire();
+        registry.install(createSamsungExtension({ service: lease.service }));
+        release = lease.release;
+      } else {
+        const market = await marketFor(site);
+        if (!settledMarkets.some(([s]) => s === site)) settledMarkets.push([site, market]);
+        release = market.install(registry);
+      }
+      const preamble = site === "us" ? PREAMBLE : MARKET_PREAMBLE[site];
+      registry.install(durable.defineExtension({ name: "bench-persona", sections: [durable.section("preamble", () => process.env.PI_SYSTEM ?? preamble, { tag: false })] }));
       const harness = await durable.Harness.open(new durable.MemoryStorage(), { models, registry, ...(telemetry ? { telemetry } : {}) }, context);
       try {
         const root = await harness.root(context, { agent: { model: { provider, modelId } } });
@@ -223,7 +274,7 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
           ...(turnLimitReached ? { turnLimitReached: true } : {}),
         };
       } finally {
-        lease.release();
+        release();
         await harness.close(context).catch(() => {});
         await sandbox.close().catch(() => {});
       }
