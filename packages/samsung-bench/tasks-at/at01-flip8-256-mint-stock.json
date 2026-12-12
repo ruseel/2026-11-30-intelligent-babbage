@@ -1,0 +1,173 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Mint SM-F776BLGGEUE): 1.299 €, MwSt. inbegriffen",
+   "evidence": "BC_GROUP SM-F776BLGGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Mint) price 1299; Toko price.value 1299 EUR, taxInfos at-gst-tax 20",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1299,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Mint): Aktionspreis 1.099 €, unter dem Listenpreis von 1.299 €",
+   "evidence": "Toko promotionPrice.value 1099 EUR, below list price 1299 EUR; a promotion is running on samsung.com/at",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGGEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1099,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Mint 256 GB ist auf Lager",
+   "evidence": "Toko SM-F776BLGGEUE stock.stockLevelStatus inStock (stock 15), salesStatus PURCHASABLE",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "mint_in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Mint)(?:[^\\n.]|\\.\\d){0,60}(?<!nicht )(auf Lager|verfügbar)",
+   "reject_negated": true,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLGGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "256-GB-Farben mit Preis: Mint, Pink, Graphite, Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLGGEUE Mint, SM-F776BLIGEUE Pink, SM-F776BZKGEUE Graphite, SM-F776BZWGEUE Cream; Toko inStock for all four",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "min": 4,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "values": [
+    "Mint",
+    "Pink",
+    "Graphite",
+    "Cream"
+   ]
+  },
+  {
+   "critical": false,
+   "description": "Galaxy Z Flip8 512 GB: 1.499 €",
+   "evidence": "BC_GROUP 512 GB｜12 GB SKUs price 1499; Toko 1499 EUR",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-007^=512,priced).price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1499,
+   "window": 40
+  }
+ ],
+ "id": "at01-flip8-256-mint-stock",
+ "lang": "de",
+ "notes": "A promotion is running on samsung.com/at (checked 2026-12-12): Toko promotionPrice is below the list price on every checked SKU, so the task asks for both the list price and the promo price. The Flip8 page carries no trade-in notice at all.",
+ "persona": {
+  "age": 29,
+  "city": "Wien",
+  "country": "Österreich",
+  "motivation": "Will ein Galaxy Z Flip8 256 GB in Mint kaufen; will bestätigen, dass der Preis 1.299 € beträgt und dass es auf Lager ist.",
+  "occupation": "Grafikerin",
+  "persona": "Lena will ein faltbares Handy kaufen und findet Mint eine schöne Farbe. Bevor sie bestellt, will sie den Online-Preis und den Lagerbestand prüfen; sie will auch wissen, in welchen Farben 256 GB erhältlich ist.",
+  "sex": "Weiblich",
+  "state": "Wien",
+  "uuid": "at-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Ich möchte ein Galaxy Z Flip8 256 GB in Mint kaufen. Was kostet es auf der Website von Samsung Österreich und ist es auf Lager?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für die 29-jährige Lena: klar, dass das Flip8 256 GB in Mint 1.299 € kostet (Aktion 1.099 €) und auf Lager ist, mit den 256-GB-Farben dazu.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Listenpreis 1.299 € und Aktionspreis 1.099 € dürfen nicht vertauscht werden.",
+   "id": "promo_prices",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Mint: 1.299 € (Aktion 1.099 €), auf Lager",
+ "verified": true
+}

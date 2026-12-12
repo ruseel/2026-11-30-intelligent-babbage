@@ -1,0 +1,111 @@
+[
+ {
+  "code": "SM-A576BDBBEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 50,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 579.0,
+   "priceType": "BUY",
+   "formattedValue": "579,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "SIM Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein-foxway",
+     "name": "Trade-In Service",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 479.0,
+   "priceType": "BUY",
+   "formattedValue": "479,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE",
+   "SIM_PLAN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 479.0,
+    "priceType": "BUY",
+    "formattedValue": "479,00 €",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "479,00 "
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "at-gst-tax",
+    "value": 20.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

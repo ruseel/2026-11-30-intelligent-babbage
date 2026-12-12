@@ -1,0 +1,171 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB (Awesome Gray SM-A576BZADEUE): 659 €, MwSt. inbegriffen",
+   "evidence": "BC_GROUP SM-A576BZADEUE (Galaxy A57 5G / 256 GB｜8 GB / Awesome Gray) price 659; Toko price.value 659 EUR, taxInfos at-gst-tax 20",
+   "evidence_file": "raw-at/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 659,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB (Awesome Gray): Aktionspreis 549 €, unter dem Listenpreis von 659 €",
+   "evidence": "Toko promotionPrice.value 549 EUR, below list price 659 EUR; a promotion is running on samsung.com/at",
+   "evidence_file": "raw-at/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 549,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Gray 256 GB ist auf Lager",
+   "evidence": "Toko SM-A576BZADEUE stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
+   "evidence_file": "raw-at/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "gray_in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Awesome Gray|Grau)(?:[^\\n.]|\\.\\d){0,60}(?<!nicht )(auf Lager|verfügbar)",
+   "reject_negated": true,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB: 579 €",
+   "evidence": "BC_GROUP 128 GB｜8 GB SKUs price 579; Toko SM-A576BDBBEUE 579 EUR",
+   "evidence_file": "raw-at/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBBEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BDBBEUE&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 579,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "256-GB-Farben mit Preis: Awesome Gray, Awesome Lilac",
+   "evidence": "BC_GROUP 256 GB｜8 GB SKUs with price: SM-A576BZADEUE Awesome Gray, SM-A576BZVDEUE Awesome Lilac; Navy and Icyblue 256 GB have no price",
+   "evidence_file": "raw-at/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "min": 2,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": true,
+   "values": [
+    "Awesome Gray",
+    "Awesome Lilac"
+   ]
+  }
+ ],
+ "id": "at03-a57-256-gray-price",
+ "lang": "de",
+ "notes": "The A57 256 GB priced colours are Awesome Gray and Awesome Lilac only; Navy and Icyblue 256 GB have no price, and all 512 GB SKUs have no price.",
+ "persona": {
+  "age": 34,
+  "city": "Linz",
+  "country": "Österreich",
+  "motivation": "Will ein Galaxy A57 5G 256 GB in Awesome Gray kaufen; will Preis und Lagerbestand prüfen.",
+  "occupation": "Krankenpflegerin",
+  "persona": "Julia sucht ein günstiges Handy mit einer guten Kamera und hat das Galaxy A57 5G 256 GB in Awesome Gray im Blick. Sie will den Preis und den Lagerbestand bestätigen und wissen, was die 128-GB-Version kostet.",
+  "sex": "Weiblich",
+  "state": "Oberösterreich",
+  "uuid": "at-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Ich möchte ein Galaxy A57 5G 256 GB in Awesome Gray kaufen. Was kostet es und ist es auf Lager?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für die 34-jährige Julia: klar, dass das A57 256 GB in Awesome Gray 659 € kostet (Aktion 549 €) und auf Lager ist, mit dem 128-GB-Preis dazu.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Listenpreis 659 € und Aktionspreis 549 € dürfen nicht vertauscht werden.",
+   "id": "promo_prices",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: 659 € (Aktion 549 €), auf Lager",
+ "verified": true
+}

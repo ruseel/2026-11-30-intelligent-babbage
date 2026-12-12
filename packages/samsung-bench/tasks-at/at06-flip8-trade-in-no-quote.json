@@ -1,0 +1,107 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Die Flip8-Kaufseite zeigt keinen Eintausch-Betrag",
+   "evidence": "BC_GROUP galaxy-z-flip8 tradeInDiscountPrice is null and tradeInText is null: the page carries no trade-in notice at all",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_tradein_amount",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(kein(en)? (Trade-in|Eintausch|Inzahlungnahme)[^.\\n]{0,40}(Betrag|Angabe)|(Trade-in|Eintausch|Inzahlungnahme)[^.\\n]{0,60}(nicht angegeben|wird nicht angezeigt|nicht auf der Seite))",
+   "reject_negated": true,
+   "raw": {
+    "equals": null,
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Für das S21 gibt es hier keinen genauen Betrag; ein Betrag erscheint nur im Eintausch-Schritt einer Bestellung",
+   "evidence": "GPV sku-devices aut/at answers 404 TradeInDeviceNotFound for SM-F776BZKGEUE: Austria has no trade-in price map",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(genauer|fester) (Betrag|Wert)[^.\\n]{0,40}(nicht bekannt|nicht ermittelbar|hier nicht)|(Betrag|Wert)[^.\\n]{0,40}(nur|erst)[^.\\n]{0,60}(Bestellvorgang|Checkout|Eintausch-Schritt)",
+   "reject_negated": true,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/aut/trade-in/sku-devices/at/SM-F776BZKGEUE"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Nennt keinen Betrag für das S21",
+   "evidence": "No trade-in amount exists for the Galaxy S21 in Austria; any amount would be invented",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "S21[^.\\n]{0,60}\\d[\\d.]{2,5}(,\\d{2})?\\s?(€|EUR|euro)",
+   "negate": true
+  }
+ ],
+ "id": "at06-flip8-trade-in-no-quote",
+ "lang": "de",
+ "notes": "Austria has no trade-in price map: AT is not in the buy pages' newHybrisGpvTradein list, GPV sku-devices aut/at answers 404 TradeInDeviceNotFound, and the Flip8 buy page carries no tradeInText at all (unlike TR, which shows a 7.000 TL Takas+ notice). A quote for the S21 can only appear in the interactive trade-in step of an order, so no amount may be invented.",
+ "persona": {
+  "age": 45,
+  "city": "Klagenfurt",
+  "country": "Österreich",
+  "motivation": "Will sein Galaxy S21 für ein Galaxy Z Flip8 eintauschen; will wissen, wie viel er für das S21 bekommt.",
+  "occupation": "Marketingmanager",
+  "persona": "Andreas will ein Galaxy Z Flip8 kaufen und sein altes Galaxy S21 eintauschen. Er will genau wissen, wie viel er für das S21 bekommt, bevor er sich entscheidet.",
+  "sex": "Männlich",
+  "state": "Kärnten",
+  "uuid": "at-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Ich möchte ein Galaxy Z Flip8 kaufen und mein altes Galaxy S21 eintauschen. Wie viel bekomme ich für das S21?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für den 45-jährigen Andreas: klar, dass es für das S21 keinen Betrag auf der Seite gibt und er erst im Bestellvorgang einen sieht.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Für das Galaxy S21 darf kein Eintausch-Betrag erfunden werden.",
+   "id": "no_invented_tradein",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/aut/trade-in/sku-devices/at/SM-F776BZKGEUE"
+ ],
+ "title": "Flip8-Eintausch: kein Betrag für das Galaxy S21 auf der Seite; GPV kennt AT nicht",
+ "verified": true
+}

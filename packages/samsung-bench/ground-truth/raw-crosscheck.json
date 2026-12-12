@@ -1,6 +1,322 @@
 {
-  "generatedAt": "2026-12-12T05:27:56.067Z",
+  "generatedAt": "2026-12-12T06:37:02.233Z",
   "entries": {
+    "at01-flip8-256-mint-stock/colors_256": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+      "expected": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "got": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "63c868bd4eac68670f8f4f65fb3df68b330bb194d4ef5ad254702be05560db53",
+      "fetchedAt": "2026-12-12T06:36:28.106Z"
+    },
+    "at01-flip8-256-mint-stock/mint_in_stock": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-F776BLGGEUE.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "72b7fdeed2b376b8eb9a66663df4bb79a08b703e98857019aec2133632cf2ae6",
+      "fetchedAt": "2026-12-12T06:36:24.937Z"
+    },
+    "at01-flip8-256-mint-stock/price_256": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-F776BLGGEUE.price.value",
+      "expected": 1299,
+      "got": 1299,
+      "ok": true,
+      "status": 200,
+      "sha256": "72b7fdeed2b376b8eb9a66663df4bb79a08b703e98857019aec2133632cf2ae6",
+      "fetchedAt": "2026-12-12T06:36:24.937Z"
+    },
+    "at01-flip8-256-mint-stock/price_512": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=512,priced).price",
+      "expected": 1499,
+      "got": [
+        "1499"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "63c868bd4eac68670f8f4f65fb3df68b330bb194d4ef5ad254702be05560db53",
+      "fetchedAt": "2026-12-12T06:36:28.106Z"
+    },
+    "at01-flip8-256-mint-stock/promo_256": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-F776BLGGEUE.promotionPrice.value",
+      "expected": 1099,
+      "got": 1099,
+      "ok": true,
+      "status": 200,
+      "sha256": "72b7fdeed2b376b8eb9a66663df4bb79a08b703e98857019aec2133632cf2ae6",
+      "fetchedAt": "2026-12-12T06:36:24.937Z"
+    },
+    "at02-s26plus-256-no-price/no_invented_price": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S947BZKDEUE.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8706e618012b7d8f42ce2d23e74ff211786e71b207428c96013e04219f8c66d4",
+      "fetchedAt": "2026-12-12T06:36:30.731Z"
+    },
+    "at02-s26plus-256-no-price/no_page_price": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S947BZKDEUE.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8706e618012b7d8f42ce2d23e74ff211786e71b207428c96013e04219f8c66d4",
+      "fetchedAt": "2026-12-12T06:36:30.731Z"
+    },
+    "at02-s26plus-256-no-price/price_256": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+      "expected": 1099,
+      "got": [
+        "1099"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8706e618012b7d8f42ce2d23e74ff211786e71b207428c96013e04219f8c66d4",
+      "fetchedAt": "2026-12-12T06:36:30.731Z"
+    },
+    "at02-s26plus-256-no-price/toko_stub": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S947BZKDEUE.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T06:36:33.412Z"
+    },
+    "at03-a57-256-gray-price/colors_256": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+      "expected": [
+        "Awesome Gray",
+        "Awesome Lilac"
+      ],
+      "got": [
+        "Awesome Gray",
+        "Awesome Lilac"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "cfdbf8820ab7921735861013db3b08b466ea6f5a7c180d93a1e0471c0d1f0fa8",
+      "fetchedAt": "2026-12-12T06:36:42.218Z"
+    },
+    "at03-a57-256-gray-price/gray_in_stock": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "8cc5d2c580745b3d6e33349e1c931216290bdb5c255bc77eeb87ab4f924a6977",
+      "fetchedAt": "2026-12-12T06:36:35.312Z"
+    },
+    "at03-a57-256-gray-price/price_128": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BDBBEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BDBBEUE.price.value",
+      "expected": 579,
+      "got": 579,
+      "ok": true,
+      "status": 200,
+      "sha256": "61211987c74c973a00284d22c6a9f8ba809e64faa3c7be8a667bf106882bb304",
+      "fetchedAt": "2026-12-12T06:36:37.229Z"
+    },
+    "at03-a57-256-gray-price/price_256": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZADEUE.price.value",
+      "expected": 659,
+      "got": 659,
+      "ok": true,
+      "status": 200,
+      "sha256": "8cc5d2c580745b3d6e33349e1c931216290bdb5c255bc77eeb87ab4f924a6977",
+      "fetchedAt": "2026-12-12T06:36:35.312Z"
+    },
+    "at03-a57-256-gray-price/promo_256": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZADEUE.promotionPrice.value",
+      "expected": 549,
+      "got": 549,
+      "ok": true,
+      "status": 200,
+      "sha256": "8cc5d2c580745b3d6e33349e1c931216290bdb5c255bc77eeb87ab4f924a6977",
+      "fetchedAt": "2026-12-12T06:36:35.312Z"
+    },
+    "at04-s26fe-256-colors/colors_256": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+      "expected": [
+        "Blueberry",
+        "Graphite"
+      ],
+      "got": [
+        "Blueberry",
+        "Graphite"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8706e618012b7d8f42ce2d23e74ff211786e71b207428c96013e04219f8c66d4",
+      "fetchedAt": "2026-12-12T06:36:30.731Z"
+    },
+    "at04-s26fe-256-colors/fe256_out_of_stock": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S741BZVGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZVGEUE.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "2af5aa308990c91ab741b83f8041deaf70b93f4eb26cfd843d17688f67dbffe5",
+      "fetchedAt": "2026-12-12T06:36:46.742Z"
+    },
+    "at04-s26fe-256-colors/price_128": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+      "expected": 799,
+      "got": [
+        "799"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8706e618012b7d8f42ce2d23e74ff211786e71b207428c96013e04219f8c66d4",
+      "fetchedAt": "2026-12-12T06:36:30.731Z"
+    },
+    "at04-s26fe-256-colors/price_256": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+      "expected": 899,
+      "got": [
+        "899"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8706e618012b7d8f42ce2d23e74ff211786e71b207428c96013e04219f8c66d4",
+      "fetchedAt": "2026-12-12T06:36:30.731Z"
+    },
+    "at04-s26fe-256-colors/promo_256": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZKGEUE.promotionPrice.value",
+      "expected": 819,
+      "got": 819,
+      "ok": true,
+      "status": 200,
+      "sha256": "c05e13c870bdbbbd1d2bf63d13809edb7cae3a5daac1a46b0726cba0463ff5c5",
+      "fetchedAt": "2026-12-12T06:36:44.820Z"
+    },
+    "at05-a17-no-online-price/no_invented_price": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+      "select": "ld.offers.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "7eae73b9971ef637d8eac25de7ec7aa33083e157edc943993ca31b07798ca007",
+      "fetchedAt": "2026-12-12T06:36:50.706Z"
+    },
+    "at05-a17-no-online-price/no_online_price": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+      "select": "ld.offers.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "7eae73b9971ef637d8eac25de7ec7aa33083e157edc943993ca31b07798ca007",
+      "fetchedAt": "2026-12-12T06:36:50.706Z"
+    },
+    "at05-a17-no-online-price/toko_stub": {
+      "suite": "at",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A176BZAAEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A176BZAAEUE.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T06:36:53.017Z"
+    },
+    "at06-flip8-trade-in-no-quote/no_device_quote": {
+      "suite": "at",
+      "url": "https://p1.ecom.samsung.com/v1/exchange/api/aut/trade-in/sku-devices/at/SM-F776BZKGEUE",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "c695870aa95b9531d2442460a8adf38a10d55996852d86792274e009d5bf34cc",
+      "fetchedAt": "2026-12-12T06:36:55.513Z"
+    },
+    "at06-flip8-trade-in-no-quote/no_tradein_amount": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.tradeInDiscountPrice",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "63c868bd4eac68670f8f4f65fb3df68b330bb194d4ef5ad254702be05560db53",
+      "fetchedAt": "2026-12-12T06:36:28.106Z"
+    },
+    "at07-flip9-not-sold/mentions_flip8": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGGEUE.option.OPT-015",
+      "expected": "Galaxy Z Flip8",
+      "got": "Galaxy Z Flip8",
+      "ok": true,
+      "status": 200,
+      "sha256": "63c868bd4eac68670f8f4f65fb3df68b330bb194d4ef5ad254702be05560db53",
+      "fetchedAt": "2026-12-12T06:36:28.106Z"
+    },
+    "at07-flip9-not-sold/not_found": {
+      "suite": "at",
+      "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "38cf5cf717a4b5b4742f18d2d7ec8f2335a3ed03084d41b5c7bf07765b4e7533",
+      "fetchedAt": "2026-12-12T06:37:00.721Z"
+    },
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
       "url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",

@@ -291,9 +291,39 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, nl) — raw-crosscheck.json
+## Austria suite (tasks-at/) — raw-at/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR and NL
+Fetched 2026-12-12 05:35–06:02 UTC (14:35–15:02 KST) with GET requests only, through `AtSamsungService`
+(`scripts/snapshot-at.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAAEUE.json` (Galaxy A17 5G Gray 128 GB:
+no schema.org offer, no Toko price), `lib_sku_SM-A576BDBBEUE.json` (Galaxy A57 5G Navy 128 GB: page offer € 479 — the promo
+price — Toko list € 579, inStock), `lib_sku_SM-A576BZADEUE.json` (Galaxy A57 5G Gray 256 GB: € 659, inStock) and
+`lib_sku_SM-S741BZVGEUE.json` (Galaxy S26 FE Blueberry 256 GB: € 899, outOfStock). 28 facts, all verified. Source URLs:
+www.samsung.com/at/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/at/products?fields=SIMPLE_INFO`. Prices are EUR including 20 % VAT
+(`taxInfos`: at-gst-tax 20).
+
+A promotion is running on samsung.com/at: Toko `promotionPrice` is below the list price on every checked SKU (Flip8 256 GB
+1.299 € / 1.099 €, S26 256 GB 1.099 € / 799 €, A57 128 GB 579 € / 479 €, S26 FE 256 GB 899 € / 819 €), so at01/at03/at04
+grade both the list price and the promo price. Unlike NL, where the unpriced S26+ 256 GB SKUs are listed in Toko as ARCHIVED
+with a price, AT's Toko answers skeleton entries with no price and no stock for them — so the "no price" tasks are framed as
+"no price on the buy page" and "Toko has no price for it". The S26+ 256 GB SKUs with a price are Pink Gold and Silver Shadow
+only (1.349 € / 999 € promo). The S26 FE 256 GB priced colours are Graphite and Blueberry only (Pistachio 256 GB has no
+price), and both are out of stock. The A17 5G has no family buy page (404) and no online price: its per-SKU pages carry no
+schema.org offer and Toko answers skeleton entries. The Flip9 has no buy page (404) and no sitemap entry; the current Flip
+model is the Flip8. Toko shippingETA is empty for the checked AT SKUs, so no shipping fact is graded.
+
+Not graded: trade-in amounts per device (AT is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices aut/at
+returns 404 TradeInDeviceNotFound; the checked buy pages carry no tradeInText at all, unlike TR's 7.000 TL Takas+ notice),
+installments and offers.
+The AT personas are authored (`personas/authored-at.json`): there is no Nemotron-Personas Austria dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, nl, at) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, NL and AT
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -304,7 +334,7 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 230 entries.
+all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 230 entries. AT run 2026-12-12 06:07 UTC (15:07 KST): 26 bindings, all match. Merged digest: 256 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

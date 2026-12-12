@@ -18,11 +18,12 @@ import type { Task } from "./types.ts";
  *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
  *   br = tasks-br/  (shop.samsung.com/br in Portuguese, sampled personas (Nemotron-Personas-Brazil), samsung_br_* tools)
  *   nl = tasks-nl/  (samsung.com/nl in Dutch, authored personas, samsung_nl_* tools)
+ *   at = tasks-at/  (samsung.com/at in German, authored personas, samsung_at_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", au: "tasks-au", tr: "tasks-tr", uk: "tasks-uk", br: "tasks-br", nl: "tasks-nl" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", au: "tasks-au", tr: "tasks-tr", uk: "tasks-uk", br: "tasks-br", nl: "tasks-nl", at: "tasks-at" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, au, tr, uk, br and nl storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `au`, `tr`, `uk`, `br`, `nl`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, au, tr, uk, br, nl and at storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `au`, `tr`, `uk`, `br`, `nl`, `at`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -71,6 +72,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "Brasil") return `${p.age} anos, ${p.sex === "Masculino" ? "homem" : "mulher"}${p.occupation ? `, ${p.occupation}` : ""}, mora em ${p.city} (${p.state}, Brasil). ${p.persona}`;
   if (p.country === "Türkiye") return `${p.age} yaşında, ${p.sex === "Kadın" ? "kadın" : "erkek"}${p.occupation ? `, ${p.occupation}` : ""}, ${p.city} (${p.state}, Türkiye)'de yaşıyor. ${p.persona}`;
   if (p.country === "Nederland") return `${p.age} jaar, ${p.sex === "Vrouw" ? "vrouw" : "man"}${p.occupation ? `, ${p.occupation}` : ""}, woont in ${p.city} (${p.state}, Nederland). ${p.persona}`;
+  if (p.country === "Österreich") return `${p.age} Jahre, ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Nicht zutreffend" ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Österreich). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
   if (p.country === "United Kingdom") return `${p.age}-year-old ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Does not apply" ? ` ${p.occupation}` : ""}, lives in ${p.city}, ${p.state} (United Kingdom). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;
