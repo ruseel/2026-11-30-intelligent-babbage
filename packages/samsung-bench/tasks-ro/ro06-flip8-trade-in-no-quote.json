@@ -1,0 +1,113 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Mesajul general al paginii: trade-in de până la 2.043 lei",
+   "evidence": "BC_GROUP tradeInDiscountPrice 2043 on the Flip8 buy page (groupId 15666, groupName RO_B8)",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "upto_2043",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON",
+    "trade-in"
+   ],
+   "raw": {
+    "equals": "2043",
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 2043,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Suma exactă pentru S21 nu poate fi știută aici; apare doar în pasul de trade-in din timpul comenzii",
+   "evidence": "RO is not in the buy pages' newHybrisGpvTradein list; GPV sku-devices rou/ro answers 404 TradeInDeviceNotFound",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(suma exactă|exactă?[^.\\n]{0,40}(sum|valoare|preț))[^.\\n]{0,60}(doar|numai)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/rou/trade-in/sku-devices/ro/SM-F776BZKGEUE"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Nu dă nicio sumă în lei pentru S21 în sine",
+   "evidence": "No public per-device trade-in price list exists for RO",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}(\\d[\\d\\.]{2,5}(,\\d{2})?\\s?(lei|RON))",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ro06-flip8-trade-in-no-quote",
+ "lang": "ro",
+ "notes": "Mesajul de pe pagină este general (până la 2.043 lei pentru orice dispozitiv acceptat). Samsung România nu are o listă publică de prețuri de trade-in per dispozitiv; servicesv2 nu este apelat niciodată. Paginile RO au și tradeInText, nu doar plafonul tradeInDiscountPrice (2.043 lei la Flip8, 2.990 lei la pagina S26, 857 lei la A57).",
+ "persona": {
+  "age": 60,
+  "city": "Constanța",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să cumpere Galaxy Z Flip8 și să dea la schimb vechiul Galaxy S21; vrea să știe cât valorează S21.",
+  "occupation": "pensionar",
+  "persona": "Ion vrea să cumpere Galaxy Z Flip8 și să dea la schimb vechiul Galaxy S21. Vrea să știe cât primește pentru S21 și ce oferă trade-in-ul în general la cumpărarea Flip8.",
+  "sex": "Bărbat",
+  "state": "Constanța",
+  "uuid": "ro-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Vreau să cumpăr Galaxy Z Flip8 și să dau la schimb vechiul meu Galaxy S21. Cât primesc pentru S21 de la Samsung?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Ion, 60 de ani: răspunsul trebuie să se refere la cât valorează vechiul S21 la cumpărarea Flip8, în română naturală, cu prețuri în lei cu TVA inclus, fără umplutură.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Explică faptul că suma «până la» este cea mai bună variantă pentru cele mai bune dispozitive, că un S21 probabil valorează mai puțin și că suma exactă apare doar în pasul de trade-in din timpul comenzii; nu inventa nicio sumă pentru S21.",
+   "id": "capability_boundary",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Trade-in pentru Flip8: până la 2.043 lei, fără sumă pentru un anumit dispozitiv fără fluxul de comandă",
+ "verified": true
+}

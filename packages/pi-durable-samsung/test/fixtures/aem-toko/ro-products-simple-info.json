@@ -1,0 +1,3595 @@
+[
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLIGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 36,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZKGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 28,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZWGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 7,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BLGHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 36,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7899.0,
+   "priceType": "BUY",
+   "formattedValue": "7.899,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "227.35",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BLIHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 54,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7899.0,
+   "priceType": "BUY",
+   "formattedValue": "7.899,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "227.35",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZKHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7899.0,
+   "priceType": "BUY",
+   "formattedValue": "7.899,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "227.35",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZWHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 32,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7899.0,
+   "priceType": "BUY",
+   "formattedValue": "7.899,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "227.35",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZKGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 41,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5799.0,
+   "priceType": "BUY",
+   "formattedValue": "5.799,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.63",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BLBGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5799.0,
+   "priceType": "BUY",
+   "formattedValue": "5.799,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.63",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZVGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5799.0,
+   "priceType": "BUY",
+   "formattedValue": "5.799,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.63",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZWGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 17,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5799.0,
+   "priceType": "BUY",
+   "formattedValue": "5.799,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.63",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 9,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5799.0,
+   "priceType": "BUY",
+   "formattedValue": "5.799,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.63",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZKHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 31,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BLBHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZVHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 35,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZWHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 16,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 6849.0,
+   "priceType": "BUY",
+   "formattedValue": "6.849,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "197.49",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZKDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7099.0,
+   "priceType": "BUY",
+   "formattedValue": "7.099,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "204.6",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BLBDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7099.0,
+   "priceType": "BUY",
+   "formattedValue": "7.099,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "204.6",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZVDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7099.0,
+   "priceType": "BUY",
+   "formattedValue": "7.099,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "204.6",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZWDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7099.0,
+   "priceType": "BUY",
+   "formattedValue": "7.099,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "204.6",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZDDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7099.0,
+   "priceType": "BUY",
+   "formattedValue": "7.099,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "204.6",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZSDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 7099.0,
+   "priceType": "BUY",
+   "formattedValue": "7.099,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "204.6",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZKGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 8149.0,
+   "priceType": "BUY",
+   "formattedValue": "8.149,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "234.46",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BLBGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 7,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 8149.0,
+   "priceType": "BUY",
+   "formattedValue": "8.149,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "234.46",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZVGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 8149.0,
+   "priceType": "BUY",
+   "formattedValue": "8.149,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "234.46",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZWGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 15,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 8149.0,
+   "priceType": "BUY",
+   "formattedValue": "8.149,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "234.46",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZDGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 20,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 8149.0,
+   "priceType": "BUY",
+   "formattedValue": "8.149,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "234.46",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S947BZSGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 8149.0,
+   "priceType": "BUY",
+   "formattedValue": "8.149,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "234.46",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Oferta de cumpărare multiplă",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZVDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 7,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4198.64,
+   "priceType": "BUY",
+   "formattedValue": "4.198,64 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "122.11",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZVGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4748.63,
+   "priceType": "BUY",
+   "formattedValue": "4.748,63 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.76",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZVIEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5799.12,
+   "priceType": "BUY",
+   "formattedValue": "5.799,12 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.63",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4198.64,
+   "priceType": "BUY",
+   "formattedValue": "4.198,64 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "122.11",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 5,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4748.63,
+   "priceType": "BUY",
+   "formattedValue": "4.748,63 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.76",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKIEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5798.63,
+   "priceType": "BUY",
+   "formattedValue": "5.798,63 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.62",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BLGDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4198.64,
+   "priceType": "BUY",
+   "formattedValue": "4.198,64 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "122.11",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BLGGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 8,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4748.63,
+   "priceType": "BUY",
+   "formattedValue": "4.748,63 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.76",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BLGIEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 5798.63,
+   "priceType": "BUY",
+   "formattedValue": "5.798,63 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "167.62",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BZABEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 34,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3049.01,
+   "priceType": "BUY",
+   "formattedValue": "3.049,01 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "89.42",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BZADEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 21,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3459.0,
+   "priceType": "BUY",
+   "formattedValue": "3.459,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "101.08",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BZAHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4749.0,
+   "priceType": "BUY",
+   "formattedValue": "4.749,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.77",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BLBBEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 15,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3049.01,
+   "priceType": "BUY",
+   "formattedValue": "3.049,01 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "89.42",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BLBDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3459.0,
+   "priceType": "BUY",
+   "formattedValue": "3.459,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "101.08",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BLBHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4749.0,
+   "priceType": "BUY",
+   "formattedValue": "4.749,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.77",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BDBBEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3049.01,
+   "priceType": "BUY",
+   "formattedValue": "3.049,01 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "89.42",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BDBDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3459.0,
+   "priceType": "BUY",
+   "formattedValue": "3.459,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "101.08",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BDBHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 17,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4749.0,
+   "priceType": "BUY",
+   "formattedValue": "4.749,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.77",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BZVBEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3049.01,
+   "priceType": "BUY",
+   "formattedValue": "3.049,01 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "89.42",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BZVDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3459.0,
+   "priceType": "BUY",
+   "formattedValue": "3.459,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "101.08",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-A576BZVHEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 4749.0,
+   "priceType": "BUY",
+   "formattedValue": "4.749,00 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "137.77",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

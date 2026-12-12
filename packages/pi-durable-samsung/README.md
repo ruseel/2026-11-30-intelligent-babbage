@@ -160,6 +160,13 @@ src/markets/za/        ZaSamsungService, createZaSamsungExtension(): samsung_za_
                        (the p1-smi CDN host answers the same entries). Only 256 GB of the Flip8 is sold (R 26,999 /
                        R 24,999 on promotion, Mint low stock); the S26+ and S26 512 GB have no online price at all.
                        No trade-in: ZA values only come from servicesv2. Export "pi-durable-samsung/za".
+src/markets/ro/        RoSamsungService, createRoSamsungExtension(): samsung_ro_search / samsung_ro_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml), samsung_ro_search_sku_pages /
+                       samsung_ro_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits
+                       under /galaxy-a/ and is listed in im-sitemap.xml; Galaxy A17 5G: 128 GB priced at 1.599 lei, 256 GB
+                       with no online price). RON including 21 % VAT (plus ro-weee-tax 0.1 absolute). Toko lives on
+                       api.shop.samsung.com (the p1-smi CDN host answers 400 for /v2/ro). No trade-in: RO values only come
+                       from servicesv2. Export "pi-durable-samsung/ro".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

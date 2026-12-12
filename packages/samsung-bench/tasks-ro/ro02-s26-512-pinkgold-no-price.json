@@ -1,0 +1,116 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Pink Gold 512 GB nu are preț pe pagină: este listat fără preț",
+   "evidence": "BC_GROUP SM-S942BZDHEUE (Galaxy S26 / 512 GB｜12 GB / Pink Gold) price null",
+   "evidence_file": "raw-ro/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(Pink Gold|512 GB)[^.\\n]{0,60}(fără preț|nu are preț|nu se vinde)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDHEUE.price",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Pink Gold 512 GB nu se vinde online (Toko nu îl listează)",
+   "evidence": "Toko returns a stub entry with no price for SM-S942BZDHEUE",
+   "evidence_file": "raw-ro/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "pattern": "(Toko|magazinul online|site-ul Samsung)[^.\\n]{0,60}(nu (îl |o )?listează|nu este listat|nu se vinde|nu există)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S942BZDHEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-S942BZDHEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256 GB: 5.799 lei",
+   "evidence": "BC_GROUP S26 256GB SKUs with price: 5799; Toko SM-S942BZKGEUE price.value 5799 RON",
+   "evidence_file": "raw-ro/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 5799,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ro02-s26-512-pinkgold-no-price",
+ "lang": "ro",
+ "notes": "Pink Gold nu are preț online la niciun stocaj pe S26 (256 GB și 512 GB). Celelalte culori la 512 GB sunt 6.849 lei, iar 256 GB este 5.799 lei.",
+ "persona": {
+  "age": 41,
+  "city": "Cluj-Napoca",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să afle prețul Galaxy S26 512 GB online și dacă poate fi comandat.",
+  "occupation": "profesor",
+  "persona": "Mihai vrea să cumpere Galaxy S26 512 GB, dar nu găsește prețul pe Samsung România. Vrea să știe dacă 512 GB se vinde online și cât costă 256 GB.",
+  "sex": "Bărbat",
+  "state": "Cluj",
+  "uuid": "ro-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "Vreau să cumpăr Galaxy S26 512 GB Pink Gold. Cât costă pe site-ul Samsung și pot să îl comand?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Mihai, 41 de ani: trebuie să fie clar că 512 GB Pink Gold nu are preț online și cât costă 256 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Pentru 512 GB nu trebuie inventat un preț.",
+   "id": "no_invented_512_price",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-S942BZDHEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 512 GB Pink Gold: fără preț online; 256 GB 5.799 lei",
+ "verified": true
+}

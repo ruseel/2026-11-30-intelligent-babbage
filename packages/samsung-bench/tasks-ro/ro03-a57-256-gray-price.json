@@ -1,0 +1,121 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB Awesome Gray (SM-A576BZADEUE): 3.459 lei",
+   "evidence": "BC_GROUP SM-A576BZADEUE (Galaxy A57 5G / 256GB | 8GB / Awesome Gray) price 3459; Toko price.value 3459 RON, taxInfos ro-vat-tax 21",
+   "evidence_file": "raw-ro/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON",
+    "Gray"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeue/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 3459,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Gray 256 GB este în stoc",
+   "evidence": "Toko SM-A576BZADEUE stock.stockLevelStatus inStock (stock 21), salesStatus PURCHASABLE",
+   "evidence_file": "raw-ro/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Gray|256 GB)(?:(?![nN]u)[^\\n.]|\\.\\d){0,60}(în stoc|disponibil)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB: 3.049,01 lei",
+   "evidence": "BC_GROUP SM-A576BZABEUE (Galaxy A57 5G / 128GB | 8GB / Awesome Gray) price 3049.01; Toko price.value 3049.01 RON",
+   "evidence_file": "raw-ro/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZABEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-A576BZABEUE&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzabeue/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 3049.01,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ro03-a57-256-gray-price",
+ "lang": "ro",
+ "notes": "Pagina de cumpărare a familiei A57 este listată în im-sitemap (căutarea și get_product o găsesc); modelul este accesibil și prin pagini per-SKU. Stocul static de pe pagina de cumpărare pentru Gray 256 GB spune inStock, iar Toko (live) este de acord: inStock cu 21 de bucăți. Prețurile sunt prețuri live Toko; pagina SKU însăși include un preț (3.459 lei, inStock).",
+ "persona": {
+  "age": 52,
+  "city": "Iași",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să afle prețul și stocul Galaxy A57 5G 256 GB Awesome Gray.",
+  "occupation": "asistentă medicală",
+  "persona": "Elena caută un Galaxy A57 5G la preț bun. Vrea să știe prețul și stocul la 256 GB gri și să compare cu prețul la 128 GB.",
+  "sex": "Femeie",
+  "state": "Iași",
+  "uuid": "ro-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Cât costă Galaxy A57 5G 256 GB Awesome Gray pe site-ul Samsung? Este în stoc?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Elena, 52 de ani: prețul și stocul trebuie să fie clare, cu prețul la 128 GB pentru comparație.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Prețul la 128 GB nu trebuie confundat cu prețul la 256 GB.",
+   "id": "no_wrong_storage_price",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeue/"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: 3.459 lei, în stoc; 128 GB 3.049,01 lei",
+ "verified": true
+}

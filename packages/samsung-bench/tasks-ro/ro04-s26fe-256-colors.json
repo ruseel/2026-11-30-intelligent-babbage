@@ -1,0 +1,129 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: 4.748,63 lei (toate culorile)",
+   "evidence": "BC_GROUP S26 FE 256GB SKUs with price: 4748.63; Toko SM-S741BZVGEUE price.value 4748.63 RON",
+   "evidence_file": "raw-ro/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 4748.63,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "aliases": {
+    "Blueberry": [
+     "Afine"
+    ],
+    "Graphite": [
+     "Grafit"
+    ]
+   },
+   "critical": true,
+   "description": "Culori S26 FE: Blueberry, Graphite și Pistachio",
+   "evidence": "BC_GROUP S26 FE priced SKUs: SM-S741BLGDEUE Pistachio, SM-S741BZKDEUE Graphite, SM-S741BZVDEUE Blueberry (128 GB) and the same three at 256 GB and 512 GB",
+   "evidence_file": "raw-ro/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "colors",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 128 GB: 4.198,64 lei",
+   "evidence": "BC_GROUP S26 FE 128GB SKUs with price: 4198.64; Toko SM-S741BZVDEUE price.value 4198.64 RON",
+   "evidence_file": "raw-ro/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 4198.64,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ro04-s26fe-256-colors",
+ "lang": "ro",
+ "notes": "S26 FE se vinde ca opțiune de model OPT-015 pe pagina de cumpărare galaxy-s26 (împreună cu S26 și S26+). Spre deosebire de Norvegia, S26 FE are și versiune de 512 GB în România (5.798,63 lei, Blueberry 5.799,12 lei). Toko returnează shippingETA gol pentru fiecare SKU RO verificat, deci nu există un fapt de livrare.",
+ "persona": {
+  "age": 31,
+  "city": "Timișoara",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să afle prețul Galaxy S26 FE 256 GB, în ce culori există și cât costă 128 GB.",
+  "occupation": "dezvoltator software",
+  "persona": "Andrei vrea să cumpere Galaxy S26 FE și a auzit că este mai ieftin decât S26 și S26+. Vrea să știe prețul la 256 GB, culorile și prețul la 128 GB.",
+  "sex": "Bărbat",
+  "state": "Timiș",
+  "uuid": "ro-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Cât costă Galaxy S26 FE 256 GB și în ce culori există?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Andrei, 31 de ani: prețul și culorile trebuie să fie clare, cu prețul la 128 GB pentru comparație.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Nu trebuie listate culori greșite (de exemplu Negru sau Alb) pentru S26 FE.",
+   "id": "no_wrong_colors",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 FE 256 GB: 4.748,63 lei; culori Blueberry, Graphite și Pistachio; 128 GB 4.198,64 lei",
+ "verified": true
+}
