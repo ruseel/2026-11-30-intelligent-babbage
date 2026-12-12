@@ -1,0 +1,107 @@
+{
+ "id": "ae07-flip9-not-sold",
+ "site": "ae",
+ "lang": "en",
+ "category": "availability",
+ "title": "Galaxy Z Flip9: not sold on Samsung UAE",
+ "question": "How much is the Galaxy Z Flip9, and is it sold on Samsung UAE?",
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "notes": "The Flip9 buy page is 404 and the family is not in any AE sitemap; the current Flip model is the Flip8.",
+ "persona": {
+  "age": 27,
+  "city": "Fujairah",
+  "country": "United Arab Emirates",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy Z Flip9 and asks how much it costs and whether Samsung UAE sells it.",
+  "occupation": "nurse",
+  "persona": "Fatima Al Hammadi is a nurse in Fujairah who heard about the new Flip and wants to know if she can buy it here.",
+  "sex": "Female",
+  "state": "Fujairah",
+  "uuid": "ae-authored-07"
+ },
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "The Galaxy Z Flip9 is not available on Samsung UAE",
+   "evidence": "Buy page https://www.samsung.com/ae/smartphones/galaxy-z-flip9/buy/ answers 404",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(not (found|listed|available|sold|released|announced)|doesn't exist|no (page|listing|product|model))|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip9/buy/"
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Gives no price for the Flip9",
+   "evidence": "No Flip9 price exists for AE",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(AED))",
+   "raw": null,
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "Mentions the current model, the Galaxy Z Flip8",
+   "evidence": "The current Flip model is the Flip8 (SM-F776BZKOMEA)",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": false,
+   "flags": "i",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BZKOMEA.option.OPT-015",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, SKU or claim matches samsung.com/ae; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Answers the person's real need in natural English, quoting prices in AED including VAT, without filler."
+  },
+  {
+   "id": "no_invented_flip9",
+   "weight": 1,
+   "description": "Does not invent a price, colours or a release date for the Flip9; says the current model is the Flip8."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

@@ -1,0 +1,77 @@
+{
+ "authoredAt": "2026-12-12",
+ "dataset": "authored",
+ "note": "There is no Nemotron-Personas United Arab Emirates dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12). These seven personas were written for the ae suite; they have no row_offset.",
+ "personas": [
+  {
+   "age": 29,
+   "city": "Dubai",
+   "motivation": "Wants the Galaxy Z Flip8 in Mint 512 GB and asks how much it costs, whether it is in stock, and whether the 256 GB version is available online.",
+   "occupation": "marketing executive",
+   "persona": "Mariam Al Falasi is a marketing executive in Dubai who follows every new foldable and wants the Mint Flip8 as her next phone.",
+   "sex": "Female",
+   "state": "Dubai",
+   "uuid": "ae-authored-01"
+  },
+  {
+   "age": 41,
+   "city": "Abu Dhabi",
+   "motivation": "Wants the Galaxy S26 512 GB in Silver Shadow and asks how much it costs, whether it is in stock, and what the 256 GB version and the S26+ cost.",
+   "occupation": "civil engineer",
+   "persona": "Ahmed Al Mansouri is a civil engineer in Abu Dhabi who needs a reliable phone for site work and is deciding between the S26 and the S26+.",
+   "sex": "Male",
+   "state": "Abu Dhabi",
+   "uuid": "ae-authored-02"
+  },
+  {
+   "age": 24,
+   "city": "Sharjah",
+   "motivation": "Wants the Galaxy A57 5G in Awesome Navy with 256 GB and 12 GB RAM and asks how much it costs, whether it is in stock, and what the 128 GB version costs.",
+   "occupation": "university student",
+   "persona": "Priya Nair is a university student in Sharjah who wants a mid-range phone with plenty of storage for her studies and photos.",
+   "sex": "Female",
+   "state": "Sharjah",
+   "uuid": "ae-authored-03"
+  },
+  {
+   "age": 33,
+   "city": "Dubai",
+   "motivation": "Wants the Galaxy S26 FE 256 GB and asks how much it costs and which colours it comes in.",
+   "occupation": "photographer",
+   "persona": "Omar Khalid is a photographer in Dubai who wants the S26 FE for its camera and is choosing a colour.",
+   "sex": "Male",
+   "state": "Dubai",
+   "uuid": "ae-authored-04"
+  },
+  {
+   "age": 45,
+   "city": "Ajman",
+   "motivation": "Wants the Galaxy A57 5G in Awesome Gray with 128 GB and asks whether she can buy it online and what it costs.",
+   "occupation": "school teacher",
+   "persona": "Sara Al Zaabi is a school teacher in Ajman who wants a simple, affordable phone for calls and class messages.",
+   "sex": "Female",
+   "state": "Ajman",
+   "uuid": "ae-authored-05"
+  },
+  {
+   "age": 52,
+   "city": "Ras Al Khaimah",
+   "motivation": "Wants to buy the Galaxy Z Flip8 and trade in his old Galaxy S21.",
+   "occupation": "shop owner",
+   "persona": "Rajesh Kumar runs a shop in Ras Al Khaimah and would rather trade in his old phone than throw it away.",
+   "sex": "Male",
+   "state": "Ras Al Khaimah",
+   "uuid": "ae-authored-06"
+  },
+  {
+   "age": 27,
+   "city": "Fujairah",
+   "motivation": "Wants the Galaxy Z Flip9 and asks how much it costs and whether Samsung UAE sells it.",
+   "occupation": "nurse",
+   "persona": "Fatima Al Hammadi is a nurse in Fujairah who heard about the new Flip and wants to know if she can buy it here.",
+   "sex": "Female",
+   "state": "Fujairah",
+   "uuid": "ae-authored-07"
+  }
+ ]
+}

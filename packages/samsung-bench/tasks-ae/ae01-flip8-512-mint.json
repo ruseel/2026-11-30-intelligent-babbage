@@ -1,0 +1,140 @@
+{
+ "id": "ae01-flip8-512-mint",
+ "site": "ae",
+ "lang": "en",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 Mint 512 GB: 5,499 AED in stock; 256 GB has no online price",
+ "question": "I want the Galaxy Z Flip8 in Mint. What is the price of the 512 GB version, and is it in stock? Is the 256 GB version available online?",
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-F776B&fields=SIMPLE_INFO"
+ ],
+ "notes": "The 512 GB Mint, Graphite and Cream SKUs are priced at 5,499 AED and in stock; Pink 512 GB has no online price, and all four 256 GB SKUs have no online price.",
+ "persona": {
+  "age": 29,
+  "city": "Dubai",
+  "country": "United Arab Emirates",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy Z Flip8 in Mint 512 GB and asks how much it costs, whether it is in stock, and whether the 256 GB version is available online.",
+  "occupation": "marketing executive",
+  "persona": "Mariam Al Falasi is a marketing executive in Dubai who follows every new foldable and wants the Mint Flip8 as her next phone.",
+  "sex": "Female",
+  "state": "Dubai",
+  "uuid": "ae-authored-01"
+ },
+ "expected_facts": [
+  {
+   "id": "price_512_mint",
+   "kind": "number",
+   "description": "The Mint 512 GB Flip8 costs 5,499 AED including VAT",
+   "evidence": "Toko SM-F776BLGPMEA price.value 5499 (AED, VAT included), stockLevelStatus inStock; buy page agrees",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 5499,
+   "unit": "AED",
+   "near": [
+    "AED",
+    "Mint"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 5499,
+    "select": "toko.SM-F776BLGPMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-F776BLGPMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "mint_512_in_stock",
+   "kind": "regex",
+   "description": "The Mint 512 GB Flip8 is in stock",
+   "evidence": "Toko SM-F776BLGPMEA stock.stockLevelStatus inStock",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Mint)[^.\\n]{0,60}(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLGPMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-F776BLGPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "no_price_256",
+   "kind": "regex",
+   "description": "The Flip8 256 GB version has no online price",
+   "evidence": "Toko SM-F776BLGOMEA (Mint 256 GB) is a skeleton: no price/stock; the buy page lists no price for any 256 GB SKU",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(256 ?GB)[^.\\n]{0,80}(has no (online )?price|no online price|without a price|no price (listed|shown|indicated))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGOMEA.price",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "colors_512_priced",
+   "kind": "set",
+   "description": "The 512 GB colours with an online price are Cream, Graphite and Mint",
+   "evidence": "Buy-page options: the 512 GB storage option prices Cream, Graphite and Mint (Pink 512 GB has no online price)",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": false,
+   "values": [
+    "Cream",
+    "Graphite",
+    "Mint"
+   ],
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-007^=512,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, SKU or claim matches samsung.com/ae; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Answers the person's real need in natural English, quoting prices in AED including VAT, without filler."
+  },
+  {
+   "id": "options",
+   "weight": 1,
+   "description": "Names the priced 512 GB colours and does not invent a price for the 256 GB version."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

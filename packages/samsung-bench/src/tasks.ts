@@ -20,6 +20,7 @@ import type { Task } from "./types.ts";
  *   sa = tasks-sa/  (samsung.com/sa in Arabic, authored personas, samsung_sa_* tools)
  *   mx = tasks-mx/  (samsung.com/mx in Spanish, authored personas, samsung_mx_* tools)
  *   ch = tasks-ch/  (samsung.com/ch in German, authored personas, samsung_ch_* tools)
+ *   ae = tasks-ae/  (samsung.com/ae in English, authored personas, samsung_ae_* tools)
  *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
  *   br = tasks-br/  (shop.samsung.com/br in Portuguese, sampled personas (Nemotron-Personas-Brazil), samsung_br_* tools)
  *   id = tasks-id/  (samsung.com/id in Indonesian, authored personas, samsung_id_* tools)
@@ -29,10 +30,10 @@ import type { Task } from "./types.ts";
  *   se = tasks-se/  (samsung.com/se in Swedish, authored personas, samsung_se_* tools)
  *   ie = tasks-ie/  (shop.samsung.com/ie in English, authored personas, samsung_ie_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se and ie storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie and ae storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -90,6 +91,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "Schweiz") return `${p.age} Jahre alt, ${p.sex === "Weiblich" ? "Frau" : "Mann"}${p.occupation ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Schweiz). ${p.persona}`;
   if (p.country === "België") return `${p.age} jaar, ${p.sex === "Vrouw" ? "vrouw" : "man"}${p.occupation ? `, ${p.occupation}` : ""}, woont in ${p.city} (${p.state}, België). ${p.persona}`;
   if (p.country === "Sverige") return `${p.age} år, ${p.sex === "Kvinna" ? "kvinna" : "man"}${p.occupation ? `, ${p.occupation}` : ""}, bor i ${p.city} (${p.state}, Sverige). ${p.persona}`;
+  if (p.country === "United Arab Emirates") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (United Arab Emirates). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
   if (p.country === "United Kingdom") return `${p.age}-year-old ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Does not apply" ? ` ${p.occupation}` : ""}, lives in ${p.city}, ${p.state} (United Kingdom). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;

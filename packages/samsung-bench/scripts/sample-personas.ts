@@ -30,6 +30,7 @@
  * splits (nl_BE, fr_BE, de_BE, en_BE, 300,000 rows each); the Dutch nl_BE split matches the samsung.com/be
  * baseline language, so the profile carries split nl_BE and total 300000.
  * (There is no Nemotron-Personas Sweden dataset; the se suite's personas are authored, see personas/authored-se.json.)
+ * (There is no Nemotron-Personas United Arab Emirates dataset; the ae suite's personas are authored, see personas/authored-ae.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.

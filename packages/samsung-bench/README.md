@@ -588,6 +588,29 @@ The fact checks read Israeli shekel notation ("3,999 ₪", "1,749.00 ₪") and H
 Fixtures: `test/fixtures/{reference,wrong}-answers-il.json`; tests: `test/suites-il.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-il.ts` (GET only), then `npm run validate -- --suite il`.
 
+## United Arab Emirates suite (`--suite ae`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au and tr: `tasks-ae/`, `site: "ae"`, not part of `--suite all`. The pi-durable
+adapter routes it to `AeSamsungService` + `createAeSamsungExtension()` (`samsung_ae_search`, `samsung_ae_get_product`,
+`samsung_ae_search_sku_pages`, `samsung_ae_get_sku_page`) with its own limiter and cache scope. There is no AE trade-in tool:
+no public GET endpoint quotes a device (AE is not in the buy pages' `newHybrisGpvTradein` list, GPV `are/ae` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/ae and AED including 5 % VAT.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-ae.json`: there is no Nemotron-Personas United Arab Emirates dataset on
+Hugging Face as of 2026-12-12):
+- ae01: Flip8 Mint 512GB is 5,499 AED and in stock; the priced 512GB colours are Mint, Graphite and Cream — Pink 512GB has no online price, and no 256GB SKU has one.
+- ae02: Galaxy S26 512GB Silver Shadow is 4,799 AED and out of stock; the 256GB version is 3,999 AED; the S26+ 512GB is 5,499 AED.
+- ae03: Galaxy A57 5G Awesome Navy 256GB / 12GB is 2,619 AED and in stock; the 128GB version is 1,919 AED. Only Navy has a 256GB / 12GB price.
+- ae04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); the per-SKU page lists the same 3,059 AED, no promotion.
+- ae05: Galaxy A57 5G Awesome Gray 128GB has no online price (per-SKU page with a schema.org Product but no offer, and no Toko entry).
+- ae06: trade-in for an S21: only the page's "up to 1,630 AED" notice (tradeInDiscountPrice; the AE pages carry no tradeInText), no device quote (capability boundary).
+- ae07: Galaxy Z Flip9 is not sold.
+
+The fact checks read AED notation ("5,499 AED") and English negations (no, not, not available, out of stock, not sold).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ae.json`; tests: `test/suites-ae.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ae.ts` (GET only), then `npm run validate -- --suite ae`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

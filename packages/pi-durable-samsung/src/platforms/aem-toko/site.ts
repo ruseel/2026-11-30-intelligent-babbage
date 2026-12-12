@@ -139,6 +139,12 @@ export type AemTokoSite = {
  * im-sitemap.xml; A17 has no family buy page (its per-SKU pages are in im-sitemap.xml). The S26 FE has no family buy
  * page and no per-SKU /buy/ URLs: it is sold as an OPT-015 model option of the galaxy-s26 buy page. The SE
  * b2c-sitemap.xml answered 200 to a bare curl, like TR's.
+ * AE, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/ae (bcNewHyvStoreDomain on the buy
+ * pages; newBcStoreDomain is shop.samsung.com). ae is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl);
+ * sku-devices are/ae and gbr/ae are 404s. AE trade-in values only come from servicesv2, so AE has no exchange entry.
+ * Toko taxInfos carry ae-vat-tax 5. The site's default language is English (en-AE). The Flip8 / S26 family buy
+ * im-sitemap.xml; A17 has no family buy page (404). The AE b2c-sitemap.xml is a sitemap index (vd, memory, im, da,
+ * assorted) and answers 200 to a bare curl.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -159,6 +165,7 @@ export const AEM_TOKO_SITES = {
   ch: { siteCode: "ch", pageRoot: "https://www.samsung.com/ch/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   be: { siteCode: "be", pageRoot: "https://www.samsung.com/be/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "bel" }, extraSitemaps: ["top_sitemap.xml"] },
   se: { siteCode: "se", pageRoot: "https://www.samsung.com/se/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  ae: { siteCode: "ae", pageRoot: "https://www.samsung.com/ae/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;
