@@ -1,0 +1,85 @@
+[
+ {
+  "code": "SM-A176BZKAEUB",
+  "stock": {
+   "stockLevelStatus": "lowStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "SEK",
+   "value": 3490.0,
+   "priceType": "BUY",
+   "formattedValue": "3 490,00 kr",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "se-weee-tax",
+    "value": 0.0,
+    "absolute": true
+   },
+   {
+    "code": "se-chemical-tax",
+    "value": 0.0,
+    "absolute": true
+   },
+   {
+    "code": "se-copyfee-tax",
+    "value": 0.0,
+    "absolute": true
+   },
+   {
+    "code": "se-vat-tax",
+    "value": 25.0,
+    "absolute": false
+   }
+  ],
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Rekommenderade produkter",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+ försäkring",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0,
+  "shippingETA": ""
+ }
+]

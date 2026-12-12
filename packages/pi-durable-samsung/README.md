@@ -116,6 +116,12 @@ src/markets/ch/        ChSamsungService, createChSamsungExtension(): samsung_ch_
                        per-SKU pages carry stray JSON-LD offers (320.93–419 CHF) with an empty list price, which are not shop
                        prices. No trade-in: CH values only come from servicesv2.
                        Export "pi-durable-samsung/ch".
+src/markets/se/        SeSamsungService, createSeSamsungExtension(): samsung_se_search / samsung_se_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_se_search_sku_pages / samsung_se_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits under /galaxy-a/ and is listed
+                       in im-sitemap.xml; Galaxy A17 5G: schema.org Product offer + Toko live for the 128 GB variants, unlike DE/IT).
+                       SEK including 25 % moms. Toko lives on api.shop.samsung.com (unlike TR/IN). No trade-in: SE values only come
+                       from servicesv2. Export "pi-durable-samsung/se".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

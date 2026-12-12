@@ -125,6 +125,14 @@ export type AemTokoSite = {
  * groupName values are store codes (BE_B8, BE_M1/M2, BE_A57), not model names. The BE im-sitemap lists no
  * plain-S26 per-SKU pages; the S26+ ones use galaxy-s26-plus slugs. Akamai intermittently 403s individual BE
  * URLs (s26 buy page, b2c-sitemap.xml); a retry answers 200.
+ * SE, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/se (the buy pages' hybrisStoreDomain;
+ * the p1-smi CDN host is not used). se is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl);
+ * sku-devices swe/se and gbr/se are 404s (TradeInDeviceNotFound). SE trade-in values only come from servicesv2, so SE
+ * has no exchange entry. Toko taxInfos carry se-vat-tax 25 (plus se-weee-tax, se-chemical-tax and se-copyfee-tax at 0)
+ * and Toko shippingETA is empty for SE SKUs. The A57 buy page (/smartphones/galaxy-a/galaxy-a57-5g/buy/) is listed in
+ * im-sitemap.xml; A17 has no family buy page (its per-SKU pages are in im-sitemap.xml). The S26 FE has no family buy
+ * page and no per-SKU /buy/ URLs: it is sold as an OPT-015 model option of the galaxy-s26 buy page. The SE
+ * b2c-sitemap.xml answered 200 to a bare curl, like TR's.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -143,6 +151,7 @@ export const AEM_TOKO_SITES = {
   pl: { siteCode: "pl", pageRoot: "https://www.samsung.com/pl/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   ch: { siteCode: "ch", pageRoot: "https://www.samsung.com/ch/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   be: { siteCode: "be", pageRoot: "https://www.samsung.com/be/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "bel" }, extraSitemaps: ["top_sitemap.xml"] },
+  se: { siteCode: "se", pageRoot: "https://www.samsung.com/se/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;

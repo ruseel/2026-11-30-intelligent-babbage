@@ -465,9 +465,42 @@ Not graded: trade-in amounts per device beyond the iPhone 15 Pro 128GB quote in 
 The BE personas are sampled from `nvidia/Nemotron-Personas-Belgium` (nl_BE split, seed 20261212, 7 personas, 0 skipped,
 `personas/sampled-be.json`).
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be) — raw-crosscheck.json
+## Sweden suite (tasks-se/) — raw-se/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL and BE
+Fetched 2026-12-12 06:05–06:06 UTC (15:05–15:06 KST) with GET requests only, through `SeSamsungService`
+(`scripts/snapshot-se.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKAEUB.json` (Galaxy A17 5G Black 128 GB:
+page offer 3.490 kr inStock, Toko lowStock 1), `lib_sku_SM-A176BZKDEUB.json` (Galaxy A17 5G Black 256 GB: no offer, no
+Toko entry), `lib_sku_SM-A576BDBBEUB.json` (Galaxy A57 5G Navy 128 GB: page offer 6.490 kr inStock, Toko inStock 16),
+`lib_sku_SM-A576BZABEUB.json` and `lib_sku_SM-A576BZADEUB.json` (Galaxy A57 5G Gray 128/256 GB: 6.490/7.490 kr,
+inStock 14/12), `lib_sku_SM-S741BZVGEUB.json` (Galaxy S26 FE Blueberry 256 GB: promo 8.690 kr, list 10.690 kr, inStock).
+24 facts, all verified. Source URLs: www.samsung.com/se/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/se/products?fields=SIMPLE_INFO`. Prices are SEK including
+25 % moms (`taxInfos`: se-vat-tax 25; se-weee-tax, se-chemical-tax and se-copyfee-tax all 0).
+
+Unlike DE/IT, the A17 5G DOES have online prices in Sweden, but only for 128 GB (3.490 kr in Black, Blue and Gray);
+the 256 GB codes have no page offer and no Toko entry, and there is no A17 family buy page. S26 Pink Gold, Silver
+Shadow and White 512 GB, and Flip8 Mint 512 GB have no online price. Cream 256 GB is priced (15.490 kr) but out of
+stock. The S26 FE is an OPT-015 model option of the galaxy-s26 page with a running promotion (256 GB 8.690 kr against
+a 10.690 kr list price; 128 GB 7.490 kr against 9.490 kr). Toko returns an empty `shippingETA` for SE, so there is no
+delivery information to report.
+
+The storefront edge intermittently bot-checks plain GETs: during the raw cross-check, individual Toko product queries
+returned an HTML error page instead of JSON (SM-F776BLGGEUB, SM-A176BZKDEUB and SM-F776BZWGEUB on successive runs) and
+the Flip9 buy page once answered 403 instead of 404; re-runs passed, so the values are stable but plain GETs are
+sometimes refused.
+
+Not graded: trade-in amounts per device (SE is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices swe/se
+and gbr/se return 404; the only public figure is the buy page's tradeInDiscountPrice 9.601 kr, min 1.686 kr, with no
+tradeInText), installments and offers.
+The SE personas are authored (`personas/authored-se.json`): there is no Nemotron-Personas Sweden dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE and SE
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -479,7 +512,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries. BE run 2026-12-12 06:12:27 UTC (15:12 KST): 22 bindings, all match. Merged digest: 384 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries. BE run 2026-12-12 06:12:27 UTC (15:12 KST): 22 bindings, all match. Merged digest: 384 entries. SE run 2026-12-12 06:09:45 UTC (15:09 KST): 21 bindings, all match. Merged digest: 405 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
