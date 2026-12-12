@@ -9,8 +9,8 @@ import type { Task } from "./types.ts";
  *   jp = tasks-jp/  (samsung.com/jp in Japanese, Nemotron-Personas-Japan, samsung_jp_* tools)
  *   cn = tasks-cn/  (samsung.com.cn in Simplified Chinese, authored personas, samsung_cn_* tools)
  *   ca = tasks-ca/  (samsung.com/ca in English, authored personas, samsung_ca_* tools)
- *   de = tasks-de/  (samsung.com/de in German, authored personas, samsung_de_* tools)
- *   fr = tasks-fr/  (samsung.com/fr in French, authored personas, samsung_fr_* tools)
+ *   de = tasks-de/  (samsung.com/de in German, sampled personas (Nemotron-Personas-Germany), samsung_de_* tools)
+ *   fr = tasks-fr/  (samsung.com/fr in French, sampled personas (Nemotron-Personas-France), samsung_fr_* tools)
  */
 export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr" } as const;
 export type SuiteName = keyof typeof SUITES;

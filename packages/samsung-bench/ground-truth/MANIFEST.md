@@ -122,6 +122,8 @@ Source URLs: www.samsung.com/fr/ buy and per-SKU pages and Toko
 
 Not graded: trade-in amounts per device (GPV has no French store: sku-devices fra/fr returns 404 TradeInDeviceNotFound; Toko
 `availableServices` says `tradein: false`; the only public figure is the buy page's "jusqu'à 385 €" notice), installments and offers.
+Note on fr06 `no_device_quote`: its raw binding only confirms the general "reprise de vos anciens appareils" notice exists on the page;
+the absence of a per-device quote rests on the GPV 404 recorded in that fact's evidence, not on the binding.
 The FR personas are sampled from `nvidia/Nemotron-Personas-France` (`personas/sampled-fr.json`, seed 20261212, 7 personas, 0 skipped; first sampled 2026-12-12T01:05Z). An earlier sampling attempt the same day failed with a datasets-server timeout and the suite temporarily used authored personas; those were replaced by the sampled ones.
 
 ## Raw cross-check (jp, cn, ca, de, fr) — raw-crosscheck.json

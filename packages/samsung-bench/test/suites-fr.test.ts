@@ -84,6 +84,20 @@ test("fr grader: negations, promotion vs list price, no invented prices", () => 
   assert.equal(checkFact(a17, "L'A17 5G est à 299 €.").pass, false);
 });
 
+test("fr grader: natural phrasings for no-price / no-quote facts (review P1)", () => {
+  // Reference variants in different words than the fact descriptions, so the
+  // oracle's 7/7 does not only prove the regexes match their own wording.
+  const white = fact("fr02", "no_page_price");
+  assert.equal(checkFact(white, "Le prix du Blanc 512 Go n'est pas indiqué.").pass, true);
+  assert.equal(checkFact(white, "Le Blanc 512 Go coûte 1 499 €.").pass, false);
+  const quote = fact("fr06", "no_device_quote");
+  assert.equal(checkFact(quote, "Le montant de reprise du S21 n'est connu que dans le parcours de reprise pendant la commande.").pass, true);
+  assert.equal(checkFact(quote, "Pour votre Galaxy S21, Samsung vous donnera 250 € de reprise sur le Flip8.").pass, false);
+  // The natural fr06 sentence invents no amount, so the negate fact still passes.
+  const invented = fact("fr06", "no_invented_s21_value");
+  assert.equal(checkFact(invented, "Le montant de reprise du S21 n'est connu que dans le parcours de reprise pendant la commande.").pass, true);
+});
+
 test("fr persona text and judge prompt", () => {
   const t = tasks.find((x) => x.id.startsWith("fr05"))!;
   assert.equal(personaLocation(t), "Saint-Maurice, Val-de-Marne");

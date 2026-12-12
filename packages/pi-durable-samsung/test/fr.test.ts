@@ -74,7 +74,7 @@ test("fr getProduct: flat 404 falls back to the series buy page; EUR with 20 % V
   assert.equal(icy.skuCount, 8);
 });
 
-test("fr getProduct: Flip8 Mint is in stock at 1 499 €; Cream 512 GB has no page price and is out of stock", async () => {
+test("fr getProduct: Flip8 Mint is in stock at 1 499 €; Blanc (Cream) 512 GB has no page price and is out of stock", async () => {
   const { svc } = service();
   const mint = await svc.getProduct({ family: "galaxy-z-flip8" }, { filter: { color: "mint" } });
   assert.deepEqual(
@@ -84,10 +84,10 @@ test("fr getProduct: Flip8 Mint is in stock at 1 499 €; Cream 512 GB has no pa
       ["512Go｜12Go", 1499, "inStock", ""],
     ],
   );
-  const cream = await svc.getProduct({ family: "galaxy-z-flip8" }, { filter: { color: "blanc" } });
-  const cream512 = cream.products.find((s) => s.modelCode === "SM-F776BZWHEUB")!;
-  assert.equal(cream512.price, undefined, "no page price for the Cream 512 GB SKU");
-  assert.equal(cream512.live?.stock?.stockLevelStatus, "outOfStock");
+  const blanc = await svc.getProduct({ family: "galaxy-z-flip8" }, { filter: { color: "blanc" } });
+  const blanc512 = blanc.products.find((s) => s.modelCode === "SM-F776BZWHEUB")!;
+  assert.equal(blanc512.price, undefined, "no page price for the Blanc (Cream) 512 GB SKU");
+  assert.equal(blanc512.live?.stock?.stockLevelStatus, "outOfStock");
   await assert.rejects(svc.getProduct({ family: "galaxy-z-flip8" }, { filter: { color: "Blau" } }), (e: { code?: string; didYouMean?: string[] }) => e.code === "unknown_sku" && (e.didYouMean ?? []).some((v) => v.startsWith("Vert d'eau")));
   await assert.rejects(svc.getProduct({ family: "galaxy-z-flip9" }), (e: { code?: string; didYouMean?: string[] }) => e.code === "unknown_family" && e.didYouMean?.[0] === "galaxy-z-flip8");
 });
