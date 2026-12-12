@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:56:46.939Z",
+  "generatedAt": "2026-12-12T06:04:45.537Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -221,6 +221,236 @@
       "status": 200,
       "sha256": "2fc2ce6b0a64725257a2d0ca0e88aa5313e030972f3b28b137ff01a4ce9232bf",
       "fetchedAt": "2026-12-12T04:46:05.099Z"
+    },
+    "br01-flip8-512-rosa-stock/in_stock_512_colors": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12614",
+      "select": "vtex.where(available=true).color",
+      "expected": [
+        "Rosa",
+        "Verde Menta"
+      ],
+      "got": [
+        "Rosa",
+        "Verde Menta"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "91c15b29ce9fc6660541ea6ff46a2a0cba64cab0728637cbef2bbd20522db45c",
+      "fetchedAt": "2026-12-12T02:02:55.864Z"
+    },
+    "br01-flip8-512-rosa-stock/price_512": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12614",
+      "select": "vtex.SM-F776BLIXZTO.price",
+      "expected": 10799,
+      "got": 10799,
+      "ok": true,
+      "status": 200,
+      "sha256": "91c15b29ce9fc6660541ea6ff46a2a0cba64cab0728637cbef2bbd20522db45c",
+      "fetchedAt": "2026-12-12T02:02:55.864Z"
+    },
+    "br01-flip8-512-rosa-stock/rosa_in_stock": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12614",
+      "select": "vtex.SM-F776BLIXZTO.isAvailable",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "91c15b29ce9fc6660541ea6ff46a2a0cba64cab0728637cbef2bbd20522db45c",
+      "fetchedAt": "2026-12-12T02:02:55.864Z"
+    },
+    "br02-flip8-256-out-of-stock/all_out_of_stock": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12616",
+      "select": "vtex.where(available=false).color",
+      "expected": [
+        "Branco",
+        "Preto",
+        "Rosa",
+        "Verde Menta"
+      ],
+      "got": [
+        "Branco",
+        "Preto",
+        "Rosa",
+        "Verde Menta"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "3acd4864fb6d89c2f2214cdcf10fa8d20e60da47342d47e069dc6fc3a570500c",
+      "fetchedAt": "2026-12-12T02:02:57.709Z"
+    },
+    "br02-flip8-256-out-of-stock/price_256": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12616",
+      "select": "vtex.SM-F776BZKWZTO.price",
+      "expected": 9199,
+      "got": 9199,
+      "ok": true,
+      "status": 200,
+      "sha256": "3acd4864fb6d89c2f2214cdcf10fa8d20e60da47342d47e069dc6fc3a570500c",
+      "fetchedAt": "2026-12-12T02:02:57.709Z"
+    },
+    "br03-s26-512-promo-price/list_price": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:11145",
+      "select": "vtex.SM-S942BZVUZTO.listPrice",
+      "expected": 9399,
+      "got": 9399,
+      "ok": true,
+      "status": 200,
+      "sha256": "b2d59cfc78a56c66d487122c1066fb22b7fa9c5e8af23c7e4926aa0d01ce4f0b",
+      "fetchedAt": "2026-12-12T02:02:59.673Z"
+    },
+    "br03-s26-512-promo-price/pix_price": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:11145",
+      "select": "vtex.SM-S942BZVUZTO.pixPrice",
+      "expected": 6299,
+      "got": 6299,
+      "ok": true,
+      "status": 200,
+      "sha256": "b2d59cfc78a56c66d487122c1066fb22b7fa9c5e8af23c7e4926aa0d01ce4f0b",
+      "fetchedAt": "2026-12-12T02:02:59.673Z"
+    },
+    "br03-s26-512-promo-price/promo_price": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:11145",
+      "select": "vtex.SM-S942BZVUZTO.price",
+      "expected": 6998.89,
+      "got": 6998.89,
+      "ok": true,
+      "status": 200,
+      "sha256": "b2d59cfc78a56c66d487122c1066fb22b7fa9c5e8af23c7e4926aa0d01ce4f0b",
+      "fetchedAt": "2026-12-12T02:02:59.673Z"
+    },
+    "br04-s26fe-256/fe_colors_in_stock": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:13324",
+      "select": "vtex.where(available=true).color",
+      "expected": [
+        "Azul Cobalto",
+        "Grafite",
+        "Verde Pistache"
+      ],
+      "got": [
+        "Azul Cobalto",
+        "Grafite",
+        "Verde Pistache"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "c794eb0b7b7a7b3ff397478bba6e062a1f2f39f7a65c3fca50644fba2589fa76",
+      "fetchedAt": "2026-12-12T02:03:01.527Z"
+    },
+    "br04-s26fe-256/price_fe_128": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:13321",
+      "select": "vtex.SM-S741BZKJZTO.price",
+      "expected": 5499,
+      "got": 5499,
+      "ok": true,
+      "status": 200,
+      "sha256": "3e42050f2dd2dd7d65082f196aab5d203cfbcf16b4ad0dfdac54dcdaeab02b07",
+      "fetchedAt": "2026-12-12T02:03:03.417Z"
+    },
+    "br04-s26fe-256/price_fe_256": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:13324",
+      "select": "vtex.SM-S741BZKKZTO.price",
+      "expected": 6299,
+      "got": 6299,
+      "ok": true,
+      "status": 200,
+      "sha256": "c794eb0b7b7a7b3ff397478bba6e062a1f2f39f7a65c3fca50644fba2589fa76",
+      "fetchedAt": "2026-12-12T02:03:01.527Z"
+    },
+    "br05-a17-online-price/a17_5g_in_stock": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:9723",
+      "select": "vtex.where(available=true).color",
+      "expected": [
+        "Azul",
+        "Cinza",
+        "Preto"
+      ],
+      "got": [
+        "Azul",
+        "Cinza",
+        "Preto"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "06368f4bcfb5ce979270672e7051dacccf081189adbbf77d2e76ffe83b9e6c66",
+      "fetchedAt": "2026-12-12T02:03:05.371Z"
+    },
+    "br05-a17-online-price/price_a17_5g_128": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:9723",
+      "select": "vtex.SM-A176BZAOZTO.price",
+      "expected": 1999,
+      "got": 1999,
+      "ok": true,
+      "status": 200,
+      "sha256": "06368f4bcfb5ce979270672e7051dacccf081189adbbf77d2e76ffe83b9e6c66",
+      "fetchedAt": "2026-12-12T02:03:05.371Z"
+    },
+    "br05-a17-online-price/price_a17_5g_256": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:9724",
+      "select": "vtex.SM-A176BZAQZTO.price",
+      "expected": 2749,
+      "got": 2749,
+      "ok": true,
+      "status": 200,
+      "sha256": "c241a926991a8f127c180ab8f7761f7ae5e7081eb368f37a3528c0a172f94dae",
+      "fetchedAt": "2026-12-12T02:03:07.304Z"
+    },
+    "br06-trade-in-no-quote/no_device_quote": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/galaxy-z-flip8-512gb/p",
+      "select": "contains:Troca Smart",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "d54993de4bf7764a90fd4852306d14158e07ae52cfea538d7ffda87a7d6d02eb",
+      "fetchedAt": "2026-12-12T02:03:11.220Z"
+    },
+    "br06-trade-in-no-quote/upto_4000": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/galaxy-z-flip8-512gb/p",
+      "select": "pdp.tradeInMaxValue",
+      "expected": 4000,
+      "got": 4000,
+      "ok": true,
+      "status": 200,
+      "sha256": "d54993de4bf7764a90fd4852306d14158e07ae52cfea538d7ffda87a7d6d02eb",
+      "fetchedAt": "2026-12-12T02:03:11.220Z"
+    },
+    "br07-flip9-not-sold/mentions_flip8": {
+      "suite": "br",
+      "url": "https://shop.samsung.com/br/sitemap/product-1.xml",
+      "select": "contains:https://shop.samsung.com/br/galaxy-z-flip8/p",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "a8e0c0a91d4641574b84b4e3b293e905500028e11db8f5a4672189eb6385eb40",
+      "fetchedAt": "2026-12-12T02:03:15.814Z"
+    },
+    "br07-flip9-not-sold/not_found": {
+      "suite": "br",
+      "url": "https://www.samsung.com/br/smartphones/galaxy-z-flip9/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "95bd9ffc43e0fe0a8ec3953e0c8cd94805a3ad79954e5b461b60d43239983041",
+      "fetchedAt": "2026-12-12T02:03:13.739Z"
     },
     "c01-flip8-512-green/price_512": {
       "suite": "cn",
@@ -674,6 +904,274 @@
       "status": 404,
       "sha256": "ed464d61f7493b529feb3c9d3d4b7a0d09607c59ed32e92ae8449d11753e79e0",
       "fetchedAt": "2026-12-11T23:24:48.714Z"
+    },
+    "ch01-flip8-mint-no-price/colors_256": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(code$=EUE).option.OPT-031",
+      "expected": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "got": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "4859693693196ac09bf131bbcf001176185f4969fc3409919fc767ef633e3f77",
+      "fetchedAt": "2026-12-12T06:04:02.542Z"
+    },
+    "ch01-flip8-mint-no-price/no_price_256": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGGEUE.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "4859693693196ac09bf131bbcf001176185f4969fc3409919fc767ef633e3f77",
+      "fetchedAt": "2026-12-12T06:04:02.542Z"
+    },
+    "ch01-flip8-mint-no-price/no_price_512": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGHEUE.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "4859693693196ac09bf131bbcf001176185f4969fc3409919fc767ef633e3f77",
+      "fetchedAt": "2026-12-12T06:04:02.542Z"
+    },
+    "ch02-s26-512-pinkgold/pinkgold_out_of_stock": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S942BZDHEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZDHEUE.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "7e2bfcbc89c530d3e6241f06c86734209f29cacce7e177704e5b2d7bd1a8f711",
+      "fetchedAt": "2026-12-12T06:04:05.623Z"
+    },
+    "ch02-s26-512-pinkgold/price_256": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S942BZDGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZDGEUE.price.value",
+      "expected": 979,
+      "got": 979,
+      "ok": true,
+      "status": 200,
+      "sha256": "c7f35f3ca06c0440cd8cb4576efcfa52a4f71e49a9ae1c931632148bdefdc232",
+      "fetchedAt": "2026-12-12T06:04:07.911Z"
+    },
+    "ch02-s26-512-pinkgold/price_512_pinkgold": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S942BZDHEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZDHEUE.price.value",
+      "expected": 1129,
+      "got": 1129,
+      "ok": true,
+      "status": 200,
+      "sha256": "7e2bfcbc89c530d3e6241f06c86734209f29cacce7e177704e5b2d7bd1a8f711",
+      "fetchedAt": "2026-12-12T06:04:05.623Z"
+    },
+    "ch02-s26-512-pinkgold/price_s26plus_256": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S947BZDDEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S947BZDDEUE.price.value",
+      "expected": 1159,
+      "got": 1159,
+      "ok": true,
+      "status": 200,
+      "sha256": "f66f1c6d0f3e96f6cb74bd5ff2a1da9929a73c361bf0df27837560fffe9b2121",
+      "fetchedAt": "2026-12-12T06:04:10.263Z"
+    },
+    "ch03-a57-256-lilac/colors_256": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "select": "bc.where(OPT-007=256 GB | 8 GB,priced).option.OPT-027",
+      "expected": [
+        "Awesome Icyblue",
+        "Awesome Lilac",
+        "Awesome Navy"
+      ],
+      "got": [
+        "Awesome Icyblue",
+        "Awesome Lilac",
+        "Awesome Navy"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "981da0bd314c4e73c37cf7d8cfe5e87839a11d4893de01e61b5176a4c253836f",
+      "fetchedAt": "2026-12-12T06:04:15.717Z"
+    },
+    "ch03-a57-256-lilac/lilac_out_of_stock": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-A576BZVDEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZVDEUE.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "eaf81c952a6e904496a06395946f043b9d1512d97cfb68292ef7545ababb5746",
+      "fetchedAt": "2026-12-12T06:04:12.411Z"
+    },
+    "ch03-a57-256-lilac/price_256_lilac": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-A576BZVDEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZVDEUE.price.value",
+      "expected": 549,
+      "got": 549,
+      "ok": true,
+      "status": 200,
+      "sha256": "eaf81c952a6e904496a06395946f043b9d1512d97cfb68292ef7545ababb5746",
+      "fetchedAt": "2026-12-12T06:04:12.411Z"
+    },
+    "ch03-a57-256-lilac/promo_256_lilac": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-A576BZVDEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZVDEUE.promotionPrice.value",
+      "expected": 349,
+      "got": 349,
+      "ok": true,
+      "status": 200,
+      "sha256": "eaf81c952a6e904496a06395946f043b9d1512d97cfb68292ef7545ababb5746",
+      "fetchedAt": "2026-12-12T06:04:12.411Z"
+    },
+    "ch04-s26fe-256-colors/colors_fe": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+      "expected": [
+        "Blueberry",
+        "Graphite",
+        "Pistachio"
+      ],
+      "got": [
+        "Blueberry",
+        "Graphite",
+        "Pistachio"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "b4a4725a8030ef835c7d9462bd91e79fb22198dedc7f39a84d1058af25b95b0a",
+      "fetchedAt": "2026-12-12T06:04:21.622Z"
+    },
+    "ch04-s26fe-256-colors/price_128_list": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S741BLGDEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BLGDEUE.price.value",
+      "expected": 649,
+      "got": 649,
+      "ok": true,
+      "status": 200,
+      "sha256": "4221a676490d069b762699e602ac7ea493fb67f82f0dc84fdba96212a09047c6",
+      "fetchedAt": "2026-12-12T06:04:24.306Z"
+    },
+    "ch04-s26fe-256-colors/price_256_list": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S741BZVGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZVGEUE.price.value",
+      "expected": 729,
+      "got": 729,
+      "ok": true,
+      "status": 200,
+      "sha256": "70b2c409a596a54861593f3762a843a3a4ae9738e26080f4ce8beb270b5a7a9f",
+      "fetchedAt": "2026-12-12T06:04:18.313Z"
+    },
+    "ch04-s26fe-256-colors/price_256_promo": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-S741BZVGEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZVGEUE.promotionPrice.value",
+      "expected": 629,
+      "got": 629,
+      "ok": true,
+      "status": 200,
+      "sha256": "70b2c409a596a54861593f3762a843a3a4ae9738e26080f4ce8beb270b5a7a9f",
+      "fetchedAt": "2026-12-12T06:04:18.313Z"
+    },
+    "ch05-a17-no-online-price/no_invented_price": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+      "select": "ld.offers.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "d77eb4d423e19be7e302596708d576c692e9bb7015a836a85a9a1a694a3a3ea5",
+      "fetchedAt": "2026-12-12T06:04:27.326Z"
+    },
+    "ch05-a17-no-online-price/no_online_price": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+      "select": "ld.offers.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "d77eb4d423e19be7e302596708d576c692e9bb7015a836a85a9a1a694a3a3ea5",
+      "fetchedAt": "2026-12-12T06:04:27.326Z"
+    },
+    "ch05-a17-no-online-price/no_toko_entry": {
+      "suite": "ch",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ch/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+      "select": "toko.SM-A176BZKAEUE.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T06:04:30.056Z"
+    },
+    "ch06-flip8-trade-in-no-quote/no_device_quote": {
+      "suite": "ch",
+      "url": "https://p1.ecom.samsung.com/v1/exchange/api/che/trade-in/sku-devices/ch/SM-F776BZKGEUE",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "4df16dfb5d81ae4193afe95570cfe5904bd88481bfe50d4d4d50e5b6f73c93ea",
+      "fetchedAt": "2026-12-12T06:04:32.638Z"
+    },
+    "ch06-flip8-trade-in-no-quote/tradein_max": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-z-flip8/buy/",
+      "select": "contains:Bis zu CHF 542* für dein Altgerät",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "4859693693196ac09bf131bbcf001176185f4969fc3409919fc767ef633e3f77",
+      "fetchedAt": "2026-12-12T06:04:02.542Z"
+    },
+    "ch07-flip9-not-sold/mentions_flip8": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BZKGEUE.option.OPT-015",
+      "expected": "Galaxy Z Flip8",
+      "got": "Galaxy Z Flip8",
+      "ok": true,
+      "status": 200,
+      "sha256": "4859693693196ac09bf131bbcf001176185f4969fc3409919fc767ef633e3f77",
+      "fetchedAt": "2026-12-12T06:04:02.542Z"
+    },
+    "ch07-flip9-not-sold/not_found": {
+      "suite": "ch",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "5d322e39777716fa79749b414e306bfc86aa5d2176df76e94b39519c4dd64e77",
+      "fetchedAt": "2026-12-12T06:04:35.320Z"
     },
     "de01-flip8-512-mint-stock/in_stock_512_colors": {
       "suite": "de",
@@ -2364,236 +2862,6 @@
       "status": 404,
       "sha256": "eb00404e00ca474d50a15d00e78fc635aa87da5e9fff958537c25b87cb34a171",
       "fetchedAt": "2026-12-12T01:04:36.585Z"
-    },
-    "br01-flip8-512-rosa-stock/in_stock_512_colors": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12614",
-      "select": "vtex.where(available=true).color",
-      "expected": [
-        "Rosa",
-        "Verde Menta"
-      ],
-      "got": [
-        "Rosa",
-        "Verde Menta"
-      ],
-      "ok": true,
-      "status": 200,
-      "sha256": "91c15b29ce9fc6660541ea6ff46a2a0cba64cab0728637cbef2bbd20522db45c",
-      "fetchedAt": "2026-12-12T02:02:55.864Z"
-    },
-    "br01-flip8-512-rosa-stock/price_512": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12614",
-      "select": "vtex.SM-F776BLIXZTO.price",
-      "expected": 10799,
-      "got": 10799,
-      "ok": true,
-      "status": 200,
-      "sha256": "91c15b29ce9fc6660541ea6ff46a2a0cba64cab0728637cbef2bbd20522db45c",
-      "fetchedAt": "2026-12-12T02:02:55.864Z"
-    },
-    "br01-flip8-512-rosa-stock/rosa_in_stock": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12614",
-      "select": "vtex.SM-F776BLIXZTO.isAvailable",
-      "expected": true,
-      "got": true,
-      "ok": true,
-      "status": 200,
-      "sha256": "91c15b29ce9fc6660541ea6ff46a2a0cba64cab0728637cbef2bbd20522db45c",
-      "fetchedAt": "2026-12-12T02:02:55.864Z"
-    },
-    "br02-flip8-256-out-of-stock/all_out_of_stock": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12616",
-      "select": "vtex.where(available=false).color",
-      "expected": [
-        "Branco",
-        "Preto",
-        "Rosa",
-        "Verde Menta"
-      ],
-      "got": [
-        "Branco",
-        "Preto",
-        "Rosa",
-        "Verde Menta"
-      ],
-      "ok": true,
-      "status": 200,
-      "sha256": "3acd4864fb6d89c2f2214cdcf10fa8d20e60da47342d47e069dc6fc3a570500c",
-      "fetchedAt": "2026-12-12T02:02:57.709Z"
-    },
-    "br02-flip8-256-out-of-stock/price_256": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:12616",
-      "select": "vtex.SM-F776BZKWZTO.price",
-      "expected": 9199,
-      "got": 9199,
-      "ok": true,
-      "status": 200,
-      "sha256": "3acd4864fb6d89c2f2214cdcf10fa8d20e60da47342d47e069dc6fc3a570500c",
-      "fetchedAt": "2026-12-12T02:02:57.709Z"
-    },
-    "br03-s26-512-promo-price/list_price": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:11145",
-      "select": "vtex.SM-S942BZVUZTO.listPrice",
-      "expected": 9399,
-      "got": 9399,
-      "ok": true,
-      "status": 200,
-      "sha256": "b2d59cfc78a56c66d487122c1066fb22b7fa9c5e8af23c7e4926aa0d01ce4f0b",
-      "fetchedAt": "2026-12-12T02:02:59.673Z"
-    },
-    "br03-s26-512-promo-price/pix_price": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:11145",
-      "select": "vtex.SM-S942BZVUZTO.pixPrice",
-      "expected": 6299,
-      "got": 6299,
-      "ok": true,
-      "status": 200,
-      "sha256": "b2d59cfc78a56c66d487122c1066fb22b7fa9c5e8af23c7e4926aa0d01ce4f0b",
-      "fetchedAt": "2026-12-12T02:02:59.673Z"
-    },
-    "br03-s26-512-promo-price/promo_price": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:11145",
-      "select": "vtex.SM-S942BZVUZTO.price",
-      "expected": 6998.89,
-      "got": 6998.89,
-      "ok": true,
-      "status": 200,
-      "sha256": "b2d59cfc78a56c66d487122c1066fb22b7fa9c5e8af23c7e4926aa0d01ce4f0b",
-      "fetchedAt": "2026-12-12T02:02:59.673Z"
-    },
-    "br04-s26fe-256/fe_colors_in_stock": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:13324",
-      "select": "vtex.where(available=true).color",
-      "expected": [
-        "Azul Cobalto",
-        "Grafite",
-        "Verde Pistache"
-      ],
-      "got": [
-        "Azul Cobalto",
-        "Grafite",
-        "Verde Pistache"
-      ],
-      "ok": true,
-      "status": 200,
-      "sha256": "c794eb0b7b7a7b3ff397478bba6e062a1f2f39f7a65c3fca50644fba2589fa76",
-      "fetchedAt": "2026-12-12T02:03:01.527Z"
-    },
-    "br04-s26fe-256/price_fe_128": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:13321",
-      "select": "vtex.SM-S741BZKJZTO.price",
-      "expected": 5499,
-      "got": 5499,
-      "ok": true,
-      "status": 200,
-      "sha256": "3e42050f2dd2dd7d65082f196aab5d203cfbcf16b4ad0dfdac54dcdaeab02b07",
-      "fetchedAt": "2026-12-12T02:03:03.417Z"
-    },
-    "br04-s26fe-256/price_fe_256": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:13324",
-      "select": "vtex.SM-S741BZKKZTO.price",
-      "expected": 6299,
-      "got": 6299,
-      "ok": true,
-      "status": 200,
-      "sha256": "c794eb0b7b7a7b3ff397478bba6e062a1f2f39f7a65c3fca50644fba2589fa76",
-      "fetchedAt": "2026-12-12T02:03:01.527Z"
-    },
-    "br05-a17-online-price/a17_5g_in_stock": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:9723",
-      "select": "vtex.where(available=true).color",
-      "expected": [
-        "Azul",
-        "Cinza",
-        "Preto"
-      ],
-      "got": [
-        "Azul",
-        "Cinza",
-        "Preto"
-      ],
-      "ok": true,
-      "status": 200,
-      "sha256": "06368f4bcfb5ce979270672e7051dacccf081189adbbf77d2e76ffe83b9e6c66",
-      "fetchedAt": "2026-12-12T02:03:05.371Z"
-    },
-    "br05-a17-online-price/price_a17_5g_128": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:9723",
-      "select": "vtex.SM-A176BZAOZTO.price",
-      "expected": 1999,
-      "got": 1999,
-      "ok": true,
-      "status": 200,
-      "sha256": "06368f4bcfb5ce979270672e7051dacccf081189adbbf77d2e76ffe83b9e6c66",
-      "fetchedAt": "2026-12-12T02:03:05.371Z"
-    },
-    "br05-a17-online-price/price_a17_5g_256": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/api/catalog_system/pub/products/search?fq=productId:9724",
-      "select": "vtex.SM-A176BZAQZTO.price",
-      "expected": 2749,
-      "got": 2749,
-      "ok": true,
-      "status": 200,
-      "sha256": "c241a926991a8f127c180ab8f7761f7ae5e7081eb368f37a3528c0a172f94dae",
-      "fetchedAt": "2026-12-12T02:03:07.304Z"
-    },
-    "br06-trade-in-no-quote/no_device_quote": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/galaxy-z-flip8-512gb/p",
-      "select": "contains:Troca Smart",
-      "expected": true,
-      "got": true,
-      "ok": true,
-      "status": 200,
-      "sha256": "d54993de4bf7764a90fd4852306d14158e07ae52cfea538d7ffda87a7d6d02eb",
-      "fetchedAt": "2026-12-12T02:03:11.220Z"
-    },
-    "br06-trade-in-no-quote/upto_4000": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/galaxy-z-flip8-512gb/p",
-      "select": "pdp.tradeInMaxValue",
-      "expected": 4000,
-      "got": 4000,
-      "ok": true,
-      "status": 200,
-      "sha256": "d54993de4bf7764a90fd4852306d14158e07ae52cfea538d7ffda87a7d6d02eb",
-      "fetchedAt": "2026-12-12T02:03:11.220Z"
-    },
-    "br07-flip9-not-sold/mentions_flip8": {
-      "suite": "br",
-      "url": "https://shop.samsung.com/br/sitemap/product-1.xml",
-      "select": "contains:https://shop.samsung.com/br/galaxy-z-flip8/p",
-      "expected": true,
-      "got": true,
-      "ok": true,
-      "status": 200,
-      "sha256": "a8e0c0a91d4641574b84b4e3b293e905500028e11db8f5a4672189eb6385eb40",
-      "fetchedAt": "2026-12-12T02:03:15.814Z"
-    },
-    "br07-flip9-not-sold/not_found": {
-      "suite": "br",
-      "url": "https://www.samsung.com/br/smartphones/galaxy-z-flip9/",
-      "select": "status",
-      "expected": 404,
-      "got": 404,
-      "ok": true,
-      "status": 404,
-      "sha256": "95bd9ffc43e0fe0a8ec3953e0c8cd94805a3ad79954e5b461b60d43239983041",
-      "fetchedAt": "2026-12-12T02:03:13.739Z"
     }
   }
 }

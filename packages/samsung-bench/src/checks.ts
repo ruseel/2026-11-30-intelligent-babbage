@@ -67,6 +67,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Euro amounts in German notation, recognised by the currency after them: "1.499 €" -> 1499, "521,00 €" -> 521, "1.299,99 Euro" -> 1299.99.
  * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
+ * Swiss franc amounts in apostrophe-thousands notation, recognised by the currency before or after them: "1'149,00 CHF" -> 1149, "CHF 1'149" -> 1149, "979,00 CHF" -> 979 (the general pattern reads the plain ones).
  */
 export function extractNumbers(text: string): NumberHit[] {
   const out: NumberHit[] = [];
@@ -75,6 +76,15 @@ export function extractNumbers(text: string): NumberHit[] {
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:TL|TRY\b|lira))/gi)) {
     if (!/\./.test(m[1]!) && m[2] === undefined) continue; // plain "521 TL": the general pattern reads it
     const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
+  // Swiss franc notation groups thousands with an apostrophe ("1'149,00 CHF", "CHF 1'149"), decimals with a comma.
+  // The apostrophe may be ASCII (') after normalize() or typographic (’) in raw text.
+  for (const m of text.matchAll(/(?:(?:CHF|Fr\.?)\s?(\d{1,3}(?:['\u2019]\d{3})+|\d+)(?:,(\d{1,2}))?|(?<![A-Za-z0-9.,])\s?(\d{1,3}(?:['\u2019]\d{3})+)(?:,(\d{1,2}))?(?=\s?(?:CHF|Fr\.?\b)))/g)) {
+    const digits = m[1] ?? m[3]!;
+    const dec = m[2] ?? m[4];
+    if (!/['\u2019]/.test(digits) && dec === undefined) continue; // plain "549 CHF": the general pattern reads it
+    const value = Number(digits.replace(/['\u2019]/g, "") + (dec ? "." + dec : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // French euro notation groups thousands with a space ("1 299 €", "1 499,00 €") as well as a dot ("1.499 €").
