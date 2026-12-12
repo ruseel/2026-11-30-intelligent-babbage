@@ -1,0 +1,90 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Egypt suite (tasks-eg). As of 2026-12-12 there is no nvidia Nemotron-Personas Egypt dataset on Hugging Face (the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany, Finance-Japan), so the personas were authored in English instead of sampled.",
+ "personas": [
+  {
+   "age": 29,
+   "city": "Cairo",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy Z Flip8; wants to check its price and colours on Samsung Egypt's website.",
+   "occupation": "teacher",
+   "persona": "Layla wants a foldable phone and has heard the Galaxy Z Flip8 is the newest Flip. Before ordering, she wants to check its price and colours on Samsung Egypt's website.",
+   "sex": "Female",
+   "state": "Cairo Governorate",
+   "uuid": "eg-authored-01"
+  },
+  {
+   "age": 34,
+   "city": "Alexandria",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Wants a Galaxy S26 with 256GB in Cobalt Violet; wants to know its price and whether it can be ordered online.",
+   "occupation": "software engineer",
+   "persona": "Omar wants a Galaxy S26 with 256GB in Cobalt Violet, but finds no price for that colour on Samsung Egypt's website. He wants to know whether the 256GB version is sold online and what the 256GB S26 costs.",
+   "sex": "Male",
+   "state": "Alexandria Governorate",
+   "uuid": "eg-authored-02"
+  },
+  {
+   "age": 26,
+   "city": "Giza",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy A57 5G with 256GB and 8GB RAM in Light Blue; wants to check its price and stock.",
+   "occupation": "doctor",
+   "persona": "Salma wants a Galaxy A57 5G with 256GB and 8GB RAM in Light Blue. Before ordering, she wants to confirm the online price and that it is in stock.",
+   "sex": "Female",
+   "state": "Giza Governorate",
+   "uuid": "eg-authored-03"
+  },
+  {
+   "age": 41,
+   "city": "Luxor",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Wants a Galaxy S26 FE with 256GB; wants to know which colours it comes in, its price and whether any are in stock.",
+   "occupation": "shopkeeper",
+   "persona": "Karim wants a Galaxy S26 FE with 256GB. He wants to know which colours are sold online, what it costs, and whether any colour is in stock right now.",
+   "sex": "Male",
+   "state": "Luxor Governorate",
+   "uuid": "eg-authored-04"
+  },
+  {
+   "age": 31,
+   "city": "Mansoura",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM; wants to know its price and whether it can be ordered online.",
+   "occupation": "university lecturer",
+   "persona": "Nour wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM, but finds no price for that variant on Samsung Egypt's website. She wants to know whether it is sold online and what the 256GB with 8GB RAM costs.",
+   "sex": "Female",
+   "state": "Dakahlia",
+   "uuid": "eg-authored-05"
+  },
+  {
+   "age": 38,
+   "city": "Aswan",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy S26 and trade in his old Galaxy S21; wants to know how much Samsung will give him for the S21.",
+   "occupation": "bank officer",
+   "persona": "Ahmed wants to buy a Galaxy S26 and trade in his old Galaxy S21. He wants to know the trade-in value for his S21 before ordering.",
+   "sex": "Male",
+   "state": "Aswan Governorate",
+   "uuid": "eg-authored-06"
+  },
+  {
+   "age": 24,
+   "city": "Tanta",
+   "country": "Egypt",
+   "dataset": "authored",
+   "motivation": "Heard the Galaxy Z Flip9 just came out; wants to know its price and colours on Samsung Egypt's website.",
+   "occupation": "university student",
+   "persona": "Mariam heard from a friend that the Galaxy Z Flip9 just came out. She wants to know its price and which colours it comes in on Samsung Egypt's website.",
+   "sex": "Female",
+   "state": "Gharbia",
+   "uuid": "eg-authored-07"
+  }
+ ]
+}

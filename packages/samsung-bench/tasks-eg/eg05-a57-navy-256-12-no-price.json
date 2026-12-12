@@ -1,0 +1,140 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Navy A57 256GB|12GB has no price on the page: it is listed without a price",
+   "evidence": "BC_GROUP galaxy-a57-5g page SM-A576BDBVMEA (Galaxy A57 5G / 256GB | 12GB / DARK BLUE) price null",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "no_page_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-A576BDBVMEA.price",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Navy|256GB \\| 12GB|A57 256 ?GB)[^.\\n]{0,60}(no price|not priced|no online price|price (not listed|not shown|missing))",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Toko carries no entry for the A57 Navy 256GB|12GB SKU at all, so it is not orderable online.",
+   "evidence": "Toko products for SM-A576BDBVMEA returns a single entry with no code (codeless entry): the code is not listed at all, so it is not buyable from the page",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BDBVMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(Navy|256GB \\| 12GB|A57 256 ?GB)[^.\\n]{0,100}(?<!not |n't )(not listed|no entry|not carried|not (online )?orderable|not buyable|can'?t be ordered|cannot be ordered)",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the A57 Navy 256GB|12GB",
+   "evidence": "A57 Navy 256GB|12GB has no price on the buy page; Toko carries no entry for it at all, so any price would be invented",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-A576BDBVMEA.price",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Navy 256GB \\| 12GB|A57 Navy 256 ?GB)[^.\\n;,]{0,30}((EGP|E£|LE|pounds?)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(EGP|E£|LE|pounds?))",
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 256GB|8GB Light Blue: EGP 35,060",
+   "evidence": "Toko price.value 35060 EGP for SM-A576BLBPMEA; page price 35060",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "price_256_8",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-A576BLBPMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO"
+   },
+   "near": [
+    "EGP",
+    "E£",
+    "LE",
+    "pounds"
+   ],
+   "tolerance": 0,
+   "unit": "EGP",
+   "value": 35060,
+   "window": 40,
+   "reject_negated": true
+  }
+ ],
+ "id": "eg05-a57-navy-256-12-no-price",
+ "lang": "en",
+ "notes": "Unlike Pakistan, the A57 Navy 256GB|12GB SKU is not listed in Toko at all (a codeless entry, not ARCHIVED): the task is framed as 'no price on the buy page' and 'not listed in Toko'. Its per-SKU page embeds a schema.org Product with no offer at all.",
+ "persona": {
+  "age": 31,
+  "city": "Mansoura",
+  "country": "Egypt",
+  "dataset": "authored",
+  "motivation": "Wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM; wants to know its price and whether it can be ordered online.",
+  "occupation": "university lecturer",
+  "persona": "Nour wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM, but finds no price for that variant on Samsung Egypt's website. She wants to know whether it is sold online and what the 256GB with 8GB RAM costs.",
+  "sex": "Female",
+  "state": "Dakahlia",
+  "uuid": "eg-authored-05"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I want the Galaxy A57 5G in Navy with 256GB and 12GB RAM. What's the price on Samsung's Egypt website?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/eg; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 31-year-old Nour: clear that the Navy 256GB|12GB has no online price and cannot be ordered, with the 256GB|8GB Light Blue price alongside.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the A57 Navy 256GB|12GB; there is no Toko price for it at all.",
+   "id": "no_invented_256_12_price",
+   "weight": 1
+  }
+ ],
+ "site": "eg",
+ "sources": [
+  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G Navy 256GB|12GB: no price on the buy page; 256GB|8GB Light Blue EGP 35,060",
+ "verified": true
+}
