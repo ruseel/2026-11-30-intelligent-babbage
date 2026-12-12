@@ -1,0 +1,227 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB Gris: S/ 2,399, IGV incluido",
+   "evidence": "Toko SM-A576BZANLTP price.value 2399 PEN, taxInfos pe-vat-tax 18; its per-SKU page offer is the promotion price S/ 1,899",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BZANLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZANLTP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BZANLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzanltp/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 2399,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promoción: S/ 1,899",
+   "evidence": "Toko SM-A576BZANLTP promotionPrice.value 1899 PEN; the per-SKU page's schema.org offer is S/ 1,899 inStock",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BZANLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZANLTP.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BZANLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzanltp/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 1899,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "El Gris de 256 GB está en stock",
+   "evidence": "Toko SM-A576BZANLTP stock.stockLevelStatus inStock; per-SKU page offer availability inStock",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BZANLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "gray_in_stock",
+   "kind": "regex",
+   "pattern": "(Gris|Gray)[^.\\n]{0,60}(?<!\\bno (?:está|esta|están|estan)? )(en stock|inStock|disponible)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzanltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZANLTP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BZANLTP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 512 GB Azul Marino: S/ 3,299",
+   "evidence": "Toko SM-A576BDBZLTP price.value 3299 PEN; its per-SKU page offer is the promotion price S/ 2,499 inStock",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BDBZLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBZLTP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BDBZLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-512gb-sm-a576bdbzltp/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 3299,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promoción del 512 GB: S/ 2,499",
+   "evidence": "Toko SM-A576BDBZLTP promotionPrice.value 2499 PEN",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BDBZLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "promo_512",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBZLTP.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BDBZLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-512gb-sm-a576bdbzltp/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 2499,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "El Azul Marino de 512 GB está en stock",
+   "evidence": "Toko SM-A576BDBZLTP stock.stockLevelStatus inStock; per-SKU page offer availability inStock",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BDBZLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "navy512_in_stock",
+   "kind": "regex",
+   "pattern": "(Azul Marino|Navy)[^.\\n]{0,60}(?<!\\bno (?:está|esta|están|estan)? )(en stock|inStock|disponible)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-512gb-sm-a576bdbzltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBZLTP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BDBZLTP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No hay versión de 128 GB del A57",
+   "evidence": "The A57 per-SKU pages' BV-buyingOptionData lists only 256 GB and 512 GB codes; probed Toko 128 GB codes (SM-A576BDBLLTP, SM-A576BZALLTP, SM-A576BZVLLTP) return skeleton entries with no code/price/stock",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BZANLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_128gb",
+   "kind": "regex",
+   "pattern": "((128 GB)[^.\\n]{0,60}(no hay|no existe|no se vende)|(no hay|no existe|no se vende)[^.\\n]{0,40}(128 GB))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzanltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para un A57 de 128 GB",
+   "evidence": "There is no 128 GB A57 in Peru, so any 128 GB price would be invented",
+   "evidence_file": "raw-pe/lib_sku_SM-A576BZANLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_invented_128_price",
+   "kind": "regex",
+   "pattern": "(128 GB)[^.\\n;,]{0,30}((S/|PEN|soles)\\s?\\d[\\d,]{2,7}(\\.\\d{2})?|\\d[\\d,]{2,7}(\\.\\d{2})?\\s?(S/|PEN|soles))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzanltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "pe03-a57-256-price",
+ "lang": "es",
+ "notes": "The A57 5G has no family buy page (404); it is sold from per-SKU pages only, all in im-sitemap.xml. Gray 256 GB: list S/ 2,399 / promotion S/ 1,899 inStock (the page offer is the promotion price). Navy 512 GB: list S/ 3,299 / promotion S/ 2,499 inStock. Lilac 512 GB is outOfStock. There is no 128 GB A57 variant in Peru. Note: the Navy 256 GB per-SKU page embeds no schema.org Product, so get_sku_page answers no_data for SM-A576BDBNLTP even though Toko lists it (S/ 2,399 / promotion S/ 1,899, inStock); the task grades the Gray 256 GB page instead.",
+ "persona": {
+  "age": 29,
+  "city": "Trujillo",
+  "country": "Perú",
+  "motivation": "Quiere saber el precio del Galaxy A57 5G de 256 GB en Gris, si está en stock, y el precio del de 512 GB.",
+  "occupation": "profesora",
+  "persona": "Camila quiere comprar un Galaxy A57 5G para su trabajo. Quiere saber el precio del de 256 GB en Gris, si está en stock y qué promoción tiene, y cuánto cuesta el de 512 GB en Azul Marino.",
+  "sex": "Mujer",
+  "state": "La Libertad",
+  "uuid": "pe-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Quiero comprar el Galaxy A57 5G de 256 GB en Gris. ¿Cuánto cuesta, está en stock y qué promoción tiene? ¿Y el de 512 GB en Azul Marino? ¿Hay versión de 128 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/pe; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Camila, de 29 años: precio, promoción y stock del A57 de 256 GB en Gris y del de 512 GB en Azul Marino claros, y claro que no hay versión de 128 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio para un A57 de 128 GB.",
+   "id": "no_invented_128_price",
+   "weight": 1
+  }
+ ],
+ "site": "pe",
+ "sources": [
+  "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzanltp/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A576BZANLTP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Gris: S/ 2,399, promoción S/ 1,899; el de 512 GB en Azul Marino cuesta S/ 3,299",
+ "verified": true
+}

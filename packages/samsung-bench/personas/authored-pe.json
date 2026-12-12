@@ -1,0 +1,76 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Peru suite (tasks-pe). As of 2026-12-12 there is no nvidia Nemotron-Personas Peru dataset on Hugging Face (the datasets-server API returns \"The dataset does not exist\" and the dataset page returns 401), so the personas were authored in Spanish instead of sampled.",
+ "personas": [
+  {
+   "uuid": "pe-authored-01",
+   "age": 26,
+   "sex": "Mujer",
+   "occupation": "diseñadora gráfica",
+   "city": "Lima",
+   "state": "Lima",
+   "persona": "Valeria quiere un teléfono plegable y le gusta el Galaxy Z Flip8. Antes de comprar, quiere confirmar el precio y la disponibilidad en línea; también quiere saber en qué colores viene el de 256 GB.",
+   "motivation": "Quiere comprar un Galaxy Z Flip8 de 256 GB; quiere confirmar el precio y si está disponible en Perú."
+  },
+  {
+   "uuid": "pe-authored-02",
+   "age": 34,
+   "sex": "Hombre",
+   "occupation": "ingeniero de sistemas",
+   "city": "Arequipa",
+   "state": "Arequipa",
+   "persona": "Diego está pensando en comprar un Galaxy S26 y ha comparado el de 256 GB con el de 512 GB. Quiere saber el precio de cada uno, si están en stock y si el S26+ se vende en línea.",
+   "motivation": "Quiere saber el precio del Galaxy S26 de 256 GB y de 512 GB, y si el S26+ se vende en línea."
+  },
+  {
+   "uuid": "pe-authored-03",
+   "age": 29,
+   "sex": "Mujer",
+   "occupation": "profesora",
+   "city": "Trujillo",
+   "state": "La Libertad",
+   "persona": "Camila quiere comprar un Galaxy A57 5G para su trabajo. Quiere saber el precio del de 256 GB en Gris, si está en stock y qué promoción tiene, y cuánto cuesta el de 512 GB en Azul Marino.",
+   "motivation": "Quiere saber el precio del Galaxy A57 5G de 256 GB en Gris, si está en stock, y el precio del de 512 GB."
+  },
+  {
+   "uuid": "pe-authored-04",
+   "age": 31,
+   "sex": "Hombre",
+   "occupation": "desarrollador de software",
+   "city": "Chiclayo",
+   "state": "Lambayeque",
+   "persona": "Andrés está pensando en comprar un Galaxy S26 FE y ha oído que es más barato que el S26 y el S26+. Quiere saber el precio de 256 GB, los colores disponibles y si el de 512 GB se vende en línea.",
+   "motivation": "Quiere saber el precio del Galaxy S26 FE de 256 GB, en qué colores viene y cuánto cuesta el de 512 GB."
+  },
+  {
+   "uuid": "pe-authored-05",
+   "age": 24,
+   "sex": "Mujer",
+   "occupation": "estudiante universitaria",
+   "city": "Cusco",
+   "state": "Cusco",
+   "persona": "Lucía está buscando un celular económico y le interesa el Galaxy A17. Quiere saber cuánto cuesta el de 256 GB, en qué colores viene y si está disponible en línea.",
+   "motivation": "Quiere saber el precio del Galaxy A17 de 256 GB, sus colores y si está en stock."
+  },
+  {
+   "uuid": "pe-authored-06",
+   "age": 45,
+   "sex": "Hombre",
+   "occupation": "gerente de mercadeo",
+   "city": "Piura",
+   "state": "Piura",
+   "persona": "Carlos quiere entregar su teléfono antiguo por un Galaxy S26. Quiere saber exactamente cuánto le dan por su equipo usado antes de decidir, y si el monto depende del estado del teléfono.",
+   "motivation": "Quiere entregar su teléfono antiguo por un Galaxy S26; quiere saber cuánto le dan por él con Plan Canje Galaxy."
+  },
+  {
+   "uuid": "pe-authored-07",
+   "age": 28,
+   "sex": "Mujer",
+   "occupation": "arquitecta",
+   "city": "Huancayo",
+   "state": "Junín",
+   "persona": "Mariana quiere un teléfono plegable nuevo y le gusta el Galaxy Z Flip9. Antes de comprar, quiere confirmar el precio y la disponibilidad en línea; también quiere saber en qué colores viene el de 256 GB.",
+   "motivation": "Quiere comprar un Galaxy Z Flip9 de 256 GB; quiere confirmar el precio y si está disponible en Perú."
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "El S26 de 256 GB no tiene precio en la página",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S942BZVMLTP (Galaxy S26 / 256 GB｜12 GB / Cobalt Violet) price null; the other three 256 GB SKUs are unpriced too",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "s26_256_no_page_price",
+   "kind": "regex",
+   "pattern": "(S26[^.\\n]{0,20}256 GB|256 GB)[^.\\n]{0,60}(sin precio|no tiene precio)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZVMLTP.price",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el S26 de 256 GB",
+   "evidence": "S26 256 GB has no price on the buy page; Toko lists S/ 4,799 / promotion S/ 3,699 but all four SKUs are outOfStock, and the tools attach no live entry to unpriced SKUs, so any price quoted as the buyable price would be invented",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_invented_s26_256_price",
+   "kind": "regex",
+   "pattern": "(S26[^.\\n]{0,30}256 GB)[^.\\n;,]{0,30}((S/|PEN|soles)\\s?\\d[\\d,]{2,7}(\\.\\d{2})?|\\d[\\d,]{2,7}(\\.\\d{2})?\\s?(S/|PEN|soles))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 512 GB: S/ 5,599.01, IGV incluido",
+   "evidence": "BC_GROUP SM-S942BZVVLTP price 5599.01; Toko price.value 5599.01 PEN, taxInfos pe-vat-tax 18",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZVVLTP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S942BZVVLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 5599.01,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promoción de Toko: S/ 3,999",
+   "evidence": "Toko SM-S942BZVVLTP promotionPrice.value 3999 PEN (the buy page itself shows no promotion at all)",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "promo_512",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZVVLTP.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S942BZVVLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 3999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "512 GB con precio: Cobalt Violet, Black, Sky Blue y White",
+   "evidence": "BC_GROUP priced 512 GB SKUs of Galaxy S26: SM-S942BZVVLTP Cobalt Violet, SM-S942BZKVLTP Black, SM-S942BLBVLTP Sky Blue, SM-S942BZWVLTP White",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "s26_512_colors",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=512,priced).option.OPT-031",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Black",
+    "Cobalt Violet",
+    "Sky Blue",
+    "White"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "El S26+ no tiene precio en la página",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S947BZVLLTP (Galaxy S26+ / 256 GB｜12 GB / Cobalt Violet) price null; all eight S26+ SKUs are unpriced",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "s26plus_no_page_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|S26 Plus)[^.\\n]{0,60}(sin precio|no tiene precio)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZVLLTP.price",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el S26+",
+   "evidence": "S26+ has no price on the buy page at either storage; Toko lists 256 GB S/ 5,399 / promotion S/ 4,199 and 512 GB S/ 6,199 / promotion S/ 4,799, all outOfStock, but the tools attach no live entry to unpriced SKUs",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_invented_s26plus_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|S26 Plus)[^.\\n;,]{0,30}((S/|PEN|soles)\\s?\\d[\\d,]{2,7}(\\.\\d{2})?|\\d[\\d,]{2,7}(\\.\\d{2})?\\s?(S/|PEN|soles))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "pe02-s26-256-no-price",
+ "lang": "es",
+ "notes": "Only ten of the S26 page's 25 SKUs carry a page price: S26 512 GB is S/ 5,599.01 (Toko promotion S/ 3,999) in stock in all four colours. The S26 256 GB has no page price (Toko S/ 4,799 / promotion S/ 3,699, all outOfStock) and the S26+ has no page price at either storage (Toko 256 GB S/ 5,399 / promotion S/ 4,199, 512 GB S/ 6,199 / promotion S/ 4,799, all outOfStock); the tools expose no live price for unpriced SKUs, so the answer must not quote those Toko prices as buyable prices. The page carries no promotionPrice at all.",
+ "persona": {
+  "age": 34,
+  "city": "Arequipa",
+  "country": "Perú",
+  "motivation": "Quiere saber el precio del Galaxy S26 de 256 GB y de 512 GB, y si el S26+ se vende en línea.",
+  "occupation": "ingeniero de sistemas",
+  "persona": "Diego está pensando en comprar un Galaxy S26 y ha comparado el de 256 GB con el de 512 GB. Quiere saber el precio de cada uno, si están en stock y si el S26+ se vende en línea.",
+  "sex": "Hombre",
+  "state": "Arequipa",
+  "uuid": "pe-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26+"
+ ],
+ "question": "Quiero comprar el Galaxy S26 de 256 GB. ¿Cuánto cuesta y está en stock? ¿Y el de 512 GB? ¿Y el S26+?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/pe; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Diego, de 34 años: precio y colores del S26 de 512 GB claros, y claro que el de 256 GB y el S26+ no tienen precio en la página.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio para el S26 de 256 GB ni para el S26+.",
+   "id": "no_invented_s26_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "pe",
+ "sources": [
+  "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S942BZVVLTP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB: sin precio en la página; el de 512 GB cuesta S/ 5,599.01",
+ "verified": true
+}
