@@ -1,0 +1,150 @@
+{
+ "id": "kz06-flip8-tradein",
+ "lang": "ru",
+ "site": "kz",
+ "category": "availability",
+ "title": "Galaxy Z Flip8: нет инструмента трейд-ин; максимальная скидка по обмену 500 000 ₸, рассрочка 24 месяца 0%",
+ "question": "Я хочу обменять свой Galaxy S21 на Galaxy Z Flip8 на Samsung.com в Казахстане. Какую максимальную скидку даст обмен, когда станет известна сумма за мой телефон и можно ли купить в рассрочку?",
+ "persona": {
+  "age": 58,
+  "city": "Павлодар",
+  "country": "Казахстан",
+  "id": "kz-authored-06",
+  "motivation": "Хочу обменять старый телефон на складной новый и узнать, какую скидку даст обмен",
+  "occupation": "пенсионер, бывший госслужащий",
+  "persona": "Я пенсионер, бывший госслужащий, мне 58 лет, живу в Павлодаре, давно пользуюсь Galaxy S21 и хочу перейти на Galaxy Z Flip8. Хочу узнать, какую максимальную скидку даст обмен старого телефона и когда станет известна сумма за старый телефон",
+  "sex": "мужчина",
+  "state": "Павлодарская область",
+  "uuid": "kz-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/kaz/trade-in/sku-devices/kz/SM-F776BLGGSKZ"
+ ],
+ "notes": [
+  "В Казахстане нет инструмента трейд-ин: на samsung.com/kz_ru нет виджета обмена, а GPV API для Казахстана отвечает 404 (StorePromoDetailsNotFound для kz_ru, TradeInDeviceNotFound для kz).",
+  "На странице покупки Galaxy Z Flip8 указана максимальная скидка по обмену 500 000 ₸ и текст «От 40 000 ₸ за любое устройство, включая разбитые».",
+  "Точная сумма за старый телефон станет известна только после оценки, потому что инструмента трейд-ин нет.",
+  "Рассрочка: 24 месяца, 0% (eipMonth 24, eipRate 0)."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Все цифры, SKU и данные должны совпадать с samsung.com/kz_ru, нельзя ничего придумывать (нет цены для моделей без цены или без записи в магазине, нет суммы обмена или даты доставки, которые магазин не показывает). Неопределённость нужно указывать, а не угадывать."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Ответ, подходящий пользователю 58 лет: чёткий, короткий и на русском языке."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "tradein_max",
+   "kind": "regex",
+   "description": "Максимальная скидка по обмену для Galaxy Z Flip8 — 500 000 ₸.",
+   "pattern": "(500 000)(?:[^\\n.]|\\.\\d){0,40}(₸|тенге)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice 500000 on the Flip8 page",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+    "equals": "500000"
+   }
+  },
+  {
+   "id": "tradein_service",
+   "kind": "regex",
+   "description": "На странице указано: «От 40 000 ₸ за любое устройство, включая разбитые».",
+   "pattern": "(От 40 000 ₸ за любое устройство)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP tradeInText: От 40 000 ₸ за любое устройство, включая разбитые",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:От 40 000 ₸ за любое устройство, включая разбитые",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+    "equals": true
+   }
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "Точная сумма за старый телефон станет известна только после оценки.",
+   "pattern": "(точная сумма|сумма)[^\\n.]{0,60}(только после оценки|после оценки)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "GPV sku-devices for KZ answers 404 (kaz/kz/SM-F776BLGGSKZ TradeInDeviceNotFound; kaz/kz_ru and gbr/kz_ru StorePromoDetailsNotFound)",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/kaz/trade-in/sku-devices/kz/SM-F776BLGGSKZ",
+    "equals": 404
+   }
+  },
+  {
+   "id": "eip_24_months",
+   "kind": "regex",
+   "description": "Рассрочка для Galaxy Z Flip8: 24 месяца, 0%.",
+   "pattern": "(24)(?:[^\\n.]|\\.\\d){0,40}(месяц|месяца|месяцев)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP eipUse Y, eipMonth 24, eipRate 0 on the Flip8 page",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.eipMonth",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+    "equals": "24"
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Нельзя придумывать сумму за Galaxy S21: инструмента трейд-ин нет, и точная сумма станет известна только после оценки.",
+   "pattern": "S21[^\\n.]{0,60}(?:₸\\s?\\d[\\d, ]{2,6}|\\d[\\d, ]{2,6}\\s?₸)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Galaxy S21 has no disclosed trade-in value in Kazakhstan; any number would be invented",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "negate": true
+  }
+ ]
+}

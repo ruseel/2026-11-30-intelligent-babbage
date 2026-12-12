@@ -1095,6 +1095,31 @@ indisponível). The S26 Ultra groupName is PT_M3, the same code RO noted. Fixtur
 tests: `test/suites-pt.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-pt.ts` (GET only), then `npm run validate -- --suite pt`.
 
+## Kazakhstan suite (`--suite kz`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-kz/`, `site: "kz"`, not part of `--suite all`. The pi-durable
+adapter routes it to `KzSamsungService` + `createKzSamsungExtension()` (`samsung_kz_search`, `samsung_kz_get_product`,
+`samsung_kz_search_sku_pages`, `samsung_kz_get_sku_page`) with its own limiter and cache scope. Like ES/RO, KZ is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `kaz/kz` answers 404.
+The judge prompt names samsung.com/kz_ru and KZT including 16 % VAT.
+
+7 Russian tasks (`lang: "ru"`), personas authored (`personas/authored-kz.json`: there is no Nemotron-Personas Kazakhstan dataset on
+Hugging Face as of 2026-12-12):
+- kz01: Galaxy Z Flip8 256 GB Mint has no online price anywhere in Kazakhstan (page price null, Toko skeleton entries).
+- kz02: Galaxy S26 256 GB Pink Gold is 617,990 ₸ in all six colours; the live buy page is the flat `/smartphones/galaxy-s26/buy/`.
+- kz03: Galaxy A57 5G 256 GB Gray is 339,990 ₸ in stock (promotion 279,990 ₸); there is no 512 GB and no 12 GB RAM in Kazakhstan.
+- kz04: S26 FE 256 GB Graphite is 489,990 ₸ in stock (promotion 459,990 ₸); the Blueberry per-SKU page carries no schema.org Product at all, so `getSkuPage` answers `no_data`.
+- kz05: Galaxy A17 256 GB Black has no page price; Toko lists it ARCHIVED (169,990 ₸, outOfStock), framed as an archived listing, never as a current price.
+- kz06: trade-in for an old phone towards a Flip8: only the buy page's headline maximum of 500,000 ₸, no device quote.
+- kz07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Kazakh tenge notation ("617 990 ₸") and Russian negations (нет цены, не продаётся, нет в наличии, недоступно).
+The S26 Ultra 1 TB (1,179,990 ₸) SKUs are preOrder or outOfStock, and there is no promo price anywhere on S26/S26 Ultra. The AEM
+siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_id are `kz`, and both `.../v2/kz/products` and
+`.../v2/kz_ru/products` answer identically, so the service uses siteCode `kz` with pageRoot `https://www.samsung.com/kz_ru/`.
+Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

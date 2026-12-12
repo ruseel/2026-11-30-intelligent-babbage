@@ -1,0 +1,28 @@
+[
+ {
+  "code": "SM-A175FZKOSKZ",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "KZT",
+   "value": 169990.0,
+   "priceType": "BUY",
+   "formattedValue": "169 990 ₸",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "ARCHIVED",
+  "taxInfos": [
+   {
+    "code": "kz-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

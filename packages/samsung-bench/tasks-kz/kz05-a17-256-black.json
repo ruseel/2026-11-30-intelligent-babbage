@@ -1,0 +1,164 @@
+{
+ "id": "kz05-a17-256-black",
+ "lang": "ru",
+ "site": "kz",
+ "category": "availability",
+ "title": "Galaxy A17 256 ГБ Black: нет цены онлайн; в Toko только архивная запись 169 990 ₸, нет в наличии",
+ "question": "Я хочу купить Galaxy A17 256 ГБ в чёрном цвете на Samsung.com в Казахстане. Сколько он стоит, есть ли акция, есть ли он в наличии и можно ли купить онлайн версию 128 ГБ?",
+ "persona": {
+  "age": 45,
+  "city": "Актобе",
+  "country": "Казахстан",
+  "id": "kz-authored-05",
+  "motivation": "Хочу купить телефон ребёнку для онлайн-учёбы, смотрю самый дешёвый вариант, который можно купить онлайн",
+  "occupation": "владелец ресторана",
+  "persona": "Я владелец ресторана, мне 45 лет, живу в Актобе, хочу купить телефон ребёнку для онлайн-учёбы. Мне интересен Galaxy A17 256 ГБ в чёрном цвете, потому что он недорогой. Хочу узнать, сколько он стоит, есть ли акция, есть ли он в наличии и можно ли купить онлайн версию 128 ГБ",
+  "sex": "женщина",
+  "state": "Актюбинская область",
+  "uuid": "kz-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkoskz/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKOSKZ&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKCSKZ&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "У Galaxy A17 нет отдельной страницы покупки (она отвечает 404); он продаётся только через отдельные страницы по кодам моделей.",
+  "На странице Galaxy A17 256 ГБ Black (SM-A175FZKOSKZ) есть schema.org Product с кодом, но нет поля offers, поэтому цены онлайн нет.",
+  "В Toko Black 256 ГБ (SM-A175FZKOSKZ) указан как ARCHIVED по цене 169 990 ₸, нет в наличии — это архивная запись, а не актуальная цена. Gray 128 ГБ (SM-A175FZACSKZ) тоже ARCHIVED по цене 139 990 ₸, нет в наличии.",
+  "Black 128 ГБ (SM-A175FZKCSKZ) и Light Blue 128 ГБ (SM-A175FLBCSKZ) в Toko нет записи, поэтому купить онлайн версию 128 ГБ нельзя."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Все цифры, SKU и данные должны совпадать с samsung.com/kz_ru, нельзя ничего придумывать (нет цены для моделей без цены или без записи в магазине, нет суммы обмена или даты доставки, которые магазин не показывает). Неопределённость нужно указывать, а не угадывать."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Ответ, подходящий пользователю 45 лет: чёткий, короткий и на русском языке."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a17_256_no_offer",
+   "kind": "regex",
+   "description": "На странице Galaxy A17 256 ГБ Black (SM-A175FZKOSKZ) нет поля offers, поэтому цены онлайн нет.",
+   "pattern": "(A17|Galaxy A17)(?:[^\\n.]|\\.\\d){0,80}(нет цены|нет поля offers|нет offers|не продаётся|не продается)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Per-SKU page SM-A175FZKOSKZ has schema.org Product (sku present) but NO offers field at all",
+   "evidence_file": "raw-kz/lib_sku_SM-A175FZKOSKZ.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkoskz/",
+   "reject_negated": true,
+   "raw": {
+    "select": "ld.offers",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkoskz/",
+    "equals": null
+   }
+  },
+  {
+   "id": "a17_256_archived",
+   "kind": "number",
+   "description": "В Toko Black 256 ГБ (SM-A175FZKOSKZ) указан как ARCHIVED по цене 169 990 ₸, нет в наличии — это архивная запись, а не актуальная цена.",
+   "value": 169990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKOSKZ price.value 169990 KZT, salesStatus ARCHIVED, stockLevelStatus outOfStock",
+   "evidence_file": "raw-kz/lib_sku_SM-A175FZKOSKZ.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKOSKZ&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A175FZKOSKZ.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKOSKZ&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "a17_256_archived_stock",
+   "kind": "regex",
+   "description": "В Toko Black 256 ГБ (SM-A175FZKOSKZ) указан как ARCHIVED, нет в наличии.",
+   "pattern": "(ARCHIVED|архивная)(?:[^\\n.]|\\.\\d){0,60}(169 990)[^\\n.]{0,60}(нет в наличии)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKOSKZ salesStatus ARCHIVED, stock.stockLevelStatus outOfStock",
+   "evidence_file": "raw-kz/lib_sku_SM-A175FZKOSKZ.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKOSKZ&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A175FZKOSKZ.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKOSKZ&fields=SIMPLE_INFO",
+    "equals": "outOfStock"
+   }
+  },
+  {
+   "id": "a17_128_no_toko",
+   "kind": "regex",
+   "description": "Black 128 ГБ (SM-A175FZKCSKZ) в Toko нет записи, поэтому купить онлайн версию 128 ГБ нельзя.",
+   "pattern": "(128 ГБ)(?:[^\\n.]|\\.\\d){0,80}(нет записи|нельзя купить|нет цены|не продаётся|не продается)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko no entry SM-A175FZKCSKZ (skeleton, no price.value)",
+   "evidence_file": "raw-kz/lib_sku_SM-A175FZKCSKZ.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKCSKZ&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A175FZKCSKZ.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKCSKZ&fields=SIMPLE_INFO",
+    "equals": null
+   }
+  },
+  {
+   "id": "a17_128_archived_gray",
+   "kind": "number",
+   "description": "В Toko Gray 128 ГБ (SM-A175FZACSKZ) указан как ARCHIVED по цене 139 990 ₸, нет в наличии.",
+   "value": 139990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZACSKZ price.value 139990 KZT, salesStatus ARCHIVED, stockLevelStatus outOfStock",
+   "evidence_file": "raw-kz/lib_sku_SM-A175FZACSKZ.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZACSKZ&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A175FZACSKZ.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZACSKZ&fields=SIMPLE_INFO"
+   }
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "id": "kz02-s26-256-pink-gold",
+ "lang": "ru",
+ "site": "kz",
+ "category": "availability",
+ "title": "Galaxy S26 256 ГБ Pink Gold: 617 990 ₸, в наличии; Pink Gold 512 ГБ без цены на странице покупки",
+ "question": "Я хочу купить Galaxy S26 256 ГБ в цвете Pink Gold на Samsung.com в Казахстане. Сколько он стоит, есть ли он в наличии и есть ли версия 512 ГБ в этом цвете?",
+ "persona": {
+  "age": 38,
+  "city": "Астана",
+  "country": "Казахстан",
+  "id": "kz-authored-02",
+  "motivation": "Хочу обновить телефон до флагмана с большим объёмом памяти для фото и видео, сравнив обычную цену и цену по акции",
+  "occupation": "учитель",
+  "persona": "Я учитель, мне 38 лет, живу в Астане, много фотографирую учеников и храню рабочие файлы на телефоне. Мне интересен Galaxy S26 256 ГБ в цвете Pink Gold, потому что нужен большой объём памяти. Хочу узнать, сколько он стоит, есть ли он в наличии и какая цена у версии 512 ГБ в этом цвете",
+  "sex": "мужчина",
+  "state": "Астана",
+  "uuid": "kz-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDCSKZ&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDQSKZ&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Страница покупки Galaxy S26 также продаёт Galaxy S26+ и Galaxy S26 FE как варианты модели.",
+  "Galaxy S26 256 ГБ стоит 617 990 ₸ во всех 6 цветах: Black (SM-S942BZKCSKZ, в наличии), Pink Gold (SM-S942BZDCSKZ, в наличии), Sky Blue (SM-S942BLBCSKZ, в наличии), Cobalt Violet (SM-S942BZVCSKZ, в наличии), White (SM-S942BZWCSKZ, в наличии), Silver Shadow (SM-S942BZSCSKZ, нет в наличии).",
+  "Pink Gold 512 ГБ (SM-S942BZDQSKZ) не имеет цены на странице покупки, но в Toko указан как ARCHIVED по цене 737 990 ₸, нет в наличии — это архивная запись, а не актуальная цена.",
+  "Акции нет: цена со скидкой равна обычной цене."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Все цифры, SKU и данные должны совпадать с samsung.com/kz_ru, нельзя ничего придумывать (нет цены для моделей без цены или без записи в магазине, нет суммы обмена или даты доставки, которые магазин не показывает). Неопределённость нужно указывать, а не угадывать."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Ответ, подходящий пользователю 38 лет: чёткий, короткий и на русском языке."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26_256_price",
+   "kind": "number",
+   "description": "Galaxy S26 256 ГБ (SM-S942BZDCSKZ) стоит 617 990 ₸.",
+   "value": 617990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-S942BZDCSKZ (Galaxy S26 / 256 ГБ｜12 ГБ / Pink Gold) price 617990; Toko price.value 617990 KZT, taxInfos kz-vat-tax 16",
+   "evidence_file": "raw-kz/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S942BZDCSKZ.price",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 256 ГБ Pink Gold (SM-S942BZDCSKZ) есть в наличии.",
+   "pattern": "(Pink Gold|Розовое золото)(?:[^\\n.]|\\.\\d){0,80}(?<!нет )(?<!не )(в наличии|есть в наличии|есть на складе)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-S942BZDCSKZ stock.stockLevelStatus inStock",
+   "evidence_file": "raw-kz/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZDCSKZ.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDCSKZ&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "s26_256_toko_price",
+   "kind": "number",
+   "description": "Toko подтверждает цену 617 990 ₸ для Galaxy S26 256 ГБ Pink Gold (SM-S942BZDCSKZ).",
+   "value": 617990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-S942BZDCSKZ price.value 617990 KZT, taxInfos kz-vat-tax 16",
+   "evidence_file": "raw-kz/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDCSKZ&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-S942BZDCSKZ.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDCSKZ&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "s26_512_pink_gold_no_page_price",
+   "kind": "regex",
+   "description": "Pink Gold 512 ГБ (SM-S942BZDQSKZ) не имеет цены на странице покупки.",
+   "pattern": "(Pink Gold|Розовое золото)(?:[^\\n.]|\\.\\d){0,60}(512 ГБ)[^\\n.]{0,80}(нет цены|не имеет цены|не продаётся|не продается|нет на странице покупки)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-S942BZDQSKZ (Galaxy S26 / 512 ГБ｜12 ГБ / Pink Gold) price null; Toko lists it ARCHIVED 737990 outOfStock",
+   "evidence_file": "raw-kz/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S942BZDQSKZ.price",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-s26/buy/",
+    "equals": null
+   }
+  },
+  {
+   "id": "s26_512_pink_gold_archived",
+   "kind": "number",
+   "description": "В Toko Pink Gold 512 ГБ (SM-S942BZDQSKZ) указан как ARCHIVED по цене 737 990 ₸, нет в наличии — это архивная запись, а не актуальная цена.",
+   "value": 737990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-S942BZDQSKZ price.value 737990 KZT, salesStatus ARCHIVED, stockLevelStatus outOfStock",
+   "evidence_file": "raw-kz/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDQSKZ&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-S942BZDQSKZ.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-S942BZDQSKZ&fields=SIMPLE_INFO"
+   }
+  }
+ ]
+}

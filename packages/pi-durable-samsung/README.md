@@ -364,6 +364,16 @@ src/markets/pt/        PtSamsungService, createPtSamsungExtension(): samsung_pt_
                         priced SKU. No trade-in: GPV sku-devices prt/pt and gbr/pt are 404s; the absence is declared as
                         tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip9 is not
                         sold; the current Flip model is the Flip8. Export "pi-durable-samsung/pt".
+src/markets/kz/        KzSamsungService, createKzSamsungExtension(): samsung_kz_search / samsung_kz_get_product for family buy
+                       pages (BC_GROUP), samsung_kz_search_sku_pages / samsung_kz_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: schema.org Product with a sku but no offer; Toko lists four codes ARCHIVED,
+                       128 GB 139,990 ₸ / 256 GB 169,990 ₸, all outOfStock, and has no entry for Black/Light Blue 128 GB; Galaxy S26 FE
+                       per-SKU pages carry no schema.org Product at all, so getSkuPage is no_data; Galaxy A57 5G: per-SKU offer price
+                       is the promotion price). KZT including 16 % VAT (taxInfos kz-vat-tax 16). The site is in Russian (ru-KZ, pages
+                       under /kz_ru/; the /kz_kz/ Kazakh mirror carries identical data and is not used; AEM siteCode kz_ru but Toko
+                       store code kz). No trade-in: KZ values only come from servicesv2; GPV sku-devices kaz/kz and gbr/kz are 404s;
+                       the absence is declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport).
+                       The Flip8 has no online price anywhere in Kazakhstan. The Flip9 is not sold. Export "pi-durable-samsung/kz".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

@@ -4,7 +4,7 @@
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
  *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
- *   --suite us|kr|jp|cn|ca|de|fr|il|in|it|es|au|tr|ch|sa|uk|br|pl|nl|be|ae|at|no|sg|ph|vn|my|mx|hk|za|ro|pk|th|co|tw|ar|dk|fi|cz|pe|n_africa|eg|cl|pt|all  task suite: us = tasks/ (default), kr = tasks-kr/, jp = tasks-jp/ (samsung.com/jp), cn = tasks-cn/
+ *   --suite us|kr|jp|cn|ca|de|fr|il|in|it|es|au|tr|ch|sa|uk|br|pl|nl|be|ae|at|no|sg|ph|vn|my|mx|hk|za|ro|pk|th|co|tw|ar|dk|fi|cz|pe|n_africa|eg|cl|pt|kz|all  task suite: us = tasks/ (default), kr = tasks-kr/, jp = tasks-jp/ (samsung.com/jp), cn = tasks-cn/
  *                         (samsung.com.cn), ca = tasks-ca/ (samsung.com/ca), de = tasks-de/ (samsung.com/de), fr = tasks-fr/ (samsung.com/fr), il = tasks-il/ (samsung.com/il), in = tasks-in/ (samsung.com/in), it = tasks-it/ (samsung.com/it), mx = tasks-mx/ (samsung.com/mx), au = tasks-au/ (samsung.com/au), tr = tasks-tr/ (samsung.com/tr), sg = tasks-sg/ (samsung.com/sg), no = tasks-no/ (samsung.com/no), ae = tasks-ae/ (samsung.com/ae), ch = tasks-ch/ (samsung.com/ch), sa = tasks-sa/ (samsung.com/sa), uk = tasks-uk/ (samsung.com/uk), br = tasks-br/ (shop.samsung.com/br), pl = tasks-pl/ (samsung.com/pl), nl = tasks-nl/ (samsung.com/nl), ph = tasks-ph/ (samsung.com/ph), vn = tasks-vn/ (samsung.com/vn), my = tasks-my/ (samsung.com/my), hk = tasks-hk/ (samsung.com/hk), za = tasks-za/ (samsung.com/za), ro = tasks-ro/ (samsung.com/ro), pk = tasks-pk/ (samsung.com/pk), th = tasks-th/ (samsung.com/th), at = tasks-at/ (samsung.com/at), be = tasks-be/ (samsung.com/be), all = us + kr; a comma list (us,jp) runs several
  *   --tasks q01,q05       task id prefixes (default all in the suite)
  *   --repeats <n>         ask every task n times (default 1); grading reports mean, sd, 95% interval, per-task pass rate
@@ -145,8 +145,8 @@ function writeEval(id: string): EvalReport {
   const f = join(RUNS, id, "grades.json");
   if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
   const meta = readMeta(RUNS, id);
-  // A jp / cn / ca / de / fr / au / uk / se / ie / il / ae / at / no / sg / ph / vn / my / hk / za / ro / pk / th / co / tw / ar / dk / fi / cz / pe / n_africa / eg / cl / pt run is reported against its own suite; us and kr runs keep the us + kr task set.
-  const reportSuite = meta?.suite && /\b(?:jp|cn|ca|de|fr|in|it|es|au|tr|ch|sa|uk|br|pl|id|nl|be|se|ie|il|ae|at|no|sg|ph|vn|my|mx|hk|za|ro|pk|th|co|tw|ar|dk|fi|cz|pe|n_africa|eg|cl|pt)\b/.test(meta.suite) ? meta.suite : "all";
+  // A jp / cn / ca / de / fr / au / uk / se / ie / il / ae / at / no / sg / ph / vn / my / hk / za / ro / pk / th / co / tw / ar / dk / fi / cz / pe / n_africa / eg / cl / pt / kz run is reported against its own suite; us and kr runs keep the us + kr task set.
+  const reportSuite = meta?.suite && /\b(?:jp|cn|ca|de|fr|in|it|es|au|tr|ch|sa|uk|br|pl|id|nl|be|se|ie|il|ae|at|no|sg|ph|vn|my|mx|hk|za|ro|pk|th|co|tw|ar|dk|fi|cz|pe|n_africa|eg|cl|pt|kz)\b/.test(meta.suite) ? meta.suite : "all";
   const report = buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, ...(meta ? { meta } : {}), tasks: loadSuite(ROOT, reportSuite) });
   mkdirSync(join(RUNS, id), { recursive: true });
   writeFileSync(join(RUNS, id, "eval.json"), JSON.stringify(report, null, 2));

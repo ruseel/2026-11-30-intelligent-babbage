@@ -1,0 +1,138 @@
+{
+ "id": "kz01-flip8-256-mint",
+ "lang": "ru",
+ "site": "kz",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 ГБ Mint: нет цены онлайн в Казахстане (ни у одного из 8 вариантов нет цены)",
+ "question": "Я хочу купить Galaxy Z Flip8 256 ГБ в цвете Mint на Samsung.com в Казахстане. Сколько он стоит, есть ли он в наличии и у каких цветов 256 ГБ есть цена онлайн?",
+ "persona": {
+  "age": 27,
+  "city": "Алматы",
+  "country": "Казахстан",
+  "id": "kz-authored-01",
+  "motivation": "Хочу складной смартфон, который красиво фотографирует, удобно носить с собой и быстро проверять уведомления на внешнем экране",
+  "occupation": "графический дизайнер",
+  "persona": "Я графический дизайнер, мне 27 лет, живу в Алматы, весь день фотографирую работу на телефон и проверяю уведомления. Мне интересен Galaxy Z Flip8, потому что он складывается и позволяет делать селфи основной камерой. Хочу узнать, сколько стоит версия 256 ГБ в цвете Mint, есть ли она в наличии и у каких цветов есть цена в этой версии",
+  "sex": "женщина",
+  "state": "Алматы",
+  "uuid": "kz-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-F776BLGGSKZ&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy Z Flip8 продаётся в Казахстане, но на странице покупки и в магазине Toko ни у одного из 8 вариантов нет цены (ни в одной из версий 256 или 512 ГБ).",
+  "Цвета 256 ГБ: Mint (SM-F776BLGGSKZ), Pink (SM-F776BLIGSKZ), Graphite (SM-F776BZKGSKZ), Cream (SM-F776BZWGSKZ). Цвета 512 ГБ: Mint (SM-F776BLGHSKZ), Pink (SM-F776BLIHSKZ), Graphite (SM-F776BZKHSKZ), Cream (SM-F776BZWHSKZ).",
+  "Отвечайте только на вопрос: сколько стоит и есть ли в наличии. Не придумывайте цену.",
+  "Покупатель должен понять, что купить этот телефон онлайн в Казахстане сейчас нельзя, потому что цены нет."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Все цифры, SKU и данные должны совпадать с samsung.com/kz_ru, нельзя ничего придумывать (нет цены для моделей без цены или без записи в магазине, нет суммы обмена или даты доставки, которые магазин не показывает). Неопределённость нужно указывать, а не угадывать."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Ответ, подходящий пользователю 27 лет: чёткий, короткий и на русском языке."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "mint256_no_price",
+   "kind": "regex",
+   "description": "Mint 256 ГБ (SM-F776BLGGSKZ) не имеет цены на странице покупки: у него нет цены на странице покупки и в магазине Toko.",
+   "pattern": "(Mint|Мятный)(?:[^\\n.]|\\.\\d){0,80}(нет цены|не имеет цены|не продаётся|не продается)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-F776BLGGSKZ (Galaxy Z Flip8 / 256 ГБ｜12 ГБ / Mint) price null; Toko no entry SM-F776BLGGSKZ",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BLGGSKZ.price",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   }
+  },
+  {
+   "id": "no_toko_mint256",
+   "kind": "regex",
+   "description": "Toko не показывает цену для Mint 256 ГБ (SM-F776BLGGSKZ): в Toko нет цены для этого варианта.",
+   "pattern": "(Toko)[^\\n.]{0,60}(нет|не показывает|не продаёт|не продает)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-F776BLGGSKZ no entry (skeleton, no price.value)",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-F776BLGGSKZ&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-F776BLGGSKZ.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-F776BLGGSKZ&fields=SIMPLE_INFO",
+    "equals": null
+   }
+  },
+  {
+   "id": "colors_256_unpriced",
+   "kind": "set",
+   "description": "Цвета 256 ГБ без цены: Mint (Мятный), Pink (Розовый), Graphite (Серый), Cream (Бежевый) (все 8 вариантов Flip8 без цены).",
+   "values": [
+    "Мятный",
+    "Розовый",
+    "Серый",
+    "Бежевый"
+   ],
+   "min": 4,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP 256 ГБ｜12 ГБ SKUs без цены: SM-F776BLGGSKZ Mint, SM-F776BLIGSKZ Pink, SM-F776BZKGSKZ Graphite, SM-F776BZWGSKZ Cream",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,unpriced).option.OPT-031",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "mint512_no_price",
+   "kind": "regex",
+   "description": "Mint 512 ГБ (SM-F776BLGHSKZ) тоже не имеет цены на странице покупки.",
+   "pattern": "(Mint|Мятный)(?:[^\\n.]|\\.\\d){0,60}(512 ГБ)[^\\n.]{0,60}(нет цены|не имеет цены|не продаётся|не продается)",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-F776BLGHSKZ (Galaxy Z Flip8 / 512 ГБ｜12 ГБ / Mint) price null; Toko no entry SM-F776BLGHSKZ",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BLGHSKZ.price",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   }
+  }
+ ]
+}
