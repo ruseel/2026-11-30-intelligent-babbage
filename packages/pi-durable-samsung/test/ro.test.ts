@@ -4,7 +4,7 @@
 // per-SKU pages, and no Flip8 per-SKU pages.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createRoSamsungExtension, createRoSamsungTools, RoSamsungService, RO_CAPABILITIES, SAMSUNG_RO_NAMESPACE } from "../src/markets/ro/index.ts";
+import { createRoSamsungExtension, createRoSamsungTools, RoSamsungService, SAMSUNG_RO_NAMESPACE } from "../src/markets/ro/index.ts";
 import { familyIndex } from "../src/platforms/aem-toko/families.ts";
 import { AEM_TOKO_SITES } from "../src/platforms/aem-toko/site.ts";
 import { RO_ROOT, roRoutes, routedFetch } from "./fake-aem-toko.ts";
@@ -182,7 +182,7 @@ test("ro extension: four replay-safe tools and no trade-in tool; servicesv2, car
   assert.equal(ext.name, "samsung_ro");
   assert.match(SAMSUNG_RO_NAMESPACE.instructions, /21 % VAT/);
   assert.match(SAMSUNG_RO_NAMESPACE.instructions, /2\.043 lei/);
-  assert.equal(RO_CAPABILITIES.tradeIn, false, "RO has no trade-in tool: RO_CAPABILITIES.tradeIn is false");
+  assert.equal(AEM_TOKO_SITES.ro.tradeIn.kind, "none", "RO has no trade-in tool: the RO site declares tradeIn none");
   const { svc } = service();
   const tools = createRoSamsungTools(svc);
   assert.deepEqual(tools.map((t) => t.name), ["samsung_ro_search", "samsung_ro_get_product", "samsung_ro_search_sku_pages", "samsung_ro_get_sku_page"]);

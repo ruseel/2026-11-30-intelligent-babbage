@@ -10,7 +10,14 @@
 import { SamsungApiError, type SamsungHttpClient } from "../../core/http.ts";
 import { SamsungLookupError } from "../../core/errors.ts";
 import type { Fetched } from "../../core/ttl-cache.ts";
-import type { AemTokoSite } from "./site.ts";
+import type { AemTokoSite, GpvTradeInSupport } from "./site.ts";
+
+/** A site whose trade-in support is the GPV price map: only these sites can serve sku-devices. */
+export type GpvSite = AemTokoSite & { tradeIn: GpvTradeInSupport };
+/** Narrow a site to a GPV trade-in site; a `none` site has no sku-devices list to read. */
+export function isGpvSite(site: AemTokoSite): site is GpvSite {
+  return site.tradeIn.kind === "gpv";
+}
 
 export type GpvAmount = { amount: number; currency: string };
 
@@ -27,20 +34,39 @@ export type GpvSkuDevice = {
   tenant_id: string;
 };
 
-export const skuDevicesBase = (exchange: NonNullable<AemTokoSite["exchange"]>, siteCode: string) =>
-  `${exchange.origin}/v1/exchange/api/${exchange.country}/trade-in/sku-devices/${siteCode}`;
+export const skuDevicesBase = (tradeIn: GpvTradeInSupport, siteCode: string) =>
+  `${tradeIn.origin}/v1/exchange/api/${tradeIn.country}/trade-in/sku-devices/${siteCode}`;
 
+/**
+ * The sku-devices URL for `sku` on a GPV trade-in site. A `none` site has no such URL: the switch is exhaustive, so
+ * adding a TradeInSupport kind without handling it here is a compile error, and the `none` arm reports the checked
+ * reason instead of a bare 404.
+ */
 export function skuDevicesUrl(site: AemTokoSite, sku: string): string {
-  if (!site.exchange) throw new SamsungLookupError("no_data", `${site.siteCode} has no GPV trade-in exchange`);
   if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(sku)) throw new SamsungLookupError("unknown_sku", `Invalid SKU: ${sku}`);
-  return `${skuDevicesBase(site.exchange, site.siteCode)}/${sku}`;
+  const tradeIn = site.tradeIn;
+  switch (tradeIn.kind) {
+    case "gpv":
+      return `${skuDevicesBase(tradeIn, site.siteCode)}/${sku}`;
+    case "none":
+      throw new SamsungLookupError("no_data", `${site.siteCode} has no GPV trade-in exchange: ${tradeIn.reason}`);
+    default: {
+      // Exhaustive: adding a TradeInSupport kind without handling it here is a compile error.
+      const _exhaustive: never = tradeIn;
+      throw new Error(`Unhandled TradeInSupport kind: ${JSON.stringify(_exhaustive)}`);
+    }
+  }
 }
 
 /**
  * Devices accepted in trade toward `sku`, with their credit. A 404 is an answer, not an outage: TradeInDeviceNotFound for a
  * SKU without a price map, StorePromoDetailsNotFound for a country/store pair without one. Both become `no_data`.
  */
-export async function getSkuDevices(http: SamsungHttpClient, site: AemTokoSite, sku: string, signal?: AbortSignal): Promise<Fetched<GpvSkuDevice[]>> {
+/**
+ * Devices accepted in trade toward `sku` on a GPV trade-in site. The parameter type is `GpvSite`, so a caller must
+ * narrow the site first (see `isGpvSite`): a `none` site cannot reach this call at compile time.
+ */
+export async function getSkuDevices(http: SamsungHttpClient, site: GpvSite, sku: string, signal?: AbortSignal): Promise<Fetched<GpvSkuDevice[]>> {
   const url = skuDevicesUrl(site, sku);
   try {
     const { value, fetchedAt } = await http.json<unknown>(url, signal);

@@ -9,7 +9,7 @@
 import { SamsungLookupError } from "../../core/errors.ts";
 import { AemTokoService, type AemSkuPageHit, type AemSkuPageProduct, type AemTokoMarket, type AemTokoServiceOptions } from "../../platforms/aem-toko/service.ts";
 import { queryTokens } from "../../platforms/aem-toko/families.ts";
-import { getSkuDevices, type GpvSkuDevice } from "../../platforms/aem-toko/gpv-exchange.ts";
+import { getSkuDevices, isGpvSite, type GpvSkuDevice } from "../../platforms/aem-toko/gpv-exchange.ts";
 import { AEM_TOKO_SITES } from "../../platforms/aem-toko/site.ts";
 
 /** English query words that differ from slug words. */
@@ -55,7 +55,9 @@ export class UkSamsungService extends AemTokoService {
    */
   async getTradeInDevices(sku: string, opts: { query?: string; limit?: number; signal?: AbortSignal } = {}): Promise<UkTradeInDevices> {
     const code = sku.trim().toUpperCase();
-    const { value: all, fetchedAt } = await this.cached("live", `sku-devices:${code}`, "live", () => getSkuDevices(this.http, this.site, code), opts.signal);
+    const site = this.site;
+    if (!isGpvSite(site)) throw new SamsungLookupError("no_data", `${site.siteCode} has no GPV trade-in exchange`);
+    const { value: all, fetchedAt } = await this.cached("live", `sku-devices:${code}`, "live", () => getSkuDevices(this.http, site, code), opts.signal);
     const tokens = opts.query ? queryTokens(opts.query, EN_UK_ALIASES) : [];
     if (opts.query && !tokens.length) throw new SamsungLookupError("no_data", `Query "${opts.query}" has no device words`);
     const compact = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, "");

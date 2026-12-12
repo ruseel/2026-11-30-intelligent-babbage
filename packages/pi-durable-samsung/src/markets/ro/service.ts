@@ -33,17 +33,6 @@ export const RO_ALIASES: Readonly<Record<string, string>> = {
 
 export const RO_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.ro, priceTaxIncluded: true, acceptLanguage: "ro-RO,ro;q=0.9,en;q=0.8", aliases: RO_ALIASES, timeoutMs: 60_000 };
 
-/**
- * Trade-in support for the RO storefront, as a type: RO has no trade-in quote tool. ro is not in the buy pages'
- * newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl only) and GPV sku-devices rou/ro and gbr/ro are 404s
- * (TradeInDeviceNotFound / StorePromoDetailsNotFound), so no per-device trade-in value exists to quote.
- * `tradeIn` is the literal `false`, not `boolean`, so any code that treats RO as a trade-in site fails the type check.
- */
-export type RoCapabilities = { readonly tradeIn: false };
-export const RO_CAPABILITIES: RoCapabilities = { tradeIn: false };
-/** No per-device trade-in quote exists for RO, so there is no quote value of this type to return. */
-export type RoTradeInQuote = never;
-
 export type RoSamsungServiceOptions = AemTokoServiceOptions;
 /** Per-SKU page search hit (AemTokoService.searchSkuPages). */
 export type RoSkuPageHit = AemSkuPageHit;

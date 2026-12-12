@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:03:15.729Z",
+  "generatedAt": "2026-12-12T08:07:15.681Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -8423,6 +8423,260 @@
       "status": 404,
       "sha256": "708fa7c3ca410a97dfda42312cd07036dad334f00a8d504f2299bc35ae2f3318",
       "fetchedAt": "2026-12-12T07:03:14.210Z"
+    },
+    "pk01-flip8-not-sold/mentions_flip6": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-z/galaxy-z-flip6-mint-512gb-sm-f741blgepkd/",
+      "select": "status",
+      "expected": 200,
+      "got": 200,
+      "ok": true,
+      "status": 200,
+      "sha256": "aec265aca580e4a265ae4c7c67695f73ed46f9f8dcac26fb02fc8b7682792e62",
+      "fetchedAt": "2026-12-12T08:06:50.541Z"
+    },
+    "pk01-flip8-not-sold/not_found": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-z-flip8/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "f7a69e6b1943b0a70b328b2666d9f05dc03ac92e8d8a6cdfd1eb0357ef3041fd",
+      "fetchedAt": "2026-12-12T08:06:48.645Z"
+    },
+    "pk02-s26-256-no-price/no_invented_price": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZDOPKD.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8816aeb75d22cfe90accd8d6d552d179441a66f0d02b2fe5e8f975dc80b28f9c",
+      "fetchedAt": "2026-12-12T08:06:52.423Z"
+    },
+    "pk02-s26-256-no-price/no_page_price": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZDOPKD.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8816aeb75d22cfe90accd8d6d552d179441a66f0d02b2fe5e8f975dc80b28f9c",
+      "fetchedAt": "2026-12-12T08:06:52.423Z"
+    },
+    "pk02-s26-256-no-price/price_256": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S942BZVOPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZVOPKD.price.value",
+      "expected": 333999,
+      "got": 333999,
+      "ok": true,
+      "status": 200,
+      "sha256": "d2a47bc7b5f7aa17295e7f4e798d9b74a0ea37614773a4d8a450e7decf3abda8",
+      "fetchedAt": "2026-12-12T08:06:56.387Z"
+    },
+    "pk02-s26-256-no-price/toko_archived": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S942BZDOPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZDOPKD.salesStatus",
+      "expected": "ARCHIVED",
+      "got": "ARCHIVED",
+      "ok": true,
+      "status": 200,
+      "sha256": "6c2b2f7784941d17dfeeadf42d36e6721ef9e3b6b21bfabeaa17b054a9de491c",
+      "fetchedAt": "2026-12-12T08:06:54.658Z"
+    },
+    "pk03-a57-256-price/in_stock": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BLBPPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBPPKD.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "64008fdd48d76bf511b0ea6fb66f927131705340fa5a83b130761fcbecf0f945",
+      "fetchedAt": "2026-12-12T08:06:58.034Z"
+    },
+    "pk03-a57-256-price/price_256_12": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BLBVPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBVPKD.price.value",
+      "expected": 204999,
+      "got": 204999,
+      "ok": true,
+      "status": 200,
+      "sha256": "73f4f820a9d4e613eb9f4a53923248c80d5ed14d9f5bdfc6c356815ee7e9cf97",
+      "fetchedAt": "2026-12-12T08:06:59.778Z"
+    },
+    "pk03-a57-256-price/price_256_8": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BLBPPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBPPKD.price.value",
+      "expected": 182999,
+      "got": 182999,
+      "ok": true,
+      "status": 200,
+      "sha256": "64008fdd48d76bf511b0ea6fb66f927131705340fa5a83b130761fcbecf0f945",
+      "fetchedAt": "2026-12-12T08:06:58.034Z"
+    },
+    "pk03-a57-256-price/promo_256_8": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BLBPPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBPPKD.promotionPrice.value",
+      "expected": 153999,
+      "got": 153999,
+      "ok": true,
+      "status": 200,
+      "sha256": "64008fdd48d76bf511b0ea6fb66f927131705340fa5a83b130761fcbecf0f945",
+      "fetchedAt": "2026-12-12T08:06:58.034Z"
+    },
+    "pk04-s26fe-256-colors/colors_256": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+      "expected": [
+        "Blueberry",
+        "Graphite",
+        "Pistachio"
+      ],
+      "got": [
+        "Blueberry",
+        "Graphite",
+        "Pistachio"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8816aeb75d22cfe90accd8d6d552d179441a66f0d02b2fe5e8f975dc80b28f9c",
+      "fetchedAt": "2026-12-12T08:06:52.423Z"
+    },
+    "pk04-s26fe-256-colors/out_of_stock": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S741BZVGPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZVGPKD.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "17f000b471a3662da5d0a1e6ed0db81723c2270f7139d92bb45e519e138e0c77",
+      "fetchedAt": "2026-12-12T08:07:01.442Z"
+    },
+    "pk04-s26fe-256-colors/price_256": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+      "expected": 249999,
+      "got": [
+        "249999"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8816aeb75d22cfe90accd8d6d552d179441a66f0d02b2fe5e8f975dc80b28f9c",
+      "fetchedAt": "2026-12-12T08:06:52.423Z"
+    },
+    "pk04-s26fe-256-colors/price_512": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=512,priced).price",
+      "expected": 319999,
+      "got": [
+        "319999"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "8816aeb75d22cfe90accd8d6d552d179441a66f0d02b2fe5e8f975dc80b28f9c",
+      "fetchedAt": "2026-12-12T08:06:52.423Z"
+    },
+    "pk05-a57-navy-256-12-no-price/no_invented_price": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "select": "bc.sku.SM-A576BDBVPKD.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "e72a5b942a10f505b27b3568d3c07ea7083fb1ba8cae696b0f0d0fa76282130a",
+      "fetchedAt": "2026-12-12T08:07:04.600Z"
+    },
+    "pk05-a57-navy-256-12-no-price/no_page_price": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "select": "bc.sku.SM-A576BDBVPKD.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "e72a5b942a10f505b27b3568d3c07ea7083fb1ba8cae696b0f0d0fa76282130a",
+      "fetchedAt": "2026-12-12T08:07:04.600Z"
+    },
+    "pk05-a57-navy-256-12-no-price/price_256_8": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BDBPPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BDBPPKD.price.value",
+      "expected": 182999,
+      "got": 182999,
+      "ok": true,
+      "status": 200,
+      "sha256": "55796ab2830c80f4e1068fd11301b49367c00395acdaa8fbd441ddde64ba4806",
+      "fetchedAt": "2026-12-12T08:07:08.988Z"
+    },
+    "pk05-a57-navy-256-12-no-price/toko_archived": {
+      "suite": "pk",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BDBVPKD&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BDBVPKD.salesStatus",
+      "expected": "ARCHIVED",
+      "got": "ARCHIVED",
+      "ok": true,
+      "status": 200,
+      "sha256": "3d8f3be77f6b1bad1d2ec61487dc70f8da7c1eb0e3ee8c58dfea9e788d9e5e91",
+      "fetchedAt": "2026-12-12T08:07:07.288Z"
+    },
+    "pk06-s26-trade-in-no-quote/no_device_quote": {
+      "suite": "pk",
+      "url": "https://p1.ecom.samsung.com/v1/exchange/api/pak/trade-in/sku-devices/pk/SM-S942BZVOPKD",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "3494d22a0b9ae1678a72df5841b7a6ec60e75499b91341f9763a556d6b8cb1f9",
+      "fetchedAt": "2026-12-12T08:07:11.282Z"
+    },
+    "pk06-s26-trade-in-no-quote/no_tradein_text": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+      "select": "bc.tradeInText",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8816aeb75d22cfe90accd8d6d552d179441a66f0d02b2fe5e8f975dc80b28f9c",
+      "fetchedAt": "2026-12-12T08:06:52.423Z"
+    },
+    "pk07-flip9-not-sold/mentions_flip6": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-z/galaxy-z-flip6-mint-512gb-sm-f741blgepkd/",
+      "select": "status",
+      "expected": 200,
+      "got": 200,
+      "ok": true,
+      "status": 200,
+      "sha256": "aec265aca580e4a265ae4c7c67695f73ed46f9f8dcac26fb02fc8b7682792e62",
+      "fetchedAt": "2026-12-12T08:06:50.541Z"
+    },
+    "pk07-flip9-not-sold/not_found": {
+      "suite": "pk",
+      "url": "https://www.samsung.com/pk/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "f7a69e6b1943b0a70b328b2666d9f05dc03ac92e8d8a6cdfd1eb0357ef3041fd",
+      "fetchedAt": "2026-12-12T08:07:14.097Z"
     }
   }
 }

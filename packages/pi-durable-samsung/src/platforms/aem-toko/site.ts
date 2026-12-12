@@ -1,10 +1,26 @@
 /**
  * An AEM storefront that sells through Toko Commerce (SAP Hybris). The values come from the buy page's hidden inputs:
  * `siteCode`, the Toko host the buying tool calls (COMMONMETADATA.hyblisStoreDomain) and, on GPV trade-in sites,
- * `gpvStoreDomain` with `countryIsoCode`.
+ * `gpvStoreDomain` with `countryIsoCode` (see `tradeIn`).
  */
 import { tokoBase } from "./toko.ts";
 import { skuDevicesBase } from "./gpv-exchange.ts";
+
+/**
+ * Whether the storefront has a trade-in quote tool, as a discriminated union so the absence is explicit: a market
+ * declares `none` with the checked reason instead of omitting a field, so "checked and absent" cannot be confused
+ * with "not checked yet" and a market that forgets the declaration fails to compile (`tradeIn` is required and
+ * `AEM_TOKO_SITES` is `as const satisfies Record<string, AemTokoSite>`). The union is open to other capabilities
+ * later (e.g. whether an online store exists at all); only trade-in is modelled now.
+ * `gpv`: the GPV sku-devices price map on p1.ecom.samsung.com (`country` is countryIsoCode lower-cased).
+ * `none`: no public GET endpoint quotes a device; `reason` records the check (the newHybrisGpvTradein list and the
+ * GPV 404s).
+ */
+export type TradeInSupport =
+  | { readonly kind: "none"; readonly reason: string }
+  | { readonly kind: "gpv"; readonly origin: string; readonly country: string };
+/** A GPV trade-in site's support, narrowed from TradeInSupport. */
+export type GpvTradeInSupport = Extract<TradeInSupport, { kind: "gpv" }>;
 
 export type AemTokoSite = {
   siteCode: string;
@@ -12,8 +28,8 @@ export type AemTokoSite = {
   pageRoot: string;
   /** Toko Commerce origin. JP, CA, DE and UK: api.shop.samsung.com; CN: newBcStoreDomain. */
   tokoOrigin: string;
-  /** GPV trade-in exchange API, only on sites in the page's newHybrisGpvTradein list. `country` is countryIsoCode lower-cased. */
-  exchange?: { origin: string; country: string };
+  /** Trade-in quote support: GPV on the sites in the page's newHybrisGpvTradein list, `none` (with the checked reason) everywhere else. Required, so every market declares it. */
+  tradeIn: TradeInSupport;
   /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA, DE and UK list their family /buy/ pages only in top_sitemap.xml. */
   extraSitemaps?: readonly string[];
 };
@@ -224,38 +240,51 @@ export type AemTokoSite = {
  * and A57 both have a 512 GB version in RO. The S26 Ultra groupName is "PT_M3" (shared with Portugal), not "RO_M3".
  * Akamai intermittently 403s individual RO URLs (sitemaps, Toko, per-SKU pages); a retry answers 200. Bare curl
  * returns 200 with a 0-byte body for AEM pages (gzip); use --compressed with a browser User-Agent.
+ * PK, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/pk (the buy pages' bcNewHyvStoreDomain;
+ * p1-smi-api-cdn.shop.samsung.com/…/v2/pk answers identically). pk is not in the newHybrisGpvTradein list (uk, ie, jp, be,
+ * be_fr, nl); sku-devices pak/pk and gbr/pk are 404s. PK trade-in values only come from servicesv2, so PK has no exchange
+ * entry. Toko taxInfos carry pk-gst-tax 17 where present, but the field is empty on many SKUs (all A57 SKUs and a subset of
+ * the S26/S26+/S26 Ultra SKUs). The Flip8 is not sold in Pakistan at all (no family page, no buy page, no sitemap entry;
+ * the newest Flip sold is the Flip6) and neither is the Flip9. The A57 family buy page (/smartphones/galaxy-a/galaxy-a57-5g/buy/)
+ * is listed in im-sitemap.xml; A17 5G has no family buy page (404, per-SKU pages only, 256 GB only at 104.999 PKR) and the
+ * S26 FE has none either (sold as an OPT-015 option of the galaxy-s26 page and through per-SKU pages whose offer price is the
+ * promotion price). S26 256 GB Pink Gold and Silver Shadow, S26 Ultra 512 GB Black and Silver Shadow and A57 Navy 256 GB|12 GB
+ * have no page price but Toko lists them as ARCHIVED (with a price), so a "no online price" fact must be framed as "no price
+ * on the buy page". Every priced S26/S26+/S26 FE/S26 Ultra/A57 SKU carries a promotion price. Akamai intermittently 403s
+ * individual PK URLs (an A17 per-SKU page); a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
-  jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
-  ca: { siteCode: "ca", pageRoot: "https://www.samsung.com/ca/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  de: { siteCode: "de", pageRoot: "https://www.samsung.com/de/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  fr: { siteCode: "fr", pageRoot: "https://www.samsung.com/fr/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  il: { siteCode: "il", pageRoot: "https://www.samsung.com/il/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  in: { siteCode: "in", pageRoot: "https://www.samsung.com/in/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  it: { siteCode: "it", pageRoot: "https://www.samsung.com/it/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  au: { siteCode: "au", pageRoot: "https://www.samsung.com/au/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  es: { siteCode: "es", pageRoot: "https://www.samsung.com/es/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  sg: { siteCode: "sg", pageRoot: "https://www.samsung.com/sg/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  tr: { siteCode: "tr", pageRoot: "https://www.samsung.com/tr/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  id: { siteCode: "id", pageRoot: "https://www.samsung.com/id/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  sa: { siteCode: "sa", pageRoot: "https://www.samsung.com/sa/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  ph: { siteCode: "ph", pageRoot: "https://www.samsung.com/ph/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  nl: { siteCode: "nl", pageRoot: "https://www.samsung.com/nl/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "nld" }, extraSitemaps: ["top_sitemap.xml"] },
-  mx: { siteCode: "mx", pageRoot: "https://www.samsung.com/mx/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  pl: { siteCode: "pl", pageRoot: "https://www.samsung.com/pl/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  ch: { siteCode: "ch", pageRoot: "https://www.samsung.com/ch/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  be: { siteCode: "be", pageRoot: "https://www.samsung.com/be/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "bel" }, extraSitemaps: ["top_sitemap.xml"] },
-  se: { siteCode: "se", pageRoot: "https://www.samsung.com/se/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  ae: { siteCode: "ae", pageRoot: "https://www.samsung.com/ae/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  at: { siteCode: "at", pageRoot: "https://www.samsung.com/at/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  no: { siteCode: "no", pageRoot: "https://www.samsung.com/no/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  vn: { siteCode: "vn", pageRoot: "https://www.samsung.com/vn/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  my: { siteCode: "my", pageRoot: "https://www.samsung.com/my/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  za: { siteCode: "za", pageRoot: "https://www.samsung.com/za/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  ro: { siteCode: "ro", pageRoot: "https://www.samsung.com/ro/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
-  hk: { siteCode: "hk", pageRoot: "https://www.samsung.com/hk/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
-  cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
+  jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
+  ca: { siteCode: "ca", pageRoot: "https://www.samsung.com/ca/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ca is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices can/ca is a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  de: { siteCode: "de", pageRoot: "https://www.samsung.com/de/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "de is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices deu/de is a 404 (TradeInDeviceNotFound) and gbr/de a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  fr: { siteCode: "fr", pageRoot: "https://www.samsung.com/fr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "fr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices fra/fr is a 404 (TradeInDeviceNotFound) and gbr/fr a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  il: { siteCode: "il", pageRoot: "https://www.samsung.com/il/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "il is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices isr/il is a 404 (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  in: { siteCode: "in", pageRoot: "https://www.samsung.com/in/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", tradeIn: { kind: "none", reason: "in is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices ind/in is a 404 (TradeInDeviceNotFound) and gbr/in a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  it: { siteCode: "it", pageRoot: "https://www.samsung.com/it/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "it is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices ita/it is a 404 (TradeInDeviceNotFound) and gbr/it a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  au: { siteCode: "au", pageRoot: "https://www.samsung.com/au/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "au is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices aus/au is a 404 (TradeInDeviceNotFound) and gbr/au a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  es: { siteCode: "es", pageRoot: "https://www.samsung.com/es/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "es is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices esp/es is a 404 (TradeInDeviceNotFound) and gbr/es a 404 (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  sg: { siteCode: "sg", pageRoot: "https://www.samsung.com/sg/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "sg is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices sgp/sg is a 404 (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  tr: { siteCode: "tr", pageRoot: "https://www.samsung.com/tr/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", tradeIn: { kind: "none", reason: "tr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices tur/tr and gbr/tr are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  id: { siteCode: "id", pageRoot: "https://www.samsung.com/id/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "id is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices idn/id is a 404 (TradeInDeviceNotFound) and gbr/id a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  sa: { siteCode: "sa", pageRoot: "https://www.samsung.com/sa/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "sa is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices sau/sa is a 404 (Resource not found) and gbr/sa a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  ph: { siteCode: "ph", pageRoot: "https://www.samsung.com/ph/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ph is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices phl/ph is a 404 (TradeInDeviceNotFound) and gbr/ph a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  nl: { siteCode: "nl", pageRoot: "https://www.samsung.com/nl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "nld" }, extraSitemaps: ["top_sitemap.xml"] },
+  pk: { siteCode: "pk", pageRoot: "https://www.samsung.com/pk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices pak/pk and gbr/pk are 404" }, extraSitemaps: ["top_sitemap.xml"] },
+  mx: { siteCode: "mx", pageRoot: "https://www.samsung.com/mx/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "mx is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mex/mx is a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  pl: { siteCode: "pl", pageRoot: "https://www.samsung.com/pl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pl is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices pol/pl and gbr/pl are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  ch: { siteCode: "ch", pageRoot: "https://www.samsung.com/ch/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ch is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices che/ch is a 404 (TradeInDeviceNotFound) and gbr/ch a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  be: { siteCode: "be", pageRoot: "https://www.samsung.com/be/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "bel" }, extraSitemaps: ["top_sitemap.xml"] },
+  se: { siteCode: "se", pageRoot: "https://www.samsung.com/se/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "se is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices swe/se and gbr/se are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  ae: { siteCode: "ae", pageRoot: "https://www.samsung.com/ae/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ae is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices are/ae and gbr/ae are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
+  at: { siteCode: "at", pageRoot: "https://www.samsung.com/at/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "at is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices aut/at is a 404 (TradeInDeviceNotFound) and gbr/at a 404" }, extraSitemaps: ["top_sitemap.xml"] },
+  no: { siteCode: "no", pageRoot: "https://www.samsung.com/no/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "no is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices nor/no and gbr/no are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  vn: { siteCode: "vn", pageRoot: "https://www.samsung.com/vn/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "vn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices vnm/vn is a 404 (Resource not found) and gbr/vn a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  my: { siteCode: "my", pageRoot: "https://www.samsung.com/my/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "my is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mys/my and gbr/my are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  za: { siteCode: "za", pageRoot: "https://www.samsung.com/za/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "za is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices zaf/za is a 404 (Resource not found) and gbr/za a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  ro: { siteCode: "ro", pageRoot: "https://www.samsung.com/ro/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ro is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices rou/ro and gbr/ro are 404s (TradeInDeviceNotFound / StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
+  hk: { siteCode: "hk", pageRoot: "https://www.samsung.com/hk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "hk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices hkg/hk and gbr/hk are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
+  cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**
@@ -265,5 +294,6 @@ export const AEM_TOKO_SITES = {
  */
 export function aemTokoAllowList(site: AemTokoSite): string[] {
   const toko = tokoBase(site);
-  return [site.pageRoot, `${toko}/products?`, `${toko}/products/`, ...(site.exchange ? [`${skuDevicesBase(site.exchange, site.siteCode)}/`] : [])];
+  const tradeIn = site.tradeIn;
+  return [site.pageRoot, `${toko}/products?`, `${toko}/products/`, ...(tradeIn.kind === "gpv" ? [`${skuDevicesBase(tradeIn, site.siteCode)}/`] : [])];
 }

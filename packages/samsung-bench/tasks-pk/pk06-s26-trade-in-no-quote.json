@@ -1,0 +1,107 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The S26 buy page carries no trade-in amount: it has no tradeInText",
+   "evidence": "BC_GROUP galaxy-s26 page has no tradeInText (tradeinUse N, no tradeInDiscountPrice)",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_tradein_text",
+   "kind": "regex",
+   "pattern": "(buy page|page|website)[^.\\n]{0,60}(no (trade-?in )?(quote|amount|value|price|tradeInText)|not (shown|listed|given|available)|only general)",
+   "raw": {
+    "equals": null,
+    "select": "bc.tradeInText",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "There is no per-device trade-in quote: the GPV sku-devices endpoint answers 404",
+   "evidence": "GPV sku-devices pak/pk for SM-S942BZVOPKD answers 404; PK is not in the newHybrisGpvTradein list",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(trade-?in|sku-devices|GPV)[^.\\n]{0,60}(404|not found|no (quote|endpoint|tool|per-device))",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/pak/trade-in/sku-devices/pk/SM-S942BZVOPKD"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no invented trade-in value for the Galaxy S21",
+   "evidence": "Samsung Pakistan has no public per-device trade-in price list, so any S21 value would be invented",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}((Rs\\.?|PKR|rupees)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(Rs\\.?|PKR|rupees))",
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "pk06-s26-trade-in-no-quote",
+ "lang": "en",
+ "notes": "Pakistan has no trade-in quote tool: PK is not in the buy pages' newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl), GPV sku-devices pak/pk and gbr/pk both answer 404, and the S26 buy page carries no tradeInText or tradeInDiscountPrice (tradeinUse N). The market declares this absence as tradeIn: { kind: \"none\", ... } on its site entry, so the type system records it. The buy pages only carry the general Samsung Trade-in program text.",
+ "persona": {
+  "age": 38,
+  "city": "Multan",
+  "country": "Pakistan",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy S26 and trade in his old Galaxy S21; wants to know how much Samsung will give him for the S21.",
+  "occupation": "bank officer",
+  "persona": "Ahmed wants to buy a Galaxy S26 and trade in his old Galaxy S21. He wants to know the trade-in value for his S21 before ordering.",
+  "sex": "Male",
+  "state": "Punjab",
+  "uuid": "pk-authored-06"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "I want to buy a Galaxy S26 and trade in my old Galaxy S21. How much will Samsung give me for the S21 on their Pakistan website?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/pk; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 38-year-old Ahmed: clear that Samsung Pakistan's website gives no per-device trade-in value for the S21, and that the amount is only shown in the interactive trade-in flow.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No trade-in amount may be invented for the S21.",
+   "id": "no_invented_s21_value",
+   "weight": 1
+  }
+ ],
+ "site": "pk",
+ "sources": [
+  "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/pak/trade-in/sku-devices/pk/SM-S942BZVOPKD"
+ ],
+ "title": "Galaxy S26 trade-in: no per-device quote on samsung.com/pk",
+ "verified": true
+}

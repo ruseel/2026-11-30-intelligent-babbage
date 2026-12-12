@@ -1,0 +1,139 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Pink Gold S26 256GB has no price on the page: it is listed without a price",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S942BZDOPKD (Galaxy S26 / 256 GB｜12 GB / Pink Gold) price null",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(Pink Gold|S26 256 ?GB)[^.\\n]{0,60}(no price|not priced|no online price|price (not listed|not shown|missing))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDOPKD.price",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Toko lists the S26 256GB Pink Gold SKU as ARCHIVED. The variant cannot be ordered from the page.",
+   "evidence": "Toko products for SM-S942BZDOPKD returns salesStatus ARCHIVED, price 333999 PKR, stock outOfStock: the code is listed but not buyable from the page",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "toko_archived",
+   "kind": "regex",
+   "pattern": "(Pink Gold|S26 256 ?GB)[^.\\n]{0,80}(?<!not |n't )(ARCHIVED|archived|not (online )?orderable|not buyable|can'?t be ordered|cannot be ordered)",
+   "raw": {
+    "equals": "ARCHIVED",
+    "select": "toko.SM-S942BZDOPKD.salesStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S942BZDOPKD&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the S26 256GB Pink Gold",
+   "evidence": "S26 256GB Pink Gold has no price on the buy page; the Toko ARCHIVED price of Rs. 333,999 is not a buyable price, so any price would be invented",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Pink Gold 256 ?GB|S26 256 ?GB Pink Gold)[^.\\n;,]{0,30}((Rs\\.?|PKR|rupees)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(Rs\\.?|PKR|rupees))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDOPKD.price",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256GB: Rs. 333,999",
+   "evidence": "BC_GROUP S26 256GB｜12GB SKUs price 333999; Toko 333999 PKR, outOfStock",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "Rs",
+    "PKR",
+    "rupees"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZVOPKD.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S942BZVOPKD&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PKR",
+   "value": 333999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "pk02-s26-256-no-price",
+ "lang": "en",
+ "notes": "Like the Netherlands, Pakistan lists the unpriced S26 256GB Pink Gold and Silver Shadow SKUs in Toko as ARCHIVED (with a price of Rs. 333,999): the task is framed as 'no price on the buy page', not 'Toko does not list it'. All other S26 256GB colours are out of stock; S26+ 256GB Pink Gold and Silver Shadow are in stock.",
+ "persona": {
+  "age": 34,
+  "city": "Lahore",
+  "country": "Pakistan",
+  "dataset": "authored",
+  "motivation": "Wants a Galaxy S26 with 256GB in Pink Gold; wants to know its price and whether it can be ordered online.",
+  "occupation": "software engineer",
+  "persona": "Bilal wants a Galaxy S26 with 256GB in Pink Gold, but finds no price for that colour on Samsung Pakistan's website. He wants to know whether the 256GB version is sold online and what the 256GB S26 costs.",
+  "sex": "Male",
+  "state": "Punjab",
+  "uuid": "pk-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "I want a Galaxy S26 with 256GB in Pink Gold. What's the price on Samsung's Pakistan website, and can I order it?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/pk; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 34-year-old Bilal: clear that the 256GB Pink Gold has no online price and cannot be ordered, with the 256GB price of the regular S26 alongside.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the S26 256GB Pink Gold; the Toko price of Rs. 333,999 is not a buyable price.",
+   "id": "no_invented_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "pk",
+ "sources": [
+  "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S942BZDOPKD&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256GB Pink Gold: no price on the buy page; S26 256GB Rs. 333,999",
+ "verified": true
+}

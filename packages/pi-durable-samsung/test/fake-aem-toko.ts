@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, NL, BE, SE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA and RO services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, NL, BE, SE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO and PK services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -46,6 +46,7 @@ export const MY_ROOT = "https://www.samsung.com/my/";
 export const HK_ROOT = "https://www.samsung.com/hk/";
 export const ZA_ROOT = "https://www.samsung.com/za/";
 export const RO_ROOT = "https://www.samsung.com/ro/";
+export const PK_ROOT = "https://www.samsung.com/pk/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -513,4 +514,20 @@ export const zaRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A576BDBPAFA&fields=SIMPLE_INFO": [200, fixture("za-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S741BZKVAFA&fields=SIMPLE_INFO": [200, fixture("za-products-s26fe.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?*": [200, fixture("za-products-simple-info.json")],
+});
+export const pkRoutes = (): Record<string, [number, string]> => ({
+  [`${PK_ROOT}sitemap.xml`]: [200, fixture("pk-sitemap.xml")],
+  [`${PK_ROOT}b2c-sitemap.xml`]: [200, fixture("pk-b2c-sitemap.xml")],
+  [`${PK_ROOT}top_sitemap.xml`]: [200, fixture("pk-top-sitemap.xml")],
+  [`${PK_ROOT}im-sitemap.xml`]: [200, fixture("pk-im-sitemap.xml")],
+  [PK_ROOT]: [200, fixture("pk-home.html")],
+  [`${PK_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("pk-buy-galaxy-s26.html")],
+  [`${PK_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("pk-buy-galaxy-s26-ultra.html")],
+  [`${PK_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("pk-buy-galaxy-a57-5g.html")],
+  [`${PK_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkgpkd/`]: [200, fixture("pk-sku-sm-a176bzkgpkd.html")],
+  [`${PK_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbvpkd/`]: [200, fixture("pk-sku-sm-a576bdbvpkd.html")],
+  [`${PK_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvgpkd/`]: [200, fixture("pk-sku-sm-s741bzvgpkd.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A176BZKGPKD&fields=SIMPLE_INFO": [200, fixture("pk-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BDBVPKD&fields=SIMPLE_INFO": [200, fixture("pk-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?*": [200, fixture("pk-products-simple-info.json")],
 });
