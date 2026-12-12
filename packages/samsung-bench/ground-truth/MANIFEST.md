@@ -646,9 +646,39 @@ The NO personas are authored (`personas/authored-no.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no) — raw-crosscheck.json
+## Singapore suite (tasks-sg/) — raw-sg/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT and NO
+Fetched 2026-12-12 06:01:32 UTC (15:01 KST) with GET requests only, through `SgSamsungService`
+(`scripts/snapshot-sg.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57 (buy page at the flat `/smartphones/galaxy-a57/buy/`, no series segment, listed in im-sitemap.xml) and
+galaxy-z-flip9 (`unknown_family`), `lib_search.json`, and five SKU files: `lib_sku_SM-A176BZBJXSP.json` (Galaxy A17 5G
+Blue 128 GB: page offer $428 inStock), `lib_sku_SM-A176BZBHXSP.json` (the second Blue code: $328 in Toko but the page
+is not saleable, no offer), `lib_sku_SM-A576BDBQXSP.json` (Galaxy A57 5G Navy 128 GB: offer $678 outOfStock),
+`lib_sku_SM-A576BDBSXSP.json` (Navy 256 GB: $768 inStock), `lib_sku_SM-S741BZVCXSP.json` (Galaxy S26 FE Blueberry
+256 GB: $1,168 inStock).
+24 facts, all verified. Source URLs: www.samsung.com/sg/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/sg/products?fields=SIMPLE_INFO`. Prices are SGD including 9 % GST
+(`taxInfos`: sg-gst-tax 9). No promotion price on any checked SKU.
+
+Unlike DE/IT/AU, the A17 5G DOES have online prices in Singapore: all four 5G codes are priced in Toko, and Blue 128 GB
+has two codes — SM-A176BZBJXSP at $428 with a saleable page, SM-A176BZBHXSP at $328 whose page is not saleable (the
+tasks grade the $428 saleable page). The live im-sitemap also lists Galaxy A17 (4G, SM-A175F) SKU pages. Flip8 Mint
+256 GB is $1,678 but out of stock; Mint 512 GB and all Pink SKUs have no online price. S26 Sky Blue 256/512 GB have no
+online price. S26 FE is fully priced in all three colours (128 GB $1,017.99, 256 GB $1,168, 512 GB $1,468), unlike AU.
+The A57 storage is named storage-first ("128 GB｜8 GB"); only 4 of its 13 SKUs are priced. The sitemap chain is
+`sitemap.xml` → `b2c-sitemap.xml` + `top_sitemap.xml`; the home page once returned 403 to a Linux UA (Akamai
+intermittency, as with AU), and the GPV endpoint once returned 403 instead of 404 on a re-check (same cause).
+
+Not graded: trade-in amounts per device (SG is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices sgp/sg
+returns 404 "Resource not found"; the only public figure is the buy pages' `tradeInDiscountPrice` — Flip8 "679", S26
+"840", A57 "200" — with the headline "Save $10 to $679 on the Trade-In" and no `tradeInText`), installments and offers.
+The SG personas are sampled (`personas/sampled-sg.json`): `nvidia/Nemotron-Personas-Singapore` exists on Hugging Face
+(148,000 rows), sampled with seed 20261212, 7 people, 0 skipped; city is the planning area, state and country are
+Singapore.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO and SG
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -660,7 +690,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries. BE run 2026-12-12 06:12:27 UTC (15:12 KST): 22 bindings, all match. Merged digest: 384 entries. SE run 2026-12-12 06:09:45 UTC (15:09 KST): 21 bindings, all match. Merged digest: 405 entries. IE run 2026-12-12 06:14:01–06:14:27 UTC (15:14 KST): 34 bindings, all match. Merged digest: 439 entries. IL run 2026-12-12 06:09:13 UTC (15:09 KST): 21 bindings, all match. Merged digest: 460 entries. AE run 2026-12-12 06:06–06:07 UTC (15:06–15:07 KST): 21 bindings, all match. Merged digest: 481 entries. (One AE binding, the S26 buy page for colors_fe, was re-evaluated --offline from the good 06:04 fetch after a transient Akamai 403 on the 06:06 re-fetch; the 403 body is kept under raw-ae/http/.) AT run 2026-12-12 06:07 UTC (15:07 KST): 26 bindings, all match. Merged digest: 507 entries. NO run 2026-12-12 06:07:35–06:08:01 UTC (15:07–15:08 KST): 21 bindings, all match. Merged digest: 528 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries. BE run 2026-12-12 06:12:27 UTC (15:12 KST): 22 bindings, all match. Merged digest: 384 entries. SE run 2026-12-12 06:09:45 UTC (15:09 KST): 21 bindings, all match. Merged digest: 405 entries. IE run 2026-12-12 06:14:01–06:14:27 UTC (15:14 KST): 34 bindings, all match. Merged digest: 439 entries. IL run 2026-12-12 06:09:13 UTC (15:09 KST): 21 bindings, all match. Merged digest: 460 entries. AE run 2026-12-12 06:06–06:07 UTC (15:06–15:07 KST): 21 bindings, all match. Merged digest: 481 entries. (One AE binding, the S26 buy page for colors_fe, was re-evaluated --offline from the good 06:04 fetch after a transient Akamai 403 on the 06:06 re-fetch; the 403 body is kept under raw-ae/http/.) AT run 2026-12-12 06:07 UTC (15:07 KST): 26 bindings, all match. Merged digest: 507 entries. NO run 2026-12-12 06:07:35–06:08:01 UTC (15:07–15:08 KST): 21 bindings, all match. Merged digest: 528 entries. SG run 2026-12-12 06:07:41–06:08:08 UTC (15:07–15:08 KST): 21 bindings, all match (one GPV 404 binding first read 403 from Akamai, then 404 on re-run). Merged digest: 549 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

@@ -79,6 +79,15 @@ src/markets/au/        AuSamsungService, createAuSamsungExtension(): samsung_au_
                        Toko entry, like IT/DE). AUD including 10 % GST. Only one Flip8 SKU is priced (Mint 256 GB, $1,949,
                        low stock); the other seven have no online price. No trade-in: AU values only come from servicesv2.
                        Export "pi-durable-samsung/au".
+src/markets/sg/        SgSamsungService, createSgSamsungExtension(): samsung_sg_search / samsung_sg_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml, the Galaxy A57 page at
+                       /smartphones/galaxy-a57/buy/ in im-sitemap.xml), samsung_sg_search_sku_pages / samsung_sg_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: unlike DE/IT/AU it HAS online prices —
+                       Black, Gray and Blue 128 GB are $428 in Toko, the saleable Blue page SM-A176BZBJXSP embeds a
+                       schema.org offer; a second Blue code SM-A176BZBHXSP is $328 in Toko but its page is not saleable).
+                       SGD including 9 % GST. Five of the eight Flip8 SKUs are priced (Mint 256 GB $1,678, out of stock;
+                       Graphite and Cream 256/512 GB $1,678/$1,978); Mint 512 GB and both Pink SKUs have no online price.
+                       No trade-in: SG values only come from servicesv2. Export "pi-durable-samsung/sg".
 src/markets/tr/        TrSamsungService, createTrSamsungExtension(): samsung_tr_search / samsung_tr_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_tr_search_sku_pages / samsung_tr_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits under /galaxy-a/ and is listed

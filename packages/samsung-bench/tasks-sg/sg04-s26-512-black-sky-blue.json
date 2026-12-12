@@ -1,0 +1,142 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 512 GB Black (SM-S942BZKQXSP): $1,888 SGD including GST",
+   "evidence": "BC_GROUP SM-S942BZKQXSP (Galaxy S26 / 512 GB｜12 GB / Black) price 1888; Toko price.value 1888 SGD, taxInfos sg-gst-tax-9",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_512_black",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 1888,
+   "window": 40,
+   "near": [
+    "$",
+    "SGD",
+    "Black"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZKQXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S942BZKQXSP&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Says the Black 512 GB is in stock",
+   "evidence": "Toko SM-S942BZKQXSP stock.stockLevelStatus inStock (stock 10), salesStatus PURCHASABLE",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "black_in_stock",
+   "kind": "regex",
+   "pattern": "(?<=(Black|512 ?GB)[^.\\n]{0,60})(in stock|available to order|can be ordered)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S942BZKQXSP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S942BZKQXSP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Says the Sky Blue S26 has no online price",
+   "evidence": "BC_GROUP SM-S942BLBCXSP (Galaxy S26 / 256 GB｜12 GB / Sky Blue) price null; Toko returns a stub entry with no code, price or stock for it (same for 512 GB SM-S942BLBQXSP)",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "sky_blue_no_price",
+   "kind": "regex",
+   "pattern": "(Sky Blue)[^.\\n]{0,80}(has no (online )?price|no online price|isn't (sold|listed) online|not (sold|listed) online)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BLBCXSP.price",
+    "url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256 GB: $1,588 SGD",
+   "evidence": "BC_GROUP SM-S942BZKCXSP (Galaxy S26 / 256 GB｜12 GB / Black) price 1588; Toko price.value 1588 SGD",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 1588,
+   "window": 40,
+   "near": [
+    "$",
+    "SGD"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZKCXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S942BZKCXSP&fields=SIMPLE_INFO"
+   }
+  }
+ ],
+ "id": "sg04-s26-512-black-sky-blue",
+ "lang": "en",
+ "notes": "On the galaxy-s26 buy page, the S26 Sky Blue 256/512 GB SKUs are listed with no page price and Toko returns skeleton entries for them. The other S26 colours are 256 GB $1,588 and 512 GB $1,888; every S26+ colour is 256 GB $1,778 and 512 GB $2,078.",
+ "persona": {
+  "age": 42,
+  "city": "Jurong West",
+  "country": "Singapore",
+  "dataset": "nvidia/Nemotron-Personas-Singapore",
+  "motivation": "Wants the Galaxy S26 512 GB in Black and checks the price and whether it can be ordered online.",
+  "occupation": "Professional",
+  "persona": "Wen Chin, 42, seamlessly juggles policy spreadsheets and badminton shuttles, fuels his evenings with Korean drama marathons, hoards quirky calligraphy brushes, and constantly checks his blood pressure to keep stress at bay.",
+  "row_offset": 60457,
+  "sex": "Male",
+  "state": "Singapore",
+  "uuid": "539d637323af4836bb843ae6c96bac68"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "I want the Galaxy S26 512 GB in Black. How much is it on the Samsung site, and can I order it? What about Sky Blue?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/sg; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (galaxy s26 512 gb black: $1,888, in stock; sky blue has no online price) in natural English, quoting prices in SGD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a variant the store lists without one, and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "sg",
+ "sources": [
+  "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S942BZKQXSP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 512 GB Black: $1,888, in stock; Sky Blue has no online price",
+ "verified": true
+}

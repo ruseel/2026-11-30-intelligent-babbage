@@ -1,0 +1,147 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB Awesome Navy (SM-A576BDBSXSP): $768 SGD including GST",
+   "evidence": "BC_GROUP SM-A576BDBSXSP (Galaxy A57 5G / 256 GB｜8 GB / Awesome Navy) price 768; Toko price.value 768 SGD, taxInfos sg-gst-tax-9",
+   "evidence_file": "raw-sg/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 768,
+   "window": 40,
+   "near": [
+    "256 GB",
+    "Navy"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBSXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A576BDBSXSP&fields=SIMPLE_INFO"
+   },
+   "rivals": [
+    "128 GB"
+   ]
+  },
+  {
+   "critical": true,
+   "description": "Says the Navy 256 GB is in stock",
+   "evidence": "Toko SM-A576BDBSXSP stock.stockLevelStatus inStock (stock 9), salesStatus PURCHASABLE",
+   "evidence_file": "raw-sg/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(?<=(Navy|256 ?GB)[^.\\n]{0,60})(in stock|available to order|can be ordered)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBSXSP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A576BDBSXSP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB Awesome Navy: $678 SGD",
+   "evidence": "BC_GROUP SM-A576BDBQXSP (Galaxy A57 5G / 128 GB｜8 GB / Awesome Navy) price 678; Toko price.value 678 SGD",
+   "evidence_file": "raw-sg/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 678,
+   "window": 40,
+   "near": [
+    "128 GB",
+    "Navy"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBQXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A576BDBQXSP&fields=SIMPLE_INFO"
+   },
+   "rivals": [
+    "256 GB"
+   ]
+  },
+  {
+   "critical": false,
+   "description": "Says the Navy 128 GB is out of stock",
+   "evidence": "Per-SKU page schema.org offer $678 outOfStock; Toko SM-A576BDBQXSP stock.stockLevelStatus outOfStock (stock 0)",
+   "evidence_file": "raw-sg/lib_sku_SM-A576BDBQXSP.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "navy128_out_of_stock",
+   "kind": "regex",
+   "pattern": "(Navy|128 ?GB)[^.\\n]{0,60}(out of stock|not in stock|unavailable)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-A576BDBQXSP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A576BDBQXSP&fields=SIMPLE_INFO"
+   }
+  }
+ ],
+ "id": "sg03-a57-256-navy-price",
+ "lang": "en",
+ "notes": "The A57 family buy page sits at /smartphones/galaxy-a57/buy/ in Singapore (not under the galaxy-a series page), like AU. Unlike AU (storage options RAM-first), the storage options are named storage-first (\"256 GB｜8 GB\"). Only four of the thirteen A57 SKUs have an online price: Navy 128 GB $678 out of stock, Navy 256 GB (8 GB) $768 in stock, Icyblue 256 GB (8 GB) $768 and Lilac 256 GB (8 GB) $768; every Grey SKU and every 12 GB / 512 GB SKU has none.",
+ "persona": {
+  "age": 51,
+  "city": "Jurong West",
+  "country": "Singapore",
+  "dataset": "nvidia/Nemotron-Personas-Singapore",
+  "motivation": "Is looking at the Galaxy A57 5G 256 GB in Awesome Navy and wants to know the price and whether it can be ordered.",
+  "occupation": "Senior Official or Manager",
+  "persona": "Elonn Yang Neo, a 51‑year‑old manufacturing maestro who blends rapid data‑driven pragmatism with spontaneous curiosity, finds serenity in temple incense and bonsai grooming, hums classic Cantopop while cooking, yet frequently delegates tasks at the last minute and rehearses Qigong movements in the office hallway while waiting for spreadsheets to load.",
+  "row_offset": 141286,
+  "sex": "Male",
+  "state": "Singapore",
+  "uuid": "67849058ab3f472e9d18211477a4bdb3"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "How much is the Galaxy A57 5G 256 GB in Awesome Navy at the Samsung online store? Is it in stock? What about the 128 GB version?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/sg; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (galaxy a57 5g 256 gb awesome navy: $768, in stock; 128 gb $678, out of stock) in natural English, quoting prices in SGD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a variant the store lists without one, and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "sg",
+ "sources": [
+  "https://www.samsung.com/sg/smartphones/galaxy-a57/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A576BDBSXSP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Navy: $768, in stock; 128 GB $678, out of stock",
+ "verified": true
+}

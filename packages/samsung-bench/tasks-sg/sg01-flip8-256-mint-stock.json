@@ -1,0 +1,139 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 Mint 256 GB (SM-F776BLGAXSP): $1,678 SGD including GST",
+   "evidence": "BC_GROUP SM-F776BLGAXSP (Galaxy Z Flip8 / 256 GB｜12 GB / Mint) price 1678; Toko price.value 1678 SGD, taxInfos sg-gst-tax-9",
+   "evidence_file": "raw-sg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_256_mint",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 1678,
+   "window": 40,
+   "near": [
+    "$",
+    "SGD",
+    "Mint"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGAXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-F776BLGAXSP&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Says the Mint 256 GB is out of stock",
+   "evidence": "Toko SM-F776BLGAXSP stock.stockLevelStatus outOfStock (stock 0), salesStatus PURCHASABLE",
+   "evidence_file": "raw-sg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "mint_out_of_stock",
+   "kind": "regex",
+   "pattern": "(Mint)[^.\\n]{0,60}(out of stock|not in stock|unavailable)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-F776BLGAXSP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-F776BLGAXSP&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours with an online price: Mint, Graphite, Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLGAXSP Mint, SM-F776BZKAXSP Graphite, SM-F776BZWAXSP Cream; SM-F776BLIAXSP Pink has no price; Toko outOfStock for Mint, inStock for Graphite (2) and Cream (27)",
+   "evidence_file": "raw-sg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "colors_256_priced",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Mint",
+    "Graphite",
+    "Cream"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Says the Pink 256 GB has no online price",
+   "evidence": "BC_GROUP SM-F776BLIAXSP (Galaxy Z Flip8 / 256 GB｜12 GB / Pink) price null; Toko returns a stub entry with no code, price or stock for it",
+   "evidence_file": "raw-sg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "pink_no_price",
+   "kind": "regex",
+   "pattern": "(Pink)[^.\\n]{0,60}(has no (online )?price|no online price|isn't (sold|listed) online|not (sold|listed) online)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLIAXSP.price",
+    "url": "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ],
+ "id": "sg01-flip8-256-mint-stock",
+ "lang": "en",
+ "notes": "Unlike AU (only Mint 256 GB priced, low in stock), five of the eight Flip8 SKUs have an online price in Singapore: Mint 256 GB $1,678 but out of stock, Graphite and Cream 256/512 GB $1,678/$1,978 in stock. Mint 512 GB and both Pink SKUs have no page price and Toko returns skeleton entries for them. No promotion price anywhere on the Flip8 page.",
+ "persona": {
+  "age": 54,
+  "city": "Bukit Panjang",
+  "country": "Singapore",
+  "dataset": "nvidia/Nemotron-Personas-Singapore",
+  "motivation": "Wants exactly the Flip8 in Mint 256 GB and checks whether it is really in stock before ordering.",
+  "occupation": "Service or Sales Worker",
+  "persona": "Peng Siang Seah, a disciplined 54‑year‑old retail veteran, balances ritualistic temple visits, precise financial planning, solitary mahjong nights, and an obsessive habit of double‑checking inventory spreadsheets, yet often neglects regular exercise in favor of comfort.",
+  "row_offset": 18604,
+  "sex": "Male",
+  "state": "Singapore",
+  "uuid": "6610fb0a408c49219affd9073f5aa0a2"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to order the Galaxy Z Flip8 in Mint, 256 GB, from Samsung. How much is it, and is it in stock right now? Which 256 GB colours have a price?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/sg; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (galaxy z flip8 mint 256 gb: $1,678, out of stock; mint 512 gb has no online price) in natural English, quoting prices in SGD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a variant the store lists without one, and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "sg",
+ "sources": [
+  "https://www.samsung.com/sg/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-F776BLGAXSP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 Mint 256 GB: $1,678, out of stock; Mint 512 GB has no online price",
+ "verified": true
+}

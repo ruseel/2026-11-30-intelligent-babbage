@@ -33,6 +33,8 @@
  * (There is no Nemotron-Personas United Arab Emirates dataset; the ae suite's personas are authored, see personas/authored-ae.json.)
  * (There is no Nemotron-Personas Austria dataset; the at suite's personas are authored, see personas/authored-at.json.)
  * (There is no Nemotron-Personas Norway dataset; the no suite's personas are authored, see personas/authored-no.json.)
+ * `--dataset sg` = nvidia/Nemotron-Personas-Singapore, default out personas/sampled-sg.json. Singapore has
+ * planning_area / country instead of city / state (148,000 rows, not 1,000,000).
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.
@@ -60,6 +62,8 @@ const UK_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "c
 // Brazil has municipality / state instead of city / state, plus persona facets in Portuguese.
 // Belgium (nl_BE split) has municipality / region instead of city / state, plus persona facets in Dutch.
 const BE_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "municipality", "region", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
+// Singapore has planning_area / country instead of city / state, plus persona facets in English.
+const SG_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "planning_area", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const BR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "municipality", "state", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const PROFILES: Record<string, DatasetProfile> = {
   usa: { id: "nvidia/Nemotron-Personas-USA", total: 1_000_000, keep: US_KEEP, out: "personas/sampled.json", line: (r) => `${r.city}, ${r.state}` },
@@ -71,6 +75,7 @@ const PROFILES: Record<string, DatasetProfile> = {
   uk: { id: "nvidia/Nemotron-Personas-UK", total: 1_000_000, keep: UK_KEEP, out: "personas/sampled-uk.json", line: (r) => `${r.municipality} (${r.region})` },
   br: { id: "nvidia/Nemotron-Personas-Brazil", total: 1_000_000, keep: BR_KEEP, out: "personas/sampled-br.json", line: (r) => `${r.municipality} (${r.state})` },
   be: { id: "nvidia/Nemotron-Personas-Belgium", total: 300_000, keep: BE_KEEP, out: "personas/sampled-be.json", line: (r) => `${r.municipality} (${r.region})`, split: "nl_BE" },
+  sg: { id: "nvidia/Nemotron-Personas-Singapore", total: 148_000, keep: SG_KEEP, out: "personas/sampled-sg.json", line: (r) => `${r.planning_area} (Singapore)` },
 };
 const dsArg = opt("--dataset", "usa");
 const profile = PROFILES[dsArg] ?? Object.values(PROFILES).find((p) => p.id === dsArg);

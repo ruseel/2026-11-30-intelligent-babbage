@@ -1,0 +1,123 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: $1,168 SGD (all three colours)",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-015 Galaxy S26 FE, 256 GB｜8 GB SKU SM-S741BZVCXSP (Blueberry) price 1168; Toko 1168 SGD; Pistachio and Graphite 256 GB are also 1168",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 1168,
+   "window": 40,
+   "near": [
+    "$",
+    "SGD"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BZVCXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S741BZVCXSP&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256 GB colours with a price: Pistachio, Graphite, Blueberry",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-031 of the priced Galaxy S26 FE 256 GB SKUs: Pistachio, Graphite and Blueberry",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "colors",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Pistachio",
+    "Graphite",
+    "Blueberry"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 128 GB: $1,017.99 SGD",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-015 Galaxy S26 FE, 128 GB｜8 GB SKU SM-S741BLGBXSP (Pistachio) price 1017.99; Toko 1017.99 SGD",
+   "evidence_file": "raw-sg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 1017.99,
+   "window": 40,
+   "near": [
+    "$",
+    "SGD"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGBXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S741BLGBXSP&fields=SIMPLE_INFO"
+   }
+  }
+ ],
+ "id": "sg02-s26fe-256-colors",
+ "lang": "en",
+ "notes": "The S26 FE is sold as an OPT-015 model option of the galaxy-s26 buy page (with S26 and S26+). Unlike AU (only Blueberry 256 GB priced at $1,299), all three 256 GB colours are priced in Singapore at $1,168, all in stock; the 128 GB version is $1,017.99 in all three colours and the 512 GB version is $1,468.",
+ "persona": {
+  "age": 29,
+  "city": "Woodlands",
+  "country": "Singapore",
+  "dataset": "nvidia/Nemotron-Personas-Singapore",
+  "motivation": "Wants the Galaxy S26 FE 256 GB and asks how much it costs and which colours it comes in.",
+  "occupation": "Associate Professional or Technician",
+  "persona": "Connie (Yock Fong Wong) is a detail‑oriented admin ace who blends a spiritual reverence for family traditions with a habit of over‑planning meals, playlists, and career steps, all while juggling occasional stress‑driven worries.",
+  "row_offset": 112037,
+  "sex": "Female",
+  "state": "Singapore",
+  "uuid": "7eb4fa11b26b4326bfb38c3b418d85e2"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "How much is the Galaxy S26 FE 256 GB, and which colours does it come in? What about the 128 GB version?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/sg; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (galaxy s26 fe 256 gb: $1,168; colours pistachio, graphite, blueberry) in natural English, quoting prices in SGD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a variant the store lists without one, and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "sg",
+ "sources": [
+  "https://www.samsung.com/sg/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-S741BZVCXSP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: $1,168; colours Pistachio, Graphite, Blueberry",
+ "verified": true
+}

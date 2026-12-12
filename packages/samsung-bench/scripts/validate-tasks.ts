@@ -15,6 +15,7 @@
  *   mx: tasks-mx/ has exactly 7 tasks, personas in personas/authored-mx.json (authored: no Nemotron Mexico set), Spanish questions, samsung.com/mx sources
  *   pl: tasks-pl/ has exactly 7 tasks, personas in personas/authored-pl.json (authored: no Nemotron Poland set), Polish questions, samsung.com/pl sources
  *   no: tasks-no/ has exactly 7 tasks, personas in personas/authored-no.json (authored: no Nemotron Norway set), Norwegian questions, samsung.com/no sources
+ *   sg: tasks-sg/ has exactly 7 tasks, personas in personas/sampled-sg.json (Nemotron-Personas-Singapore), English questions, samsung.com/sg sources
  *   uk: tasks-uk/ has exactly 7 tasks, personas in personas/sampled-uk.json (Nemotron-Personas-UK), English questions, samsung.com/uk sources
  *   br: tasks-br/ has exactly 7 tasks, personas in personas/sampled-br.json (Nemotron-Personas-Brazil), Portuguese questions, shop.samsung.com/br sources
  *   id: tasks-id/ has exactly 7 tasks, personas in personas/authored-id.json (authored: no Nemotron Indonesia set), Indonesian questions, samsung.com/id sources
@@ -28,7 +29,7 @@
  *  jp/cn/ca/de/fr/il/in/it/mx/es/au/tr/ch/sa/uk/br/id/nl/pl/be/se/ie/ae/at/no: every critical number or enum fact carries a raw binding, and ground-truth/raw-crosscheck.json (written by scripts/crosscheck-raw.ts
  *  from plain GETs of the storefront) holds a passing entry for every bound fact whose expected value is the fact's current value.
  *  The digest check is offline: it proves the task values were cross-checked against the raw storefront responses, not against the tool under test.
- *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|ca|de|fr|il|in|it|mx|es|au|tr|ch|sa|uk|br|id|nl|pl|be|se|ie|ae|at|no|all|jp,cn] (all = us,kr) */
+ *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|ca|de|fr|il|in|it|mx|es|au|tr|ch|sa|uk|br|id|nl|pl|be|se|ie|ae|at|no|sg|all|jp,cn] (all = us,kr) */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkFact } from "../src/checks.ts";
@@ -40,7 +41,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 // The raw evidence dumps (ground-truth/raw, raw-kr) are Samsung content and not committed; regenerate with `npm run refresh -- --write` / `npm run snapshot:kr`.
 const RAW = join(ROOT, "ground-truth", "raw");
 const RAW_KR = join(ROOT, "ground-truth", "raw-kr");
-const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca"), "raw-de/": join(ROOT, "ground-truth", "raw-de"), "raw-fr/": join(ROOT, "ground-truth", "raw-fr"), "raw-il/": join(ROOT, "ground-truth", "raw-il"), "raw-it/": join(ROOT, "ground-truth", "raw-it"), "raw-mx/": join(ROOT, "ground-truth", "raw-mx"), "raw-es/": join(ROOT, "ground-truth", "raw-es"), "raw-tr/": join(ROOT, "ground-truth", "raw-tr"), "raw-no/": join(ROOT, "ground-truth", "raw-no"), "raw-ae/": join(ROOT, "ground-truth", "raw-ae"), "raw-sa/": join(ROOT, "ground-truth", "raw-sa"), "raw-in/": join(ROOT, "ground-truth", "raw-in"), "raw-au/": join(ROOT, "ground-truth", "raw-au"), "raw-uk/": join(ROOT, "ground-truth", "raw-uk"), "raw-br/": join(ROOT, "ground-truth", "raw-br"), "raw-pl/": join(ROOT, "ground-truth", "raw-pl"), "raw-ch/": join(ROOT, "ground-truth", "raw-ch"), "raw-id/": join(ROOT, "ground-truth", "raw-id"), "raw-nl/": join(ROOT, "ground-truth", "raw-nl"), "raw-at/": join(ROOT, "ground-truth", "raw-at"), "raw-be/": join(ROOT, "ground-truth", "raw-be"), "raw-se/": join(ROOT, "ground-truth", "raw-se"), "raw-ie/": join(ROOT, "ground-truth", "raw-ie") };
+const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca"), "raw-de/": join(ROOT, "ground-truth", "raw-de"), "raw-fr/": join(ROOT, "ground-truth", "raw-fr"), "raw-il/": join(ROOT, "ground-truth", "raw-il"), "raw-it/": join(ROOT, "ground-truth", "raw-it"), "raw-mx/": join(ROOT, "ground-truth", "raw-mx"), "raw-es/": join(ROOT, "ground-truth", "raw-es"), "raw-tr/": join(ROOT, "ground-truth", "raw-tr"), "raw-sg/": join(ROOT, "ground-truth", "raw-sg"), "raw-no/": join(ROOT, "ground-truth", "raw-no"), "raw-ae/": join(ROOT, "ground-truth", "raw-ae"), "raw-sa/": join(ROOT, "ground-truth", "raw-sa"), "raw-in/": join(ROOT, "ground-truth", "raw-in"), "raw-au/": join(ROOT, "ground-truth", "raw-au"), "raw-uk/": join(ROOT, "ground-truth", "raw-uk"), "raw-br/": join(ROOT, "ground-truth", "raw-br"), "raw-pl/": join(ROOT, "ground-truth", "raw-pl"), "raw-ch/": join(ROOT, "ground-truth", "raw-ch"), "raw-id/": join(ROOT, "ground-truth", "raw-id"), "raw-nl/": join(ROOT, "ground-truth", "raw-nl"), "raw-at/": join(ROOT, "ground-truth", "raw-at"), "raw-be/": join(ROOT, "ground-truth", "raw-be"), "raw-se/": join(ROOT, "ground-truth", "raw-se"), "raw-ie/": join(ROOT, "ground-truth", "raw-ie") };
 if (!existsSync(RAW) && !existsSync(RAW_KR)) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
 /** Only require an evidence dump when its catalog directory is in the checkout. raw/ existing must not fail facts that still point at raw-kr/ or legacy webfetch excerpts. */
 function evidenceFileMissing(file: string): boolean {
@@ -89,6 +90,8 @@ const SPEC: Record<SuiteName, Spec> = {
   // samsung.com/ae pages, the Toko products API its buy pages call, and the GPV trade-in API (404 for AE: no trade-in tool)
   ae: { count: 7, personas: "authored-ae.json", dataset: "authored", fixtures: "reference-answers-ae.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/ae\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/ae\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/are\/)/ },
   no: { count: 7, personas: "authored-no.json", dataset: "authored", fixtures: "reference-answers-no.json", lang: "nb", source: /^https:\/\/(?:www\.samsung\.com\/no\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/no\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/nor\/)/ },
+  // samsung.com/sg pages, the Toko products API its buy pages call (on api.shop.samsung.com), and the GPV trade-in API (which answers 404 for SG)
+  sg: { count: 7, personas: "sampled-sg.json", dataset: "nvidia/Nemotron-Personas-Singapore", fixtures: "reference-answers-sg.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/sg\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/sg\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/sgp\/)/ },
   // samsung.com/uk pages, the Toko products API its buy pages call, and the GPV trade-in API its buy pages offer
   uk: { count: 7, personas: "sampled-uk.json", dataset: "nvidia/Nemotron-Personas-UK", fixtures: "reference-answers-uk.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/uk\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/uk\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/gbr\/)/ },
   // shop.samsung.com/br pages and the VTEX catalog API its product pages call
@@ -128,7 +131,7 @@ const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
 type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue; ok: boolean };
 const DIGEST_PATH = join(ROOT, "ground-truth", "raw-crosscheck.json");
 const digest: Record<string, DigestEntry> = existsSync(DIGEST_PATH) ? JSON.parse(readFileSync(DIGEST_PATH, "utf8")).entries : {};
-const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no"]);
+const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg"]);
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";
 const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];
