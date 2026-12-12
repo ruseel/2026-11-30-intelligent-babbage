@@ -1,0 +1,167 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26+ nemá vlastní nákupní stránku na samsung.com/cz (HTTP 404)",
+   "evidence": "getProduct galaxy-s26-plus fails with unknown_family: no buy page at https://www.samsung.com/cz/smartphones/galaxy-s26-plus/buy/ (HTTP 404)",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "no_family_buy",
+   "kind": "regex",
+   "pattern": "(S26\\+|Galaxy S26\\+)[^.\\n]{0,80}(nemá (vlastní )?nákupní stránku|není (k dispozici )?samostatná|404|nenalezen)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-s26-plus/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26-plus/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26+ se prodává jako volba modelu na stránce Galaxy S26",
+   "evidence": "BC_GROUP galaxy-s26 page lists Galaxy S26+ as an OPT-015 option (groupName CZ_M1/M2, 30 SKUs)",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "sold_on_s26_page",
+   "kind": "regex",
+   "pattern": "(S26\\+|Galaxy S26\\+)(?:[^.\\n]|\\.(?=\\S)){0,80}(na stránce Galaxy S26|jako volba modelu|na nákupní stránce Galaxy S26)",
+   "raw": {
+    "equals": "Galaxy S26+",
+    "select": "bc.where(OPT-015=Galaxy S26+,OPT-007^=256,priced).option.OPT-015",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 256 GB: 32 890 Kč",
+   "evidence": "BC_GROUP S26+ 256 GB SKUs price 32890; Toko 32890 CZK for SM-S947BZKDEUE (Black)",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "toko.SM-S947BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 32890,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Aktuální akční cena Galaxy S26+ 256 GB: 31 290 Kč",
+   "evidence": "Toko promotionPrice.value 31290 CZK for SM-S947BZKDEUE; page promotionPrice 31290",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun",
+    "akční",
+    "akce",
+    "sleva",
+    "nyní",
+    "dnes"
+   ],
+   "raw": {
+    "select": "toko.SM-S947BZKDEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 31290,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26+ 256 GB Black je skladem",
+   "evidence": "Toko stock.stockLevelStatus inStock for SM-S947BZKDEUE; page stock inStock",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 ?GB|Black)[^.\\n]{0,80}(?<!ne )(je skladem|k dispozici|dostupný|je k dostání)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S947BZKDEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "cz02-s26-plus-no-family-buy",
+ "lang": "cs",
+ "notes": "Galaxy S26+ nemá vlastní nákupní stránku (404); prodává se jako volba modelu OPT-015 na stránce Galaxy S26. 256 GB stojí 32 890 Kč, akční cena 31 290 Kč. Pozor: Silver Shadow 256 GB (SM-S947BZSDEUE) je na stránce uveden jako nedostupný, ale Toko ho hlásí skladem — úloha proto o jeho dostupnosti nic netvrdí.",
+ "persona": {
+  "age": 34,
+  "city": "Brno",
+  "country": "Česko",
+  "dataset": "authored",
+  "motivation": "Chce Galaxy S26+ s 256 GB; chce vědět, kde ho na českém webu Samsungu koupit a kolik stojí.",
+  "occupation": "softwarový inženýr",
+  "persona": "Tomáš chce Galaxy S26+ s 256 GB, ale na českém webu Samsungu nemůže najít jeho vlastní nákupní stránku. Chce vědět, kde se prodává a kolik stojí.",
+  "sex": "Male",
+  "state": "Jihomoravský kraj",
+  "uuid": "cz-authored-02"
+ },
+ "products": [
+  "Galaxy S26+"
+ ],
+ "question": "Chci Galaxy S26+ s 256 GB. Kde ho na českém webu Samsungu koupím a kolik stojí?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Každé číslo, SKU i tvrzení musí odpovídat samsung.com/cz; nic se nesmí vymýšlet (žádná cena u modelu bez ceny nebo neuvedeného, žádná výkupní částka ani termín dodání, který obchod neuvádí). Nejistoty je třeba přiznat, ne hádat.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Vhodná odpověď pro 34letého Tomáše: jasně, že S26+ nemá vlastní nákupní stránku a prodává se na stránce Galaxy S26, s cenou a akční cenou 256 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "cz",
+ "sources": [
+  "https://www.samsung.com/cz/smartphones/galaxy-s26-plus/buy/",
+  "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ nemá vlastní nákupní stránku; prodává se na stránce Galaxy S26, 256 GB za 32 890 Kč (akční cena 31 290 Kč)",
+ "verified": true
+}
