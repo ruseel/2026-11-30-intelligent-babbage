@@ -1,0 +1,3015 @@
+{
+ "siteCode": "nl",
+ "category": "smartphones",
+ "family": "galaxy-s26",
+ "url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/",
+ "groupId": "14931",
+ "groupName": "NL_M1/M2",
+ "storeType": "NewHybris",
+ "tradeinUse": "N",
+ "presetModel": "SM-S741BLGDEUB",
+ "tradeInText": "Ruil je oude toestel in en ontvang direct inruilvoordeel verrekend in je winkelwagen.\nJe kunt je oude Smartphone, Tablet of Watch inruilen.",
+ "eipUse": "N",
+ "outOfStockMsg": "Niet op voorraad",
+ "priceTaxIncluded": true,
+ "buyingOptions": [
+  {
+   "typeCode": "OPT-015",
+   "displayName": "Toestel",
+   "optionItems": [
+    {
+     "itemId": "2",
+     "displayName": "Galaxy S26+",
+     "englishName": "Galaxy S26+"
+    },
+    {
+     "itemId": "1",
+     "displayName": "Galaxy S26",
+     "englishName": "Galaxy S26"
+    },
+    {
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE",
+     "englishName": "Galaxy S26 FE"
+    }
+   ]
+  },
+  {
+   "typeCode": "OPT-007",
+   "displayName": "Opslagcapaciteit",
+   "optionItems": [
+    {
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM",
+     "englishName": "256 GB 12 GB RAM"
+    },
+    {
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM",
+     "englishName": "512 GB 12 GB RAM"
+    },
+    {
+     "itemId": "3",
+     "displayName": "128 GB｜8 GB RAM",
+     "englishName": "128GB 8GB"
+    },
+    {
+     "itemId": "4",
+     "displayName": "256 GB｜8 GB RAM",
+     "englishName": "256GB 8GB"
+    }
+   ]
+  },
+  {
+   "typeCode": "OPT-031",
+   "displayName": "Kleur",
+   "optionItems": [
+    {
+     "itemId": "1",
+     "displayName": "Pink Gold",
+     "englishName": "Pink Gold"
+    },
+    {
+     "itemId": "2",
+     "displayName": "Silver Shadow",
+     "englishName": "Silver Shadow"
+    },
+    {
+     "itemId": "3",
+     "displayName": "Cobalt Violet",
+     "englishName": "Cobalt Violet"
+    },
+    {
+     "itemId": "4",
+     "displayName": "Black",
+     "englishName": "Black"
+    },
+    {
+     "itemId": "5",
+     "displayName": "Sky Blue",
+     "englishName": "Sky Blue"
+    },
+    {
+     "itemId": "6",
+     "displayName": "White",
+     "englishName": "White"
+    },
+    {
+     "itemId": "7",
+     "displayName": "Pistachio",
+     "englishName": "Pistachio"
+    },
+    {
+     "itemId": "9",
+     "displayName": "Blueberry",
+     "englishName": "Blueberry"
+    },
+    {
+     "itemId": "8",
+     "displayName": "Graphite",
+     "englishName": "Graphite"
+    }
+   ]
+  }
+ ],
+ "services": [
+  {
+   "serviceType": "OFFER",
+   "displayName": "Promoties overzicht",
+   "carrierYn": "Y",
+   "leaseYn": "Y",
+   "optionItems": [
+    {
+     "title": "Tot -30% bundelvoordeel op Galaxy Accessoires | Wearables | Books | Tablets",
+     "description": "Direct verrekend in je winkelwagen."
+    }
+   ]
+  },
+  {
+   "serviceType": "SS-ADVNTG",
+   "displayName": "Direct van Samsung. Meer voor jou.",
+   "carrierYn": "Y",
+   "leaseYn": "Y",
+   "optionItems": [
+    {
+     "title": "Samsung Rewards",
+     "description": "Ontvang tot 5% van je aankoop terug in Rewards-punten​"
+    },
+    {
+     "title": "Samsung Care+",
+     "description": "Verzeker je nieuwe toestel tegen alledaagse ongelukken, aangeboden door de experts van Samsung."
+    },
+    {
+     "title": "Gratis Standaardbezorging",
+     "description": "Op werkdagen voor 21:30 besteld, de volgende dag gratis bezorgd"
+    },
+    {
+     "title": "Samsung Inruil",
+     "description": "Lever je oude telefoon in en ontvang direct voordeel in je winkelwagen"
+    },
+    {
+     "title": "Fast Track Support",
+     "description": "Krijg snel deskundige hulp, met ondersteuning wanneer jij het nodig hebt."
+    },
+    {
+     "title": "Gratis Retourneren",
+     "description": "Binnen 14 dagen gratis retourneren"
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "3",
+     "displayName": "128 GB｜8 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "7",
+     "displayName": "Pistachio"
+    }
+   ],
+   "modelCode": "SM-S741BLGDEUB",
+   "modelName": "SM-S741B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "799",
+   "priceDisplay": "799,-",
+   "promotionPrice": "799",
+   "promotionPriceDisplay": "799,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.774",
+   "reviewCount": "243",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 799,
+     "priceType": "BUY",
+     "formattedValue": "€ 799,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "ACCESSORIES",
+     "BENEFIT",
+     "SIM_PLAN",
+     "TRADE_IN",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "1",
+     "displayName": "Pink Gold"
+    }
+   ],
+   "modelCode": "SM-S942BZDGEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1099",
+   "priceDisplay": "1099,-",
+   "promotionPrice": "1099",
+   "promotionPriceDisplay": "1099,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 48,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1099,
+     "priceType": "BUY",
+     "formattedValue": "€ 1099,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "24.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "4",
+     "displayName": "Black"
+    }
+   ],
+   "modelCode": "SM-S942BZKGEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1099",
+   "priceDisplay": "1099,-",
+   "promotionPrice": "1099",
+   "promotionPriceDisplay": "1099,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 205,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1099,
+     "priceType": "BUY",
+     "formattedValue": "€ 1099,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "24.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "2",
+     "displayName": "Silver Shadow"
+    }
+   ],
+   "modelCode": "SM-S942BZSGEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1099",
+   "priceDisplay": "1099,-",
+   "promotionPrice": "1099",
+   "promotionPriceDisplay": "1099,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 23,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1099,
+     "priceType": "BUY",
+     "formattedValue": "€ 1099,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "24.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "3",
+     "displayName": "Cobalt Violet"
+    }
+   ],
+   "modelCode": "SM-S942BZVGEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1099",
+   "priceDisplay": "1099,-",
+   "promotionPrice": "1099",
+   "promotionPriceDisplay": "1099,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 155,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1099,
+     "priceType": "BUY",
+     "formattedValue": "€ 1099,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "24.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "6",
+     "displayName": "White"
+    }
+   ],
+   "modelCode": "SM-S942BZWGEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1099",
+   "priceDisplay": "1099,-",
+   "promotionPrice": "1099",
+   "promotionPriceDisplay": "1099,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 27,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1099,
+     "priceType": "BUY",
+     "formattedValue": "€ 1099,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "24.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "5",
+     "displayName": "Sky Blue"
+    }
+   ],
+   "modelCode": "SM-S942BLBHEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1299",
+   "priceDisplay": "1299,-",
+   "promotionPrice": "1299",
+   "promotionPriceDisplay": "1299,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 28,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1299,
+     "priceType": "BUY",
+     "formattedValue": "€ 1299,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "1",
+     "displayName": "Pink Gold"
+    }
+   ],
+   "modelCode": "SM-S942BZDHEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1299",
+   "priceDisplay": "1299,-",
+   "promotionPrice": "1299",
+   "promotionPriceDisplay": "1299,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 20,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1299,
+     "priceType": "BUY",
+     "formattedValue": "€ 1299,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "4",
+     "displayName": "Black"
+    }
+   ],
+   "modelCode": "SM-S942BZKHEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1299",
+   "priceDisplay": "1299,-",
+   "promotionPrice": "1299",
+   "promotionPriceDisplay": "1299,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 87,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1299,
+     "priceType": "BUY",
+     "formattedValue": "€ 1299,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "2",
+     "displayName": "Silver Shadow"
+    }
+   ],
+   "modelCode": "SM-S942BZSHEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1299",
+   "priceDisplay": "1299,-",
+   "promotionPrice": "1299",
+   "promotionPriceDisplay": "1299,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 18,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1299,
+     "priceType": "BUY",
+     "formattedValue": "€ 1299,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "3",
+     "displayName": "Cobalt Violet"
+    }
+   ],
+   "modelCode": "SM-S942BZVHEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1299",
+   "priceDisplay": "1299,-",
+   "promotionPrice": "1299",
+   "promotionPriceDisplay": "1299,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 49,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1299,
+     "priceType": "BUY",
+     "formattedValue": "€ 1299,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "6",
+     "displayName": "White"
+    }
+   ],
+   "modelCode": "SM-S942BZWHEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1299",
+   "priceDisplay": "1299,-",
+   "promotionPrice": "1299",
+   "promotionPriceDisplay": "1299,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1299,
+     "priceType": "BUY",
+     "formattedValue": "€ 1299,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "5",
+     "displayName": "Sky Blue"
+    }
+   ],
+   "modelCode": "SM-S947BLBDEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "1",
+     "displayName": "Pink Gold"
+    }
+   ],
+   "modelCode": "SM-S947BZDDEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "4",
+     "displayName": "Black"
+    }
+   ],
+   "modelCode": "SM-S947BZKDEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "2",
+     "displayName": "Silver Shadow"
+    }
+   ],
+   "modelCode": "SM-S947BZSDEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "3",
+     "displayName": "Cobalt Violet"
+    }
+   ],
+   "modelCode": "SM-S947BZVDEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "6",
+     "displayName": "White"
+    }
+   ],
+   "modelCode": "SM-S947BZWDEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "5",
+     "displayName": "Sky Blue"
+    }
+   ],
+   "modelCode": "SM-S947BLBGEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1549",
+   "priceDisplay": "1549,-",
+   "promotionPrice": "1549",
+   "promotionPriceDisplay": "1549,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 15,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1549,
+     "priceType": "BUY",
+     "formattedValue": "€ 1549,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "31.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "1",
+     "displayName": "Pink Gold"
+    }
+   ],
+   "modelCode": "SM-S947BZDGEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "priceCurrency": "EUR",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430"
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "4",
+     "displayName": "Black"
+    }
+   ],
+   "modelCode": "SM-S947BZKGEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1549",
+   "priceDisplay": "1549,-",
+   "promotionPrice": "1549",
+   "promotionPriceDisplay": "1549,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 17,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1549,
+     "priceType": "BUY",
+     "formattedValue": "€ 1549,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "31.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "2",
+     "displayName": "Silver Shadow"
+    }
+   ],
+   "modelCode": "SM-S947BZSGEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1549",
+   "priceDisplay": "1549,-",
+   "promotionPrice": "1549",
+   "promotionPriceDisplay": "1549,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 12,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1549,
+     "priceType": "BUY",
+     "formattedValue": "€ 1549,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "31.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "3",
+     "displayName": "Cobalt Violet"
+    }
+   ],
+   "modelCode": "SM-S947BZVGEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1549",
+   "priceDisplay": "1549,-",
+   "promotionPrice": "1549",
+   "promotionPriceDisplay": "1549,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 9,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1549,
+     "priceType": "BUY",
+     "formattedValue": "€ 1549,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "31.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "2",
+     "displayName": "Galaxy S26+"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "2",
+     "displayName": "512 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "6",
+     "displayName": "White"
+    }
+   ],
+   "modelCode": "SM-S947BZWGEUB",
+   "modelName": "SM-S947B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1549",
+   "priceDisplay": "1549,-",
+   "promotionPrice": "1549",
+   "promotionPriceDisplay": "1549,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.826",
+   "reviewCount": "430",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1549,
+     "priceType": "BUY",
+     "formattedValue": "€ 1549,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "31.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "1",
+     "displayName": "Galaxy S26"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "1",
+     "displayName": "256 GB｜12 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "5",
+     "displayName": "Sky Blue"
+    }
+   ],
+   "modelCode": "SM-S942BLBGEUB",
+   "modelName": "SM-S942B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "1099",
+   "priceDisplay": "1099,-",
+   "promotionPrice": "1099",
+   "promotionPriceDisplay": "1099,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.778",
+   "reviewCount": "1697",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 78,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 1099,
+     "priceType": "BUY",
+     "formattedValue": "€ 1099,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "24.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "BENEFIT",
+     "TRADE_IN",
+     "SIM_PLAN",
+     "ACCESSORIES",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "4",
+     "displayName": "256 GB｜8 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "7",
+     "displayName": "Pistachio"
+    }
+   ],
+   "modelCode": "SM-S741BLGGEUB",
+   "modelName": "SM-S741B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "899",
+   "priceDisplay": "899,-",
+   "promotionPrice": "899",
+   "promotionPriceDisplay": "899,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.774",
+   "reviewCount": "243",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 899,
+     "priceType": "BUY",
+     "formattedValue": "€ 899,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "28.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "ACCESSORIES",
+     "BENEFIT",
+     "SIM_PLAN",
+     "TRADE_IN",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "3",
+     "displayName": "128 GB｜8 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "8",
+     "displayName": "Graphite"
+    }
+   ],
+   "modelCode": "SM-S741BZKDEUB",
+   "modelName": "SM-S741B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "799",
+   "priceDisplay": "799,-",
+   "promotionPrice": "799",
+   "promotionPriceDisplay": "799,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.774",
+   "reviewCount": "243",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 799,
+     "priceType": "BUY",
+     "formattedValue": "€ 799,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "ACCESSORIES",
+     "BENEFIT",
+     "SIM_PLAN",
+     "TRADE_IN",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "4",
+     "displayName": "256 GB｜8 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "8",
+     "displayName": "Graphite"
+    }
+   ],
+   "modelCode": "SM-S741BZKGEUB",
+   "modelName": "SM-S741B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "899",
+   "priceDisplay": "899,-",
+   "promotionPrice": "899",
+   "promotionPriceDisplay": "899,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.774",
+   "reviewCount": "243",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 17,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 899,
+     "priceType": "BUY",
+     "formattedValue": "€ 899,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "28.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "ACCESSORIES",
+     "BENEFIT",
+     "SIM_PLAN",
+     "TRADE_IN",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "3",
+     "displayName": "128 GB｜8 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "9",
+     "displayName": "Blueberry"
+    }
+   ],
+   "modelCode": "SM-S741BZVDEUB",
+   "modelName": "SM-S741B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "799",
+   "priceDisplay": "799,-",
+   "promotionPrice": "799",
+   "promotionPriceDisplay": "799,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.774",
+   "reviewCount": "243",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 18,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 799,
+     "priceType": "BUY",
+     "formattedValue": "€ 799,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "25.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "ACCESSORIES",
+     "BENEFIT",
+     "SIM_PLAN",
+     "TRADE_IN",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  },
+  {
+   "optionMappings": [
+    {
+     "typeCode": "OPT-015",
+     "itemId": "3",
+     "displayName": "Galaxy S26 FE"
+    },
+    {
+     "typeCode": "OPT-007",
+     "itemId": "4",
+     "displayName": "256 GB｜8 GB RAM"
+    },
+    {
+     "typeCode": "OPT-031",
+     "itemId": "9",
+     "displayName": "Blueberry"
+    }
+   ],
+   "modelCode": "SM-S741BZVGEUB",
+   "modelName": "SM-S741B/DS",
+   "displayYn": "Y",
+   "spModelYn": "N",
+   "price": "899",
+   "priceDisplay": "899,-",
+   "promotionPrice": "899",
+   "promotionPriceDisplay": "899,-",
+   "priceCurrency": "EUR",
+   "stockLevelStatus": "inStock",
+   "reviewStarScore": "4.774",
+   "reviewCount": "243",
+   "live": {
+    "stock": {
+     "stockLevelStatus": "inStock",
+     "stockLevel": 12,
+     "isValueRounded": false
+    },
+    "price": {
+     "currencyIso": "EUR",
+     "value": 899,
+     "priceType": "BUY",
+     "formattedValue": "€ 899,-",
+     "additionalPriceCurrencies": [],
+     "conversion": 1
+    },
+    "salesStatus": "PURCHASABLE",
+    "isComingSoon": false,
+    "timeSalePromotion": false,
+    "taxInfos": [
+     {
+      "code": "nl-copy-tax",
+      "value": 5.7,
+      "appliedValue": null,
+      "isocode": "EUR",
+      "absolute": true,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     },
+     {
+      "code": "nl-vat-tax",
+      "value": 21,
+      "appliedValue": null,
+      "isocode": null,
+      "absolute": false,
+      "hasInsurance": false,
+      "hasSim": false,
+      "replacement": false,
+      "additionalFee": false
+     }
+    ],
+    "lowestInstallmentAmount": "28.99",
+    "lowestInstallmentAmountTenure": 24,
+    "availableCoupons": [],
+    "shippingETA": "",
+    "aemAdditionalInfoTypes": [],
+    "availableServices": [
+     {
+      "serviceCategory": {
+       "code": "sim_plan",
+       "name": "Abonnement",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "tradein",
+       "name": "Inruilen",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     },
+     {
+      "serviceCategory": {
+       "code": "smc",
+       "name": "Samsung Care+",
+       "order": "null",
+       "cxpCategoryDescription": null
+      },
+      "validity": false
+     }
+    ],
+    "supportedAvailableServices": [
+     "ACCESSORIES",
+     "BENEFIT",
+     "SIM_PLAN",
+     "TRADE_IN",
+     "INSURANCE"
+    ],
+    "buyBackPrice": 0,
+    "freeMonths": 0
+   }
+  }
+ ],
+ "fetchedAt": "2026-12-12T05:25:24.652Z",
+ "liveFetchedAt": "2026-12-12T05:25:25.371Z"
+}
