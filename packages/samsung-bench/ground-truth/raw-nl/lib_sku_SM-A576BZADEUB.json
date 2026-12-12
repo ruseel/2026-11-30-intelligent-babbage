@@ -1,0 +1,100 @@
+{
+ "siteCode": "nl",
+ "category": "smartphones",
+ "modelCode": "SM-A576BZADEUB",
+ "url": "https://www.samsung.com/nl/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeub/",
+ "name": "Galaxy A57 5G",
+ "offers": {
+  "price": "659",
+  "priceCurrency": "EUR",
+  "availability": "inStock",
+  "url": "https://www.samsung.com/nl/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeub/"
+ },
+ "fetchedAt": "2026-12-12T05:25:51.670Z",
+ "live": {
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 26,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 659,
+   "priceType": "BUY",
+   "formattedValue": "€ 659,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "nl-copy-tax",
+    "value": 5.7,
+    "appliedValue": null,
+    "isocode": "EUR",
+    "absolute": true,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   },
+   {
+    "code": "nl-vat-tax",
+    "value": 21,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "lowestInstallmentAmount": "14.99",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "shippingETA": "",
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Abonnement",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0,
+  "freeMonths": 0
+ },
+ "liveFetchedAt": "2026-12-12T05:25:52.812Z"
+}
