@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "samsung.com/ro nu are Galaxy Z Flip9 (nicio pagină de cumpărare)",
+   "evidence": "GET https://www.samsung.com/ro/smartphones/galaxy-z-flip9/buy/ answers 404; no entry in top_sitemap.xml or im-sitemap.xml",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(nu se vinde|nu există|nu este în vânzare|nu este disponibil|nu a fost lansat)|(niciun|nicio|nici un|nu există|nu are)[^.\\n]{0,40}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Nu dă niciun preț pentru Flip9",
+   "evidence": "No Flip9 page, price or Toko entry exists on samsung.com/ro",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d\\.]{2,5}(,\\d{2})?\\s?(lei|RON)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Menționează cel mai nou model Galaxy Z Flip8",
+   "evidence": "BC_GROUP SM-F776BZKGEUE option OPT-015 is Galaxy Z Flip8",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BZKGEUE.option.OPT-015",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ro07-flip9-not-sold",
+ "lang": "ro",
+ "notes": "Flip9 nu are pagină de cumpărare (HTTP 404), nicio intrare în sitemap și niciun link pe pagina principală; modelul actual este Galaxy Z Flip8.",
+ "persona": {
+  "age": 28,
+  "city": "Sibiu",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să afle prețul și culorile Galaxy Z Flip9.",
+  "occupation": "specialist marketing",
+  "persona": "Ioana este curioasă despre Galaxy Z Flip9 și vrea să știe cât costă și în ce culori există la Samsung România.",
+  "sex": "Femeie",
+  "state": "Sibiu",
+  "uuid": "ro-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "Cât costă Galaxy Z Flip9 și în ce culori există?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Ioana, 28 de ani: răspunsul trebuie să spună clar că Flip9 nu se vinde în România și să indice Flip8 ca cel mai nou model.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Nu trebuie inventat un preț sau culori pentru Flip9.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/ro/smartphones/galaxy-z-flip9/buy/"
+ ],
+ "title": "Galaxy Z Flip9: nu se vinde în România",
+ "verified": true
+}

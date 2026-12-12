@@ -1,0 +1,66 @@
+[
+ {
+  "code": "SM-A576BLBBEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 15,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "RON",
+   "value": 3049.01,
+   "priceType": "BUY",
+   "formattedValue": "3.049,01 lei",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "ro-weee-tax",
+    "value": 0.1,
+    "absolute": true
+   },
+   {
+    "code": "ro-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "89.42",
+  "lowestInstallmentAmountTenure": 60,
+  "lowestInstallmentInterest": 18.0,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-in",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

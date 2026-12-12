@@ -344,9 +344,41 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa) — raw-crosscheck.json
+## Romania suite (tasks-ro/) — raw-ro/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL and SA
+Fetched 2026-12-12 06:58–07:00 UTC (15:58–16:00 KST) with GET requests only, through `RoSamsungService`
+(`scripts/snapshot-ro.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKAEUE.json` (Galaxy A17 5G Black 128 GB:
+offer 1.599 lei, live 1.599 lei inStock 11), `lib_sku_SM-A176BZKDEUE.json` (Galaxy A17 5G Black 256 GB: no offer, no Toko
+entry), `lib_sku_SM-A576BLBBEUE.json` (Galaxy A57 5G Awesome Icyblue 128 GB: offer 3.049,01 lei, live 3.049,01 lei inStock),
+`lib_sku_SM-A576BZADEUE.json` (Galaxy A57 5G Awesome Gray 256 GB: 3.459 lei, inStock) and `lib_sku_SM-A576BZABEUE.json`
+(Galaxy A57 5G Awesome Gray 128 GB: 3.049,01 lei, inStock), plus `lib_sku_SM-S741BZVGEUE.json` (Galaxy S26 FE Blueberry
+256 GB: offer 4.748,63 lei, live 4.748,63 lei inStock). 24 facts, all verified. Source URLs: www.samsung.com/ro/ buy and
+per-SKU pages and Toko `api.shop.samsung.com/tokocommercewebservices/v2/ro/products?fields=SIMPLE_INFO`. Prices are RON
+including 21 % VAT (`taxInfos`: ro-vat-tax 21, plus ro-weee-tax 0.1 absolute). Romania raised its standard VAT rate from
+19 % to 21 % in August 2025, so 21 % — not 19 % — is the rate to grade.
+
+Unlike DE/IT/AU, the A17 5G DOES have online prices in Romania (every 128 GB variant 1.599 lei, in stock), but it has no
+family buy page (404): it is sold only through per-SKU pages, and every 256 GB variant has no online price (per-SKU page
+embeds no offer, Toko returns skeletons). The Flip8 Mint 256 GB has no online price either (no page price, Toko skeleton),
+while Mint 512 GB is 7.899 lei. The S26 Pink Gold has no online price at either storage (256 GB and 512 GB). The S26 FE
+has a 512 GB version in Romania (unlike Norway): 5.798,63 lei, except Blueberry 512 GB at 5.799,12 lei — a real 0.49 lei
+difference, Toko-confirmed. The S26 Ultra buy page's BC_GROUP groupName is "PT_M3", not "RO_M3". The Flip9 has no buy page
+(404) and no sitemap entry; the current Flip model is the Flip8. Toko shippingETA is absent for the checked RO SKUs, so no
+shipping fact is graded.
+
+Not graded: trade-in amounts per device (RO is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices rou/ro
+and gbr/ro return 404; the only public figures are the buy pages' tradeInDiscountPrice headlines — 2.043 lei on Flip8,
+2.990 lei on S26/S26 Ultra, 857 lei on A57 — each with a general Romanian tradeInText notice, not a per-device quote),
+installments and offers.
+The RO personas are authored (`personas/authored-ro.json`): there is no Nemotron-Personas Romania dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa, ro) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL, SA and RO
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -358,7 +390,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. RO run 2026-12-12 07:02–07:03 UTC (16:02–16:03 KST): 21 bindings, all match. Merged digest: 315 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

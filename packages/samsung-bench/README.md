@@ -447,6 +447,29 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Romania suite (`--suite ro`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ro/`, `site: "ro"`, not part of `--suite all`. The pi-durable
+adapter routes it to `RoSamsungService` + `createRoSamsungExtension()` (`samsung_ro_search`, `samsung_ro_get_product`,
+`samsung_ro_search_sku_pages`, `samsung_ro_get_sku_page`) with its own limiter and cache scope. There is no trade-in tool: RO is
+not in the buy pages' `newHybrisGpvTradein` list and GPV `rou/ro` and `gbr/ro` return 404, so the absence is expressed as a type
+(`RoCapabilities` with `tradeIn: false`, `RoTradeInQuote = never` in `src/markets/ro/service.ts`). The judge prompt names
+samsung.com/ro and RON including 21 % VAT.
+
+7 Romanian tasks (`lang: "ro"`), personas authored (`personas/authored-ro.json`: there is no Nemotron-Personas Romania dataset on
+Hugging Face as of 2026-12-12):
+- ro01: Flip8 256GB Graphite is 6.849 lei and in stock; the 256GB colours with a price are Pink, Graphite and Cream — Mint 256GB has no online price.
+- ro02: Galaxy S26 512GB Pink Gold has no online price (no page price, Toko does not list it); the S26 256GB is 5.799 lei.
+- ro03: Galaxy A57 5G 256GB Awesome Gray is 3.459 lei and in stock; the 128GB version is 3.049,01 lei.
+- ro04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): 4.748,63 lei, Blueberry, Graphite and Pistachio; the 128GB version is 4.198,64 lei. No shipping fact: Toko shippingETA is absent for the checked RO SKUs.
+- ro05: Galaxy A17 5G 128GB Black is 1.599 lei and in stock; the 256GB version has no online price (per-SKU page embeds no offer, Toko does not list the code).
+- ro06: trade-in for a Galaxy S21 towards a Flip8: at most 2.043 lei, no per-device quote — the exact amount appears only in the trade-in step of the order flow.
+- ro07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Romanian lei notation ("6.849,00 lei", "4.748,63 lei") and Romanian negations (nu este în stoc, indisponibil, epuizat, nu se vinde, fără preț, nu are preț, nu este disponibil, nu se află în stoc, nu este în vânzare, nu, fără).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ro.json`; tests: `test/suites-ro.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ro.ts` (GET only), then `npm run validate -- --suite ro`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

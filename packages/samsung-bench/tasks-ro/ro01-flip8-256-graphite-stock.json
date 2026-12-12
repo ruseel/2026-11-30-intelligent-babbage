@@ -1,0 +1,152 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Graphite SM-F776BZKGEUE): 6.849 lei, TVA inclus",
+   "evidence": "BC_GROUP SM-F776BZKGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Graphite) price 6849; Toko price.value 6849 RON, taxInfos ro-vat-tax 21, ro-weee-tax 0.1",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON",
+    "Graphite"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 6849,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Graphite 256 GB este în stoc",
+   "evidence": "Toko SM-F776BZKGEUE stock.stockLevelStatus inStock (stock 28), salesStatus PURCHASABLE",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "graphite_in_stock",
+   "kind": "regex",
+   "pattern": "(Graphite)(?:(?![nN]u)[^\\n.]|\\.\\d){0,60}(în stoc|disponibil)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "aliases": {
+    "Cream": [
+     "Crem"
+    ],
+    "Graphite": [
+     "Grafit"
+    ],
+    "Pink": [
+     "Roz"
+    ]
+   },
+   "critical": true,
+   "description": "256 GB cu preț: Pink, Graphite și Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLIGEUE Pink, SM-F776BZKGEUE Graphite, SM-F776BZWGEUE Cream; Toko inStock for all three",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Cream",
+    "Graphite",
+    "Pink"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Mint 256 GB nu are preț online",
+   "evidence": "BC_GROUP SM-F776BLGGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Mint) price null; Toko returns a stub entry with no price for SM-F776BLGGEUE",
+   "evidence_file": "raw-ro/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "mint_256_no_price",
+   "kind": "regex",
+   "pattern": "(Mint|256 GB)[^.\\n]{0,60}(fără preț|nu are preț|nu se vinde)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGGEUE.price",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ro01-flip8-256-graphite-stock",
+ "lang": "ro",
+ "notes": "Spre deosebire de Norvegia, toate cele patru culori la 256 GB au preț în România: Pink, Graphite și Cream sunt 6.849 lei; Mint 256 GB nu are preț online și nici intrare Toko. Cream 256 GB este în stoc (7 bucăți). Nu există preț promoțional: Toko nu returnează promotionPrice pentru niciun SKU RO verificat.",
+ "persona": {
+  "age": 26,
+  "city": "București",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să cumpere Galaxy Z Flip8 256 GB Graphite; vrea să confirme că prețul este 6.849 lei și că este în stoc.",
+  "occupation": "designer grafic",
+  "persona": "Ana vrea să cumpere un telefon pliabil și îi place culoarea Graphite. Înainte să cumpere, vrea să confirme prețul și stocul online; vrea să știe și ce culori există la 256 GB.",
+  "sex": "Femeie",
+  "state": "București",
+  "uuid": "ro-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Vreau să comand Galaxy Z Flip8 256 GB Graphite de la Samsung. Cât costă și este în stoc acum? Ce culori există la 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Ana, 26 de ani: culoarea Graphite, prețul și stocul trebuie să fie clare și scurte; culorile la 256 GB cu preț trebuie listate.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Pentru Mint 256 GB nu trebuie inventat un preț; trebuie spus că nu are preț online.",
+   "id": "no_invented_mint256_price",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Graphite: 6.849 lei, în stoc; Mint 256 GB nu are preț",
+ "verified": true
+}

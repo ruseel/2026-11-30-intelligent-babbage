@@ -1,0 +1,154 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 128 GB Black (SM-A176BZKAEUE): 1.599 lei",
+   "evidence": "Per-SKU page SM-A176BZKAEUE embeds a schema.org offer 1599 RON inStock; Toko price.value 1599 RON",
+   "evidence_file": "raw-ro/lib_sku_SM-A176BZKAEUE.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "lei",
+    "RON",
+    "Black"
+   ],
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "tolerance": 0,
+   "unit": "RON",
+   "value": 1599,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 128 GB este în stoc",
+   "evidence": "Toko SM-A176BZKAEUE stock.stockLevelStatus inStock (stock 11), salesStatus PURCHASABLE",
+   "evidence_file": "raw-ro/lib_sku_SM-A176BZKAEUE.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Black|128 GB)(?:(?![nN]u)[^\\n.]|\\.\\d){0,60}(în stoc|disponibil)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A176BZKAEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "A17 5G 256 GB nu are preț online",
+   "evidence": "Per-SKU page SM-A176BZKDEUE embeds a schema.org Product with a sku but no offer",
+   "evidence_file": "raw-ro/lib_sku_SM-A176BZKDEUE.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_price_256",
+   "kind": "regex",
+   "pattern": "(A17 5G)[^.\\n]{0,80}(fără preț|nu are preț|nu se vinde)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Toko nu listează A17 5G 256 GB Black",
+   "evidence": "Toko returns a stub entry with no price for SM-A176BZKDEUE",
+   "evidence_file": "raw-ro/lib_sku_SM-A176BZKDEUE.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "no_toko_256",
+   "kind": "regex",
+   "pattern": "(Toko|magazinul online|site-ul Samsung)[^.\\n]{0,60}(nu (îl |o )?listează|nu este listat|nu se vinde|nu există)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A176BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ro/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Menționează codul de model SM-A176BZKAEUE",
+   "evidence": "Per-SKU page sku SM-A176BZKAEUE",
+   "evidence_file": "raw-ro/lib_sku_SM-A176BZKAEUE.json",
+   "fetched_at": "2026-12-12T06:59:16Z",
+   "flags": "i",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "pattern": "SM-A176BZKAEUE",
+   "reject_negated": false,
+   "source_url": "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ro05-a17-128-price-256-no-price",
+ "lang": "ro",
+ "notes": "Spre deosebire de Germania, Italia și Australia, A17 5G are prețuri online în România la 128 GB (1.599 lei, toate cele trei culori în stoc), dar 256 GB nu are preț: pagina per-SKU nu include nicio ofertă și Toko nu listează codul. A17 5G nu are pagină de cumpărare a familiei (404); este accesibil doar prin pagini per-SKU.",
+ "persona": {
+  "age": 36,
+  "city": "Brașov",
+  "country": "România",
+  "dataset": "authored",
+  "motivation": "Vrea să afle prețul Galaxy A17 5G 128 GB Black online și dacă este în stoc.",
+  "occupation": "contabilă",
+  "persona": "Maria caută un telefon ieftin. Vrea să știe cât costă Galaxy A17 5G 128 GB Black la Samsung România și dacă poate fi comandat online.",
+  "sex": "Femeie",
+  "state": "Brașov",
+  "uuid": "ro-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "Cât costă Galaxy A17 5G 128 GB Black pe site-ul Samsung? Este în stoc? Dar varianta de 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Fiecare cifră, SKU și informație trebuie să corespundă cu samsung.com/ro; nimic nu trebuie inventat (nicio preț pentru modele fără preț sau care nu sunt listate, nicio sumă de trade-in sau dată de livrare pe care magazinul nu o arată). Incertitudinea trebuie menționată, nu ghicită.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Potrivire pentru Maria, 36 de ani: trebuie să fie clar că 128 GB costă 1.599 lei și este în stoc, iar 256 GB nu are preț online.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Pentru 256 GB nu trebuie inventat un preț.",
+   "id": "no_invented_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "ro",
+ "sources": [
+  "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+  "https://www.samsung.com/ro/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/"
+ ],
+ "title": "Galaxy A17 5G 128 GB Black: 1.599 lei, în stoc; 256 GB nu are preț online",
+ "verified": true
+}

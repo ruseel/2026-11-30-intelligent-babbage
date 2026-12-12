@@ -65,6 +65,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   },
   br: { store: "shop.samsung.com/br (Samsung Brazil; prices in BRL, Brazilian taxes embedded)", lang: "Portuguese" },
   nl: { store: "samsung.com/nl (Samsung Netherlands; prices in EUR including 21 % VAT)", lang: "Dutch" },
+  ro: { store: "samsung.com/ro (Samsung Romania; prices in RON including 21 % VAT)", lang: "Romanian" },
 };
 
 /** The judge's system prompt for a task's storefront. */

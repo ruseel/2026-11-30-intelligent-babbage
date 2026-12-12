@@ -1,6 +1,6 @@
 /**
- * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, ID, SA, UK). Each market names its own tools
- * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*, samsung_fr_*, samsung_in_*, samsung_it_*, samsung_es_*, samsung_au_*, samsung_tr_*, samsung_id_*, samsung_sa_*, samsung_uk_*) and writes its own namespace text; the shapes are the platform's native ones.
+ * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, ID, SA, RO, UK). Each market names its own tools
+ * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*, samsung_fr_*, samsung_in_*, samsung_it_*, samsung_es_*, samsung_au_*, samsung_tr_*, samsung_id_*, samsung_sa_*, samsung_ro_*, samsung_uk_*) and writes its own namespace text; the shapes are the platform's native ones.
  */
 import { defineTool } from "@earendil-works/pi-durable";
 import { arr, bool, int, nullable, num, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
