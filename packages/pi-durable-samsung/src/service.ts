@@ -75,8 +75,8 @@ export class SamsungService {
   }
 
   /** Cached fetch+parse of a big document, keyed by name, with the time samsung.com sent it (a hit keeps that time). */
-  async #doc<T>(key: string, load: () => Promise<Fetched<T>>, ttl = this.#docTtl): Promise<Fetched<T>> {
-    const { hit, value } = this.#cache.get(key, ttl, load);
+  async #doc<T>(key: string, load: () => Promise<Fetched<T>>, signal?: AbortSignal, ttl = this.#docTtl): Promise<Fetched<T>> {
+    const { hit, value } = this.#cache.get(key, ttl, load, undefined, signal);
     this.api.observe?.({ type: "cache", layer: "doc", key, hit });
     return value;
   }
@@ -131,7 +131,7 @@ export class SamsungService {
       if (!skus.length) throw new SamsungLookupError("no_data", "Provide sku, skus, family, or groupId with zipCode");
 
       const cacheKey = `edd:${zip}:${skus.join(",")}`;
-      const { hit, value } = this.#cache.get(cacheKey, this.#liveTtl, () => this.api.getDeliveryModes(skus, zip, signal));
+      const { hit, value } = this.#cache.get(cacheKey, this.#liveTtl, () => this.api.getDeliveryModes(skus, zip), undefined, signal);
       this.api.observe?.({ type: "cache", layer: "live", key: cacheKey, hit });
       const { value: rows, fetchedAt } = await value;
 
@@ -236,10 +236,10 @@ export class SamsungService {
     const { hit, value } = this.#cache.get(`page:${key}`, this.#pageTtl, async () => {
       let data: Fetched<NextData>;
       try {
-        data = await this.api.getBuyPage(category, ref.family, signal);
+        data = await this.api.getBuyPage(category, ref.family);
       } catch (e) {
         if (!(e instanceof SamsungApiError) || e.status !== 404) throw e;
-        const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 6, ...(signal ? { signal } : {}) }).catch(() => []);
+        const hits = await this.catalog.search(ref.family.replace(/-/g, " "), { category, limit: 6 }).catch(() => []);
         const names = hits.map((h) => h.family).filter((f) => f !== ref.family);
         const others = names.length ? ` Did you mean: ${names.join(", ")}?` : " Use samsung_search to find the slug.";
         // The sitemap lists families samsung.com no longer sells online: say so, so the model does not retry the same slug.
@@ -247,7 +247,7 @@ export class SamsungService {
         throw new SamsungLookupError("unknown_family", `Unknown family '${ref.family}' in ${category}.${others}`, names);
       }
       return { value: data.value.props.pageProps, fetchedAt: data.fetchedAt };
-    }, isLookup); // a 404 slug or a non-buy page is remembered for the page TTL: asking again would get the same answer
+    }, isLookup, signal); // a 404 slug or a non-buy page is remembered for the page TTL: asking again would get the same answer
     this.api.observe?.({ type: "cache", layer: "page", key, hit });
     return value;
   }
@@ -255,7 +255,7 @@ export class SamsungService {
   /** Live price/stock for a product group, shared for `liveTtlMs`. */
   #ecom(groupId: string, signal?: AbortSignal): Promise<Fetched<EcomDataResponse>> {
     const key = `ecom:${groupId}`;
-    const { hit, value } = this.#cache.get(key, this.#liveTtl, () => this.api.getEcomData(groupId, signal));
+    const { hit, value } = this.#cache.get(key, this.#liveTtl, () => this.api.getEcomData(groupId), undefined, signal);
     this.api.observe?.({ type: "cache", layer: "live", key, hit });
     return value;
   }
@@ -398,7 +398,7 @@ export class SamsungService {
     const p = this.#sku(pp, ref);
     // Cached for the page TTL (samsung.com sends cache-control max-age 190-900 s): a hit keeps its real fetch time.
     const specsKey = `specs:${pp.groupId}:${p.modelCode}`;
-    const { value: all, fetchedAt } = await this.#doc(specsKey, () => this.api.getSpecs(pp.groupId, p.modelCode, signal), this.#pageTtl);
+    const { value: all, fetchedAt } = await this.#doc(specsKey, () => this.api.getSpecs(pp.groupId, p.modelCode), signal, this.#pageTtl);
     // The Specs response covers every region's SKUs of the family (Fold8: 75 vs 31 on the US page). Use the SKU, never a fallback.
     const known = new Set(pp.productData.products.map((x) => x.modelCode));
     const us = all.filter((x) => known.has(x.modelCode));
@@ -410,7 +410,7 @@ export class SamsungService {
   /** Spec table of a SKU whose product page is not a /buy/ page (TVs, appliances): BuySpaIds gives the groupId, bridge-data the specs. */
   async #specsBySku(sku: string, signal?: AbortSignal): Promise<SpecSheet> {
     const info = await this.buySpa.lookupSku(sku, signal);
-    const { value: all, fetchedAt } = await this.#doc(`specs:${info.groupId}:${info.sku}`, () => this.api.getSpecs(info.groupId, info.sku, signal), this.#pageTtl);
+    const { value: all, fetchedAt } = await this.#doc(`specs:${info.groupId}:${info.sku}`, () => this.api.getSpecs(info.groupId, info.sku), signal, this.#pageTtl);
     const s = all.find((x) => x.modelCode.toUpperCase() === info.sku.toUpperCase());
     if (!s) throw new SamsungLookupError("no_data", `No specs returned for ${info.sku} in group ${info.groupId}`);
     return specSheet(s, info.url, fetchedAt);
@@ -422,7 +422,7 @@ export class SamsungService {
     const url = endpoints.landingPage(category, ref.family);
     const key = `landing:${category}/${ref.family}`;
     const { value: page, fetchedAt } = await this.#doc(key, async () =>
-      mapFetched(await this.api.getLandingPage(category, ref.family, opts.signal), (html) => ({ faq: parseFaqJsonLd(html), listedProducts: parseItemListJsonLd(html) })),
+      mapFetched(await this.api.getLandingPage(category, ref.family), (html) => ({ faq: parseFaqJsonLd(html), listedProducts: parseItemListJsonLd(html) })), opts.signal,
     );
     if (!page.faq.length && !page.listedProducts.length) throw new SamsungLookupError("no_data", `No FAQPage JSON-LD on ${url} (not every family has one; try samsung_get_features for the generic buying FAQ)`);
     return {
@@ -441,7 +441,7 @@ export class SamsungService {
     const pp = await this.#page(ref, signal);
     const p = this.#sku(pp, ref);
     const key = `compare:${category}`;
-    const { value: data, fetchedAt } = await this.#doc<CompareFeatures>(key, () => this.api.getCompareFeatures(category, signal));
+    const { value: data, fetchedAt } = await this.#doc<CompareFeatures>(key, () => this.api.getCompareFeatures(category), signal);
     const dev = findCompareDevice(data, p.modelCode, ref.family);
     if (!dev) throw new SamsungLookupError("no_data", `No Compare-table entry for ${p.modelCode} / ${ref.family}`);
     const labels = new Map(data.features.map((f) => [f.id, f.name ?? f.id]));
@@ -450,8 +450,8 @@ export class SamsungService {
 
   /** Trade-in program facts from /us/trade-in/: promo headlines, the 15-day ship-back rule, charge-back terms, FAQ. */
   async getTradeInInfo(signal?: AbortSignal): Promise<TradeInInfo> {
-    const load = async () => mapFetched(await this.api.getTradeInPage(signal), (html, at) => parseTradeInPage(html, endpoints.tradeInPage(), new Date(at).toISOString()));
-    return (await this.#doc("trade-in", load)).value;
+    const load = async () => mapFetched(await this.api.getTradeInPage(), (html, at) => parseTradeInPage(html, endpoints.tradeInPage(), new Date(at).toISOString()));
+    return (await this.#doc("trade-in", load, signal)).value;
   }
 
   /**
@@ -472,12 +472,12 @@ export class SamsungService {
   /** Samsung Galaxy Card (samsung.com/us/samsung-card/ + two support answers). Not live data: cached like the trade-in page. */
   async getGalaxyCard(signal?: AbortSignal): Promise<GalaxyCard> {
     const load = async () => {
-      const [landing, benefits, apply] = await Promise.all([this.api.getGalaxyCardPage(signal), this.api.getSupportAnswer(GALAXY_CARD_BENEFITS_ANSWER, signal), this.api.getSupportAnswer(GALAXY_CARD_APPLY_ANSWER, signal)]);
+      const [landing, benefits, apply] = await Promise.all([this.api.getGalaxyCardPage(), this.api.getSupportAnswer(GALAXY_CARD_BENEFITS_ANSWER), this.api.getSupportAnswer(GALAXY_CARD_APPLY_ANSWER)]);
       const fetchedAt = Math.min(landing.fetchedAt, benefits.fetchedAt, apply.fetchedAt);
       const urls = { landing: endpoints.galaxyCardPage(), benefits: endpoints.supportAnswer(GALAXY_CARD_BENEFITS_ANSWER), apply: endpoints.supportAnswer(GALAXY_CARD_APPLY_ANSWER) };
       return { value: parseGalaxyCard({ landing: landing.value, benefits: benefits.value, apply: apply.value }, urls, new Date(fetchedAt).toISOString()), fetchedAt };
     };
-    return (await this.#doc("galaxy-card", load)).value;
+    return (await this.#doc("galaxy-card", load, signal)).value;
   }
 
   /**
@@ -489,7 +489,7 @@ export class SamsungService {
   async getPolicy(topic: PolicyTopic, opts: { query?: string; signal?: AbortSignal } = {}): Promise<PolicyPage> {
     const url = POLICY_URLS[topic]?.();
     if (!url) throw new SamsungLookupError("no_data", `Unknown policy topic '${topic}'. Topics: ${Object.keys(POLICY_URLS).join(", ")}`, Object.keys(POLICY_URLS));
-    const { value: page, fetchedAt } = await this.#doc(`policy:${topic}`, async () => mapFetched(await this.api.getPolicyPage(url, opts.signal), (html) => parsePolicySections(html)));
+    const { value: page, fetchedAt } = await this.#doc(`policy:${topic}`, async () => mapFetched(await this.api.getPolicyPage(url), (html) => parsePolicySections(html)), opts.signal);
     if (!page.sections.length) throw new SamsungLookupError("no_data", `No policy sections found on ${url}`);
     return {
       topic,
@@ -522,7 +522,7 @@ export class SamsungService {
     const pp = await this.#page(ref, opts.signal);
     const p = this.#sku(pp, ref);
     const offersKey = `offers:${pp.groupId}`;
-    const offers = await this.#doc(offersKey, () => this.api.getOffers(pp.groupId, opts.signal), this.#pageTtl);
+    const offers = await this.#doc(offersKey, () => this.api.getOffers(pp.groupId), opts.signal, this.#pageTtl);
     const res = offers.value;
     const fetchedAt = new Date(offers.fetchedAt).toISOString();
     const ids = new Set(res.Offer.skuOfferIdMapping[p.modelCode] ?? []);
@@ -547,7 +547,8 @@ export class SamsungService {
     const data = await this.#offerData(ref, opts);
     const { pp, p, res, kept, excluded, now } = data;
     const active = new Set(opts.campaigns ?? []);
-    const addons = await this.#doc(`addons:${pp.groupId}`, () => this.api.getAddOns(pp.groupId, opts.signal)).then((d) => d.value, () => undefined);
+    const addons = await this.#doc(`addons:${pp.groupId}`, () => this.api.getAddOns(pp.groupId), opts.signal).then((d) => d.value, () => undefined);
+    opts.signal?.throwIfAborted();
     const gates = new Map(kept.map((o) => [o.offer_id, offerGate(o, active)]));
     const shown = kept.filter((o) => opts.includeGated !== false || !gates.get(o.offer_id));
     const instant = maxInstantTradeIn(kept, gates);

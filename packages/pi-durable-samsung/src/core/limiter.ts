@@ -62,6 +62,7 @@ export class RequestLimiter {
   async run<T>(fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
     await this.#acquire(signal);
     try {
+      signal?.throwIfAborted();
       return await fn();
     } finally {
       this.#release();
@@ -69,10 +70,26 @@ export class RequestLimiter {
   }
 
   async #acquire(signal?: AbortSignal): Promise<void> {
+    signal?.throwIfAborted();
     const t0 = this.#now();
     while (this.#inFlight >= this.maxConcurrent) {
-      await new Promise<void>((resolve) => this.#queue.push(resolve));
-      if (signal?.aborted) throw signal.reason ?? new Error("aborted");
+      await new Promise<void>((resolve, reject) => {
+        const wake = () => {
+          signal?.removeEventListener("abort", onAbort);
+          resolve();
+        };
+        const onAbort = () => {
+          const index = this.#queue.indexOf(wake);
+          if (index !== -1) this.#queue.splice(index, 1);
+          reject(signal?.reason ?? new Error("aborted"));
+        };
+        this.#queue.push(wake);
+        signal?.addEventListener("abort", onAbort, { once: true });
+      });
+      if (signal?.aborted) {
+        this.#queue.shift()?.();
+        throw signal.reason ?? new Error("aborted");
+      }
     }
     this.#inFlight++; // reserve before waiting so the concurrency cap holds while we sleep for a token
     this.stats.peakInFlight = Math.max(this.stats.peakInFlight, this.#inFlight);

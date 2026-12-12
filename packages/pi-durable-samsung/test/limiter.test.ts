@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setImmediate } from "node:timers/promises";
 import { RequestLimiter } from "../src/core/limiter.ts";
 
 /** A fake clock: sleeping advances time, so the limiter runs without waiting. */
@@ -61,5 +62,63 @@ test("penalize() pauses every caller until the pause is over", async () => {
 test("a failing request releases its slot", async () => {
   const lim = new RequestLimiter({ maxConcurrent: 1, ratePerSec: 1000, burst: 1000 });
   await assert.rejects(lim.run(async () => Promise.reject(new Error("boom"))), /boom/);
+  assert.equal(await lim.run(async () => "next"), "next");
+});
+
+test("cancelled queue waiters reject promptly and do not strand the next request", async () => {
+  const lim = new RequestLimiter({ maxConcurrent: 1, burst: 10 });
+  const active = Promise.withResolvers<void>();
+  const running = lim.run(() => active.promise);
+  const cancelled = [new AbortController(), new AbortController()];
+  let rejected = 0;
+  const waiting = cancelled.map((controller) => assert.rejects(
+    lim.run(async () => assert.fail("cancelled request ran"), controller.signal),
+    (error) => (assert.equal(error, controller.signal.reason), rejected++, true),
+  ));
+  let nextRan = false;
+  const next = lim.run(async () => { nextRan = true; });
+  for (const controller of cancelled) controller.abort(new Error("cancel queued request"));
+  await setImmediate();
+  const rejectedBeforeRelease = rejected;
+  active.resolve();
+  await running;
+  await setImmediate();
+  assert.equal(nextRan, true, "a surviving waiter must run when the slot is released");
+  await Promise.all([...waiting, next]);
+  assert.equal(rejectedBeforeRelease, 2, "cancellation must not wait for the running request");
+});
+
+test("a waiter cancelled just after wakeup passes the slot to the next request", async () => {
+  const lim = new RequestLimiter({ maxConcurrent: 1, burst: 10 });
+  const active = Promise.withResolvers<void>();
+  const controller = new AbortController();
+  const running = lim.run(() => active.promise);
+  await Promise.resolve();
+  const cancelled = assert.rejects(lim.run(async () => assert.fail("cancelled request ran"), controller.signal), /cancel after wakeup/);
+  let nextRan = false;
+  const next = lim.run(async () => { nextRan = true; });
+  const aborting = active.promise.then(() => controller.abort(new Error("cancel after wakeup")));
+  active.resolve();
+  await running;
+  await aborting;
+  await setImmediate();
+  assert.equal(nextRan, true);
+  await Promise.all([cancelled, next]);
+});
+
+test("cancelling a reserved slot before the callback starts releases it", async () => {
+  const lim = new RequestLimiter({ maxConcurrent: 1 });
+  const controller = new AbortController();
+  const running = lim.run(async () => assert.fail("cancelled request ran"), controller.signal);
+  controller.abort(new Error("cancel reserved slot"));
+  await assert.rejects(running, /cancel reserved slot/);
+  assert.equal(await lim.run(async () => "next"), "next");
+});
+
+test("an already cancelled request never runs even when a slot is free", async () => {
+  const lim = new RequestLimiter();
+  const controller = new AbortController();
+  controller.abort(new Error("already cancelled"));
+  await assert.rejects(lim.run(async () => assert.fail("cancelled request ran"), controller.signal), /already cancelled/);
   assert.equal(await lim.run(async () => "next"), "next");
 });

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setImmediate } from "node:timers/promises";
 import { SamsungService } from "../src/service.ts";
 import { fakeFetch, requested } from "./fake-samsung.ts";
 
@@ -78,3 +79,53 @@ test("cached specs and offers report when they were fetched, and the guide's asO
   assert.equal(s3.fetchedAt, "2026-11-25T00:11:00.000Z");
   assert.equal(o3.asOf, "2026-11-25T00:11:00.000Z");
 });
+
+const sharedLoads: { name: string; path: RegExp; warmPage?: boolean; read: (service: SamsungService, signal?: AbortSignal) => Promise<string>; expected: string }[] = [
+  { name: "buy page", path: /\/galaxy-s26-ultra\/buy\//, read: async (s, signal) => (await s.getProduct({ family: "galaxy-s26-ultra" }, { live: false, signal })).defaultSku, expected: "SM-S948UZVEXAA" },
+  { name: "live prices", path: /\/ecom-data\?/, warmPage: true, read: async (s, signal) => (await s.getProduct({ family: "galaxy-s26-ultra" }, { signal })).priceSource, expected: "ecom-data" },
+  { name: "FAQ document", path: /\/galaxy-z-fold8-ultra\/$/, read: async (s, signal) => (await s.getFaq({ family: "galaxy-z-fold8-ultra" }, { signal })).url, expected: "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/" },
+  { name: "specs", path: /data_type=Specs&/, warmPage: true, read: async (s, signal) => (await s.getSpecs({ family: "galaxy-s26-ultra" }, signal)).sku, expected: "SM-S948UZVEXAA" },
+  { name: "optional add-ons", path: /data_type=AddOnData&/, read: async (s, signal) => (await s.getOfferGuide({ family: "galaxy-s26" }, { signal })).sku, expected: "SM-S942ULBEXAA" },
+  { name: "sitemap", path: /\/us\/sitemap\.xml$/, read: async (s, signal) => (await s.catalog.families(signal)).find((f) => f.family === "galaxy-s26-ultra")!.family, expected: "galaxy-s26-ultra" },
+  { name: "SKU index", path: /data_type=BuySpaIds&/, read: async (s, signal) => (await s.lookupSku("SM-S948UZVEXAA", signal)).sku, expected: "SM-S948UZVEXAA" },
+  { name: "delivery", path: /getEddForProductsAndDeliveryModes/, read: async (s, signal) => (await s.getDeliveryOptions({ zipCode: "90001", sku: "SM-S948UZVEXAA" }, signal)).source, expected: "toko-edd" },
+];
+
+for (const scenario of sharedLoads) for (const aborted of [0, 1]) {
+  test(`shared US ${scenario.name}: cancelling caller ${aborted + 1} only stops that caller`, async () => {
+    const started = Promise.withResolvers<void>();
+    const finish = Promise.withResolvers<void>();
+    let loads = 0;
+    const service = new SamsungService({
+      retry: { retries: 0 },
+      fetch: async (input, init) => {
+        if (scenario.path.test(String(input))) {
+          loads++;
+          started.resolve();
+          await finish.promise;
+          init?.signal?.throwIfAborted();
+        }
+        return fakeFetch(input, init);
+      },
+    });
+    if (scenario.warmPage) await service.getProduct({ family: "galaxy-s26-ultra" }, { live: false });
+    const controllers = [new AbortController(), new AbortController()];
+    let rejected = false;
+    const reads = controllers.map((controller, i) => scenario.read(service, controller.signal).catch((error) => {
+      if (i === aborted) rejected = true;
+      throw error;
+    }));
+    const outcomes = Promise.allSettled(reads);
+    await started.promise;
+    controllers[aborted]!.abort(new Error("caller left"));
+    await setImmediate();
+    const rejectedBeforeFinish = rejected;
+    finish.resolve();
+    const results = await outcomes;
+    assert.deepEqual(results[aborted], { status: "rejected", reason: controllers[aborted]!.signal.reason });
+    assert.deepEqual(results[1 - aborted], { status: "fulfilled", value: scenario.expected });
+    assert.equal(rejectedBeforeFinish, true, "the cancelled caller must not wait for the shared fetch");
+    assert.equal(await scenario.read(service), scenario.expected, "the surviving fetch populates the cache");
+    assert.equal(loads, 1, "callers share one load, including the later cache hit");
+  });
+}

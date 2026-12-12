@@ -190,9 +190,9 @@ export class BuySpaCatalog {
 
   async #index(signal?: AbortSignal): Promise<BuiltIndex> {
     const { hit, value } = this.#cache.get("buyspa-ids", this.ttlMs, async () => {
-      const { value: entries, fetchedAt } = await this.api.getBuySpaIds(signal);
+      const { value: entries, fetchedAt } = await this.api.getBuySpaIds();
       return buildIndex(entries, fetchedAt);
-    });
+    }, undefined, signal);
     this.api.observe?.({ type: "cache", layer: "buyspa", key: "buyspa-ids", hit });
     return value;
   }

@@ -30,18 +30,18 @@ export class Catalog {
   }
 
   async families(signal?: AbortSignal): Promise<{ family: string; category: string }[]> {
-    const { hit, value } = this.#families.get("families", this.ttlMs, () => this.#crawl(signal));
+    const { hit, value } = this.#families.get("families", this.ttlMs, () => this.#crawl(), undefined, signal);
     this.api.observe?.({ type: "cache", layer: "sitemap", key: "families", hit });
     return value;
   }
 
-  async #crawl(signal?: AbortSignal): Promise<{ family: string; category: string }[]> {
+  async #crawl(): Promise<{ family: string; category: string }[]> {
     const queue = [endpoints.sitemap()];
     const seen = new Set(queue);
     const found = new Map<string, { family: string; category: string }>();
     let fetched = 0;
     while (queue.length && fetched++ < this.maxSitemaps) {
-      const xml = await this.api.text(queue.shift()!, signal, "application/xml");
+      const xml = await this.api.text(queue.shift()!, undefined, "application/xml");
       for (const m of xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/g)) {
         const loc = m[1]!;
         if (SKIP.test(loc)) continue;
