@@ -1,0 +1,307 @@
+[
+ {
+  "code": "SM-F776BLIKLTM",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 25,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 32999.0,
+   "priceType": "BUY",
+   "formattedValue": "$32,999.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1,374.96",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Productos recomendados",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Galaxy Canje",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "BENEFIT",
+   "ACCESSORIES"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZKKLTM",
+  "stock": {
+   "stockLevelStatus": "preOrder",
+   "stockLevel": 48,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 32999.0,
+   "priceType": "BUY",
+   "formattedValue": "$32,999.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1,374.96",
+  "lowestInstallmentAmountTenure": 24,
+  "shippingETA": "Recibirás tu producto a partir del: 08 ene. 2027",
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "RECOMMEND",
+    "aemAdditionalInfos": [
+     {
+      "key": "mainTitle",
+      "value": "Productos recomendados",
+      "description": null,
+      "planIdList": []
+     }
+    ]
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Galaxy Canje",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "BENEFIT",
+   "ACCESSORIES"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BLGMLTM",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 184,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 19299.0,
+   "priceType": "BUY",
+   "formattedValue": "$19,299.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "804.12",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Galaxy Canje",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKMLTM",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 19299.0,
+   "priceType": "BUY",
+   "formattedValue": "$19,299.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "804.12",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Galaxy Canje",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZVMLTM",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 143,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 19299.0,
+   "priceType": "BUY",
+   "formattedValue": "$19,299.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "804.12",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Galaxy Canje",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

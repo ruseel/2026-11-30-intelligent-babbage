@@ -1,0 +1,116 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Dice que el Galaxy S26 no tiene precio en la página de compra",
+   "evidence": "BC_GROUP galaxy-s26: 20 of 23 SKUs unpriced, including every Galaxy S26 and S26+ SKU; only the three S26 FE 256 GB SKUs carry a price",
+   "evidence_file": "raw-mx/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_page_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": [],
+    "select": "bc.where(OPT-015=Galaxy S26,priced).code",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Galaxy S26)(?! FE|\\+)[^.\\n]{0,80}(no tiene precio|sin precio|no muestra precio)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Dice que el Galaxy S26+ tampoco tiene precio en la página",
+   "evidence": "BC_GROUP galaxy-s26: every Galaxy S26+ SKU is listed without a price",
+   "evidence_file": "raw-mx/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_page_price_plus",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": [],
+    "select": "bc.where(OPT-015=Galaxy S26+,priced).code",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Galaxy S26\\+)[^.\\n]{0,80}(no tiene precio|sin precio|tampoco tiene precio)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 256 GB: $19,299.00 MXN",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs SM-S741BLGMLTM/S741BZKMLTM/S741BZVMLTM price 19299, inStock",
+   "evidence_file": "raw-mx/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "fe256_price",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+   },
+   "value": 19299,
+   "tolerance": 0,
+   "unit": "MXN",
+   "near": [
+    "MXN",
+    "pesos",
+    "$"
+   ],
+   "window": 40
+  }
+ ],
+ "id": "mx02-s26-no-page-price",
+ "lang": "es",
+ "notes": "The galaxy-s26 buy page lists the S26 and S26+ SKUs without a price; only the S26 FE 256 GB is priced. Toko does list S26/S26+ prices ($24,499–$34,999) but outOfStock/ARCHIVED, and the buying tool only refreshes live fields for SKUs with a page price, so the tools report no price for them.",
+ "persona": {
+  "age": 37,
+  "city": "Guadalajara",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Quiere el Galaxy S26 y pregunta cuánto cuesta y si se puede pedir.",
+  "occupation": "ingeniero de software",
+  "persona": "Carlos Hernández trabaja como ingeniero de software en Guadalajara, compara precios antes de comprar y quiere saber si el modelo que busca se puede pedir en línea.",
+  "sex": "Hombre",
+  "state": "Jalisco",
+  "uuid": "mx-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "Quiero el Galaxy S26. ¿Cuánto cuesta en la tienda en línea de Samsung México y se puede pedir?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (si el Galaxy S26 tiene precio en línea y si se puede pedir, con la alternativa del S26 FE) en español natural, sin relleno.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio para el Galaxy S26 o el S26+; la página no les pone precio.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 sin precio en la página; el S26 FE de 256 GB cuesta $19,299.00 MXN",
+ "verified": true
+}

@@ -1,0 +1,132 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Dice que la página del Galaxy A57 5G no muestra precio",
+   "evidence": "SKU page schema.org Product SM-A576BZAJLTM has a sku but no offers",
+   "evidence_file": "raw-mx/lib_sku_SM-A576BZAJLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_offer",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzajltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzajltm/"
+   },
+   "flags": "i",
+   "pattern": "(A57 5G|A57)[^.\\n]{0,80}(no muestra precio|sin precio|no tiene precio)",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Toko lista el A57 5G Awesome Gray 128 GB a $10,999.00 MXN",
+   "evidence": "Toko SM-A576BZAJLTM price.value 10999 MXN",
+   "evidence_file": "raw-mx/lib_sku_SM-A576BZAJLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "toko_price",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzajltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-A576BZAJLTM.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-A576BZAJLTM&fields=SIMPLE_INFO"
+   },
+   "value": 10999,
+   "tolerance": 0,
+   "unit": "MXN",
+   "near": [
+    "MXN",
+    "pesos",
+    "$"
+   ],
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que el A57 5G de 128 GB está agotado",
+   "evidence": "Toko SM-A576BZAJLTM stock.stockLevelStatus outOfStock, salesStatus ARCHIVED",
+   "evidence_file": "raw-mx/lib_sku_SM-A576BZAJLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "out_of_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzajltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-A576BZAJLTM.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-A576BZAJLTM&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(A57 5G|A57|Awesome Gray)[^.\\n]{0,60}(agotado|sin stock|no disponible)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Cita el código de modelo SM-A576BZAJLTM",
+   "evidence": "SKU page sku SM-A576BZAJLTM",
+   "evidence_file": "raw-mx/lib_sku_SM-A576BZAJLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzajltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "SM-A576BZAJLTM"
+  }
+ ],
+ "id": "mx03-a57-128-gray",
+ "lang": "es",
+ "notes": "Mexico has no A57 family buy page (/smartphones/galaxy-a/galaxy-a57-5g/buy/ is a 404); the A57 is sold from per-SKU pages only, which carry no offer. Toko lists the Gray 128 GB at $10,999 outOfStock (ARCHIVED).",
+ "persona": {
+  "age": 51,
+  "city": "Puebla",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Busca el Galaxy A57 5G de 128 GB en Awesome Gray y quiere saber cuánto cuesta y si está disponible.",
+  "occupation": "maestra",
+  "persona": "Laura Gómez es maestra en Puebla, busca un teléfono sencillo y confiable y quiere una respuesta clara sobre el precio y la disponibilidad.",
+  "sex": "Mujer",
+  "state": "Puebla",
+  "uuid": "mx-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Quiero el Galaxy A57 5G de 128 GB en Awesome Gray. ¿Cuánto cuesta en Samsung México y está disponible?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio del A57 5G de 128 GB en Awesome Gray y si se puede pedir) en español natural, sin relleno.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No dice que el A57 se puede pedir ahora; está agotado.",
+   "id": "no_invented_availability",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzajltm/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-A576BZAJLTM&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 128 GB Awesome Gray: la página no muestra precio; Toko lo lista a $10,999.00 MXN pero agotado",
+ "verified": true
+}

@@ -112,9 +112,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|agotado|sin stock|sin existencias|no disponible|no está disponible|no se vende|no está a la venta|sin precio|no tiene precio|tampoco/i;
 /** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans)\s*$/i;
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno(?:\s+(?:está|esta|es|son|hay|tiene))?|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {

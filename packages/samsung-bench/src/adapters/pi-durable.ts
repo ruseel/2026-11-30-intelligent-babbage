@@ -25,9 +25,9 @@
  * Storefronts: a request's `site` picks the tool set. us (the us and kr suites) = SamsungService + createSamsungExtension() as
  * before; jp = JpSamsungService + createJpSamsungExtension() (tools.samsung_jp_*); cn = CnSamsungService + createCnSamsungExtension()
  * (tools.samsung_cn_*); ca = CaSamsungService + createCaSamsungExtension() (tools.samsung_ca_*); de = DeSamsungService +
- * createDeSamsungExtension() (tools.samsung_de_*); fr = FrSamsungService + createFrSamsungExtension() (tools.samsung_fr_*); in = InSamsungService + createInSamsungExtension() (tools.samsung_in_*); it = ItSamsungService + createItSamsungExtension() (tools.samsung_it_*); uk = UkSamsungService + createUkSamsungExtension() (tools.samsung_uk_*).
+ * createDeSamsungExtension() (tools.samsung_de_*); fr = FrSamsungService + createFrSamsungExtension() (tools.samsung_fr_*); in = InSamsungService + createInSamsungExtension() (tools.samsung_in_*); it = ItSamsungService + createItSamsungExtension() (tools.samsung_it_*); mx = MxSamsungService + createMxSamsungExtension() (tools.samsung_mx_*); uk = UkSamsungService + createUkSamsungExtension() (tools.samsung_uk_*).
  * A market is set up on its first request with its own limiter and service
- * scope, so jp/cn/ca/de/fr/in/it/uk share no cache,
+ * scope, so jp/cn/ca/de/fr/in/it/mx/uk share no cache,
  * limiter or catalog with us or with each other. Only the optional on-disk HTTP cache (keyed by URL) is shared.
  *
  * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
@@ -62,6 +62,7 @@ const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
   fr: "You answer shopping questions about Samsung products on samsung.com/fr (Samsung France). Use code mode and the samsung_fr_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in EUR (including 20 % VAT) with the fetchedAt time, cite the samsung.com/fr URLs you used, say when something could not be verified, and answer in the user's language.",
   in: "You answer shopping questions about Samsung products on samsung.com/in (Samsung India). Use code mode and the samsung_in_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in INR (including 18 % GST) with the fetchedAt time, cite the samsung.com/in URLs you used, say when something could not be verified, and answer in the user's language.",
   it: "You answer shopping questions about Samsung products on samsung.com/it (Samsung Italy). Use code mode and the samsung_it_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in EUR (including 22 % VAT) with the fetchedAt time, cite the samsung.com/it URLs you used, say when something could not be verified, and answer in the user's language.",
+  mx: "You answer shopping questions about Samsung products on samsung.com/mx (Samsung México). Use code mode and the samsung_mx_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in MXN (including 16 % IVA) with the fetchedAt time, cite the samsung.com/mx URLs you used, say when something could not be verified, and answer in the user's language.",
   uk: "You answer shopping questions about Samsung products on samsung.com/uk (Samsung UK). Use code mode and the samsung_uk_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in GBP (including 20 % VAT) with the fetchedAt time, cite the samsung.com/uk URLs you used, and say when something could not be verified.",
   cn: "You answer shopping questions about Samsung products on samsung.com.cn (Samsung China). Use code mode and the samsung_cn_* tools to look things up; never guess prices, SKUs or stock. Quote prices in CNY with the fetchedAt time, cite the samsung.com.cn URLs you used, say when something could not be verified, and answer in the user's language.",
 };
@@ -69,7 +70,7 @@ const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
 /** One storefront's tool set for a request: the extension to install and the scope that hands out its service. */
 type Market = { install(registry: ReturnType<typeof durable.createRegistry>): () => void; scope: ServiceScope<unknown>; limiter: { stats: { waitedMs: number; penalties: number; peakInFlight: number } } };
 
-/** JP, CN, CA, DE, FR, IN and UK markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
+/** JP, CN, CA, DE, FR, IN, IT, MX and UK markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
 async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: AdapterOptions, fetch: typeof globalThis.fetch | undefined): Promise<Market> {
   const o = opt.samsung;
   const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
@@ -104,6 +105,11 @@ async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: Ada
     const it = await importMarketLib("it");
     const scope = createServiceScope(opt.cacheScope, () => new it.ItSamsungService(options), stats);
     return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(it.createItSamsungExtension({ service: lease.service })); return lease.release; } };
+  }
+  if (site === "mx") {
+    const mx = await importMarketLib("mx");
+    const scope = createServiceScope(opt.cacheScope, () => new mx.MxSamsungService(options), stats);
+    return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(mx.createMxSamsungExtension({ service: lease.service })); return lease.release; } };
   }
   if (site === "uk") {
     const uk = await importMarketLib("uk");

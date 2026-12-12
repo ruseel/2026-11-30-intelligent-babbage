@@ -1,0 +1,47 @@
+[
+ {
+  "code": "SM-A176BZKRLTM",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 4599.01,
+   "priceType": "BUY",
+   "formattedValue": "$4,599.01"
+  },
+  "salesStatus": "PDP_NOT_AVAILABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "191.63",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

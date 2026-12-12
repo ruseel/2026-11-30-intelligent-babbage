@@ -1,0 +1,77 @@
+{
+  "dataset": "authored",
+  "note": "There is no Nemotron-Personas Mexico dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12; the datasets-server returns 401 for nvidia/Nemotron-Personas-Mexico, while El Salvador returns 200). These seven personas were written for the mx suite; they have no row_offset.",
+  "authoredAt": "2026-12-12",
+  "personas": [
+    {
+      "uuid": "mx-authored-01",
+      "age": 24,
+      "sex": "Mujer",
+      "occupation": "estudiante universitaria",
+      "city": "Ciudad de México",
+      "state": "Ciudad de México",
+      "persona": "Mariana Torres estudia diseño en la Ciudad de México, revisa los colores antes que las especificaciones y siempre verifica la disponibilidad antes de pedir en línea.",
+      "motivation": "Quiere exactamente el Flip8 de 512 GB en Rosa y verifica antes de pedir si de verdad está disponible."
+    },
+    {
+      "uuid": "mx-authored-02",
+      "age": 37,
+      "sex": "Hombre",
+      "occupation": "ingeniero de software",
+      "city": "Guadalajara",
+      "state": "Jalisco",
+      "persona": "Carlos Hernández trabaja como ingeniero de software en Guadalajara, compara precios antes de comprar y quiere saber si el modelo que busca se puede pedir en línea.",
+      "motivation": "Quiere el Galaxy S26 y pregunta cuánto cuesta y si se puede pedir."
+    },
+    {
+      "uuid": "mx-authored-03",
+      "age": 51,
+      "sex": "Mujer",
+      "occupation": "maestra",
+      "city": "Puebla",
+      "state": "Puebla",
+      "persona": "Laura Gómez es maestra en Puebla, busca un teléfono sencillo y confiable y quiere una respuesta clara sobre el precio y la disponibilidad.",
+      "motivation": "Busca el Galaxy A57 5G de 128 GB en Awesome Gray y quiere saber cuánto cuesta y si está disponible."
+    },
+    {
+      "uuid": "mx-authored-04",
+      "age": 29,
+      "sex": "Hombre",
+      "occupation": "vendedor",
+      "city": "Monterrey",
+      "state": "Nuevo León",
+      "persona": "Diego Ramírez trabaja como vendedor en Monterrey, usa el teléfono para el trabajo y las fotos y quiere saber cuánto cuesta la versión de 256 GB y en qué colores hay.",
+      "motivation": "Quiere el Galaxy S26 FE de 256 GB y pregunta precio y colores disponibles."
+    },
+    {
+      "uuid": "mx-authored-05",
+      "age": 44,
+      "sex": "Mujer",
+      "occupation": "contadora",
+      "city": "Mérida",
+      "state": "Yucatán",
+      "persona": "Ana Martínez trabaja como contadora en Mérida, es ordenada y busca un teléfono sencillo y barato.",
+      "motivation": "Busca un teléfono sencillo y barato y quiere saber si el A17 5G se puede comprar en línea y cuánto cuesta."
+    },
+    {
+      "uuid": "mx-authored-06",
+      "age": 63,
+      "sex": "Hombre",
+      "occupation": "jubilado",
+      "city": "Querétaro",
+      "state": "Querétaro",
+      "persona": "Jorge Sánchez está jubilado en Querétaro y prefiere entregar su teléfono viejo en lugar de tirarlo.",
+      "motivation": "Quiere comprar el Galaxy Z Flip8 y entregar su viejo Galaxy S21."
+    },
+    {
+      "uuid": "mx-authored-07",
+      "age": 27,
+      "sex": "Mujer",
+      "occupation": "diseñadora gráfica",
+      "city": "Tijuana",
+      "state": "Baja California",
+      "persona": "Sofía López trabaja como diseñadora gráfica en Tijuana, sigue las novedades de Samsung y pregunta por el nuevo modelo Flip.",
+      "motivation": "Escuchó hablar del Galaxy Z Flip9 y pregunta cuánto cuesta y en qué colores hay."
+    }
+  ]
+}
