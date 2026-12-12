@@ -103,6 +103,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   hk: { store: "samsung.com/hk (Samsung Hong Kong; prices in HKD, no sales tax)", lang: "Chinese (Traditional)" },
   ro: { store: "samsung.com/ro (Samsung Romania; prices in RON including 21 % VAT)", lang: "Romanian" },
   pk: { store: "samsung.com/pk (Samsung Pakistan; prices in PKR including 17 % GST)", lang: "English" },
+  eg: { store: "samsung.com/eg (Samsung Egypt; prices in EGP including 14 % VAT)", lang: "English" },
   th: { store: "samsung.com/th (Samsung Thailand; prices in THB including 7 % VAT)", lang: "Thai" },
   co: { store: "samsung.com/co (Samsung Colombia; prices in COP including 19 % IVA)", lang: "Spanish" },
   tw: { store: "samsung.com/tw (Samsung Taiwan; prices in TWD including 5 % VAT)", lang: "Chinese (Traditional)" },

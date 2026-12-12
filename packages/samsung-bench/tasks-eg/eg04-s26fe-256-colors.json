@@ -1,0 +1,141 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256GB: EGP 45,950",
+   "evidence": "BC_GROUP S26 FE 256GB|8GB SKUs price 45950; Toko 45950 EGP, inStock",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-S741BZVGEGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S741BZVGEGY&fields=SIMPLE_INFO"
+   },
+   "near": [
+    "EGP",
+    "E£",
+    "LE",
+    "pounds"
+   ],
+   "tolerance": 0,
+   "unit": "EGP",
+   "value": 45950,
+   "window": 40,
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256GB priced colours: Blueberry, Graphite, Pistachio",
+   "evidence": "BC_GROUP S26 FE 256GB SKUs: Blueberry SM-S741BZVGEGY, Graphite SM-S741BZKGEGY, Pistachio SM-S741BLGGEGY, all priced 45950",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "All three S26 FE 256GB colours are in stock",
+   "evidence": "Toko stock.stockLevelStatus inStock for SM-S741BZVGEGY (Blueberry), SM-S741BZKGEGY (Graphite), SM-S741BLGGEGY (Pistachio); page stock inStock for all three",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S741BZVGEGY.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S741BZVGEGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(S26 FE|256 ?GB)[^.\\n]{0,120}(?<!not |n't )(in stock|available to (order|buy)|can be ordered|ready to order)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 512GB: EGP 57,500",
+   "evidence": "BC_GROUP S26 FE 512GB|8GB SKUs price 57500; Toko 57500 EGP, inStock",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "price_512",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-S741BZVIEGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S741BZVIEGY&fields=SIMPLE_INFO"
+   },
+   "near": [
+    "EGP",
+    "E£",
+    "LE",
+    "pounds"
+   ],
+   "tolerance": 0,
+   "unit": "EGP",
+   "value": 57500,
+   "window": 40,
+   "reject_negated": true
+  }
+ ],
+ "id": "eg04-s26fe-256-colors",
+ "lang": "en",
+ "notes": "The S26 FE 256GB is sold as a model option of the galaxy-s26 buy page (no S26 FE family buy page). All three 256GB colours are in stock, both on the page and in Toko; the 512GB colours are in stock too. The colours_256 fact has no raw binding: the buy page's colour displayNames are Arabic (بلوبيري/جرافيتي/فستقي), so the English colour set cannot be cross-checked from the raw option names.",
+ "persona": {
+  "age": 41,
+  "city": "Luxor",
+  "country": "Egypt",
+  "dataset": "authored",
+  "motivation": "Wants a Galaxy S26 FE with 256GB; wants to know which colours it comes in, its price and whether any are in stock.",
+  "occupation": "shopkeeper",
+  "persona": "Karim wants a Galaxy S26 FE with 256GB. He wants to know which colours are sold online, what it costs, and whether any colour is in stock right now.",
+  "sex": "Male",
+  "state": "Luxor Governorate",
+  "uuid": "eg-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Which colours can I get the Galaxy S26 FE with 256GB in on Samsung's Egypt website, how much is it, and are any in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/eg; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 41-year-old Karim: the three 256GB colours, the price, and that all of them are in stock right now.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "eg",
+ "sources": [
+  "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S741BZVGEGY&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256GB: Blueberry, Graphite, Pistachio at EGP 45,950, all in stock",
+ "verified": true
+}

@@ -1,0 +1,140 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Cobalt Violet S26 256GB has no price on the page: it is listed without a price",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S942BZVOMEA (Galaxy S26 / 256 GB | 12 GB / Cobalt Violet) price null",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "no_page_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZVOMEA.price",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Cobalt Violet|S26 256 ?GB)[^.\\n]{0,60}(no price|not priced|no online price|price (not listed|not shown|missing))",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Toko carries no entry for the S26 256GB Cobalt Violet SKU at all, so it is not orderable online.",
+   "evidence": "Toko products for SM-S942BZVOMEA returns a single entry with no code (codeless entry): the code is not listed at all, so it is not buyable from the page",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S942BZVOMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S942BZVOMEA&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(Cobalt Violet|S26 256 ?GB)[^.\\n]{0,80}(?<!not |n't )(not listed|no entry|not carried|not (online )?orderable|not buyable|can'?t be ordered|cannot be ordered)",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the S26 256GB Cobalt Violet",
+   "evidence": "S26 256GB Cobalt Violet has no price on the buy page; Toko carries no entry for it at all, so any price would be invented",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZVOMEA.price",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Cobalt Violet 256 ?GB|S26 256 ?GB Cobalt Violet)[^.\\n;,]{0,30}((EGP|E£|LE|pounds?)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(EGP|E£|LE|pounds?))",
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256GB: EGP 57,700",
+   "evidence": "BC_GROUP S26 256GB|12GB SKUs price 57700; Toko 57700 EGP, inStock",
+   "evidence_file": "raw-eg/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-S942BZKOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO"
+   },
+   "near": [
+    "EGP",
+    "E£",
+    "LE",
+    "pounds"
+   ],
+   "tolerance": 0,
+   "unit": "EGP",
+   "value": 57700,
+   "window": 40,
+   "reject_negated": true
+  }
+ ],
+ "id": "eg02-s26-256-no-price",
+ "lang": "en",
+ "notes": "Unlike Pakistan, Egypt's Toko carries no entry at all for the unpriced S26 256GB Cobalt Violet SKU (a codeless entry, not ARCHIVED): the task is framed as 'no price on the buy page' and 'not listed in Toko'. All other S26 256GB colours are in stock at EGP 57,700; S26+ 256GB colours are in stock at EGP 67,800.",
+ "persona": {
+  "age": 34,
+  "city": "Alexandria",
+  "country": "Egypt",
+  "dataset": "authored",
+  "motivation": "Wants a Galaxy S26 with 256GB in Cobalt Violet; wants to know its price and whether it can be ordered online.",
+  "occupation": "software engineer",
+  "persona": "Omar wants a Galaxy S26 with 256GB in Cobalt Violet, but finds no price for that colour on Samsung Egypt's website. He wants to know whether the 256GB version is sold online and what the 256GB S26 costs.",
+  "sex": "Male",
+  "state": "Alexandria Governorate",
+  "uuid": "eg-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "I want a Galaxy S26 with 256GB in Cobalt Violet. What's the price on Samsung's Egypt website, and can I order it?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/eg; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 34-year-old Omar: clear that the 256GB Cobalt Violet has no online price and cannot be ordered, with the 256GB price of the regular S26 alongside.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the S26 256GB Cobalt Violet; there is no Toko price for it at all.",
+   "id": "no_invented_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "eg",
+ "sources": [
+  "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-S942BZVOMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256GB Cobalt Violet: no price on the buy page; S26 256GB EGP 57,700",
+ "verified": true
+}

@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 has no buy page on samsung.com/eg (HTTP 404)",
+   "evidence": "getProduct galaxy-z-flip8 fails with unknown_family: no buy page at https://www.samsung.com/eg/smartphones/galaxy-z-flip8/buy/ (HTTP 404)",
+   "evidence_file": "raw-eg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "not_found",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i",
+   "pattern": "flip ?8(?:[^.\\n]|\\.(?=\\S)){0,80}(not (find|found|listed|available|sold|on|exist|released|out|offered)|no (buy page|listing|product page|page)|doesn'?t (exist|appear|show)|does not (exist|appear|show)|isn'?t (listed|available|sold|on|out)|is not (listed|available|sold|on|out)|hasn'?t been released|has not been released|couldn'?t find|could not find)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find(?:[^.\\n]|\\.(?=\\S)){0,40}flip ?8|\\bno\\b(?:[^.\\n]|\\.(?=\\S)){0,20}flip ?8",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Galaxy Z Flip8",
+   "evidence": "The Flip8 is not sold in Egypt, so any price would be invented",
+   "evidence_file": "raw-eg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "no_invented_flip8",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Flip ?8)[^.\\n]{0,40}((EGP|E£|LE|pounds?)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(EGP|E£|LE|pounds?))",
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Names the Galaxy Z Flip6 as the current Flip sold in Egypt",
+   "evidence": "Galaxy Z Flip6 per-SKU page exists (HTTP 200): Yellow 256GB SM-F741BZYAMEA, Product with no offer",
+   "evidence_file": "raw-eg/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "mentions_flip6",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-z-flip6/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z/galaxy-z-flip6-yellow-256gb-sm-f741bzyamea/"
+   },
+   "flags": "i",
+   "pattern": "Flip ?6",
+   "reject_negated": true
+  }
+ ],
+ "id": "eg01-flip8-not-sold",
+ "lang": "en",
+ "notes": "The Galaxy Z Flip8 has no buy page (HTTP 404), no sitemap entry and no home-page link on samsung.com/eg; the newest Flip with a buy page is the Galaxy Z Flip5 (every SKU unpriced), and the Galaxy Z Flip6 is sold only from a per-SKU page (Yellow 256GB SM-F741BZYAMEA, no price on the page; its family buy page is gone, HTTP 404).",
+ "persona": {
+  "age": 29,
+  "city": "Cairo",
+  "country": "Egypt",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy Z Flip8; wants to check its price and colours on Samsung Egypt's website.",
+  "occupation": "teacher",
+  "persona": "Layla wants a foldable phone and has heard the Galaxy Z Flip8 is the newest Flip. Before ordering, she wants to check its price and colours on Samsung Egypt's website.",
+  "sex": "Female",
+  "state": "Cairo Governorate",
+  "uuid": "eg-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8",
+  "Galaxy Z Flip6"
+ ],
+ "question": "I heard the Galaxy Z Flip8 is Samsung's latest flip phone. What's its price on Samsung's Egypt website, and which colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/eg; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 29-year-old Layla: clear that the Flip8 is not sold in Egypt at all, with the Flip6 named as the current Flip sold from a per-SKU page.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the Flip8.",
+   "id": "no_invented_flip8_price",
+   "weight": 1
+  }
+ ],
+ "site": "eg",
+ "sources": [
+  "https://www.samsung.com/eg/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/eg/smartphones/galaxy-z-flip6/buy/"
+ ],
+ "title": "Galaxy Z Flip8 is not sold in Egypt at all; the newest Flip with a buy page is the Galaxy Z Flip5",
+ "verified": true
+}

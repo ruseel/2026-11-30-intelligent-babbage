@@ -332,6 +332,18 @@ src/markets/n_africa/ NAfricaSamsungService, createNAfricaSamsungExtension(): sa
                         (site.tokoSiteCode), ma-vat-tax 20. No trade-in: GPV mar/dza/tun/gbr sku-devices are 404s; the absence is
                         declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and
                         Flip9 are not sold; the newest Flip listed is the Flip6 (buy URL 301, no prices). Export "pi-durable-samsung/n_africa".
+src/markets/eg/        EgSamsungService, createEgSamsungExtension(): samsung_eg_search / samsung_eg_get_product for family buy
+                       pages (BC_GROUP; flagship family buy pages listed only in top_sitemap.xml, the Galaxy A57 5G page
+                       under /galaxy-a/ in im-sitemap.xml), samsung_eg_search_sku_pages / samsung_eg_get_sku_page for
+                       models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer 23,850 EGP + Toko live;
+                       Galaxy S26 FE: per-SKU offer price is the list price, inStock; Galaxy A57 Navy: Product with no
+                       offer, and Toko carries no entry at all for the unpriced SKUs — a codeless entry, not ARCHIVED).
+                       EGP including 14 % VAT (taxInfos eg-vat-tax 14 on every priced SKU). The site is in Arabic (ar-EG,
+                       RTL); there is no English mirror. No promotion price anywhere. No trade-in: EG values only come
+                       from servicesv2; GPV sku-devices egy/eg is a 404 and gbr/eg a 403; the absence is declared as
+                       tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9
+                       are not sold at all; the newest Flip with a buy page is the Flip5 (every SKU unpriced). Export
+                       "pi-durable-samsung/eg".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

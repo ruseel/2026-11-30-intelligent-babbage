@@ -1023,6 +1023,30 @@ Tunisia/North-Africa dataset on Hugging Face as of 2026-12-12):
 The fact checks read Moroccan dirham notation ("10 990 MAD", "7 990,01 DH", "7990.01 MAD") and French negations (pas de prix, pas en stock, rupture de stock, n'est pas vendu).
 Fixtures: `test/fixtures/{reference,wrong}-answers-n_africa.json`; tests: `test/suites-n_africa.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-n_africa.ts` (GET only), then `npm run validate -- --suite n_africa`.
+## Egypt suite (`--suite eg`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-eg/`, `site: "eg"`, not part of `--suite all`. The pi-durable
+adapter routes it to `EgSamsungService` + `createEgSamsungExtension()` (`samsung_eg_search`, `samsung_eg_get_product`,
+`samsung_eg_search_sku_pages`, `samsung_eg_get_sku_page`) with its own limiter and cache scope. Like PK, EG has no trade-in
+quote tool: it is not in the buy pages' `newHybrisGpvTradein` list, GPV `egy/eg` answers 404 (and `gbr/eg` 403), and the S26 buy page
+carries no `tradeInText` or `tradeInDiscountPrice`; the market declares this as `tradeIn: { kind: "none", ... }` on its site
+entry (`TradeInSupport` in pi-durable-samsung `site.ts`), so the absence is a type, not just prose. The judge prompt names
+samsung.com/eg and EGP including 14 % VAT. The store's default language is Arabic (ar-EG, RTL); tasks and answers are in
+English, and option displayNames on the buy pages are Arabic (the service's colour filter takes the English name too).
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-eg.json`: there is no Nemotron-Personas Egypt dataset on
+Hugging Face as of 2026-12-12):
+- eg01: Galaxy Z Flip8 is not sold in Egypt at all (buy page 404, no sitemap entry); the newest Flip with a buy page is the Flip5 (every SKU unpriced), and the Flip6 is sold only from a per-SKU page (no price on the page).
+- eg02: Galaxy S26 256GB Cobalt Violet has no price on the buy page (Toko carries no entry for it at all, a codeless entry, not ARCHIVED); the S26 256GB is EGP 57,700.
+- eg03: Galaxy A57 5G 256GB|8GB Light Blue is EGP 35,060 and in stock; the 256GB|12GB version is EGP 39,520. No EG SKU carries a promotion price.
+- eg04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): EGP 45,950, Blueberry, Graphite and Pistachio, all in stock; the 512GB version is EGP 57,500.
+- eg05: Galaxy A57 5G Navy 256GB|12GB has no price on the buy page (Toko carries no entry for it at all); the 256GB|8GB Light Blue is EGP 35,060.
+- eg06: S26 trade-in has no quote tool in Egypt (GPV 404, not in the newHybrisGpvTradein list); no invented S21 value.
+- eg07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Egyptian pound notation ("EGP 35,060", "EGP 57,700") and English negations (not in stock, out of stock, no price, not available, not sold).
+Fixtures: `test/fixtures/{reference,wrong}-answers-eg.json`; tests: `test/suites-eg.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-eg.ts` (GET only), then `npm run validate -- --suite eg`.
 
 ## Adapters (the agent under test)
 

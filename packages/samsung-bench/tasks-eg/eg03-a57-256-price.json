@@ -1,0 +1,121 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256GB|8GB Light Blue: EGP 35,060",
+   "evidence": "Toko price.value 35060 EGP for SM-A576BLBPMEA; page price 35060",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "price_256_8",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-A576BLBPMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO"
+   },
+   "near": [
+    "EGP",
+    "E£",
+    "LE",
+    "pounds"
+   ],
+   "tolerance": 0,
+   "unit": "EGP",
+   "value": 35060,
+   "window": 40,
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Light Blue 256GB|8GB is in stock",
+   "evidence": "Toko stock.stockLevelStatus inStock for SM-A576BLBPMEA; page stock inStock",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BLBPMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(Light Blue|Icyblue|256GB)[^.\\n]{0,80}(?<!not |n't |out of )(in stock|available to (order|buy)|can be ordered|ready to order)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 256GB|12GB: EGP 39,520",
+   "evidence": "Toko price.value 39520 EGP for SM-A576BLBVMEA; page price 39520",
+   "evidence_file": "raw-eg/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:54:40Z",
+   "id": "price_256_12",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-A576BLBVMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BLBVMEA&fields=SIMPLE_INFO"
+   },
+   "near": [
+    "EGP",
+    "E£",
+    "LE",
+    "pounds"
+   ],
+   "tolerance": 0,
+   "unit": "EGP",
+   "value": 39520,
+   "window": 40,
+   "reject_negated": true
+  }
+ ],
+ "id": "eg03-a57-256-price",
+ "lang": "en",
+ "notes": "The A57 5G 256GB|8GB Light Blue (Icyblue) SKU SM-A576BLBPMEA is EGP 35,060, in stock. No EG SKU carries a promotion price; A57 SKUs carry eg-vat-tax 14 in Toko.",
+ "persona": {
+  "age": 26,
+  "city": "Giza",
+  "country": "Egypt",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy A57 5G with 256GB and 8GB RAM in Light Blue; wants to check its price and stock.",
+  "occupation": "doctor",
+  "persona": "Salma wants a Galaxy A57 5G with 256GB and 8GB RAM in Light Blue. Before ordering, she wants to confirm the online price and that it is in stock.",
+  "sex": "Female",
+  "state": "Giza Governorate",
+  "uuid": "eg-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I'd like to buy the Galaxy A57 5G with 256GB and 8GB RAM in Light Blue from Samsung Egypt. How much is it, and is it in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/eg; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 26-year-old Salma: the Light Blue 256GB|8GB price, clearly in stock.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "eg",
+ "sources": [
+  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/eg/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256GB|8GB Light Blue: EGP 35,060, in stock",
+ "verified": true
+}

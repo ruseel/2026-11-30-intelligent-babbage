@@ -1,0 +1,35 @@
+[
+ {
+  "code": "SM-A176BZKGMEA",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EGP",
+   "value": 23850.0,
+   "priceType": "BUY",
+   "formattedValue": "23٬850.00 ج.م"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "eg-vat-tax",
+    "value": 14.0,
+    "absolute": false
+   }
+  ],
+  "availableCoupons": [],
+  "shippingETA": "الشحن: خلال 1-5 يوم عمل",
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [],
+  "supportedAvailableServices": [
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]
