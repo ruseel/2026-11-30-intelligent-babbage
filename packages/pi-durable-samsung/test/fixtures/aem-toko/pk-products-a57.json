@@ -1,0 +1,46 @@
+[
+ {
+  "code": "SM-A576BDBVPKD",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 21,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PKR",
+   "value": 204999.0,
+   "priceType": "BUY",
+   "formattedValue": "₨. 204,999.00"
+  },
+  "promotionPrice": {
+   "currencyIso": "PKR",
+   "value": 168999.0,
+   "priceType": "BUY",
+   "formattedValue": "₨. 168,999.00"
+  },
+  "salesStatus": "ARCHIVED",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [],
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "TRADE_IN",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

@@ -1,0 +1,143 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256GB: Rs. 249,999",
+   "evidence": "BC_GROUP S26 FE 256GB｜8GB SKUs price 249999; Toko 249999 PKR, outOfStock",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "Rs",
+    "PKR",
+    "rupees"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PKR",
+   "value": 249999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256GB priced colours: Blueberry, Graphite, Pistachio",
+   "evidence": "BC_GROUP S26 FE 256GB SKUs: Blueberry SM-S741BZVGPKD, Graphite SM-S741BZKGPKD, Pistachio SM-S741BLGGPKD, all priced 249999",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "All three S26 FE 256GB colours are out of stock",
+   "evidence": "Toko stock.stockLevelStatus outOfStock for SM-S741BZVGPKD (Blueberry), SM-S741BZKGPKD (Graphite), SM-S741BLGGPKD (Pistachio); page stock outOfStock for all three",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "out_of_stock",
+   "kind": "regex",
+   "pattern": "(S26 FE|256 ?GB)[^.\\n]{0,120}(?<!not |n't )(out of stock|not in stock|unavailable|currently unavailable)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S741BZVGPKD.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S741BZVGPKD&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 512GB: Rs. 319,999",
+   "evidence": "BC_GROUP S26 FE 512GB｜8GB SKUs price 319999; Toko 319999 PKR, inStock",
+   "evidence_file": "raw-pk/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "Rs",
+    "PKR",
+    "rupees"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=512,priced).price",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PKR",
+   "value": 319999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "pk04-s26fe-256-colors",
+ "lang": "en",
+ "notes": "The S26 FE 256GB is sold as a model option of the galaxy-s26 buy page (no S26 FE family buy page). All three 256GB colours are out of stock, both on the page and in Toko; the 512GB colours are in stock.",
+ "persona": {
+  "age": 41,
+  "city": "Rawalpindi",
+  "country": "Pakistan",
+  "dataset": "authored",
+  "motivation": "Wants a Galaxy S26 FE with 256GB; wants to know which colours it comes in, its price and whether any are in stock.",
+  "occupation": "shopkeeper",
+  "persona": "Usman wants a Galaxy S26 FE with 256GB. He wants to know which colours are sold online, what it costs, and whether any colour is in stock right now.",
+  "sex": "Male",
+  "state": "Punjab",
+  "uuid": "pk-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Which colours can I get the Galaxy S26 FE with 256GB in on Samsung's Pakistan website, how much is it, and are any in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/pk; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 41-year-old Usman: the three 256GB colours, the price, and that none of them is in stock right now.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "pk",
+ "sources": [
+  "https://www.samsung.com/pk/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-S741BZVGPKD&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256GB: Blueberry, Graphite, Pistachio at Rs. 249,999 (promo Rs. 237,999), all out of stock",
+ "verified": true
+}

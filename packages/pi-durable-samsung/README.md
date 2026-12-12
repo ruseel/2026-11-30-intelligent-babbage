@@ -39,6 +39,9 @@ src/core/              market-neutral infrastructure: http.ts SamsungHttpClient 
                        ttl-cache, errors, limiter, observe
 src/platforms/aem-toko/ AEM + Toko Commerce storefronts (jp, cn, ca) in the APIs' own field names: parseBcGroup (buy page
                        BC_GROUP), Toko products SIMPLE_INFO / stockinfo, GPV trade-in sku-devices. Export "pi-durable-samsung/aem-toko".
+                       site.ts: TradeInSupport is a discriminated union ({ kind: "gpv", origin, country } | { kind: "none", reason })
+                       and AemTokoSite.tradeIn is required, so every market declares whether it has a trade-in quote tool (a missing
+                       declaration is a compile error); getSkuDevices only accepts a narrowed GpvSite.
                        Fixtures: scripts/make-aem-toko-fixtures.py. families.ts: sitemap.xml → b2c-sitemap.xml → im-sitemap.xml
                        plus the home page links (the JP/CN im-sitemaps leave out Z Flip8, Z Fold8 and S26); service.ts:
                        AemTokoService (search, getProduct = BC_GROUP + live Toko fields on Samsung.com SKUs); tools.ts.
@@ -121,6 +124,15 @@ src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_
                        (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
                        every device). EUR including 21 % VAT (plus a nl-copy-tax 5.7 absolute entry in taxInfos). Toko lives
                        on api.shop.samsung.com (the p1-smi CDN host is a 400 for nl). Export "pi-durable-samsung/nl".
+src/markets/pk/        PkSamsungService, createPkSamsungExtension(): samsung_pk_search / samsung_pk_get_product for family buy
+                       pages (BC_GROUP; family buy pages listed in im-sitemap.xml, not top_sitemap.xml), samsung_pk_search_sku_pages / samsung_pk_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits under /galaxy-a/ and is listed
+                       in im-sitemap.xml; Galaxy A17 5G: schema.org Product offer + Toko live, like FR; Galaxy S26 FE: per-SKU
+                       offer price is the promotion price). PKR including 17 % GST (taxInfos pk-gst-tax 17 where Toko carries
+                       it; empty on every A57 SKU and on an arbitrary subset of S26 SKUs). No trade-in: PK values only come
+                       from servicesv2; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
+                       site.ts TradeInSupport). The Flip8 is not sold at all; the newest Flip sold is the Flip6, from
+                       per-SKU pages. Export "pi-durable-samsung/pk".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

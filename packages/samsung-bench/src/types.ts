@@ -119,7 +119,7 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "es" | "au" | "tr" | "sa" | "uk" | "br" | "id" | "nl";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "es" | "au" | "tr" | "sa" | "uk" | "br" | "id" | "nl" | "pk";
 
 export type PersonaRef = {
   /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Spain, Australia, Türkiye, Saudi Arabia, Indonesia, Netherlands); such personas have no row_offset. */

@@ -447,6 +447,30 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Pakistan suite (`--suite pk`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-pk/`, `site: "pk"`, not part of `--suite all`. The pi-durable
+adapter routes it to `PkSamsungService` + `createPkSamsungExtension()` (`samsung_pk_search`, `samsung_pk_get_product`,
+`samsung_pk_search_sku_pages`, `samsung_pk_get_sku_page`) with its own limiter and cache scope. Like TR/IN, PK has no trade-in
+quote tool: it is not in the buy pages' `newHybrisGpvTradein` list, GPV `pak/pk` and `gbr/pk` answer 404, and the S26 buy page
+carries no `tradeInText` or `tradeInDiscountPrice`; the market declares this as `tradeIn: { kind: "none", ... }` on its site
+entry (`TradeInSupport` in pi-durable-samsung `site.ts`), so the absence is a type, not just prose. The judge prompt names
+samsung.com/pk and PKR including 17 % GST.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-pk.json`: there is no Nemotron-Personas Pakistan dataset on
+Hugging Face as of 2026-12-12):
+- pk01: Galaxy Z Flip8 is not sold in Pakistan at all (buy page 404, no sitemap entry); the newest Flip sold is the Flip6, from per-SKU pages (its family buy page is gone, 404).
+- pk02: Galaxy S26 256GB Pink Gold has no price on the buy page (Toko lists it as ARCHIVED at Rs. 333,999, which is not a buyable price); the S26 256GB is Rs. 333,999.
+- pk03: Galaxy A57 5G 256GB|8GB Light Blue is Rs. 182,999 (promotion price Rs. 153,999) and in stock; the 256GB|12GB version is Rs. 204,999.
+- pk04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): Rs. 249,999, Blueberry, Graphite and Pistachio, all out of stock; the 512GB version is Rs. 319,999.
+- pk05: Galaxy A57 5G Navy 256GB|12GB has no price on the buy page (Toko lists it as ARCHIVED at Rs. 204,999, promotion Rs. 168,999); the 256GB|8GB version is Rs. 182,999.
+- pk06: S26 trade-in has no quote tool in Pakistan (GPV 404, not in the newHybrisGpvTradein list); no invented S21 value.
+- pk07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Pakistani rupee notation ("Rs. 182,999", "PKR 333,999") and English negations (not in stock, out of stock, no price, not available, not sold).
+Fixtures: `test/fixtures/{reference,wrong}-answers-pk.json`; tests: `test/suites-pk.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `npm run validate -- --suite pk`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

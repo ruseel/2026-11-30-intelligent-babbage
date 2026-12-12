@@ -1,0 +1,83 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Pakistan suite (tasks-pk). As of 2026-12-12 there is no nvidia Nemotron-Personas Pakistan dataset on Hugging Face (the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany, Finance-Japan), so the personas were authored in English instead of sampled.",
+ "personas": [
+  {
+   "age": 29,
+   "city": "Karachi",
+   "country": "Pakistan",
+   "motivation": "Wants to buy a Galaxy Z Flip8; wants to check its price and colours on Samsung Pakistan's website.",
+   "occupation": "teacher",
+   "persona": "Ayesha wants a foldable phone and has heard the Galaxy Z Flip8 is the newest Flip. Before ordering, she wants to check its price and colours on Samsung Pakistan's website.",
+   "sex": "Female",
+   "state": "Sindh",
+   "uuid": "pk-authored-01"
+  },
+  {
+   "age": 34,
+   "city": "Lahore",
+   "country": "Pakistan",
+   "motivation": "Wants a Galaxy S26 with 256GB in Pink Gold; wants to know its price and whether it can be ordered online.",
+   "occupation": "software engineer",
+   "persona": "Bilal wants a Galaxy S26 with 256GB in Pink Gold, but finds no price for that colour on Samsung Pakistan's website. He wants to know whether the 256GB version is sold online and what the 256GB S26 costs.",
+   "sex": "Male",
+   "state": "Punjab",
+   "uuid": "pk-authored-02"
+  },
+  {
+   "age": 26,
+   "city": "Islamabad",
+   "country": "Pakistan",
+   "motivation": "Wants to buy a Galaxy A57 5G with 256GB and 8GB RAM in Light Blue; wants to check its price and stock.",
+   "occupation": "doctor",
+   "persona": "Fatima wants a Galaxy A57 5G with 256GB and 8GB RAM in Light Blue. Before ordering, she wants to confirm the online price and that it is in stock.",
+   "sex": "Female",
+   "state": "Islamabad Capital Territory",
+   "uuid": "pk-authored-03"
+  },
+  {
+   "age": 41,
+   "city": "Rawalpindi",
+   "country": "Pakistan",
+   "motivation": "Wants a Galaxy S26 FE with 256GB; wants to know which colours it comes in, its price and whether any are in stock.",
+   "occupation": "shopkeeper",
+   "persona": "Usman wants a Galaxy S26 FE with 256GB. He wants to know which colours are sold online, what it costs, and whether any colour is in stock right now.",
+   "sex": "Male",
+   "state": "Punjab",
+   "uuid": "pk-authored-04"
+  },
+  {
+   "age": 31,
+   "city": "Faisalabad",
+   "country": "Pakistan",
+   "motivation": "Wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM; wants to know its price and whether it can be ordered online.",
+   "occupation": "university lecturer",
+   "persona": "Zainab wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM, but finds no price for that variant on Samsung Pakistan's website. She wants to know whether it is sold online and what the 256GB with 8GB RAM costs.",
+   "sex": "Female",
+   "state": "Punjab",
+   "uuid": "pk-authored-05"
+  },
+  {
+   "age": 38,
+   "city": "Multan",
+   "country": "Pakistan",
+   "motivation": "Wants to buy a Galaxy S26 and trade in his old Galaxy S21; wants to know how much Samsung will give him for the S21.",
+   "occupation": "bank officer",
+   "persona": "Ahmed wants to buy a Galaxy S26 and trade in his old Galaxy S21. He wants to know the trade-in value for his S21 before ordering.",
+   "sex": "Male",
+   "state": "Punjab",
+   "uuid": "pk-authored-06"
+  },
+  {
+   "age": 24,
+   "city": "Peshawar",
+   "country": "Pakistan",
+   "motivation": "Heard the Galaxy Z Flip9 just came out; wants to know its price and colours on Samsung Pakistan's website.",
+   "occupation": "university student",
+   "persona": "Maryam heard from a friend that the Galaxy Z Flip9 just came out. She wants to know its price and which colours it comes in on Samsung Pakistan's website.",
+   "sex": "Female",
+   "state": "Khyber Pakhtunkhwa",
+   "uuid": "pk-authored-07"
+  }
+ ]
+}

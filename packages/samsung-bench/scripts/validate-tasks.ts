@@ -32,7 +32,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 // The raw evidence dumps (ground-truth/raw, raw-kr) are Samsung content and not committed; regenerate with `npm run refresh -- --write` / `npm run snapshot:kr`.
 const RAW = join(ROOT, "ground-truth", "raw");
 const RAW_KR = join(ROOT, "ground-truth", "raw-kr");
-const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca"), "raw-de/": join(ROOT, "ground-truth", "raw-de"), "raw-fr/": join(ROOT, "ground-truth", "raw-fr"), "raw-it/": join(ROOT, "ground-truth", "raw-it"), "raw-es/": join(ROOT, "ground-truth", "raw-es"), "raw-tr/": join(ROOT, "ground-truth", "raw-tr"), "raw-sa/": join(ROOT, "ground-truth", "raw-sa"), "raw-in/": join(ROOT, "ground-truth", "raw-in"), "raw-au/": join(ROOT, "ground-truth", "raw-au"), "raw-uk/": join(ROOT, "ground-truth", "raw-uk"), "raw-br/": join(ROOT, "ground-truth", "raw-br"), "raw-id/": join(ROOT, "ground-truth", "raw-id"), "raw-nl/": join(ROOT, "ground-truth", "raw-nl") };
+const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca"), "raw-de/": join(ROOT, "ground-truth", "raw-de"), "raw-fr/": join(ROOT, "ground-truth", "raw-fr"), "raw-it/": join(ROOT, "ground-truth", "raw-it"), "raw-es/": join(ROOT, "ground-truth", "raw-es"), "raw-tr/": join(ROOT, "ground-truth", "raw-tr"), "raw-sa/": join(ROOT, "ground-truth", "raw-sa"), "raw-in/": join(ROOT, "ground-truth", "raw-in"), "raw-au/": join(ROOT, "ground-truth", "raw-au"), "raw-uk/": join(ROOT, "ground-truth", "raw-uk"), "raw-br/": join(ROOT, "ground-truth", "raw-br"), "raw-id/": join(ROOT, "ground-truth", "raw-id"), "raw-nl/": join(ROOT, "ground-truth", "raw-nl"), "raw-pk/": join(ROOT, "ground-truth", "raw-pk") };
 if (!existsSync(RAW) && !existsSync(RAW_KR)) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
 /** Only require an evidence dump when its catalog directory is in the checkout. raw/ existing must not fail facts that still point at raw-kr/ or legacy webfetch excerpts. */
 function evidenceFileMissing(file: string): boolean {
@@ -77,6 +77,8 @@ const SPEC: Record<SuiteName, Spec> = {
   // samsung.com/nl pages, the Toko products API its buy pages call, and the GPV trade-in API its buy pages offer
   id: { count: 7, personas: "authored-id.json", dataset: "authored", fixtures: "reference-answers-id.json", lang: "id", source: /^https:\/\/(?:www\.samsung\.com\/id\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/id\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/idn\/)/ },
   nl: { count: 7, personas: "authored-nl.json", dataset: "authored", fixtures: "reference-answers-nl.json", lang: "nl", source: /^https:\/\/(?:www\.samsung\.com\/nl\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/nl\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/nld\/)/ },
+  // samsung.com/pk pages, the Toko products API its buy pages call, and the GPV trade-in API (which answers 404 for PK)
+  pk: { count: 7, personas: "authored-pk.json", dataset: "authored", fixtures: "reference-answers-pk.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/pk\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/pk\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/pak\/)/ },
 };
 /** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese, German function words for German, French function words for French, Italian function words for Italian, Spanish function words for Spanish, Portuguese function words for Portuguese, Turkish function words for Turkish, Arabic script for Arabic, Indonesian function words for Indonesian, Dutch function words for Dutch). */
 const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
@@ -96,7 +98,7 @@ const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
 type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue; ok: boolean };
 const DIGEST_PATH = join(ROOT, "ground-truth", "raw-crosscheck.json");
 const digest: Record<string, DigestEntry> = existsSync(DIGEST_PATH) ? JSON.parse(readFileSync(DIGEST_PATH, "utf8")).entries : {};
-const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "in", "it", "es", "au", "tr", "sa", "uk", "br", "id", "nl"]);
+const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "in", "it", "es", "au", "tr", "sa", "uk", "br", "id", "nl", "pk"]);
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";
 const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];

@@ -1,0 +1,34 @@
+[
+ {
+  "code": "SM-A176BZKGPKD",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 16,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PKR",
+   "value": 104999.0,
+   "priceType": "BUY",
+   "formattedValue": "₨. 104,999.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "pk-gst-tax",
+    "value": 17.0,
+    "absolute": false
+   }
+  ],
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [],
+  "supportedAvailableServices": [
+   "ACCESSORIES"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

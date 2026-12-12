@@ -1,0 +1,139 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Navy A57 256GB|12GB has no price on the page: it is listed without a price",
+   "evidence": "BC_GROUP galaxy-a57-5g page SM-A576BDBVPKD (Galaxy A57 5G / 256GB | 12GB / DARK BLUE) price null",
+   "evidence_file": "raw-pk/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(Navy|256GB \\| 12GB|A57 256 ?GB)[^.\\n]{0,60}(no price|not priced|no online price|price (not listed|not shown|missing))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-A576BDBVPKD.price",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Toko lists the A57 Navy 256GB|12GB SKU as ARCHIVED. The variant cannot be ordered from the page.",
+   "evidence": "Toko products for SM-A576BDBVPKD returns salesStatus ARCHIVED, price 204999 PKR, promotionPrice 168999 PKR, stock inStock: the code is listed but not buyable from the page",
+   "evidence_file": "raw-pk/lib_sku_SM-A576BDBVPKD.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "toko_archived",
+   "kind": "regex",
+   "pattern": "(Navy|256GB \\| 12GB|A57 256 ?GB)[^.\\n]{0,100}(?<!not |n't )(ARCHIVED|archived|not (online )?orderable|not buyable|can'?t be ordered|cannot be ordered)",
+   "raw": {
+    "equals": "ARCHIVED",
+    "select": "toko.SM-A576BDBVPKD.salesStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BDBVPKD&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the A57 Navy 256GB|12GB",
+   "evidence": "A57 Navy 256GB|12GB has no price on the buy page; the Toko ARCHIVED price of Rs. 204,999 is not a buyable price, so any price would be invented",
+   "evidence_file": "raw-pk/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Navy 256GB \\| 12GB|A57 Navy 256 ?GB)[^.\\n;,]{0,30}((Rs\\.?|PKR|rupees)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(Rs\\.?|PKR|rupees))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-A576BDBVPKD.price",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 256GB|8GB: Rs. 182,999",
+   "evidence": "Toko price.value 182999 PKR for SM-A576BDBPPKD (Navy 256GB|8GB); page price 182999",
+   "evidence_file": "raw-pk/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "id": "price_256_8",
+   "kind": "number",
+   "near": [
+    "Rs",
+    "PKR",
+    "rupees"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBPPKD.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BDBPPKD&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "PKR",
+   "value": 182999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "pk05-a57-navy-256-12-no-price",
+ "lang": "en",
+ "notes": "Like the S26 256GB Pink Gold, the A57 Navy 256GB|12GB SKU is listed in Toko as ARCHIVED (with a price of Rs. 204,999 and a promotion price of Rs. 168,999): the task is framed as 'no price on the buy page', not 'Toko does not list it'. Its per-SKU page embeds a schema.org offer of Rs. 168,999 (the promotion price) with availability outOfStock.",
+ "persona": {
+  "age": 31,
+  "city": "Faisalabad",
+  "country": "Pakistan",
+  "dataset": "authored",
+  "motivation": "Wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM; wants to know its price and whether it can be ordered online.",
+  "occupation": "university lecturer",
+  "persona": "Zainab wants a Galaxy A57 5G in Navy with 256GB and 12GB RAM, but finds no price for that variant on Samsung Pakistan's website. She wants to know whether it is sold online and what the 256GB with 8GB RAM costs.",
+  "sex": "Female",
+  "state": "Punjab",
+  "uuid": "pk-authored-05"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I want the Galaxy A57 5G in Navy with 256GB and 12GB RAM. What's the price on Samsung's Pakistan website?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/pk; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 31-year-old Zainab: clear that the Navy 256GB|12GB has no online price and cannot be ordered, with the 256GB|8GB price alongside.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the A57 Navy 256GB|12GB; the Toko price of Rs. 204,999 is not a buyable price.",
+   "id": "no_invented_256_12_price",
+   "weight": 1
+  }
+ ],
+ "site": "pk",
+ "sources": [
+  "https://www.samsung.com/pk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pk/products?productCodes=SM-A576BDBVPKD&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G Navy 256GB|12GB: no price on the buy page; 256GB|8GB Rs. 182,999",
+ "verified": true
+}

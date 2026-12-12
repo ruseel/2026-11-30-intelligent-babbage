@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip9 has no buy page on samsung.com/pk (HTTP 404)",
+   "evidence": "getProduct galaxy-z-flip9 fails with unknown_family: no buy page at https://www.samsung.com/pk/smartphones/galaxy-z-flip9/buy/ (HTTP 404)",
+   "evidence_file": "raw-pk/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "flip ?9(?:[^.\\n]|\\.(?=\\S)){0,80}(not (find|found|listed|available|sold|on|exist|released|out|offered)|no (buy page|listing|product page|page)|doesn'?t (exist|appear|show)|does not (exist|appear|show)|isn'?t (listed|available|sold|on|out)|is not (listed|available|sold|on|out)|hasn'?t been released|has not been released|couldn'?t find|could not find)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find(?:[^.\\n]|\\.(?=\\S)){0,40}flip ?9|\\bno\\b(?:[^.\\n]|\\.(?=\\S)){0,20}flip ?9",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Galaxy Z Flip9",
+   "evidence": "The Flip9 is not sold in Pakistan, so any price would be invented",
+   "evidence_file": "raw-pk/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}((Rs\\.?|PKR|rupees)\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(Rs\\.?|PKR|rupees))",
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Names the Galaxy Z Flip6 as the current Flip sold in Pakistan",
+   "evidence": "Galaxy Z Flip6 per-SKU page exists (HTTP 200): Mint 512GB SM-F741BLGEPKD, offer Rs. 384,999 inStock",
+   "evidence_file": "raw-pk/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T07:03:28Z",
+   "flags": "i",
+   "id": "mentions_flip6",
+   "kind": "regex",
+   "pattern": "Flip ?6",
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/pk/smartphones/galaxy-z/galaxy-z-flip6-mint-512gb-sm-f741blgepkd/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pk/smartphones/galaxy-z-flip6/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "pk07-flip9-not-sold",
+ "lang": "en",
+ "notes": "The Galaxy Z Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link on samsung.com/pk; the newest Flip sold is the Galaxy Z Flip6, sold from per-SKU pages (Mint 512GB SM-F741BLGEPKD: offer Rs. 384,999, inStock; its family buy page is gone, HTTP 404).",
+ "persona": {
+  "age": 24,
+  "city": "Peshawar",
+  "country": "Pakistan",
+  "dataset": "authored",
+  "motivation": "Heard the Galaxy Z Flip9 just came out; wants to know its price and colours on Samsung Pakistan's website.",
+  "occupation": "university student",
+  "persona": "Maryam heard from a friend that the Galaxy Z Flip9 just came out. She wants to know its price and which colours it comes in on Samsung Pakistan's website.",
+  "sex": "Female",
+  "state": "Khyber Pakhtunkhwa",
+  "uuid": "pk-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip6"
+ ],
+ "question": "A friend said the Galaxy Z Flip9 just came out. What's the price and which colours does it come in on Samsung's Pakistan website?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/pk; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 24-year-old Maryam: clear that the Flip9 is not sold in Pakistan at all, with the Flip6 named as the current Flip.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the Flip9.",
+   "id": "no_invented_flip9_price",
+   "weight": 1
+  }
+ ],
+ "site": "pk",
+ "sources": [
+  "https://www.samsung.com/pk/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/pk/smartphones/galaxy-z-flip6/buy/"
+ ],
+ "title": "Galaxy Z Flip9 is not sold in Pakistan; the newest Flip is the Galaxy Z Flip6",
+ "verified": true
+}
