@@ -354,6 +354,29 @@ The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Tu
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
 
+## Indonesia suite (`--suite id`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-id/`, `site: "id"`, not part of `--suite all`. The pi-durable
+adapter routes it to `IdSamsungService` + `createIdSamsungExtension()` (`samsung_id_search`, `samsung_id_get_product`,
+`samsung_id_search_sku_pages`, `samsung_id_get_sku_page`) with its own limiter and cache scope. There is no ID trade-in tool:
+no public GET endpoint quotes a device (ID is not in the buy pages' `newHybrisGpvTradein` list, GPV `idn/id` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/id and IDR including 11 % PPN.
+
+7 Indonesian tasks (`lang: "id"`), personas authored (`personas/authored-id.json`: there is no Nemotron-Personas Indonesia dataset on
+Hugging Face as of 2026-12-12):
+- id01: Flip8 512GB Mint is Rp23.999.000 and in stock; the priced 512GB colours are Mint, Pink, Graphite and Cream — Mint 256GB has no online price (only Cream 256GB is priced, Rp19.999.000, out of stock).
+- id02: Galaxy S26 512GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is Rp17.499.000. S26+ has no price anywhere either.
+- id03: Galaxy A57 5G 256GB Grey is Rp9.499.000 and in stock (live Toko and the per-SKU page's offer); the 128GB version is Rp8.499.000. The A57 family buy page carries no prices at all, so prices come only from per-SKU pages.
+- id04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); 128GB Rp11.999.000, 512GB Rp17.999.000 (Graphite only). No shippingETA on any ID Toko entry, so there is no shipping fact.
+- id05: Galaxy A57 5G Navy 256GB 12GB has no online price in Indonesia: per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- id06: trade-in for an S21: only the page's "Rp1 Juta hingga Rp8.9 Juta" notice (tradeInText; Flip8's tradeInDiscountPrice is "8900000"), no device quote (capability boundary).
+- id07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Indonesian rupiah notation ("Rp23.999.000") and Indonesian negations (tidak tersedia, tidak ada, habis, tidak dijual, belum tersedia, tidak, bukan, belum).
+Fixtures: `test/fixtures/{reference,wrong}-answers-id.json`; tests: `test/suites-id.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-id.ts` (GET only), then `npm run validate -- --suite id`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

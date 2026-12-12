@@ -25,9 +25,9 @@
  * Storefronts: a request's `site` picks the tool set. us (the us and kr suites) = SamsungService + createSamsungExtension() as
  * before; jp = JpSamsungService + createJpSamsungExtension() (tools.samsung_jp_*); cn = CnSamsungService + createCnSamsungExtension()
  * (tools.samsung_cn_*); ca = CaSamsungService + createCaSamsungExtension() (tools.samsung_ca_*); de = DeSamsungService +
- * createDeSamsungExtension() (tools.samsung_de_*); fr = FrSamsungService + createFrSamsungExtension() (tools.samsung_fr_*); in = InSamsungService + createInSamsungExtension() (tools.samsung_in_*); it = ItSamsungService + createItSamsungExtension() (tools.samsung_it_*); au = AuSamsungService + createAuSamsungExtension() (tools.samsung_au_*); tr = TrSamsungService + createTrSamsungExtension() (tools.samsung_tr_*); uk = UkSamsungService + createUkSamsungExtension() (tools.samsung_uk_*).
+ * createDeSamsungExtension() (tools.samsung_de_*); fr = FrSamsungService + createFrSamsungExtension() (tools.samsung_fr_*); in = InSamsungService + createInSamsungExtension() (tools.samsung_in_*); it = ItSamsungService + createItSamsungExtension() (tools.samsung_it_*); au = AuSamsungService + createAuSamsungExtension() (tools.samsung_au_*); tr = TrSamsungService + createTrSamsungExtension() (tools.samsung_tr_*); uk = UkSamsungService + createUkSamsungExtension() (tools.samsung_uk_*); id = IdSamsungService + createIdSamsungExtension() (tools.samsung_id_*).
  * A market is set up on its first request with its own limiter and service
- * scope, so jp/cn/ca/de/fr/in/it/au/tr/uk share no cache,
+ * scope, so jp/cn/ca/de/fr/in/it/au/tr/uk/br/id share no cache,
  * limiter or catalog with us or with each other. Only the optional on-disk HTTP cache (keyed by URL) is shared.
  *
  * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
@@ -67,12 +67,13 @@ const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
   uk: "You answer shopping questions about Samsung products on samsung.com/uk (Samsung UK). Use code mode and the samsung_uk_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in GBP (including 20 % VAT) with the fetchedAt time, cite the samsung.com/uk URLs you used, and say when something could not be verified.",
   cn: "You answer shopping questions about Samsung products on samsung.com.cn (Samsung China). Use code mode and the samsung_cn_* tools to look things up; never guess prices, SKUs or stock. Quote prices in CNY with the fetchedAt time, cite the samsung.com.cn URLs you used, say when something could not be verified, and answer in the user's language.",
   br: "You answer shopping questions about Samsung products on shop.samsung.com/br (Samsung Brazil). Use code mode and the samsung_br_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in BRL (Brazilian taxes embedded) with the fetchedAt time, cite the shop.samsung.com/br URLs you used, say when something could not be verified, and answer in the user's language.",
+  id: "You answer shopping questions about Samsung products on samsung.com/id (Samsung Indonesia). Use code mode and the samsung_id_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in IDR (including 11 % PPN) with the fetchedAt time, cite the samsung.com/id URLs you used, say when something could not be verified, and answer in the user's language.",
 };
 
 /** One storefront's tool set for a request: the extension to install and the scope that hands out its service. */
 type Market = { install(registry: ReturnType<typeof durable.createRegistry>): () => void; scope: ServiceScope<unknown>; limiter: { stats: { waitedMs: number; penalties: number; peakInFlight: number } } };
 
-/** JP, CN, CA, DE, FR, IN, IT, AU, TR and UK markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
+/** JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR and ID markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
 async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: AdapterOptions, fetch: typeof globalThis.fetch | undefined): Promise<Market> {
   const o = opt.samsung;
   const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
@@ -128,6 +129,11 @@ async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: Ada
     const br = await importMarketLib("br");
     const scope = createServiceScope(opt.cacheScope, () => new br.BrSamsungService(options), stats);
     return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(br.createBrSamsungExtension({ service: lease.service })); return lease.release; } };
+  }
+  if (site === "id") {
+    const id = await importMarketLib("id");
+    const scope = createServiceScope(opt.cacheScope, () => new id.IdSamsungService(options), stats);
+    return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(id.createIdSamsungExtension({ service: lease.service })); return lease.release; } };
   }
   const cn = await importMarketLib("cn");
   const scope = createServiceScope(opt.cacheScope, () => new cn.CnSamsungService(options), stats);

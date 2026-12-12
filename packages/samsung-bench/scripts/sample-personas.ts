@@ -17,6 +17,7 @@
  * `--dataset br` = nvidia/Nemotron-Personas-Brazil, default out personas/sampled-br.json.
  * (There is no Nemotron-Personas Australia dataset; the au suite's personas are authored, see personas/authored-au.json.)
  * (There is no Nemotron-Personas Turkey dataset; the tr suite's personas are authored, see personas/authored-tr.json.)
+ * (There is no Nemotron-Personas Indonesia dataset; the id suite's personas are authored, see personas/authored-id.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.
