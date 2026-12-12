@@ -1,0 +1,121 @@
+[
+ {
+  "code": "SM-A576BDBFLTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 143,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 2899900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.899.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 1534525.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 1.534.525",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1.534.525"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 2436891.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.436.891",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.436.891"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 1534525.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 1.534.525",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1.534.525"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 1826085.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 1.826.085",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "BENEFIT",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "152174",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 1826085.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 1.826.085",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1.826.085"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

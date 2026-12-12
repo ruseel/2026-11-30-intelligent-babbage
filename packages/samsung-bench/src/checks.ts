@@ -76,6 +76,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
  * Romanian leu amounts in dot-thousands notation, recognised by the currency after them: "6.849,00 lei" -> 6849, "4.198,64 lei" -> 4198.64.
  * Indonesian rupiah amounts in dot-thousands notation, recognised by the currency before them: "Rp23.999.000" -> 23999000, "Rp9.499.000" -> 9499000.
+ * Colombian peso amounts in dot-thousands notation, recognised by the $ before them: "$4.679.900" -> 4679900, "$2.561.200" -> 2561200. (Mexico writes $32,999 with commas; the general pattern reads that.)
  * Saudi riyal amounts are plain Western digits ("5,299 SAR", "5299 ريال"); Arabic-Indic digits and the Arabic
  * thousands separator (٬) are converted to Western digits in normalize() first.
  * Polish złoty amounts in space-thousands notation, recognised by the currency after them: "5 699 zł" -> 5699, "5 419,00 zł" -> 5419, "3 489,01 zł" -> 3489.01.
@@ -161,6 +162,11 @@ export function extractNumbers(text: string): NumberHit[] {
     const digits = (m[1] ?? m[2])!;
     const value = Number(digits.replace(/,/g, ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index! + m[0].indexOf(digits), raw: digits }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
+  // Colombian peso notation groups thousands with a dot ("$4.679.900", "$2.561.200") and decimals with a comma; the $ comes first.
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])\$\s?(\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?/g)) {
+    const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // Brazilian real notation: the currency comes first ("R$ 10.799,00", "R$ 6.998,89"); the decimal part is after the comma.
   const real: [number, number][] = [];

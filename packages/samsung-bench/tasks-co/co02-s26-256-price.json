@@ -1,0 +1,186 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB: $4.679.900, IVA incluido",
+   "evidence": "BC_GROUP SM-S942BZVKLTC (Galaxy S26 / 256 GB｜12 GB RAM / Violeta Cobalto) price 4679900; Toko price.value 4679900 COP, taxInfos co-vat-tax 19",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZVKLTC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S942BZVKLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 4679900,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Precio en promoción de Toko: $3.062.738 (la página misma muestra el precio de lista)",
+   "evidence": "Toko SM-S942BZVKLTC promotionPrice.value 3062738 COP; the buy page itself shows no promotion (its promotionPrice equals the list price 4679900)",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZVKLTC.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S942BZVKLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 3062738,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "256 GB en stock en los cuatro colores: Violeta Cobalto, Negro, Azul Cielo, Blanco",
+   "evidence": "BC_GROUP priced 256 GB SKUs of Galaxy S26: SM-S942BZVKLTC Violeta Cobalto, SM-S942BZKKLTC Negro, SM-S942BLBKLTC Azul Cielo, SM-S942BZWKLTC Blanco; Toko inStock for all four",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "in_stock_colors",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Violeta Cobalto",
+    "Negro",
+    "Azul Cielo",
+    "Blanco"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "El S26+ de 256 GB no tiene precio en la página: aparece sin precio",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S947BZVJLTC (Galaxy S26+ / 256 GB｜12 GB RAM / Violeta Cobalto) price null",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "s26plus_no_page_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,60}(sin precio|no tiene precio|sin precio en línea|no aparece el precio)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZVJLTC.price",
+    "url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Toko lista el S26+ 256 GB como PURCHASABLE_NOT_VISIBLE: no se puede comprar desde la página",
+   "evidence": "Toko products for SM-S947BZVJLTC returns salesStatus PURCHASABLE_NOT_VISIBLE, price 5549901 COP, stock outOfStock: the code is listed but not buyable from the page",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "toko_s26plus_not_visible",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,80}(PURCHASABLE_NOT_VISIBLE|no se puede comprar|no comprable|no está a la venta)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "PURCHASABLE_NOT_VISIBLE",
+    "select": "toko.SM-S947BZVJLTC.salesStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S947BZVJLTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el S26+ 256 GB",
+   "evidence": "S26+ 256 GB has no price on the buy page; the Toko price of $5.549.901 for a PURCHASABLE_NOT_VISIBLE code is not a buyable price, so any price would be invented",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_invented_s26plus_price",
+   "kind": "regex",
+   "pattern": "(S26\\+ 256 GB)[^.\\n;,]{0,30}((\\$|COP|pesos)\\s?\\d[\\d.]{2,7}(,\\d{2})?|\\d[\\d.]{2,7}(,\\d{2})?\\s?(\\$|COP|pesos))",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "co02-s26-256-price",
+ "lang": "es",
+ "notes": "The S26 256 GB list price is $4.679.900 and Toko charges $3.062.738 during the running promotion; the buy page itself shows no promotion. The S26+ 256 GB has no page price (Toko lists it as PURCHASABLE_NOT_VISIBLE at $5.549.901).",
+ "persona": {
+  "age": 41,
+  "city": "Medellín",
+  "country": "Colombia",
+  "motivation": "Quiere saber el precio del Galaxy S26 de 256 GB en línea y si está en stock, y qué pasa con el S26+.",
+  "occupation": "profesor",
+  "persona": "Santiago quiere comprar un Galaxy S26 de 256 GB, pero no encuentra el precio del S26+ en la página de Samsung Colombia. Quiere saber si el S26+ se vende en línea y cuánto cuesta el S26 de 256 GB.",
+  "sex": "Hombre",
+  "state": "Antioquia",
+  "uuid": "co-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26+"
+ ],
+ "question": "Quiero comprar el Galaxy S26 de 256 GB en Samsung Colombia. ¿Cuánto cuesta y está en stock? ¿En qué colores viene? ¿Y el S26+ de 256 GB, se vende en línea?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/co; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Santiago, de 41 años: precio, promoción y colores del S26 de 256 GB claros y cortos, y claro que el S26+ no tiene precio en la página.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "El precio de Toko en promoción ($5.549.901) no se da como precio del S26+ 256 GB.",
+   "id": "no_invented_s26plus_price",
+   "weight": 1
+  }
+ ],
+ "site": "co",
+ "sources": [
+  "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S942BZVKLTC&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S947BZVJLTC&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB: $4.679.900 en stock en cuatro colores; el S26+ 256 GB no tiene precio en la página",
+ "verified": true
+}

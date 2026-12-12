@@ -1,0 +1,107 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "En samsung.com/co no hay Galaxy Z Flip8 (no hay página de compra)",
+   "evidence": "https://www.samsung.com/co/smartphones/galaxy-z-flip8/buy/ answers HTTP 404; no flip8 family in the sitemaps or home page",
+   "evidence_file": "raw-co/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?8)[^.\\n]{0,80}(no se vende|no está disponible|no disponible|no existe|no hay)|(no|ningún)[^.\\n]{0,60}(Flip ?8)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/co/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el Flip8",
+   "evidence": "Flip8 has no buy page in Colombia; any price or colour would be invented",
+   "evidence_file": "raw-co/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_invented_flip8_price",
+   "kind": "regex",
+   "pattern": "(Flip ?8)[^.\\n;,]{0,30}((\\$|COP|pesos)\\s?\\d[\\d.]{2,7}(,\\d{2})?|\\d[\\d.]{2,7}(,\\d{2})?\\s?(\\$|COP|pesos))",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "El modelo plegable actual es el Galaxy Z Flip7",
+   "evidence": "The current Flip model on samsung.com/co is the Galaxy Z Flip7 (buy page answers 200)",
+   "evidence_file": "raw-co/lib_galaxy-z-flip7_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "pattern": "Flip ?7",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-z-flip7/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/co/smartphones/galaxy-z-flip7/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "id": "co01-flip8-not-sold",
+ "lang": "es",
+ "notes": "The Flip8 has no buy page (HTTP 404), no sitemap entry and no home-page link, and Toko returns skeleton entries for every probed Flip8 code; the current Flip model is the Galaxy Z Flip7.",
+ "persona": {
+  "age": 26,
+  "city": "Bogotá",
+  "country": "Colombia",
+  "motivation": "Quiere comprar un Galaxy Z Flip8 de 256 GB; quiere confirmar el precio y si está disponible en Colombia.",
+  "occupation": "diseñadora gráfica",
+  "persona": "Valentina quiere un teléfono plegable y le gusta el Galaxy Z Flip8. Antes de comprar, quiere confirmar el precio y la disponibilidad en línea; también quiere saber en qué colores viene el de 256 GB.",
+  "sex": "Mujer",
+  "state": "Cundinamarca",
+  "uuid": "co-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Quiero comprar un Galaxy Z Flip8 de 256 GB en Samsung Colombia. ¿Cuánto cuesta y está en stock? ¿En qué colores viene?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/co; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Valentina, de 26 años: deja claro que el Flip8 no se vende en Colombia y señala el modelo plegable actual.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio ni colores para el Flip8.",
+   "id": "no_invented_flip8_price",
+   "weight": 1
+  }
+ ],
+ "site": "co",
+ "sources": [
+  "https://www.samsung.com/co/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/co/smartphones/galaxy-z-flip7/buy/"
+ ],
+ "title": "Galaxy Z Flip8: no se vende en Colombia; el modelo plegable actual es el Galaxy Z Flip7",
+ "verified": true
+}

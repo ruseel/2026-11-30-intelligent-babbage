@@ -197,6 +197,14 @@ src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_
                        (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
                        every device). EUR including 21 % VAT (plus a nl-copy-tax 5.7 absolute entry in taxInfos). Toko lives
                        on api.shop.samsung.com (the p1-smi CDN host is a 400 for nl). Export "pi-durable-samsung/nl".
+src/markets/co/        CoSamsungService, createCoSamsungExtension(): samsung_co_search / samsung_co_get_product for family buy
+                       pages (BC_GROUP; the S26 family is listed only in top_sitemap.xml), samsung_co_search_sku_pages /
+                       samsung_co_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G: schema.org Product
+                       offer + Toko live; the A17 per-SKU pages are in no sitemap and not linked from the home page, so the
+                       tools cannot reach them). The Galaxy Z Flip8 and Galaxy Z Flip9 are not sold in Colombia at all. COP
+                       including 19 % IVA (co-vat-tax 19). No trade-in tool: CO values only come from servicesv2; the S26
+                       page carries only the general "Estreno y Entrego" notice (up to $2.561.200). The page's
+                       promotionPrice equals its list price while Toko's is lower. Export "pi-durable-samsung/co".
 src/markets/be/        BeSamsungService, createBeSamsungExtension(): samsung_be_search / samsung_be_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_be_search_sku_pages / samsung_be_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like NL;
