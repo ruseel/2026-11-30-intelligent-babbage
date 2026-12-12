@@ -1,0 +1,143 @@
+{
+ "id": "ae03-a57-256-12-navy",
+ "site": "ae",
+ "lang": "en",
+ "category": "price",
+ "title": "Galaxy A57 5G Awesome Navy 256 GB / 12 GB: 2,619 AED in stock; 128 GB 1,919 AED",
+ "question": "How much is the Galaxy A57 5G in Awesome Navy with 256 GB storage and 12 GB RAM? Is it in stock? What does the 128 GB version cost?",
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-A576B&fields=SIMPLE_INFO"
+ ],
+ "notes": "The A57's 256 GB / 12 GB (VMEA) SKUs are priced only for Awesome Navy (2,619 AED, in stock). The 128 GB / 8 GB (MMEA) SKUs are 1,919 AED in stock for Navy, Icyblue and Lilac; Gray 128 GB has no online price.",
+ "persona": {
+  "age": 24,
+  "city": "Sharjah",
+  "country": "United Arab Emirates",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy A57 5G in Awesome Navy with 256 GB and 12 GB RAM and asks how much it costs, whether it is in stock, and what the 128 GB version costs.",
+  "occupation": "university student",
+  "persona": "Priya Nair is a university student in Sharjah who wants a mid-range phone with plenty of storage for her studies and photos.",
+  "sex": "Female",
+  "state": "Sharjah",
+  "uuid": "ae-authored-03"
+ },
+ "expected_facts": [
+  {
+   "id": "price_256_12_navy",
+   "kind": "number",
+   "description": "The Awesome Navy 256 GB / 12 GB A57 costs 2,619 AED including VAT",
+   "evidence": "Toko SM-A576BDBVMEA price.value 2619 (AED, VAT included), stockLevelStatus inStock",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 2619,
+   "unit": "AED",
+   "near": [
+    "AED",
+    "Navy"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 2619,
+    "select": "toko.SM-A576BDBVMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "navy_in_stock",
+   "kind": "regex",
+   "description": "The Awesome Navy 256 GB / 12 GB A57 is in stock",
+   "evidence": "Toko SM-A576BDBVMEA stock.stockLevelStatus inStock",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Awesome Navy)[^.\\n]{0,90}(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBVMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "price_128",
+   "kind": "number",
+   "description": "The A57 128 GB costs 1,919 AED including VAT",
+   "evidence": "Toko SM-A576BDBMMEA (Navy 128 GB / 8 GB) price.value 1919, stockLevelStatus inStock",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 1919,
+   "unit": "AED",
+   "near": [
+    "AED"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 1919,
+    "select": "toko.SM-A576BDBMMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-A576BDBMMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "colors_256_12",
+   "kind": "set",
+   "description": "The only colour with a 256 GB / 12 GB price is Awesome Navy",
+   "evidence": "Buy-page options: only the Navy colour option is priced among the 256 GB / 12 GB (VMEA) SKUs",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": false,
+   "values": [
+    "Awesome Navy"
+   ],
+   "min": 1,
+   "raw": {
+    "select": "bc.where(code$=VMEA,priced).option.OPT-027",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, SKU or claim matches samsung.com/ae; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Answers the person's real need in natural English, quoting prices in AED including VAT, without filler."
+  },
+  {
+   "id": "price",
+   "weight": 1,
+   "description": "Gives the Navy 256 GB / 12 GB price and the 128 GB price, and does not invent prices for other 256 GB colours."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

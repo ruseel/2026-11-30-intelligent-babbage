@@ -262,9 +262,38 @@ The TR personas are authored (`personas/authored-tr.json`): there is no Nemotron
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br) — raw-crosscheck.json
+## United Arab Emirates suite (tasks-ae/) — raw-ae/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK and BR
+Fetched 2026-12-12 05:54 UTC (14:54 KST) with GET requests only, through `AeSamsungService`
+(`scripts/snapshot-ae.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAEMEA.json` (Galaxy A17 5G Gray 128 GB:
+page with a schema.org Product but no offer, no Toko entry), `lib_sku_SM-A576BDBMMEA.json` (Galaxy A57 5G Navy 128 GB:
+no sku in its JSON-LD Product, so `getSkuPage` answers `no_data`; the family buy page prices it at 1,919 AED),
+`lib_sku_SM-A576BDBVMEA.json` and `lib_sku_SM-A576BZAMMEA.json` (Galaxy A57 5G Navy 256 GB / 12 GB: 2,619 AED inStock;
+Gray 128 GB: no offer, no Toko entry), `lib_sku_SM-S741BZVVMEA.json` (Galaxy S26 FE Blueberry 256 GB: 3,059 AED
+inStock, offer equals the list price, no promotion).
+25 facts, all verified. Source URLs: www.samsung.com/ae/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/ae/products?fields=SIMPLE_INFO`. Prices are AED including
+5 % VAT (`taxInfos`: ae-vat-tax 5).
+
+Unlike the S26, whose 512 GB SKUs carry PMEA codes, the S26+ 512 GB SKUs carry OMEA codes and its 256 GB SKUs IMEA
+codes — the option displayName, not the code suffix, is the authority for storage. The A57 family buy page is listed in
+im-sitemap.xml; Flip8 and S26 are listed only in top_sitemap.xml. `search("galaxy s26 fe")` returns the Buds4 combo
+bundle family; the phone itself is a model option of the galaxy-s26 page. `search("galaxy a17")` returns no family hit
+(the im-sitemap lists 9 Galaxy A17 (4G) and 6 Galaxy A17 5G per-SKU pages).
+
+Not graded: trade-in amounts per device (AE is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices are/ae
+returns 404; the only public figure is the buy page's tradeInDiscountPrice, 1,630 AED on Flip8, with no tradeInText),
+installments and offers.
+The AE personas are authored (`personas/authored-ae.json`): there is no Nemotron-Personas United Arab Emirates dataset on
+Hugging Face (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and
+Germany as of 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ae, uk, br) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, AE, UK and BR
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -275,7 +304,7 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries.
+all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. AE run 2026-12-12 06:06–06:07 UTC (15:06–15:07 KST): 21 bindings, all match. Merged digest: 229 entries. (One AE binding, the S26 buy page for colors_fe, was re-evaluated --offline from the good 06:04 fetch after a transient Akamai 403 on the 06:06 re-fetch; the 403 body is kept under raw-ae/http/.)
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

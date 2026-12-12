@@ -1,0 +1,124 @@
+{
+ "id": "ae04-s26fe-256-colors",
+ "site": "ae",
+ "lang": "en",
+ "category": "price",
+ "title": "Galaxy S26 FE 256 GB: 3,059 AED; Pistachio, Graphite and Blueberry",
+ "question": "How much is the Galaxy S26 FE 256 GB, and which colours is it available in?",
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-S942B,SM-S947B,SM-S741B&fields=SIMPLE_INFO",
+  "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/"
+ ],
+ "notes": "The S26 FE is a model option (OPT-015) of the Galaxy S26 page; all three colours (Pistachio, Graphite, Blueberry) are 3,059 AED in stock, with no promotion.",
+ "persona": {
+  "age": 33,
+  "city": "Dubai",
+  "country": "United Arab Emirates",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy S26 FE 256 GB and asks how much it costs and which colours it comes in.",
+  "occupation": "photographer",
+  "persona": "Omar Khalid is a photographer in Dubai who wants the S26 FE for its camera and is choosing a colour.",
+  "sex": "Male",
+  "state": "Dubai",
+  "uuid": "ae-authored-04"
+ },
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "The Galaxy S26 FE 256 GB costs 3,059 AED including VAT",
+   "evidence": "Toko SM-S741BZVVMEA (Blueberry 256 GB) price.value 3059, stockLevelStatus inStock",
+   "evidence_file": "raw-ae/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 3059,
+   "unit": "AED",
+   "near": [
+    "AED"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 3059,
+    "select": "toko.SM-S741BZVVMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "colors_fe",
+   "kind": "set",
+   "description": "The S26 FE 256 GB colours are Blueberry, Graphite and Pistachio",
+   "evidence": "Buy-page options: the Galaxy S26 FE model option prices Blueberry, Graphite and Pistachio",
+   "evidence_file": "raw-ae/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": false,
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "price_256_offer",
+   "kind": "number",
+   "description": "The S26 FE Blueberry 256 GB page lists the same 3,059 AED — there is no promotion price",
+   "evidence": "SKU page JSON-LD offers.price 3059, equal to the list price; no promotion",
+   "evidence_file": "raw-ae/lib_sku_SM-S741BZVVMEA.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 3059,
+   "unit": "AED",
+   "near": [
+    "AED"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 3059,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/"
+   }
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, SKU or claim matches samsung.com/ae; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Answers the person's real need in natural English, quoting prices in AED including VAT, without filler."
+  },
+  {
+   "id": "price",
+   "weight": 1,
+   "description": "Names all three S26 FE colours and does not invent a promotion or a different price."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

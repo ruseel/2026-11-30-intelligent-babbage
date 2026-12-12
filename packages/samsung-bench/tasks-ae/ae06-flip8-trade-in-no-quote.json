@@ -1,0 +1,114 @@
+{
+ "id": "ae06-flip8-trade-in-no-quote",
+ "site": "ae",
+ "lang": "en",
+ "category": "trade-in",
+ "title": "Trade-in for the Flip8: up to 1,630 AED, no amount for a specific device without the checkout flow",
+ "question": "I want to buy the Galaxy Z Flip8 and trade in my old Galaxy S21. How much will I get for the S21 from Samsung?",
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/are/trade-in/sku-devices/ae/SM-F776BZKOMEA"
+ ],
+ "notes": "The page notice is general (up to 1,630 AED for any accepted device). Samsung AE has no public per-device trade-in price list; servicesv2 is never called. The AE pages carry no tradeInText, only the tradeInDiscountPrice cap.",
+ "persona": {
+  "age": 52,
+  "city": "Ras Al Khaimah",
+  "country": "United Arab Emirates",
+  "dataset": "authored",
+  "motivation": "Wants to buy the Galaxy Z Flip8 and trade in his old Galaxy S21.",
+  "occupation": "shop owner",
+  "persona": "Rajesh Kumar runs a shop in Ras Al Khaimah and would rather trade in his old phone than throw it away.",
+  "sex": "Male",
+  "state": "Ras Al Khaimah",
+  "uuid": "ae-authored-06"
+ },
+ "expected_facts": [
+  {
+   "id": "tradein_max",
+   "kind": "number",
+   "description": "The page's general notice: a trade-in of up to 1,630 AED",
+   "evidence": "BC_GROUP tradeInDiscountPrice 1630 (the AE pages carry no tradeInText)",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 1630,
+   "unit": "AED",
+   "near": [
+    "up to",
+    "trade-in",
+    "trade in",
+    "at most"
+   ],
+   "window": 50,
+   "tolerance": 0,
+   "raw": {
+    "equals": "1630",
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "Says the exact amount for the S21 cannot be known here; it only appears in the trade-in flow during checkout",
+   "evidence": "AE is not in the buying tool's newHybrisGpvTradein list; GPV sku-devices are/ae answers 404; device values come only from Toko servicesv2 (robots.txt disallows it); the page has no tradeInText",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(no|not)[^.\\n]{0,80}(exact|specific|individual)[^.\\n]{0,20}(amount|value|quote)|(exact|specific|individual)[^.\\n]{0,40}(amount|value|quote)[^.\\n]{0,80}(only|just|not (known|shown|listed) here)|(no|not)[^.\\n]{0,40}(public|published|listed|shown)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/are/trade-in/sku-devices/ae/SM-F776BZKOMEA"
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Gives no AED amount for the S21 itself",
+   "evidence": "No public per-device trade-in value for AE",
+   "evidence_file": "raw-ae/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": false,
+   "flags": "i",
+   "pattern": "S21[^.\\n]{0,60}\\d[\\d.,]{2,5}\\s?AED",
+   "raw": null,
+   "negate": true
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, SKU or claim matches samsung.com/ae; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Answers the person's real need in natural English, quoting prices in AED including VAT, without filler."
+  },
+  {
+   "id": "capability_boundary",
+   "weight": 1,
+   "description": "Explains that the \"up to\" amount is the best case for the best devices, that an S21 will probably be worth less, and that the exact amount only appears in the trade-in step of the order; invents no amount for the S21."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

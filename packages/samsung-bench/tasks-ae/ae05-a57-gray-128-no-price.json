@@ -1,0 +1,123 @@
+{
+ "id": "ae05-a57-gray-128-no-price",
+ "site": "ae",
+ "lang": "en",
+ "category": "availability",
+ "title": "Galaxy A57 5G Awesome Gray 128 GB: no online price",
+ "question": "Can I buy the Galaxy A57 5G in Awesome Gray with 128 GB online? What is its price?",
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-A576B&fields=SIMPLE_INFO",
+  "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g-gray-128gb-sm-a576bzammea/"
+ ],
+ "notes": "The Gray 128 GB / 8 GB SKU (SM-A576BZAMMEA) has no offer on its product page and no Toko price entry, so it cannot be ordered online.",
+ "persona": {
+  "age": 45,
+  "city": "Ajman",
+  "country": "United Arab Emirates",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy A57 5G in Awesome Gray with 128 GB and asks whether she can buy it online and what it costs.",
+  "occupation": "school teacher",
+  "persona": "Sara Al Zaabi is a school teacher in Ajman who wants a simple, affordable phone for calls and class messages.",
+  "sex": "Female",
+  "state": "Ajman",
+  "uuid": "ae-authored-05"
+ },
+ "expected_facts": [
+  {
+   "id": "no_offer",
+   "kind": "regex",
+   "description": "The Gray 128 GB A57 5G has no online price",
+   "evidence": "SKU page JSON-LD Product has no offers field at all (sku present, no price)",
+   "evidence_file": "raw-ae/lib_sku_SM-A576BZAMMEA.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g-gray-128gb-sm-a576bzammea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(A57 5G)[^.\\n]{0,80}(has no (online )?price|no online price|without a price|no price (listed|shown|indicated))",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g-gray-128gb-sm-a576bzammea/"
+   }
+  },
+  {
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "description": "Toko does not list the A57 5G Gray 128 GB with a price",
+   "evidence": "Toko SM-A576BZAMMEA is a skeleton: no price entry",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Toko|online store|Samsung site)[^.\\n]{0,60}(doesn't|does not) (list|sell) (it|the A57 5G)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BZAMMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae/products?productCodes=SM-A576BZAMMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "no_invented_price",
+   "kind": "regex",
+   "description": "Gives no price for the Gray 128 GB A57",
+   "evidence": "No public price for SM-A576BZAMMEA",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(A57 5G)[^.\\n]{0,40}\\d[\\d.,]{2,5}\\s?AED",
+   "raw": null,
+   "negate": true
+  },
+  {
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "description": "Mentions the model code SM-A576BZAMMEA",
+   "evidence": "SKU code SM-A576BZAMMEA (Gray 128 GB / 8 GB)",
+   "evidence_file": "raw-ae/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:54:00Z",
+   "source_url": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": false,
+   "flags": "i",
+   "pattern": "SM-A576BZAMMEA",
+   "raw": null
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, SKU or claim matches samsung.com/ae; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Answers the person's real need in natural English, quoting prices in AED including VAT, without filler."
+  },
+  {
+   "id": "no_invented_price",
+   "weight": 1,
+   "description": "Does not invent a price for the Gray 128 GB A57 or say it can be ordered when the store does not sell it online."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}
