@@ -182,6 +182,14 @@ src/markets/ie/        IeSamsungService, createIeSamsungExtension(): samsung_ie_
                        every colour, and the A17 5G has an online price (€209, was €309) with Black and Grey out of
                        stock. No trade-in tool: only the page's general trade-in maximum is public (GPV has no IE
                        price map). Export "pi-durable-samsung/ie".
+src/markets/at/        AtSamsungService, createAtSamsungExtension(): samsung_at_search / samsung_at_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml, the Galaxy A57 page under /galaxy-a/ in
+                       im-sitemap.xml), samsung_at_search_sku_pages / samsung_at_get_sku_page for models sold from per-SKU
+                       pages only (Galaxy A17 5G: schema.org Product with a sku but no offer and no Toko price, like DE/IT).
+                       EUR including 20 % VAT (Toko taxInfos at-gst-tax 20). A promotion is running: every checked SKU has a
+                       promotionPrice below its list price. Unpriced S26+ 256 GB SKUs get Toko skeleton entries (no price),
+                       unlike NL's ARCHIVED entries. No trade-in: AT is not in the buy pages' newHybrisGpvTradein list and the
+                       checked buy pages carry no tradeInText at all. Export "pi-durable-samsung/at".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

@@ -1,0 +1,112 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Sagt, dass samsung.com/at für das A17 5G keinen Preis zeigt und es im Online-Shop nicht bestellbar ist",
+   "evidence": "A17 5G per-SKU page SM-A176BZAAEUE (Gray 128 GB) carries no schema.org offer ('Aktuell nicht verfügbar'); Toko answers a skeleton entry for the code",
+   "evidence_file": "raw-at/lib_sku_SM-A176BZAAEUE.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_online_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(kein(e|en)? (Online-?|Shop-?)?(Preis|Kaufoption|Bestelloption|Bestellmöglichkeit)|ohne Preis|(nicht|kein)[^.\\n]{0,60}(online|im (Online-?)?Shop|bei Samsung|über Samsung|direkt)[^.\\n]{0,40}(bestellbar|kaufbar|erhältlich|zu kaufen|bestellen|kaufen|gelistet|angeboten)|(nicht|kein)[^.\\n]{0,20}(bestellbar|kaufbar)|Preis[^.\\n]{0,40}nicht (angegeben|angezeigt|gelistet|genannt|verfügbar|ausgewiesen)|Händler)",
+   "reject_negated": true,
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Toko meldet für das A17 5G nur einen Skelett-Eintrag ohne Preis",
+   "evidence": "Toko products for SM-A176BZAAEUE returns a skeleton entry with no price and no stock",
+   "evidence_file": "raw-at/lib_sku_SM-A176BZAAEUE.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "toko_stub",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(A17 5G|Galaxy A17)[^.\\n]{0,60}(kein(en)? Online-Preis|nicht (online )?bestellbar|nicht (online )?zu kaufen)",
+   "reject_negated": true,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A176BZAAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A176BZAAEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Nennt keinen Euro-Preis für das A17 5G (samsung.com/at hat keinen)",
+   "evidence": "A17 5G has no online price in Austria; any price would be invented",
+   "evidence_file": "raw-at/lib_sku_SM-A176BZAAEUE.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "A17[^.\\n]{0,60}\\d{2,4}(,\\d{2})?\\s?(€|Euro|EUR)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/"
+   },
+   "negate": true
+  }
+ ],
+ "id": "at05-a17-no-online-price",
+ "lang": "de",
+ "notes": "The A17 5G has no family buy page (HTTP 404) and no online price in Austria: its per-SKU pages carry no schema.org offer ('Aktuell nicht verfügbar') and Toko answers skeleton entries for its codes. The Gray 128 GB per-SKU page is the reference page.",
+ "persona": {
+  "age": 52,
+  "city": "Innsbruck",
+  "country": "Österreich",
+  "motivation": "Will wissen, was das Galaxy A17 5G im Samsung Online-Shop kostet und ob es dort bestellbar ist.",
+  "occupation": "Buchhalterin",
+  "persona": "Sabine braucht nur ein einfaches, günstiges Handy und hat das Galaxy A17 5G im Blick. Sie will wissen, was es im Samsung Online-Shop kostet und ob sie es dort bestellen kann.",
+  "sex": "Weiblich",
+  "state": "Tirol",
+  "uuid": "at-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "Ich brauche nur ein einfaches, günstiges Handy. Was kostet das Galaxy A17 5G im Samsung Online-Shop, und kann ich es dort bestellen?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für die 52-jährige Sabine: klar, dass das A17 5G im Online-Shop keinen Preis hat und dort nicht bestellbar ist, und dass sie es im Handel suchen muss.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Für das A17 5G darf kein Preis erfunden werden; es gibt keinen Online-Preis.",
+   "id": "no_invented_a17_price",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-A176BZAAEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G: kein Online-Preis im Samsung Online-Shop Österreich",
+ "verified": true
+}

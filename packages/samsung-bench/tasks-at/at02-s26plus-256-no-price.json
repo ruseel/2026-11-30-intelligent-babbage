@@ -1,0 +1,139 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Schwarze S26+ 256 GB hat keinen Preis auf der Seite: sie steht dort ohne Preis",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S947BZKDEUE (Galaxy S26+ / 256 GB｜12 GB / Black) price null",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_page_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,60}(kein Preis|keinen Preis|Preis (nicht angegeben|fehlt))",
+   "reject_negated": true,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKDEUE.price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Toko meldet für die S26+ 256 GB nur einen Skelett-Eintrag ohne Preis. Die Ausführung ist nicht über die Seite bestellbar.",
+   "evidence": "Toko products for SM-S947BZKDEUE returns a skeleton entry with no price and no stock: the code is listed but not buyable from the page",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "toko_stub",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,80}(Skelett-Eintrag|kein(en)? Online-Preis|nicht[^.\\n]{0,30}(online )?bestellbar|nicht (online )?zu kaufen)",
+   "reject_negated": true,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S947BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gibt keinen Preis für die S26+ 256 GB",
+   "evidence": "S26+ 256 GB has no price on the buy page and Toko has no price for it either, so any price would be invented",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(S26\\+ 256 GB)[^.\\n;,]{0,30}((€|EUR|euro)\\s?\\d[\\d.]{2,5}(,\\d{2})?|\\d[\\d.]{2,5}(,\\d{2})?\\s?(€|EUR|euro))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKDEUE.price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/"
+   },
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256 GB: 1.099 €",
+   "evidence": "BC_GROUP S26 256 GB｜12 GB SKUs price 1099; Toko 1099 EUR, inStock",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1099,
+   "window": 40
+  }
+ ],
+ "id": "at02-s26plus-256-no-price",
+ "lang": "de",
+ "notes": "Unlike the Netherlands, where Toko lists the unpriced S26+ 256 GB SKUs as ARCHIVED (with a price), Austria's Toko answers skeleton entries with no price and no stock for the unpriced S26+ 256 GB SKUs, so the task is framed as 'no price on the buy page' and 'Toko has no price for it'. The 256 GB S26+ SKUs with a price are Pink Gold and Silver Shadow only (1.349 € / 999 € promo).",
+ "persona": {
+  "age": 41,
+  "city": "Graz",
+  "country": "Österreich",
+  "motivation": "Will wissen, was das Galaxy S26+ 256 GB online kostet und ob es bestellbar ist.",
+  "occupation": "Lehrer",
+  "persona": "Markus will ein Galaxy S26+ 256 GB kaufen, findet aber auf der Website von Samsung Österreich keinen Preis für diese Ausführung. Er will wissen, ob 256 GB online zu kaufen ist und was die 256 GB des normalen S26 kosten.",
+  "sex": "Männlich",
+  "state": "Steiermark",
+  "uuid": "at-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26+",
+  "Galaxy S26"
+ ],
+ "question": "Ich will ein Galaxy S26+ 256 GB kaufen. Was kostet es auf der Website von Samsung Österreich und kann ich es bestellen?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für den 41-jährigen Markus: klar, dass die 256 GB der S26+ online nicht zu kaufen ist, mit der 256-GB-Preis der normalen S26 dazu.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Für die S26+ 256 GB darf kein Preis erfunden werden; der Toko-Skelett-Eintrag hat keinen Preis.",
+   "id": "no_invented_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S947BZKDEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 256 GB: kein Preis auf der Kaufseite; S26 256 GB 1.099 €",
+ "verified": true
+}

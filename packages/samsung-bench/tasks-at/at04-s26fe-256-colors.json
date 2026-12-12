@@ -1,0 +1,172 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: 899 €",
+   "evidence": "BC_GROUP S26 FE 256 GB｜8 GB SKUs price 899; Toko 899 EUR",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 899,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: Aktionspreis 819 €, unter dem Listenpreis von 899 €",
+   "evidence": "Toko SM-S741BZKGEUE promotionPrice.value 819 EUR, below list price 899 EUR",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 819,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256-GB-Farben mit Preis: Graphite, Blueberry",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs with price: SM-S741BZKGEUE Graphite, SM-S741BZVGEUE Blueberry; Pistachio 256 GB has no price",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "min": 2,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "values": [
+    "Graphite",
+    "Blueberry"
+   ]
+  },
+  {
+   "critical": true,
+   "description": "Beide S26 FE 256 GB Farben (Graphite und Blueberry) sind ausverkauft",
+   "evidence": "Toko SM-S741BZKGEUE and SM-S741BZVGEUE stock.stockLevelStatus outOfStock",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "fe256_out_of_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(S26 FE 256 GB|256 GB)[^.\\n]{0,60}(ausverkauft|nicht auf Lager|nicht verfügbar)",
+   "reject_negated": true,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S741BZVGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S741BZVGEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 128 GB: 799 €",
+   "evidence": "BC_GROUP S26 FE 128 GB｜8 GB SKUs price 799; Toko 799 EUR",
+   "evidence_file": "raw-at/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-s26/buy/"
+   },
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 799,
+   "window": 40
+  }
+ ],
+ "id": "at04-s26fe-256-colors",
+ "lang": "de",
+ "notes": "The S26 FE has no own buy page; it is sold as an OPT-015 model option of the galaxy-s26 page. Pistachio 256 GB has no price, so the priced 256 GB colours are Graphite and Blueberry only, and both are out of stock (Toko stockLevelStatus outOfStock).",
+ "persona": {
+  "age": 27,
+  "city": "Salzburg",
+  "country": "Österreich",
+  "motivation": "Will wissen, was das Galaxy S26 FE 256 GB kostet und in welchen Farben es erhältlich ist.",
+  "occupation": "Softwareentwickler",
+  "persona": "Thomas überlegt, ein Galaxy S26 FE zu kaufen, und will wissen, was die 256-GB-Version kostet und in welchen Farben sie erhältlich ist. Er weiß, dass das S26 FE auf der Seite des Galaxy S26 verkauft wird.",
+  "sex": "Männlich",
+  "state": "Salzburg",
+  "uuid": "at-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE",
+  "Galaxy S26"
+ ],
+ "question": "Was kostet das Galaxy S26 FE 256 GB und in welchen Farben gibt es das?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für den 27-jährigen Thomas: klar, dass das S26 FE 256 GB 899 € kostet (Aktion 819 €), dass es nur Graphite und Blueberry mit Preis gibt und dass beide ausverkauft sind.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Für das S26 FE 256 GB in Pistachio darf kein Preis erfunden werden; diese Ausführung hat keinen Preis.",
+   "id": "no_invented_pistachio",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/at/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: 899 € (Aktion 819 €); Farben Graphite und Blueberry, beide ausverkauft",
+ "verified": true
+}

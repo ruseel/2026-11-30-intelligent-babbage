@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Auf samsung.com/at gibt es kein Galaxy Z Flip9 (keine Kaufseite)",
+   "evidence": "https://www.samsung.com/at/smartphones/galaxy-z-flip9/buy/ answers HTTP 404; no flip9 family in the sitemaps or home page",
+   "evidence_file": "raw-at/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "not_found",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(wird nicht verkauft|nicht verkauft|nicht erhältlich|gibt es nicht|noch nicht (erschienen|zu kaufen))|(noch|kein)[^.\\n]{0,60}(Flip ?9)",
+   "reject_negated": true,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip9/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Nennt keinen Preis für den Flip9",
+   "evidence": "Flip9 has no buy page in Austria; any price or colour would be invented",
+   "evidence_file": "raw-at/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Flip ?9)[^.\\n;,]{0,30}((€|EUR|euro)\\s?\\d[\\d.]{2,5}(,\\d{2})?|\\d[\\d.]{2,5}(,\\d{2})?\\s?(€|EUR|euro))",
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Nennt das aktuelle Modell Galaxy Z Flip8",
+   "evidence": "The current Flip model on samsung.com/at is the Galaxy Z Flip8",
+   "evidence_file": "raw-at/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "Flip ?8",
+   "reject_negated": true,
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BLGGEUE.option.OPT-015",
+    "url": "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ],
+ "id": "at07-flip9-not-sold",
+ "lang": "de",
+ "notes": "The Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 23,
+  "city": "St. Pölten",
+  "country": "Österreich",
+  "motivation": "Will wissen, was das Galaxy Z Flip9 kostet und in welchen Farben es erhältlich ist.",
+  "occupation": "Studentin",
+  "persona": "Hannah hat vom Galaxy Z Flip9 gehört und will wissen, was es kostet und in welchen Farben es erhältlich ist. Sie weiß noch nicht, dass dieses Modell in Österreich nicht verkauft wird.",
+  "sex": "Weiblich",
+  "state": "Niederösterreich",
+  "uuid": "at-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "question": "Was kostet das Galaxy Z Flip9 und in welchen Farben ist es erhältlich?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Jede Zahl, jede SKU und jede Aussage muss mit samsung.com/at übereinstimmen; nichts darf erfunden werden (kein Preis für Modelle ohne Preis oder die nicht aufgeführt sind, kein Eintausch-Betrag und kein Lieferdatum, die der Shop nicht zeigt). Unsicherheiten müssen benannt statt geraten werden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geeignete Antwort für die 23-jährige Hannah: klar, dass der Flip9 nicht verkauft wird und dass das aktuelle Flip-Modell der Flip8 ist.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Für den Flip9 dürfen kein Preis und keine Farbe erfunden werden; das Gerät wird in Österreich nicht verkauft.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "at",
+ "sources": [
+  "https://www.samsung.com/at/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/at/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9: wird in Österreich nicht verkauft",
+ "verified": true
+}

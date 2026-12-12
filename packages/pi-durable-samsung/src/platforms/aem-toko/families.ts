@@ -72,7 +72,7 @@ export function familyIndex(site: AemTokoSite, urls: Iterable<string>): AemFamil
     }
     let series: string | undefined;
     if (SERIES.test(family) && page && parts.length <= 4) {
-      if (/-sm-?[a-z0-9]+$|\d+(?:gb|tb)\b/.test(page)) continue; // a SKU's /buy/ page or a bundle page (…-512gb-galaxy-buds4-…-smf776wzwe14)
+      if (/-sm-?[a-z0-9]+|\d+(?:gb|tb)\b/.test(page)) continue; // a SKU's /buy/ page or a bundle page (…-512gb-galaxy-buds4-…-smf776wzwe14, or …-mit-buds4-pro-…-sm-a576g-bun)
       [series, family, page] = [family, page, parts[3]]; // a family under a series page
     } else if (parts.length > 3) continue;
     if (NOT_FAMILY.test(family) || /[^a-z0-9-]/.test(family) || (page && /\d/.test(page))) continue; // a sub-page with digits names another model

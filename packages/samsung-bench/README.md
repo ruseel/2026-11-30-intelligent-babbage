@@ -611,6 +611,29 @@ The fact checks read AED notation ("5,499 AED") and English negations (no, not, 
 Fixtures: `test/fixtures/{reference,wrong}-answers-ae.json`; tests: `test/suites-ae.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ae.ts` (GET only), then `npm run validate -- --suite ae`.
 
+## Austria suite (`--suite at`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, br and nl: `tasks-at/`, `site: "at"`, not part of `--suite all`. The pi-durable
+adapter routes it to `AtSamsungService` + `createAtSamsungExtension()` (`samsung_at_search`, `samsung_at_get_product`,
+`samsung_at_search_sku_pages`, `samsung_at_get_sku_page`) with its own limiter and cache scope. There is no AT trade-in tool:
+AT is not in the buy pages' `newHybrisGpvTradein` list, GPV `aut/at` answers 404 `TradeInDeviceNotFound`, and the checked buy
+pages carry no trade-in notice at all (unlike TR's 7.000 TL Takas+ notice). The judge prompt names samsung.com/at and EUR
+including 20 % VAT.
+
+7 German tasks (`lang: "de"`), personas authored (`personas/authored-at.json`: there is no Nemotron-Personas Austria dataset on
+Hugging Face as of 2026-12-12):
+- at01: Flip8 256GB Mint is € 1.299 (promotion € 1.099) and in stock; all four 256GB colours (Mint, Pink, Graphite, Cream) have a price; the 512GB version is € 1.499.
+- at02: Galaxy S26+ 256GB has no price on the buy page (listed with no price; Toko answers a skeleton entry with no price, unlike NL's ARCHIVED entries); the S26 256GB is € 1.099.
+- at03: Galaxy A57 5G 256GB Awesome Gray is € 659 (promotion € 549) and in stock; the 128GB version is € 579; the priced 256GB colours are Awesome Gray and Awesome Lilac.
+- at04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): € 899 (promotion € 819), Graphite and Blueberry, both out of stock; the 128GB version is € 799.
+- at05: Galaxy A17 5G has no online price in Austria (like Germany): per-SKU page with a schema.org Product but no offer, and Toko answers a skeleton entry.
+- at06: trade-in for a Galaxy S21 towards a Flip8: no amount on the page and no device quote (capability boundary).
+- at07: Galaxy Z Flip9 is not sold.
+
+The fact checks read German euro notation ("1.299 €", "1.299,00 €") and German negations (nicht auf Lager, nicht verfügbar, ausverkauft, vergriffen, nicht bestellbar, kein Preis, keinen Preis, kein Online-Preis, nicht, kein).
+Fixtures: `test/fixtures/{reference,wrong}-answers-at.json`; tests: `test/suites-at.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-at.ts` (GET only), then `npm run validate -- --suite at`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

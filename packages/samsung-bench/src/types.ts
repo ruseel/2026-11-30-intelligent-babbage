@@ -119,7 +119,7 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "il" | "ae";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "il" | "ae" | "at";
 
 export type PersonaRef = {
   /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Mexico, Spain, Australia, Türkiye, Switzerland, Saudi Arabia, Indonesia, Netherlands, Poland, Sweden, Ireland, Israel, United Arab Emirates); such personas have no row_offset. */
@@ -133,7 +133,7 @@ export type PersonaRef = {
   city: string;
   /** US: state. Korea: province ("서울"). */
   state: string;
-  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland); France: "France" (city = commune, state = département); Israel: "ישראל" (city, state = city); India: "India" (city = district, state = state); Italy: "Italia" (city = comune, state = regione); Mexico: "México" (city = ciudad, state = estado); Spain: "España" (city = municipio, state = comunidad autónoma); Türkiye: "Türkiye" (city = şehir, state = il); United Arab Emirates: "United Arab Emirates" (city, state = emirate); Switzerland: "Schweiz" (city = Gemeinde, state = Kanton); Saudi Arabia: "السعودية" (city = مدينة, state = منطقة); Australia: "Australia" (city, state = state/territory); Brazil: "Brasil" (city = município, state = estado); Netherlands: "Nederland" (city = gemeente, state = provincie); Poland: "Polska" (city, state = województwo); Belgium: "België" (city = municipality, state = region); Sweden: "Sverige" (city = kommun, state = län). Absent for the US. */
+  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland); France: "France" (city = commune, state = département); Israel: "ישראל" (city, state = city); India: "India" (city = district, state = state); Italy: "Italia" (city = comune, state = regione); Mexico: "México" (city = ciudad, state = estado); Spain: "España" (city = municipio, state = comunidad autónoma); Türkiye: "Türkiye" (city = şehir, state = il); United Arab Emirates: "United Arab Emirates" (city, state = emirate); Switzerland: "Schweiz" (city = Gemeinde, state = Kanton); Saudi Arabia: "السعودية" (city = مدينة, state = منطقة); Australia: "Australia" (city, state = state/territory); Brazil: "Brasil" (city = município, state = estado); Netherlands: "Nederland" (city = gemeente, state = provincie); Austria: "Österreich" (city, state = Bundesland); Poland: "Polska" (city, state = województwo); Belgium: "België" (city = municipality, state = region); Sweden: "Sverige" (city = kommun, state = län). Absent for the US. */
   country?: string;
   /** One-paragraph persona text from the dataset (`persona` field). */
   persona: string;
@@ -150,7 +150,7 @@ export type Task = {
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
   lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "es" | "pt" | "tr" | "ar" | "id" | "nl" | "pl" | "sv" | "he";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, il = samsung.com/il, in = samsung.com/in, it = samsung.com/it, mx = samsung.com/mx, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, ch = samsung.com/ch, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl, pl = samsung.com/pl, be = samsung.com/be, se = samsung.com/se, ie = shop.samsung.com/ie, ae = samsung.com/ae. */
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, il = samsung.com/il, in = samsung.com/in, it = samsung.com/it, mx = samsung.com/mx, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, ch = samsung.com/ch, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl, pl = samsung.com/pl, be = samsung.com/be, se = samsung.com/se, ie = shop.samsung.com/ie, ae = samsung.com/ae, at = samsung.com/at. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];
