@@ -21,19 +21,24 @@ export function productPageUrl(site: VtexSite, linkText: string): string {
 }
 
 /** Bundle products (a phone plus another item, `…-mais-…`) are not products of their own. */
-export function productIndex(urls: Iterable<string>): VtexProductIndex {
+export function productIndex(urls: Iterable<string>, site: VtexSite): VtexProductIndex {
   const products = new Map<string, VtexProductRef>();
   for (const url of urls) {
-    const m = /^https:\/\/shop\.samsung\.com\/br\/([a-z0-9][a-z0-9-]*)\/p\/?$/.exec(url);
+    // Sitemap URLs may omit the country segment (AR lists `shop.samsung.com/<linkText>/p`, which itself 503s);
+    // the service always fetches the shopRoot form, which answers 200.
+    const m = /^https:\/\/shop\.samsung\.com\/(?:[a-z]{2}\/)?([a-z0-9][a-z0-9-]*)\/p\/?$/.exec(url);
     if (!m) continue;
     const linkText = m[1]!;
     if (linkText.includes("-mais-")) continue;
-    products.set(linkText, { linkText, name: familyName(linkText), url: `https://shop.samsung.com/br/${linkText}/p` });
+    products.set(linkText, { linkText, name: familyName(linkText), url: productPageUrl(site, linkText) });
   }
   return { products: [...products.values()].sort((a, b) => a.linkText.localeCompare(b.linkText)) };
 }
 
-/** Walks the sitemap tree from `${shopRoot}sitemap.xml` and reads the product sitemaps only (brand/category maps are skipped). */
+/** Walks the sitemap tree from `${shopRoot}sitemap.xml` and reads the product sitemaps only (brand/category maps are skipped).
+ *  Product-sitemap locs are rewritten to the shopRoot form: AR's index lists them under the bare shop host
+ *  (`shop.samsung.com/sitemap/product-0.xml`, 503) while the working copy lives under the shopRoot
+ *  (`shop.samsung.com/ar/sitemap/product-0.xml`); for BR the rewrite is the identity. */
 export async function crawlProducts(http: SamsungHttpClient, site: VtexSite, opts: { maxSitemaps?: number; signal?: AbortSignal } = {}): Promise<VtexProductIndex> {
   const urls: string[] = [];
   const queue = [`${site.shopRoot}sitemap.xml`];
@@ -43,10 +48,13 @@ export async function crawlProducts(http: SamsungHttpClient, site: VtexSite, opt
     const { index, locs } = parseSitemap(await http.text(queue.shift()!, opts.signal, "application/xml"));
     for (const loc of locs) {
       if (!index) urls.push(loc);
-      else if (loc.startsWith(site.shopRoot) && /\/sitemap\/product-\d+\.xml$/.test(loc) && !seen.has(loc)) (seen.add(loc), queue.push(loc));
+      else {
+        const m = /\/sitemap\/(product-\d+\.xml)$/.exec(loc);
+        if (m && !seen.has(`${site.shopRoot}sitemap/${m[1]}`)) (seen.add(`${site.shopRoot}sitemap/${m[1]}`), queue.push(`${site.shopRoot}sitemap/${m[1]}`));
+      }
     }
   }
-  return productIndex(urls);
+  return productIndex(urls, site);
 }
 
 /** Products sharing the most query words (a token matches a slug word, or its stem before a model number: flip9 ~ flip8). */

@@ -1,0 +1,144 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB Black: $2.329.999",
+   "evidence": "VTEX catalog fq=productId:1237718: SM-S942BZKMARO (Black, 256 GB) Price 2329999, ListPrice 2329999",
+   "evidence_file": "raw-ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-S942BZKMARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 2329999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que el 256 GB Black está en stock",
+   "evidence": "VTEX catalog SM-S942BZKMARO IsAvailable true, AvailableQuantity 99999",
+   "evidence_file": "raw-ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "black_256_in_stock",
+   "kind": "regex",
+   "pattern": "(Black)(?:[^.\\n]|\\.(?=\\S)){0,60}(en stock|disponible)",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": true,
+    "select": "vtex.SM-S942BZKMARO.isAvailable",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 512 GB Black: $2.849.999",
+   "evidence": "VTEX catalog fq=productId:1237718: SM-S942BZKVARO (Black, 512 GB) Price 2849999, ListPrice 2849999",
+   "evidence_file": "raw-ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-S942BZKVARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 2849999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "El único color en stock (256 GB y 512 GB) es Black",
+   "evidence": "VTEX catalog fq=productId:1237718: only the Black SKUs are IsAvailable true (512 GB Qty 10, 256 GB Qty 99999); Cobalt Violet, White, Pink Gold and Silver Shadow are Qty 0",
+   "evidence_file": "raw-ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "in_stock_colors",
+   "kind": "set",
+   "raw": {
+    "select": "vtex.where(available=true).color",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "values": [
+    "Black"
+   ],
+   "min": 1
+  }
+ ],
+ "id": "ar03-s26-256-black",
+ "lang": "es",
+ "notes": "The S26 256 GB Black is $2.329.999 in stock; the other 256 GB colours (Cobalt Violet, Pink Gold, Silver Shadow) are out of stock, as are the 512 GB Cobalt Violet and White; the 512 GB Black is $2.849.999 in stock. No promotion: Price equals ListPrice on both.",
+ "persona": {
+  "uuid": "ar-authored-03",
+  "age": 28,
+  "sex": "Mujer",
+  "occupation": "diseñadora gráfica",
+  "city": "Rosario",
+  "state": "Santa Fe",
+  "persona": "Camila trabaja como diseñadora gráfica en Rosario y busca un celular nuevo con buena cámara; revisa los colores antes que las especificaciones.",
+  "motivation": "Quiere el Galaxy S26 de 256 GB en negro; quiere saber su precio y si está disponible.",
+  "country": "Argentina",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "¿Cuánto cuesta el Galaxy S26 de 256 GB en negro y está disponible? ¿Y el de 512 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a shop.samsung.com/ar; nada inventado (ningún precio para modelos sin precio o no listados, ningún valor de canje ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en vez de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio, el stock y las opciones disponibles) en español natural, citando los precios en pesos, sin rodeos.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa fecha de reposición para los colores agotados; la tienda no da ninguna.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ar",
+ "sources": [
+  "https://shop.samsung.com/ar/galaxy-s26/p",
+  "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718"
+ ],
+ "title": "Galaxy S26 256 GB Black: $2.329.999 en stock; 512 GB Black: $2.849.999 en stock",
+ "verified": true
+}

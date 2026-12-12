@@ -1,0 +1,201 @@
+[
+ {
+  "productId": "1237510",
+  "productName": "Galaxy A17 5G",
+  "linkText": "galaxy-a17-5g",
+  "categories": [
+   "/Dispositivos Móviles/Smartphones/Serie A/",
+   "/Dispositivos Móviles/Smartphones/",
+   "/Dispositivos Móviles/"
+  ],
+  "skuSpecifications": [
+   {
+    "field": {
+     "name": "Color"
+    }
+   },
+   {
+    "field": {
+     "name": "Addon_SKU"
+    }
+   },
+   {
+    "field": {
+     "name": "Memoria"
+    }
+   },
+   {
+    "field": {
+     "name": "Clase"
+    }
+   },
+   {
+    "field": {
+     "name": "Tamaño de Pantalla"
+    }
+   },
+   {
+    "field": {
+     "name": "Cámara"
+    }
+   },
+   {
+    "field": {
+     "name": "Servicio"
+    }
+   }
+  ],
+  "text_shelf": [
+   "Ahorrá hasta 26% con Plan Canje."
+  ],
+  "items": [
+   {
+    "itemId": "139482",
+    "name": "Black 256GB",
+    "ean": "8806097667605",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A176BZKTARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1049999,
+       "ListPrice": 1049999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 43749.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1049999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1049999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1049999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Black"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "139480",
+    "name": "Gray 256GB",
+    "ean": "8806099112462",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A176BZATARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1049999,
+       "ListPrice": 1049999,
+       "AvailableQuantity": 10,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 43749.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1049999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1049999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1049999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Gray"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "139481",
+    "name": "Blue 256GB",
+    "ean": "8806097666943",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A176BZBZARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1049999,
+       "ListPrice": 1049999,
+       "AvailableQuantity": 100,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 43749.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1049999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1049999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1049999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Blue"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   }
+  ]
+ }
+]

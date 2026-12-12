@@ -1,0 +1,198 @@
+[
+ {
+  "productId": "1237681",
+  "productName": "Galaxy A17",
+  "linkText": "galaxy-a17",
+  "categories": [
+   "/Dispositivos Móviles/Smartphones/Serie A/",
+   "/Dispositivos Móviles/Smartphones/",
+   "/Dispositivos Móviles/"
+  ],
+  "skuSpecifications": [
+   {
+    "field": {
+     "name": "Color"
+    }
+   },
+   {
+    "field": {
+     "name": "Addon_SKU"
+    }
+   },
+   {
+    "field": {
+     "name": "Memoria"
+    }
+   },
+   {
+    "field": {
+     "name": "Clase"
+    }
+   },
+   {
+    "field": {
+     "name": "Tamaño de Pantalla"
+    }
+   },
+   {
+    "field": {
+     "name": "Cámara"
+    }
+   },
+   {
+    "field": {
+     "name": "Servicio"
+    }
+   }
+  ],
+  "items": [
+   {
+    "itemId": "139789",
+    "name": "Light Blue",
+    "ean": "8806097666516",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A175FLBRARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 499999,
+       "ListPrice": 579999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 20833.29,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 499999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 499999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 499999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Light Blue"
+    ],
+    "Memoria": [
+     "128 GB"
+    ]
+   },
+   {
+    "itemId": "139790",
+    "name": "Gray",
+    "ean": "8806097668282",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A175FZARARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 499999,
+       "ListPrice": 579999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 20833.29,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 499999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 499999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 499999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Gray"
+    ],
+    "Memoria": [
+     "128 GB"
+    ]
+   },
+   {
+    "itemId": "139791",
+    "name": "Black",
+    "ean": "8806097667025",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A175FZKRARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 499999,
+       "ListPrice": 579999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 20833.29,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 499999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 499999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 499999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Black"
+    ],
+    "Memoria": [
+     "128 GB"
+    ]
+   }
+  ]
+ }
+]

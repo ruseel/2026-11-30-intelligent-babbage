@@ -205,6 +205,33 @@ Note on br06 `no_device_quote`: its raw binding only confirms the general "Troca
 of a per-device quote rests on the lack of any public per-device endpoint, recorded in that fact's evidence, not on the binding.
 The BR personas are sampled from `nvidia/Nemotron-Personas-Brazil` (`personas/sampled-br.json`, seed 20261212, 7 personas,
 0 skipped; sampled 2026-12-12T01:57Z).
+## Argentina suite (tasks-ar/) — raw-ar/
+
+Fetched 2026-12-12 09:33 UTC (2026-12-12 18:33 KST) with GET requests only, through `ArSamsungService`
+(`scripts/snapshot-ar.ts`): `lib_<family>_product.json` for galaxy-z-flip8 (404 `unknown_family`), galaxy-z-flip7,
+galaxy-s26, galaxy-s26- (the S26+, trailing-dash slug), galaxy-s26-ultra, galaxy-s26-fe, galaxy-a57-5g, galaxy-a17-5g,
+galaxy-a17 and galaxy-z-flip9 (404 `unknown_family`), plus `lib_search.json`. 26 facts, all verified.
+Samsung Argentina's online store is **VTEX IO** (account `samsungar`), not AEM+Toko: `shop.samsung.com/ar/<linkText>/p`
+product pages and the public catalog API `shop.samsung.com/ar/api/catalog_system/pub/products/search` (`fq=productId:` /
+`fq=alternateIds_RefId:`). `www.samsung.com/ar/smartphones/galaxy-z-flip8/` and `galaxy-z-flip9/` are 404s — Argentina has
+no AEM buy pages. Prices are ARS consumer prices with IVA 21 % embedded (the catalog's `Tax` is 0.0 — there is no
+VAT-style breakdown); listing pages show "Precio sin impuestos nacionales" ≈ price / 1.21, which is not in the catalog
+API and is not graded. Card installments go to 24x sin interés; a 15 % single-payment discount ("15% OFF en 1 pago")
+is advertised on listing pages but is not in the catalog API and is not graded as a catalog price.
+Storage variants are separate products (galaxy-s26 is 256 GB, galaxy-s26-ultra has 256/512 GB/1 TB under one linkText),
+each with one item per colour; Argentine model codes end in `ARO`. The S26+ lives at linkText `galaxy-s26-` (trailing
+dash) — a "galaxy s26 plus" name search returns only Care+ accessories, never the phone; only a model-code lookup
+(SM-S947…) resolves it. Trade-in is **Plan Canje**: the catalog product's `text_shelf` carries a general maximum
+("Ahorrá hasta 44% con Plan Canje." on the S26 Ultra); per-device values appear only in the interactive Plan Canje flow
+(`/plan-canje`), so there is no trade-in tool. The Flip8 and Flip9 are not sold in Argentina (shop PDPs 404, no sitemap
+entry, no www.samsung.com/ar page, catalog RefId `SM-F776BZKMARO` returns `[]`); the current Flip is the Flip7 (512 GB
+only, $2.399.999, all four colours out of stock on 2026-12-12). The sitemap's product-sitemap locs point at the bare host
+(`https://shop.samsung.com/sitemap/product-0.xml`, 503 DNS failure) while `https://shop.samsung.com/ar/sitemap/product-0.xml`
+answers 200; product URLs in that sitemap omit the `/ar/` segment and 503 on the bare host, so the library rewrites both.
+Note on ar06 `no_device_quote`: its raw binding only confirms the general "Plan Canje" notice exists on the catalog
+product; the absence of a per-device quote rests on the lack of any public per-device endpoint, recorded in that fact's
+evidence, not on the binding. The AR personas are authored (`personas/authored-ar.json`, 7 personas): Hugging Face's
+`nvidia/Nemotron-Personas-Argentina` returns 401 (2026-12-12), so there is no sampled dataset.
 ## Australia suite (tasks-au/) — raw-au/
 
 Fetched 2026-12-12 04:45 UTC (2026-12-12 13:45 KST) with GET requests only, through `AuSamsungService`

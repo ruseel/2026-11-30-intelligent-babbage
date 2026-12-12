@@ -1,0 +1,231 @@
+[
+ {
+  "productId": "1237807",
+  "productName": "Galaxy A57 5G",
+  "linkText": "galaxy-a57-5g",
+  "categories": [
+   "/Dispositivos Móviles/Smartphones/Serie A/",
+   "/Dispositivos Móviles/Smartphones/",
+   "/Dispositivos Móviles/"
+  ],
+  "skuSpecifications": [
+   {
+    "field": {
+     "name": "Color"
+    }
+   },
+   {
+    "field": {
+     "name": "Addon_SKU"
+    }
+   },
+   {
+    "field": {
+     "name": "hasSuggestion"
+    }
+   },
+   {
+    "field": {
+     "name": "Memoria"
+    }
+   },
+   {
+    "field": {
+     "name": "Clase"
+    }
+   },
+   {
+    "field": {
+     "name": "Tamaño de Pantalla"
+    }
+   },
+   {
+    "field": {
+     "name": "Cámara"
+    }
+   }
+  ],
+  "text_shelf": [
+   "Ahorrá hasta 32% con Plan Canje."
+  ],
+  "items": [
+   {
+    "itemId": "140030",
+    "name": "Awesome Navy",
+    "ean": "8806099052737",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A576BDBNARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1499999,
+       "ListPrice": 1499999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 62499.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1499999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1499999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1499999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Awesome Navy"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "140029",
+    "name": "Awesome Gray",
+    "ean": "8806099052577",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A576BZANARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1499999,
+       "ListPrice": 1499999,
+       "AvailableQuantity": 10,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 62499.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1499999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1499999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1499999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Awesome Gray"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "140027",
+    "name": "Awesome Lilac",
+    "ean": "8806099052522",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A576BZVNARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1499999,
+       "ListPrice": 1499999,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "Tax": 0,
+       "Installments": []
+      }
+     }
+    ],
+    "Color": [
+     "Awesome Lilac"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "140028",
+    "name": "Awesome Icyblue",
+    "ean": "8806099052669",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A576BLBNARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1499999,
+       "ListPrice": 1499999,
+       "AvailableQuantity": 100,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 62499.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1499999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1499999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1499999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Awesome Icyblue"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   }
+  ]
+ }
+]

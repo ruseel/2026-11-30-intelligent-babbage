@@ -174,10 +174,19 @@ export function extractNumbers(text: string): NumberHit[] {
     const value = Number(m[1]!.replace(/[, ]/g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
+  // Argentine peso notation: the currency comes first ("$ 2.899.999", "ARS 1.499.999"); thousands group with a dot,
+  // decimals (rare) with a comma. A bare "$1.299" (one dot group of three digits) is also a peso amount here; the
+  // general pattern would read it as 1.299, so peso amounts are grouped first like the real.
+  const peso: [number, number][] = [];
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(?:ARS|\$)\s?(\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?/g)) {
+    const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), peso.push([m.index!, m.index! + m[0].length]));
+  }
   const re = /(?<![A-Za-z0-9.,])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
   for (const m of text.matchAll(re)) {
     if (grouped.some(([lo, hi]) => m.index! >= lo && m.index! < hi)) continue; // inside a grouped euro/rupee price ("1 299 €": skip the "299"; "₹1,17,999": skip the "1")
     if (real.some(([lo, hi]) => m.index! >= lo && m.index! < hi)) continue; // inside a grouped real price ("R$ 10.799,00": skip the "799")
+    if (peso.some(([lo, hi]) => m.index! >= lo && m.index! < hi)) continue; // inside a grouped peso price ("$ 2.899.999": skip the "899")
     // model numbers written with a space or in Hangul: "Fold 8", "Z 폴드8", "플립 8"
     if (/(?:폴드|플립|Fold|Flip|フォールド|フリップ|折叠)\s?$/i.test(text.slice(Math.max(0, m.index! - 6), m.index!))) continue;
     const value = Number(m[1]!.replace(/,/g, "") + (m[2] ?? ""));

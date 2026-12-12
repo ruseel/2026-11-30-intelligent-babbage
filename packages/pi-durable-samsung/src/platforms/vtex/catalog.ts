@@ -41,12 +41,14 @@ export type VtexCatalogProduct = {
   linkText: string;
   categories: string[];
   items: VtexItem[];
+  /** The catalog's general trade-in shelf line, e.g. "Ahorrá hasta 44% con Plan Canje." (AR only; BR has none). */
+  textShelf?: string;
 };
 
 type RawInstallment = { Value?: number; NumberOfInstallments?: number; PaymentSystemName?: string; PaymentSystemGroupName?: string };
 type RawOffer = { Price?: number; ListPrice?: number; AvailableQuantity?: number; IsAvailable?: boolean; Installments?: RawInstallment[] };
 type RawItem = { itemId?: string; name?: string; ean?: string; referenceId?: { Key?: string; Value?: string }[]; sellers?: { commertialOffer?: RawOffer }[]; [k: string]: unknown };
-type RawProduct = { productId?: string; productName?: string; linkText?: string; categories?: string[]; items?: RawItem[]; skuSpecifications?: { field?: { name?: string } }[] };
+type RawProduct = { productId?: string; productName?: string; linkText?: string; categories?: string[]; items?: RawItem[]; skuSpecifications?: { field?: { name?: string } }[]; text_shelf?: string[] };
 
 export function catalogSearchUrl(site: VtexSite, query: string): string {
   return `${site.shopRoot}api/catalog_system/pub/products/search?${query}`;
@@ -97,6 +99,7 @@ export function parseCatalogProducts(body: string): VtexCatalogProduct[] {
       linkText: p.linkText ?? "",
       categories: p.categories ?? [],
       items: (p.items ?? []).map((it) => parseItem(it, variationNames)),
+      ...(p.text_shelf?.[0] ? { textShelf: p.text_shelf[0] } : {}),
     };
   });
 }

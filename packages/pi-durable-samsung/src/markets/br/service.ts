@@ -24,7 +24,7 @@ export const BR_ALIASES: Readonly<Record<string, string>> = {
   fone: "buds",
 };
 
-export const BR_MARKET: VtexMarket = { site: VTEX_SITES.br, priceTaxIncluded: true, acceptLanguage: "pt-BR,pt;q=0.9,en;q=0.8", aliases: BR_ALIASES, timeoutMs: 60_000 };
+export const BR_MARKET: VtexMarket = { site: VTEX_SITES.br, currency: "BRL", priceTaxIncluded: true, tradeInProgram: "Troca Smart", acceptLanguage: "pt-BR,pt;q=0.9,en;q=0.8", aliases: BR_ALIASES, timeoutMs: 60_000 };
 
 export type BrSamsungServiceOptions = VtexServiceOptions;
 

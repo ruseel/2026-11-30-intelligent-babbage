@@ -1,0 +1,206 @@
+[
+ {
+  "productId": "1237960",
+  "productName": "Galaxy S26 FE",
+  "linkText": "galaxy-s26-fe",
+  "categories": [
+   "/Dispositivos Móviles/Smartphones/Serie S/",
+   "/Dispositivos Móviles/Smartphones/",
+   "/Dispositivos Móviles/"
+  ],
+  "skuSpecifications": [
+   {
+    "field": {
+     "name": "Color"
+    }
+   },
+   {
+    "field": {
+     "name": "Addon_SKU"
+    }
+   },
+   {
+    "field": {
+     "name": "Galaxy AI"
+    }
+   },
+   {
+    "field": {
+     "name": "hasSuggestion"
+    }
+   },
+   {
+    "field": {
+     "name": "Memoria"
+    }
+   },
+   {
+    "field": {
+     "name": "Clase"
+    }
+   },
+   {
+    "field": {
+     "name": "Tamaño de Pantalla"
+    }
+   },
+   {
+    "field": {
+     "name": "Cámara"
+    }
+   }
+  ],
+  "text_shelf": [
+   "Ahorrá hasta 40% con Plan Canje."
+  ],
+  "items": [
+   {
+    "itemId": "140262",
+    "name": "Graphite 256GB",
+    "ean": "8806099425609",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-S741BZKMARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1999999,
+       "ListPrice": 1999999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 83333.29,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1999999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1999999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1999999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Graphite"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "140263",
+    "name": "Blueberry 256GB",
+    "ean": "8806099425432",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-S741BZVMARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1999999,
+       "ListPrice": 1999999,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 83333.29,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1999999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1999999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1999999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Blueberry"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   },
+   {
+    "itemId": "140261",
+    "name": "Pistachio 256GB",
+    "ean": "8806099425036",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-S741BLGMARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 1999999,
+       "ListPrice": 1999999,
+       "AvailableQuantity": 1,
+       "IsAvailable": true,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 83333.29,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1999999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 1999999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 1999999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Pistachio"
+    ],
+    "Memoria": [
+     "256 GB"
+    ]
+   }
+  ]
+ }
+]

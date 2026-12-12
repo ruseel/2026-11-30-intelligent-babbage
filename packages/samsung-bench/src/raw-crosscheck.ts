@@ -18,6 +18,7 @@
  *   gpv.<device name>.<path>                 a GPV sku-devices entry by exact name (discount_range.good.amount)
  *   ld.<path>                                the page's schema.org Product JSON-LD (offers.price, offers.availability)
  *   vtex.<modelCode>.<field>                 a VTEX catalog item field (price, listPrice, availableQuantity, isAvailable, pixPrice, installmentsMax);
+ *   vtex.tradeInPercent                    the catalog product's "Ahorrá hasta N% con Plan Canje" maximum saving percentage (AR); null when absent
  *                                              pixPrice is the one-installment Pix entry of the seller's commertialOffer, installmentsMax the
  *                                              longest interest-free card plan; null when absent
  *   vtex.where(<cond>,…).<what>              VTEX catalog items matching every cond, then <what> as a sorted unique list:
@@ -126,7 +127,7 @@ function shopSelectorBlock(html: string, marker: string): string {
 }
 
 /** VTEX catalog search JSON: a list of products, each with one item per colour. */
-type VtexItem = { itemId: string; name: string; referenceId?: { Value: string }[]; Cor?: string[]; Memória?: string[]; sellers: { commertialOffer: { Price: number; ListPrice: number; AvailableQuantity: number; IsAvailable: boolean; Installments?: { PaymentSystemName: string; NumberOfInstallments: number; Value: number; InterestRate: number }[] } }[] };
+type VtexItem = { itemId: string; name: string; referenceId?: { Value: string }[]; Cor?: string[]; Color?: string[]; Memória?: string[]; Memoria?: string[]; sellers: { commertialOffer: { Price: number; ListPrice: number; AvailableQuantity: number; IsAvailable: boolean; Installments?: { PaymentSystemName: string; NumberOfInstallments: number; Value: number; InterestRate: number }[] } }[] };
 type VtexCatalog = { items: VtexItem[] }[];
 
 function vtexItems(body: string): VtexItem[] {
@@ -162,7 +163,7 @@ function vtexField(item: VtexItem, field: string): RawValue {
       return max ? max.Value : null;
     }
     case "color":
-      return item.Cor?.[0] ?? item.name;
+      return item.Cor?.[0] ?? item.Color?.[0] ?? item.name;
     case "modelCode":
       return item.referenceId?.[0]?.Value ?? null;
   }
@@ -170,6 +171,11 @@ function vtexField(item: VtexItem, field: string): RawValue {
 }
 
 function selectVtex(body: string, path: string): RawValue {
+  if (path === "tradeInPercent") {
+    const list = JSON.parse(body) as { text_shelf?: string[] }[];
+    const m = /hasta\s+(\d+)\s*%\s*con Plan Canje/i.exec(list[0]?.text_shelf?.[0] ?? "");
+    return m ? Number(m[1]) : null;
+  }
   const items = vtexItems(body);
   const where = /^where\(([^)]*)\)\.(.+)$/.exec(path);
   if (where) {
