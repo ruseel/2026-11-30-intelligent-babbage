@@ -1,0 +1,137 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Xanh Mint SM-F776BLGAXXV): 31.990.000 ₫, đã bao gồm VAT",
+   "evidence": "BC_GROUP SM-F776BLGAXXV (Galaxy Z Flip8 / 256 GB｜12 GB / Xanh Mint) price 31990000; Toko price.value 31990000 VND, taxInfos vn-vat-tax-new-8% 8.0",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "₫",
+    "VND",
+    "đồng"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGAXXV.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-F776BLGAXXV&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 31990000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Xanh Mint 256 GB còn hàng",
+   "evidence": "Toko SM-F776BLGAXXV stock.stockLevelStatus inStock (stock 2), salesStatus PURCHASABLE",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "flags": "i",
+   "id": "mint_in_stock",
+   "kind": "regex",
+   "pattern": "(Xanh Mint)(?:[^\\n.]|\\.\\d){0,80}(còn hàng)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLGAXXV.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-F776BLGAXXV&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "aliases": {
+    "Hồng Rosé": [
+     "Pink",
+     "Rosé"
+    ],
+    "Trắng Cream": [
+     "Cream"
+    ],
+    "Xanh Mint": [
+     "Mint"
+    ],
+    "Đen Graphite": [
+     "Graphite"
+    ]
+   },
+   "critical": true,
+   "description": "256 GB có giá cả 4 màu: Xanh Mint, Hồng Rosé, Đen Graphite, Trắng Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLGAXXV Xanh Mint, SM-F776BLIAXXV Hồng Rosé, SM-F776BZKAXXV Đen Graphite, SM-F776BZWAXXV Trắng Cream; Toko inStock for all four",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Xanh Mint",
+    "Hồng Rosé",
+    "Đen Graphite",
+    "Trắng Cream"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "vn01-flip8-256-mint-stock",
+ "lang": "vi",
+ "notes": "Unlike TR, all four 256 GB colours have a price in Vietnam. There is no running promotion: Toko returns no promotionPrice for any checked VN Flip8 SKU. The 512 GB version is 37.990.000 ₫.",
+ "persona": {
+  "age": 68,
+  "city": "Bắc Trung Bộ và Duyên hải miền Trung",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Muốn mua Galaxy Z Flip8 256 GB màu Xanh Mint; muốn xác nhận giá 31.990.000 ₫ và tình trạng còn hàng trước khi đặt hàng.",
+  "occupation": "Nghỉ hưu",
+  "persona": "Ông Nguyễn Hữu Long hiện đã nghỉ hưu, dành phần lớn thời gian trong ngày để chăm sóc sức khỏe và gắn bó với những thú vui dân dã. Cuộc sống của ông diễn ra êm đềm trong ngôi nhà rộng rãi cùng bốn thành viên thân thuộc. Ông thích ngồi ngắm cảnh và lắng nghe không khí yên bình của vùng quê. Những khoảnh khắc tĩnh lặng này giúp ông cảm thấy thoải mái và an yên. Ông trân trọng từng ngày sống chậm rãi bên cạnh người thân.",
+  "row_offset": 125705,
+  "sex": "Nam",
+  "state": "Nông Thôn",
+  "uuid": "46c6a6f8-03ea-5122-b0ab-1f91e99b4f5e"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Tôi muốn đặt mua Galaxy Z Flip8 256 GB màu Xanh Mint trên trang Samsung Việt Nam. Giá bao nhiêu và hiện còn hàng không? 256 GB còn những màu nào có giá?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với người đã nghỉ hưu 68 tuổi: giá, tình trạng còn hàng và các màu 256 GB có giá phải rõ ràng và ngắn gọn.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Không được bịa giá cho màu nào; cả 4 màu 256 GB đều có giá.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-F776BLGAXXV&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Xanh Mint: 31.990.000 ₫, còn hàng; 256 GB có giá cả 4 màu",
+ "verified": true
+}

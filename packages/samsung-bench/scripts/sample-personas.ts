@@ -17,6 +17,7 @@
  * (There is no Nemotron-Personas Ireland dataset; the ie suite's personas are authored, see personas/authored-ie.json.)
  * `--dataset br` = nvidia/Nemotron-Personas-Brazil, default out personas/sampled-br.json.
  * (There is no Nemotron-Personas Israel dataset; the il suite's personas are authored, see personas/authored-il.json.)
+ * `--dataset vn` = nvidia/Nemotron-Personas-Vietnam, default out personas/sampled-vn.json.
  * (There is no Nemotron-Personas Australia dataset; the au suite's personas are authored, see personas/authored-au.json.)
  * (There is no Nemotron-Personas Turkey dataset; the tr suite's personas are authored, see personas/authored-tr.json.)
  * (There is no Nemotron-Personas Indonesia dataset; the id suite's personas are authored, see personas/authored-id.json.)
@@ -66,6 +67,8 @@ const BE_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "c
 // Singapore has planning_area / country instead of city / state, plus persona facets in English.
 const SG_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "planning_area", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const BR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "municipality", "state", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
+// Vietnam has zone / region instead of city / state, plus persona facets in Vietnamese.
+const VN_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "zone", "region", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const PROFILES: Record<string, DatasetProfile> = {
   usa: { id: "nvidia/Nemotron-Personas-USA", total: 1_000_000, keep: US_KEEP, out: "personas/sampled.json", line: (r) => `${r.city}, ${r.state}` },
   kr: { id: "nvidia/Nemotron-Personas-Korea", total: 1_000_000, keep: KR_KEEP, out: "personas/sampled-kr.json", line: (r) => `${r.district}` },
@@ -77,6 +80,7 @@ const PROFILES: Record<string, DatasetProfile> = {
   br: { id: "nvidia/Nemotron-Personas-Brazil", total: 1_000_000, keep: BR_KEEP, out: "personas/sampled-br.json", line: (r) => `${r.municipality} (${r.state})` },
   be: { id: "nvidia/Nemotron-Personas-Belgium", total: 300_000, keep: BE_KEEP, out: "personas/sampled-be.json", line: (r) => `${r.municipality} (${r.region})`, split: "nl_BE" },
   sg: { id: "nvidia/Nemotron-Personas-Singapore", total: 148_000, keep: SG_KEEP, out: "personas/sampled-sg.json", line: (r) => `${r.planning_area} (Singapore)` },
+  vn: { id: "nvidia/Nemotron-Personas-Vietnam", total: 1_000_000, keep: VN_KEEP, out: "personas/sampled-vn.json", line: (r) => `${r.region} (${r.zone})` },
 };
 const dsArg = opt("--dataset", "usa");
 const profile = PROFILES[dsArg] ?? Object.values(PROFILES).find((p) => p.id === dsArg);

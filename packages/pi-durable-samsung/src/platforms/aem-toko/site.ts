@@ -178,6 +178,15 @@ export type AemTokoSite = {
  * Many page SKUs have no price at all (Flip8 Mint 256 GB and Graphite/Cream 512 GB; every S26/S26+ SKU except Silver
  * Shadow 512 GB; A57 Navy/Icyblue/Gray 512 GB, Navy/Gray 128 GB and Icyblue 256 GB) and Toko returns skeletons for them, so the
  * unpriced SKUs are genuinely not sold online at a listed price, not a transient variant (a re-fetch agrees).
+ * VN, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/vn; the p1-smi CDN host answers 400
+ * InvalidResourceError for /v2/vn (like NL). vn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl);
+ * sku-devices vnm/vn is a 404 (Resource not found) and gbr/vn a 404 (StorePromoDetailsNotFound). VN trade-in values only
+ * come from servicesv2, so VN has no exchange entry. Toko taxInfos carry vn-vat-tax-new-8% 8 (8% VAT included). The A57
+ * family buy page (/smartphones/galaxy-a57/buy/) is listed in im-sitemap.xml; A17 5G has no family buy page (404,
+ * per-SKU pages only, schema.org offers: 128 GB 5.189.000 ₫ outOfStock, Blue 256 GB 7.490.000 ₫, Gray 256 GB
+ * 10.190.000 ₫ outOfStock) and Toko lists no A17 code. S26 256 GB Vàng Hồng / Bạc Shadow, S26+ 512 GB except Bạc
+ * Shadow, S26 FE 512 GB Graphite and every A57 256 GB 12 GB RAM SKU have no page price and no Toko entry (skeleton
+ * entries, not ARCHIVED with a price). Akamai intermittently 403s individual VN URLs; a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -203,6 +212,7 @@ export const AEM_TOKO_SITES = {
   ae: { siteCode: "ae", pageRoot: "https://www.samsung.com/ae/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   at: { siteCode: "at", pageRoot: "https://www.samsung.com/at/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   no: { siteCode: "no", pageRoot: "https://www.samsung.com/no/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  vn: { siteCode: "vn", pageRoot: "https://www.samsung.com/vn/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;

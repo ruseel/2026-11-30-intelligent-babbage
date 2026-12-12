@@ -7043,6 +7043,233 @@
       "status": 200,
       "sha256": "98f40619ec2930c3eb41d001c818315663c3ce2340f96468654d8f0db6df854b",
       "fetchedAt": "2026-12-12T06:15:43.518Z"
+    },
+    "vn01-flip8-256-mint-stock/colors_256": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+      "expected": [
+        "Hồng Rosé",
+        "Trắng Cream",
+        "Xanh Mint",
+        "Đen Graphite"
+      ],
+      "got": [
+        "Hồng Rosé",
+        "Trắng Cream",
+        "Xanh Mint",
+        "Đen Graphite"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "75aff99245478a303153f7ff903ecdd1cc4862680dba7e55dcdda8c7d0972da9",
+      "fetchedAt": "2026-12-12T06:07:41.625Z"
+    },
+    "vn01-flip8-256-mint-stock/mint_in_stock": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-F776BLGAXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-F776BLGAXXV.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "bbae25d354cec69790df4891ff1a02d79d78a6f6e74a6184aaf274635a5e29ca",
+      "fetchedAt": "2026-12-12T06:07:38.944Z"
+    },
+    "vn01-flip8-256-mint-stock/price_256": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-F776BLGAXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-F776BLGAXXV.price.value",
+      "expected": 31990000,
+      "got": 31990000,
+      "ok": true,
+      "status": 200,
+      "sha256": "bbae25d354cec69790df4891ff1a02d79d78a6f6e74a6184aaf274635a5e29ca",
+      "fetchedAt": "2026-12-12T06:07:38.944Z"
+    },
+    "vn02-s26plus-512-pink-gold-no-price/pink_gold_no_price": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZDQXXV.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "b86a926c87a0f9b78048e2c4025c7873aaafa4f9de58e75973b295235128a64c",
+      "fetchedAt": "2026-12-12T06:07:44.127Z"
+    },
+    "vn02-s26plus-512-pink-gold-no-price/silver_512_price": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S942BZSQXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZSQXXV.price.value",
+      "expected": 35990000,
+      "got": 35990000,
+      "ok": true,
+      "status": 200,
+      "sha256": "a84bc7f8284f01f9680e16063d657bd56c1fc610ddb80cdd3490eb7ed72ce6af",
+      "fetchedAt": "2026-12-12T06:07:47.014Z"
+    },
+    "vn02-s26plus-512-pink-gold-no-price/silver_in_stock": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S942BZSQXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZSQXXV.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "a84bc7f8284f01f9680e16063d657bd56c1fc610ddb80cdd3490eb7ed72ce6af",
+      "fetchedAt": "2026-12-12T06:07:47.014Z"
+    },
+    "vn03-a57-256-gray-price/gray_in_stock": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZASXXV.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "ba4312a30034b2f931d8e9d40800478f459ad5ebd10ec8cd5c8f4efa840a0d33",
+      "fetchedAt": "2026-12-12T06:07:48.834Z"
+    },
+    "vn03-a57-256-gray-price/list_price": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZASXXV.price.value",
+      "expected": 15490440,
+      "got": 15490440,
+      "ok": true,
+      "status": 200,
+      "sha256": "ba4312a30034b2f931d8e9d40800478f459ad5ebd10ec8cd5c8f4efa840a0d33",
+      "fetchedAt": "2026-12-12T06:07:48.834Z"
+    },
+    "vn03-a57-256-gray-price/promo_price": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZASXXV.promotionPrice.value",
+      "expected": 14990000,
+      "got": 14990000,
+      "ok": true,
+      "status": 200,
+      "sha256": "ba4312a30034b2f931d8e9d40800478f459ad5ebd10ec8cd5c8f4efa840a0d33",
+      "fetchedAt": "2026-12-12T06:07:48.834Z"
+    },
+    "vn04-s26fe-256-colors/colors_256_in_stock": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,stockLevelStatus=inStock).option.OPT-031",
+      "expected": [
+        "Xanh Blueberry",
+        "Xanh Pistachio",
+        "Xám Graphite"
+      ],
+      "got": [
+        "Xanh Blueberry",
+        "Xanh Pistachio",
+        "Xám Graphite"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "b86a926c87a0f9b78048e2c4025c7873aaafa4f9de58e75973b295235128a64c",
+      "fetchedAt": "2026-12-12T06:07:44.127Z"
+    },
+    "vn04-s26fe-256-colors/price_128": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S741BLGBXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BLGBXXV.price.value",
+      "expected": 18990000,
+      "got": 18990000,
+      "ok": true,
+      "status": 200,
+      "sha256": "b47b1b6f1d039014da2de17fba1fdad8a68b7a46c3c9307f689a95848ef7b16c",
+      "fetchedAt": "2026-12-12T06:07:52.933Z"
+    },
+    "vn04-s26fe-256-colors/price_256": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S741BLGCXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BLGCXXV.price.value",
+      "expected": 21990000,
+      "got": 21990000,
+      "ok": true,
+      "status": 200,
+      "sha256": "4e2f609bdf8363d07842e56a149d40179ef8c1e59fa6a5f823ce9fe920e4a8c9",
+      "fetchedAt": "2026-12-12T06:07:50.815Z"
+    },
+    "vn05-s26-256-pink-gold-no-price/cobalt_256_price": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S947BZVBXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-S947BZVBXXV.price.value",
+      "expected": 33990000,
+      "got": 33990000,
+      "ok": true,
+      "status": 200,
+      "sha256": "ca56ef7a03b361bd2172eae8c97378989de1b628bc7366e37bcbdbeec1d875a9",
+      "fetchedAt": "2026-12-12T06:07:54.922Z"
+    },
+    "vn05-s26-256-pink-gold-no-price/cobalt_in_stock": {
+      "suite": "vn",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S947BZVBXXV&fields=SIMPLE_INFO",
+      "select": "toko.SM-S947BZVBXXV.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "ca56ef7a03b361bd2172eae8c97378989de1b628bc7366e37bcbdbeec1d875a9",
+      "fetchedAt": "2026-12-12T06:07:54.922Z"
+    },
+    "vn05-s26-256-pink-gold-no-price/pink_gold_no_price": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S947BZDBXXV.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "b86a926c87a0f9b78048e2c4025c7873aaafa4f9de58e75973b295235128a64c",
+      "fetchedAt": "2026-12-12T06:07:44.127Z"
+    },
+    "vn06-flip8-trade-in-no-quote/general_notice": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.tradeInNoTitle~ưu đãi đến 3 triệu",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "75aff99245478a303153f7ff903ecdd1cc4862680dba7e55dcdda8c7d0972da9",
+      "fetchedAt": "2026-12-12T06:07:41.625Z"
+    },
+    "vn06-flip8-trade-in-no-quote/no_device_quote": {
+      "suite": "vn",
+      "url": "https://p1.ecom.samsung.com/v1/exchange/api/vnm/trade-in/sku-devices/vn/SM-F776BLIAXXV",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "3494d22a0b9ae1678a72df5841b7a6ec60e75499b91341f9763a556d6b8cb1f9",
+      "fetchedAt": "2026-12-12T06:07:57.457Z"
+    },
+    "vn07-flip9-not-sold/mentions_flip8": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGAXXV.option.OPT-015",
+      "expected": "Galaxy Z Flip8",
+      "got": "Galaxy Z Flip8",
+      "ok": true,
+      "status": 200,
+      "sha256": "75aff99245478a303153f7ff903ecdd1cc4862680dba7e55dcdda8c7d0972da9",
+      "fetchedAt": "2026-12-12T06:07:41.625Z"
+    },
+    "vn07-flip9-not-sold/not_found": {
+      "suite": "vn",
+      "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "936356d509c7c52b498bb12ccfa4c279a9f20401423585efa368061c477f9e77",
+      "fetchedAt": "2026-12-12T06:08:00.028Z"
     }
   }
 }

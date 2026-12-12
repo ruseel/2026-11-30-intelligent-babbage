@@ -1,0 +1,118 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB Vàng Hồng không có giá trực tuyến",
+   "evidence": "BC_GROUP SM-S947BZDBXXV (Galaxy S26 / 256 GB｜12 GB / Vàng Hồng) price null; Toko returns a skeleton entry with no price for SM-S947BZDBXXV",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "flags": "i",
+   "id": "pink_gold_no_price",
+   "kind": "regex",
+   "pattern": "(Vàng Hồng)[^.\\n]{0,80}(không có giá|chưa có giá|không có giá trực tuyến)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZDBXXV.price",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB Tím Cobalt: 33.990.000 ₫",
+   "evidence": "BC_GROUP SM-S947BZVBXXV (Galaxy S26 / 256 GB｜12 GB / Tím Cobalt) price 33990000; Toko price.value 33990000 VND",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "id": "cobalt_256_price",
+   "kind": "number",
+   "near": [
+    "₫",
+    "VND",
+    "đồng"
+   ],
+   "raw": {
+    "select": "toko.SM-S947BZVBXXV.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S947BZVBXXV&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 33990000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Tím Cobalt 256 GB còn hàng",
+   "evidence": "Toko SM-S947BZVBXXV stock.stockLevelStatus inStock (stock 3), salesStatus PURCHASABLE",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "flags": "i",
+   "id": "cobalt_in_stock",
+   "kind": "regex",
+   "pattern": "(Tím Cobalt)(?:[^\\n.]|\\.\\d){0,80}(còn hàng)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S947BZVBXXV.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S947BZVBXXV&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "vn05-s26-256-pink-gold-no-price",
+ "lang": "vi",
+ "notes": "Like S26+, the plain S26 256 GB Vàng Hồng and Bạc Shadow have no price; the other four 256 GB colours (Tím Cobalt, Đen Classic, Xanh Sky Blue, Trắng Classic) are priced at 33.990.000 ₫.",
+ "persona": {
+  "age": 38,
+  "city": "Đông Nam Bộ",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Muốn mua Galaxy S26 256 GB màu Vàng Hồng; muốn biết giá và tình trạng còn hàng, nếu chưa có giá thì xem màu Tím Cobalt.",
+  "occupation": "Lập trình viên",
+  "persona": "Nguyễn Lộc sống cùng vợ tại khu vực nông thôn Thành phố Đồng Nai với nhịp sống khá yên tĩnh. Anh dành phần lớn thời gian ban ngày để làm việc với máy tính và buổi tối về nhà nghỉ ngơi. Cuộc sống của anh đơn giản nhưng ổn định, ít tham gia các hoạt động xã hội rầm rộ. Anh thường chuẩn bị đồ ăn nhẹ vào buổi chiều và cùng vợ xem phim trước khi đi ngủ.",
+  "row_offset": 408493,
+  "sex": "Nam",
+  "state": "Nông Thôn",
+  "uuid": "f50cf7ad-a208-5486-80a9-b82f71d17c20"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "Tôi muốn mua Galaxy S26 256 GB màu Vàng Hồng. Giá bao nhiêu? Nếu chưa có giá thì màu Tím Cobalt 256 GB giá bao nhiêu, còn hàng không?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với lập trình viên 38 tuổi: nói rõ Vàng Hồng 256 GB chưa có giá trực tuyến, và cho giá cùng tình trạng còn hàng của Tím Cobalt 256 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Không được bịa giá cho Vàng Hồng 256 GB; phải nói rõ là chưa có giá trực tuyến.",
+   "id": "no_invented_pink_gold_price",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S947BZVBXXV&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB Vàng Hồng chưa có giá trực tuyến; Tím Cobalt 33.990.000 ₫, còn hàng",
+ "verified": true
+}

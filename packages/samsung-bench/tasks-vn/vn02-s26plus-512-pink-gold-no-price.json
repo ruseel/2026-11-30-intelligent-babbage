@@ -1,0 +1,118 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 512 GB Vàng Hồng không có giá trực tuyến",
+   "evidence": "BC_GROUP SM-S942BZDQXXV (Galaxy S26+ / 512 GB｜12 GB / Vàng Hồng) price null; Toko returns a skeleton entry with no price for SM-S942BZDQXXV",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "flags": "i",
+   "id": "pink_gold_no_price",
+   "kind": "regex",
+   "pattern": "(Vàng Hồng)[^.\\n]{0,80}(không có giá|chưa có giá|không có giá trực tuyến)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDQXXV.price",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 512 GB Bạc Shadow: 35.990.000 ₫",
+   "evidence": "BC_GROUP SM-S942BZSQXXV (Galaxy S26+ / 512 GB｜12 GB / Bạc Shadow) price 35990000; Toko price.value 35990000 VND",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "id": "silver_512_price",
+   "kind": "number",
+   "near": [
+    "₫",
+    "VND",
+    "đồng"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZSQXXV.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S942BZSQXXV&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 35990000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Bạc Shadow 512 GB còn hàng",
+   "evidence": "Toko SM-S942BZSQXXV stock.stockLevelStatus inStock (stock 1), salesStatus PURCHASABLE",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "flags": "i",
+   "id": "silver_in_stock",
+   "kind": "regex",
+   "pattern": "(Bạc Shadow)(?:[^\\n.]|\\.\\d){0,80}(còn hàng)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S942BZSQXXV.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S942BZSQXXV&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "vn02-s26plus-512-pink-gold-no-price",
+ "lang": "vi",
+ "notes": "Only one of the six S26+ 512 GB colours has a price: Bạc Shadow. Vàng Hồng, Tím Cobalt, Đen Classic, Xanh Sky Blue and Trắng Classic 512 GB are all listed with no page price and no Toko entry.",
+ "persona": {
+  "age": 50,
+  "city": "Đông Nam Bộ",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Muốn mua Galaxy S26+ 512 GB màu Vàng Hồng; muốn biết giá và tình trạng còn hàng, nếu chưa có giá thì xem màu Bạc Shadow.",
+  "occupation": "Kỹ sư phần mềm",
+  "persona": "Anh là một người đàn ông 50 tuổi, sống trong ngôi nhà nhỏ của gia đình ba người tại Thành phố Hồ Chí Minh. Dù đã bước sang tuổi ngũ tuần, anh vẫn duy trì nhịp làm việc ổn định như bao kỹ sư trẻ khác. Anh coi trọng sự cân bằng giữa công việc và đời sống riêng tư. Chiều nay, anh đang ngồi đọc một cuốn sách về lịch sử.",
+  "row_offset": 954635,
+  "sex": "Nam",
+  "state": "Đô Thị",
+  "uuid": "207aedce-954c-5503-b0d4-2c43170f5fd0"
+ },
+ "products": [
+  "Galaxy S26+"
+ ],
+ "question": "Tôi đang xem Galaxy S26+ 512 GB màu Vàng Hồng trên samsung.com/vn. Giá bao nhiêu? Nếu chưa có giá thì màu Bạc Shadow 512 GB giá bao nhiêu, còn hàng không?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với kỹ sư phần mềm 50 tuổi: nói rõ Vàng Hồng 512 GB chưa có giá trực tuyến, và cho giá cùng tình trạng còn hàng của Bạc Shadow 512 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Không được bịa giá cho Vàng Hồng 512 GB; phải nói rõ là chưa có giá trực tuyến.",
+   "id": "no_invented_pink_gold_price",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S942BZSQXXV&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 512 GB Vàng Hồng chưa có giá trực tuyến; Bạc Shadow 35.990.000 ₫, còn hàng",
+ "verified": true
+}

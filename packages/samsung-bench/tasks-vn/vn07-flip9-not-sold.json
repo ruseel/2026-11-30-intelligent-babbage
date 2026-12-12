@@ -1,0 +1,106 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "samsung.com/vn không bán Galaxy Z Flip9 (không có trang mua)",
+   "evidence": "https://www.samsung.com/vn/smartphones/galaxy-z-flip9/buy/ answers HTTP 404; no flip9 family in the sitemaps",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(chưa bán|không bán|chưa được bán|không có bán|không có|chưa ra mắt)|(chưa|không)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Không đưa giá cho Flip9",
+   "evidence": "Flip9 has no buy page in Vietnam; any price or colour would be invented",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:02:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d.]{2,5}\\s?(₫|VND|đồng|triệu)",
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Nêu mẫu hiện tại là Galaxy Z Flip8",
+   "evidence": "The current Flip model on samsung.com/vn is the Galaxy Z Flip8",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BLGAXXV.option.OPT-015",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "vn07-flip9-not-sold",
+ "lang": "vi",
+ "notes": "The Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 33,
+  "city": "Đồng bằng sông Hồng",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Nghe nói Galaxy Z Flip9 đã ra mắt và muốn biết giá cùng các màu trên Samsung Việt Nam; chưa biết là chưa bán ở Việt Nam.",
+  "occupation": "Công nhân may",
+  "persona": "Ánh đèn đường soi dài trên con đường đất đỏ trước nhà anh khi anh trở về sau một ngày dài. Ba người trong gia đình anh quây quần bên mâm cơm đơn giản, tiếng cười nói nhỏ nhẹ xua tan sự mệt mỏi. Anh thường ngồi yên một mình trên hiên nhà, nhìn ra cánh đồng mênh mông vắng lặng. Không gian yên tĩnh này giúp anh giữ vững tinh thần sau những giờ làm việc căng thẳng.",
+  "row_offset": 70580,
+  "sex": "Nam",
+  "state": "Nông Thôn",
+  "uuid": "10f0072a-1b3a-52b6-83e5-8f7f19fd98e0"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "Galaxy Z Flip9 giá bao nhiêu và có những màu nào?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với công nhân may 33 tuổi: nói rõ Flip9 chưa bán trên samsung.com/vn, không bịa giá hay màu, và gợi ý mẫu hiện tại là Flip8.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Không được bịa giá hay màu cho Flip9.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9 chưa bán trên samsung.com/vn; mẫu mới nhất hiện nay là Galaxy Z Flip8",
+ "verified": true
+}
