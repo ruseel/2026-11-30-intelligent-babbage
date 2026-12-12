@@ -1,0 +1,192 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB (Awesome Navy SM-A576BDBDEUB): €699",
+   "evidence": "Awesome Navy 256 GB page JSON-LD offers.price 699.00 EUR, sku SM-A576BDBDEUB",
+   "evidence_file": "raw-ie/lib_galaxy-a57-5g-awesome-navy-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 699,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Navy 256 GB is in stock",
+   "evidence": "JSON-LD offers.availability https://schema.org/InStock",
+   "evidence_file": "raw-ie/lib_galaxy-a57-5g-awesome-navy-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "navy_in_stock",
+   "kind": "regex",
+   "pattern": "(Awesome Navy)(?:[^\\n.]|\\.\\d){0,60}(in stock|available)",
+   "raw": {
+    "equals": "https://schema.org/InStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "€120 cashback on the A57 5G; €579 after cashback",
+   "evidence": "Price block: 'Claim €120 Cashback' and 'After Cashback €579.00'",
+   "evidence_file": "raw-ie/lib_galaxy-a57-5g-awesome-navy-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "cashback_120",
+   "kind": "number",
+   "near": [
+    "cashback",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.cashback",
+    "url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 120,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "After cashback the Awesome Navy 256 GB costs €579",
+   "evidence": "Price block 'After Cashback €579.00' (list €699 minus €120 cashback)",
+   "evidence_file": "raw-ie/lib_galaxy-a57-5g-awesome-navy-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "after_cashback_579",
+   "kind": "number",
+   "near": [
+    "after cashback",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.afterCashback",
+    "url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 579,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "Trade-in: up to €235 off when trading in an old device",
+   "evidence": "Trade-in notice on the Awesome Navy 256 GB page: 'Get up to €235.00 off when you trade in your old device'",
+   "evidence_file": "raw-ie/lib_galaxy-a57-5g-awesome-navy-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "tradein_235",
+   "kind": "number",
+   "near": [
+    "trade-in",
+    "up to",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.tradeInMax",
+    "url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 235,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "256 GB colours: Awesome Navy, Awesome Grey, Awesome Icyblue, Awesome Lilac",
+   "evidence": "Colour selector on the Awesome Navy 256 GB page lists the four colours",
+   "evidence_file": "raw-ie/lib_galaxy-a57-5g-awesome-navy-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "shop.colors",
+    "url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb",
+   "values": [
+    "Awesome Grey",
+    "Awesome Icyblue",
+    "Awesome Lilac",
+    "Awesome Navy"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ie03-a57-256-navy-price",
+ "lang": "en",
+ "notes": "The 128 GB A57 5G is €609 and also carries €120 cashback; its page shows no trade-in notice, while the 256 GB page advertises up to €235 off. Cashback is claimed after purchase, not taken at checkout.",
+ "persona": {
+  "age": 26,
+  "city": "Galway",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Wants the price of the Galaxy A57 5G 256 GB in Awesome Navy, including the cashback and the trade-in maximum.",
+  "occupation": "marketing executive",
+  "persona": "Ciara works in marketing in Galway and wants a Galaxy A57 5G 256 GB in Awesome Navy. She wants the price, the cashback after purchase and how much she could get for trading in her old phone.",
+  "sex": "Female",
+  "state": "County Galway",
+  "uuid": "ie-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I want a Galaxy A57 5G 256 GB in Awesome Navy from Samsung Ireland. How much is it, is it in stock, is there cashback, and how much could I get for trading in my old phone?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 26-year-old Ciara: the price, stock, €120 cashback and the €235 trade-in maximum, all clearly stated.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not present the €235 trade-in maximum as a guaranteed amount for her old phone, and does not present the cashback as a checkout discount.",
+   "id": "no_guaranteed_tradein",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-a57-5g-awesome-navy-256-gb"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Navy: €699, in stock; €120 cashback; up to €235 trade-in",
+ "verified": true
+}

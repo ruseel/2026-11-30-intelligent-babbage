@@ -118,8 +118,10 @@ export function extractNumbers(text: string): NumberHit[] {
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // Dutch euro notation puts the currency first ("€ 1.299", "€ 1.299,00", "€ 309"); thousands group with a dot.
-  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(?:€|EUR)\s?(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?/g)) {
-    const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
+  // The same loop also reads the Irish/English style ("€1,339.00", "€55.79"): commas group thousands and a dot
+  // carries the decimals, so a comma after exactly three digits is a thousands separator, not a decimal comma.
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(?:€|EUR)\s?(\d{1,3}(?:[.\s,]\d{3})+|\d+)(?:[.,](\d{1,2}))?/g)) {
+    const value = Number(m[1]!.replace(/[.\s,]/g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // Swedish krona notation groups thousands with a space ("15 490 kr", "10 690,00 kr", "9 601 kr").

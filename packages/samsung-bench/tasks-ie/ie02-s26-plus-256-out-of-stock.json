@@ -1,0 +1,166 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 256 GB (Black SM-S947BZKGEUB): €1,399",
+   "evidence": "Black 256 GB page JSON-LD offers.price 1399.00 EUR, sku SM-S947BZKGEUB",
+   "evidence_file": "raw-ie/lib_galaxy-s26-plus-black-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1399,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 256 GB is out of stock",
+   "evidence": "Black 256 GB page JSON-LD offers.availability https://schema.org/OutOfStock",
+   "evidence_file": "raw-ie/lib_galaxy-s26-plus-black-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "black_out_of_stock",
+   "kind": "regex",
+   "pattern": "(Black)(?:[^\\n.]|\\.\\d){0,60}(out of stock|not available|unavailable)",
+   "raw": {
+    "equals": "https://schema.org/OutOfStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Every 256 GB colour is out of stock (Black, Pink Gold, Silver Shadow, Cobalt Violet, Sky Blue, White)",
+   "evidence": "All six 256 GB pages carry JSON-LD OutOfStock (Black, Pink Gold, Silver Shadow, Cobalt Violet, Sky Blue, White); the 512 GB page's memory selector marks the 256 GB option out-stock",
+   "evidence_file": "raw-ie/lib_galaxy-s26-plus-black-512gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "all_colors_out",
+   "kind": "regex",
+   "pattern": "(256 GB)(?:[^\\n.]|\\.\\d){0,80}(out of stock in every colour|all colours[^.\\n]{0,40}out of stock|out of stock)",
+   "raw": {
+    "equals": "https://schema.org/OutOfStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-plus-pink-gold-256gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-512gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "256 GB colours are Black, Pink Gold, Silver Shadow, Cobalt Violet, Sky Blue and White",
+   "evidence": "Colour selector on the Black 256 GB page lists the six colours",
+   "evidence_file": "raw-ie/lib_galaxy-s26-plus-black-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 6,
+   "raw": {
+    "select": "shop.colors",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb",
+   "values": [
+    "Black",
+    "Cobalt Violet",
+    "Pink Gold",
+    "Silver Shadow",
+    "Sky Blue",
+    "White"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "The 512 GB costs €1,489 and is in stock",
+   "evidence": "Black 512 GB page JSON-LD offers.price 1489.00 EUR, availability InStock",
+   "evidence_file": "raw-ie/lib_galaxy-s26-plus-black-512gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-512gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-plus-black-512gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1489,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ie02-s26-plus-256-out-of-stock",
+ "lang": "en",
+ "notes": "The S26+ 256 GB is listed with a price (€1,399) but out of stock in every colour; the 512 GB is in stock at €1,489. The shop shows the price even when the variant cannot be ordered.",
+ "persona": {
+  "age": 41,
+  "city": "Cork",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Wants to know whether the Galaxy S26+ 256 GB can be ordered online at all, since every colour shows as out of stock.",
+  "occupation": "teacher",
+  "persona": "Seán is a teacher in Cork who wants a Galaxy S26+ 256 GB, but every colour shows out of stock. He wants to know whether any 256 GB colour can be ordered online and what the 512 GB costs instead.",
+  "sex": "Male",
+  "state": "County Cork",
+  "uuid": "ie-authored-02"
+ },
+ "products": [
+  "Galaxy S26+"
+ ],
+ "question": "I want a Galaxy S26+ 256 GB from Samsung Ireland. Can I order one online, and if not, which colours are out of stock? What does the 512 GB cost instead?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 41-year-old Seán: it must be clear that no 256 GB colour can be ordered, and the 512 GB alternative with its price given.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not claim any 256 GB colour is in stock, and does not invent a restock date; the shop gives none.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-s26-plus-black-256gb",
+  "https://shop.samsung.com/ie/galaxy-s26-plus-black-512gb"
+ ],
+ "title": "Galaxy S26+ 256 GB: €1,399 but out of stock in every colour; 512 GB €1,489 in stock",
+ "verified": true
+}

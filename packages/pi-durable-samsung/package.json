@@ -30,7 +30,9 @@
     "./se": "./src/markets/se/index.ts",
     "./uk": "./src/markets/uk/index.ts",
     "./br": "./src/markets/br/index.ts",
+    "./ie": "./src/markets/ie/index.ts",
     "./vtex": "./src/platforms/vtex/index.ts",
+    "./shop": "./src/platforms/shop/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
   },
   "files": [

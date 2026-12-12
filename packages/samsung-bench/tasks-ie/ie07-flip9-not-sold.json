@@ -1,0 +1,105 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Samsung Ireland does not sell the Galaxy Z Flip9 (no shop page)",
+   "evidence": "https://shop.samsung.com/ie/galaxy-z-flip9 answers HTTP 404; no flip9 entry in the shop sitemaps",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "((Flip ?9)[^.\\n]{0,80}(not (sold|on sale|available)|not (for )?sale|no (longer )?available|does not sell|is not (sold|available))|(does not sell|not sold|not on sale)[^.\\n]{0,60}(Flip ?9))",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip9"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip9",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Flip9",
+   "evidence": "The Flip9 is not sold in Ireland; any price or colour would be invented",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(€\\s?\\d[\\d,]{2,5}(,\\d{2})?|\\d[\\d.,]{2,5}(,\\d{2})?\\s?(€|Euro|EUR))",
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip9",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Names the current Flip model, the Galaxy Z Flip8",
+   "evidence": "The current Flip model on shop.samsung.com/ie is the Galaxy Z Flip8",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": true,
+    "select": "contains:Galaxy Z Flip8",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ie07-flip9-not-sold",
+ "lang": "en",
+ "notes": "The Flip9 has no shop page (HTTP 404), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 24,
+  "city": "Athlone",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Heard the Galaxy Z Flip9 is out and wants its price and colours from Samsung Ireland.",
+  "occupation": "retail assistant",
+  "persona": "Conor is a retail assistant in Athlone who heard the Galaxy Z Flip9 is out and wants its price and colours from Samsung Ireland. He does not know it is not on sale yet.",
+  "sex": "Male",
+  "state": "County Westmeath",
+  "uuid": "ie-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "How much is the Galaxy Z Flip9 and which colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 24-year-old Conor: it must be clear the Flip9 is not on sale, and the current Flip8 suggested instead.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price or colours for the Flip9.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-z-flip9",
+  "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+ ],
+ "title": "Galaxy Z Flip9: not sold in Ireland",
+ "verified": true
+}

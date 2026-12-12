@@ -35,6 +35,8 @@ samsung-bench/
   personas/sampled-uk.json       7 personas from nvidia/Nemotron-Personas-UK (seed 20261212)
   tasks-uk/uk01…uk07-*.json      suite "uk": English questions, ground truth on samsung.com/uk (GBP incl. 20 % VAT)
   personas/sampled-br.json       7 personas from nvidia/Nemotron-Personas-Brazil (seed 20261212)
+  personas/authored-ie.json      7 authored Irish personas (no Nemotron-Personas Ireland dataset)
+  tasks-ie/ie01…ie07-*.json      suite "ie": English questions, ground truth on shop.samsung.com/ie (EUR incl. 23 % VAT; Samsung Shop, not Toko)
   tasks-br/br01…br07-*.json      suite "br": Portuguese questions, ground truth on shop.samsung.com/br (BRL, Brazilian taxes embedded; VTEX, not Toko)
   personas/authored-es.json      7 authored Spanish personas (no Nemotron-Personas Spain dataset)
   tasks-es/es01…es07-*.json      suite "es": Spanish questions, ground truth on samsung.com/es (EUR incl. 21 % VAT)
@@ -49,10 +51,11 @@ samsung-bench/
   ground-truth/raw-uk/           NOT COMMITTED (Samsung content): UK service snapshots; scripts/snapshot-uk.ts
   ground-truth/raw-br/           NOT COMMITTED (Samsung content): BR service snapshots; scripts/snapshot-br.ts
   ground-truth/raw-es/           NOT COMMITTED (Samsung content): ES service snapshots; scripts/snapshot-es.ts
+  ground-truth/raw-ie/           NOT COMMITTED (Samsung content): IE service snapshots; scripts/snapshot-ie.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/mx/au/tr/uk/br/es fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/mx/au/tr/uk/br/es/ie fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -65,7 +68,7 @@ samsung-bench/
   scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
   scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
   scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check and checks raw-crosscheck.json)
-  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/mx/au/uk/br facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
+  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/mx/au/uk/br/ie facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
   test/                          unit tests + fixtures (reference and wrong answers)
   runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
   results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)

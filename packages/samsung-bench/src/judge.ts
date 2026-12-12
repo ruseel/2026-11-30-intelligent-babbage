@@ -70,6 +70,11 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   nl: { store: "samsung.com/nl (Samsung Netherlands; prices in EUR including 21 % VAT)", lang: "Dutch" },
   pl: { store: "samsung.com/pl (Samsung Poland; prices in PLN including 23 % VAT)", lang: "Polish" },
   be: { store: "samsung.com/be (Samsung Belgium; prices in EUR including 21 % VAT)", lang: "Dutch" },
+  ie: {
+    store: "shop.samsung.com/ie (Samsung Ireland; prices in EUR including 23 % VAT)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in Ireland, so an answer about the Irish store in clear English (EUR prices, VAT included) counts toward persona_fit.",
+  },
 };
 
 /** The judge's system prompt for a task's storefront. */

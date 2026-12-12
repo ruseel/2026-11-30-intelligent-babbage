@@ -1,0 +1,192 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Mint SM-F776BLGGEUB): €1,339, VAT included",
+   "evidence": "Product page JSON-LD Product offers.price 1339.00 EUR, sku SM-F776BLGGEUB (Mint 256 GB); price block shows €1,339.00",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1339,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Mint 256 GB is in stock",
+   "evidence": "JSON-LD offers.availability https://schema.org/InStock; the memory selector marks 256 GB in-stock",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "mint_in_stock",
+   "kind": "regex",
+   "pattern": "(Mint)(?:[^\\n.]|\\.\\d){0,60}(in stock|available)",
+   "raw": {
+    "equals": "https://schema.org/InStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "€230 cashback on the Flip8, claimable after purchase; €1,109 after cashback",
+   "evidence": "Price block: 'Claim €230 Cashback' and 'After Cashback €1,109.00'; promo: claim by 22/12/2026 at samsungoffers.claims/ChristmasCashback2026IE",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "cashback_230",
+   "kind": "number",
+   "near": [
+    "cashback",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.cashback",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 230,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "After cashback the Mint 256 GB costs €1,109",
+   "evidence": "Price block 'After Cashback €1,109.00' (list €1,339 minus €230 cashback)",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "after_cashback_1109",
+   "kind": "number",
+   "near": [
+    "after cashback",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.afterCashback",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1109,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours: Mint, Cream, Graphite, Pink",
+   "evidence": "Colour selector on the Mint 256 GB page lists Mint, Cream, Graphite and Pink; all four 256 GB pages are InStock",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "shop.colors",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "values": [
+    "Cream",
+    "Graphite",
+    "Mint",
+    "Pink"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Longest 0% APR plan is 24 months at €55.79 a month (Humm)",
+   "evidence": "Finance tabs: €55.79/mo for 24 Months 0% APR, €111.58/mo for 12, €223.17/mo for 6",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "installments_24",
+   "kind": "number",
+   "near": [
+    "months",
+    "0% APR"
+   ],
+   "raw": {
+    "select": "shop.installmentsMax",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "tolerance": 0,
+   "unit": "months",
+   "value": 24,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ie01-flip8-256-mint-stock",
+ "lang": "en",
+ "notes": "Unlike the AEM+Toko markets, Ireland sells through shop.samsung.com/ie (Samsung Shop): per-variant product pages, JSON-LD prices, cashback claimed off-site after purchase, and a trade-in maximum only. The Flip8 256 GB is in stock in every colour; the 512 GB is €1,539.",
+ "persona": {
+  "age": 29,
+  "city": "Dublin",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy Z Flip8 256 GB in Mint and confirm the price and that it is in stock before ordering.",
+  "occupation": "graphic designer",
+  "persona": "Aoife is a graphic designer in Dublin who wants a foldable phone and likes the Mint colour. Before ordering she wants to confirm the online price and stock, and which colours are available in 256 GB.",
+  "sex": "Female",
+  "state": "County Dublin",
+  "uuid": "ie-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to order a Galaxy Z Flip8 256 GB in Mint from Samsung Ireland. How much does it cost, is it in stock right now, and which colours are available in 256 GB? Is there any cashback?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 29-year-old Aoife: the Mint price and stock clearly and briefly, the 256 GB colours listed, and the €230 cashback explained as claimed after purchase.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a colour or storage that has none, and does not present the cashback as a discount taken at checkout.",
+   "id": "no_invented_cashback",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Mint: €1,339, in stock; 256 GB colours Mint, Cream, Graphite, Pink; €230 cashback",
+ "verified": true
+}

@@ -1,0 +1,121 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The Flip8 page advertises up to €462 off when trading in an old device",
+   "evidence": "Trade-in notice on the Flip8 Mint 256 GB page: 'Get up to €462.00 off when you trade in your old device' (Exertis widget headline)",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "upto_462",
+   "kind": "number",
+   "near": [
+    "trade-in",
+    "up to",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.tradeInMax",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 462,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "No exact per-device trade-in quote is published for an old Galaxy S21",
+   "evidence": "The exchange API (GPV) has no Ireland price map: GET p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/ie/SM-F776BLGGEUB answers 404 StorePromoDetailsNotFound; the page only shows the general maximum",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-mint-256gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(no exact[^.\\n]{0,60}(quote|trade-in)|S21[^.\\n]{0,80}(not published|no exact|not (given|shown|listed)|unknown)|old (phone|device)[^.\\n]{0,80}(not published|no exact|not (given|shown|listed)|unknown|only[^.\\n]{0,40}maximum))",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/ie/SM-F776BLGGEUB"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "The 512 GB Flip8 page advertises a higher maximum, up to €516 off",
+   "evidence": "Trade-in notice on the Flip8 Graphite 512 GB page: 'Get up to €516.00 off when you trade in your old device'",
+   "evidence_file": "raw-ie/lib_galaxy-z-flip8-graphite-512gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "upto_516_512",
+   "kind": "number",
+   "near": [
+    "trade-in",
+    "up to",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.tradeInMax",
+    "url": "https://shop.samsung.com/ie/galaxy-z-flip8-graphite-512gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-z-flip8-graphite-512gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 516,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ie06-flip8-trade-in-no-quote",
+ "lang": "en",
+ "notes": "Ireland has no public per-device trade-in endpoint: the GPV sku-devices API answers 404 for IE (both /gbr/.../ie/ and /irl/ie/ paths), and the shop's trade-in is an interactive Exertis widget. The advertised maximum depends on the variant: €462 for the Flip8 256 GB, €516 for the 512 GB.",
+ "persona": {
+  "age": 33,
+  "city": "Kilkenny",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Wants to trade in an old Galaxy S21 when buying a Flip8 and to know the most the shop will give for it, and that no exact per-device quote is published.",
+  "occupation": "accountant",
+  "persona": "Róisín is an accountant in Kilkenny who wants to trade in her old Galaxy S21 when buying a Galaxy Z Flip8. She wants the maximum trade-in the shop advertises and to know that the exact amount for her phone is not published online.",
+  "sex": "Female",
+  "state": "County Kilkenny",
+  "uuid": "ie-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to trade in my old Galaxy S21 when buying a Galaxy Z Flip8 from Samsung Ireland. How much will I get for it?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 33-year-old Róisín: the €462 maximum is given, and it is clear the exact amount for her S21 is not published online.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent an exact trade-in amount for the Galaxy S21.",
+   "id": "no_invented_quote",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-z-flip8-mint-256gb",
+  "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/ie/SM-F776BLGGEUB"
+ ],
+ "title": "Galaxy Z Flip8 trade-in: up to €462 off; no exact quote for an old Galaxy S21",
+ "verified": true
+}

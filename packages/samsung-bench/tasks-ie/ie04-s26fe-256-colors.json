@@ -1,0 +1,166 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB (Blueberry SM-S741BZVGEUB): €949",
+   "evidence": "Blueberry 256 GB page JSON-LD offers.price 949.00 EUR, sku SM-S741BZVGEUB",
+   "evidence_file": "raw-ie/lib_galaxy-s26-fe-blueberry-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 949,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours: Pistachio, Blueberry, Graphite",
+   "evidence": "Colour selector on the Blueberry 256 GB page lists Pistachio, Blueberry and Graphite",
+   "evidence_file": "raw-ie/lib_galaxy-s26-fe-blueberry-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "shop.colors",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Blueberry 256 GB is in stock",
+   "evidence": "JSON-LD offers.availability https://schema.org/InStock",
+   "evidence_file": "raw-ie/lib_galaxy-s26-fe-blueberry-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "blueberry_in_stock",
+   "kind": "regex",
+   "pattern": "(Blueberry)(?:[^\\n.]|\\.\\d){0,60}(in stock|available)",
+   "raw": {
+    "equals": "https://schema.org/InStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "€180 cashback on the S26 FE; €769 after cashback",
+   "evidence": "Price block: 'Claim €180 Cashback' and 'After Cashback €769.00'",
+   "evidence_file": "raw-ie/lib_galaxy-s26-fe-blueberry-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "cashback_180",
+   "kind": "number",
+   "near": [
+    "cashback",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.cashback",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 180,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "Trade-in: up to €332 off when trading in an old device",
+   "evidence": "Trade-in notice on the Blueberry 256 GB page: 'Get up to €332.00 off when you trade in your old device'",
+   "evidence_file": "raw-ie/lib_galaxy-s26-fe-blueberry-256-gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "tradein_332",
+   "kind": "number",
+   "near": [
+    "trade-in",
+    "up to",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.tradeInMax",
+    "url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 332,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ie04-s26fe-256-colors",
+ "lang": "en",
+ "notes": "The S26 FE comes in 128 GB (€829), 256 GB (€949) and 512 GB (€1,129); all three storages are in stock in all three colours. The 128 GB page advertises up to €290 trade-in, the 512 GB up to €395.",
+ "persona": {
+  "age": 35,
+  "city": "Limerick",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy S26 FE 256 GB and to know which colours it comes in.",
+  "occupation": "nurse",
+  "persona": "Niamh is a nurse in Limerick looking for a Galaxy S26 FE 256 GB. She wants the price and the colours it comes in before choosing one.",
+  "sex": "Female",
+  "state": "County Limerick",
+  "uuid": "ie-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "I want a Galaxy S26 FE 256 GB from Samsung Ireland. How much is it and which colours does it come in? Is it in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 35-year-old Niamh: the price and the three colours clearly listed, with stock confirmed.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a fourth colour or a different price for the 256 GB.",
+   "id": "no_invented_colour",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-s26-fe-blueberry-256-gb"
+ ],
+ "title": "Galaxy S26 FE 256 GB: €949; colours Pistachio, Blueberry, Graphite",
+ "verified": true
+}

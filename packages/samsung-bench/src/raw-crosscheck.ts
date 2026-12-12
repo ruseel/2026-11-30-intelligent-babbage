@@ -1,5 +1,5 @@
 /**
- * Ground truth for the JP, CN, CA, DE, FR, IN, IT, AU, UK and BR suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
+ * Ground truth for the JP, CN, CA, DE, FR, IN, IT, AU, UK, BR and IE suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
  * must not be the only witness of the values it is graded on. Pure functions over a body; scripts/crosscheck-raw.ts
  * fetches the bodies (GET) and writes ground-truth/raw-crosscheck.json, which validate-tasks checks offline.
  *
@@ -23,6 +23,14 @@
  *                                              conds: available=true|false
  *                                              what: color | modelCode
  *   pdp.tradeInMaxValue                      the Troca Smart maximum ("trocafoneMaxValue": "4000") in the PDP's __RUNTIME__ JSON; null when absent
+ *   shop.cashback                              the "Claim €N Cashback" amount on a Samsung Shop PDP; null when absent
+ *   shop.tradeInMax                            the "Get up to €N off when you trade in" maximum on a Samsung Shop PDP; null when absent
+ *   shop.wasPrice                              the Was row of the price block on a Samsung Shop PDP; null when absent
+ *   shop.save                                  the "Save €N" row of the price block; null when absent
+ *   shop.afterCashback                         the "After Cashback €N" row of the price block; null when absent
+ *   shop.colors                                the colour names of the Colour selector, sorted
+ *   shop.installmentsMax                       the longest 0 % APR plan on the PDP (months); null when absent
+ *   shop.installmentsMaxValue                  the monthly value of that longest plan; null when absent
  */
 import type { ExpectedFact, RawBinding, RawValue } from "./types.ts";
 
@@ -55,8 +63,65 @@ export function selectRaw(select: string, raw: RawBody): RawValue {
         const m = /"trocafoneMaxValue"\s*:\s*"(\d+)"/.exec(raw.body);
         return m ? Number(m[1]) : null;
       }
+    case "shop":
+      return selectShop(raw.body, select.slice(5));
   }
   throw new Error(`unknown select ${select}`);
+}
+
+/** Samsung Shop (shop.samsung.com) PDP fields, read from the page HTML itself: there is no catalog API. */
+function selectShop(body: string, path: string): RawValue {
+  const euro = (s: string) => Number(s.replace(/,/g, ""));
+  switch (path) {
+    case "cashback": {
+      const m = /Claim €([\d,]+(?:\.\d{2})?) Cashback/.exec(body);
+      return m ? euro(m[1]!) : null;
+    }
+    case "tradeInMax": {
+      const m = /Get up to\s*<span>€([\d,]+\.\d{2})<\/span>\s*off when you trade in/.exec(body);
+      return m ? euro(m[1]!) : null;
+    }
+    case "wasPrice": {
+      const m = /id="product-price-old"[^>]*>[\s\S]{0,160}?€([\d,]+\.\d{2})/.exec(body);
+      return m ? euro(m[1]!) : null;
+    }
+    case "save": {
+      const m = /class="saveVal">€([\d,]+\.\d{2})/.exec(body);
+      return m ? euro(m[1]!) : null;
+    }
+    case "afterCashback": {
+      const m = /After Cashback<\/span>\s*<span[^>]*>€([\d,]+\.\d{2})/.exec(body);
+      return m ? euro(m[1]!) : null;
+    }
+    case "colors": {
+      const block = shopSelectorBlock(body, "Colour:");
+      const names = new Set<string>();
+      for (const m of block.matchAll(/<div class="val2">\s*([^<]+?)\s*(?:<span class="color_price">[\s\S]*?<\/span>)?\s*<\/div>/g)) names.add(m[1]!.trim());
+      return [...names].sort();
+    }
+    case "installmentsMax": {
+      const months = [...body.matchAll(/for (\d+) Months 0% APR/g)].map((m) => Number(m[1]));
+      return months.length ? Math.max(...months) : null;
+    }
+    case "installmentsMaxValue": {
+      let best: { months: number; value: number } | null = null;
+      for (const m of body.matchAll(/<div class="financePerMonth"><strong>€([\d,]+\.\d{2})<\/strong>[\s\S]{0,200}?for (\d+) Months 0% APR/g)) {
+        const months = Number(m[2]);
+        if (!best || months > best.months) best = { months, value: euro(m[1]!) };
+      }
+      return best ? best.value : null;
+    }
+  }
+  throw new Error(`bad shop select ${path}`);
+}
+
+/** A Samsung Shop selector block, from its heading to the next selector or the trade-in widget. */
+function shopSelectorBlock(html: string, marker: string): string {
+  const i = html.indexOf(marker);
+  if (i < 0) return "";
+  const rest = html.slice(i);
+  const ends = ["radioBox2", "w-product-trade", "w-product-buttons"].map((m) => rest.indexOf(m, marker.length)).filter((e) => e >= 0);
+  return rest.slice(0, ends.length ? Math.min(...ends) : rest.length);
 }
 
 /** VTEX catalog search JSON: a list of products, each with one item per colour. */

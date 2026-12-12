@@ -158,6 +158,17 @@ src/markets/be/        BeSamsungService, createBeSamsungExtension(): samsung_be_
                        0.12 and be-battery-tax 0.08/0.18 absolute entries). Toko lives on api.shop.samsung.com (the p1-smi CDN
                        host is a 400 for be). The storefront has two languages (nl-BE at samsung.com/be/, fr-BE at
                        samsung.com/be_fr/); the baseline is Dutch. Export "pi-durable-samsung/be".
+src/platforms/shop/    Samsung Shop storefronts (ie) in the page's own field names: shop sitemap product list
+                       (xmlsitemap/products<N>), per-variant product pages (schema.org Product JSON-LD for price,
+                       currency, availability and SKU; the price block for Was/Save/Now, cashback and the trade-in
+                       maximum; Humm finance plans; colour and memory selectors). Export "pi-durable-samsung/shop".
+src/markets/ie/        IeSamsungService, createIeSamsungExtension(): samsung_ie_search / samsung_ie_get_product for shop
+                       products (one product per colour × storage variant; prices from the product page itself, no
+                       catalog API). EUR consumer prices including 23 % VAT. Cashback is claimed off-site after
+                       purchase; the Flip8 256 GB is in stock in every colour, the S26+ 256 GB is out of stock in
+                       every colour, and the A17 5G has an online price (€209, was €309) with Black and Grey out of
+                       stock. No trade-in tool: only the page's general trade-in maximum is public (GPV has no IE
+                       price map). Export "pi-durable-samsung/ie".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
