@@ -18,6 +18,9 @@
  * (There is no Nemotron-Personas Australia dataset; the au suite's personas are authored, see personas/authored-au.json.)
  * (There is no Nemotron-Personas Turkey dataset; the tr suite's personas are authored, see personas/authored-tr.json.)
  * (There is no Nemotron-Personas Netherlands dataset; the nl suite's personas are authored, see personas/authored-nl.json.)
+ * `--dataset be` = nvidia/Nemotron-Personas-Belgium, default out personas/sampled-be.json. Belgium has four
+ * splits (nl_BE, fr_BE, de_BE, en_BE, 300,000 rows each); the Dutch nl_BE split matches the samsung.com/be
+ * baseline language, so the profile carries split nl_BE and total 300000.
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.
@@ -43,6 +46,8 @@ const IN_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "c
 // The UK has municipality / region instead of city / state, plus persona facets in English.
 const UK_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "municipality", "region", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 // Brazil has municipality / state instead of city / state, plus persona facets in Portuguese.
+// Belgium (nl_BE split) has municipality / region instead of city / state, plus persona facets in Dutch.
+const BE_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "municipality", "region", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const BR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "municipality", "state", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const PROFILES: Record<string, DatasetProfile> = {
   usa: { id: "nvidia/Nemotron-Personas-USA", total: 1_000_000, keep: US_KEEP, out: "personas/sampled.json", line: (r) => `${r.city}, ${r.state}` },
@@ -53,6 +58,7 @@ const PROFILES: Record<string, DatasetProfile> = {
   in: { id: "nvidia/Nemotron-Personas-India", total: 1_000_000, keep: IN_KEEP, out: "personas/sampled-in.json", line: (r) => `${r.district} (${r.state})`, split: "en_IN" },
   uk: { id: "nvidia/Nemotron-Personas-UK", total: 1_000_000, keep: UK_KEEP, out: "personas/sampled-uk.json", line: (r) => `${r.municipality} (${r.region})` },
   br: { id: "nvidia/Nemotron-Personas-Brazil", total: 1_000_000, keep: BR_KEEP, out: "personas/sampled-br.json", line: (r) => `${r.municipality} (${r.state})` },
+  be: { id: "nvidia/Nemotron-Personas-Belgium", total: 300_000, keep: BE_KEEP, out: "personas/sampled-be.json", line: (r) => `${r.municipality} (${r.region})`, split: "nl_BE" },
 };
 const dsArg = opt("--dataset", "usa");
 const profile = PROFILES[dsArg] ?? Object.values(PROFILES).find((p) => p.id === dsArg);

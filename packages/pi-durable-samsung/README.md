@@ -99,6 +99,15 @@ src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_
                        (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
                        every device). EUR including 21 % VAT (plus a nl-copy-tax 5.7 absolute entry in taxInfos). Toko lives
                        on api.shop.samsung.com (the p1-smi CDN host is a 400 for nl). Export "pi-durable-samsung/nl".
+src/markets/be/        BeSamsungService, createBeSamsungExtension(): samsung_be_search / samsung_be_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_be_search_sku_pages / samsung_be_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like NL;
+                       the A17 family buy page is a 404), and samsung_be_get_trade_in on the GPV sku-devices price map
+                       (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
+                       every device). EUR including 21 % VAT (taxInfos: be-vat-tax 21, plus be-copy-tax 4.3, be-environmental-tax
+                       0.12 and be-battery-tax 0.08/0.18 absolute entries). Toko lives on api.shop.samsung.com (the p1-smi CDN
+                       host is a 400 for be). The storefront has two languages (nl-BE at samsung.com/be/, fr-BE at
+                       samsung.com/be_fr/); the baseline is Dutch. Export "pi-durable-samsung/be".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

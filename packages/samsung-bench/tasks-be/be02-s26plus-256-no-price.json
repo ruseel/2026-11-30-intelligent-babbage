@@ -1,0 +1,140 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Zwarte S26+ 256 GB heeft geen prijs op de pagina: hij staat er zonder prijs",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S947BZKDEUB (Galaxy S26+ / 256 GB｜12 GB RAM / Black) price null",
+   "evidence_file": "raw-be/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,60}(geen prijs|geen online prijs|prijs (niet vermeld|ontbreekt))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKDEUB.price",
+    "url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Toko vermeldt de S26+ 256 GB als ARCHIVED. De uitvoering is niet via de pagina te bestellen.",
+   "evidence": "Toko products for SM-S947BZKDEUB returns salesStatus ARCHIVED, price 1349 EUR, stock outOfStock: the code is listed but not buyable from the page",
+   "evidence_file": "raw-be/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "toko_archived",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,80}(ARCHIVED|gearchiveerd|niet (online )?te bestellen|niet bestelbaar)",
+   "raw": {
+    "equals": "ARCHIVED",
+    "select": "toko.SM-S947BZKDEUB.salesStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-S947BZKDEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Geeft geen prijs voor de S26+ 256 GB",
+   "evidence": "S26+ 256 GB has no price on the buy page; the Toko ARCHIVED price of € 1.349 is not a buyable price, so any price would be invented",
+   "evidence_file": "raw-be/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S26\\+ 256 GB)[^.\\n;,]{0,30}((€|EUR|euro)\\s?\\d[\\d.]{2,5}(,\\d{2})?|\\d[\\d.]{2,5}(,\\d{2})?\\s?(€|EUR|euro))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKDEUB.price",
+    "url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256 GB: € 1.099",
+   "evidence": "BC_GROUP S26 256 GB｜12 GB RAM SKUs price 1099; Toko 1099 EUR, inStock",
+   "evidence_file": "raw-be/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1099,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "be02-s26plus-256-no-price",
+ "lang": "nl",
+ "notes": "Unlike Türkiye, where the unpriced S26 512 GB has no Toko entry at all, Belgium lists the unpriced S26+ 256 GB SKUs in Toko as ARCHIVED (with a price of € 1.349): the task is framed as 'no price on the buy page', not 'Toko does not list it'. No out-of-stock SKU was found among the live-checked BE Flip8/S26 families.",
+ "persona": {
+  "age": 67,
+  "city": "Boortmeerbeek",
+  "country": "België",
+  "dataset": "nvidia/Nemotron-Personas-Belgium",
+  "motivation": "Gepensioneerde uit Boortmeerbeek van 67: wil weten wat de Galaxy S26+ 256 GB online kost en of hij te bestellen is.",
+  "occupation": "Gepensioneerd",
+  "persona": "Mariya Van Belle is een scherpzinnige pensionaris uit Boortmeerbeek die met een mengeling van nuchterheid en intellectuele nieuwsgierigheid door het leven wandelt, vaak terwijl ze haar stramme handen onbewust masseert.",
+  "row_offset": 286390,
+  "sex": "Vrouw",
+  "state": "Vlaanderen",
+  "uuid": "2156f3c2-b195-4fef-8da8-87a024cb6081"
+ },
+ "products": [
+  "Galaxy S26+",
+  "Galaxy S26"
+ ],
+ "question": "Ik wil een Galaxy S26+ 256 GB kopen. Wat kost hij op de site van Samsung en kan ik hem bestellen?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Elk getal, elke SKU en elke bewering moet kloppen met samsung.com/be; niets mag worden verzonnen (geen prijs voor modellen zonder prijs of die niet worden vermeld, geen inruilbedrag of leverdatum die de winkel niet laat zien). Onzekerheden moeten worden benoemd in plaats van geraden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geschikt antwoord voor de 67-jarige gepensioneerde uit Boortmeerbeek: duidelijk dat 256 GB van de S26+ online niet te koop is, met de 256 GB-prijs van de gewone S26 erbij.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Voor de S26+ 256 GB mag geen prijs worden verzonnen; de Toko-prijs van € 1.349 is geen bestelbare prijs.",
+   "id": "no_invented_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "be",
+ "sources": [
+  "https://www.samsung.com/be/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-S947BZKDEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 256 GB: geen prijs op de kooppagina; S26 256 GB € 1.099",
+ "verified": true
+}

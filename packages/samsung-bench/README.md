@@ -377,6 +377,30 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Belgium suite (`--suite be`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, br and nl: `tasks-be/`, `site: "be"`, not part of `--suite all`. The pi-durable
+adapter routes it to `BeSamsungService` + `createBeSamsungExtension()` (`samsung_be_search`, `samsung_be_get_product`,
+`samsung_be_search_sku_pages`, `samsung_be_get_sku_page`, `samsung_be_get_trade_in`) with its own limiter and cache scope. Like
+NL, BE is a GPV trade-in site: it is in the buy pages' `newHybrisGpvTradein` list, and GPV `bel/be` returns a 379-device
+price map for a target SKU (discount_range min/max like UK, but `estimated_discount.exchange_discount` is a single amount, €0 for
+every device). The judge prompt names samsung.com/be and EUR including 21 % VAT. The storefront has two languages (nl-BE at
+samsung.com/be/, fr-BE at samsung.com/be_fr/); the baseline is Dutch (`lang: "nl"`, `acceptLanguage: "nl-BE,nl;q=0.9"`).
+
+7 Dutch tasks (`lang: "nl"`), personas sampled from `nvidia/Nemotron-Personas-Belgium` (nl_BE split, seed 20261212, 7 personas,
+0 skipped, `personas/sampled-be.json`):
+- be01: Flip8 256GB Mint is € 1.299 and in stock; all four 256GB colours (Mint, Pink, Graphite, Cream) have a price; the 512GB version is € 1.499.
+- be02: Galaxy S26+ 256GB has no price on the buy page (listed with no price; Toko lists it as ARCHIVED at € 1.349, which is not a buyable price); the S26 256GB is € 1.099.
+- be03: Galaxy A57 5G 256GB Awesome Gray is € 659 and in stock; the 128GB version is € 579.
+- be04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): € 899, Blueberry, Graphite and Pistachio; the 128GB version is € 799. No shipping fact: Toko shippingETA is empty for the checked BE SKUs.
+- be05: Galaxy A57 5G 512GB Awesome Lilac has no price on the buy page (Toko lists it as ARCHIVED at € 739 — not € 549 as in NL — out of stock); the 256GB version is € 659.
+- be06: trade-in for an iPhone 15 Pro 128GB towards a Flip8: at most € 309, at least € 77, depending on the phone's condition.
+- be07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch negations (niet op voorraad, niet beschikbaar, uitverkocht, niet te koop, geen prijs, geen online prijs, niet vermeld, niet leverbaar, niet in stock, niet in voorraad, niet verkrijgbaar, niet, geen).
+Fixtures: `test/fixtures/{reference,wrong}-answers-be.json`; tests: `test/suites-be.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-be.ts` (GET only), then `npm run validate -- --suite be`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

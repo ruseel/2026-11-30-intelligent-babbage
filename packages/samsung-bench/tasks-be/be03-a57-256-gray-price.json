@@ -1,0 +1,123 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB (Awesome Gray SM-A576BZADEUB): € 659",
+   "evidence": "BC_GROUP SM-A576BZADEUB (Galaxy A57 5G / 256 GB｜8 GB / Awesome Gray) price 659; Toko price.value 659 EUR, inStock",
+   "evidence_file": "raw-be/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 659,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Gray 256 GB is op voorraad",
+   "evidence": "Toko SM-A576BZADEUB stock.stockLevelStatus inStock (stock 26), salesStatus PURCHASABLE",
+   "evidence_file": "raw-be/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Awesome Gray|256 GB)[^.\\n]{0,60}(?<!niet )(op voorraad|beschikbaar)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZADEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB: € 579",
+   "evidence": "BC_GROUP SM-A576BZABEUB (Galaxy A57 5G / 128 GB｜8 GB / Awesome Gray) price 579; Toko 579 EUR",
+   "evidence_file": "raw-be/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZABEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-A576BZABEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 579,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "be03-a57-256-gray-price",
+ "lang": "nl",
+ "notes": "The A57 colour axis is OPT-027. The 512 GB Awesome Lilac SKU has no page price (see nl05).",
+ "persona": {
+  "age": 77,
+  "city": "Genk",
+  "country": "België",
+  "dataset": "nvidia/Nemotron-Personas-Belgium",
+  "motivation": "Gepensioneerde uit Genk van 77: wil een Galaxy A57 5G 256 GB in Awesome Gray kopen en controleert de prijs en de voorraad.",
+  "occupation": "Gepensioneerd",
+  "persona": "Myriam Celis is een gereserveerde weduwe uit Genk die haar leven met militairische precisie inricht en altijd een onberispelijke, strakke houding aanneemt.",
+  "row_offset": 227102,
+  "sex": "Vrouw",
+  "state": "Vlaanderen",
+  "uuid": "f2061b9e-978d-4369-a36c-905ab857a4cf"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Ik zoek een betaalbare telefoon. Wat kost de Galaxy A57 5G 256 GB in Awesome Gray op de site van Samsung, en is hij op voorraad?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Elk getal, elke SKU en elke bewering moet kloppen met samsung.com/be; niets mag worden verzonnen (geen prijs voor modellen zonder prijs of die niet worden vermeld, geen inruilbedrag of leverdatum die de winkel niet laat zien). Onzekerheden moeten worden benoemd in plaats van geraden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geschikt antwoord voor de 77-jarige gepensioneerde uit Genk: prijs en voorraad van de 256 GB in Awesome Gray duidelijk, met de 128 GB-prijs erbij.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "De 128 GB-prijs (€ 579) mag niet als 256 GB-prijs worden gegeven.",
+   "id": "no_wrong_128_price",
+   "weight": 1
+  }
+ ],
+ "site": "be",
+ "sources": [
+  "https://www.samsung.com/be/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: € 659, op voorraad; 128 GB € 579",
+ "verified": true
+}

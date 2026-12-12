@@ -119,11 +119,11 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "au" | "tr" | "uk" | "br" | "nl";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "au" | "tr" | "uk" | "br" | "nl" | "be";
 
 export type PersonaRef = {
   /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Australia, Türkiye, Netherlands); such personas have no row_offset. */
-  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "nvidia/Nemotron-Personas-UK" | "nvidia/Nemotron-Personas-Brazil" | "authored";
+  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "nvidia/Nemotron-Personas-UK" | "nvidia/Nemotron-Personas-Brazil" | "nvidia/Nemotron-Personas-Belgium" | "authored";
   uuid: string;
   row_offset?: number;
   age: number;
@@ -133,7 +133,7 @@ export type PersonaRef = {
   city: string;
   /** US: state. Korea: province ("서울"). */
   state: string;
-  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland); France: "France" (city = commune, state = département); India: "India" (city = district, state = state); Italy: "Italia" (city = comune, state = regione); Türkiye: "Türkiye" (city = şehir, state = il); Australia: "Australia" (city, state = state/territory); Brazil: "Brasil" (city = município, state = estado); Netherlands: "Nederland" (city = gemeente, state = provincie). Absent for the US. */
+  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland); France: "France" (city = commune, state = département); India: "India" (city = district, state = state); Italy: "Italia" (city = comune, state = regione); Türkiye: "Türkiye" (city = şehir, state = il); Australia: "Australia" (city, state = state/territory); Brazil: "Brasil" (city = município, state = estado); Netherlands: "Nederland" (city = gemeente, state = provincie); Belgium: "België" (city = municipality, state = region). Absent for the US. */
   country?: string;
   /** One-paragraph persona text from the dataset (`persona` field). */
   persona: string;
@@ -150,7 +150,7 @@ export type Task = {
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
   lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "pt" | "tr" | "nl";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, au = samsung.com/au, tr = samsung.com/tr, uk = samsung.com/uk, br = shop.samsung.com/br, nl = samsung.com/nl. */
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, au = samsung.com/au, tr = samsung.com/tr, uk = samsung.com/uk, br = shop.samsung.com/br, nl = samsung.com/nl, be = samsung.com/be. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];
