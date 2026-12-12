@@ -1,0 +1,44 @@
+[
+ {
+  "code": "SM-A176BZKEAFA",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 5,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "ZAR",
+   "value": 5499.0,
+   "priceType": "BUY",
+   "formattedValue": "R 5 499,00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT"
+  ],
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "za-vat-tax",
+    "value": 15.0,
+    "absolute": false
+   }
+  ],
+  "isComingSoon": false,
+  "availableCoupons": []
+ }
+]

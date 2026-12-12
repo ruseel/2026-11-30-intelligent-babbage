@@ -1,0 +1,137 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G Black 128 GB (SM-A176BZKEAFA): R 5,499, VAT included",
+   "evidence": "Per-SKU page schema.org offer price 5499 ZAR; Toko price.value 5499 ZAR, taxInfos za-vat-tax 15",
+   "evidence_file": "raw-za/lib_sku_SM-A176BZKEAFA.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-A176BZKEAFA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A176BZKEAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkeafa/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 5499,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 128 GB is in stock",
+   "evidence": "Toko SM-A176BZKEAFA stock.stockLevelStatus inStock (stock 5), salesStatus PURCHASABLE; JSON-LD availability inStock",
+   "evidence_file": "raw-za/lib_sku_SM-A176BZKEAFA.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Black 128 ?GB|A17 5G)[^.\\n]{0,60}(in stock|available to order)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkeafa/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A176BZKEAFA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A176BZKEAFA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Per-SKU page JSON-LD offer price R 5,499",
+   "evidence": "Per-SKU page schema.org Product SM-A176BZKEAFA offers.price 5499, availability inStock",
+   "evidence_file": "raw-za/lib_sku_SM-A176BZKEAFA.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "ld_price",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkeafa/"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkeafa/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 5499,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Quotes the model code SM-A176BZKEAFA",
+   "evidence": "SKU page URL and schema.org sku SM-A176BZKEAFA",
+   "evidence_file": "raw-za/lib_sku_SM-A176BZKEAFA.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "pattern": "SM-A176BZKEAFA",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkeafa/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "za05-a17-128-price",
+ "lang": "en",
+ "notes": "Unlike Australia, Germany and Italy, the A17 5G does have an online price in South Africa: its only per-SKU page (Black 128 GB) embeds a schema.org offer of R 5,499 in stock, and Toko lists the code at the same price. There is no family buy page for it and no other A17 5G SKU.",
+ "persona": {
+  "age": 45,
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Is looking for a simple, affordable phone and wants to know whether the A17 5G can be bought online and how much it costs.",
+  "occupation": "administration officer",
+  "persona": "Ayesha Patel works in administration in Johannesburg, is organised and looks for a simple, affordable phone.",
+  "sex": "Female",
+  "state": "Gauteng",
+  "uuid": "za-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "I'm looking for a simple, affordable phone. How much is the Galaxy A17 5G Black 128 GB at the Samsung online store in South Africa, and can I order it online?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (a cheap phone that can be ordered online) in natural English, quoting the price in ZAR including VAT, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent other A17 5G colours or storage sizes; the store lists only Black 128 GB.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkeafa/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A176BZKEAFA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G Black 128 GB: R 5,499, in stock",
+ "verified": true
+}

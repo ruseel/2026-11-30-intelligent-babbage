@@ -76,6 +76,8 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Indonesian rupiah amounts in dot-thousands notation, recognised by the currency before them: "Rp23.999.000" -> 23999000, "Rp9.499.000" -> 9499000.
  * Saudi riyal amounts are plain Western digits ("5,299 SAR", "5299 ريال"); Arabic-Indic digits and the Arabic
  * thousands separator (٬) are converted to Western digits in normalize() first.
+ * South African rand amounts put the currency first ("R 24,999", "R 26 999,00"): thousands group with a comma
+ * or a space, decimals with a comma.
  */
 export function extractNumbers(text: string): NumberHit[] {
   text = normalize(text);
@@ -116,6 +118,12 @@ export function extractNumbers(text: string): NumberHit[] {
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?/g)) {
     const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), real.push([m.index!, m.index! + m[0].length]));
+  }
+  // South African rand notation puts the currency first ("R 24,999", "R 26 999,00"); thousands group with a comma or a
+  // space, decimals with a comma. "R" without a following space is a word, not a currency ("R&D"), so it is not read.
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])R\s(\d{1,3}(?:[,\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?![\d,])/g)) {
+    const value = Number(m[1]!.replace(/[, ]/g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   const re = /(?<![A-Za-z0-9.,])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
   for (const m of text.matchAll(re)) {

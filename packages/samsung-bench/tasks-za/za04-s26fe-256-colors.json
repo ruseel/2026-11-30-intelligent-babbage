@@ -1,0 +1,165 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: R 17,999 list price, VAT included",
+   "evidence": "BC_GROUP Galaxy S26 FE 256 GB SKUs price 17999; Toko SM-S741BZVVAFA price.value 17999 ZAR, taxInfos za-vat-tax 15",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 17999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours with a price on the buy page: Blueberry, Pistachio",
+   "evidence": "BC_GROUP Galaxy S26 FE 256 GB SKUs with price: SM-S741BZVVAFA Blueberry, SM-S741BLGVAFA Pistachio; SM-S741BZKVAFA Graphite has no page price",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "colors_256_priced",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE Graphite 256 GB listed by Toko at R 17,999",
+   "evidence": "Toko SM-S741BZKVAFA price.value 17999 ZAR (promotionPrice 16499), stock inStock (30), even though the S26 buy page carries no price for it",
+   "evidence_file": "raw-za/lib_sku_SM-S741BZKVAFA.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "graphite_256_toko",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BZKVAFA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S741BZKVAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s/galaxy-s26-fe-graphite-256gb-sm-s741bzkvafa/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 17999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Graphite 256 GB has no price on the S26 buy page",
+   "evidence": "BC_GROUP SM-S741BZKVAFA (Galaxy S26 FE / 256 GB｜8 GB / Graphite) price null",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "graphite_page_no_price",
+   "kind": "regex",
+   "pattern": "(Graphite 256 ?GB)[^.\\n]{0,80}(has no (page )?price|no price on (the )?(S26 )?buy page|isn't priced on)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZKVAFA.price",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "The Graphite 256 GB per-SKU page lists it as out of stock",
+   "evidence": "Per-SKU page schema.org Product SM-S741BZKVAFA offers price 16499, availability outOfStock, while Toko lists it inStock (30)",
+   "evidence_file": "raw-za/lib_sku_SM-S741BZKVAFA.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "graphite_ld_outofstock",
+   "kind": "regex",
+   "pattern": "(Graphite 256 ?GB)[^.\\n]{0,80}(page (says|lists|shows) (it as )?out of stock|listed as out of stock)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s/galaxy-s26-fe-graphite-256gb-sm-s741bzkvafa/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "ld.offers.availability",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-s/galaxy-s26-fe-graphite-256gb-sm-s741bzkvafa/"
+   }
+  }
+ ],
+ "id": "za04-s26fe-256-colors",
+ "lang": "en",
+ "notes": "The S26 FE 128 GB is R 15,499 (R 13,999 on promotion) in Blueberry and Graphite. Graphite 256 GB is the odd one out: no price on the S26 buy page (and getProduct does not query Toko for unpriced SKUs), yet its own per-SKU page lists it at R 17,999 / R 16,499 in stock via Toko while its JSON-LD says outOfStock at R 16,499.",
+ "persona": {
+  "age": 31,
+  "city": "Pretoria",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy S26 FE 256 GB and asks for its price and available colours.",
+  "occupation": "software developer",
+  "persona": "Johan van der Merwe works as a software developer in Pretoria, uses his phone for work and for photos and wants to know how much the 256 GB version costs and which colours it comes in.",
+  "sex": "Male",
+  "state": "Gauteng",
+  "uuid": "za-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "How much is the Galaxy S26 FE 256 GB on Samsung South Africa, and which colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (the 256 GB price and colours) in natural English, quoting prices in ZAR including VAT, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a page price for Graphite 256 GB or claim its JSON-LD and Toko agree; they disagree on stock.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S741BZVVAFA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S741BZKVAFA&fields=SIMPLE_INFO",
+  "https://www.samsung.com/za/smartphones/galaxy-s/galaxy-s26-fe-graphite-256gb-sm-s741bzkvafa/"
+ ],
+ "title": "Galaxy S26 FE 256 GB: R 17,999 (R 16,499 on promotion); priced colours Blueberry and Pistachio; Graphite 256 GB has no page price but Toko lists it",
+ "verified": true
+}

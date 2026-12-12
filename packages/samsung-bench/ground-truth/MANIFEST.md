@@ -344,6 +344,43 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
+## South Africa suite (tasks-za/) — raw-za/
+
+Fetched 2026-12-12 06:54 UTC (15:54 KST) with GET requests only, through `ZaSamsungService`
+(`scripts/snapshot-za.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-s26-ultra, galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKEAFA.json`
+(Galaxy A17 5G Black 128 GB: JSON-LD offer R 5,499 inStock, Toko R 5,499 inStock), `lib_sku_SM-A576BDBPAFA.json`
+and `lib_sku_SM-A576BZAPAFA.json` (Galaxy A57 5G Navy/Gray 256 GB: R 10,499 on promotion, inStock),
+`lib_sku_SM-S741BZKVAFA.json` (Galaxy S26 FE Graphite 256 GB: no page price, JSON-LD outOfStock at R 16,499,
+Toko R 17,999 / R 16,499 inStock) and `lib_sku_SM-S741BZVVAFA.json` (Galaxy S26 FE Blueberry 256 GB: R 17,999 /
+R 16,499 inStock). 27 facts, all verified. Source URLs: www.samsung.com/za/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/za/products?fields=SIMPLE_INFO`. Prices are ZAR including
+15 % VAT (`taxInfos`: za-vat-tax 15).
+
+The Flip8 is sold only at 256 GB (R 26,999 / R 24,999 on promotion; Mint and Cream low stock, 1 left each; Pink
+inStock 7, Graphite inStock 4) — there is no 512 GB Flip8 SKU in South Africa. Every Galaxy S26+ SKU and every
+Galaxy S26 512 GB SKU has no page price and no Toko entry, so neither can be ordered online; the S26 256 GB is
+R 20,999 / R 18,999 on promotion in five colours (Silver Shadow 256 GB has no price). The S26 Ultra is priced at
+256 GB (R 30,999 / R 26,999), 512 GB (R 35,999, no promotion) and 1 TB (R 43,499, Black only). The A57 5G is sold
+only at 256 GB / 8 GB (Awesome Gray and Awesome Navy, R 12,399 / R 10,499 on promotion); there is no 128 GB A57.
+The A17 5G DOES have an online price in South Africa (Black 128 GB, R 5,499, inStock) but has no family buy page;
+the other A17 per-SKU pages in the sitemap are the 4G A17. The Flip9 has no buy page (404) and no sitemap entry;
+the current Flip model is the Flip8.
+
+The S26 FE Graphite 256 GB is the odd one out: no price on the S26 buy page (and `getProduct` only queries Toko
+for SKUs with a page price, so it shows no live price for it), yet its own per-SKU page lists it at R 17,999 /
+R 16,499 in stock via Toko while its JSON-LD says out of stock at R 16,499 — so the task is framed as "no price
+on the buy page, but listed via its per-SKU page/Toko", like NL's ARCHIVED precedent.
+
+Not graded: trade-in amounts per device (ZA is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+zaf/za returns 404 and gbr/za returns 404 StorePromoDetailsNotFound; the buy pages carry no tradeInText or
+tradeInDiscountPrice at all — the Flip8 page only has the disclaimer that the trade-in value is device and grading
+dependent), installments (EIP 12 months at 22.25 %) and offers.
+The ZA personas are authored (`personas/authored-za.json`): there is no Nemotron-Personas South Africa dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
 ## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa) — raw-crosscheck.json
 
 The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL and SA

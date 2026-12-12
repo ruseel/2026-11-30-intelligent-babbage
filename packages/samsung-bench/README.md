@@ -447,6 +447,28 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## South Africa suite (`--suite za`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, nl and sa: `tasks-za/`, `site: "za"`, not part of `--suite all`. The pi-durable
+adapter routes it to `ZaSamsungService` + `createZaSamsungExtension()` (`samsung_za_search`, `samsung_za_get_product`,
+`samsung_za_search_sku_pages`, `samsung_za_get_sku_page`) with its own limiter and cache scope. There is no ZA trade-in tool:
+no public GET endpoint quotes a device (ZA is not in the buy pages' `newHybrisGpvTradein` list, GPV `zaf/za` answers 404).
+The judge prompt names samsung.com/za and ZAR including 15 % VAT. The site is in English (`lang="en-ZA"`).
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-za.json`: there is no Nemotron-Personas South Africa dataset on
+Hugging Face as of 2026-12-12):
+- za01: Flip8 256GB Mint is R 26,999 (R 24,999 on promotion), low in stock (1 left); all four 256GB colours (Mint, Pink, Graphite, Cream) have a price. There is no 512GB Flip8 in South Africa.
+- za02: Galaxy S26+ 256GB Black has no online price at all (no page price, no Toko entry); the S26 256GB is R 20,999 (R 18,999 on promotion).
+- za03: Galaxy A57 5G 256GB Awesome Gray is R 10,499 on promotion (list R 12,399) and in stock; the 256GB colours are Awesome Gray and Awesome Navy. There is no 128GB A57 in South Africa.
+- za04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): R 17,999 (R 16,499 on promotion), Blueberry and Pistachio. Graphite 256GB has no price on the buy page, but Toko lists it at R 17,999 in stock while its per-SKU page's JSON-LD says out of stock at R 16,499.
+- za05: Galaxy A17 5G Black 128GB is R 5,499 and in stock (model code SM-A176BZKEAFA). Unlike DE/IT/AU, the A17 5G does have an online price in South Africa.
+- za06: trade-in for an S21 towards a Flip8: no exact amount is published; the page only says the trade-in value is device and grading dependent (capability boundary).
+- za07: Galaxy Z Flip9 is not sold.
+
+The fact checks read ZAR notation ("R 24,999", "R 26 999,00") and English negations (not in stock, no price, not sold, not listed, not available, out of stock).
+Fixtures: `test/fixtures/{reference,wrong}-answers-za.json`; tests: `test/suites-za.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-za.ts` (GET only), then `npm run validate -- --suite za`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -15,6 +15,7 @@ import type { Task } from "./types.ts";
  *   it = tasks-it/  (samsung.com/it in Italian, authored personas, samsung_it_* tools)
  *   au = tasks-au/  (samsung.com/au in English, authored personas, samsung_au_* tools)
  *   tr = tasks-tr/  (samsung.com/tr in Turkish, authored personas, samsung_tr_* tools)
+ *   za = tasks-za/  (samsung.com/za in English, authored personas, samsung_za_* tools)
  *   es = tasks-es/  (samsung.com/es in Spanish, authored personas, samsung_es_* tools)
  *   sa = tasks-sa/  (samsung.com/sa in Arabic, authored personas, samsung_sa_* tools)
  *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
@@ -22,10 +23,10 @@ import type { Task } from "./types.ts";
  *   id = tasks-id/  (samsung.com/id in Indonesian, authored personas, samsung_id_* tools)
  *   nl = tasks-nl/  (samsung.com/nl in Dutch, authored personas, samsung_nl_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", za: "tasks-za" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, es, au, tr, sa, uk, br, id and nl storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `es`, `au`, `tr`, `sa`, `uk`, `br`, `id`, `nl`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, es, au, tr, sa, uk, br, id, nl and za storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `es`, `au`, `tr`, `sa`, `uk`, `br`, `id`, `nl`, `za`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {

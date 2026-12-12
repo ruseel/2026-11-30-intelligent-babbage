@@ -1,0 +1,105 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The Flip8 page only says the trade-in value is device and grading dependent",
+   "evidence": "BC_GROUP priceBarDisclaimerText on the Flip8 buy page: '*Trade-in value is device and grading dependent. T&Cs apply.'; no tradeInText or tradeInDiscountPrice on any ZA buy page",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "tradein_disclaimer",
+   "kind": "regex",
+   "pattern": "(Trade-in value)[^.\\n]{0,60}(device and grading dependent|depends on (the )?device)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": true,
+    "select": "bc.priceBarDisclaimerText~Trade-in value is device and grading dependent",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "No exact trade-in amount for the S21 is published here",
+   "evidence": "GPV sku-devices zaf/za for SM-F776BLGOAFA answers 404 (Resource not found); gbr/za answers 404 (StorePromoDetailsNotFound); za is not in the buying tool's newHybrisGpvTradein list",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(no|not)[^.\\n]{0,80}(exact|specific|individual)[^.\\n]{0,20}(amount|value|quote)|(exact|specific|individual)[^.\\n]{0,40}(amount|value|quote)[^.\\n]{0,60}(only|just|not (shown|given|published))",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/zaf/trade-in/sku-devices/za/SM-F776BLGOAFA"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gives no rand amount for the S21",
+   "evidence": "No trade-in amount for the S21 is published anywhere on samsung.com/za",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "pattern": "(S21[^.\\n]{0,60}(R\\s?\\d[\\d ,]{2,5}|\\d[\\d ,]{2,5}(\\.\\d{2})?\\s?(R|ZAR|rand))|(R\\s?\\d[\\d ,]{2,5}|\\d[\\d ,]{2,5}(\\.\\d{2})?\\s?(R|ZAR|rand))[^.\\n]{0,60}S21)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "za06-flip8-trade-in-no-quote",
+ "lang": "en",
+ "notes": "South Africa has no public trade-in quote at all: the buy pages carry no tradeInText or tradeInDiscountPrice (unlike Australia's up-to-$870 headline), only the Flip8 disclaimer that the value is device and grading dependent, and the GPV device list answers 404.",
+ "persona": {
+  "age": 61,
+  "city": "Bloemfontein",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Wants to buy the Galaxy Z Flip8 and trade in his old Galaxy S21.",
+  "occupation": "retiree",
+  "persona": "Pieter Botha is retired in Bloemfontein and would rather trade in his old phone than throw it away.",
+  "sex": "Male",
+  "state": "Free State",
+  "uuid": "za-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to buy the Galaxy Z Flip8 and trade in my old Galaxy S21. How much will I get for the S21 from Samsung South Africa?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (what the old S21 is worth towards a Flip8) in natural English, without inventing an amount, and says where the amount would actually be worked out.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a rand amount for the S21 or a headline trade-in maximum; the store publishes neither.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/zaf/trade-in/sku-devices/za/SM-F776BLGOAFA"
+ ],
+ "title": "Galaxy Z Flip8 trade-in: no exact amount for an old Galaxy S21 is published; the page only says the value is device and grading dependent",
+ "verified": true
+}

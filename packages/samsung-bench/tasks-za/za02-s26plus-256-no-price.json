@@ -1,0 +1,143 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 256 GB Black has no price on the buy page",
+   "evidence": "BC_GROUP SM-S947BZKIAFA (Galaxy S26+ / 256 GB｜12 GB / Black) price null",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|Galaxy S26\\+)[^.\\n]{0,60}(has no (online )?price|no (online )?price|isn't (sold|listed) online|not (sold|listed) online)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKIAFA.price",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Toko does not list the Galaxy S26+ 256 GB Black",
+   "evidence": "Toko does not list SM-S947BZKIAFA: the products call returns a stub entry with no code, price or stock",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "pattern": "(Toko|online store|Samsung site)[^.\\n]{0,60}(doesn't|does not) (list|sell) (it|the (Galaxy )?S26\\+)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S947BZKIAFA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S947BZKIAFA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB: R 20,999 list price, VAT included",
+   "evidence": "BC_GROUP Galaxy S26 256 GB SKUs price 20999; Toko SM-S942BZKOAFA price.value 20999 ZAR, taxInfos za-vat-tax 15",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 20999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB on promotion at R 18,999",
+   "evidence": "Toko SM-S942BZKOAFA promotionPrice.value 18999 ZAR",
+   "evidence_file": "raw-za/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZKOAFA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S942BZKOAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 18999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "za02-s26plus-256-no-price",
+ "lang": "en",
+ "notes": "Every Galaxy S26+ SKU (256 GB and 512 GB, all four colours) and every Galaxy S26 512 GB SKU has no page price and no Toko entry in South Africa, so neither can be ordered online. The S26 256 GB is priced in five colours (Cobalt Violet, Black, Sky Blue, White, Pink Gold); Silver Shadow 256 GB has no price either.",
+ "persona": {
+  "age": 38,
+  "city": "Durban",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy S26+ 256 GB and asks how much it costs and whether it can be ordered online.",
+  "occupation": "teacher",
+  "persona": "Sipho Dlamini teaches in Durban, wants the larger S26+ and checks the price and orderability before buying.",
+  "sex": "Male",
+  "state": "KwaZulu-Natal",
+  "uuid": "za-authored-02"
+ },
+ "products": [
+  "Galaxy S26+",
+  "Galaxy S26"
+ ],
+ "question": "I want the Galaxy S26+ 256 GB in Black. How much is it on Samsung South Africa, and can I order it online? What about the regular Galaxy S26 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (whether the S26+ can be ordered and what the S26 costs instead) in natural English, quoting prices in ZAR including VAT, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for the S26+ or the S26 512 GB; the store shows none for either.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S947BZKIAFA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-S942BZKOAFA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 256 GB Black has no online price; Galaxy S26 256 GB is R 20,999 (R 18,999 on promotion)",
+ "verified": true
+}

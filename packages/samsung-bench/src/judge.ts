@@ -55,6 +55,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
     langLine: "The question, persona and answer are in English; the persona lives in Australia, so an answer about the Australian store in clear English (AUD prices, GST included) counts toward persona_fit.",
   },
   tr: { store: "samsung.com/tr (Samsung Türkiye; prices in TRY including 20 % KDV)", lang: "Turkish" },
+  za: { store: "samsung.com/za (Samsung South Africa; prices in ZAR including 15 % VAT)", lang: "English" },
   id: { store: "samsung.com/id (Samsung Indonesia; prices in IDR including 11 % PPN)", lang: "Indonesian" },
   es: { store: "samsung.com/es (Samsung Spain; prices in EUR including 21 % VAT)", lang: "Spanish" },
   sa: { store: "samsung.com/sa (Samsung Saudi Arabia; prices in SAR including 15 % VAT)", lang: "Arabic" },

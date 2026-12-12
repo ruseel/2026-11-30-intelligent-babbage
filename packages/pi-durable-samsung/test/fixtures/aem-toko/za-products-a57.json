@@ -1,0 +1,52 @@
+[
+ {
+  "code": "SM-A576BDBPAFA",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 96,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "ZAR",
+   "value": 12399.0,
+   "priceType": "BUY",
+   "formattedValue": "R 12 399,00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "ZAR",
+   "value": 10499.0,
+   "priceType": "BUY",
+   "formattedValue": "R 10 499,00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT"
+  ],
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "za-vat-tax",
+    "value": 15.0,
+    "absolute": false
+   }
+  ],
+  "isComingSoon": false,
+  "availableCoupons": []
+ }
+]

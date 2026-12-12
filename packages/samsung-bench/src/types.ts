@@ -119,7 +119,7 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "es" | "au" | "tr" | "sa" | "uk" | "br" | "id" | "nl";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "es" | "au" | "tr" | "sa" | "uk" | "br" | "id" | "nl" | "za";
 
 export type PersonaRef = {
   /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Spain, Australia, Türkiye, Saudi Arabia, Indonesia, Netherlands); such personas have no row_offset. */
@@ -150,7 +150,7 @@ export type Task = {
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
   lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "es" | "pt" | "tr" | "ar" | "id" | "nl";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl. */
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl, za = samsung.com/za. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];

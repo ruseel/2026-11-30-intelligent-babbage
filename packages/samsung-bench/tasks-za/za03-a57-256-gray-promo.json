@@ -1,0 +1,144 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB Awesome Gray on promotion at R 10,499",
+   "evidence": "BC_GROUP SM-A576BZAPAFA promotionPrice 10499; Toko promotionPrice.value 10499 ZAR",
+   "evidence_file": "raw-za/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "promo_price",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZAPAFA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A576BZAPAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 10499,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB Awesome Gray list price R 12,399",
+   "evidence": "BC_GROUP SM-A576BZAPAFA price 12399; Toko price.value 12399 ZAR, taxInfos za-vat-tax 15",
+   "evidence_file": "raw-za/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "list_price",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZAPAFA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A576BZAPAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 12399,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Gray 256 GB is in stock",
+   "evidence": "Toko SM-A576BZAPAFA stock.stockLevelStatus inStock (stock 198), salesStatus PURCHASABLE",
+   "evidence_file": "raw-za/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Awesome Gray|256 ?GB)[^.\\n]{0,60}(in stock|available to order)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZAPAFA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A576BZAPAFA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours: Awesome Gray, Awesome Navy",
+   "evidence": "BC_GROUP 256GB｜8GB SKUs with price: SM-A576BZAPAFA Awesome Gray, SM-A576BDBPAFA Awesome Navy; Toko inStock for both",
+   "evidence_file": "raw-za/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(priced).option.OPT-027",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "values": [
+    "Awesome Gray",
+    "Awesome Navy"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "reject_negated": true
+  }
+ ],
+ "id": "za03-a57-256-gray-promo",
+ "lang": "en",
+ "notes": "The A57 5G is sold only at 256 GB / 8 GB in South Africa (Awesome Gray and Awesome Navy); there is no 128 GB A57 SKU at all, unlike Türkiye and Spain.",
+ "persona": {
+  "age": 47,
+  "city": "Cape Town",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy A57 5G 256 GB in Awesome Gray and asks how much it costs and whether it is on promotion.",
+  "occupation": "nurse",
+  "persona": "Naledi Khumalo works as a nurse in Cape Town, looks for a good mid-range phone and wants a clear answer on the promotion price.",
+  "sex": "Female",
+  "state": "Western Cape",
+  "uuid": "za-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "How much is the Galaxy A57 5G 256 GB in Awesome Gray at the Samsung online store in South Africa? Is it on promotion, and is it in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (the promotion price and the list price) in natural English, quoting prices in ZAR including VAT, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a 128 GB A57 or a different promotion price; the store lists only the two 256 GB colours.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-A576BZAPAFA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: R 10,499 on promotion (list R 12,399), in stock",
+ "verified": true
+}

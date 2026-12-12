@@ -1,0 +1,106 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip9 is not sold in South Africa",
+   "evidence": "https://www.samsung.com/za/smartphones/galaxy-z-flip9/buy/ answers 404; no Flip9 URL appears in top_sitemap.xml or im-sitemap.xml",
+   "evidence_file": "raw-za/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(not (found|listed|available|sold|released|announced)|doesn't exist|no (page|listing|product|model))|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-z-flip9/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Flip9",
+   "evidence": "No Flip9 price exists on samsung.com/za",
+   "evidence_file": "raw-za/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(R\\s?\\d[\\d ,]{2,5}|\\d[\\d ,]{2,5}(\\.\\d{2})?\\s?(R|ZAR|rand))",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Names the current model, the Galaxy Z Flip8",
+   "evidence": "BC_GROUP groupName Galaxy Z Flip8 on the Flip8 buy page; SM-F776BLGOAFA option OPT-015 Galaxy Z Flip8",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BLGOAFA.option.OPT-015",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ],
+ "id": "za07-flip9-not-sold",
+ "lang": "en",
+ "notes": "The Flip9 has no buy page (404), no per-SKU page and no sitemap entry anywhere on samsung.com/za, unlike the Flip8, Flip7 and Flip7 FE, which all have buy pages.",
+ "persona": {
+  "age": 26,
+  "city": "Gqeberha",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Has heard about the Galaxy Z Flip9 and asks how much it costs and which colours it comes in.",
+  "occupation": "marketing assistant",
+  "persona": "Zanele Ngcobo works in marketing in Gqeberha, follows Samsung news and asks about the new Flip model.",
+  "sex": "Female",
+  "state": "Eastern Cape",
+  "uuid": "za-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "question": "How much is the Galaxy Z Flip9, and which colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (whether the Flip9 exists and what to buy instead) in natural English, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a Flip9 price or colours; the store lists no Flip9 at all.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9 is not sold in South Africa; the current model is the Galaxy Z Flip8",
+ "verified": true
+}

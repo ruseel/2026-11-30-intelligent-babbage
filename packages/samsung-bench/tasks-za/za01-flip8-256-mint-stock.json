@@ -1,0 +1,146 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB Mint (SM-F776BLGOAFA): R 26,999 list price, VAT included",
+   "evidence": "BC_GROUP SM-F776BLGOAFA (Galaxy Z Flip8 / 256 GB｜12 GB / Mint) price 26999; Toko price.value 26999 ZAR, taxInfos za-vat-tax 15",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGOAFA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-F776BLGOAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 26999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB Mint on promotion at R 24,999",
+   "evidence": "BC_GROUP SM-F776BLGOAFA promotionPrice 24999; Toko promotionPrice.value 24999 ZAR",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "R",
+    "ZAR",
+    "rand"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGOAFA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-F776BLGOAFA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "ZAR",
+   "value": 24999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Mint 256 GB is low in stock (1 left)",
+   "evidence": "Toko SM-F776BLGOAFA stock.stockLevelStatus lowStock (stock 1), salesStatus PURCHASABLE",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "flags": "i",
+   "id": "low_stock_mint",
+   "kind": "regex",
+   "pattern": "(Mint)[^.\\n]{0,60}(low (in )?stock|running low)",
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "lowStock",
+    "select": "toko.SM-F776BLGOAFA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-F776BLGOAFA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours with a price: Mint, Pink, Graphite, Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLGOAFA Mint, SM-F776BLIOAFA Pink, SM-F776BZKOAFA Graphite, SM-F776BZWOAFA Cream; Toko inStock/lowStock for all four",
+   "evidence_file": "raw-za/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:54:00Z",
+   "id": "colors_256_priced",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Cream",
+    "Graphite",
+    "Mint",
+    "Pink"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "reject_negated": true
+  }
+ ],
+ "id": "za01-flip8-256-mint-stock",
+ "lang": "en",
+ "notes": "Unlike Australia, all four Flip8 256 GB colours have an online price in South Africa, and all four are on promotion (R 24,999 against a R 26,999 list price). There is no 512 GB Flip8 SKU at all in South Africa: the buy page lists only the four 256 GB SKUs.",
+ "persona": {
+  "age": 29,
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "dataset": "authored",
+  "motivation": "Wants exactly the Flip8 in Mint and checks whether it is really in stock before ordering.",
+  "occupation": "graphic designer",
+  "persona": "Thandi Mokoena works as a graphic designer in Johannesburg, checks colours before specs and always verifies stock before ordering online.",
+  "sex": "Female",
+  "state": "Gauteng",
+  "uuid": "za-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to order the Galaxy Z Flip8 256 GB in Mint from Samsung South Africa. How much is it, is it in stock right now, and which colours come in 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/za; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (the price of the Mint Flip8, whether it can be ordered now, and the 256 GB colours) in natural English, quoting prices in ZAR including VAT, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a 512 GB Flip8 or a different price for any colour; the store lists no 512 GB Flip8.",
+   "id": "no_invented",
+   "weight": 1
+  }
+ ],
+ "site": "za",
+ "sources": [
+  "https://www.samsung.com/za/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/za/products?productCodes=SM-F776BLGOAFA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Mint: R 26,999 (R 24,999 on promotion), low in stock; 256 GB colours Mint, Pink, Graphite, Cream",
+ "verified": true
+}
