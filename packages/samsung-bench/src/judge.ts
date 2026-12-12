@@ -111,6 +111,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   fi: { store: "samsung.com/fi (Samsung Suomi; prices in EUR including 25.5 % ALV)", lang: "Finnish" },
   cz: { store: "samsung.com/cz (Samsung Czechia; prices in CZK including 21 % VAT)", lang: "Czech" },
   pe: { store: "samsung.com/pe (Samsung Perú; prices in PEN including 18 % IGV)", lang: "Spanish" },
+  n_africa: { store: "samsung.com/n_africa (Samsung North Africa — Algeria, Morocco, Tunisia; prices in MAD including 20 % VAT)", lang: "French" },
 };
 
 /** The judge's system prompt for a task's storefront. */

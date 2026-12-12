@@ -56,7 +56,7 @@ export type TokoStockInfo = { code: string; stock?: TokoStock };
  */
 export type TokoLookup<T> = { found: T[]; unknown: string[] };
 
-export const tokoBase = (site: AemTokoSite) => `${site.tokoOrigin}/tokocommercewebservices/v2/${site.siteCode}`;
+export const tokoBase = (site: AemTokoSite) => `${site.tokoOrigin}/tokocommercewebservices/v2/${site.tokoSiteCode ?? site.siteCode}`;
 
 export const tokoUrls = {
   products: (site: AemTokoSite, codes: string[]) => `${tokoBase(site)}/products?productCodes=${codeList(codes)}&fields=SIMPLE_INFO`,

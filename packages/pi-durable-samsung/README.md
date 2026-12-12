@@ -323,6 +323,15 @@ src/markets/pe/        PeSamsungService, createPeSamsungExtension(): samsung_pe_
                        (pe-vat-tax 18). No trade-in: PE values only come from servicesv2; the S26 page carries only the
                        general "Plan Canje Galaxy" notice (up to S/ 3,180). The Galaxy Z Flip8 and Galaxy Z Flip9 are not
                        sold in Peru at all. Export "pi-durable-samsung/pe".
+src/markets/n_africa/ NAfricaSamsungService, createNAfricaSamsungExtension(): samsung_n_africa_search / samsung_n_africa_get_product for family buy
+                        pages (BC_GROUP; the S26 / S26 Ultra buy pages are listed only in top_sitemap.xml), samsung_n_africa_search_sku_pages /
+                        samsung_n_africa_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G and Galaxy A17, all
+                        of whose per-SKU pages are in im-sitemap.xml; the A17 has no family buy page; the S26 FE has none either,
+                        sold as an OPT-015 model option of the galaxy-s26 page). The storefront is shared (Algérie, Maroc, Tunisie
+                        all link to samsung.com/n_africa) but the store is Morocco's: prices in MAD (not DZD), Toko store code ma
+                        (site.tokoSiteCode), ma-vat-tax 20. No trade-in: GPV mar/dza/tun/gbr sku-devices are 404s; the absence is
+                        declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and
+                        Flip9 are not sold; the newest Flip listed is the Flip6 (buy URL 301, no prices). Export "pi-durable-samsung/n_africa".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
