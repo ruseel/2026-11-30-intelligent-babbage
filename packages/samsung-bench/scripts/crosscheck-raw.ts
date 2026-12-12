@@ -15,9 +15,9 @@ import type { ExpectedFact, RawBinding, RawValue } from "../src/types.ts";
 const ROOT = new URL("..", import.meta.url).pathname;
 const GT = join(ROOT, "ground-truth");
 const DIGEST = join(GT, "raw-crosscheck.json");
-const LANG: Record<string, string> = { jp: "ja-JP,ja;q=0.9", cn: "zh-CN,zh;q=0.9", ca: "en-CA,en;q=0.9", de: "de-DE,de;q=0.9", fr: "fr-FR,fr;q=0.9", in: "en-IN,en;q=0.9", it: "it-IT,it;q=0.9", tr: "tr-TR,tr;q=0.9", au: "en-AU,en;q=0.9", uk: "en-GB,en;q=0.9", br: "pt-BR,pt;q=0.9", id: "id-ID,id;q=0.9", nl: "nl-NL,nl;q=0.9" };
+const LANG: Record<string, string> = { jp: "ja-JP,ja;q=0.9", cn: "zh-CN,zh;q=0.9", ca: "en-CA,en;q=0.9", de: "de-DE,de;q=0.9", fr: "fr-FR,fr;q=0.9", in: "en-IN,en;q=0.9", it: "it-IT,it;q=0.9", tr: "tr-TR,tr;q=0.9", sa: "ar-SA,ar;q=0.9", au: "en-AU,en;q=0.9", uk: "en-GB,en;q=0.9", br: "pt-BR,pt;q=0.9", id: "id-ID,id;q=0.9", nl: "nl-NL,nl;q=0.9" };
 /** GET-only hosts and paths; Toko servicesv2, carts and checkout are never reachable from here. */
-const ALLOWED = /^https:\/\/(?:www\.samsung\.com\/(?:jp|ca|de|fr|in|it|au|tr|uk|br|id|nl)\/|shop\.samsung\.com\/br\/|www\.samsung\.com\.cn\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:jp|ca|de|fr|it|au|uk|id|nl)\/products\?|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/products\?|p1-smi-api-cdn\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:in|tr)\/products\?|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/(?:jpn|gbr|ita|aus|tur|idn|nld)\/trade-in\/sku-devices\/)/;
+const ALLOWED = /^https:\/\/(?:www\.samsung\.com\/(?:jp|ca|de|fr|in|it|au|tr|sa|uk|br|id|nl)\/|shop\.samsung\.com\/br\/|www\.samsung\.com\.cn\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:jp|ca|de|fr|it|au|sa|uk|id|nl)\/products\?|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/products\?|p1-smi-api-cdn\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:in|tr)\/products\?|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/(?:jpn|gbr|ita|aus|tur|sau|idn|nld)\/trade-in\/sku-devices\/)/;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36";
 
 export type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue | { error: string }; ok: boolean; status: number; sha256: string; fetchedAt: string };

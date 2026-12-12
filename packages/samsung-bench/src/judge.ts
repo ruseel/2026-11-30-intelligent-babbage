@@ -56,6 +56,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   },
   tr: { store: "samsung.com/tr (Samsung Türkiye; prices in TRY including 20 % KDV)", lang: "Turkish" },
   id: { store: "samsung.com/id (Samsung Indonesia; prices in IDR including 11 % PPN)", lang: "Indonesian" },
+  sa: { store: "samsung.com/sa (Samsung Saudi Arabia; prices in SAR including 15 % VAT)", lang: "Arabic" },
   uk: {
     store: "samsung.com/uk (Samsung UK; prices in GBP including 20 % VAT)",
     lang: "English",

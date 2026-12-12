@@ -1,6 +1,6 @@
 # Run nl-mock-oracle
 
-Adapter `mock:oracle`, judge off, graded 2026-12-12T05:33:08.536Z. Pass 7/7, mean score 100.0%, deterministic 100.0%, judge n/a.
+Adapter `mock:oracle`, judge off, graded 2026-12-12T06:00:26.837Z. Pass 7/7, mean score 100.0%, deterministic 100.0%, judge n/a.
 
 | category | tasks | passed | mean score |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Adapter `mock:oracle`, judge off, graded 2026-12-12T05:33:08.536Z. Pass 7/7, mea
 
 
 
-status ok, 6 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/, https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO)
+status ok, 17 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/, https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO)
 
 | fact | kind | result | detail |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Judge skipped: judge disabled (--no-judge or no key)
 
 
 
-status ok, 6 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-s26/buy/, https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-S947BZKDEUB&fields=SIMPLE_INFO)
+status ok, 97 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-s26/buy/, https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-S947BZKDEUB&fields=SIMPLE_INFO)
 
 | fact | kind | result | detail |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Judge skipped: judge disabled (--no-judge or no key)
 
 
 
-status ok, 6 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-a/galaxy-a57-5g/buy/, https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO)
+status ok, 97 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-a/galaxy-a57-5g/buy/, https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO)
 
 | fact | kind | result | detail |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Judge skipped: judge disabled (--no-judge or no key)
 
 
 
-status ok, 5 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-s26/buy/)
+status ok, 95 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-s26/buy/)
 
 | fact | kind | result | detail |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Judge skipped: judge disabled (--no-judge or no key)
 
 
 
-status ok, 1 ms; citation ok (https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB, https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/)
+status ok, 23 ms; citation ok (https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB, https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/)
 
 | fact | kind | result | detail |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Judge skipped: judge disabled (--no-judge or no key)
 
 
 
-status ok, 1 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-z-flip9/buy/, https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/)
+status ok, 23 ms; citation ok (https://www.samsung.com/nl/smartphones/galaxy-z-flip9/buy/, https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/)
 
 | fact | kind | result | detail |
 |---|---|---|---|
