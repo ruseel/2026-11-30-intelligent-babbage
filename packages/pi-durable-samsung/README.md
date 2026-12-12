@@ -107,6 +107,15 @@ src/markets/mx/        MxSamsungService, createMxSamsungExtension(): samsung_mx_
                        but no offer; Toko lists the codes but outOfStock). MXN including 16 % IVA. No trade-in: MX values only
                        come from servicesv2. The S26/S26+ have no page price (only the S26 FE 256 GB is priced, $19,299) and no
                        promotionPrice was found on any live-checked MX SKU. Export "pi-durable-samsung/mx".
+src/markets/ch/        ChSamsungService, createChSamsungExtension(): samsung_ch_search / samsung_ch_get_product for family buy
+                       galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_ch_search_sku_pages / samsung_ch_get_sku_page
+                       Toko entry, like DE/IT). CHF including 8.1 % VAT (plus the absolute ch-weee-tax 0.19 and ch-copy-tax
+                       4.56). The site is in German (French mirror at /ch_fr/; /ch_de/ and /ch_it/ are 404s).
+                       No online price for the Flip8 Mint (either storage), Pink 256 GB, several S26+ variants, S26 FE Blueberry
+                       128 GB, any A57 5G 128 GB variant or the A17 5G; the S26 FE has promotion prices. The A57 5G 128 GB
+                       per-SKU pages carry stray JSON-LD offers (320.93–419 CHF) with an empty list price, which are not shop
+                       prices. No trade-in: CH values only come from servicesv2.
+                       Export "pi-durable-samsung/ch".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

@@ -401,9 +401,43 @@ The PL personas are authored (`personas/authored-pl.json`): there is no Nemotron
 2026-12-12; a Poland edition with SpeakLeash is planned but not released); sampling was not possible, so 7 personas were
 written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa, mx, pl) — raw-crosscheck.json
+## Switzerland suite (tasks-ch/) — raw-ch/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL, SA, MX and PL
+Fetched 2026-12-12 05:57–05:58 UTC (14:57–14:58 KST) with GET requests only, through `ChSamsungService`
+(`scripts/snapshot-ch.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKA` + `EUE.json` (Galaxy A17 5G Black 128 GB:
+no offer, no Toko entry), `lib_sku_SM-A576BDBBEUE.json` (Galaxy A57 5G Navy 128 GB: stray JSON-LD offers 320.93 CHF
+outOfStock, no Toko price), `lib_sku_SM-A576BZABEUE.json` (Galaxy A57 5G Gray 128 GB: stray JSON-LD offer 419 CHF
+outOfStock, no Toko price) and `lib_sku_SM-A576BZVDEUE.json` (Galaxy A57 5G Lilac 256 GB: 549 CHF, promotion 349 CHF,
+outOfStock), `lib_sku_SM-S741BZVGEUE.json` (Galaxy S26 FE Blueberry 256 GB: offer 629 CHF, live 729/629 CHF inStock).
+25 facts, all verified. Source URLs: www.samsung.com/ch/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/ch/products?fields=SIMPLE_INFO`. Prices are CHF including 8.1 % VAT
+(`taxInfos`: ch-vat-tax 8.1), plus absolute ch-weee-tax 0.19 and ch-copy-tax 4.56 (5.32 on the S26 512 GB SKU).
+
+The storefront is German (`lang="de-CH"`, samsung.com/ch/; the French mirror /ch_fr/ exists but is not used, /ch_de/ and
+/ch_it/ are 404). Unlike SA, most Flip8 SKUs are priced: 256 GB is 1,149 CHF and 512 GB 1,299 CHF (promotion 1,199 CHF);
+only Mint (both storages) and Pink 256 GB have no online price. The S26 256 GB is 979 CHF in every colour and the S26+
+256 GB is 1,159 CHF, but several S26+ variants (Sky Blue both storages, Silver Shadow both, Pink Gold 512 GB, Black 512 GB,
+White 256 GB) have no price; Pink Gold 512 GB is 1,129 CHF and out of stock. The live S26 `groupName` is `CH_M1/M2`, not
+"Galaxy S26". S26 FE has no family buy page (404); it is sold through the S26 buy page's OPT-015 model axis and per-SKU
+pages, whose JSON-LD offer price is the promotion price (629 CHF) while Toko's live price is 729 CHF. The A57 has no RAM
+axis in Switzerland (unlike SA): storage is 128/256/512 GB only, and all 128 GB variants are unpriced in BC_GROUP and
+Toko — the per-SKU pages still carry stray JSON-LD offers with an empty `list_price` (Navy 320.93 CHF, Gray 419 CHF,
+Icyblue 319 CHF, Lilac 419 CHF, all outOfStock), which are NOT shop prices and must never be quoted as such. The A17 5G
+has no family buy page (404) and no online price at all (per-SKU pages carry a schema.org Product with no offer; Toko
+returns skeletons for all 3 codes). Flip9 is not sold (buy page 404, no sitemap mention).
+
+Not graded: trade-in amounts per device (CH is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices che/ch
+returns 404 TradeInDeviceNotFound; the only public figure is the buy pages' trade-in service headline, "Bis zu CHF 542*
+für dein Altgerät!" on Flip8/S26/S26 Ultra, and the A57 page's tradeInDiscountPrice is "0"), installments and offers.
+The CH personas are authored (`personas/authored-ch.json`): there is no Nemotron-Personas Switzerland dataset on Hugging
+Face (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany
+as of 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX and PL
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -415,7 +449,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

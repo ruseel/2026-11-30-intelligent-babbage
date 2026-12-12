@@ -492,6 +492,29 @@ The fact checks read Polish zloty notation ("5 699 zł", "5 419,00 zł", "3 489,
 Fixtures: `test/fixtures/{reference,wrong}-answers-pl.json`; tests: `test/suites-pl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-pl.ts` (GET only), then `npm run validate -- --suite pl`.
 
+## Switzerland suite (`--suite ch`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ch/`, `site: "ch"`, not part of `--suite all`. The pi-durable
+adapter routes it to `ChSamsungService` + `createChSamsungExtension()` (`samsung_ch_search`, `samsung_ch_get_product`,
+`samsung_ch_search_sku_pages`, `samsung_ch_get_sku_page`) with its own limiter and cache scope. There is no CH trade-in tool:
+no public GET endpoint quotes a device (CH is not in the buy pages' `newHybrisGpvTradein` list, GPV `che/ch` answers 404).
+The judge prompt names samsung.com/ch and CHF including 8.1 % VAT. The site default is German (`lang="de-CH"`); the tasks
+are in German (`lang: "de"`), and the service does not use the `/ch_fr/` French mirror.
+
+7 German tasks (`lang: "de"`), personas authored (`personas/authored-ch.json`: there is no Nemotron-Personas Switzerland dataset on
+Hugging Face as of 2026-12-12):
+- ch01: Galaxy Z Flip8 Mint has no online price at either storage; the 256 GB colours are Mint, Pink, Graphite, Cream. (Most other Flip8 SKUs are priced: 256 GB 1,149 CHF, 512 GB 1,299 CHF.)
+- ch02: Galaxy S26 512 GB Pink Gold is 1'129 CHF and out of stock; S26 256 GB is 979 CHF; S26+ 256 GB is 1'159 CHF.
+- ch03: Galaxy A57 5G Awesome Lilac 256 GB is 549 CHF, promotion 349 CHF, out of stock; the priced 256 GB colours are Awesome Navy, Awesome Icyblue, Awesome Lilac. (The A57 has no RAM axis in Switzerland; all 128 GB variants are unpriced.)
+- ch04: S26 FE 256 GB list 729 CHF / promotion 629 CHF (the per-SKU page's JSON-LD offer is the promotion price); colours Pistachio, Graphite, Blueberry; 128 GB list 649 CHF.
+- ch05: Galaxy A17 5G has no online price (SM-A176BZKAEUE): no family buy page, per-SKU pages carry a schema.org Product with no offer, and Toko returns skeletons for all 3 codes.
+- ch06: trade-in for an S21: only the buy page's headline maximum of CHF 542 ("Bis zu CHF 542* für dein Altgerät!"), no device quote (capability boundary).
+- ch07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Swiss franc notation ("1'149,00 CHF", "CHF 1'149", "Fr. 1'149.–" — apostrophe thousands separator, comma decimal) and German negations (nicht, kein, ausverkauft, vergriffen).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ch.json`; tests: `test/suites-ch.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ch.ts` (GET only), then `npm run validate -- --suite ch`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

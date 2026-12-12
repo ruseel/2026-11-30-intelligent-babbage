@@ -77,6 +77,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Saudi riyal amounts are plain Western digits ("5,299 SAR", "5299 ريال"); Arabic-Indic digits and the Arabic
  * thousands separator (٬) are converted to Western digits in normalize() first.
  * Polish złoty amounts in space-thousands notation, recognised by the currency after them: "5 699 zł" -> 5699, "5 419,00 zł" -> 5419, "3 489,01 zł" -> 3489.01.
+ * Swiss franc amounts in apostrophe-thousands notation, recognised by the currency before or after them: "1'149,00 CHF" -> 1149, "CHF 1'149" -> 1149, "979,00 CHF" -> 979 (the general pattern reads the plain ones).
  */
 export function extractNumbers(text: string): NumberHit[] {
   text = normalize(text);
@@ -98,6 +99,15 @@ export function extractNumbers(text: string): NumberHit[] {
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:zł|PLN\b))/g)) {
     if (!/[.\s]/.test(m[1]!) && m[2] === undefined) continue; // plain "521 zł": the general pattern reads it
     const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
+  // Swiss franc notation groups thousands with an apostrophe ("1'149,00 CHF", "CHF 1'149"), decimals with a comma.
+  // The apostrophe may be ASCII (') after normalize() or typographic (’) in raw text.
+  for (const m of text.matchAll(/(?:(?:CHF|Fr\.?)\s?(\d{1,3}(?:['\u2019]\d{3})+|\d+)(?:,(\d{1,2}))?|(?<![A-Za-z0-9.,])\s?(\d{1,3}(?:['\u2019]\d{3})+)(?:,(\d{1,2}))?(?=\s?(?:CHF|Fr\.?\b)))/g)) {
+    const digits = m[1] ?? m[3]!;
+    const dec = m[2] ?? m[4];
+    if (!/['\u2019]/.test(digits) && dec === undefined) continue; // plain "549 CHF": the general pattern reads it
+    const value = Number(digits.replace(/['\u2019]/g, "") + (dec ? "." + dec : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // French euro notation groups thousands with a space ("1 299 €", "1 499,00 €") as well as a dot ("1.499 €").
