@@ -1,0 +1,41 @@
+[
+ {
+  "code": "SM-A175FZKBEUB",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 269.9,
+   "priceType": "BUY",
+   "formattedValue": "269,90 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 199.9,
+   "priceType": "BUY",
+   "formattedValue": "199,90 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "pt-copyright-tax",
+    "value": 15.0,
+    "absolute": true
+   },
+   {
+    "code": "pt-vat-tax",
+    "value": 23.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

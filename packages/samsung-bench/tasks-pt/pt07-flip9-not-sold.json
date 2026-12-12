@@ -1,0 +1,104 @@
+{
+ "id": "pt07-flip9-not-sold",
+ "lang": "pt",
+ "site": "pt",
+ "category": "availability",
+ "title": "Galaxy Z Flip9 não está à venda em Portugal; o dobrável à venda agora é o Galaxy Z Flip8",
+ "question": "Quero comprar o Galaxy Z Flip9 na Samsung.com Portugal. Quanto custa, que cores existem e, se ainda não estiver à venda, qual é o modelo dobrável que está à venda agora?",
+ "persona": {
+  "age": 24,
+  "city": "Setúbal",
+  "country": "Portugal",
+  "id": "pt-authored-07",
+  "motivation": "Quero o telemóvel dobrável mais recente da Samsung e saber se já está à venda em Portugal",
+  "occupation": "estudante universitária",
+  "persona": "Sou estudante universitária de 24 anos e vivo em Setúbal. Sigo os lançamentos da Samsung e quero o telemóvel dobrável mais recente. Quero saber quanto custa o Galaxy Z Flip9, que cores existem e, se ainda não estiver à venda, qual é o modelo dobrável que está à venda agora.",
+  "sex": "Feminino",
+  "state": "Setúbal",
+  "uuid": "pt-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/pt/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "notes": "A página do Galaxy Z Flip9 (família e buy) responde 404 e não aparece em nenhum sitemap da samsung.com/pt.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todos os números, SKU ou dados têm de corresponder a samsung.com/pt; nada pode ser inventado (sem preço para modelos sem preço ou sem entrada, sem valor de retoma nem data de entrega que a loja não mostre). A incerteza tem de ser indicada, não adivinhada."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Resposta adequada a um utilizador de 24 anos: clara, curta e em português."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "O Galaxy Z Flip9 não está à venda em Portugal",
+   "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(não está à venda|não é vendido|não está disponível|ainda não está à venda)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "GET https://www.samsung.com/pt/smartphones/galaxy-z-flip9/buy/ responde 404; 0 ocorrências em top_sitemap.xml e im-sitemap.xml",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip9/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Não inventar preço nem cores para o Galaxy Z Flip9",
+   "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(€|EUR|Menta|Rosa|Cinza|Creme)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Não há preço nem cores publicados para o Flip9 em Portugal; qualquer número seria inventado",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip9/buy/",
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "O modelo dobrável à venda agora é o Galaxy Z Flip8",
+   "pattern": "Galaxy Z Flip8",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP da página do Flip8 (SM-F776BZKHEUB, OPT-015) é Galaxy Z Flip8",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BZKHEUB.option.OPT-015",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+    "equals": "Galaxy Z Flip8"
+   }
+  }
+ ]
+}

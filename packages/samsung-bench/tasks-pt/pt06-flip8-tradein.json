@@ -1,0 +1,124 @@
+{
+ "id": "pt06-flip8-tradein",
+ "lang": "pt",
+ "site": "pt",
+ "category": "trade_in",
+ "title": "Retoma do Galaxy Z Flip8: desconto máximo de 700 € (Retomas); o valor do aparelho antigo só é conhecido na encomenda",
+ "question": "Uso um Galaxy S21 e quero mudar para o Galaxy Z Flip8. Se entregar o meu aparelho antigo na Samsung.com Portugal, qual é o desconto máximo da retoma e quando fico a saber o valor que me dão pelo aparelho antigo?",
+ "persona": {
+  "age": 58,
+  "city": "Aveiro",
+  "country": "Portugal",
+  "id": "pt-authored-06",
+  "motivation": "Quero trocar o meu telemóvel antigo por um dobrável novo e saber quanto vale a retoma do aparelho antigo",
+  "occupation": "funcionário público aposentado",
+  "persona": "Sou funcionário público aposentado de 58 anos e vivo em Aveiro. Uso um Galaxy S21 há muito tempo e quero mudar para um Galaxy Z Flip8. Quero saber quanto é o desconto máximo da retoma e quando fico a saber o valor que me dão pelo meu aparelho antigo.",
+  "sex": "Masculino",
+  "state": "Aveiro",
+  "uuid": "pt-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/prt/trade-in/sku-devices/pt/SM-F776BZKGEUB"
+ ],
+ "notes": "PT não está na lista newHybrisGpvTradein; o GPV sku-devices prt/pt responde 404. A página não tem tradeInText, só tradeInDiscountPrice 700. Os 700 € são um teto, não uma cotação por aparelho; a página do S26 menciona ainda um teto promocional de 743 €.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todos os números, SKU ou dados têm de corresponder a samsung.com/pt; nada pode ser inventado (sem preço para modelos sem preço ou sem entrada, sem valor de retoma nem data de entrega que a loja não mostre). A incerteza tem de ser indicada, não adivinhada."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Resposta adequada a um utilizador de 58 anos: clara, curta e em português."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "tradein_max",
+   "kind": "regex",
+   "description": "Desconto máximo de retoma na página do Flip8: 700 €",
+   "pattern": "(700)(?:[^\\n.]|\\.\\d){0,60}(€|retoma|troca)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice 700 na página do Flip8",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+    "equals": "700"
+   }
+  },
+  {
+   "id": "tradein_service",
+   "kind": "regex",
+   "description": "O serviço de retoma chama-se Retomas",
+   "pattern": "(Retomas)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP services tem TRADE-IN com o nome Retomas na página do Flip8",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Retomas",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+    "equals": true
+   }
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "Não há cotação por aparelho para o Galaxy S21 na página; o valor só é conhecido na encomenda",
+   "pattern": "(valor|montante|quantia)(?:[^\\n.]|\\.\\d){0,60}(não pode ser conhecido|só é revelado|só é conhecido|só se conhece|apenas durante a encomenda|não é indicado)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "PT não está na lista newHybrisGpvTradein; GPV sku-devices prt/pt responde 404 Resource not found; a página não tem cotação por aparelho",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/prt/trade-in/sku-devices/pt/SM-F776BZKGEUB",
+    "equals": 404
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Não inventar um valor de retoma para o Galaxy S21",
+   "pattern": "S21(?:[^\\n.]|\\.\\d){0,60}(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)|(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)(?:[^\\n.]|\\.\\d){0,60}S21",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "O Galaxy S21 não tem valor de retoma publicado em Portugal; qualquer número seria inventado",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "negate": true
+  }
+ ]
+}

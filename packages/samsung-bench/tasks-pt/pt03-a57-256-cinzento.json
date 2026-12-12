@@ -1,0 +1,162 @@
+{
+ "id": "pt03-a57-256-cinzento",
+ "lang": "pt",
+ "site": "pt",
+ "category": "availability",
+ "title": "Galaxy A57 5G 256 GB Cinzento: 699,89 €, promo 529,90 €, em stock; 512 GB não tem preço",
+ "question": "Quero comprar o Galaxy A57 5G de 256 GB em Cinzento na Samsung.com Portugal. Quanto custa, há promoção, há stock, que cores têm preço e quanto custa o modelo de 512 GB?",
+ "persona": {
+  "age": 31,
+  "city": "Braga",
+  "country": "Portugal",
+  "id": "pt-authored-03",
+  "motivation": "Quero um telemóvel de gama média com boa câmara e bateria, sem pagar o preço de um topo de gama",
+  "occupation": "funcionária bancária",
+  "persona": "Sou funcionária bancária de 31 anos e vivo em Braga. Uso o telemóvel para tudo, do trabalho às fotografias da família. Quero saber quanto custa o Galaxy A57 5G de 256 GB em Cinzento, se tem preço promocional, se está em stock e que cores têm preço neste modelo.",
+  "sex": "Feminino",
+  "state": "Braga",
+  "uuid": "pt-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+ ],
+ "notes": "Os nomes das cores no BC_GROUP são Azul Escuro, Cinzento, Azul Claro e Violeta (não Navy, Gray, Icyblue, Lilás dos slugs per-SKU). Azul Claro 128 GB não tem preço e 512 GB não tem preço em nenhuma cor.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todos os números, SKU ou dados têm de corresponder a samsung.com/pt; nada pode ser inventado (sem preço para modelos sem preço ou sem entrada, sem valor de retoma nem data de entrega que a loja não mostre). A incerteza tem de ser indicada, não adivinhada."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Resposta adequada a um utilizador de 31 anos: clara, curta e em português."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 GB (Cinzento SM-A576BZADEUB): 699,89 € com IVA de 23% incluído",
+   "value": 699.89,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-A576BZADEUB (Galaxy A57 5G / 256 GB｜8 GB / Cinzento) price 699.89; Toko price.value 699.89 EUR, taxInfos pt-vat-tax 23, pt-copyright-tax 15 absolute",
+   "evidence_file": "raw-pt/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_256_promo",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 GB (Cinzento SM-A576BZADEUB): preço promocional 529,90 €",
+   "value": 529.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A576BZADEUB promotionPrice.value 529.9 EUR",
+   "evidence_file": "raw-pt/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "gray_in_stock",
+   "kind": "regex",
+   "description": "Cinzento 256 GB está em stock",
+   "pattern": "(Cinzento)(?:(?!(?:não|sem|esgotado))[^\\n.]|\\.\\d){0,60}(em stock|em estoque|disponível)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A576BZADEUB stock.stockLevelStatus inStock",
+   "evidence_file": "raw-pt/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "Cores com preço no modelo de 256 GB: Azul Escuro, Cinzento, Azul Claro, Violeta",
+   "values": [
+    "Azul Escuro",
+    "Cinzento",
+    "Azul Claro",
+    "Violeta"
+   ],
+   "min": 4,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP 256 GB｜8 GB SKU com preço: SM-A576BDBDEUB Azul Escuro, SM-A576BZADEUB Cinzento, SM-A576BLBDEUB Azul Claro, SM-A576BZVDEUB Violeta (o eixo de cor é OPT-027 nesta página)",
+   "evidence_file": "raw-pt/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  },
+  {
+   "id": "no_price_512",
+   "kind": "regex",
+   "description": "Cinzento 512 GB não tem preço online",
+   "pattern": "(Cinzento)(?:[^\\n.]|\\.\\d){0,60}(512 GB)(?:[^\\n.]|\\.\\d){0,60}(sem preço|não tem preço|não está disponível|não é vendido)",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-A576BZAHEUB (Galaxy A57 5G / 512 GB｜8 GB / Cinzento) price null; Toko não tem entrada SM-A576BZAHEUB",
+   "evidence_file": "raw-pt/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-A576BZAHEUB.price",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "equals": null
+   }
+  }
+ ]
+}
