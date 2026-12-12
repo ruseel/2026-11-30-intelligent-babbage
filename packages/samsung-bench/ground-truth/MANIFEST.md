@@ -344,9 +344,47 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa) — raw-crosscheck.json
+## Thailand suite (tasks-th/) — raw-th/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL and SA
+Fetched 2026-12-12 06:48–07:15 UTC (15:48–16:15 KST) with GET requests only, through `ThSamsungService`
+(`scripts/snapshot-th.ts`, run 07:05 UTC): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57 (buy page at `/smartphones/galaxy-a57/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKJTHL.json` (Galaxy A17 5G Black 128 GB:
+page offer 8,999 THB inStock, live 10,999/8,999 THB inStock), `lib_sku_SM-A176BZKKTHL.json` (Galaxy A17 5G Black 256 GB:
+page offer 9,999 THB outOfStock, no Toko entry), `lib_sku_SM-A576BDBTTHL.json` (Galaxy A57 5G Navy 12 GB 256 GB:
+22,999 THB outOfStock), `lib_sku_SM-A576BZASTHL.json` (Galaxy A57 5G Gray 8 GB 256 GB: 19,999/18,999 THB inStock) and
+`lib_sku_SM-S741BZVBTHL.json` (Galaxy S26 FE Blueberry 128 GB: page offer 20,900 THB inStock, live 24,900/20,900 THB inStock).
+28 facts, all verified. Source URLs: www.samsung.com/th/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/th/products?fields=SIMPLE_INFO`. Prices are THB including
+7 % VAT (`taxInfos`: th-vat-tax 7).
+
+Unlike DE/IT/AU, the A17 5G DOES have online prices in Thailand (Black/Blue 128 GB, 10,999 THB list / 8,999 THB promo,
+inStock), but it has no family buy page (404): it is sold only through per-SKU pages. The 256 GB variants have a
+schema.org offer price (9,999 THB, outOfStock) in the page JSON-LD but no Toko entry, so the tasks frame them as
+out of stock / not buyable online and never cite ฿9,999 as a price. The S26 512 GB is priced only in White
+(46,900/32,900 THB); every other 512 GB colour has no page price and no Toko entry. The S26 Ultra 1 TB has no online
+price anywhere, and Flip8 512 GB Mint/Pink have no online price. The A57 storage display names are inconsistent:
+"8 GB | 128GB" (no space before GB) but "8 GB | 256 GB" (space), and the 12 GB 256 GB Navy/Gray are 22,999 THB
+outOfStock while Lilac 12 GB 256 GB has no price. The Flip9 has no buy page (404) and no sitemap entry; the current
+Flip model is the Flip8. Toko shippingETA is null for TH SKUs, so there is no same-day shipping fact.
+
+Not graded: trade-in amounts per device (TH is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices tha/th
+returns 404; the only public figure is the buy pages' tradeInDiscountPrice headline — 25,200 THB on Flip8/S26/S26 Ultra,
+12,700 THB on A57 — under the service name เก่าแลกใหม่รับส่วนลด, and the pages carry no tradeInText), installments and offers.
+The TH personas are authored (`personas/authored-th.json`): there is no Nemotron-Personas Thailand dataset on Hugging Face
+(the datasets-server returns "The dataset does not exist"; the sets cover USA, Korea, Japan, India, Brazil, Singapore,
+France, El Salvador, Vietnam, Belgium, UK, Germany and Malaysia as of 2026-12-12); sampling was not possible, so 7
+personas were written for the suite.
+
+The cross-check for TH needed three runs: Akamai intermittently answers Toko single-code requests and the Flip9 buy page
+with an HTML block page (403) instead of JSON / 404, so individual bindings failed on different runs before a full
+25/25-then-26/26 pass. The A57 buy page also intermittently serves a BC_GROUP variant whose SKUs carry no prices, which
+made `bc.where(OPT-007=8 GB | 256GB,priced)` return empty; the storage display is "8 GB | 256 GB" (with a space), so the
+binding uses that exact name.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa, th) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL, SA and TH
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

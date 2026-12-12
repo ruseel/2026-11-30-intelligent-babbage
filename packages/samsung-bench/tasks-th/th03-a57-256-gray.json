@@ -1,0 +1,140 @@
+{
+ "id": "th03-a57-256-gray",
+ "lang": "th",
+ "site": "th",
+ "category": "availability",
+ "title": "Galaxy A57 5G 8 GB 256 GB Awesome Gray: ฿19,999 โปรโมชัน ฿18,999 มีสินค้า",
+ "question": "ฉันอยากซื้อ Galaxy A57 5G รุ่น 8 GB 256 GB สี Awesome Gray ที่ Samsung.com ประเทศไทย ราคาเท่าไหร่ มีโปรโมชันไหม มีของไหม และมีสีอะไรบ้าง",
+ "persona": {
+  "age": 31,
+  "city": "ขอนแก่น",
+  "country": "ประเทศไทย",
+  "id": "th-authored-03",
+  "motivation": "อยากได้มือถือรุ่นกลางที่กล้องดี แบตอึด และมีราคาที่จับต้องได้ โดยดูรุ่น 256 GB เป็นหลัก",
+  "occupation": "พนักงานธนาคาร",
+  "persona": "ฉันเป็นพนักงานธนาคารวัย 31 ปี อยู่ขอนแก่น ใช้มือถือทำงานและถ่ายรูปครอบครัว ฉันสนใจ Galaxy A57 5G รุ่น 8 GB 256 GB สี Awesome Gray เพราะราคาพอดี ฉันอยากรู้ว่าราคาเท่าไหร่ มีโปรโมชันไหม มีของไหม และมีสีอะไรบ้าง",
+  "sex": "หญิง",
+  "state": "ขอนแก่น",
+  "uuid": "th-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-a57/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A576BZASTHL&fields=SIMPLE_INFO"
+ ],
+ "notes": "รุ่น 12 GB 256 GB Navy และ Gray ราคา ฿22,999 แต่ของหมด ส่วน Lilac 12 GB 256 GB ไม่มีราคา",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 31 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy A57 5G 8 GB 256 GB Awesome Gray (SM-A576BZASTHL): ราคาปกติ ฿19,999 รวมภาษีมูลค่าเพิ่ม 7% แล้ว",
+   "value": 19999,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-A576BZASTHL (Galaxy A57 5G / 8 GB | 256GB / Awesome Gray) price 19999; Toko price.value 19999 THB",
+   "evidence_file": "raw-th/lib_galaxy-a57_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a57/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZASTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A576BZASTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_256_promo",
+   "kind": "number",
+   "description": "Galaxy A57 5G 8 GB 256 GB Awesome Gray (SM-A576BZASTHL): ราคาโปรโมชัน ฿18,999",
+   "value": 18999,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "Toko SM-A576BZASTHL promotionPrice.value 18999",
+   "evidence_file": "raw-th/lib_galaxy-a57_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a57/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZASTHL.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A576BZASTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "gray_in_stock",
+   "kind": "regex",
+   "description": "Awesome Gray 8 GB 256 GB มีสินค้า",
+   "pattern": "(Awesome Gray|Gray)(?:[^\\n.]|\\.\\d){0,60}(?<!ไม่)(มีสินค้า|พร้อมจำหน่าย|มีของ|ในสต็อก)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "Toko SM-A576BZASTHL stock.stockLevelStatus inStock (stockLevel 2)",
+   "evidence_file": "raw-th/lib_galaxy-a57_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a57/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZASTHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A576BZASTHL&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "สีที่มีราคาในรุ่น 8 GB 256 GB: Awesome Navy, Awesome Gray, Awesome Lilac",
+   "values": [
+    "Awesome Navy",
+    "Awesome Gray",
+    "Awesome Lilac"
+   ],
+   "min": 3,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP 8 GB | 256GB SKUs ที่มีราคา: SM-A576BDBSTHL Awesome Navy, SM-A576BZASTHL Awesome Gray, SM-A576BZVSTHL Awesome Lilac",
+   "evidence_file": "raw-th/lib_galaxy-a57_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a57/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007=8 GB | 256 GB,priced).option.OPT-031",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-a57/buy/"
+   }
+  }
+ ]
+}

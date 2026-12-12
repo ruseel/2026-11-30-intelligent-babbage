@@ -1,0 +1,38 @@
+[
+ {
+  "code": "SM-A176BZKJTHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "THB",
+   "value": 10999.0,
+   "priceType": "BUY",
+   "formattedValue": "฿10,999.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 31.24
+  },
+  "promotionPrice": {
+   "currencyIso": "THB",
+   "value": 8999.0,
+   "priceType": "BUY",
+   "formattedValue": "฿8,999.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 31.24
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "th-vat-tax",
+    "value": 7.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "374.96",
+  "lowestInstallmentAmountTenure": 24,
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

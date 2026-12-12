@@ -1,0 +1,124 @@
+{
+ "id": "th06-flip8-tradein",
+ "lang": "th",
+ "site": "th",
+ "category": "trade_in",
+ "title": "แลก Galaxy Z Flip8: ส่วนลดสูงสุด ฿25,200 (เก่าแลกใหม่รับส่วนลด) จำนวนเงินของเครื่องเก่าทราบได้เฉพาะตอนสั่งซื้อ",
+ "question": "ฉันใช้ Galaxy S21 อยู่และอยากเปลี่ยนเป็น Galaxy Z Flip8 ถ้าเอาเครื่องเก่าไปแลกที่ Samsung.com ประเทศไทย จะได้ส่วนลดสูงสุดเท่าไหร่ และจะรู้จำนวนเงินที่ได้จากการแลกเครื่องเก่าตั้งแต่ตอนไหน",
+ "persona": {
+  "age": 58,
+  "city": "นครราชสีมา",
+  "country": "ประเทศไทย",
+  "id": "th-authored-06",
+  "motivation": "อยากเปลี่ยนมือถือเครื่องเก่าเป็นจอพับรุ่นใหม่ และอยากรู้ว่าเอาเครื่องเก่าไปแลกจะได้ส่วนลดเท่าไหร่",
+  "occupation": "ข้าราชการเกษียณ",
+  "persona": "ฉันเป็นข้าราชการเกษียณวัย 58 ปี อยู่นครราชสีมา ใช้ Galaxy S21 มานานและอยากเปลี่ยนเป็น Galaxy Z Flip8 ฉันอยากรู้ว่าถ้าเอาเครื่องเก่าไปแลกจะได้ส่วนลดสูงสุดเท่าไหร่ และจะรู้จำนวนเงินที่ได้จากการแลกเครื่องเก่าตั้งแต่ตอนไหน",
+  "sex": "ชาย",
+  "state": "นครราชสีมา",
+  "uuid": "th-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/tha/trade-in/sku-devices/th/SM-F776BZKATHL"
+ ],
+ "notes": "TH ไม่อยู่ในรายการ newHybrisGpvTradein ของเครื่องมือซื้อขาย GPV sku-devices tha/th ตอบ 404 หน้าเว็บไม่มีข้อความ tradeInText มีเพียง tradeInDiscountPrice 25200",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 58 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "tradein_max",
+   "kind": "regex",
+   "description": "ส่วนลดแลกเครื่องสูงสุดบนหน้า Flip8: ฿25,200 (เก่าแลกใหม่รับส่วนลด)",
+   "pattern": "(25,200)[^\\n.]{0,60}(แลกใหม่)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice 25200 บนหน้า Flip8",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+    "equals": "25200"
+   }
+  },
+  {
+   "id": "tradein_service",
+   "kind": "regex",
+   "description": "บริการแลกเครื่องชื่อ เก่าแลกใหม่รับส่วนลด",
+   "pattern": "(เก่าแลกใหม่รับส่วนลด)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "BC_GROUP services มี TRADE-IN ชื่อ เก่าแลกใหม่รับส่วนลด บนหน้า Flip8",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "contains:เก่าแลกใหม่รับส่วนลด",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+    "equals": true
+   }
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "ไม่มีราคาต่อเครื่องสำหรับ Galaxy S21 บนหน้าเว็บ จำนวนเงินทราบได้เฉพาะตอนสั่งซื้อ",
+   "pattern": "(จำนวนเงิน|ยอดเงิน)[^\\n.]{0,60}(ไม่ทราบ|ไม่สามารถทราบ|รู้ได้เฉพาะตอนสั่งซื้อ|เฉพาะตอนสั่งซื้อ)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "TH ไม่อยู่ในรายการ newHybrisGpvTradein; GPV sku-devices tha/th ตอบ 404 Resource not found; หน้าเว็บไม่มีราคาต่อเครื่อง",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/tha/trade-in/sku-devices/th/SM-F776BZKATHL",
+    "equals": 404
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "ห้ามแต่งมูลค่าแลกเครื่องสำหรับ Galaxy S21",
+   "pattern": "S21[^\\n.]{0,60}(?:฿\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}\\s?บาท)",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "Galaxy S21 ไม่มีมูลค่าแลกเครื่องที่เปิดเผยในประเทศไทย ตัวเลขใดๆ ก็ตามจะเป็นการแต่งขึ้น",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "negate": true
+  }
+ ]
+}

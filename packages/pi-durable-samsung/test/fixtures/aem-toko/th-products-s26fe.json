@@ -1,0 +1,38 @@
+[
+ {
+  "code": "SM-S741BZVBTHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 20,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "THB",
+   "value": 24900.0,
+   "priceType": "BUY",
+   "formattedValue": "฿24,900.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 31.24
+  },
+  "promotionPrice": {
+   "currencyIso": "THB",
+   "value": 20900.0,
+   "priceType": "BUY",
+   "formattedValue": "฿20,900.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 31.24
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "th-vat-tax",
+    "value": 7.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "348.33",
+  "lowestInstallmentAmountTenure": 60,
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

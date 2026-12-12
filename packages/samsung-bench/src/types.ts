@@ -119,10 +119,10 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "es" | "au" | "tr" | "sa" | "uk" | "br" | "id" | "nl";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "es" | "au" | "tr" | "sa" | "uk" | "br" | "id" | "nl" | "th";
 
 export type PersonaRef = {
-  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Spain, Australia, Türkiye, Saudi Arabia, Indonesia, Netherlands); such personas have no row_offset. */
+  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Spain, Australia, Türkiye, Saudi Arabia, Indonesia, Netherlands, Thailand); such personas have no row_offset. */
   dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "nvidia/Nemotron-Personas-UK" | "nvidia/Nemotron-Personas-Brazil" | "authored";
   uuid: string;
   row_offset?: number;
@@ -149,8 +149,8 @@ export type Task = {
   question: string;
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
-  lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "es" | "pt" | "tr" | "ar" | "id" | "nl";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl. */
+  lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "es" | "pt" | "tr" | "ar" | "id" | "nl" | "th";
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl, th = samsung.com/th. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];
