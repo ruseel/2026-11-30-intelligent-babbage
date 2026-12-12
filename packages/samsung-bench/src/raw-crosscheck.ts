@@ -1,5 +1,5 @@
 /**
- * Ground truth for the JP, CN, CA, DE, FR, IN, IT, AU and UK suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
+ * Ground truth for the JP, CN, CA, DE, FR, IN, IT, AU, UK and BR suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
  * must not be the only witness of the values it is graded on. Pure functions over a body; scripts/crosscheck-raw.ts
  * fetches the bodies (GET) and writes ground-truth/raw-crosscheck.json, which validate-tasks checks offline.
  *
@@ -16,6 +16,13 @@
  *   toko.<code>.<path>                       a Toko products entry field (price.value, stock.stockLevelStatus); null when absent
  *   gpv.<device name>.<path>                 a GPV sku-devices entry by exact name (discount_range.good.amount)
  *   ld.<path>                                the page's schema.org Product JSON-LD (offers.price, offers.availability)
+ *   vtex.<modelCode>.<field>                 a VTEX catalog item field (price, listPrice, availableQuantity, isAvailable, pixPrice, installmentsMax);
+ *                                              pixPrice is the one-installment Pix entry of the seller's commertialOffer, installmentsMax the
+ *                                              longest interest-free card plan; null when absent
+ *   vtex.where(<cond>,…).<what>              VTEX catalog items matching every cond, then <what> as a sorted unique list:
+ *                                              conds: available=true|false
+ *                                              what: color | modelCode
+ *   pdp.tradeInMaxValue                      the Troca Smart maximum ("trocafoneMaxValue": "4000") in the PDP's __RUNTIME__ JSON; null when absent
  */
 import type { ExpectedFact, RawBinding, RawValue } from "./types.ts";
 
@@ -41,8 +48,82 @@ export function selectRaw(select: string, raw: RawBody): RawValue {
     }
     case "ld":
       return scalar(at(jsonLdProduct(raw.body), rest));
+    case "vtex":
+      return selectVtex(raw.body, select.slice(5));
+    case "pdp":
+      if (select === "pdp.tradeInMaxValue") {
+        const m = /"trocafoneMaxValue"\s*:\s*"(\d+)"/.exec(raw.body);
+        return m ? Number(m[1]) : null;
+      }
   }
   throw new Error(`unknown select ${select}`);
+}
+
+/** VTEX catalog search JSON: a list of products, each with one item per colour. */
+type VtexItem = { itemId: string; name: string; referenceId?: { Value: string }[]; Cor?: string[]; Memória?: string[]; sellers: { commertialOffer: { Price: number; ListPrice: number; AvailableQuantity: number; IsAvailable: boolean; Installments?: { PaymentSystemName: string; NumberOfInstallments: number; Value: number; InterestRate: number }[] } }[] };
+type VtexCatalog = { items: VtexItem[] }[];
+
+function vtexItems(body: string): VtexItem[] {
+  return (JSON.parse(body) as VtexCatalog).flatMap((p) => p.items);
+}
+
+function vtexOffer(item: VtexItem) {
+  return item.sellers[0]!.commertialOffer;
+}
+
+function vtexField(item: VtexItem, field: string): RawValue {
+  const offer = vtexOffer(item);
+  switch (field) {
+    case "price":
+      return offer.Price;
+    case "listPrice":
+      return offer.ListPrice;
+    case "availableQuantity":
+      return offer.AvailableQuantity;
+    case "isAvailable":
+      return offer.IsAvailable;
+    case "pixPrice": {
+      const pix = offer.Installments?.find((i) => i.PaymentSystemName === "Pix" && i.NumberOfInstallments === 1);
+      return pix ? pix.Value : null;
+    }
+    case "installmentsMax": {
+      const card = (offer.Installments ?? []).filter((i) => i.InterestRate === 0 && i.PaymentSystemName !== "Pix");
+      return card.length ? Math.max(...card.map((i) => i.NumberOfInstallments)) : null;
+    }
+    case "installmentsMaxValue": {
+      const card = (offer.Installments ?? []).filter((i) => i.InterestRate === 0 && i.PaymentSystemName !== "Pix");
+      const max = card.length ? card.reduce((a, b) => (b.NumberOfInstallments > a.NumberOfInstallments ? b : a)) : null;
+      return max ? max.Value : null;
+    }
+    case "color":
+      return item.Cor?.[0] ?? item.name;
+    case "modelCode":
+      return item.referenceId?.[0]?.Value ?? null;
+  }
+  throw new Error(`bad vtex field ${field}`);
+}
+
+function selectVtex(body: string, path: string): RawValue {
+  const items = vtexItems(body);
+  const where = /^where\(([^)]*)\)\.(.+)$/.exec(path);
+  if (where) {
+    const conds = where[1]!.split(",").map((c) => c.trim());
+    const kept = items.filter((it) =>
+      conds.every((c) => {
+        const m = /^(available)=(true|false)$/.exec(c);
+        if (m) return vtexOffer(it).IsAvailable === (m[2] === "true");
+        throw new Error(`bad vtex where condition ${c}`);
+      }),
+    );
+    const what = where[2]!;
+    const values = kept.map((it) => vtexField(it, what));
+    return [...new Set(values.filter((v): v is string | number | boolean => v !== null).map(String))].sort();
+  }
+  const item = /^([A-Z0-9-]+)\.(.+)$/.exec(path);
+  if (!item) throw new Error(`bad vtex select ${path}`);
+  const found = items.find((it) => it.referenceId?.[0]?.Value === item[1]);
+  if (!found) return null;
+  return vtexField(found, item[2]!);
 }
 
 /** The value a fact's raw binding must find: `equals`, else the fact's own value (a set's values, sorted). */

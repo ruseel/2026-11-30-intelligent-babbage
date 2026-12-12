@@ -78,6 +78,14 @@ src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and
                        samsung_uk_get_trade_in on the GPV sku-devices price map (discount_range min/max, not JP's condition
                        tiers). GBP including 20 % VAT. Export "pi-durable-samsung/uk".
+src/platforms/vtex/    VTEX storefronts (br) in the catalog API's own field names: shop sitemap product list, PDP pages
+                       (productId + Troca Smart maximum from the runtime JSON), public catalog search API
+                       (fq=productId: / fq=alternateIds_RefId:). Export "pi-durable-samsung/vtex".
+src/markets/br/        BrSamsungService, createBrSamsungExtension(): samsung_br_search / samsung_br_get_product for shop
+                       products (one product per storage variant; prices from the catalog API, trade-in notice from the
+                       PDP). BRL consumer prices with Brazilian taxes embedded (no VAT breakdown); Pix at sight is 10 %
+                       below the card price. No trade-in tool: only the PDP's general Troca Smart maximum is public.
+                       Export "pi-durable-samsung/br".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

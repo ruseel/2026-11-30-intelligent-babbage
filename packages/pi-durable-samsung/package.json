@@ -19,6 +19,8 @@
     "./it": "./src/markets/it/index.ts",
     "./au": "./src/markets/au/index.ts",
     "./uk": "./src/markets/uk/index.ts",
+    "./br": "./src/markets/br/index.ts",
+    "./vtex": "./src/platforms/vtex/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
   },
   "files": [

@@ -180,7 +180,31 @@ Flip8, with no tradeInText on the IT pages), installments and offers.
 The IT personas are authored (`personas/authored-it.json`): there is no Nemotron-Personas Italy dataset on Hugging Face
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+## Brazil suite (tasks-br/) — raw-br/
 
+Fetched 2026-12-12 02:00 UTC (2026-12-12 11:00 KST) with GET requests only, through `BrSamsungService`
+(`scripts/snapshot-br.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-z-flip8-512gb, galaxy-s26, galaxy-s26-512gb,
+galaxy-s26-fe, galaxy-s26-fe-256gb, galaxy-a57, galaxy-a57-256gb, galaxy-a17-5g, galaxy-a17-5g-256gb, galaxy-a17 and
+galaxy-z-flip9 (404 `unknown_family`), plus `lib_search.json`. 21 facts, all verified.
+Samsung Brazil's online store is **VTEX IO** (account `samsungbr`), not AEM+Toko: `shop.samsung.com/br/<linkText>/p` product
+pages and the public catalog API `shop.samsung.com/br/api/catalog_system/pub/products/search` (`fq=productId:` /
+`fq=alternateIds_RefId:`). `api.shop.samsung.com/tokocommercewebservices/v2/br/products` returns 503 (DNS failure) and
+`www.samsung.com/br/smartphones/galaxy-z-flip8/buy/` is a 404 — Brazil has no Toko storefront and no AEM buy pages.
+Prices are BRL consumer prices with Brazilian taxes embedded (ICMS/PIS/COFINS/IPI; the catalog's `Tax` is 0.0 — there is no
+VAT-style breakdown). Pix à vista is 10 % below the card price when the SKU is in stock; card installments go to 18x sem juros.
+Storage variants are separate products (galaxy-z-flip8 = 256 GB, galaxy-z-flip8-512gb = 512 GB), each with one item per colour;
+Brazilian model codes end in `ZTO`. Trade-in is **Troca Smart (Trocafone)**: the PDP's `__RUNTIME__` JSON carries a general
+`trocafoneMaxValue` ("4000" for the Flip8 512 GB page); per-device values appear only in the interactive Troca Smart flow, so
+there is no trade-in tool. The PDP description text also carries a stale pre-sale line "até R$ 3.266 na Troca Smart Samsung" —
+it is a promo line, not a per-device quote, and is not graded. Akamai intermittently returns 403 on the VTEX catalog API and
+PDP pages (rate/bot triggered); the library retries 403s with backoff.
+
+Not graded: trade-in amounts per device (no public per-device endpoint; the only public figure is the PDP's "até R$ 4.000,00"
+Troca Smart maximum), installments beyond the 18x Pix/card facts, and offers.
+Note on br06 `no_device_quote`: its raw binding only confirms the general "Troca Smart" notice exists on the page; the absence
+of a per-device quote rests on the lack of any public per-device endpoint, recorded in that fact's evidence, not on the binding.
+The BR personas are sampled from `nvidia/Nemotron-Personas-Brazil` (`personas/sampled-br.json`, seed 20261212, 7 personas,
+0 skipped; sampled 2026-12-12T01:57Z).
 ## Australia suite (tasks-au/) — raw-au/
 
 Fetched 2026-12-12 04:45 UTC (2026-12-12 13:45 KST) with GET requests only, through `AuSamsungService`
@@ -202,9 +226,9 @@ The AU personas are authored (`personas/authored-au.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, uk) — raw-crosscheck.json
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, uk, br) — raw-crosscheck.json
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU and UK
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, UK and BR
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

@@ -65,6 +65,7 @@ export type NumberHit = { value: number; index: number; raw: string };
 /**
  * All numbers in the text: "$1,049.99" -> 1049.99, "4.8" -> 4.8, "5,000" -> 5000. Skips digits glued to letters before them (S26, A57).
  * Euro amounts in German notation, recognised by the currency after them: "1.499 €" -> 1499, "521,00 €" -> 521, "1.299,99 Euro" -> 1299.99.
+ * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
  */
 export function extractNumbers(text: string): NumberHit[] {
   const out: NumberHit[] = [];
@@ -82,9 +83,16 @@ export function extractNumbers(text: string): NumberHit[] {
     const value = Number(digits.replace(/,/g, ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index! + m[0].indexOf(digits), raw: digits }), grouped.push([m.index!, m.index! + m[0].length]));
   }
+  // Brazilian real notation: the currency comes first ("R$ 10.799,00", "R$ 6.998,89"); the decimal part is after the comma.
+  const real: [number, number][] = [];
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?/g)) {
+    const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), real.push([m.index!, m.index! + m[0].length]));
+  }
   const re = /(?<![A-Za-z0-9.,])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
   for (const m of text.matchAll(re)) {
     if (grouped.some(([lo, hi]) => m.index! >= lo && m.index! < hi)) continue; // inside a grouped euro/rupee price ("1 299 €": skip the "299"; "₹1,17,999": skip the "1")
+    if (real.some(([lo, hi]) => m.index! >= lo && m.index! < hi)) continue; // inside a grouped real price ("R$ 10.799,00": skip the "799")
     // model numbers written with a space or in Hangul: "Fold 8", "Z 폴드8", "플립 8"
     if (/(?:폴드|플립|Fold|Flip|フォールド|フリップ|折叠)\s?$/i.test(text.slice(Math.max(0, m.index! - 6), m.index!))) continue;
     const value = Number(m[1]!.replace(/,/g, "") + (m[2] ?? ""));
@@ -112,9 +120,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche/i;
-/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans)\s*$/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel/i;
+/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço"). */
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {

@@ -1,0 +1,151 @@
+[
+ {
+  "productId": "9720",
+  "productName": "Celular Samsung Galaxy A17 com IA, 128GB, 4GB RAM, Câm de 50MP, Tela de 6.7\", NFC, IP54",
+  "brand": "Samsung",
+  "linkText": "galaxy-a17",
+  "categories": [
+   "/Mobile/Smartphone/Galaxy A/",
+   "/Mobile/Smartphone/",
+   "/Mobile/"
+  ],
+  "skuSpecifications": [
+   {
+    "field": {
+     "name": "Cor"
+    }
+   },
+   {
+    "field": {
+     "name": "Memória"
+    }
+   }
+  ],
+  "items": [
+   {
+    "itemId": "12125",
+    "name": "Azul",
+    "ean": "7892509144940",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A175FLBFZTO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "SAMSUNG ELETRÔNICA DA AMAZÔNIA LTDA.",
+      "commertialOffer": {
+       "Price": 1499.0,
+       "ListPrice": 1499.0,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "PriceValidUntil": "2027-12-12T01:44:47Z",
+       "Tax": 0.0,
+       "Installments": []
+      }
+     }
+    ],
+    "Cor": [
+     "Azul"
+    ],
+    "Memória": [
+     "128 GB"
+    ]
+   },
+   {
+    "itemId": "12126",
+    "name": "Cinza",
+    "ean": "7892509144933",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A175FZAFZTO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "SAMSUNG ELETRÔNICA DA AMAZÔNIA LTDA.",
+      "commertialOffer": {
+       "Price": 1499.0,
+       "ListPrice": 1499.0,
+       "AvailableQuantity": 99999,
+       "IsAvailable": true,
+       "PriceValidUntil": "2027-12-12T00:00:00Z",
+       "Tax": 0.0,
+       "Installments": [
+        {
+         "Value": 1349.1,
+         "InterestRate": 0.0,
+         "TotalValuePlusInterestRate": 1349.1,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Pix",
+         "PaymentSystemGroupName": "instantPaymentPaymentGroup",
+         "Name": "Pix à vista"
+        },
+        {
+         "Value": 1499.0,
+         "InterestRate": 0.0,
+         "TotalValuePlusInterestRate": 1499.0,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "American Express",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "American Express à vista"
+        },
+        {
+         "Value": 83.27,
+         "InterestRate": 0.0,
+         "TotalValuePlusInterestRate": 1499.0,
+         "NumberOfInstallments": 18,
+         "PaymentSystemName": "American Express",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "American Express 18 vezes sem juros"
+        }
+       ]
+      }
+     }
+    ],
+    "Cor": [
+     "Cinza"
+    ],
+    "Memória": [
+     "128 GB"
+    ]
+   },
+   {
+    "itemId": "12127",
+    "name": "Preto",
+    "ean": "7892509144926",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-A175FZKFZTO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "SAMSUNG ELETRÔNICA DA AMAZÔNIA LTDA.",
+      "commertialOffer": {
+       "Price": 1499.0,
+       "ListPrice": 1499.0,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "PriceValidUntil": "2027-12-11T00:00:00Z",
+       "Tax": 0.0,
+       "Installments": []
+      }
+     }
+    ],
+    "Cor": [
+     "Preto"
+    ],
+    "Memória": [
+     "128 GB"
+    ]
+   }
+  ]
+ }
+]
