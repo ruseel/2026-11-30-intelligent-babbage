@@ -682,6 +682,29 @@ The fact checks read Norwegian krone notation ("15 490 kr", "10 690,00 kr") and 
 Fixtures: `test/fixtures/{reference,wrong}-answers-no.json`; tests: `test/suites-no.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-no.ts` (GET only), then `npm run validate -- --suite no`.
 
+## Denmark suite (`--suite dk`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-dk/`, `site: "dk"`, not part of `--suite all`. The pi-durable
+adapter routes it to `DkSamsungService` + `createDkSamsungExtension()` (`samsung_dk_search`, `samsung_dk_get_product`,
+`samsung_dk_search_sku_pages`, `samsung_dk_get_sku_page`) with its own limiter and cache scope. There is no DK trade-in tool:
+no public GET endpoint quotes a device (DK is not in the buy pages' `newHybrisGpvTradein` list, GPV `dnk/dk` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/dk and DKK including 25 % moms.
+
+7 Danish tasks (`lang: "da"`), personas authored (`personas/authored-dk.json`: there is no Nemotron-Personas Denmark dataset on
+Hugging Face as of 2026-12-12):
+- dk01: Flip8 256GB Mint is 10 499 kr and in stock; the priced 256GB colours are Mint, Pink, Graphite and Cream — Cream 256GB is out of stock, and Mint 512GB has no online price.
+- dk02: Galaxy S26 White 512GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 8 799 kr, kampagnepris 4 999 kr.
+- dk03: Galaxy A57 5G 256GB Awesome Gray is 5 099 kr and in stock (live Toko); the 128GB version is 4 499 kr. The A57 family buy page is listed in the im-sitemap; the model is also reachable through per-SKU pages.
+- dk04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); 128GB is 6 299 kr. No shipping fact: Toko returns an empty shippingETA for every checked DK SKU.
+- dk05: Galaxy A57 5G Awesome Icyblue 128GB has no online price in Denmark (unlike the A17 5G, which does have one): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- dk06: trade-in for an S21: only the page's "up to 1 145 kr" headline (tradeInDiscountPrice), no device quote (capability boundary).
+- dk07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Danish krone notation ("10 499 kr", "6 999,00 kr") and Danish negations (ikke, ingen, udsolgt, uden pris, ikke på lager, ikke tilgængelig, ikke i salg).
+Fixtures: `test/fixtures/{reference,wrong}-answers-dk.json`; tests: `test/suites-dk.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-dk.ts` (GET only), then `npm run validate -- --suite dk`.
+
 ## Philippines suite (`--suite ph`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ph/`, `site: "ph"`, not part of `--suite all`. The pi-durable

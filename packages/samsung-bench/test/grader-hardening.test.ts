@@ -134,7 +134,7 @@ test("expectedRaw and sameRaw: fact values against raw values", () => {
 test("raw-crosscheck.json covers every bound fact with a passing, current entry", () => {
   const digest = JSON.parse(readFileSync(new URL("../ground-truth/raw-crosscheck.json", import.meta.url), "utf8")).entries;
   let bound = 0;
-  for (const dir of ["tasks-jp", "tasks-cn", "tasks-ca", "tasks-de", "tasks-fr", "tasks-il", "tasks-in", "tasks-it", "tasks-mx", "tasks-es", "tasks-au", "tasks-tr", "tasks-ch", "tasks-sa", "tasks-uk", "tasks-br", "tasks-id", "tasks-nl", "tasks-pl", "tasks-be", "tasks-se", "tasks-ie", "tasks-ae", "tasks-at", "tasks-no", "tasks-sg", "tasks-ph", "tasks-vn", "tasks-my", "tasks-hk", "tasks-za", "tasks-ro", "tasks-pk", "tasks-th", "tasks-co", "tasks-tw", "tasks-ar"]) {
+  for (const dir of ["tasks-jp", "tasks-cn", "tasks-ca", "tasks-de", "tasks-fr", "tasks-il", "tasks-in", "tasks-it", "tasks-mx", "tasks-es", "tasks-au", "tasks-tr", "tasks-ch", "tasks-sa", "tasks-uk", "tasks-br", "tasks-id", "tasks-nl", "tasks-pl", "tasks-be", "tasks-se", "tasks-ie", "tasks-ae", "tasks-at", "tasks-no", "tasks-sg", "tasks-ph", "tasks-vn", "tasks-my", "tasks-hk", "tasks-za", "tasks-ro", "tasks-pk", "tasks-th", "tasks-co", "tasks-tw", "tasks-ar", "tasks-dk"]) {
     for (const t of loadTasks(new URL("../" + dir, import.meta.url).pathname)) {
       for (const f of t.expected_facts) {
         if (f.critical && (f.kind === "number" || f.kind === "enum")) assert.ok(f.raw, t.id + "/" + f.id + " needs a raw binding");
