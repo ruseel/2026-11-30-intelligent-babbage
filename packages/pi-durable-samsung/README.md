@@ -151,6 +151,15 @@ src/markets/no/        NoSamsungService, createNoSamsungExtension(): samsung_no_
                        with no online price). NOK including 25 % VAT. Toko lives on api.shop.samsung.com (the p1-smi CDN
                        host answers 400 for /v2/no). No trade-in: NO values only come from servicesv2. Export
                        "pi-durable-samsung/no".
+src/markets/za/        ZaSamsungService, createZaSamsungExtension(): samsung_za_search / samsung_za_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra in top_sitemap.xml, the Galaxy A57 page at
+                       /smartphones/galaxy-a/galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_za_search_sku_pages / samsung_za_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live,
+                       unlike DE/IT/AU; Galaxy S26 FE Graphite 256 GB: no price on the buy page, Toko lists it in stock
+                       while its JSON-LD says out of stock). ZAR including 15 % VAT. Toko lives on api.shop.samsung.com
+                       (the p1-smi CDN host answers the same entries). Only 256 GB of the Flip8 is sold (R 26,999 /
+                       R 24,999 on promotion, Mint low stock); the S26+ and S26 512 GB have no online price at all.
+                       No trade-in: ZA values only come from servicesv2. Export "pi-durable-samsung/za".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

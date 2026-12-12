@@ -1,0 +1,91 @@
+{
+ "authoredAt": "2026-12-12",
+ "dataset": "authored",
+ "note": "There is no Nemotron-Personas South Africa dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12). These seven personas were written for the za suite; they have no row_offset.",
+ "personas": [
+  {
+   "age": 29,
+   "city": "Johannesburg",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Wants exactly the Flip8 in Mint and checks whether it is really in stock before ordering.",
+   "occupation": "graphic designer",
+   "persona": "Thandi Mokoena works as a graphic designer in Johannesburg, checks colours before specs and always verifies stock before ordering online.",
+   "sex": "Female",
+   "state": "Gauteng",
+   "uuid": "za-authored-01"
+  },
+  {
+   "age": 38,
+   "city": "Durban",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Wants the Galaxy S26+ 256 GB and asks how much it costs and whether it can be ordered online.",
+   "occupation": "teacher",
+   "persona": "Sipho Dlamini teaches in Durban, wants the larger S26+ and checks the price and orderability before buying.",
+   "sex": "Male",
+   "state": "KwaZulu-Natal",
+   "uuid": "za-authored-02"
+  },
+  {
+   "age": 47,
+   "city": "Cape Town",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Wants the Galaxy A57 5G 256 GB in Awesome Gray and asks how much it costs and whether it is on promotion.",
+   "occupation": "nurse",
+   "persona": "Naledi Khumalo works as a nurse in Cape Town, looks for a good mid-range phone and wants a clear answer on the promotion price.",
+   "sex": "Female",
+   "state": "Western Cape",
+   "uuid": "za-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "Pretoria",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Wants the Galaxy S26 FE 256 GB and asks for its price and available colours.",
+   "occupation": "software developer",
+   "persona": "Johan van der Merwe works as a software developer in Pretoria, uses his phone for work and for photos and wants to know how much the 256 GB version costs and which colours it comes in.",
+   "sex": "Male",
+   "state": "Gauteng",
+   "uuid": "za-authored-04"
+  },
+  {
+   "age": 45,
+   "city": "Johannesburg",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Is looking for a simple, affordable phone and wants to know whether the A17 5G can be bought online and how much it costs.",
+   "occupation": "administration officer",
+   "persona": "Ayesha Patel works in administration in Johannesburg, is organised and looks for a simple, affordable phone.",
+   "sex": "Female",
+   "state": "Gauteng",
+   "uuid": "za-authored-05"
+  },
+  {
+   "age": 61,
+   "city": "Bloemfontein",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Wants to buy the Galaxy Z Flip8 and trade in his old Galaxy S21.",
+   "occupation": "retiree",
+   "persona": "Pieter Botha is retired in Bloemfontein and would rather trade in his old phone than throw it away.",
+   "sex": "Male",
+   "state": "Free State",
+   "uuid": "za-authored-06"
+  },
+  {
+   "age": 26,
+   "city": "Gqeberha",
+   "country": "South Africa",
+   "dataset": "authored",
+   "motivation": "Has heard about the Galaxy Z Flip9 and asks how much it costs and which colours it comes in.",
+   "occupation": "marketing assistant",
+   "persona": "Zanele Ngcobo works in marketing in Gqeberha, follows Samsung news and asks about the new Flip model.",
+   "sex": "Female",
+   "state": "Eastern Cape",
+   "uuid": "za-authored-07"
+  }
+ ]
+}

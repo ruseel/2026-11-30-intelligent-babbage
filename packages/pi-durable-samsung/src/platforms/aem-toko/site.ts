@@ -204,6 +204,15 @@ export type AemTokoSite = {
  * entry, and it is not an OPT-015 option of the galaxy-s26 page. The HK b2c-sitemap.xml is a sitemap index (assorted,
  * vd, im, da). Akamai intermittently 403s individual HK URLs, and curl answers 200 with an empty body for the A57 buy
  * page and the sitemaps; node fetch answers 200 with the real body, and a retry answers 200.
+ * ZA, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/za (bcNewHyvStoreDomain on the buy
+ * pages; newBcStoreDomain is shop.samsung.com); the p1-smi CDN host answers the same entries. za is not in the
+ * newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); sku-devices zaf/za is a 404 (Resource not found) and gbr/za a
+ * 404 (StorePromoDetailsNotFound). ZA trade-in values only come from servicesv2, so ZA has no exchange entry. Toko
+ * taxInfos carry za-vat-tax 15. The Flip8 / S26 / S26 Ultra family buy pages are only in top_sitemap.xml; the A57 buy
+ * page (/smartphones/galaxy-a/galaxy-a57-5g/buy/) is in im-sitemap.xml; A17 5G has no family buy page (404, one
+ * per-SKU page only, Black 128 GB). The b2c-sitemap.xml is a sitemap index (im, da, assorted, vd), like SA's. The
+ * S26 FE Graphite 256 GB SKU has no page price but Toko lists it (R17,999 / promotion R16,499, inStock), while its
+ * per-SKU page's JSON-LD says outOfStock at R16,499.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -231,6 +240,7 @@ export const AEM_TOKO_SITES = {
   no: { siteCode: "no", pageRoot: "https://www.samsung.com/no/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   vn: { siteCode: "vn", pageRoot: "https://www.samsung.com/vn/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   my: { siteCode: "my", pageRoot: "https://www.samsung.com/my/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  za: { siteCode: "za", pageRoot: "https://www.samsung.com/za/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   hk: { siteCode: "hk", pageRoot: "https://www.samsung.com/hk/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },

@@ -18,7 +18,7 @@ const SUITE = {
 } as const;
 
 test("jp and cn are separate suites: their own dirs, not in us, kr or all", () => {
-  assert.deepEqual(SUITE_NAMES, ["us", "kr", "jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg", "ph", "vn", "my", "hk"]);
+  assert.deepEqual(SUITE_NAMES, ["us", "kr", "jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg", "ph", "vn", "my", "hk", "za"]);
   assert.equal(loadSuite(ROOT, "jp").length, 7);
   assert.equal(loadSuite(ROOT, "cn").length, 7);
   assert.equal(loadSuite(ROOT, "all").length, 81, "all stays the us + kr baseline");
