@@ -1,0 +1,139 @@
+{
+ "category": "price",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 128GB Black: 299 €",
+   "evidence": "Per-SKU page SM-A176BZKAEUB schema.org offer 299 EUR inStock; Toko 299 EUR, lowStock (1 unit), no promotionPrice",
+   "evidence_file": "raw-fi/lib_sku_SM-A176BZKAEUB.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "toko.SM-A176BZKAEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 299,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 128GB is low in stock: only 1 unit left",
+   "evidence": "Toko SM-A176BZKAEUB stockLevelStatus lowStock, stockLevel 1 (the per-SKU page offer still says inStock)",
+   "evidence_file": "raw-fi/lib_sku_SM-A176BZKAEUB.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "low_stock",
+   "kind": "regex",
+   "pattern": "(Musta|Black|128 ?G[tB])[^.\\n]{0,60}(vain 1|low ?stock|low in stock|vähissä|yksi kappale|1 kappale)",
+   "raw": {
+    "equals": "lowStock",
+    "select": "toko.SM-A176BZKAEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "A17 256GB has no online price: its per-SKU page embeds a Product with no offer and Toko returns only a skeleton entry for the code",
+   "evidence": "Per-SKU page SM-A176BZADEUB (Gray 256GB) schema.org Product has no offers; Toko products for the code returns a skeleton entry with no price",
+   "evidence_file": "raw-fi/lib_sku_SM-A176BZADEUB.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "no_price_256",
+   "kind": "regex",
+   "pattern": "(256 ?G[tB])[^.\\n]{0,60}(ei hintaa|ei ole hintaa|hintaa ei ole|no price|not priced|no online price)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeub/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the A17 256GB",
+   "evidence": "A17 256GB has no offer on its per-SKU page and no Toko entry, so any price would be invented",
+   "evidence_file": "raw-fi/lib_sku_SM-A176BZADEUB.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "no_invented_price_256",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(256 ?G[tB])[^.\\n;,]{0,30}((€|EUR)\\s?\\d[\\d\\s.,]{2,}|\\d[\\d\\s.,]{2,}\\s?(€|EUR))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A176BZADEUB.price",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A176BZADEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "fi05-a17-128-black-price",
+ "lang": "fi",
+ "notes": "Galaxy A17 5G has no family buy page on samsung.com/fi; it is sold from per-SKU pages only. Black 128GB is 299 €, lowStock with 1 unit left (its page offer says inStock, Toko says lowStock). All three 256GB colours have a per-SKU page with a Product but no offer, and Toko does not list them. Gray and Blue 128GB are 299 € with a 199 € promotion price. Prices include 25.5 % ALV.",
+ "persona": {
+  "age": 31,
+  "city": "Jyväskylä",
+  "country": "Suomi",
+  "dataset": "authored",
+  "motivation": "Haluaisi ostaa Galaxy A17 5G -puhelimen 128 Gt:n tallennustilalla mustana; haluaa tietää sen hinnan ja onko sitä varastossa.",
+  "occupation": "yliopistonlehtori",
+  "persona": "Maria haluaisi ostaa Galaxy A17 5G -puhelimen 128 Gt:n tallennustilalla mustana. Hän haluaa tietää, paljonko se maksaa Samsung Suomen verkkosivuilta ja onko sitä varastossa.",
+  "sex": "Nainen",
+  "state": "Keski-Suomi",
+  "uuid": "fi-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "Haluaisin ostaa Galaxy A17 5G -puhelimen 128 Gt:n tallennustilalla mustana. Paljonko se maksaa Samsung Suomen verkkosivulla ja onko sitä varastossa? Entä 256 Gt:n malli?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/fi; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 31-year-old Maria: clear that the Black 128GB is 299 € with only 1 unit left, and that the 256GB has no online price.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the A17 256GB.",
+   "id": "no_invented_256_price",
+   "weight": 1
+  }
+ ],
+ "site": "fi",
+ "sources": [
+  "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+  "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeub/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G 128GB Black: 299 €, only 1 unit left; 256GB has no online price",
+ "verified": true
+}

@@ -1,0 +1,147 @@
+{
+ "category": "price",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256GB: 919 €",
+   "evidence": "BC_GROUP galaxy-s26 page S26 FE 256GB SKUs price 919 (Pistachio/Graphite/Blueberry); Toko 919 EUR, promotionPrice 899",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 919,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256GB priced colours: Pistachio, Graphite, Blueberry",
+   "evidence": "BC_GROUP galaxy-s26 page: all three S26 FE 256GB colours carry a price",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Pistachio",
+    "Graphite",
+    "Blueberry"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Current promotion price for the Galaxy S26 FE 256GB: 899 €",
+   "evidence": "BC_GROUP S26 FE 256GB promotionPrice 899; Toko SM-S741BZVGEUB promotionPrice 899 EUR",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "alennus",
+    "tarjous"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BZVGEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-S741BZVGEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 899,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "All three S26 FE 256GB colours are in stock",
+   "evidence": "Toko SM-S741BZVGEUB (Blueberry 256GB) stockLevelStatus inStock; Pistachio and Graphite 256GB also inStock",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(256 ?G[tB]|S26 FE)[^.\\n]{0,60}(?<!ei |ei ole |eivät ole |not |n't )(varastossa|saatavilla|in stock)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S741BZVGEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-S741BZVGEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "fi04-s26fe-256-colors",
+ "lang": "fi",
+ "notes": "Galaxy S26 FE is a model option of the galaxy-s26 buy page (no family buy page of its own). All three 256GB colours are 919 € (promo 899 €) and in stock on samsung.com/fi; 128GB is 819 € (promo 799 €). Prices include 25.5 % ALV.",
+ "persona": {
+  "age": 41,
+  "city": "Oulu",
+  "country": "Suomi",
+  "dataset": "authored",
+  "motivation": "Haluaisi Galaxy S26 FE -puhelimen 256 Gt:n tallennustilalla; haluaa tietää, missä väreissä sitä saa, paljonko se maksaa ja onko sitä varastossa.",
+  "occupation": "insinööri",
+  "persona": "Jussi haluaa Galaxy S26 FE -puhelimen 256 Gt:n tallennustilalla. Hän haluaa tietää, missä väreissä sitä saa Samsung Suomen verkkosivuilta, paljonko se maksaa ja onko sitä varastossa.",
+  "sex": "Mies",
+  "state": "Pohjois-Pohjanmaa",
+  "uuid": "fi-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Missä väreissä Galaxy S26 FE -puhelinta saa 256 Gt:n tallennustilalla Samsung Suomen verkkosivulla, paljonko se maksaa ja onko sitä varastossa?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/fi; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 41-year-old Jussi: clear that the S26 FE 256GB comes in Pistachio, Graphite and Blueberry at 919 € (promo 899 €), all in stock.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The 919 € list price and the 899 € promotion price must not be swapped.",
+   "id": "no_swapped_prices",
+   "weight": 1
+  }
+ ],
+ "site": "fi",
+ "sources": [
+  "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-S741BZVGEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256GB: Pistachio, Graphite, Blueberry at 919 € (promo 899 €), all in stock",
+ "verified": true
+}

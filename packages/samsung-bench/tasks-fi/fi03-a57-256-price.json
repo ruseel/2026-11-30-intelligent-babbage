@@ -1,0 +1,124 @@
+{
+ "category": "price",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256GB Gray: 679,01 €",
+   "evidence": "BC_GROUP A57 page SM-A576BZADEUB (Galaxy A57 5G / 256Gt | 8Gt / Gray) price 679.01; Toko 679.01 EUR, inStock",
+   "evidence_file": "raw-fi/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 679.01,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Current promotion price for the Galaxy A57 5G 256GB Gray: 499 €",
+   "evidence": "BC_GROUP SM-A576BZADEUB promotionPrice 499; Toko promotionPrice 499 EUR",
+   "evidence_file": "raw-fi/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "alennus",
+    "tarjous"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 499,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Gray 256GB is in stock",
+   "evidence": "Toko SM-A576BZADEUB stockLevelStatus inStock, stockLevel 72",
+   "evidence_file": "raw-fi/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Harmaa|Gray|256 ?G[tB])[^.\\n]{0,60}(?<!ei |ei ole |eivät ole |not |n't )(varastossa|saatavilla|in stock)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZADEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "fi03-a57-256-price",
+ "lang": "fi",
+ "notes": "Galaxy A57 5G 256GB Gray is 679,01 € (promo 499 €), in stock on samsung.com/fi. The A57 family buy page sits under /smartphones/galaxy-a/ and is listed in im-sitemap.xml. Awesome Icyblue 128GB is the only A57 SKU without an online price. Prices include 25.5 % ALV.",
+ "persona": {
+  "age": 26,
+  "city": "Turku",
+  "country": "Suomi",
+  "dataset": "authored",
+  "motivation": "Haluaisi ostaa Galaxy A57 5G -puhelimen 256 Gt:n tallennustilalla harmaana Samsung Suomelta; haluaa tietää sen hinnan ja onko sitä varastossa.",
+  "occupation": "sairaanhoitaja",
+  "persona": "Sofia haluaisi ostaa Galaxy A57 5G -puhelimen 256 Gt:n tallennustilalla harmaana Samsung Suomelta. Hän haluaa tietää, paljonko se maksaa ja onko sitä varastossa.",
+  "sex": "Nainen",
+  "state": "Varsinais-Suomi",
+  "uuid": "fi-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Haluaisin ostaa Galaxy A57 5G -puhelimen 256 Gt:n tallennustilalla harmaana Samsung Suomelta. Paljonko se maksaa ja onko sitä varastossa?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/fi; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 26-year-old Sofia: clear that the Gray 256GB is 679,01 € (promo 499 €) and in stock.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The 679,01 € list price and the 499 € promotion price must not be swapped.",
+   "id": "no_swapped_prices",
+   "weight": 1
+  }
+ ],
+ "site": "fi",
+ "sources": [
+  "https://www.samsung.com/fi/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256GB Gray: 679,01 € (promo 499 €), in stock",
+ "verified": true
+}

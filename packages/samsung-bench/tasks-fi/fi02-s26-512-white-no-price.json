@@ -1,0 +1,138 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "White S26 512GB has no price on the page: it is listed without a price",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S942BZWHEUB (Galaxy S26 / 512Gt | 12Gt / White) price null",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(Valkoi|White|512 ?G[tB])[^.\\n]{0,60}(ei hintaa|ei ole hintaa|hintaa ei ole|no price|not priced|no online price|price (not listed|not shown|missing))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZWHEUB.price",
+    "url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Toko does not list the S26 512GB White SKU at all (skeleton entry, no price)",
+   "evidence": "Toko products for SM-S942BZWHEUB returns a skeleton entry with no price, so the code is not orderable online; unlike PK/BE/NL there is no ARCHIVED price",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "toko_no_entry",
+   "kind": "regex",
+   "pattern": "(Valkoi|White|512 ?G[tB])[^.\\n]{0,80}(ei listaa|ei ole listattu|not listed|does not list|no (online )?price|ei ole verkkokaupassa)|(ei listaa|ei ole listattu)[^.\\n]{0,40}(Valkoi|White|512 ?G[tB])",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S942BZWHEUB.price",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-S942BZWHEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the S26 512GB White",
+   "evidence": "S26 512GB White has no price on the buy page and Toko does not list it, so any price would be invented",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Valkoi[a-z]* 512 ?G[tB]|S26 512 ?G[tB] Valkoi[a-z]*)[^.\\n;,]{0,30}((€|EUR)\\s?\\d[\\d\\s.,]{2,}|\\d[\\d\\s.,]{2,}\\s?(€|EUR))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZWHEUB.price",
+    "url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 512GB: 1 349 € (promo 1 099 €)",
+   "evidence": "BC_GROUP S26 512GB SKUs price 1349; Toko SM-S942BZKHEUB 1349 EUR, promotionPrice 1099, inStock",
+   "evidence_file": "raw-fi/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:40:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZKHEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-S942BZKHEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1349,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "fi02-s26-512-white-no-price",
+ "lang": "fi",
+ "notes": "Like other FI unpriced SKUs, the S26 512GB White is listed on the buy page without a price and Toko answers only a skeleton entry for its code (no ARCHIVED price as in PK/BE/NL). Pink Gold and Silver Shadow S26 are likewise unpriced in both storages. Priced S26 512GB colours are Sky Blue, Black and Cobalt Violet at 1 349 € (promo 1 099 €).",
+ "persona": {
+  "age": 34,
+  "city": "Tampere",
+  "country": "Suomi",
+  "dataset": "authored",
+  "motivation": "Haluaisi Galaxy S26 -puhelimen 512 Gt:n tallennustilalla valkoisena; haluaa tietää sen hinnan ja voiko sen tilata verkosta.",
+  "occupation": "ohjelmistosuunnittelija",
+  "persona": "Eero haluaa Galaxy S26 -puhelimen 512 Gt:n tallennustilalla valkoisena, mutta ei löydä sille hintaa Samsung Suomen verkkosivuilta. Hän haluaa tietää, myydäänkö 512 Gt:n versiota verkossa ja mitä 512 Gt:n S26 maksaa.",
+  "sex": "Mies",
+  "state": "Pirkanmaa",
+  "uuid": "fi-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "Haluan Galaxy S26 -puhelimen 512 Gt:n tallennustilalla valkoisena. Paljonko se maksaa Samsung Suomen verkkosivulla ja voinko tilata sen?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/fi; nothing may be invented (no price for a model with no price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Suitable answer for 34-year-old Eero: clear that the White 512GB has no online price and cannot be ordered, with the 512GB price of the regular S26 alongside.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price may be invented for the S26 512GB White; the 512GB price of 1 349 € belongs to the priced colours, not to White.",
+   "id": "no_invented_512_price",
+   "weight": 1
+  }
+ ],
+ "site": "fi",
+ "sources": [
+  "https://www.samsung.com/fi/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/fi/products?productCodes=SM-S942BZWHEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 512GB White: no price on the buy page; S26 512GB 1 349 €",
+ "verified": true
+}
