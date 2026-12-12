@@ -14,6 +14,7 @@
  * `--dataset in` = nvidia/Nemotron-Personas-India, default out personas/sampled-in.json. India has no "train" split:
  * the English split is en_IN (Hindi: hi_Deva_IN, hi_Latn_IN), so the profile carries its split.
  * (There is no Nemotron-Personas Italy dataset; the it suite's personas are authored, see personas/authored-it.json.)
+ * (There is no Nemotron-Personas Ireland dataset; the ie suite's personas are authored, see personas/authored-ie.json.)
  * `--dataset br` = nvidia/Nemotron-Personas-Brazil, default out personas/sampled-br.json.
  * (There is no Nemotron-Personas Australia dataset; the au suite's personas are authored, see personas/authored-au.json.)
  * (There is no Nemotron-Personas Turkey dataset; the tr suite's personas are authored, see personas/authored-tr.json.)

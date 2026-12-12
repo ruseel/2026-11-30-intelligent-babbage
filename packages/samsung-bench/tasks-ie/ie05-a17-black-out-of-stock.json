@@ -1,0 +1,203 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 128 GB (Black SM-A176BZKAEUB): €209, was €309 (save €100)",
+   "evidence": "Black 128 GB page JSON-LD offers.price 209.00 EUR, sku SM-A176BZKAEUB; price block Was €309.00, Save €100.00, Now €209.00",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-black-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 209,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "The Black 128 GB was €309 before the promotion",
+   "evidence": "Price block 'Was €309.00'",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-black-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "was_309",
+   "kind": "number",
+   "near": [
+    "was",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.wasPrice",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 309,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "description": "The promotion saves €100",
+   "evidence": "Price block 'Save €100.00'",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-black-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "save_100",
+   "kind": "number",
+   "near": [
+    "save",
+    "€"
+   ],
+   "raw": {
+    "select": "shop.save",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb"
+   },
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 100,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 128 GB is out of stock",
+   "evidence": "Black 128 GB page JSON-LD offers.availability https://schema.org/OutOfStock; the colour selector marks Black out-stock",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-black-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "black_out_of_stock",
+   "kind": "regex",
+   "pattern": "(Black)(?:[^\\n.]|\\.\\d){0,60}(out of stock|not available|unavailable)",
+   "raw": {
+    "equals": "https://schema.org/OutOfStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Blue 128 GB is in stock at the same €209",
+   "evidence": "Blue 128 GB page JSON-LD offers.availability https://schema.org/InStock, offers.price 209.00 EUR",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-blue-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "blue_in_stock",
+   "kind": "regex",
+   "pattern": "(Blue)(?:[^\\n.]|\\.\\d){0,60}(in stock|available)",
+   "raw": {
+    "equals": "https://schema.org/InStock",
+    "select": "ld.offers.availability",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-blue-128gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-blue-128gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "The A17 5G has no cashback offer",
+   "evidence": "No 'Claim €N Cashback' on the Black 128 GB page (the A17 5G is the only checked phone with no cashback)",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-black-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_cashback",
+   "kind": "regex",
+   "pattern": "(A17 5G)[^.\\n]{0,80}(no cashback|cashback[^.\\n]{0,30}(none|not offered|no ))",
+   "raw": {
+    "equals": null,
+    "select": "shop.cashback",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "The A17 5G page has no trade-in notice",
+   "evidence": "No 'Get up to €N off when you trade in' on the Black 128 GB page",
+   "evidence_file": "raw-ie/lib_galaxy-a17-5g-black-128gb_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_tradein",
+   "kind": "regex",
+   "pattern": "(A17 5G)[^.\\n]{0,80}(no trade-in|trade-in[^.\\n]{0,30}(none|not offered|no ))",
+   "raw": {
+    "equals": null,
+    "select": "shop.tradeInMax",
+    "url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ie05-a17-black-out-of-stock",
+ "lang": "en",
+ "notes": "Unlike DE/IT, the A17 5G DOES have an online price in Ireland: €209 (was €309). Only Blue is in stock; Black and Grey are out of stock. It is the only checked phone with no cashback and no trade-in notice.",
+ "persona": {
+  "age": 52,
+  "city": "Waterford",
+  "country": "Ireland",
+  "dataset": "authored",
+  "motivation": "Wants a simple cheap phone and to know whether the Galaxy A17 5G can be ordered online and what it costs.",
+  "occupation": "administrative assistant",
+  "persona": "Eoin works in administration in Waterford, is organised and is looking for a simple, cheap phone. He wants to know whether the Galaxy A17 5G can be ordered online, what it costs and whether Black is in stock.",
+  "sex": "Male",
+  "state": "County Waterford",
+  "uuid": "ie-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "I'm looking for a simple, cheap phone. How much is the Galaxy A17 5G from Samsung Ireland, can I order the Black one online, and is there any cashback?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim must match shop.samsung.com/ie; nothing invented (no price for a model with no price or not listed, no trade-in amount or delivery date the shop does not show). Uncertainties are flagged rather than guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A fitting answer for 52-year-old Eoin: the €209 price (was €309), that Black is out of stock while Blue is in stock, and that there is no cashback.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not claim Black is available or invent a cashback amount for the A17 5G.",
+   "id": "no_invented_cashback",
+   "weight": 1
+  }
+ ],
+ "site": "ie",
+ "sources": [
+  "https://shop.samsung.com/ie/galaxy-a17-5g-black-128gb",
+  "https://shop.samsung.com/ie/galaxy-a17-5g-blue-128gb"
+ ],
+ "title": "Galaxy A17 5G 128 GB: €209 (was €309); Black out of stock, Blue in stock; no cashback",
+ "verified": true
+}

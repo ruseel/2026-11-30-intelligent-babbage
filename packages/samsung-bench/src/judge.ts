@@ -61,6 +61,11 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
     langLine: "The question, persona and answer are in English; the persona lives in the United Kingdom, so an answer about the UK store in clear English (GBP prices, VAT included) counts toward persona_fit.",
   },
   br: { store: "shop.samsung.com/br (Samsung Brazil; prices in BRL, Brazilian taxes embedded)", lang: "Portuguese" },
+  ie: {
+    store: "shop.samsung.com/ie (Samsung Ireland; prices in EUR including 23 % VAT)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in Ireland, so an answer about the Irish store in clear English (EUR prices, VAT included) counts toward persona_fit.",
+  },
 };
 
 /** The judge's system prompt for a task's storefront. */

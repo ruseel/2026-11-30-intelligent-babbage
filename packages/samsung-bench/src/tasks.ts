@@ -17,11 +17,12 @@ import type { Task } from "./types.ts";
  *   tr = tasks-tr/  (samsung.com/tr in Turkish, authored personas, samsung_tr_* tools)
  *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
  *   br = tasks-br/  (shop.samsung.com/br in Portuguese, sampled personas (Nemotron-Personas-Brazil), samsung_br_* tools)
+ *   ie = tasks-ie/  (shop.samsung.com/ie in English, authored personas, samsung_ie_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", au: "tasks-au", tr: "tasks-tr", uk: "tasks-uk", br: "tasks-br" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", au: "tasks-au", tr: "tasks-tr", uk: "tasks-uk", br: "tasks-br", ie: "tasks-ie" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, au, tr, uk and br storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `au`, `tr`, `uk`, `br`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, au, tr, uk, br and ie storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `au`, `tr`, `uk`, `br`, `ie`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
