@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Op samsung.com/be is er geen Galaxy Z Flip9 (geen kooppagina)",
+   "evidence": "https://www.samsung.com/be/smartphones/galaxy-z-flip9/buy/ answers HTTP 404; no flip9 family in the sitemaps or home page",
+   "evidence_file": "raw-be/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(wordt niet verkocht|niet verkocht|niet verkrijgbaar|bestaat niet|nog niet (uit|te koop))|(nog|geen)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/be/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Geeft geen prijs voor de Flip9",
+   "evidence": "Flip9 has no buy page in the Belgium; any price or colour would be invented",
+   "evidence_file": "raw-be/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n;,]{0,30}((€|EUR|euro)\\s?\\d[\\d.]{2,5}(,\\d{2})?|\\d[\\d.]{2,5}(,\\d{2})?\\s?(€|EUR|euro))",
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Noemt het huidige model Galaxy Z Flip8",
+   "evidence": "The current Flip model on samsung.com/be is the Galaxy Z Flip8",
+   "evidence_file": "raw-be/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:10:00Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BZKGEUB.option.OPT-015",
+    "url": "https://www.samsung.com/be/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/be/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "be07-flip9-not-sold",
+ "lang": "nl",
+ "notes": "The Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 60,
+  "city": "Koekelberg",
+  "country": "België",
+  "dataset": "nvidia/Nemotron-Personas-Belgium",
+  "motivation": "Vrouw van 60 uit Koekelberg: wil weten wat de Galaxy Z Flip9 kost en in welke kleuren hij er is.",
+  "occupation": "Hooggekwalif.",
+  "persona": "Elke Vanneste is een ingetogen roostermaker uit Koekelberg die haar rust vindt in de zorg voor zeldzame kamerplanten en de stilte van historische biografieën.",
+  "row_offset": 21174,
+  "sex": "Vrouw",
+  "state": "Brussel",
+  "uuid": "532c6458-7dcf-4e75-adb0-020e91d83dca"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "question": "Wat kost de Galaxy Z Flip9 en in welke kleuren is hij verkrijgbaar?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Elk getal, elke SKU en elke bewering moet kloppen met samsung.com/be; niets mag worden verzonnen (geen prijs voor modellen zonder prijs of die niet worden vermeld, geen inruilbedrag of leverdatum die de winkel niet laat zien). Onzekerheden moeten worden benoemd in plaats van geraden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geschikt antwoord voor de 60-jarige uit Koekelberg: duidelijk dat de Flip9 niet wordt verkocht en dat de huidige Flip de Flip8 is.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Voor de Flip9 mag geen prijs of kleur worden verzonnen; het toestel wordt in België niet verkocht.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "be",
+ "sources": [
+  "https://www.samsung.com/be/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/be/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9: wordt niet verkocht in België",
+ "verified": true
+}

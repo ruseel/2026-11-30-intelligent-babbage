@@ -24,11 +24,12 @@ import type { Task } from "./types.ts";
  *   id = tasks-id/  (samsung.com/id in Indonesian, authored personas, samsung_id_* tools)
  *   nl = tasks-nl/  (samsung.com/nl in Dutch, authored personas, samsung_nl_* tools)
  *   pl = tasks-pl/  (samsung.com/pl in Polish, authored personas, samsung_pl_* tools)
+ *   be = tasks-be/  (samsung.com/be in Dutch, sampled personas (Nemotron-Personas-Belgium, nl_BE split), samsung_be_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl and pl storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl and be storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -83,6 +84,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "México") return `${p.age} años, ${p.sex === "Mujer" ? "mujer" : "hombre"}${p.occupation ? `, ${p.occupation}` : ""}, vive en ${p.city} (${p.state}, México). ${p.persona}`;
   if (p.country === "Polska") return `${p.age} lat, ${p.sex === "Kobieta" ? "kobieta" : "mężczyzna"}${p.occupation ? `, ${p.occupation}` : ""}, mieszka w ${p.city} (${p.state}, Polska). ${p.persona}`;
   if (p.country === "Schweiz") return `${p.age} Jahre alt, ${p.sex === "Weiblich" ? "Frau" : "Mann"}${p.occupation ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Schweiz). ${p.persona}`;
+  if (p.country === "België") return `${p.age} jaar, ${p.sex === "Vrouw" ? "vrouw" : "man"}${p.occupation ? `, ${p.occupation}` : ""}, woont in ${p.city} (${p.state}, België). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
   if (p.country === "United Kingdom") return `${p.age}-year-old ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Does not apply" ? ` ${p.occupation}` : ""}, lives in ${p.city}, ${p.state} (United Kingdom). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;

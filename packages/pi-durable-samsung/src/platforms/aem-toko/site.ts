@@ -111,6 +111,20 @@ export type AemTokoSite = {
  * pages are listed in top_sitemap.xml (Flip8, S26) and the A57 buy page in im-sitemap.xml; A17 has no family buy page
  * (404). The A57 128 GB per-SKU pages carry stray JSON-LD offers (320.93–419 CHF) with an empty list price while BC_GROUP
  * and Toko have no price for those SKUs.
+ * BE, checked 2026-12-12: the Dutch storefront lives at https://www.samsung.com/be/ (lang nl-BE; the French
+ * variant is /be_fr/, not a baseline here). products/stockinfo answer on api.shop.samsung.com/…/v2/be; the
+ * p1-smi CDN host was not checked for be (NL answers 400 there). be IS in the buy pages' newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl) and sku-devices for bel/be answers 200 (379 devices for SM-F776BZKGEUB, EUR;
+ * gbr/be is a 404 StorePromoDetailsNotFound). BE discount_range is {min, max} like UK, but exchange_discount is a
+ * single amount (exchange_discount.amount, €0 for all 379 devices), not a range like UK's. Toko taxInfos carry
+ * be-vat-tax 21 (21% VAT included) plus be-copy-tax 4.3, be-environmental-tax 0.12 and be-battery-tax 0.08
+ * (Flip8) / 0.18 (S26, A57, A17), all absolute EUR. The A57 family buy page is listed in im-sitemap.xml; A17 5G
+ * has no family buy page (404, per-SKU pages only). S26+ 256 GB, S26+ 512 GB Pink Gold and A57 512 GB Awesome
+ * Lilac have no page price but Toko lists them as ARCHIVED (with a price), so a "no online price" fact must be
+ * framed as "no price on the buy page". The A57 512 GB Awesome Lilac Toko price is €739 (NL: €549). BC_GROUP
+ * groupName values are store codes (BE_B8, BE_M1/M2, BE_A57), not model names. The BE im-sitemap lists no
+ * plain-S26 per-SKU pages; the S26+ ones use galaxy-s26-plus slugs. Akamai intermittently 403s individual BE
+ * URLs (s26 buy page, b2c-sitemap.xml); a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -128,6 +142,7 @@ export const AEM_TOKO_SITES = {
   mx: { siteCode: "mx", pageRoot: "https://www.samsung.com/mx/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   pl: { siteCode: "pl", pageRoot: "https://www.samsung.com/pl/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   ch: { siteCode: "ch", pageRoot: "https://www.samsung.com/ch/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  be: { siteCode: "be", pageRoot: "https://www.samsung.com/be/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "bel" }, extraSitemaps: ["top_sitemap.xml"] },
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;

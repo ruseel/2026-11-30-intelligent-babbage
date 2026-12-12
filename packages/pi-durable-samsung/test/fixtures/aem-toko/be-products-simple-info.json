@@ -1,0 +1,5340 @@
+[
+ {
+  "code": "SM-F776BLGGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1069.05,
+   "priceType": "BUY",
+   "formattedValue": "€ 1069,05",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1069,05"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1069.05,
+    "priceType": "BUY",
+    "formattedValue": "€ 1069,05",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1069,05"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "40.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLIGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1069.05,
+   "priceType": "BUY",
+   "formattedValue": "€ 1069,05",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1069,05"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1069.05,
+    "priceType": "BUY",
+    "formattedValue": "€ 1069,05",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1069,05"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "40.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZKGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1069.05,
+   "priceType": "BUY",
+   "formattedValue": "€ 1069,05",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1069,05"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1069.05,
+    "priceType": "BUY",
+    "formattedValue": "€ 1069,05",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1069,05"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "40.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZWGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1069.05,
+   "priceType": "BUY",
+   "formattedValue": "€ 1069,05",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1069,05"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1069.05,
+    "priceType": "BUY",
+    "formattedValue": "€ 1069,05",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1069,05"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "40.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLGHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1499.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1499,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1234.34,
+   "priceType": "BUY",
+   "formattedValue": "€ 1234,34",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1234,34"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1234.34,
+    "priceType": "BUY",
+    "formattedValue": "€ 1234,34",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1234,34"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "47.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1499.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1499,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1499,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLIHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1499.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1499,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1234.34,
+   "priceType": "BUY",
+   "formattedValue": "€ 1234,34",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1234,34"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1234.34,
+    "priceType": "BUY",
+    "formattedValue": "€ 1234,34",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1234,34"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "47.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1499.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1499,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1499,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZKHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 16,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1499.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1499,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1234.34,
+   "priceType": "BUY",
+   "formattedValue": "€ 1234,34",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1234,34"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1234.34,
+    "priceType": "BUY",
+    "formattedValue": "€ 1234,34",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1234,34"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "47.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1499.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1499,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1499,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZWHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 5,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1499.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1499,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1234.34,
+   "priceType": "BUY",
+   "formattedValue": "€ 1234,34",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1234,34"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1234.34,
+    "priceType": "BUY",
+    "formattedValue": "€ 1234,34",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1234,34"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "47.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1499.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1499,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1499,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.08,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 799.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 799,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 655.73,
+   "priceType": "BUY",
+   "formattedValue": "€ 655,73",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 655,73"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 655.73,
+    "priceType": "BUY",
+    "formattedValue": "€ 655,73",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 655,73"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 799.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 799,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 799,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZDGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 48,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1099.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1099,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 903.66,
+   "priceType": "BUY",
+   "formattedValue": "€ 903,66",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 903,66"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 903.66,
+    "priceType": "BUY",
+    "formattedValue": "€ 903,66",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 903,66"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "24.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1099.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1099,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1099,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "backOrderMessage": "Levering vanaf  25 januari 2027",
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZKGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 205,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1099.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1099,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 903.66,
+   "priceType": "BUY",
+   "formattedValue": "€ 903,66",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 903,66"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 903.66,
+    "priceType": "BUY",
+    "formattedValue": "€ 903,66",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 903,66"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "24.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1099.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1099,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1099,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1099.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1099,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 903.66,
+   "priceType": "BUY",
+   "formattedValue": "€ 903,66",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 903,66"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 903.66,
+    "priceType": "BUY",
+    "formattedValue": "€ 903,66",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 903,66"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "24.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1099.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1099,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1099,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "backOrderMessage": "Levering vanaf  25 januari 2027",
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZVGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 155,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1099.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1099,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 903.66,
+   "priceType": "BUY",
+   "formattedValue": "€ 903,66",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 903,66"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 903.66,
+    "priceType": "BUY",
+    "formattedValue": "€ 903,66",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 903,66"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "24.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1099.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1099,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1099,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZWGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 27,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1099.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1099,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 903.66,
+   "priceType": "BUY",
+   "formattedValue": "€ 903,66",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 903,66"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 903.66,
+    "priceType": "BUY",
+    "formattedValue": "€ 903,66",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 903,66"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "24.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1099.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1099,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1099,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BLBHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 28,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1068.95,
+   "priceType": "BUY",
+   "formattedValue": "€ 1068,95",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1068,95"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1068.95,
+    "priceType": "BUY",
+    "formattedValue": "€ 1068,95",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1068,95"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZDHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 20,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1068.95,
+   "priceType": "BUY",
+   "formattedValue": "€ 1068,95",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1068,95"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1068.95,
+    "priceType": "BUY",
+    "formattedValue": "€ 1068,95",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1068,95"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZKHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 89,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1068.95,
+   "priceType": "BUY",
+   "formattedValue": "€ 1068,95",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1068,95"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1068.95,
+    "priceType": "BUY",
+    "formattedValue": "€ 1068,95",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1068,95"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1068.95,
+   "priceType": "BUY",
+   "formattedValue": "€ 1068,95",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1068,95"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1068.95,
+    "priceType": "BUY",
+    "formattedValue": "€ 1068,95",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1068,95"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZVHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 49,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1068.95,
+   "priceType": "BUY",
+   "formattedValue": "€ 1068,95",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1068,95"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1068.95,
+    "priceType": "BUY",
+    "formattedValue": "€ 1068,95",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1068,95"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZWHEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1068.95,
+   "priceType": "BUY",
+   "formattedValue": "€ 1068,95",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1068,95"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1068.95,
+    "priceType": "BUY",
+    "formattedValue": "€ 1068,95",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1068,95"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BLBGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 15,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1549,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1275.57,
+   "priceType": "BUY",
+   "formattedValue": "€ 1275,57",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1275,57"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1275.57,
+    "priceType": "BUY",
+    "formattedValue": "€ 1275,57",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1275,57"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "31.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1549,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1549,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZKGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 17,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1549,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1275.57,
+   "priceType": "BUY",
+   "formattedValue": "€ 1275,57",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1275,57"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1275.57,
+    "priceType": "BUY",
+    "formattedValue": "€ 1275,57",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1275,57"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "31.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1549,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1549,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZSGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1549,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1275.57,
+   "priceType": "BUY",
+   "formattedValue": "€ 1275,57",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1275,57"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1275.57,
+    "priceType": "BUY",
+    "formattedValue": "€ 1275,57",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1275,57"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "31.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1549,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1549,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZVGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 9,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1549,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1275.57,
+   "priceType": "BUY",
+   "formattedValue": "€ 1275,57",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1275,57"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1275.57,
+    "priceType": "BUY",
+    "formattedValue": "€ 1275,57",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1275,57"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "31.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1549,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1549,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZWGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1549,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 1275.57,
+   "priceType": "BUY",
+   "formattedValue": "€ 1275,57",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 1275,57"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1275.57,
+    "priceType": "BUY",
+    "formattedValue": "€ 1275,57",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1275,57"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "31.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1549,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1549,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BLBGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 78,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 1099.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 1099,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 903.66,
+   "priceType": "BUY",
+   "formattedValue": "€ 903,66",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 903,66"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 903.66,
+    "priceType": "BUY",
+    "formattedValue": "€ 903,66",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 903,66"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "24.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 1099.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 1099,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 1099,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 899.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 899,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 738.38,
+   "priceType": "BUY",
+   "formattedValue": "€ 738,38",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 738,38"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 738.38,
+    "priceType": "BUY",
+    "formattedValue": "€ 738,38",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 738,38"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "28.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 899.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 899,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 899,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 799.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 799,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 655.73,
+   "priceType": "BUY",
+   "formattedValue": "€ 655,73",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 655,73"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 655.73,
+    "priceType": "BUY",
+    "formattedValue": "€ 655,73",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 655,73"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 799.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 799,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 799,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 899.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 899,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 738.38,
+   "priceType": "BUY",
+   "formattedValue": "€ 738,38",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 738,38"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 738.38,
+    "priceType": "BUY",
+    "formattedValue": "€ 738,38",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 738,38"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "28.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 899.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 899,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 899,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 799.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 799,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 655.73,
+   "priceType": "BUY",
+   "formattedValue": "€ 655,73",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 655,73"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 655.73,
+    "priceType": "BUY",
+    "formattedValue": "€ 655,73",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 655,73"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "25.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 799.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 799,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 799,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVGEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 899.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 899,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 738.38,
+   "priceType": "BUY",
+   "formattedValue": "€ 738,38",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 738,38"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 738.38,
+    "priceType": "BUY",
+    "formattedValue": "€ 738,38",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 738,38"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "28.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 899.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 899,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 899,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBBEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 579.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 579,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 473.91,
+   "priceType": "BUY",
+   "formattedValue": "€ 473,91",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 473,91"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 473.91,
+    "priceType": "BUY",
+    "formattedValue": "€ 473,91",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 473,91"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "12.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 579.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 579,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 579,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 41,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 659.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 659,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 540.03,
+   "priceType": "BUY",
+   "formattedValue": "€ 540,03",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 540,03"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 540.03,
+    "priceType": "BUY",
+    "formattedValue": "€ 540,03",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 540,03"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "14.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 659.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 659,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 659,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BLBBEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 579.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 579,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 473.91,
+   "priceType": "BUY",
+   "formattedValue": "€ 473,91",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 473,91"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 473.91,
+    "priceType": "BUY",
+    "formattedValue": "€ 473,91",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 473,91"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "12.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 579.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 579,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 579,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BLBDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 30,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 659.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 659,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 540.03,
+   "priceType": "BUY",
+   "formattedValue": "€ 540,03",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 540,03"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 540.03,
+    "priceType": "BUY",
+    "formattedValue": "€ 540,03",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 540,03"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "14.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 659.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 659,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 659,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZABEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 579.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 579,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 473.91,
+   "priceType": "BUY",
+   "formattedValue": "€ 473,91",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 473,91"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 473.91,
+    "priceType": "BUY",
+    "formattedValue": "€ 473,91",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 473,91"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "12.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 579.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 579,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 579,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZADEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 26,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 659.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 659,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 540.03,
+   "priceType": "BUY",
+   "formattedValue": "€ 540,03",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 540,03"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 540.03,
+    "priceType": "BUY",
+    "formattedValue": "€ 540,03",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 540,03"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "14.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 659.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 659,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 659,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVBEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 579.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 579,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 473.91,
+   "priceType": "BUY",
+   "formattedValue": "€ 473,91",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 473,91"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 473.91,
+    "priceType": "BUY",
+    "formattedValue": "€ 473,91",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 473,91"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "12.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 579.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 579,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 579,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 22,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 659.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 659,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 540.03,
+   "priceType": "BUY",
+   "formattedValue": "€ 540,03",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 540,03"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 540.03,
+    "priceType": "BUY",
+    "formattedValue": "€ 540,03",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 540,03"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "14.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 659.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 659,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 659,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A176BZAAEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 9,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 242.51,
+   "priceType": "BUY",
+   "formattedValue": "€ 242,51",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 242,51"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 242.51,
+    "priceType": "BUY",
+    "formattedValue": "€ 242,51",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 242,51"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A176BZBAEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 21,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 242.51,
+   "priceType": "BUY",
+   "formattedValue": "€ 242,51",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 242,51"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 242.51,
+    "priceType": "BUY",
+    "formattedValue": "€ 242,51",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 242,51"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A176BZKAEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 299.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 299,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 242.51,
+   "priceType": "BUY",
+   "formattedValue": "€ 242,51",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 242,51"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 242.51,
+    "priceType": "BUY",
+    "formattedValue": "€ 242,51",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 242,51"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 299.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 299,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 299,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

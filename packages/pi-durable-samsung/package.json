@@ -26,6 +26,7 @@
     "./mx": "./src/markets/mx/index.ts",
     "./pl": "./src/markets/pl/index.ts",
     "./ch": "./src/markets/ch/index.ts",
+    "./be": "./src/markets/be/index.ts",
     "./uk": "./src/markets/uk/index.ts",
     "./br": "./src/markets/br/index.ts",
     "./vtex": "./src/platforms/vtex/index.ts",

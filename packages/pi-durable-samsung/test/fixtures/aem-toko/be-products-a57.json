@@ -1,0 +1,130 @@
+[
+ {
+  "code": "SM-A576BDBBEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 579.0,
+   "priceType": "BUY",
+   "formattedValue": "€ 579,-",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 473.91,
+   "priceType": "BUY",
+   "formattedValue": "€ 473,91",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 473,91"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 473.91,
+    "priceType": "BUY",
+    "formattedValue": "€ 473,91",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 473,91"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Inruilen",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "",
+  "lowestInstallmentAmount": "12.99",
+  "lowestInstallmentAmountTenure": 24,
+  "tieredPrices": [
+   {
+    "currencyIso": "EUR",
+    "value": 579.0,
+    "priceType": "BUY",
+    "formattedValue": "€ 579,-",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 579,-"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "be-copy-tax",
+    "value": 4.3,
+    "absolute": true
+   },
+   {
+    "code": "be-environmental-tax",
+    "value": 0.12,
+    "absolute": true
+   },
+   {
+    "code": "be-battery-tax",
+    "value": 0.18,
+    "absolute": true
+   },
+   {
+    "code": "be-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

@@ -435,9 +435,39 @@ The CH personas are authored (`personas/authored-ch.json`): there is no Nemotron
 Face (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany
 as of 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl) — raw-crosscheck.json
+## Belgium suite (tasks-be/) — raw-be/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX and PL
+Fetched 2026-12-12 06:10 UTC (15:10 KST) with GET requests only, through `BeSamsungService`
+(`scripts/snapshot-be.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAAEUB.json` (Galaxy A17 5G Gray 128 GB:
+page offer € 299, inStock), `lib_sku_SM-A576BDBBEUB.json` (Galaxy A57 5G Navy 128 GB: € 579, inStock),
+`lib_sku_SM-A576BZADEUB.json` (Galaxy A57 5G Gray 256 GB: € 659, inStock) and `lib_sku_SM-S741BZVGEUB.json`
+(Galaxy S26 FE Blueberry 256 GB: € 899, inStock), plus `lib_trade-in_SM-F776BZKGEUB_all.json` (GPV sku-devices for the
+Flip8 256 GB Graphite: 379 devices). 25 facts, all verified. Source URLs: www.samsung.com/be/ buy and per-SKU pages and
+Toko `api.shop.samsung.com/tokocommercewebservices/v2/be/products?fields=SIMPLE_INFO`. Prices are EUR including 21 % VAT
+(`taxInfos`: be-vat-tax 21, plus be-copy-tax 4.3, be-environmental-tax 0.12 and be-battery-tax 0.08/0.18 absolute).
+
+Like NL, BE is a GPV trade-in site: it is in the buy pages' `newHybrisGpvTradein` list, and GPV
+`bel/trade-in/sku-devices/be/<code>` returns a 379-device price map (discount_range min/max like UK, but
+estimated_discount.exchange_discount is a single amount, €0 for every device). Top credit: Galaxy Z Fold7 1TB € 701
+(min € 175); iPhone 15 Pro 128GB € 309 (min € 77).
+
+The A17 5G DOES have online prices in Belgium (Gray/Blue/Black 128 GB, € 299 each, inStock), but it has no family buy
+page (404): it is sold only through per-SKU pages. The S26+ 256 GB SKUs and the S26+ 512 GB Pink Gold SKU and the A57 5G
+512 GB Awesome Lilac SKU have no price on the buy page, but Toko still lists them as ARCHIVED with a price (€ 1.349,
+€ 1.549 and € 739 — the A57 512 Lilac is € 739 here, not € 549 as in NL; outOfStock) — so the "no price" tasks are framed
+as "no price on the buy page", not "Toko does not list it". The Flip9 has no buy page (404) and no sitemap entry; the
+current Flip model is the Flip8. Toko shippingETA is empty for the checked BE SKUs, so no shipping fact is graded. The
+storefront has two languages (nl-BE at samsung.com/be/, fr-BE at samsung.com/be_fr/); the baseline is Dutch.
+
+Not graded: trade-in amounts per device beyond the iPhone 15 Pro 128GB quote in be06, installments and offers.
+The BE personas are sampled from `nvidia/Nemotron-Personas-Belgium` (nl_BE split, seed 20261212, 7 personas, 0 skipped,
+`personas/sampled-be.json`).
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL and BE
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -449,7 +479,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 340 entries. CH run 2026-12-12 06:04:02–06:04:35 UTC (15:04 KST): 22 bindings, all match. Merged digest: 362 entries. BE run 2026-12-12 06:12:27 UTC (15:12 KST): 22 bindings, all match. Merged digest: 384 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
