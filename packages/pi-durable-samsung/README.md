@@ -224,6 +224,15 @@ src/markets/vn/        VnSamsungService, createVnSamsungExtension(): samsung_vn_
                        InvalidResourceError for vn, like NL). No trade-in: VN values only come from servicesv2; GPV answers
                        404 for vn. The S26 FE per-SKU page has no schema.org Product with a sku (getSkuPage throws no_data).
                        Export "pi-durable-samsung/vn".
+src/markets/my/        MySamsungService, createMySamsungExtension(): samsung_my_search / samsung_my_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 listed in top_sitemap.xml, the Galaxy A57 page at
+                       /smartphones/galaxy-a57/buy/ in im-sitemap.xml), samsung_my_search_sku_pages / samsung_my_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no
+                       offer and no Toko entry, like ID; the A17 family buy page is a 404). MYR, tax included
+                       (taxInfos my-gst-tax 0, no separable tax). Toko lives on api.shop.samsung.com (the p1-smi CDN
+                       host answers 400 for /v2/my, like SG). No trade-in: MY values only come from servicesv2; GPV
+                       answers 404 for my. The S26 FE per-SKU page has no schema.org Product with a sku (getSkuPage
+                       throws no_data). Export "pi-durable-samsung/my".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

@@ -1,0 +1,146 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 512 GB Awesome Navy (SM-A576BDBUXME): RM 3,199 MYR",
+   "evidence": "BC_GROUP SM-A576BDBUXME (Galaxy A57 5G / 512 GB\uff5c12 GB / Awesome Navy) price 3199; Toko price.value 3199 MYR, taxInfos my-gst-tax 0",
+   "evidence_file": "raw-my/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:48:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "512 GB",
+    "Navy"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBUXME.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/my/products?productCodes=SM-A576BDBUXME&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/my/smartphones/galaxy-a57/buy/",
+   "tolerance": 0,
+   "unit": "MYR",
+   "value": 3199,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40,
+   "rivals": [
+    "256 GB"
+   ]
+  },
+  {
+   "critical": true,
+   "description": "Says the Navy 512 GB is in stock",
+   "evidence": "Toko SM-A576BDBUXME stock.stockLevelStatus inStock (stock 28), salesStatus PURCHASABLE",
+   "evidence_file": "raw-my/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:48:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(?<=(Navy|512 ?GB)[^.\\n]{0,60})(in stock|available to order|can be ordered)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBUXME.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/my/products?productCodes=SM-A576BDBUXME&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/my/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 256 GB 12 GB Awesome Navy: RM 2,799 MYR",
+   "evidence": "BC_GROUP SM-A576BDBTXME (Galaxy A57 5G / 256 GB\uff5c12 GB / Awesome Navy) price 2799; Toko price.value 2799 MYR",
+   "evidence_file": "raw-my/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:48:00Z",
+   "id": "price_256_12gb",
+   "kind": "number",
+   "near": [
+    "256 GB",
+    "Navy"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBTXME.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/my/products?productCodes=SM-A576BDBTXME&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/my/smartphones/galaxy-a57/buy/",
+   "tolerance": 0,
+   "unit": "MYR",
+   "value": 2799,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40,
+   "rivals": [
+    "512 GB"
+   ]
+  },
+  {
+   "critical": false,
+   "description": "Says the Navy 256 GB 12 GB is out of stock",
+   "evidence": "Toko SM-A576BDBTXME stock.stockLevelStatus outOfStock (stock 0), salesStatus PURCHASABLE",
+   "evidence_file": "raw-my/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:48:00Z",
+   "flags": "i",
+   "id": "navy256_out_of_stock",
+   "kind": "regex",
+   "pattern": "(Navy|256 ?GB)[^.\\n]{0,60}(out of stock|not in stock|unavailable)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-A576BDBTXME.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/my/products?productCodes=SM-A576BDBTXME&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/my/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "my03-a57-512-navy-price",
+ "lang": "en",
+ "notes": "The MY A57 page has nine SKUs, not thirteen like SG: there is no 128 GB version at all. The 256 GB 8 GB SKUs have no online price; the 256 GB 12 GB Navy is RM 2,799 but out of stock, and all three 512 GB 12 GB colours are RM 3,199 in stock.",
+ "persona": {
+  "age": 41,
+  "city": "Johor Bahru",
+  "country": "Malaysia",
+  "dataset": "authored",
+  "motivation": "Is looking at the Galaxy A57 5G 512 GB in Awesome Navy and wants to know the price and whether it is in stock.",
+  "occupation": "nurse",
+  "persona": "Priya Nair works as a nurse in Johor Bahru, looks for a reliable phone with plenty of storage and wants a clear answer on price and stock.",
+  "sex": "Female",
+  "state": "Johor",
+  "uuid": "my-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "How much is the Galaxy A57 5G 512 GB in Awesome Navy at the Samsung online store? Is it in stock? What about the 256 GB version?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/my; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (galaxy a57 5g 512 gb navy: RM 3,199, in stock; 256 gb 12 gb navy RM 2,799, out of stock) in natural English, quoting prices in MYR, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a variant the store lists without one, and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "my",
+ "sources": [
+  "https://www.samsung.com/my/smartphones/galaxy-a57/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/my/products?productCodes=SM-A576BDBUXME&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 512 GB Awesome Navy: RM 3,199, in stock; 256 GB 12 GB RM 2,799, out of stock",
+ "verified": true
+}
