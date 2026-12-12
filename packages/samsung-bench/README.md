@@ -377,6 +377,28 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Philippines suite (`--suite ph`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ph/`, `site: "ph"`, not part of `--suite all`. The pi-durable
+adapter routes it to `PhSamsungService` + `createPhSamsungExtension()` (`samsung_ph_search`, `samsung_ph_get_product`,
+`samsung_ph_search_sku_pages`, `samsung_ph_get_sku_page`) with its own limiter and cache scope. No trade-in tool: PH is not in the
+buy pages' `newHybrisGpvTradein` list, and GPV `phl/ph` (and `gbr/ph`) answers 404, so only the pages' general trade-in notices are
+public (up to ₱51,100 on a Flip8). The judge prompt names samsung.com/ph and PHP including 12 % VAT.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-ph.json`: there is no Nemotron-Personas Philippines dataset on
+Hugging Face as of 2026-12-12):
+- ph01: Flip8 256GB Pink is ₱77,990 list / ₱67,990 promo and in stock; 256GB colours with a price are Pink, Graphite and Cream — Mint 256GB has none; the 512GB version is ₱91,990.
+- ph02: Galaxy S26+ 256GB has no price on the buy page (Toko lists it as a skeleton entry with no price or stock, unlike NL's ARCHIVED); the S26 512GB Silver Shadow is ₱82,990 / ₱74,691.
+- ph03: Galaxy A57 5G 256GB Awesome Gray is ₱35,690 and out of stock; the 128GB version is ₱31,290. The A57 storage options are named RAM-first ("8 GB | 256 GB"), so the storage filter matches the option name's start.
+- ph04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): ₱53,990, Pistachio only — Graphite and Blueberry 256GB have no price; the 128GB version is ₱46,990. No promo price on any S26 FE SKU.
+- ph05: Galaxy A17 5G 128GB Black DOES have an online price in the Philippines (unlike DE/IT/AU): ₱16,490, in stock, from a per-SKU page with a schema.org offer; there is no family buy page (404).
+- ph06: trade-in for a Galaxy S21 towards a Flip8: no per-device quote (GPV `phl/ph` is a 404); only the page's general notice, up to ₱51,100, and that the value varies by model and condition.
+- ph07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Philippine peso notation ("₱77,990", "₱19,889.99") and English negations (not in stock, out of stock, not available, sold out, no price, no online price, not listed, not sold, not available online).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ph.json`; tests: `test/suites-ph.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ph.ts` (GET only), then `npm run validate -- --suite ph`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

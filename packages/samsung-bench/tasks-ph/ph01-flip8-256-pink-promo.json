@@ -1,0 +1,194 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Pink SM-F776BLIAPHL): ₱77,990, VAT included",
+   "evidence": "BC_GROUP SM-F776BLIAPHL (Galaxy Z Flip8 / 256 GB｜12 GB / Pink) price 77990; Toko price.value 77990 PHP, taxInfos ph-vat-tax 12",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLIAPHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-F776BLIAPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 77990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promo price ₱67,990 (Toko promotionPrice)",
+   "evidence": "Toko SM-F776BLIAPHL promotionPrice.value 67990 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "promo",
+    "promotion",
+    "discount",
+    "sale",
+    "offer"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLIAPHL.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-F776BLIAPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 67990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Pink 256 GB is in stock",
+   "evidence": "Toko SM-F776BLIAPHL stock.stockLevelStatus inStock (stock 18), salesStatus PURCHASABLE",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "pink_in_stock",
+   "kind": "regex",
+   "pattern": "(Pink)[^.\\n]{0,60}(?<!not )(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLIAPHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-F776BLIAPHL&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "256 GB colours with a price: Pink, Graphite, Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLIAPHL Pink, SM-F776BZKAPHL Graphite, SM-F776BZWAPHL Cream; Mint 256 GB SM-F776BLGAPHL has no price; Toko inStock for all three",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Pink",
+    "Graphite",
+    "Cream"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy Z Flip8 512 GB: ₱91,990",
+   "evidence": "BC_GROUP 512 GB｜12 GB SKUs price 91990; Toko 91990 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-007^=512,priced).price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 91990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Mint 256 GB has no price on the page",
+   "evidence": "BC_GROUP SM-F776BLGAPHL has no price; Toko returns a skeleton entry (no price or stock) for it",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "mint_no_price",
+   "kind": "regex",
+   "pattern": "(Mint)[^.\\n]{0,60}(no price|not listed|no online price)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGAPHL.price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ph01-flip8-256-pink-promo",
+ "lang": "en",
+ "notes": "Mint 256 GB has no price (unlike the other three 256 GB colours). The 512 GB version is ₱91,990 list / ₱81,990 promo. Prices include 12 % VAT (Toko taxInfos ph-vat-tax 12).",
+ "persona": {
+  "age": 29,
+  "city": "Quezon City",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy Z Flip8 256 GB in Pink; wants to confirm the price is ₱77,990 with a promo price of ₱67,990 and that it is in stock.",
+  "occupation": "graphic designer",
+  "persona": "Maya wants to buy a foldable phone and likes the Pink colour. Before she orders, she wants to check the online price and stock; she also wants to know which colours the 256 GB version comes in.",
+  "sex": "Female",
+  "state": "Metro Manila",
+  "uuid": "ph-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to order a Galaxy Z Flip8 256 GB in Pink from the Samsung website. What does it cost and is it in stock right now? And in which colours is 256 GB available?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 29-year-old Maya: Pink, price and stock clear and short; 256 GB colours with a price listed.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The 512 GB price (₱91,990) must not be given as the 256 GB price.",
+   "id": "no_wrong_512_price",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-F776BLIAPHL&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Pink: ₱77,990 list, ₱67,990 promo, in stock; 256 GB in Pink, Graphite and Cream",
+ "verified": true
+}

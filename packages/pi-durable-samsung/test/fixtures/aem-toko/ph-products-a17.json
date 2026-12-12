@@ -1,0 +1,99 @@
+[
+ {
+  "code": "SM-A176BZKHPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 16490.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b116,490.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2748.33",
+  "lowestInstallmentAmountTenure": 6,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

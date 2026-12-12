@@ -1,0 +1,165 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: ₱53,990",
+   "evidence": "BC_GROUP S26 FE 256 GB priced SKU: SM-S741BLGCPHL Pistachio 53990; Toko price.value 53990 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 53990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256 GB colours with a price: Pistachio only",
+   "evidence": "BC_GROUP S26 FE 256 GB priced SKUs: only SM-S741BLGCPHL Pistachio; Graphite SM-S741BZKCPHL and Blueberry SM-S741BZVCPHL have no price",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 1,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Pistachio 256 GB is in stock",
+   "evidence": "Toko SM-S741BLGCPHL stock.stockLevelStatus inStock (stock 61), salesStatus PURCHASABLE",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Pistachio|256 GB)[^.\\n]{0,60}(?<!not )(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S741BLGCPHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-S741BLGCPHL&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "S26 FE 128 GB: ₱46,990",
+   "evidence": "BC_GROUP S26 FE 128 GB priced SKUs (Graphite SM-S741BZKBPHL, Blueberry SM-S741BZVBPHL) price 46990; Toko 46990 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 46990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Graphite and Blueberry 256 GB have no price",
+   "evidence": "BC_GROUP SM-S741BZKCPHL (Graphite 256 GB) and SM-S741BZVCPHL (Blueberry 256 GB) have no price; Toko returns skeleton entries for them",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "flags": "i",
+   "id": "no_256_graphite_blueberry",
+   "kind": "regex",
+   "pattern": "(Graphite|Blueberry)[^.\\n]{0,60}(no price|not listed|no online price)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZKCPHL.price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ph04-s26fe-256-colors",
+ "lang": "en",
+ "notes": "The S26 FE is sold as an OPT-015 model option of the galaxy-s26 buy page, not as its own family. There is no promo price on any S26 FE SKU (Toko returns no promotionPrice). The S26 FE per-SKU page's schema.org Product block is concatenated with the Organization block, so getSkuPage throws no_data for it; that quirk is documented in the live-check note.",
+ "persona": {
+  "age": 27,
+  "city": "Makati",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to know what the Galaxy S26 FE 256 GB costs and in which colours it is available.",
+  "occupation": "software developer",
+  "persona": "Paolo is considering a Galaxy S26 FE and wants to know what the 256 GB version costs and in which colours it is available. He knows the S26 FE is sold on the Galaxy S26 page.",
+  "sex": "Male",
+  "state": "Metro Manila",
+  "uuid": "ph-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE",
+  "Galaxy S26"
+ ],
+ "question": "What does the Galaxy S26 FE 256 GB cost and in which colours is it available?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 27-year-old Paolo: the 256 GB price and that only Pistachio has one, with the 128 GB price for comparison.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not list Graphite or Blueberry as available 256 GB colours; only Pistachio has a price.",
+   "id": "no_wrong_256_colors",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-S741BLGCPHL&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: ₱53,990, Pistachio only",
+ "verified": true
+}

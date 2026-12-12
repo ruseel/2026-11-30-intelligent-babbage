@@ -99,6 +99,15 @@ src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_
                        (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
                        every device). EUR including 21 % VAT (plus a nl-copy-tax 5.7 absolute entry in taxInfos). Toko lives
                        on api.shop.samsung.com (the p1-smi CDN host is a 400 for nl). Export "pi-durable-samsung/nl".
+src/markets/ph/        PhSamsungService, createPhSamsungExtension(): samsung_ph_search / samsung_ph_get_product for family buy
+                       pages (BC_GROUP; Flip8/S26/S26 Ultra in top_sitemap.xml, A57 at /smartphones/galaxy-a57/buy/ in
+                       im-sitemap.xml, like AU) and samsung_ph_search_sku_pages / samsung_ph_get_sku_page for models sold
+                       from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like FR/TR — Black
+                       128 GB ₱16,490, inStock; the A17 family buy page is a 404). No trade-in tool: PH is not in the
+                       buy pages' newHybrisGpvTradein list and GPV sku-devices phl/ph and gbr/ph are 404s. PHP including
+                       12 % VAT (Toko taxInfos ph-vat-tax 12). Many SKUs have no page price and Toko returns skeletons
+                       for them (Flip8 Mint 256 GB; every S26/S26+ SKU except Silver Shadow 512 GB). Export
+                       "pi-durable-samsung/ph".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

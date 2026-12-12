@@ -62,6 +62,11 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   },
   br: { store: "shop.samsung.com/br (Samsung Brazil; prices in BRL, Brazilian taxes embedded)", lang: "Portuguese" },
   nl: { store: "samsung.com/nl (Samsung Netherlands; prices in EUR including 21 % VAT)", lang: "Dutch" },
+  ph: {
+    store: "samsung.com/ph (Samsung Philippines; prices in PHP including 12 % VAT)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in the Philippines, so an answer about the Philippine store in clear English (PHP prices, VAT included) counts toward persona_fit.",
+  },
 };
 
 /** The judge's system prompt for a task's storefront. */

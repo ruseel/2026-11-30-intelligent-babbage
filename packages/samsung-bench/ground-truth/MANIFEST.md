@@ -291,9 +291,45 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, nl) — raw-crosscheck.json
+## Philippines suite (tasks-ph/) — raw-ph/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR and NL
+Fetched 2026-12-12 06:03–06:04 UTC (15:03–15:04 KST) with GET requests only, through `PhSamsungService`
+(`scripts/snapshot-ph.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57 (buy page at `/smartphones/galaxy-a57/buy/`, listed in im-sitemap.xml, like AU) and galaxy-z-flip9
+(404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKHPHL.json` (Galaxy A17 5G Black 128 GB:
+page offer ₱16,490, inStock), `lib_sku_SM-A576BDBSPHL.json` (Galaxy A57 5G Navy 256 GB: ₱35,690, page
+outOfStock but Toko inStock with 1 left) and `lib_sku_SM-S741BLGCPHL.json` (Galaxy S26 FE Pistachio 256 GB:
+`no_data` — its Product block is concatenated with the Organization block in one `<script>` tag, so the shared
+parser skips it), plus `lib_trade-in_SM-F776BLIAPHL_phl.json` (GPV sku-devices phl/ph for the Flip8 256 GB Pink:
+404 `TradeInDeviceNotFound`). 29 facts, all verified. Source URLs: www.samsung.com/ph/ buy and per-SKU pages and
+Toko `api.shop.samsung.com/tokocommercewebservices/v2/ph/products?fields=SIMPLE_INFO`. Prices are PHP including
+12 % VAT (`taxInfos`: ph-vat-tax 12; Toko returns the full taxInfos object, unlike NL's trimmed one).
+
+PH is not a GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `phl/trade-in/sku-devices/ph/<code>`
+answers 404 `TradeInDeviceNotFound` (and `gbr/ph` answers 404 `StorePromoDetailsNotFound`). Only the pages' general
+trade-in notices are public: up to ₱51,100 on a Flip8, up to ₱39,725 on a S26 (with ₱6,000 guaranteed on S26+ and
+₱5,000 on S26), up to ₱9,985 on an A57 (the A57 page's `tradeInDiscountPrice` is 10355, which does not match its own
+text). The A57 buy page marks every priced SKU out of stock; Toko agrees except for Navy 256 GB, which Toko reports
+inStock with 1 left — that discrepancy is documented, not graded.
+
+The A17 5G DOES have online prices in the Philippines (Black 128 GB ₱16,490 inStock; Gray 128 GB ₱16,490 outOfStock;
+Gray 256 GB ₱19,889.99 outOfStock), but it has no family buy page (404): it is sold only through per-SKU pages. Many
+SKUs have no price on the buy page and Toko returns skeleton entries for them (Flip8 Mint 256 GB; every S26/S26+ SKU
+except Silver Shadow 512 GB; A57 Navy/Gray 128 GB, Icyblue 256 GB and Navy/Icyblue/Gray 512 GB) — so the "no price"
+tasks are framed as "no price on the buy page" and "no Toko price", not ARCHIVED. The Flip9 has no buy page (404) and
+no sitemap entry; the current Flip model is the Flip8. Akamai intermittently returns 403 to plain fetches of the
+missing pages (and to single-code Toko requests) instead of 404/200, so the not_found and no_family_page facts are
+bound to the top sitemap (`contains:` is false) rather than a status code. Toko shippingETA is empty for the checked
+PH SKUs, so no shipping fact is graded.
+
+Not graded: trade-in amounts per device (there is no public per-device list), installments and offers.
+The PH personas are authored (`personas/authored-ph.json`): there is no Nemotron-Personas Philippines dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, nl, ph) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, NL and PH
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -304,7 +340,7 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 230 entries.
+all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 230 entries. PH run 2026-12-12 06:15 UTC (15:15 KST): 28 bindings, all match. Merged digest: 258 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

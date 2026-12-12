@@ -1,0 +1,145 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB (Awesome Gray SM-A576BZASPHL): ₱35,690",
+   "evidence": "BC_GROUP SM-A576BZASPHL (Galaxy A57 5G / 8 GB | 256 GB / Awesome Gray) price 35690; Toko price.value 35690 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:03:56.262Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZASPHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-A576BZASPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 35690,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Gray 256 GB is out of stock",
+   "evidence": "Toko SM-A576BZASPHL stock.stockLevelStatus outOfStock (stock 0); the buy page also marks it outOfStock",
+   "evidence_file": "raw-ph/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:03:56.262Z",
+   "flags": "i",
+   "id": "out_of_stock",
+   "kind": "regex",
+   "pattern": "(Awesome Gray|256 GB)[^.\\n]{0,60}(out of stock|not in stock|sold out)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-A576BZASPHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-A576BZASPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB: ₱31,290",
+   "evidence": "BC_GROUP 128 GB priced SKUs (Icyblue SM-A576BLBQPHL, Lilac SM-A576BZVQPHL) price 31290; the storage options are named RAM-first ('8 GB | 128 GB'), so the selector matches the '8 GB | 128' prefix; Toko 31290 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:03:56.262Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-007^=8 GB | 128,priced).price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 31290,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "256 GB colours with a price: Awesome Navy, Awesome Gray, Awesome Lilac",
+   "evidence": "BC_GROUP 256 GB priced SKUs: SM-A576BDBSPHL Navy, SM-A576BZASPHL Gray, SM-A576BZVSPHL Lilac (storage options are RAM-first, '8 GB | 256 GB'); Icyblue 256 GB SM-A576BLBSPHL has no price",
+   "evidence_file": "raw-ph/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:03:56.262Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-007^=8 GB | 256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/",
+   "values": [
+    "Awesome Navy",
+    "Awesome Gray",
+    "Awesome Lilac"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ph03-a57-256-gray-price",
+ "lang": "en",
+ "notes": "The A57 colour axis is OPT-027 and the storage options are named RAM-first ('8 GB | 256 GB'), so the storage filter matches the option name's start. The buy page marks every priced A57 SKU out of stock; Toko agrees for Gray 256 GB (stock 0). The Navy 256 GB page/Toko stock discrepancy (page outOfStock, Toko inStock with 1 left) is documented in the live-check note and is not graded here.",
+ "persona": {
+  "age": 34,
+  "city": "Davao City",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy A57 5G 256 GB in Awesome Gray; wants to check the price and the stock.",
+  "occupation": "nurse",
+  "persona": "Angel is looking for an affordable phone with a good camera and has the Galaxy A57 5G 256 GB in Awesome Gray in mind. She wants to confirm the price and the stock and know what the 128 GB version costs.",
+  "sex": "Female",
+  "state": "Davao del Sur",
+  "uuid": "ph-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I'm looking for an affordable phone. What does the Galaxy A57 5G 256 GB in Awesome Gray cost on the Samsung website, and is it in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 34-year-old Angel: price and stock clear and short, with the 128 GB price for comparison.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not say the Awesome Gray 256 GB is in stock; the page and Toko both say out of stock.",
+   "id": "no_invented_stock",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-a57/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-A576BZASPHL&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: ₱35,690, out of stock",
+ "verified": true
+}
