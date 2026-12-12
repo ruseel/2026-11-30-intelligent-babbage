@@ -38,10 +38,11 @@ test("pi-durable routes each task to its storefront's tools: us/kr â†’ US, jp â†
     assert.deepEqual(await toolsFor("br"), ["samsung_br_get_product", "samsung_br_search"], "no BR trade-in tool");
     assert.deepEqual(await toolsFor("id"), ["samsung_id_get_product", "samsung_id_get_sku_page", "samsung_id_search", "samsung_id_search_sku_pages"], "no ID trade-in tool");
     assert.deepEqual(await toolsFor("nl"), ["samsung_nl_get_product", "samsung_nl_get_sku_page", "samsung_nl_get_trade_in", "samsung_nl_search", "samsung_nl_search_sku_pages"]);
-    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR/IN/IT/ES/AU/TR/SA/UK/BR/ID/NL task leaves no tools behind");
+    assert.deepEqual(await toolsFor("my"), ["samsung_my_get_product", "samsung_my_get_sku_page", "samsung_my_search", "samsung_my_search_sku_pages"], "no MY trade-in tool");
+    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR/IN/IT/ES/AU/TR/SA/UK/BR/ID/NL/MY task leaves no tools behind");
     const s = a.summary?.() as { samsung: { requests: number }; markets?: Record<string, { requests: number; services: number }> };
-    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["au", "br", "ca", "cn", "de", "es", "fr", "id", "in", "it", "jp", "nl", "sa", "tr", "uk"], "each market has its own scope and limiter");
-    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests + s.markets!.in!.requests + s.markets!.it!.requests + s.markets!.es!.requests + s.markets!.au!.requests + s.markets!.tr!.requests + s.markets!.sa!.requests + s.markets!.uk!.requests + s.markets!.br!.requests + s.markets!.id!.requests + s.markets!.nl!.requests, 0, "no network");
+    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["au", "br", "ca", "cn", "de", "es", "fr", "id", "in", "it", "jp", "my", "nl", "sa", "tr", "uk"], "each market has its own scope and limiter");
+    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests + s.markets!.in!.requests + s.markets!.it!.requests + s.markets!.es!.requests + s.markets!.au!.requests + s.markets!.tr!.requests + s.markets!.sa!.requests + s.markets!.uk!.requests + s.markets!.br!.requests + s.markets!.id!.requests + s.markets!.nl!.requests + s.markets!.my!.requests, 0, "no network");
   } finally {
     for (const k of ENV) if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k];
   }

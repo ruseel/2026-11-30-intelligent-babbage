@@ -447,6 +447,28 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Malaysia suite (`--suite my`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-my/`, `site: "my"`, not part of `--suite all`. The pi-durable
+adapter routes it to `MySamsungService` + `createMySamsungExtension()` (`samsung_my_search`, `samsung_my_get_product`,
+`samsung_my_search_sku_pages`, `samsung_my_get_sku_page`) with its own limiter and cache scope. There is no MY trade-in tool:
+no public GET endpoint quotes a device (MY is not in the buy pages' `newHybrisGpvTradein` list, GPV `mys/my` and `gbr/my` answer 404,
+and Toko servicesv2 is disallowed by robots.txt). The judge prompt names samsung.com/my and MYR with no separable tax (`my-gst-tax` 0).
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-my.json`: there is no Nemotron-Personas Malaysia dataset on
+Hugging Face as of 2026-12-12):
+- my01: Flip8 512GB Mint is RM 6,199 (promo RM 5,699) and in stock; the 256GB colours with a price are Graphite and Cream — Mint 256GB has no online price.
+- my02: Galaxy S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): RM 3,299, Pistachio and Graphite; the Blueberry 256GB has no online price and the Pistachio 256GB is out of stock; the 128GB version is RM 2,899.
+- my03: Galaxy A57 5G 512GB Awesome Navy is RM 3,199 and in stock; the 256GB 12GB version is RM 2,799 but out of stock. There is no 128GB A57 in Malaysia.
+- my04: Galaxy S26 512GB White is RM 5,499 (promo RM 4,899) but out of stock; the Black 256GB has no online price. Only two S26/S26+ SKUs are priced online at all: the White 512GB and the S26+ White 256GB (RM 5,399, promo RM 5,099, in stock).
+- my05: Galaxy A17 5G Blue 128GB has no online price in Malaysia (per-SKU page with a sku but no offers; Toko returns a stub entry) — unlike SG, where it is $428 in stock.
+- my06: trade-in for an S21: only the page's "up to RM 3,145" notice (tradeInDiscountPrice; the MY pages carry no tradeInText), no device quote (capability boundary).
+- my07: Galaxy Z Flip9 is not sold.
+
+Malaysia deviations from the SG pattern: the A17 5G has no online price; the S26 is priced in White only (two SKUs); the Flip8 Mint 256GB has no price (not out of stock); the A57 has nine SKUs and no 128GB version; the S26 FE Blueberry 256GB per-SKU page has no schema.org Product at all (`getSkuPage` returns `no_data`). The fact checks read Malaysian ringgit notation ("RM 6,199", "RM 5,699") in both orders.
+Fixtures: `test/fixtures/{reference,wrong}-answers-my.json`; tests: `test/suites-my.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-my.ts` (GET only), then `npm run validate -- --suite my`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
