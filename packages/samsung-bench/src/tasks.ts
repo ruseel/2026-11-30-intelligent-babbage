@@ -40,11 +40,12 @@ import type { Task } from "./types.ts";
  *   za = tasks-za/  (samsung.com/za in English, authored personas, samsung_za_* tools)
  *   ro = tasks-ro/  (samsung.com/ro in Romanian, authored personas, samsung_ro_* tools)
  *   pk = tasks-pk/  (samsung.com/pk in English, authored personas, samsung_pk_* tools)
+ *   th = tasks-th/  (samsung.com/th in Thai, authored personas, samsung_th_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph", vn: "tasks-vn", my: "tasks-my", hk: "tasks-hk", za: "tasks-za", ro: "tasks-ro", pk: "tasks-pk" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph", vn: "tasks-vn", my: "tasks-my", hk: "tasks-hk", za: "tasks-za", ro: "tasks-ro", pk: "tasks-pk", th: "tasks-th" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no, sg, ph, vn, my, hk, za, ro and pk storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, `ph`, `vn`, `my`, `hk`, `za`, `ro`, `pk`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no, sg, ph, vn, my, hk, za, ro, pk and th storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, `ph`, `vn`, `my`, `hk`, `za`, `ro`, `pk`, `th`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -110,6 +111,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "Việt Nam") return `${p.age} tuổi, ${p.sex === "Nữ" ? "nữ" : "nam"}${p.occupation ? `, ${p.occupation}` : ""}, sống tại khu vực ${p.city} (${p.state}), Việt Nam. ${p.persona}`;
   if (p.country === "香港") return `${p.age}歲 ${p.sex} ${p.occupation}，居住在${p.city}（${p.state}）。${p.persona}`;
   if (p.country === "România") return `${p.age} ani, ${p.sex === "Femeie" ? "femeie" : "bărbat"}${p.occupation ? `, ${p.occupation}` : ""}, locuiește în ${p.city} (${p.state}, România). ${p.persona}`;
+  if (p.country === "ประเทศไทย") return `${p.age} ปี, ${p.sex === "หญิง" ? "หญิง" : "ชาย"}${p.occupation ? `, ${p.occupation}` : ""}, อาศัยอยู่ที่ ${p.city} (${p.state}, ประเทศไทย). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
   if (p.country === "United Kingdom") return `${p.age}-year-old ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Does not apply" ? ` ${p.occupation}` : ""}, lives in ${p.city}, ${p.state} (United Kingdom). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;

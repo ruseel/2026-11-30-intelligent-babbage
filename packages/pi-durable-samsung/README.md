@@ -268,6 +268,14 @@ src/markets/pk/        PkSamsungService, createPkSamsungExtension(): samsung_pk_
                        from servicesv2; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
                        site.ts TradeInSupport). The Flip8 is not sold at all; the newest Flip sold is the Flip6, from
                        per-SKU pages. Export "pi-durable-samsung/pk".
+src/markets/th/        ThSamsungService, createThSamsungExtension(): samsung_th_search / samsung_th_get_product for family buy
+                       pages (BC_GROUP), samsung_th_search_sku_pages / samsung_th_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17 5G: schema.org Product offer ฿10,999 + Toko live for 128 GB; the 256 GB
+                       per-SKU page has a JSON-LD offer of ฿9,999 but no Toko entry, so it is not quoted as a price; Galaxy S26 FE:
+                       per-SKU offer price is the promotion price; Galaxy A57 storage is shown as "8 GB | 256 GB"). THB including
+                       7 % VAT (taxInfos th-vat-tax 7). No trade-in: TH values only come from servicesv2; GPV sku-devices tha/th
+                       is a 404; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
+                       site.ts TradeInSupport). The Flip9 is not sold. Export "pi-durable-samsung/th".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

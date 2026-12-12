@@ -1,0 +1,30 @@
+[
+ {
+  "code": "SM-A576BDBTTHL",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "THB",
+   "value": 22999.0,
+   "priceType": "BUY",
+   "formattedValue": "฿22,999.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 31.24
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "th-vat-tax",
+    "value": 7.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "383.32",
+  "lowestInstallmentAmountTenure": 60,
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

@@ -1,0 +1,144 @@
+{
+ "id": "th04-s26fe-256",
+ "lang": "th",
+ "site": "th",
+ "category": "availability",
+ "title": "Galaxy S26 FE 256 GB: ราคาปกติ ฿28,900 โปรโมชัน ฿24,900 สี Pistachio, Graphite, Blueberry",
+ "question": "ฉันอยากซื้อ Galaxy S26 FE 256 GB ที่ Samsung.com ประเทศไทย ราคาเท่าไหร่ มีสีอะไรบ้าง และรุ่น 128 GB ราคาเท่าไหร่",
+ "persona": {
+  "age": 29,
+  "city": "ภูเก็ต",
+  "country": "ประเทศไทย",
+  "id": "th-authored-04",
+  "motivation": "อยากได้มือถือรุ่น FE ที่ราคาถูกกว่ารุ่นเรือธงแต่ยังได้กล้องดี โดยดูรุ่น 256 GB เพราะเก็บรูปเที่ยวเยอะ",
+  "occupation": "ไกด์นำเที่ยว",
+  "persona": "ฉันเป็นไกด์นำเที่ยววัย 29 ปี อยู่ภูเก็ต ใช้มือถือถ่ายรูปให้นักท่องเที่ยวทั้งวัน ฉันสนใจ Galaxy S26 FE รุ่น 256 GB เพราะราคาถูกกว่ารุ่นเรือธง ฉันอยากรู้ว่าราคาเท่าไหร่ มีสีอะไรบ้าง และรุ่น 128 GB ราคาเท่าไหร่",
+  "sex": "ชาย",
+  "state": "ภูเก็ต",
+  "uuid": "th-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S741BLGCTHL&fields=SIMPLE_INFO"
+ ],
+ "notes": "Galaxy S26 FE ขายเป็นตัวเลือกของหน้า Galaxy S26 ไม่มีรุ่น 512 GB",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 29 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256_list",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 GB (Pistachio SM-S741BLGCTHL): ราคาปกติ ฿28,900 รวมภาษีมูลค่าเพิ่ม 7% แล้ว",
+   "value": 28900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-S741BLGCTHL (Galaxy S26 FE / 256 GB | 8 GB / Pistachio) price 28900; Toko price.value 28900 THB",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BLGCTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S741BLGCTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_256_promo",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 GB (Pistachio SM-S741BLGCTHL): ราคาโปรโมชัน ฿24,900",
+   "value": 24900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "Toko SM-S741BLGCTHL promotionPrice.value 24900",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BLGCTHL.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S741BLGCTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "colors_fe",
+   "kind": "set",
+   "description": "สี Galaxy S26 FE ที่มีราคา: Pistachio, Graphite, Blueberry",
+   "values": [
+    "Pistachio",
+    "Graphite",
+    "Blueberry"
+   ],
+   "min": 3,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP Galaxy S26 FE SKUs ที่มีราคา: Pistachio, Graphite, Blueberry ทั้งรุ่น 128 GB และ 256 GB",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "price_128_list",
+   "kind": "number",
+   "description": "Galaxy S26 FE 128 GB (Pistachio SM-S741BLGBTHL): ราคาปกติ ฿24,900",
+   "value": 24900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-S741BLGBTHL (Galaxy S26 FE / 128 GB｜8 GB / Pistachio) price 24900; Toko price.value 24900, promotionPrice 20900",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BLGBTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S741BLGBTHL&fields=SIMPLE_INFO"
+   }
+  }
+ ]
+}

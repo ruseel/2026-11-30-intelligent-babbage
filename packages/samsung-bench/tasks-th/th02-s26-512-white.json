@@ -1,0 +1,141 @@
+{
+ "id": "th02-s26-512-white",
+ "lang": "th",
+ "site": "th",
+ "category": "availability",
+ "title": "Galaxy S26 512 GB White: ราคาปกติ ฿46,900 โปรโมชัน ฿32,900; S26 512 GB สี Silver Shadow ไม่มีราคา",
+ "question": "ฉันอยากซื้อ Galaxy S26 512 GB สี White ที่ Samsung.com ประเทศไทย ราคาปกติกับราคาโปรโมชันเท่าไหร่ มีของไหม และรุ่น 512 GB สีไหนบ้างที่ไม่มีราคาออนไลน์",
+ "persona": {
+  "age": 38,
+  "city": "เชียงใหม่",
+  "country": "ประเทศไทย",
+  "id": "th-authored-02",
+  "motivation": "อยากอัปเกรดมือถือเป็นรุ่นเรือธงที่มีความจุมากพอเก็บรูปและวิดีโอ โดยดูราคาปกติเทียบกับราคาโปรโมชัน",
+  "occupation": "ครู",
+  "persona": "ฉันเป็นครูวัย 38 ปี อยู่เชียงใหม่ ใช้มือถือถ่ายรูปนักเรียนและเก็บไฟล์งานเยอะมาก ฉันสนใจ Galaxy S26 รุ่น 512 GB สี White เพราะอยากได้ความจุมากๆ ฉันอยากรู้ว่าราคาปกติกับราคาโปรโมชันเท่าไหร่ และสีไหนของรุ่น 512 GB ที่ไม่มีราคาออนไลน์บ้าง",
+  "sex": "ชาย",
+  "state": "เชียงใหม่",
+  "uuid": "th-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S942BZWQTHL&fields=SIMPLE_INFO"
+ ],
+ "notes": "S26 512 GB ที่มีราคามีเพียงสี White เท่านั้น ส่วนสีอื่นทั้งหมด (Silver Shadow, Pink Gold, Black, Sky Blue, Cobalt Violet) ไม่มีราคาหน้าเว็บและไม่มีรายการใน Toko",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 38 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_512_white_list",
+   "kind": "number",
+   "description": "Galaxy S26 512 GB White (SM-S942BZWQTHL): ราคาปกติ ฿46,900 รวมภาษีมูลค่าเพิ่ม 7% แล้ว",
+   "value": 46900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-S942BZWQTHL (Galaxy S26 / 512 GB | 8 GB / White) price 46900; Toko price.value 46900 THB",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZWQTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S942BZWQTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_512_white_promo",
+   "kind": "number",
+   "description": "Galaxy S26 512 GB White (SM-S942BZWQTHL): ราคาโปรโมชัน ฿32,900",
+   "value": 32900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "Toko SM-S942BZWQTHL promotionPrice.value 32900",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZWQTHL.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S942BZWQTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_s26_256",
+   "kind": "number",
+   "description": "Galaxy S26 256 GB Silver Shadow (SM-S942BZSCTHL): ราคาปกติ ฿38,900",
+   "value": 38900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-S942BZSCTHL (Galaxy S26 / 256 GB | 8 GB / Silver Shadow) price 38900; Toko price.value 38900, promotionPrice 29900",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZSCTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-S942BZSCTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "s26_512_silver_no_price",
+   "kind": "regex",
+   "description": "สี Silver Shadow รุ่น 512 GB ไม่มีราคาออนไลน์",
+   "pattern": "(Silver Shadow)(?:[^\\n.]|\\.\\d){0,60}(512 GB)[^\\n.]{0,60}(ไม่มีราคา|ไม่มีจำหน่าย|ไม่มีราคาออนไลน์|ไม่ขายออนไลน์)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-S942BZSQTHL (Galaxy S26 / 512 GB | 8 GB / Silver Shadow) price null; Toko ไม่มีรายการ SM-S942BZSQTHL",
+   "evidence_file": "raw-th/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S942BZSQTHL.price",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-s26/buy/",
+    "equals": null
+   }
+  }
+ ]
+}

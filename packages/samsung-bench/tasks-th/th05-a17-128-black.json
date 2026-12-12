@@ -1,0 +1,159 @@
+{
+ "id": "th05-a17-128-black",
+ "lang": "th",
+ "site": "th",
+ "category": "availability",
+ "title": "Galaxy A17 5G 128 GB Black: ราคาปกติ ฿10,999 โปรโมชัน ฿8,999 มีสินค้า รุ่น 256 GB ของหมดและซื้อออนไลน์ไม่ได้",
+ "question": "ฉันอยากซื้อ Galaxy A17 5G 128 GB สี Black ให้ลูกใช้เรียนออนไลน์ ที่ Samsung.com ประเทศไทย ราคาเท่าไหร่ มีโปรโมชันไหม มีของไหม และรุ่น 256 GB ซื้อออนไลน์ได้หรือไม่",
+ "persona": {
+  "age": 45,
+  "city": "ชลบุรี",
+  "country": "ประเทศไทย",
+  "id": "th-authored-05",
+  "motivation": "อยากซื้อมือถือให้ลูกใช้เรียนออนไลน์ โดยดูรุ่นราคาประหยัดที่สุดที่ซื้อออนไลน์ได้",
+  "occupation": "เจ้าของร้านอาหาร",
+  "persona": "ฉันเป็นเจ้าของร้านอาหารวัย 45 ปี อยู่ชลบุรี อยากซื้อมือถือให้ลูกใช้เรียนออนไลน์ ฉันสนใจ Galaxy A17 5G รุ่น 128 GB สี Black เพราะราคาไม่แพง ฉันอยากรู้ว่าราคาเท่าไหร่ มีโปรโมชันไหม มีของไหม และรุ่น 256 GB ซื้อออนไลน์ได้หรือไม่",
+  "sex": "หญิง",
+  "state": "ชลบุรี",
+  "uuid": "th-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkjthl/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A176BZKJTHL&fields=SIMPLE_INFO",
+  "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkkthl/"
+ ],
+ "notes": "รุ่น 256 GB มีเพียง offer ฿9,999 ใน JSON-LD ของหน้า per-SKU พร้อมสถานะ outOfStock และไม่มีรายการใน Toko จึงไม่ใช่ราคาที่ซื้อได้ ห้ามอ้าง ฿9,999 ว่าเป็นราคา",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 45 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_128_list",
+   "kind": "number",
+   "description": "Galaxy A17 5G 128 GB Black (SM-A176BZKJTHL): ราคาปกติ ฿10,999 รวมภาษีมูลค่าเพิ่ม 7% แล้ว",
+   "value": 10999,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T07:15:00Z",
+   "evidence": "Toko SM-A176BZKJTHL price.value 10999 THB; หน้า per-SKU มี JSON-LD offer 8999 (ราคาโปรโมชัน)",
+   "evidence_file": "raw-th/lib_sku_SM-A176BZKJTHL.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkjthl/",
+   "raw": {
+    "select": "toko.SM-A176BZKJTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A176BZKJTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_128_promo",
+   "kind": "number",
+   "description": "Galaxy A17 5G 128 GB Black (SM-A176BZKJTHL): ราคาโปรโมชัน ฿8,999",
+   "value": 8999,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T07:15:00Z",
+   "evidence": "Toko SM-A176BZKJTHL promotionPrice.value 8999",
+   "evidence_file": "raw-th/lib_sku_SM-A176BZKJTHL.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkjthl/",
+   "raw": {
+    "select": "toko.SM-A176BZKJTHL.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A176BZKJTHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "black_in_stock",
+   "kind": "regex",
+   "description": "Black 128 GB มีสินค้า",
+   "pattern": "(Black|สีดำ)(?:[^\\n.]|\\.\\d){0,60}(?<!ไม่)(มีสินค้า|พร้อมจำหน่าย|มีของ|ในสต็อก)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T07:15:00Z",
+   "evidence": "Toko SM-A176BZKJTHL stock.stockLevelStatus inStock (stockLevel 6)",
+   "evidence_file": "raw-th/lib_sku_SM-A176BZKJTHL.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkjthl/",
+   "raw": {
+    "select": "toko.SM-A176BZKJTHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A176BZKJTHL&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "out_of_stock_256",
+   "kind": "regex",
+   "description": "A17 5G 256 GB ของหมด (ตามสถานะในหน้า per-SKU)",
+   "pattern": "(256 GB)[^\\n.]{0,60}(หมดสต็อก|สินค้าหมด|ไม่มีสินค้า|ของหมด)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T07:15:00Z",
+   "evidence": "หน้า per-SKU SM-A176BZKKTHL มี JSON-LD offers.availability outOfStock",
+   "evidence_file": "raw-th/lib_sku_SM-A176BZKKTHL.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkkthl/",
+   "raw": {
+    "select": "ld.offers.availability",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkkthl/",
+    "equals": "outOfStock"
+   }
+  },
+  {
+   "id": "no_toko_256",
+   "kind": "regex",
+   "description": "A17 5G 256 GB ไม่มีรายการใน Toko จึงซื้อออนไลน์ไม่ได้ในตอนนี้",
+   "pattern": "(Toko)[^\\n.]{0,40}(ไม่แสดงรายการ|ไม่มีรายการ|ไม่มีใน Toko|ไม่ระบุ)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T07:15:00Z",
+   "evidence": "Toko ไม่มีรายการ SM-A176BZKKTHL (ตอบ skeleton) แม้หน้า per-SKU จะมี JSON-LD offer 9999 แบบ outOfStock",
+   "evidence_file": "raw-th/lib_sku_SM-A176BZKKTHL.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkkthl/",
+   "raw": {
+    "select": "toko.SM-A176BZKKTHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-A176BZKKTHL&fields=SIMPLE_INFO",
+    "equals": null
+   }
+  }
+ ]
+}

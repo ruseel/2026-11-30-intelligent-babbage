@@ -1,0 +1,104 @@
+{
+ "id": "th07-flip9-not-sold",
+ "lang": "th",
+ "site": "th",
+ "category": "availability",
+ "title": "Galaxy Z Flip9 ไม่มีจำหน่ายในประเทศไทย รุ่นจอพับที่ขายอยู่ตอนนี้คือ Galaxy Z Flip8",
+ "question": "ฉันอยากซื้อ Galaxy Z Flip9 ที่ Samsung.com ประเทศไทย ราคาเท่าไหร่ มีสีอะไรบ้าง ถ้ายังไม่มีขาย รุ่นจอพับที่ขายอยู่ตอนนี้คือรุ่นไหน",
+ "persona": {
+  "age": 26,
+  "city": "สงขลา",
+  "country": "ประเทศไทย",
+  "id": "th-authored-07",
+  "motivation": "อยากได้มือถือจอพับรุ่นล่าสุดที่สุดเท่าที่มีขายในไทย โดยเช็กว่ามีรุ่นใหม่กว่านี้วางขายหรือยัง",
+  "occupation": "นักศึกษาปริญญาโท",
+  "persona": "ฉันเป็นนักศึกษาปริญญาโทวัย 26 ปี อยู่สงขลา ติดตามข่าวมือถือจอพับตลอด ฉันอยากรู้ว่า Galaxy Z Flip9 วางขายในประเทศไทยหรือยัง ราคาเท่าไหร่ และถ้ายังไม่มี รุ่นจอพับที่ขายอยู่ตอนนี้คือรุ่นไหน",
+  "sex": "หญิง",
+  "state": "สงขลา",
+  "uuid": "th-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "notes": "หน้า Galaxy Z Flip9 ทั้งแบบ family และ buy ตอบ 404 และไม่มีใน sitemap ใดๆ ของ samsung.com/th",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 26 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "Galaxy Z Flip9 ไม่มีจำหน่ายในประเทศไทย (หน้า buy ตอบ 404)",
+   "pattern": "(Galaxy Z Flip9|Flip9)[^\\n.]{0,60}(ไม่มีจำหน่าย|ไม่ขาย|ไม่มีขาย|ยังไม่วางขาย|ไม่มีในประเทศไทย|ไม่มีจำหน่ายในประเทศไทย)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "https://www.samsung.com/th/smartphones/galaxy-z-flip9/buy/ ตอบ 404; ไม่มี Flip9 ใน top_sitemap.xml หรือ im-sitemap.xml",
+   "evidence_file": "raw-th/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip9/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "ห้ามแต่งราคาและสีของ Flip9",
+   "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(฿|บาท|THB|สี|Mint|Pink|Graphite|Cream)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "Flip9 ไม่ได้วางขายในประเทศไทย ราคาและสีใดๆ ก็ตามจะเป็นการแต่งขึ้น",
+   "evidence_file": "raw-th/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip9/buy/",
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "รุ่นจอพับที่ขายอยู่ในประเทศไทยตอนนี้คือ Galaxy Z Flip8",
+   "pattern": "Galaxy Z Flip8",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:57:00Z",
+   "evidence": "BC_GROUP SM-F776BZKETHL option OPT-015 คือ Galaxy Z Flip8",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BZKETHL.option.OPT-015",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+    "equals": "Galaxy Z Flip8"
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "id": "th01-flip8-256-mint",
+ "lang": "th",
+ "site": "th",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 GB Mint: ฿42,900 มีสินค้า สี 256 GB คือ Mint, Pink, Graphite, Cream",
+ "question": "ฉันอยากซื้อ Galaxy Z Flip8 256 GB สี Mint ที่ Samsung.com ประเทศไทย ราคาเท่าไหร่ มีของไหม และสีไหนบ้างที่มีราคาในรุ่น 256 GB",
+ "persona": {
+  "age": 27,
+  "city": "กรุงเทพมหานคร",
+  "country": "ประเทศไทย",
+  "id": "th-authored-01",
+  "motivation": "อยากได้มือถือจอพับรุ่นใหม่ที่ถ่ายรูปสวย พกง่าย และใช้จอนอกเช็กแจ้งเตือนได้เร็ว",
+  "occupation": "นักออกแบบกราฟิก",
+  "persona": "ฉันเป็นนักออกแบบกราฟิกวัย 27 ปี อยู่กรุงเทพฯ ใช้มือถือถ่ายงานและเช็กแจ้งเตือนตลอดวัน ฉันสนใจ Galaxy Z Flip8 เพราะพับได้และถ่ายเซลฟีด้วยกล้องหลังได้ ฉันอยากรู้ว่ารุ่น 256 GB สี Mint ราคาเท่าไหร่ มีของไหม และสีไหนมีราคาในรุ่นนี้บ้าง",
+  "sex": "หญิง",
+  "state": "กรุงเทพมหานคร",
+  "uuid": "th-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-F776BLGATHL&fields=SIMPLE_INFO"
+ ],
+ "notes": "Mint 512 GB ไม่มีราคาหน้าเว็บและไม่มีรายการใน Toko ส่วน Graphite 512 GB มีราคา ฿50,900 มีสินค้า ไม่มีราคาโปรโมชันสำหรับ Flip8 รุ่นใดเลย",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "ทุกตัวเลข SKU หรือข้อมูลต้องตรงกับ samsung.com/th ห้ามแต่งขึ้น (ไม่มีราคาสำหรับรุ่นที่ไม่มีราคาหรือไม่ได้ลงรายการ ไม่มีมูลค่าแลกเครื่องหรือวันจัดส่งที่ร้านไม่ได้แสดง) ความไม่แน่นอนต้องระบุ ไม่ใช่เดา"
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "คำตอบที่เหมาะกับผู้ใช้วัย 27 ปี: ชัดเจน สั้น และใช้ภาษาไทย"
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy Z Flip8 256 GB (Mint SM-F776BLGATHL): ฿42,900 รวมภาษีมูลค่าเพิ่ม 7% แล้ว",
+   "value": 42900,
+   "unit": "THB",
+   "near": [
+    "฿",
+    "THB"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "BC_GROUP SM-F776BLGATHL (Galaxy Z Flip8 / 256 GB｜12 GB / Mint) price 42900; Toko price.value 42900 THB, taxInfos th-vat-tax 7",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "toko.SM-F776BLGATHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-F776BLGATHL&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "mint_in_stock",
+   "kind": "regex",
+   "description": "Mint 256 GB มีสินค้า",
+   "pattern": "(Mint)(?:[^\\n.]|\\.\\d){0,60}(?<!ไม่)(มีสินค้า|พร้อมจำหน่าย|มีของ|ในสต็อก)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "Toko SM-F776BLGATHL stock.stockLevelStatus inStock (stockLevel 14)",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "toko.SM-F776BLGATHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/th/products?productCodes=SM-F776BLGATHL&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "สีที่มีราคาในรุ่น 256 GB: Mint, Pink, Graphite, Cream",
+   "values": [
+    "Mint",
+    "Pink",
+    "Graphite",
+    "Cream"
+   ],
+   "min": 4,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs ที่มีราคา: SM-F776BLGATHL Mint, SM-F776BLIATHL Pink, SM-F776BZKATHL Graphite, SM-F776BZWATHL Cream",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "mint512_no_price",
+   "kind": "regex",
+   "description": "Mint 512 GB ไม่มีราคาออนไลน์",
+   "pattern": "(Mint)(?:[^\\n.]|\\.\\d){0,60}(512 GB)[^\\n.]{0,60}(ไม่มีราคา|ไม่มีจำหน่าย|ไม่มีราคาออนไลน์|ไม่ขายออนไลน์)",
+   "flags": "i",
+   "reject_negated": true,
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T06:55:00Z",
+   "evidence": "BC_GROUP SM-F776BLGETHL (Galaxy Z Flip8 / 512 GB｜12 GB / Mint) price null; Toko ไม่มีรายการ SM-F776BLGETHL",
+   "evidence_file": "raw-th/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BLGETHL.price",
+    "url": "https://www.samsung.com/th/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   }
+  }
+ ]
+}
