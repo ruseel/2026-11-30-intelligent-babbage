@@ -66,6 +66,11 @@ src/markets/it/        ItSamsungService, createItSamsungExtension(): samsung_it_
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer and no
                        Toko entry, like DE). EUR including 22 % VAT. No trade-in: IT values only come from servicesv2.
                        Export "pi-durable-samsung/it".
+src/markets/es/        EsSamsungService, createEsSamsungExtension(): samsung_es_search / samsung_es_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_es_search_sku_pages / samsung_es_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer of 319 € but out of stock
+                       and no Toko entry, unlike IT/DE). EUR including 21 % VAT. No trade-in: ES values only come from servicesv2.
+                       Export "pi-durable-samsung/es".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

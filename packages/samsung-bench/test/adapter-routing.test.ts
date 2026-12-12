@@ -10,7 +10,7 @@ const TASKS = new URL("../tasks", import.meta.url).pathname;
 const ENV = ["PI_PROVIDER", "PI_MODEL_ID", "PI_BASE_URL", "PI_FAUX_TEXT", "PI_FAUX_CODE"] as const;
 
 /** The faux model runs one codemode script that only lists the tools it was given: no samsung.com request. */
-test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN, ca → CA, de → DE, fr → FR, in → IN, it → IT, uk → UK", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
+test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN, ca → CA, de → DE, fr → FR, in → IN, it → IT, es → ES, uk → UK", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
   const prev = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
   Object.assign(process.env, { PI_PROVIDER: "faux", PI_MODEL_ID: "faux-1", PI_FAUX_TEXT: "done", PI_FAUX_CODE: 'console.log("TOOLS=" + Object.keys(tools).sort().join(","))' });
   delete process.env.PI_BASE_URL;
@@ -22,7 +22,7 @@ test("pi-durable routes each task to its storefront's tools: us/kr → US, jp �
     };
     const us = await toolsFor("us");
     assert.ok(us && us.includes("samsung_search") && us.includes("samsung_get_trade_in_quote"), "US tools");
-    assert.ok(!us.some((t) => /^samsung_(jp|cn|ca|de|fr|in|it|uk)_/.test(t)), "no JP/CN/CA/DE/FR/IN/IT/UK tools on the US storefront");
+    assert.ok(!us.some((t) => /^samsung_(jp|cn|ca|de|fr|in|it|es|uk)_/.test(t)), "no JP/CN/CA/DE/FR/IN/IT/ES/UK tools on the US storefront");
     assert.deepEqual(await toolsFor("jp"), ["samsung_jp_get_product", "samsung_jp_get_trade_in", "samsung_jp_search"]);
     assert.deepEqual(await toolsFor("cn"), ["samsung_cn_get_product", "samsung_cn_search"]);
     assert.deepEqual(await toolsFor("ca"), ["samsung_ca_get_product", "samsung_ca_get_sku_page", "samsung_ca_search", "samsung_ca_search_sku_pages"]);
@@ -30,11 +30,12 @@ test("pi-durable routes each task to its storefront's tools: us/kr → US, jp �
     assert.deepEqual(await toolsFor("fr"), ["samsung_fr_get_product", "samsung_fr_get_sku_page", "samsung_fr_search", "samsung_fr_search_sku_pages"], "no FR trade-in tool");
     assert.deepEqual(await toolsFor("in"), ["samsung_in_get_product", "samsung_in_get_sku_page", "samsung_in_search", "samsung_in_search_sku_pages"], "no IN trade-in tool");
     assert.deepEqual(await toolsFor("it"), ["samsung_it_get_product", "samsung_it_get_sku_page", "samsung_it_search", "samsung_it_search_sku_pages"], "no IT trade-in tool");
+    assert.deepEqual(await toolsFor("es"), ["samsung_es_get_product", "samsung_es_get_sku_page", "samsung_es_search", "samsung_es_search_sku_pages"], "no ES trade-in tool");
     assert.deepEqual(await toolsFor("uk"), ["samsung_uk_get_product", "samsung_uk_get_sku_page", "samsung_uk_get_trade_in", "samsung_uk_search", "samsung_uk_search_sku_pages"]);
-    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR/IN/IT/UK task leaves no tools behind");
+    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR/IN/IT/ES/UK task leaves no tools behind");
     const s = a.summary?.() as { samsung: { requests: number }; markets?: Record<string, { requests: number; services: number }> };
-    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["ca", "cn", "de", "fr", "in", "it", "jp", "uk"], "each market has its own scope and limiter");
-    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests + s.markets!.in!.requests + s.markets!.it!.requests + s.markets!.uk!.requests, 0, "no network");
+    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["ca", "cn", "de", "es", "fr", "in", "it", "jp", "uk"], "each market has its own scope and limiter");
+    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests + s.markets!.in!.requests + s.markets!.it!.requests + s.markets!.es!.requests + s.markets!.uk!.requests, 0, "no network");
   } finally {
     for (const k of ENV) if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k];
   }

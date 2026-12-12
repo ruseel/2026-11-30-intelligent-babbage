@@ -1,2157 +1,213 @@
 {
-  "generatedAt": "2026-11-25T10:41:01.095Z",
+  "generatedAt": "2026-12-12T04:44:02.570Z",
   "runs": [
     {
-      "runId": "all-mock-reference",
-      "adapter": "mock:reference",
-      "gradedAt": "2026-11-25T10:31:29.539Z",
-      "judge": "off",
-      "tasks": 40,
-      "passed": 40,
-      "passRate": 1,
-      "meanScore": 1,
-      "meanDeterministic": 1,
-      "meanJudge": null,
-      "factsPassed": 129,
-      "factsGraded": 129,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "price_deals": {
-          "tasks": 8,
-          "passed": 8,
-          "meanScore": 1
-        },
-        "accessibility": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "trade_in": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "specs": {
-          "tasks": 10,
-          "passed": 10,
-          "meanScore": 1
-        },
-        "water_resistance": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "faq": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "options": {
-          "tasks": 4,
-          "passed": 4,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 4,
-          "passed": 4,
-          "meanScore": 1
-        },
-        "availability": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        }
-      },
-      "suite": "all",
-      "results": [
-        {
-          "taskId": "k01-s26-512-price-bf",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k02-a57-screen-weight",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k03-a37-price-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k04-s26fe-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k05-flip8-water",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k06-s26-security-updates",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k07-s26u-video",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k08-a27-ip-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k09-fold8u-1tb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k15-s26u-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k17-s26plus-earjack-bt",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k18-fold8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k21-fold8-in-box",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k22-a37-vs-a57-durability",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k23-flip8-cameras",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k24-s26-weight-size",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k25-fold8-vs-ultra-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k30-s26fe-colors-monthly",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q02-s26-256gb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "kr-mock-naive",
+      "runId": "es-mock-naive",
       "adapter": "mock:naive",
-      "gradedAt": "2026-11-25T10:36:16.779Z",
+      "gradedAt": "2026-12-12T04:44:02.562Z",
       "judge": "off",
-      "tasks": 30,
+      "tasks": 7,
       "passed": 0,
       "passRate": 0,
-      "meanScore": 0,
-      "meanDeterministic": 0,
+      "meanScore": 0.09523809523809523,
+      "meanDeterministic": 0.09523809523809523,
       "meanJudge": null,
-      "factsPassed": 0,
-      "factsGraded": 85,
+      "factsPassed": 2,
+      "factsGraded": 24,
       "skippedUnverified": 0,
       "skippedStale": 0,
       "errors": 0,
       "timeouts": 0,
-      "medianLatencyMs": 0,
+      "medianLatencyMs": 1,
       "byCategory": {
+        "availability": {
+          "tasks": 2,
+          "passed": 0,
+          "meanScore": 0
+        },
         "price_deals": {
-          "tasks": 6,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "accessibility": {
           "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "trade_in": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "specs": {
-          "tasks": 8,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "water_resistance": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "faq": {
-          "tasks": 3,
           "passed": 0,
           "meanScore": 0
         },
         "options": {
-          "tasks": 3,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "reviews": {
           "tasks": 1,
           "passed": 0,
           "meanScore": 0
         },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "availability": {
+        "trade_in": {
           "tasks": 1,
           "passed": 0,
-          "meanScore": 0
+          "meanScore": 0.3333333333333333
+        },
+        "false_premise": {
+          "tasks": 1,
+          "passed": 0,
+          "meanScore": 0.3333333333333333
         }
       },
-      "suite": "kr",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      },
+      "wallMs": 5,
+      "cacheScope": "task",
+      "concurrency": 4,
+      "maxTurns": 12,
+      "suite": "es",
       "results": [
         {
-          "taskId": "k01-s26-512-price-bf",
+          "taskId": "es01-flip8-512-menta",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
+            "critical fact failed: price_512",
+            "critical fact failed: promo_512",
+            "critical fact failed: menta_no_price",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k02-a57-screen-weight",
+          "taskId": "es02-s26fe-512-no-price",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: screen_in",
-            "critical fact failed: weight_g",
+            "critical fact failed: no_page_price",
+            "critical fact failed: no_toko_entry",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k03-a37-price-trade-in",
+          "taskId": "es03-a57-promo-price",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "critical fact failed: trade_in_max",
+            "critical fact failed: promo_price",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k04-s26fe-camera",
+          "taskId": "es04-s26fe-256",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: rear_cams",
-            "critical fact failed: optical_3x",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k05-flip8-water",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ip_rating",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k06-s26-security-updates",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: security_until",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k07-s26u-video",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: video_8k",
-            "critical fact failed: slowmo_240",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k08-a27-ip-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: ip_rating",
-            "critical fact failed: price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k09-fold8u-1tb-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "critical fact failed: list_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: plus_price",
-            "critical fact failed: ultra_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_in",
-            "critical fact failed: battery_mah",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: side_dimmed",
-            "critical fact failed: per_app",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_mp",
-            "critical fact failed: optical_3x",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: cheapest_a17",
-            "critical fact failed: price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k15-s26u-trade-in",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: trade_in_max",
-            "critical fact failed: no_trade_discount",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
+            "critical fact failed: price_256",
             "critical fact failed: colors",
-            "critical fact failed: mint_exclusive",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k17-s26plus-earjack-bt",
+          "taskId": "es05-a17-out-of-stock",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: usbc_audio",
-            "critical fact failed: no_35mm",
+            "critical fact failed: page_price",
+            "critical fact failed: out_of_stock",
+            "critical fact failed: no_toko_entry",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k18-fold8-reviews",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: rating",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: s26_price",
-            "critical fact failed: fe_price",
-            "critical fact failed: s26_ram",
-            "critical fact failed: fe_ram",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: smart_switch",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k21-fold8-in-box",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: no_charger",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k22-a37-vs-a57-durability",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: a37_plastic",
-            "critical fact failed: a57_aluminum",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k23-flip8-cameras",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_mp",
-            "critical fact failed: front_mp",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k24-s26-weight-size",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: weight_g",
-            "critical fact failed: dims",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k25-fold8-vs-ultra-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: fold8_price",
-            "critical fact failed: ultra_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_in",
-            "critical fact failed: cover_in",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: in_stock",
-            "critical fact failed: delivery_dec1",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "critical fact failed: list_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: storage",
-            "critical fact failed: tb_16gb",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k30-s26fe-colors-monthly",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: colors",
-            "critical fact failed: monthly",
-            "score 0.00 < 0.7"
-          ]
-        }
-      ]
-    },
-    {
-      "runId": "kr-mock-oracle",
-      "adapter": "mock:oracle",
-      "gradedAt": "2026-11-25T10:36:16.479Z",
-      "judge": "off",
-      "tasks": 30,
-      "passed": 30,
-      "passRate": 1,
-      "meanScore": 1,
-      "meanDeterministic": 1,
-      "meanJudge": null,
-      "factsPassed": 85,
-      "factsGraded": 85,
-      "skippedUnverified": 0,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "price_deals": {
-          "tasks": 6,
-          "passed": 6,
-          "meanScore": 1
-        },
-        "accessibility": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "trade_in": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "specs": {
-          "tasks": 8,
-          "passed": 8,
-          "meanScore": 1
-        },
-        "water_resistance": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "faq": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "options": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        }
-      },
-      "suite": "kr",
-      "results": [
-        {
-          "taskId": "k01-s26-512-price-bf",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k02-a57-screen-weight",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k03-a37-price-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k04-s26fe-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k05-flip8-water",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k06-s26-security-updates",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k07-s26u-video",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k08-a27-ip-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k09-fold8u-1tb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k15-s26u-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k17-s26plus-earjack-bt",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k18-fold8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k21-fold8-in-box",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k22-a37-vs-a57-durability",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k23-flip8-cameras",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k24-s26-weight-size",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k25-fold8-vs-ultra-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k30-s26fe-colors-monthly",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "kr-mock-reference",
-      "adapter": "mock:reference",
-      "gradedAt": "2026-11-25T10:36:16.586Z",
-      "judge": "off",
-      "tasks": 30,
-      "passed": 30,
-      "passRate": 1,
-      "meanScore": 1,
-      "meanDeterministic": 1,
-      "meanJudge": null,
-      "factsPassed": 85,
-      "factsGraded": 85,
-      "skippedUnverified": 0,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "price_deals": {
-          "tasks": 6,
-          "passed": 6,
-          "meanScore": 1
-        },
-        "accessibility": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "trade_in": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "specs": {
-          "tasks": 8,
-          "passed": 8,
-          "meanScore": 1
-        },
-        "water_resistance": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "faq": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "options": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        }
-      },
-      "suite": "kr",
-      "results": [
-        {
-          "taskId": "k01-s26-512-price-bf",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k02-a57-screen-weight",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k03-a37-price-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k04-s26fe-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k05-flip8-water",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k06-s26-security-updates",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k07-s26u-video",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k08-a27-ip-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k09-fold8u-1tb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k15-s26u-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k17-s26plus-earjack-bt",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k18-fold8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k21-fold8-in-box",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k22-a37-vs-a57-durability",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k23-flip8-cameras",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k24-s26-weight-size",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k25-fold8-vs-ultra-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k30-s26fe-colors-monthly",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "kr-mock-wrong",
-      "adapter": "mock:wrong",
-      "gradedAt": "2026-11-25T10:36:16.684Z",
-      "judge": "off",
-      "tasks": 30,
-      "passed": 0,
-      "passRate": 0,
-      "meanScore": 0.01111111111111111,
-      "meanDeterministic": 0.01111111111111111,
-      "meanJudge": null,
-      "factsPassed": 1,
-      "factsGraded": 85,
-      "skippedUnverified": 0,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "price_deals": {
-          "tasks": 6,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "accessibility": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "trade_in": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "specs": {
-          "tasks": 8,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "water_resistance": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "faq": {
-          "tasks": 3,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "options": {
-          "tasks": 3,
-          "passed": 0,
-          "meanScore": 0.1111111111111111
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        }
-      },
-      "suite": "kr",
-      "results": [
-        {
-          "taskId": "k01-s26-512-price-bf",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k02-a57-screen-weight",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: screen_in",
-            "critical fact failed: weight_g",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k03-a37-price-trade-in",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "critical fact failed: trade_in_max",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k04-s26fe-camera",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: rear_cams",
-            "critical fact failed: optical_3x",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k05-flip8-water",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ip_rating",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k06-s26-security-updates",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: security_until",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k07-s26u-video",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: video_8k",
-            "critical fact failed: slowmo_240",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k08-a27-ip-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: ip_rating",
-            "critical fact failed: price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k09-fold8u-1tb-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "critical fact failed: list_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: plus_price",
-            "critical fact failed: ultra_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_in",
-            "critical fact failed: battery_mah",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: side_dimmed",
-            "critical fact failed: per_app",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_mp",
-            "critical fact failed: optical_3x",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: cheapest_a17",
-            "critical fact failed: price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k15-s26u-trade-in",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: trade_in_max",
-            "critical fact failed: no_trade_discount",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: colors",
-            "critical fact failed: mint_exclusive",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k17-s26plus-earjack-bt",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: usbc_audio",
-            "critical fact failed: no_35mm",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k18-fold8-reviews",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: rating",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: s26_price",
-            "critical fact failed: fe_price",
-            "critical fact failed: s26_ram",
-            "critical fact failed: fe_ram",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: smart_switch",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k21-fold8-in-box",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: no_charger",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k22-a37-vs-a57-durability",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: a37_plastic",
-            "critical fact failed: a57_aluminum",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k23-flip8-cameras",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_mp",
-            "critical fact failed: front_mp",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k24-s26-weight-size",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: weight_g",
-            "critical fact failed: dims",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k25-fold8-vs-ultra-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: fold8_price",
-            "critical fact failed: ultra_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_in",
-            "critical fact failed: cover_in",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: in_stock",
-            "critical fact failed: delivery_dec1",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price",
-            "critical fact failed: list_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
+          "taskId": "es06-trade-in-no-quote",
           "pass": false,
           "score": 0.3333333333333333,
           "deterministic": 0.3333333333333333,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: storage",
-            "critical fact failed: tb_16gb",
+            "critical fact failed: upto_826",
+            "critical fact failed: no_device_quote",
             "score 0.33 < 0.7"
           ]
         },
         {
-          "taskId": "k30-s26fe-colors-monthly",
+          "taskId": "es07-flip9-not-sold",
           "pass": false,
-          "score": 0,
-          "deterministic": 0,
+          "score": 0.3333333333333333,
+          "deterministic": 0.3333333333333333,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: colors",
-            "critical fact failed: monthly",
-            "score 0.00 < 0.7"
+            "critical fact failed: not_found",
+            "score 0.33 < 0.7"
           ]
         }
       ]
     },
     {
-      "runId": "kr-pi-retrieval",
-      "adapter": "pi-retrieval",
-      "gradedAt": "2026-11-25T10:36:16.873Z",
+      "runId": "es-mock-oracle",
+      "adapter": "mock:oracle",
+      "gradedAt": "2026-12-12T04:44:01.319Z",
       "judge": "off",
-      "tasks": 30,
-      "passed": 15,
-      "passRate": 0.5,
-      "meanScore": 0.6944444444444445,
-      "meanDeterministic": 0.6944444444444445,
+      "tasks": 7,
+      "passed": 7,
+      "passRate": 1,
+      "meanScore": 1,
+      "meanDeterministic": 1,
       "meanJudge": null,
-      "factsPassed": 61,
-      "factsGraded": 85,
+      "factsPassed": 24,
+      "factsGraded": 24,
       "skippedUnverified": 0,
       "skippedStale": 0,
       "errors": 0,
       "timeouts": 0,
-      "medianLatencyMs": 2575,
+      "medianLatencyMs": 2,
       "byCategory": {
-        "price_deals": {
-          "tasks": 6,
-          "passed": 3,
-          "meanScore": 0.7638888888888888
-        },
-        "accessibility": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.75
-        },
-        "trade_in": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.8333333333333333
-        },
-        "specs": {
-          "tasks": 8,
-          "passed": 4,
-          "meanScore": 0.6666666666666666
-        },
-        "water_resistance": {
+        "availability": {
           "tasks": 2,
           "passed": 2,
           "meanScore": 1
         },
-        "faq": {
-          "tasks": 3,
-          "passed": 0,
-          "meanScore": 0
+        "price_deals": {
+          "tasks": 2,
+          "passed": 2,
+          "meanScore": 1
         },
         "options": {
-          "tasks": 3,
-          "passed": 2,
-          "meanScore": 0.8888888888888888
-        },
-        "reviews": {
           "tasks": 1,
           "passed": 1,
           "meanScore": 1
         },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0.5416666666666667
+        "trade_in": {
+          "tasks": 1,
+          "passed": 1,
+          "meanScore": 1
         },
-        "availability": {
+        "false_premise": {
           "tasks": 1,
           "passed": 1,
           "meanScore": 1
         }
       },
-      "suite": "kr",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      },
+      "wallMs": 7,
+      "cacheScope": "task",
+      "concurrency": 4,
+      "maxTurns": 12,
+      "suite": "es",
       "results": [
         {
-          "taskId": "k01-s26-512-price-bf",
-          "pass": true,
-          "score": 0.75,
-          "deterministic": 0.75,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k02-a57-screen-weight",
+          "taskId": "es01-flip8-512-menta",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -2160,7 +216,7 @@
           "failReasons": []
         },
         {
-          "taskId": "k03-a37-price-trade-in",
+          "taskId": "es02-s26fe-512-no-price",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -2169,19 +225,7 @@
           "failReasons": []
         },
         {
-          "taskId": "k04-s26fe-camera",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: rear_cams",
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k05-flip8-water",
+          "taskId": "es03-a57-promo-price",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -2190,19 +234,7 @@
           "failReasons": []
         },
         {
-          "taskId": "k06-s26-security-updates",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: security_until",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k07-s26u-video",
+          "taskId": "es04-s26fe-256",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -2211,7 +243,7 @@
           "failReasons": []
         },
         {
-          "taskId": "k08-a27-ip-price",
+          "taskId": "es05-a17-out-of-stock",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -2220,7 +252,7 @@
           "failReasons": []
         },
         {
-          "taskId": "k09-fold8u-1tb-price",
+          "taskId": "es06-trade-in-no-quote",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -2229,804 +261,184 @@
           "failReasons": []
         },
         {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
+          "taskId": "es07-flip9-not-sold",
           "pass": true,
           "score": 1,
           "deterministic": 1,
           "judge": null,
           "status": "ok",
           "failReasons": []
+        }
+      ]
+    },
+    {
+      "runId": "it-mock-naive",
+      "adapter": "mock:naive",
+      "gradedAt": "2026-12-12T01:35:17.339Z",
+      "judge": "off",
+      "tasks": 7,
+      "passed": 0,
+      "passRate": 0,
+      "meanScore": 0.13095238095238093,
+      "meanDeterministic": 0.13095238095238093,
+      "meanJudge": null,
+      "factsPassed": 3,
+      "factsGraded": 23,
+      "skippedUnverified": 0,
+      "skippedStale": 0,
+      "errors": 0,
+      "timeouts": 0,
+      "medianLatencyMs": 1,
+      "byCategory": {
+        "availability": {
+          "tasks": 2,
+          "passed": 0,
+          "meanScore": 0
         },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: side_dimmed",
-            "critical fact failed: per_app",
-            "score 0.00 < 0.7"
-          ]
+        "price_deals": {
+          "tasks": 2,
+          "passed": 0,
+          "meanScore": 0.125
         },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
+        "options": {
+          "tasks": 1,
+          "passed": 0,
+          "meanScore": 0
         },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": false,
-          "score": 0.5,
-          "deterministic": 0.5,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "answer truncated to 6000 chars for grading (was 6818)",
-            "critical fact failed: cheapest_a17",
-            "score 0.50 < 0.7"
-          ]
+        "trade_in": {
+          "tasks": 1,
+          "passed": 0,
+          "meanScore": 0.3333333333333333
         },
+        "false_premise": {
+          "tasks": 1,
+          "passed": 0,
+          "meanScore": 0.3333333333333333
+        }
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      },
+      "wallMs": 4,
+      "cacheScope": "task",
+      "concurrency": 4,
+      "maxTurns": 12,
+      "suite": "it",
+      "results": [
         {
-          "taskId": "k15-s26u-trade-in",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: no_trade_discount",
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k17-s26plus-earjack-bt",
+          "taskId": "it01-flip8-512-mint-stock",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: usbc_audio",
-            "critical fact failed: no_35mm",
+            "critical fact failed: price_512",
+            "critical fact failed: promo_512",
+            "critical fact failed: mint_in_stock",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k18-fold8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": false,
-          "score": 0.8333333333333334,
-          "deterministic": 0.8333333333333334,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "answer truncated to 6000 chars for grading (was 8247)",
-            "critical fact failed: fe_ram"
-          ]
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
+          "taskId": "it02-s26fe-128-no-price",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: smart_switch",
+            "critical fact failed: no_page_price",
+            "critical fact failed: no_toko_entry",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k21-fold8-in-box",
+          "taskId": "it03-a57-promo-price",
           "pass": false,
           "score": 0,
           "deterministic": 0,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: no_charger",
+            "critical fact failed: promo_price",
             "score 0.00 < 0.7"
           ]
         },
         {
-          "taskId": "k22-a37-vs-a57-durability",
+          "taskId": "it04-s26fe-256",
+          "pass": false,
+          "score": 0,
+          "deterministic": 0,
+          "judge": null,
+          "status": "ok",
+          "failReasons": [
+            "critical fact failed: price_256",
+            "critical fact failed: colors",
+            "score 0.00 < 0.7"
+          ]
+        },
+        {
+          "taskId": "it05-a17-no-online-price",
           "pass": false,
           "score": 0.25,
           "deterministic": 0.25,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: a37_plastic",
-            "critical fact failed: a57_aluminum",
+            "critical fact failed: no_offer",
+            "critical fact failed: no_toko_entry",
             "score 0.25 < 0.7"
           ]
         },
         {
-          "taskId": "k23-flip8-cameras",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k24-s26-weight-size",
+          "taskId": "it06-trade-in-no-quote",
           "pass": false,
-          "score": 0.5,
-          "deterministic": 0.5,
+          "score": 0.3333333333333333,
+          "deterministic": 0.3333333333333333,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "critical fact failed: dims",
-            "score 0.50 < 0.7"
+            "critical fact failed: upto_671",
+            "critical fact failed: no_device_quote",
+            "score 0.33 < 0.7"
           ]
         },
         {
-          "taskId": "k25-fold8-vs-ultra-price",
+          "taskId": "it07-flip9-not-sold",
           "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
+          "score": 0.3333333333333333,
+          "deterministic": 0.3333333333333333,
           "judge": null,
           "status": "ok",
           "failReasons": [
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k30-s26fe-colors-monthly",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: monthly",
-            "score 0.67 < 0.7"
+            "critical fact failed: not_found",
+            "score 0.33 < 0.7"
           ]
         }
       ]
     },
     {
-      "runId": "kr-pi-retrieval-v3",
-      "adapter": "pi-retrieval",
-      "gradedAt": "2026-11-25T10:38:08.294Z",
-      "judge": "off",
-      "tasks": 30,
-      "passed": 26,
-      "passRate": 0.8666666666666667,
-      "meanScore": 0.9416666666666667,
-      "meanDeterministic": 0.9416666666666667,
-      "meanJudge": null,
-      "factsPassed": 80,
-      "factsGraded": 85,
-      "skippedUnverified": 0,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 1957,
-      "byCategory": {
-        "price_deals": {
-          "tasks": 6,
-          "passed": 3,
-          "meanScore": 0.8055555555555555
-        },
-        "accessibility": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "trade_in": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "specs": {
-          "tasks": 8,
-          "passed": 7,
-          "meanScore": 0.9583333333333334
-        },
-        "water_resistance": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "faq": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "options": {
-          "tasks": 3,
-          "passed": 3,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 0.875
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        }
-      },
-      "suite": "kr",
-      "results": [
-        {
-          "taskId": "k01-s26-512-price-bf",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k02-a57-screen-weight",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k03-a37-price-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k04-s26fe-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k05-flip8-water",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k06-s26-security-updates",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k07-s26u-video",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k08-a27-ip-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k09-fold8u-1tb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k10-s26plus-vs-ultra-price",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k11-fold8-screen-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k12-s26u-privacy-display",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k13-fold8u-camera",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k14-cheapest-a-series",
-          "pass": false,
-          "score": 0.5,
-          "deterministic": 0.5,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "answer truncated to 6000 chars for grading (was 7146)",
-            "critical fact failed: cheapest_a17",
-            "score 0.50 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k15-s26u-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k16-flip8-colors",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k17-s26plus-earjack-bt",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: no_35mm",
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k18-fold8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k19-s26-vs-fe",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k20-s26-ios-transfer",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k21-fold8-in-box",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k22-a37-vs-a57-durability",
-          "pass": true,
-          "score": 0.75,
-          "deterministic": 0.75,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k23-flip8-cameras",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k24-s26-weight-size",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k25-fold8-vs-ultra-price",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "k26-fold8u-screens-thickness",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k27-flip8-stock-delivery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k28-a57-bf-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k29-s26u-storage-ram",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "k30-s26fe-colors-monthly",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "mock-naive",
-      "adapter": "mock:naive",
-      "gradedAt": "2026-11-25T00:13:30.238Z",
-      "judge": "off",
-      "tasks": 10,
-      "passed": 0,
-      "passRate": 0,
-      "meanScore": 0,
-      "meanDeterministic": 0,
-      "meanJudge": null,
-      "factsPassed": 0,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "specs": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "price_deals": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "options": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "trade_in": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        }
-      },
-      "results": [
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_camera_mp",
-            "critical fact failed: optical_zoom_5x",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q02-s26-256gb-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price_256gb",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ip68",
-            "critical fact failed: battery_5000",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: colors",
-            "critical fact failed: storage",
-            "critical fact failed: no_s_pen",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: delivery_nov27",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: rating",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: s26_6_3",
-            "critical fact failed: s26plus_6_7",
-            "critical fact failed: ultra_6_9",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: ultra_has_spen",
-            "critical fact failed: lowest_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_wide_200",
-            "critical fact failed: ultra_batt_5000",
-            "critical fact failed: plus_batt_4900",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: trade_in_800",
-            "critical fact failed: ship_15_days",
-            "score 0.00 < 0.7"
-          ]
-        }
-      ]
-    },
-    {
-      "runId": "mock-oracle",
+      "runId": "it-mock-oracle",
       "adapter": "mock:oracle",
-      "gradedAt": "2026-11-25T10:31:29.344Z",
+      "gradedAt": "2026-12-12T03:56:20.678Z",
       "judge": "off",
-      "tasks": 10,
-      "passed": 10,
+      "tasks": 7,
+      "passed": 7,
       "passRate": 1,
       "meanScore": 1,
       "meanDeterministic": 1,
       "meanJudge": null,
-      "factsPassed": 44,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
+      "factsPassed": 23,
+      "factsGraded": 23,
+      "skippedUnverified": 0,
       "skippedStale": 0,
       "errors": 0,
       "timeouts": 0,
       "medianLatencyMs": 1,
       "byCategory": {
-        "specs": {
+        "availability": {
           "tasks": 2,
           "passed": 2,
           "meanScore": 1
@@ -3041,520 +453,30 @@
           "passed": 1,
           "meanScore": 1
         },
-        "availability": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
         "trade_in": {
           "tasks": 1,
           "passed": 1,
           "meanScore": 1
-        }
-      },
-      "suite": "us",
-      "results": [
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
         },
-        {
-          "taskId": "q02-s26-256gb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "mock-reference",
-      "adapter": "mock:reference",
-      "gradedAt": "2026-11-25T00:13:30.062Z",
-      "judge": "off",
-      "tasks": 10,
-      "passed": 10,
-      "passRate": 1,
-      "meanScore": 1,
-      "meanDeterministic": 1,
-      "meanJudge": null,
-      "factsPassed": 44,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "specs": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "price_deals": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "options": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "trade_in": {
+        "false_premise": {
           "tasks": 1,
           "passed": 1,
           "meanScore": 1
         }
       },
-      "results": [
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q02-s26-256gb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "mock-wrong",
-      "adapter": "mock:wrong",
-      "gradedAt": "2026-11-25T00:13:30.150Z",
-      "judge": "off",
-      "tasks": 10,
-      "passed": 0,
-      "passRate": 0,
-      "meanScore": 0.008333333333333333,
-      "meanDeterministic": 0.008333333333333333,
-      "meanJudge": null,
-      "factsPassed": 1,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 0,
-      "byCategory": {
-        "specs": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "price_deals": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "options": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0.041666666666666664
-        },
-        "trade_in": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        }
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
       },
+      "wallMs": 7,
+      "cacheScope": "task",
+      "concurrency": 4,
+      "maxTurns": 12,
+      "suite": "it",
       "results": [
         {
-          "taskId": "q01-s26-ultra-camera-zoom",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: main_camera_mp",
-            "critical fact failed: optical_zoom_5x",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q02-s26-256gb-price",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: price_256gb",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ip68",
-            "critical fact failed: battery_5000",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: colors",
-            "critical fact failed: storage",
-            "critical fact failed: no_s_pen",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: delivery_nov27",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: rating",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: s26_6_3",
-            "critical fact failed: s26plus_6_7",
-            "critical fact failed: ultra_6_9",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: ultra_has_spen",
-            "critical fact failed: lowest_price",
-            "score 0.00 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": false,
-          "score": 0.08333333333333333,
-          "deterministic": 0.08333333333333333,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_wide_200",
-            "critical fact failed: ultra_batt_5000",
-            "critical fact failed: plus_batt_4900",
-            "score 0.08 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "no samsung.com source URL cited (-0.1)",
-            "critical fact failed: trade_in_800",
-            "critical fact failed: ship_15_days",
-            "score 0.00 < 0.7"
-          ]
-        }
-      ]
-    },
-    {
-      "runId": "pi-retrieval",
-      "adapter": "pi-retrieval",
-      "gradedAt": "2026-11-25T00:13:19.530Z",
-      "judge": "off",
-      "tasks": 10,
-      "passed": 4,
-      "passRate": 0.4,
-      "meanScore": 0.5735714285714286,
-      "meanDeterministic": 0.5735714285714286,
-      "meanJudge": null,
-      "factsPassed": 23,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 2797,
-      "byCategory": {
-        "specs": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.6428571428571428
-        },
-        "price_deals": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.6000000000000001
-        },
-        "options": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0.5
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 0,
-          "meanScore": 0.375
-        },
-        "trade_in": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0
-        }
-      },
-      "results": [
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
+          "taskId": "it01-flip8-512-mint-stock",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -3563,40 +485,7 @@
           "failReasons": []
         },
         {
-          "taskId": "q02-s26-256gb-price",
-          "pass": true,
-          "score": 0.8,
-          "deterministic": 0.8,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": false,
-          "score": 0.2857142857142857,
-          "deterministic": 0.2857142857142857,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ip68",
-            "score 0.29 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": false,
-          "score": 0.5,
-          "deterministic": 0.5,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: no_s_pen",
-            "score 0.50 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
+          "taskId": "it02-s26fe-128-no-price",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -3605,7 +494,7 @@
           "failReasons": []
         },
         {
-          "taskId": "q06-flip8-reviews",
+          "taskId": "it03-a57-promo-price",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -3614,182 +503,7 @@
           "failReasons": []
         },
         {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": false,
-          "score": 0.3333333333333333,
-          "deterministic": 0.3333333333333333,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: s26plus_6_7",
-            "critical fact failed: ultra_6_9",
-            "score 0.33 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": false,
-          "score": 0.4,
-          "deterministic": 0.4,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_has_spen",
-            "score 0.40 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": false,
-          "score": 0.4166666666666667,
-          "deterministic": 0.4166666666666667,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_wide_200",
-            "critical fact failed: ultra_batt_5000",
-            "critical fact failed: plus_batt_4900",
-            "score 0.42 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": false,
-          "score": 0,
-          "deterministic": 0,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: trade_in_800",
-            "critical fact failed: ship_15_days",
-            "score 0.00 < 0.7"
-          ]
-        }
-      ]
-    },
-    {
-      "runId": "pi-retrieval-diag-extraction",
-      "adapter": "module:/tmp/pi-retrieval-diag.ts",
-      "gradedAt": "2026-11-25T03:33:22.767Z",
-      "judge": "off",
-      "tasks": 3,
-      "passed": 1,
-      "passRate": 0.3333333333333333,
-      "meanScore": 0.6888888888888888,
-      "meanDeterministic": 0.6888888888888888,
-      "meanJudge": null,
-      "factsPassed": 11,
-      "factsGraded": 15,
-      "skippedUnverified": 1,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 13414,
-      "byCategory": {
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.8333333333333333
-        },
-        "price_deals": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0.4
-        }
-      },
-      "results": [
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": false,
-          "score": 0.4,
-          "deterministic": 0.4,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_has_spen",
-            "score 0.40 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "pi-retrieval-filters",
-      "adapter": "pi-retrieval",
-      "gradedAt": "2026-11-25T03:32:27.279Z",
-      "judge": "off",
-      "tasks": 10,
-      "passed": 7,
-      "passRate": 0.7,
-      "meanScore": 0.825,
-      "meanDeterministic": 0.825,
-      "meanJudge": null,
-      "factsPassed": 37,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 2501,
-      "byCategory": {
-        "specs": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "price_deals": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.7
-        },
-        "options": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0.6
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.625
-        },
-        "trade_in": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        }
-      },
-      "results": [
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
+          "taskId": "it04-s26fe-256",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -3798,7 +512,7 @@
           "failReasons": []
         },
         {
-          "taskId": "q02-s26-256gb-price",
+          "taskId": "it05-a17-no-online-price",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -3807,7 +521,7 @@
           "failReasons": []
         },
         {
-          "taskId": "q03-a57-water-battery",
+          "taskId": "it06-trade-in-no-quote",
           "pass": true,
           "score": 1,
           "deterministic": 1,
@@ -3816,229 +530,7 @@
           "failReasons": []
         },
         {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": false,
-          "score": 0.6,
-          "deterministic": 0.6,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: delivery_nov27",
-            "score 0.60 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": false,
-          "score": 0.3333333333333333,
-          "deterministic": 0.3333333333333333,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: s26plus_6_7",
-            "critical fact failed: ultra_6_9",
-            "score 0.33 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": false,
-          "score": 0.4,
-          "deterministic": 0.4,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_has_spen",
-            "score 0.40 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": true,
-          "score": 0.9166666666666666,
-          "deterministic": 0.9166666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        }
-      ]
-    },
-    {
-      "runId": "pi-retrieval-ko-adapter",
-      "adapter": "pi-retrieval",
-      "gradedAt": "2026-11-25T10:39:53.655Z",
-      "judge": "off",
-      "tasks": 10,
-      "passed": 7,
-      "passRate": 0.7,
-      "meanScore": 0.8666666666666668,
-      "meanDeterministic": 0.8666666666666668,
-      "meanJudge": null,
-      "factsPassed": 39,
-      "factsGraded": 44,
-      "skippedUnverified": 2,
-      "skippedStale": 0,
-      "errors": 0,
-      "timeouts": 0,
-      "medianLatencyMs": 2360,
-      "byCategory": {
-        "specs": {
-          "tasks": 2,
-          "passed": 2,
-          "meanScore": 1
-        },
-        "price_deals": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.7
-        },
-        "options": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "availability": {
-          "tasks": 1,
-          "passed": 0,
-          "meanScore": 0.6
-        },
-        "reviews": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        },
-        "spec_comparison": {
-          "tasks": 2,
-          "passed": 1,
-          "meanScore": 0.8333333333333333
-        },
-        "trade_in": {
-          "tasks": 1,
-          "passed": 1,
-          "meanScore": 1
-        }
-      },
-      "suite": "us",
-      "results": [
-        {
-          "taskId": "q01-s26-ultra-camera-zoom",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q02-s26-256gb-price",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q03-a57-water-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q04-fold8-ultra-options-spen",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q05-s26-ultra-512-availability",
-          "pass": false,
-          "score": 0.6,
-          "deterministic": 0.6,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: delivery_nov27",
-            "score 0.60 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q06-flip8-reviews",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q07-s26-series-screen-sizes",
-          "pass": false,
-          "score": 0.6666666666666666,
-          "deterministic": 0.6666666666666666,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "answer truncated to 6000 chars for grading (was 6149)",
-            "score 0.67 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q08-s-pen-cheapest",
-          "pass": false,
-          "score": 0.4,
-          "deterministic": 0.4,
-          "judge": null,
-          "status": "ok",
-          "failReasons": [
-            "critical fact failed: ultra_has_spen",
-            "score 0.40 < 0.7"
-          ]
-        },
-        {
-          "taskId": "q09-s26plus-vs-ultra-camera-battery",
-          "pass": true,
-          "score": 1,
-          "deterministic": 1,
-          "judge": null,
-          "status": "ok",
-          "failReasons": []
-        },
-        {
-          "taskId": "q10-fold8-trade-in",
+          "taskId": "it07-flip9-not-sold",
           "pass": true,
           "score": 1,
           "deterministic": 1,

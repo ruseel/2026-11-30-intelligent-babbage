@@ -181,9 +181,31 @@ The IT personas are authored (`personas/authored-it.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, uk) — raw-crosscheck.json
+## Spain suite (tasks-es/) — raw-es/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT and UK
+Fetched 2026-12-12 04:39 UTC (2026-12-12 13:39 KST) with GET requests only, through `EsSamsungService`
+(`scripts/snapshot-es.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKDEUB.json` (Galaxy A17 5G per-SKU page: unlike
+Italy and Germany it HAS an online price — schema.org Offer 319 €, outOfStock — but no Toko entry). 24 facts, all verified.
+Source URLs: www.samsung.com/es/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/es/products?fields=SIMPLE_INFO`. Prices are EUR including 21 % VAT
+(`taxInfos`: es-vat-tax 21; no weee or private-copy tax lines on ES). ES buy pages intermittently return 403 to bare curl
+(bot protection); a browser User-Agent and retries return 200.
+
+Not graded: trade-in amounts per device (GPV has no Spanish store: sku-devices esp/es returns 404 TradeInDeviceNotFound; Toko
+`availableServices` says `tradein: false`; the only public figure is the buy page's tradeInDiscountPrice, "Hasta 826 €" on
+Flip8, with no tradeInText on the ES pages), installments and offers. Unpriced SKUs worth noting: Flip8 Menta 256GB and 512GB
+and Rosa 256GB (page price absent, Toko skeleton), S26+ 256GB except Oro Rosa, S26 512GB Azul Cielo, S26 FE 512GB Pistacho and
+Grafito, A57 5G 512GB in every colour.
+The ES personas are authored (`personas/authored-es.json`): there is no Nemotron-Personas Spain dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12; the API returned 401 for `nvidia/Nemotron-Personas-Spain`); sampling was not possible, so 7 personas were written
+for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, uk, es) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, UK and ES
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -193,7 +215,8 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 08:23–08:24 KST): 55 bindings, all match. DE run 2026-12-11 23:43:43–23:44:11 UTC (2026-12-12 08:43–08:44 KST): 18
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
-bindings, all match. Merged digest: 131 entries.
+bindings, all match. Merged digest: 131 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 171 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
