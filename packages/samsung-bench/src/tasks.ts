@@ -10,11 +10,12 @@ import type { Task } from "./types.ts";
  *   cn = tasks-cn/  (samsung.com.cn in Simplified Chinese, authored personas, samsung_cn_* tools)
  *   ca = tasks-ca/  (samsung.com/ca in English, authored personas, samsung_ca_* tools)
  *   de = tasks-de/  (samsung.com/de in German, authored personas, samsung_de_* tools)
+ *   fr = tasks-fr/  (samsung.com/fr in French, authored personas, samsung_fr_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca and de storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de and fr storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -56,6 +57,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "日本") return `${p.age}歳 ${p.sex} ${p.occupation}、${personaLocation(t)}在住（日本）。${p.persona}`;
   if (p.country === "中国") return `${p.age}岁 ${p.sex} ${p.occupation}，居住在${personaLocation(t)}（中国）。${p.persona}`;
   if (p.country === "Deutschland") return `${p.age} Jahre, ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Nicht zutreffend" ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Deutschland). ${p.persona}`;
+  if (p.country === "France") return `${p.age} ans, ${p.sex === "Femme" ? "femme" : "homme"}${p.occupation ? `, ${p.occupation}` : ""}, habite à ${p.city} (${p.state}, France). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;
 }

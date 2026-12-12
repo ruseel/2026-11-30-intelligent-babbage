@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA and DE services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE and FR services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -20,6 +20,7 @@ export const JP_ROOT = "https://www.samsung.com/jp/";
 export const CN_ROOT = "https://www.samsung.com.cn/";
 export const CA_ROOT = "https://www.samsung.com/ca/";
 export const DE_ROOT = "https://www.samsung.com/de/";
+export const FR_ROOT = "https://www.samsung.com/fr/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -63,4 +64,18 @@ export const deRoutes = (): Record<string, [number, string]> => ({
   [`${DE_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/`]: [200, fixture("de-sku-sm-a176bzkaeub.html")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO": [200, fixture("de-products-a17.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/de/products?*": [200, fixture("de-products-simple-info.json")],
+});
+
+export const frRoutes = (): Record<string, [number, string]> => ({
+  [`${FR_ROOT}sitemap.xml`]: [200, fixture("fr-sitemap.xml")],
+  [`${FR_ROOT}b2c-sitemap.xml`]: [200, fixture("fr-b2c-sitemap.xml")],
+  [`${FR_ROOT}top_sitemap.xml`]: [200, fixture("fr-top-sitemap.xml")],
+  [`${FR_ROOT}im-sitemap.xml`]: [200, fixture("fr-im-sitemap.xml")],
+  [FR_ROOT]: [200, fixture("fr-home.html")],
+  [`${FR_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("fr-buy-galaxy-z-flip8.html")],
+  [`${FR_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("fr-buy-galaxy-a57-5g.html")],
+  [`${FR_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("fr-buy-galaxy-s26.html")],
+  [`${FR_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/`]: [200, fixture("fr-sku-sm-a176bzkaeub.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/fr/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO": [200, fixture("fr-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/fr/products?*": [200, fixture("fr-products-simple-info.json")],
 });

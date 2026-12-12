@@ -10,7 +10,7 @@ const TASKS = new URL("../tasks", import.meta.url).pathname;
 const ENV = ["PI_PROVIDER", "PI_MODEL_ID", "PI_BASE_URL", "PI_FAUX_TEXT", "PI_FAUX_CODE"] as const;
 
 /** The faux model runs one codemode script that only lists the tools it was given: no samsung.com request. */
-test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN, ca → CA, de → DE", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
+test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN, ca → CA, de → DE, fr → FR", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
   const prev = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
   Object.assign(process.env, { PI_PROVIDER: "faux", PI_MODEL_ID: "faux-1", PI_FAUX_TEXT: "done", PI_FAUX_CODE: 'console.log("TOOLS=" + Object.keys(tools).sort().join(","))' });
   delete process.env.PI_BASE_URL;
@@ -22,15 +22,16 @@ test("pi-durable routes each task to its storefront's tools: us/kr → US, jp �
     };
     const us = await toolsFor("us");
     assert.ok(us && us.includes("samsung_search") && us.includes("samsung_get_trade_in_quote"), "US tools");
-    assert.ok(!us.some((t) => /^samsung_(jp|cn|ca|de)_/.test(t)), "no JP/CN/CA/DE tools on the US storefront");
+    assert.ok(!us.some((t) => /^samsung_(jp|cn|ca|de|fr)_/.test(t)), "no JP/CN/CA/DE/FR tools on the US storefront");
     assert.deepEqual(await toolsFor("jp"), ["samsung_jp_get_product", "samsung_jp_get_trade_in", "samsung_jp_search"]);
     assert.deepEqual(await toolsFor("cn"), ["samsung_cn_get_product", "samsung_cn_search"]);
     assert.deepEqual(await toolsFor("ca"), ["samsung_ca_get_product", "samsung_ca_get_sku_page", "samsung_ca_search", "samsung_ca_search_sku_pages"]);
     assert.deepEqual(await toolsFor("de"), ["samsung_de_get_product", "samsung_de_get_sku_page", "samsung_de_search", "samsung_de_search_sku_pages"], "no DE trade-in tool");
-    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE task leaves no tools behind");
+    assert.deepEqual(await toolsFor("fr"), ["samsung_fr_get_product", "samsung_fr_get_sku_page", "samsung_fr_search", "samsung_fr_search_sku_pages"], "no FR trade-in tool");
+    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR task leaves no tools behind");
     const s = a.summary?.() as { samsung: { requests: number }; markets?: Record<string, { requests: number; services: number }> };
-    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["ca", "cn", "de", "jp"], "each market has its own scope and limiter");
-    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests, 0, "no network");
+    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["ca", "cn", "de", "fr", "jp"], "each market has its own scope and limiter");
+    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests, 0, "no network");
   } finally {
     for (const k of ENV) if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k];
   }

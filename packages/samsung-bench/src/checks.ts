@@ -68,15 +68,16 @@ export type NumberHit = { value: number; index: number; raw: string };
  */
 export function extractNumbers(text: string): NumberHit[] {
   const out: NumberHit[] = [];
-  const euro = new Set<number>();
-  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:€|EUR\b|Euro))/g)) {
-    if (!m[1]!.includes(".") && m[2] === undefined) continue; // plain "521 €": the general pattern reads it
-    const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
-    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), euro.add(m.index!));
+  const euro: [number, number][] = [];
+  // French euro notation groups thousands with a space ("1 299 €", "1 499,00 €") as well as a dot ("1.499 €").
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:€|EUR\b|Euro))/g)) {
+    if (!/[.\s]/.test(m[1]!) && m[2] === undefined) continue; // plain "521 €": the general pattern reads it
+    const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), euro.push([m.index!, m.index! + m[0].length]));
   }
   const re = /(?<![A-Za-z0-9.,])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?/g;
   for (const m of text.matchAll(re)) {
-    if (euro.has(m.index!)) continue;
+    if (euro.some(([lo, hi]) => m.index! >= lo && m.index! < hi)) continue; // inside a grouped euro price ("1 299 €": skip the "299")
     // model numbers written with a space or in Hangul: "Fold 8", "Z 폴드8", "플립 8"
     if (/(?:폴드|플립|Fold|Flip|フォールド|フリップ|折叠)\s?$/i.test(text.slice(Math.max(0, m.index! - 6), m.index!))) continue;
     const value = Number(m[1]!.replace(/,/g, "") + (m[2] ?? ""));
@@ -104,9 +105,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen/i;
-/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?)\s*$/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock/i;
+/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix"). */
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon|\baucun(?:e)?(?: de)?|\bsans)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {

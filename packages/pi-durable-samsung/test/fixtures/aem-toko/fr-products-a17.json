@@ -1,0 +1,68 @@
+[
+ {
+  "code": "SM-A176BZKAEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 115,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 299.0,
+   "priceType": "BUY",
+   "formattedValue": "299,00€"
+  },
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 279.0,
+   "priceType": "BUY",
+   "formattedValue": "279,00€"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "fr-weee-tax",
+    "value": 2.54,
+    "absolute": true
+   },
+   {
+    "code": "fr-private-copy-tax",
+    "value": 14.0,
+    "absolute": true
+   },
+   {
+    "code": "fr-vat-tax",
+    "value": 20.0,
+    "absolute": false
+   }
+  ],
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Ajouter la reprise avec remise immédiate"
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+"
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

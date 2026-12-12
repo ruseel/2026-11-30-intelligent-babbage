@@ -22,13 +22,16 @@ samsung-bench/
   tasks-ca/ca01…ca07-*.json      suite "ca": English questions, ground truth on samsung.com/ca
   personas/sampled-de.json       7 personas from nvidia/Nemotron-Personas-Germany (seed 20261212)
   tasks-de/de01…de07-*.json      suite "de": German questions, ground truth on samsung.com/de (EUR incl. 19 % VAT)
+  personas/sampled-fr.json       7 personas from nvidia/Nemotron-Personas-France (seed 20261212)
+  tasks-fr/fr01…fr07-*.json      suite "fr": French questions, ground truth on samsung.com/fr (EUR incl. 20 % VAT)
   ground-truth/raw-jp/, raw-cn/  NOT COMMITTED (Samsung content): JP/CN service snapshots; scripts/snapshot-jp-cn.ts
   ground-truth/raw-ca/           NOT COMMITTED (Samsung content): CA service snapshots; scripts/snapshot-ca.ts
   ground-truth/raw-de/           NOT COMMITTED (Samsung content): DE service snapshots; scripts/snapshot-de.ts
+  ground-truth/raw-fr/           NOT COMMITTED (Samsung content): FR service snapshots; scripts/snapshot-fr.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca/de fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -41,7 +44,7 @@ samsung-bench/
   scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
   scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
   scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check and checks raw-crosscheck.json)
-  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
+  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
   test/                          unit tests + fixtures (reference and wrong answers)
   runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
   results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)
@@ -219,6 +222,28 @@ prompt names samsung.com/de and EUR including 19 % VAT.
 The fact checks read German euro notation ("1.499 €", "521,00 €") and German negations (nicht, kein, ausverkauft, vergriffen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-de.json`; tests: `test/suites-de.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-de.ts` (GET only), then `npm run validate -- --suite de`.
+
+## France suite (`--suite fr`)
+
+A fifth storefront suite, separate like jp, cn, ca and de: `tasks-fr/`, `site: "fr"`, not part of `--suite all`. The pi-durable
+adapter routes it to `FrSamsungService` + `createFrSamsungExtension()` (`samsung_fr_search`, `samsung_fr_get_product`,
+`samsung_fr_search_sku_pages`, `samsung_fr_get_sku_page`) with its own limiter and cache scope. There is no FR trade-in tool:
+no public GET endpoint quotes a device (GPV has no French store, Toko `availableServices` says `tradein: false`, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/fr and EUR including 20 % VAT.
+
+7 French tasks (`lang: "fr"`), personas from `nvidia/Nemotron-Personas-France` (`personas/sampled-fr.json`, seed 20261212; an earlier sampling attempt failed on 2026-12-12 with a datasets-server timeout, retried successfully the same day):
+- fr01: Flip8 512GB Vert d'eau (Mint) is in stock at 1.499 €; Rose and Graphite at 512GB are in stock too.
+- fr02: Flip8 512GB Blanc (Cream) has no page price and is out of stock ("Rupture de stock").
+- fr03: Galaxy A57 5G 128GB: promotion price 509 € against the 579 € list price (the promotion price is graded, the list price is its rival).
+- fr04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page).
+- fr05: Galaxy A17 5G does have an online price in France (unlike Germany): 279 € in promotion against the 299 € list price, in stock.
+- fr06: trade-in for an S21: only the page's "jusqu'à 385 €" notice, no device quote (capability boundary).
+- fr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read French euro notation ("1 499 €", "509,00 €") and French negations (pas, non, épuisé, indisponible, rupture de stock).
+Fixtures: `test/fixtures/{reference,wrong}-answers-fr.json`; tests: `test/suites-fr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-fr.ts` (GET only), then `npm run validate -- --suite fr`.
 
 ## Adapters (the agent under test)
 

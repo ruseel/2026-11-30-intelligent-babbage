@@ -50,6 +50,10 @@ src/markets/ca/        CaSamsungService, createCaSamsungExtension(): samsung_ca_
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_ca_search_sku_pages / samsung_ca_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A, S FE: schema.org Product offer + Toko live).
                        CAD before sales tax. No trade-in: CA values only come from servicesv2. Export "pi-durable-samsung/ca".
+src/markets/fr/        FrSamsungService, createFrSamsungExtension(): samsung_fr_search / samsung_fr_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_fr_search_sku_pages / samsung_fr_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, unlike DE).
+                       EUR including 20 % VAT. No trade-in: FR values only come from servicesv2. Export "pi-durable-samsung/fr".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

@@ -109,9 +109,24 @@ schema.org offer, no Toko entry). 20 facts, all verified. Source URLs: www.samsu
 Not graded: trade-in amounts per device (GPV has no German store: sku-devices returns 404; Toko `availableServices` says
 `tradein: false`; the only public figure is the buy page's "bis zu 830 €" notice), installments and offers.
 
-## Raw cross-check (jp, cn, ca, de) — raw-crosscheck.json
+## France suite (tasks-fr/) — raw-fr/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA and DE
+Fetched 2026-12-12 00:51 UTC (2026-12-12 09:51 KST) with GET requests only, through `FrSamsungService`
+(`scripts/snapshot-fr.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKAEUB.json` (Galaxy A17 5G per-SKU page: unlike
+Germany it HAS an online price — schema.org offer 279 €, Toko list 299 € / promotion 279 €, inStock). 21 facts, all verified.
+Source URLs: www.samsung.com/fr/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/fr/products?fields=SIMPLE_INFO`. Prices are EUR including 20 % VAT
+(`taxInfos`: fr-vat-tax 20, plus the absolute fr-weee-tax 2.54 and fr-private-copy-tax 14).
+
+Not graded: trade-in amounts per device (GPV has no French store: sku-devices fra/fr returns 404 TradeInDeviceNotFound; Toko
+`availableServices` says `tradein: false`; the only public figure is the buy page's "jusqu'à 385 €" notice), installments and offers.
+The FR personas are sampled from `nvidia/Nemotron-Personas-France` (`personas/sampled-fr.json`, seed 20261212, 7 personas, 0 skipped; first sampled 2026-12-12T01:05Z). An earlier sampling attempt the same day failed with a datasets-server timeout and the suite temporarily used authored personas; those were replaced by the sampled ones.
+
+## Raw cross-check (jp, cn, ca, de, fr) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE and FR
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

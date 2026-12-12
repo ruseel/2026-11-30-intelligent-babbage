@@ -9,6 +9,7 @@
  * `--dataset jp` = nvidia/Nemotron-Personas-Japan, default out personas/sampled-jp.json.
  * `--dataset de` = nvidia/Nemotron-Personas-Germany, default out personas/sampled-de.json. (There is no Nemotron-Personas China
  * dataset; the cn suite's personas are authored, see personas/authored-cn.json.)
+ * `--dataset fr` = nvidia/Nemotron-Personas-France, default out personas/sampled-fr.json.
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.
@@ -27,11 +28,14 @@ const KR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "f
 const JP_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "prefecture", "region", "area", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 // Germany has kreis / bundesland instead of city / state, plus persona facets in German.
 const DE_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "kreis", "bundesland", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
+// France has commune / departement instead of city / state, plus persona facets in French.
+const FR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "commune", "departement", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const PROFILES: Record<string, DatasetProfile> = {
   usa: { id: "nvidia/Nemotron-Personas-USA", total: 1_000_000, keep: US_KEEP, out: "personas/sampled.json", line: (r) => `${r.city}, ${r.state}` },
   kr: { id: "nvidia/Nemotron-Personas-Korea", total: 1_000_000, keep: KR_KEEP, out: "personas/sampled-kr.json", line: (r) => `${r.district}` },
   jp: { id: "nvidia/Nemotron-Personas-Japan", total: 1_000_000, keep: JP_KEEP, out: "personas/sampled-jp.json", line: (r) => `${r.prefecture} (${r.region})` },
   de: { id: "nvidia/Nemotron-Personas-Germany", total: 1_000_000, keep: DE_KEEP, out: "personas/sampled-de.json", line: (r) => `${r.kreis} (${r.bundesland})` },
+  fr: { id: "nvidia/Nemotron-Personas-France", total: 1_000_000, keep: FR_KEEP, out: "personas/sampled-fr.json", line: (r) => `${r.commune} (${r.departement})` },
 };
 const dsArg = opt("--dataset", "usa");
 const profile = PROFILES[dsArg] ?? Object.values(PROFILES).find((p) => p.id === dsArg);
