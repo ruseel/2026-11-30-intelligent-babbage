@@ -135,6 +135,13 @@ src/markets/ae/        AeSamsungService, createAeSamsungExtension(): samsung_ae_
                        5 % VAT. Flip8 512 GB Mint/Graphite/Cream 5,499 AED in stock; S26+ 512 GB (OMEA codes) 5,499 AED, S26 512 GB
                        (PMEA) only Silver Shadow priced, 4,799 AED out of stock. No trade-in: AE values only come from servicesv2.
                        Export "pi-durable-samsung/ae".
+src/markets/no/        NoSamsungService, createNoSamsungExtension(): samsung_no_search / samsung_no_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml), samsung_no_search_sku_pages /
+                       samsung_no_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits
+                       under /galaxy-a/ and is listed in im-sitemap.xml; Galaxy A17 5G: 128 GB priced at 3.490 kr, 256 GB
+                       with no online price). NOK including 25 % VAT. Toko lives on api.shop.samsung.com (the p1-smi CDN
+                       host answers 400 for /v2/no). No trade-in: NO values only come from servicesv2. Export
+                       "pi-durable-samsung/no".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

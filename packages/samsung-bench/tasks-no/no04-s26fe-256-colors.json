@@ -1,0 +1,130 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: 10 690 kr (alle farger)",
+   "evidence": "BC_GROUP S26 FE 256GB SKUs with price: 10690; Toko SM-S741BZVGEUB price.value 10690 NOK",
+   "evidence_file": "raw-no/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 10690,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE farger: Pistachio, Grafit og Blåbær",
+   "evidence": "BC_GROUP S26 FE priced SKUs: SM-S741BLGDEUB Pistachio, SM-S741BZKDEUB Graphite, SM-S741BZVDEUB Blueberry (128 GB) and the same three at 256 GB",
+   "evidence_file": "raw-no/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "colors",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "aliases": {
+    "Blueberry": [
+     "Blåbær"
+    ],
+    "Graphite": [
+     "Grafitt",
+     "Grafit"
+    ]
+   }
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 128 GB: 9 490 kr",
+   "evidence": "BC_GROUP S26 FE 128GB SKUs with price: 9490; Toko SM-S741BZVDEUB price.value 9490 NOK",
+   "evidence_file": "raw-no/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 9490,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "no04-s26fe-256-colors",
+ "lang": "nb",
+ "notes": "The S26 FE is sold as an OPT-015 model option of the galaxy-s26 buy page (with S26 and S26+). Unlike Türkiye, the S26 FE has no 512 GB version in Norway at all: only 128 GB (9.490 kr) and 256 GB (10.690 kr), all three colours priced. Toko returns an empty shippingETA for every checked NO SKU, so there is no shipping fact.",
+ "persona": {
+  "age": 31,
+  "city": "Stavanger",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil vite prisen på Galaxy S26 FE 256 GB, hvilke farger den finnes i, og hva 128 GB koster.",
+  "occupation": "programvareutvikler",
+  "persona": "Anders vil kjøpe Galaxy S26 FE og har hørt at den er billigere enn S26 og S26+. Han vil vite 256 GB-prisen, fargevalgene og 128 GB-prisen.",
+  "sex": "Mann",
+  "state": "Rogaland",
+  "uuid": "no-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Hva koster Galaxy S26 FE 256 GB, og hvilke farger finnes den i?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 31 år gamle Anders: prisen og fargene skal være tydelige, med 128 GB-prisen til sammenligning.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Feil farger (for eksempel Svart eller Hvit) skal ikke listes for S26 FE.",
+   "id": "no_wrong_colors",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 FE 256 GB: 10 690 kr; farger Pistachio, Grafit og Blåbær; 128 GB 9 490 kr",
+ "verified": true
+}

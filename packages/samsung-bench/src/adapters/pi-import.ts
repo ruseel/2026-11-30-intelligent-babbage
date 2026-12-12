@@ -18,6 +18,7 @@ import * as defaultSa from "pi-durable-samsung/sa";
 import * as defaultMx from "pi-durable-samsung/mx";
 import * as defaultCh from "pi-durable-samsung/ch";
 import * as defaultAe from "pi-durable-samsung/ae";
+import * as defaultNo from "pi-durable-samsung/no";
 import * as defaultUk from "pi-durable-samsung/uk";
 import * as defaultBr from "pi-durable-samsung/br";
 import * as defaultId from "pi-durable-samsung/id";
@@ -45,6 +46,7 @@ export type SaSamsungLib = typeof defaultSa;
 export type MxSamsungLib = typeof defaultMx;
 export type ChSamsungLib = typeof defaultCh;
 export type AeSamsungLib = typeof defaultAe;
+export type NoSamsungLib = typeof defaultNo;
 export type UkSamsungLib = typeof defaultUk;
 export type BrSamsungLib = typeof defaultBr;
 export type IdSamsungLib = typeof defaultId;
@@ -75,6 +77,7 @@ export async function importSamsungLib(): Promise<SamsungLib> {
 /** The JP, CN, CA, DE, FR, IL, IN, IT, AU, TR, UK or BR market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
 /** The JP, CN, CA, DE, FR, IN, IT, AU, TR, AE, UK or BR market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
 /** The JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, NL or AT market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
+/** The JP, CN, CA, DE, FR, IN, IT, AU, TR, NO, UK or BR market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
 export async function importMarketLib(site: "jp"): Promise<JpSamsungLib>;
 export async function importMarketLib(site: "cn"): Promise<CnSamsungLib>;
 export async function importMarketLib(site: "ca"): Promise<CaSamsungLib>;
@@ -100,8 +103,9 @@ export async function importMarketLib(site: "ie"): Promise<IeSamsungLib>;
 export async function importMarketLib(site: "il"): Promise<IlSamsungLib>;
 export async function importMarketLib(site: "ae"): Promise<AeSamsungLib>;
 export async function importMarketLib(site: "at"): Promise<AtSamsungLib>;
-export async function importMarketLib(site: "jp" | "cn" | "ca" | "de" | "fr" | "il" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "ae" | "at"): Promise<JpSamsungLib | CnSamsungLib | CaSamsungLib | DeSamsungLib | FrSamsungLib | IlSamsungLib | InSamsungLib | ItSamsungLib | MxSamsungLib | EsSamsungLib | AuSamsungLib | TrSamsungLib | ChSamsungLib | SaSamsungLib | UkSamsungLib | BrSamsungLib | IdSamsungLib | NlSamsungLib | PlSamsungLib | BeSamsungLib | SeSamsungLib | IeSamsungLib | AeSamsungLib | AtSamsungLib> {
-  if (!process.env.PI_SAMSUNG_DIR) return { jp: defaultJp, cn: defaultCn, ca: defaultCa, de: defaultDe, fr: defaultFr, il: defaultIl, in: defaultIn, it: defaultIt, mx: defaultMx, es: defaultEs, au: defaultAu, tr: defaultTr, ch: defaultCh, sa: defaultSa, uk: defaultUk, br: defaultBr, id: defaultId, nl: defaultNl, pl: defaultPl, be: defaultBe, se: defaultSe, ie: defaultIe, ae: defaultAe, at: defaultAt }[site];
+export async function importMarketLib(site: "no"): Promise<NoSamsungLib>;
+export async function importMarketLib(site: "jp" | "cn" | "ca" | "de" | "fr" | "il" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "ae" | "at" | "no"): Promise<JpSamsungLib | CnSamsungLib | CaSamsungLib | DeSamsungLib | FrSamsungLib | IlSamsungLib | InSamsungLib | ItSamsungLib | MxSamsungLib | EsSamsungLib | AuSamsungLib | TrSamsungLib | ChSamsungLib | SaSamsungLib | UkSamsungLib | BrSamsungLib | IdSamsungLib | NlSamsungLib | PlSamsungLib | BeSamsungLib | SeSamsungLib | IeSamsungLib | AeSamsungLib | AtSamsungLib | NoSamsungLib> {
+  if (!process.env.PI_SAMSUNG_DIR) return { jp: defaultJp, cn: defaultCn, ca: defaultCa, de: defaultDe, fr: defaultFr, il: defaultIl, in: defaultIn, it: defaultIt, mx: defaultMx, es: defaultEs, au: defaultAu, tr: defaultTr, ch: defaultCh, sa: defaultSa, uk: defaultUk, br: defaultBr, id: defaultId, nl: defaultNl, pl: defaultPl, be: defaultBe, se: defaultSe, ie: defaultIe, ae: defaultAe, at: defaultAt, no: defaultNo }[site];
   const p = join(process.env.PI_SAMSUNG_DIR, "src", "markets", site, "index.ts");
   if (!existsSync(p)) throw new Error(`${site} market not found at ${p} (that checkout predates the ${site} market)`);
   return import(pathToFileURL(p).href);

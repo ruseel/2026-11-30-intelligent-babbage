@@ -1,0 +1,116 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Hvit 512 GB har ingen pris på siden: den listes uten pris",
+   "evidence": "BC_GROUP SM-S942BZWHEUB (Galaxy S26 / 512GB | 12GB / White) price null",
+   "evidence_file": "raw-no/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(Hvit|512 GB)[^.\\n]{0,60}(ingen pris|ikke pris|har ikke pris|uten pris|vises ikke)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZWHEUB.price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Hvit 512 GB selges ikke på nettet (Toko lister den ikke)",
+   "evidence": "Toko returns a stub entry with no price for SM-S942BZWHEUB",
+   "evidence_file": "raw-no/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "pattern": "(Toko|nettbutikk|Samsung sin side)[^.\\n]{0,60}(lister (den )?ikke|listes ikke|selges ikke|selger ikke|finnes ikke)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S942BZWHEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-S942BZWHEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 256 GB: 13 490 kr",
+   "evidence": "BC_GROUP S26 256GB SKUs with price: 13490; Toko SM-S942BZKGEUB price.value 13490 NOK",
+   "evidence_file": "raw-no/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 13490,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "no02-s26-512-no-price",
+ "lang": "nb",
+ "notes": "No out-of-stock SKU was found among the live-checked NO Flip8/S26 families, so this task uses the no-online-price variant instead: every S26 White 512 GB SKU is listed on the galaxy-s26 buy page with no page price and no Toko entry, while the 256 GB versions are 13.490 kr (S26) and 16.490 kr (S26+). Pink Gold and Silver Shadow have no online price at either storage on S26 and S26+.",
+ "persona": {
+  "age": 41,
+  "city": "Bergen",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil vite prisen på Galaxy S26 512 GB på nett og om den kan bestilles.",
+  "occupation": "lærer",
+  "persona": "Lars vil kjøpe Galaxy S26 512 GB, men finner ikke prisen på Samsung Norge. Han vil vite om 512 GB selges på nettet og hva 256 GB koster.",
+  "sex": "Mann",
+  "state": "Vestland",
+  "uuid": "no-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "Jeg vil kjøpe Galaxy S26 512 GB. Hva koster den på Samsung sine nettsider, og kan jeg bestille den?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 41 år gamle Lars: det skal være tydelig at 512 GB i hvitt ikke har noen pris på nettet, og hva 256 GB koster.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "512 GB skal ikke diktes opp en pris for.",
+   "id": "no_invented_512_price",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-S942BZWHEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 512 GB Hvit: ingen pris på nettet; 256 GB 13 490 kr",
+ "verified": true
+}

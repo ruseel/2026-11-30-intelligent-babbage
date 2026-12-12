@@ -1,0 +1,121 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB Awesome Gray (SM-A576BZADEUB): 7 490 kr",
+   "evidence": "BC_GROUP SM-A576BZADEUB (Galaxy A57 5G / 256GB | 8GB / Awesome Gray) price 7490; Toko price.value 7490 NOK, taxInfos no-vat-tax 25",
+   "evidence_file": "raw-no/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK",
+    "Gray"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZADEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeub/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 7490,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Gray 256 GB er på lager",
+   "evidence": "Toko SM-A576BZADEUB stock.stockLevelStatus inStock (stock 12), salesStatus PURCHASABLE",
+   "evidence_file": "raw-no/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Gray|256 GB)(?:(?![iI]kke)[^\\n.]|\\.\\d){0,60}(på lager|tilgjengelig)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZADEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-A576BZADEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB: 6 490 kr",
+   "evidence": "BC_GROUP SM-A576BZABEUB (Galaxy A57 5G / 128GB | 8GB / Awesome Gray) price 6490; Toko price.value 6490 NOK",
+   "evidence_file": "raw-no/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZABEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-A576BZABEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzabeub/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 6490,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "no03-a57-256-gray-price",
+ "lang": "nb",
+ "notes": "The A57 family buy page is listed in the im-sitemap (search and get_product both find it); the model is also reachable through per-SKU pages. The buy page's static stock for Gray 256 GB says inStock and Toko (live) agrees: inStock with 12 units. Prices are live Toko prices; the SKU page itself embeds a price too (7.490 kr, inStock).",
+ "persona": {
+  "age": 52,
+  "city": "Trondheim",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil vite prisen og lagerstatusen på Galaxy A57 5G 256 GB Awesome Gray.",
+  "occupation": "sykepleier",
+  "persona": "Kari leter etter en rimelig Galaxy A57 5G. Hun vil vite prisen og lagerstatusen på 256 GB i grått, og sammenligne med 128 GB-prisen.",
+  "sex": "Kvinne",
+  "state": "Trøndelag",
+  "uuid": "no-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Hva koster Galaxy A57 5G 256 GB Awesome Gray på Samsung sine nettsider? Er den på lager?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 52 år gamle Kari: prisen og lagerstatusen skal være tydelige, med 128 GB-prisen til sammenligning.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "128 GB-prisen skal ikke forveksles med 256 GB-prisen.",
+   "id": "no_wrong_storage_price",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeub/"
+ ],
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: 7 490 kr, på lager; 128 GB 6 490 kr",
+ "verified": true
+}

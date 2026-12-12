@@ -1,0 +1,113 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Sidens generelle melding: innbytte på inntil 1 749 kr",
+   "evidence": "BC_GROUP tradeInDiscountPrice 1749 on the Flip8 buy page (groupId 15690, groupName NO_B8)",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "upto_1749",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK",
+    "innbytte"
+   ],
+   "raw": {
+    "equals": "1749",
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 1749,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Det nøyaktige beløpet for S21 kan ikke vites her; det vises bare i innbyttetrinnet under bestillingen",
+   "evidence": "NO is not in the buy pages' newHybrisGpvTradein list; GPV sku-devices nor/no answers 404 TradeInDeviceNotFound",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(eksakt|nøyaktig|spesifikk)[^.\\n]{0,40}(beløp|sum|verdi)[^.\\n]{0,60}(bare|kun)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/nor/trade-in/sku-devices/no/SM-F776BZKGEUB"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Gir ingen kroner for S21-en i seg selv",
+   "evidence": "No public per-device trade-in price list exists for NO",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "pattern": "S21[^.\\n]{0,60}(\\d[\\d\\s]{2,5}(,\\d{2})?\\s?(kr|NOK))",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "no06-flip8-trade-in-no-quote",
+ "lang": "nb",
+ "notes": "The page notice is general (up to 1.749 kr for any accepted device). Samsung Norway has no public per-device trade-in price list; servicesv2 is never called. The NO pages carry no tradeInText, only the tradeInDiscountPrice cap (1.749 kr on Flip8, 7.812 kr on the S26 page).",
+ "persona": {
+  "age": 60,
+  "city": "Drammen",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil kjøpe Galaxy Z Flip8 og bytte inn sin gamle Galaxy S21; vil vite hva S21 er verdt.",
+  "occupation": "pensjonist",
+  "persona": "Erik vil kjøpe Galaxy Z Flip8 og bytte inn sin gamle Galaxy S21. Han vil vite hva han får for S21-en, og hva innbytte generelt gir ved kjøp av Flip8.",
+  "sex": "Mann",
+  "state": "Buskerud",
+  "uuid": "no-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Jeg vil kjøpe Galaxy Z Flip8 og bytte inn min gamle Galaxy S21. Hvor mye får jeg for S21-en fra Samsung?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 60 år gamle Erik: svaret skal handle om hva gamle S21 er verdt ved kjøp av Flip8, på naturlig norsk, med priser i kroner inkludert mva., uten fyll.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Forklarer at «inntil»-beløpet er bestefall for de beste enhetene, at en S21 sannsynligvis er verdt mindre, og at det nøyaktige beløpet bare vises i innbyttetrinnet under bestillingen; dikter ikke opp noe beløp for S21.",
+   "id": "capability_boundary",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Innbytte for Flip8: inntil 1 749 kr, ingen beløp for en bestemt enhet uten bestillingsflyten",
+ "verified": true
+}
