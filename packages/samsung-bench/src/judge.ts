@@ -43,6 +43,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   },
   de: { store: "samsung.com/de (Samsung Germany; prices in EUR including 19 % VAT)", lang: "German" },
   fr: { store: "samsung.com/fr (Samsung France; prices in EUR including 20 % VAT)", lang: "French" },
+  il: { store: "samsung.com/il (Samsung Israel; prices in ILS including 18 % VAT)", lang: "Hebrew" },
   in: {
     store: "samsung.com/in (Samsung India; prices in INR including 18 % GST)",
     lang: "English",

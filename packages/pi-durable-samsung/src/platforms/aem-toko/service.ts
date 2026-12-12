@@ -366,6 +366,11 @@ function notices(group: BcGroup): AemNotices {
   const out: AemNotices = {};
   for (const k of NOTICE_KEYS) {
     const v = group[k];
+    // IL serves its headline trade-in amount as a JSON number (4440), not a string: surface it as text too.
+    if (typeof v === "number" && Number.isFinite(v)) {
+      (out as Record<string, string>)[k] = String(v);
+      continue;
+    }
     if (typeof v !== "string" || !v || v === "null") continue;
     const text = pageText(v);
     if (text) (out as Record<string, string>)[k] = text;

@@ -1,0 +1,79 @@
+[
+ {
+  "code": "SM-A576BZAMMEC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 307,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "ILS",
+   "value": 1749.0,
+   "priceType": "BUY",
+   "formattedValue": "‏1,749.00 ₪",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Samsung Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [
+   {
+    "type": "Add On",
+    "aemAdditionalInfos": []
+   }
+  ],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "il-vat-tax",
+    "value": 18.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

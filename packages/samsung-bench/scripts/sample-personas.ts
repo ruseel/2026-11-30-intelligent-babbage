@@ -15,6 +15,7 @@
  * the English split is en_IN (Hindi: hi_Deva_IN, hi_Latn_IN), so the profile carries its split.
  * (There is no Nemotron-Personas Italy dataset; the it suite's personas are authored, see personas/authored-it.json.)
  * `--dataset br` = nvidia/Nemotron-Personas-Brazil, default out personas/sampled-br.json.
+ * (There is no Nemotron-Personas Israel dataset; the il suite's personas are authored, see personas/authored-il.json.)
  * (There is no Nemotron-Personas Australia dataset; the au suite's personas are authored, see personas/authored-au.json.)
  * (There is no Nemotron-Personas Turkey dataset; the tr suite's personas are authored, see personas/authored-tr.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
