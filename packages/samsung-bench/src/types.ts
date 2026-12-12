@@ -119,10 +119,10 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "uk";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "uk";
 
 export type PersonaRef = {
-  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada); such personas have no row_offset. */
+  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy); such personas have no row_offset. */
   dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "nvidia/Nemotron-Personas-UK" | "authored";
   uuid: string;
   row_offset?: number;
@@ -133,7 +133,7 @@ export type PersonaRef = {
   city: string;
   /** US: state. Korea: province ("서울"). */
   state: string;
-  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland); France: "France" (city = commune, state = département); India: "India" (city = district, state = state). Absent for the US. */
+  /** Korea: "대한민국"; Japan: "日本" (city = prefecture, state = region); China: "中国" (city, state = province); Canada: "Canada" (city, state = province); Germany: "Deutschland" (city = Kreis, state = Bundesland); France: "France" (city = commune, state = département); India: "India" (city = district, state = state); Italy: "Italia" (city = comune, state = regione). Absent for the US. */
   country?: string;
   /** One-paragraph persona text from the dataset (`persona` field). */
   persona: string;
@@ -149,8 +149,8 @@ export type Task = {
   question: string;
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
-  lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in. */
+  lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it";
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, in = samsung.com/in, it = samsung.com/it, uk = samsung.com/uk. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];

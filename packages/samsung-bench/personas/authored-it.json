@@ -1,0 +1,77 @@
+{
+  "dataset": "authored",
+  "note": "There is no Nemotron-Personas Italy dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12). These seven personas were written for the it suite; they have no row_offset.",
+  "authoredAt": "2026-12-12",
+  "personas": [
+    {
+      "uuid": "it-authored-01",
+      "age": 19,
+      "sex": "Donna",
+      "occupation": "studentessa universitaria",
+      "city": "Milano",
+      "state": "Lombardia",
+      "persona": "Giulia Ferraro studia design della comunicazione a Milano, controlla i colori prima delle specifiche e verifica sempre la disponibilità prima di ordinare online.",
+      "motivation": "Vuole esattamente il Flip8 da 512 GB in Mint e verifica prima di ordinare se è davvero disponibile."
+    },
+    {
+      "uuid": "it-authored-02",
+      "age": 34,
+      "sex": "Uomo",
+      "occupation": "impiegato",
+      "city": "Torino",
+      "state": "Piemonte",
+      "persona": "Marco Bianchi lavora in un ufficio a Torino, fotografa le partite di calcio del figlio con il telefono e lo spazio di archiviazione conta più di ogni altra cosa.",
+      "motivation": "Vuole il Galaxy S26 FE Pistachio da 128 GB e chiede quanto costa e se si può ordinare."
+    },
+    {
+      "uuid": "it-authored-03",
+      "age": 52,
+      "sex": "Donna",
+      "occupation": "insegnante",
+      "city": "Bologna",
+      "state": "Emilia-Romagna",
+      "persona": "Elena Rossi insegna matematica a Bologna, cerca un telefono semplice ed economico e vuole una risposta chiara sul prezzo in promozione.",
+      "motivation": "Cerca il Galaxy A57 5G da 128 GB e vuole sapere il prezzo in promozione e quello di listino."
+    },
+    {
+      "uuid": "it-authored-04",
+      "age": 28,
+      "sex": "Uomo",
+      "occupation": "commesso",
+      "city": "Napoli",
+      "state": "Campania",
+      "persona": "Luca Esposito lavora in un negozio a Napoli, usa il telefono per lavoro e per le foto e vuole sapere quanto costa la versione da 256 GB e in quali colori c'è.",
+      "motivation": "Vuole il Galaxy S26 FE da 256 GB e chiede prezzo e colori disponibili."
+    },
+    {
+      "uuid": "it-authored-05",
+      "age": 45,
+      "sex": "Donna",
+      "occupation": "impiegata amministrativa",
+      "city": "Firenze",
+      "state": "Toscana",
+      "persona": "Anna Ricci lavora in amministrazione a Firenze, è ordinata e cerca un telefono semplice ed economico.",
+      "motivation": "Cerca un telefono semplice ed economico e vuole sapere se l'A17 5G si può comprare online e quanto costa."
+    },
+    {
+      "uuid": "it-authored-06",
+      "age": 61,
+      "sex": "Uomo",
+      "occupation": "pensionato",
+      "city": "Verona",
+      "state": "Veneto",
+      "persona": "Giovanni Conti è in pensione a Verona e vuole dare indietro il vecchio telefono invece di buttarlo.",
+      "motivation": "Vuole comprare il Galaxy Z Flip8 e dare indietro il vecchio Galaxy S21."
+    },
+    {
+      "uuid": "it-authored-07",
+      "age": 26,
+      "sex": "Donna",
+      "occupation": "grafica",
+      "city": "Roma",
+      "state": "Lazio",
+      "persona": "Sofia Moretti lavora come grafica a Roma, segue le novità Samsung e chiede del nuovo modello Flip.",
+      "motivation": "Ha sentito parlare del Galaxy Z Flip9 e chiede quanto costa e in quali colori c'è."
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import * as defaultCa from "pi-durable-samsung/ca";
 import * as defaultDe from "pi-durable-samsung/de";
 import * as defaultFr from "pi-durable-samsung/fr";
 import * as defaultIn from "pi-durable-samsung/in";
+import * as defaultIt from "pi-durable-samsung/it";
 import * as defaultUk from "pi-durable-samsung/uk";
 import { createHttpCache } from "pi-durable-samsung/http-cache";
 
@@ -19,6 +20,7 @@ export type CaSamsungLib = typeof defaultCa;
 export type DeSamsungLib = typeof defaultDe;
 export type FrSamsungLib = typeof defaultFr;
 export type InSamsungLib = typeof defaultIn;
+export type ItSamsungLib = typeof defaultIt;
 export type UkSamsungLib = typeof defaultUk;
 export type SamsungHttpCache = { createHttpCache: typeof createHttpCache };
 
@@ -34,16 +36,17 @@ export async function importSamsungLib(): Promise<SamsungLib> {
   return import(pathToFileURL(p).href) as Promise<SamsungLib>;
 }
 
-/** The JP, CN, CA, DE, FR, IN or UK market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
+/** The JP, CN, CA, DE, FR, IN, IT or UK market module (src/markets/<site>/) of the workspace package, or of PI_SAMSUNG_DIR when set. */
 export async function importMarketLib(site: "jp"): Promise<JpSamsungLib>;
 export async function importMarketLib(site: "cn"): Promise<CnSamsungLib>;
 export async function importMarketLib(site: "ca"): Promise<CaSamsungLib>;
 export async function importMarketLib(site: "de"): Promise<DeSamsungLib>;
 export async function importMarketLib(site: "fr"): Promise<FrSamsungLib>;
 export async function importMarketLib(site: "in"): Promise<InSamsungLib>;
+export async function importMarketLib(site: "it"): Promise<ItSamsungLib>;
 export async function importMarketLib(site: "uk"): Promise<UkSamsungLib>;
-export async function importMarketLib(site: "jp" | "cn" | "ca" | "de" | "fr" | "in" | "uk"): Promise<JpSamsungLib | CnSamsungLib | CaSamsungLib | DeSamsungLib | FrSamsungLib | InSamsungLib | UkSamsungLib> {
-  if (!process.env.PI_SAMSUNG_DIR) return { jp: defaultJp, cn: defaultCn, ca: defaultCa, de: defaultDe, fr: defaultFr, in: defaultIn, uk: defaultUk }[site];
+export async function importMarketLib(site: "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "uk"): Promise<JpSamsungLib | CnSamsungLib | CaSamsungLib | DeSamsungLib | FrSamsungLib | InSamsungLib | ItSamsungLib | UkSamsungLib> {
+  if (!process.env.PI_SAMSUNG_DIR) return { jp: defaultJp, cn: defaultCn, ca: defaultCa, de: defaultDe, fr: defaultFr, in: defaultIn, it: defaultIt, uk: defaultUk }[site];
   const p = join(process.env.PI_SAMSUNG_DIR, "src", "markets", site, "index.ts");
   if (!existsSync(p)) throw new Error(`${site} market not found at ${p} (that checkout predates the ${site} market)`);
   return import(pathToFileURL(p).href);

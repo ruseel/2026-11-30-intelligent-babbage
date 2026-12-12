@@ -61,6 +61,11 @@ src/markets/in/        InSamsungService, createInSamsungExtension(): samsung_in_
                        (api.shop.samsung.com/.../v2/in is a 403). No trade-in: IN values only come from servicesv2.
                        The Flip8 buy page carries no per-SKU price and Toko answers skeleton entries for its SKUs.
                        Export "pi-durable-samsung/in".
+src/markets/it/        ItSamsungService, createItSamsungExtension(): samsung_it_search / samsung_it_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_it_search_sku_pages / samsung_it_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer and no
+                       Toko entry, like DE). EUR including 22 % VAT. No trade-in: IT values only come from servicesv2.
+                       Export "pi-durable-samsung/it".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

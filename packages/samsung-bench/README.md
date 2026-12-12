@@ -26,6 +26,8 @@ samsung-bench/
   tasks-fr/fr01…fr07-*.json      suite "fr": French questions, ground truth on samsung.com/fr (EUR incl. 20 % VAT)
   personas/sampled-in.json       7 personas from nvidia/Nemotron-Personas-India (seed 20261212, split en_IN)
   tasks-in/in01…in07-*.json      suite "in": English questions, ground truth on samsung.com/in (INR incl. 18 % GST)
+  personas/authored-it.json      7 authored Italian personas (no Nemotron-Personas Italy dataset)
+  tasks-it/it01…it07-*.json      suite "it": Italian questions, ground truth on samsung.com/it (EUR incl. 22 % VAT)
   personas/sampled-uk.json       7 personas from nvidia/Nemotron-Personas-UK (seed 20261212)
   tasks-uk/uk01…uk07-*.json      suite "uk": English questions, ground truth on samsung.com/uk (GBP incl. 20 % VAT)
   ground-truth/raw-jp/, raw-cn/  NOT COMMITTED (Samsung content): JP/CN service snapshots; scripts/snapshot-jp-cn.ts
@@ -33,11 +35,12 @@ samsung-bench/
   ground-truth/raw-de/           NOT COMMITTED (Samsung content): DE service snapshots; scripts/snapshot-de.ts
   ground-truth/raw-fr/           NOT COMMITTED (Samsung content): FR service snapshots; scripts/snapshot-fr.ts
   ground-truth/raw-in/           NOT COMMITTED (Samsung content): IN service snapshots; scripts/snapshot-in.ts
+  ground-truth/raw-it/           NOT COMMITTED (Samsung content): IT service snapshots; scripts/snapshot-it.ts
   ground-truth/raw-uk/           NOT COMMITTED (Samsung content): UK service snapshots; scripts/snapshot-uk.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/uk fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/uk fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -50,7 +53,7 @@ samsung-bench/
   scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
   scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
   scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check and checks raw-crosscheck.json)
-  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/uk facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
+  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/uk facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
   test/                          unit tests + fixtures (reference and wrong answers)
   runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
   results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)
@@ -272,6 +275,29 @@ The fact checks read UK pound notation ("£1,319", "£219") and a negated price 
 "£1,299" form. Fixtures: `test/fixtures/{reference,wrong}-answers-uk.json`; tests: `test/suites-uk.test.ts`,
 `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-uk.ts` (GET only), then `npm run validate -- --suite uk`.
+
+## Italy suite (`--suite it`)
+
+A sixth storefront suite, separate like jp, cn, ca, de and fr: `tasks-it/`, `site: "it"`, not part of `--suite all`. The pi-durable
+adapter routes it to `ItSamsungService` + `createItSamsungExtension()` (`samsung_it_search`, `samsung_it_get_product`,
+`samsung_it_search_sku_pages`, `samsung_it_get_sku_page`) with its own limiter and cache scope. There is no IT trade-in tool:
+no public GET endpoint quotes a device (GPV has no Italian store, Toko `availableServices` says `tradein: false`, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/it and EUR including 22 % VAT.
+
+7 Italian tasks (`lang: "it"`), personas authored (`personas/authored-it.json`: there is no Nemotron-Personas Italy dataset on
+Hugging Face as of 2026-12-12):
+- it01: Flip8 512GB Mint is in stock at 1.579 € list / 1.349 € in promotion; Pink, Graphite and Cream at 512GB are in stock too.
+- it02: S26 FE Pistachio 128GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 919 €. No out-of-stock SKU was found among the live-checked IT families.
+- it03: Galaxy A57 5G 128GB: promotion price 599 € against the 599,90 € list price (the promotion price is graded, the list price is its rival).
+- it04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page).
+- it05: Galaxy A17 5G has no online price in Italy (like Germany, unlike France): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- it06: trade-in for an S21: only the page's "fino a 671 €" notice (tradeInDiscountPrice; the IT pages carry no tradeInText), no device quote (capability boundary).
+- it07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Italian euro notation ("1.579 €", "599,90 €") and Italian negations (non, non è disponibile, esaurito, nemmeno).
+Fixtures: `test/fixtures/{reference,wrong}-answers-it.json`; tests: `test/suites-it.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-it.ts` (GET only), then `npm run validate -- --suite it`.
 
 ## Adapters (the agent under test)
 
