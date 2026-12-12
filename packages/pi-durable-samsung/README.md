@@ -88,6 +88,11 @@ src/markets/id/        IdSamsungService, createIdSamsungExtension(): samsung_id_
                        CDN host answers 400 for /v2/id). Only Cream 256 GB of the Flip8 is priced (19.999.000 Rp, out of stock);
                        the other three 256 GB colours have no online price. No trade-in: ID values only come from servicesv2.
                        Export "pi-durable-samsung/id".
+src/markets/es/        EsSamsungService, createEsSamsungExtension(): samsung_es_search / samsung_es_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_es_search_sku_pages / samsung_es_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer of 319 € but out of stock
+                       and no Toko entry, unlike IT/DE). EUR including 21 % VAT. No trade-in: ES values only come from servicesv2.
+                       Export "pi-durable-samsung/es".
 src/markets/sa/        SaSamsungService, createSaSamsungExtension(): samsung_sa_search / samsung_sa_get_product for family buy
                        pages (BC_GROUP; Flip8 / S26 in top_sitemap.xml, the Galaxy A57 page at /smartphones/galaxy-a/
                        galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_sa_search_sku_pages / samsung_sa_get_sku_page

@@ -34,6 +34,8 @@ samsung-bench/
   tasks-uk/uk01…uk07-*.json      suite "uk": English questions, ground truth on samsung.com/uk (GBP incl. 20 % VAT)
   personas/sampled-br.json       7 personas from nvidia/Nemotron-Personas-Brazil (seed 20261212)
   tasks-br/br01…br07-*.json      suite "br": Portuguese questions, ground truth on shop.samsung.com/br (BRL, Brazilian taxes embedded; VTEX, not Toko)
+  personas/authored-es.json      7 authored Spanish personas (no Nemotron-Personas Spain dataset)
+  tasks-es/es01…es07-*.json      suite "es": Spanish questions, ground truth on samsung.com/es (EUR incl. 21 % VAT)
   ground-truth/raw-jp/, raw-cn/  NOT COMMITTED (Samsung content): JP/CN service snapshots; scripts/snapshot-jp-cn.ts
   ground-truth/raw-ca/           NOT COMMITTED (Samsung content): CA service snapshots; scripts/snapshot-ca.ts
   ground-truth/raw-de/           NOT COMMITTED (Samsung content): DE service snapshots; scripts/snapshot-de.ts
@@ -43,10 +45,11 @@ samsung-bench/
   ground-truth/raw-au/           NOT COMMITTED (Samsung content): AU service snapshots; scripts/snapshot-au.ts
   ground-truth/raw-uk/           NOT COMMITTED (Samsung content): UK service snapshots; scripts/snapshot-uk.ts
   ground-truth/raw-br/           NOT COMMITTED (Samsung content): BR service snapshots; scripts/snapshot-br.ts
+  ground-truth/raw-es/           NOT COMMITTED (Samsung content): ES service snapshots; scripts/snapshot-es.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/au/uk/br fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/au/tr/uk/br/es fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -353,6 +356,28 @@ Hugging Face as of 2026-12-12):
 The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Turkish negations (stokta yok, mevcut değil, bulunmuyor, satılmıyor, değil, yok, hiç).
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
+## Spain suite (`--suite es`)
+
+A ninth storefront suite, separate like jp, cn, ca, de, fr, in, it and uk: `tasks-es/`, `site: "es"`, not part of `--suite all`. The pi-durable
+adapter routes it to `EsSamsungService` + `createEsSamsungExtension()` (`samsung_es_search`, `samsung_es_get_product`,
+`samsung_es_search_sku_pages`, `samsung_es_get_sku_page`) with its own limiter and cache scope. There is no ES trade-in tool:
+no public GET endpoint quotes a device (GPV has no Spanish store: sku-devices esp/es returns 404 TradeInDeviceNotFound, Toko
+`availableServices` says `tradein: false`, and Toko servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/es and EUR including 21 % VAT.
+
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-es.json`: there is no Nemotron-Personas Spain dataset on
+Hugging Face as of 2026-12-12):
+- es01: Flip8 512GB: Grafito 1.499 € list / 1.498 € in promotion, in stock; Menta 512GB has no online price (Toko returns it bare); Rosa 512GB is out of stock; Blanco 512GB in stock too.
+- es02: S26 FE Pistacho 512GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 899,01 €.
+- es03: Galaxy A57 5G 128GB: promotion price 489 € against the 579 € list price (the promotion price is graded, the list price is its rival).
+- es04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); the 128GB version is 799 €.
+- es05: Galaxy A17 5G has an online price in Spain (unlike Italy and Germany): 319 € on the per-SKU page, but out of stock, and no Toko entry.
+- es06: trade-in for an S21: only the page's "hasta 826 €" notice (tradeInDiscountPrice; the ES pages carry no tradeInText), no device quote (capability boundary).
+- es07: Galaxy Z Flip9 is not sold (its buy page is a 404).
+
+The fact checks read Spanish euro notation ("1.499 €", "899,01 €") and Spanish negations (agotado, sin stock, no está disponible, tampoco, sin precio).
+Fixtures: `test/fixtures/{reference,wrong}-answers-es.json`; tests: `test/suites-es.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-es.ts` (GET only), then `npm run validate -- --suite es`.
 
 ## Indonesia suite (`--suite id`)
 

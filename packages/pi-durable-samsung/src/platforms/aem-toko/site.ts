@@ -46,6 +46,11 @@ export type AemTokoSite = {
  * carry au-gst-tax 10. The AU im-sitemap lists the A57 family buy page (/smartphones/galaxy-a57/buy/, not under the
  * galaxy-a series) and the A17 per-SKU pages, but the Flip8 / S26 / S26 Ultra family buy pages are only in
  * top_sitemap.xml. Akamai intermittently 403s individual AU URLs (sitemap.xml, an A17 /buy/ page); a retry answers 200.
+ * ES, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/es; es is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); sku-devices esp/es is a 404 (TradeInDeviceNotFound) and gbr/es a 404 (Resource not found).
+ * ES trade-in values only come from servicesv2, so ES has no exchange entry. Toko taxInfos carry es-vat-tax 21.
+ * The ES buy pages answered 403 to a bare curl now and then on 2026-12-12 (bot protection); with a browser User-Agent and a
+ * retry they answer 200.
  * UK, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/uk; uk IS in the buying tool's
  * newHybrisGpvTradein list (["uk", "ie", "jp", "be", "be_fr", "nl"], countryIsoCode GBR) and sku-devices for gbr/uk answers
  * (359 devices for SM-F776BZKGEUB, GBP). UK discount_range is {min, max}, not JP's {recycle, fair, good, upto}, and
@@ -93,6 +98,7 @@ export const AEM_TOKO_SITES = {
   in: { siteCode: "in", pageRoot: "https://www.samsung.com/in/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   it: { siteCode: "it", pageRoot: "https://www.samsung.com/it/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   au: { siteCode: "au", pageRoot: "https://www.samsung.com/au/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  es: { siteCode: "es", pageRoot: "https://www.samsung.com/es/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   tr: { siteCode: "tr", pageRoot: "https://www.samsung.com/tr/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   id: { siteCode: "id", pageRoot: "https://www.samsung.com/id/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   sa: { siteCode: "sa", pageRoot: "https://www.samsung.com/sa/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
