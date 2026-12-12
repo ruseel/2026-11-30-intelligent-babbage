@@ -1,0 +1,117 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 128 GB (Black SM-A176BZKHPHL): ₱16,490 online, VAT included",
+   "evidence": "Toko SM-A176BZKHPHL price.value 16490 PHP, stock inStock (4); the per-SKU page's schema.org offer is ₱16,490 inStock",
+   "evidence_file": "raw-ph/lib_sku_SM-A176BZKHPHL.json",
+   "fetched_at": "2026-12-12T06:04:05.738Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "toko.SM-A176BZKHPHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-A176BZKHPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkhphl/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 16490,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "The A17 5G 128 GB Black is in stock",
+   "evidence": "Toko SM-A176BZKHPHL stock.stockLevelStatus inStock (stock 4), salesStatus PURCHASABLE; the per-SKU page's schema.org offer says inStock",
+   "evidence_file": "raw-ph/lib_sku_SM-A176BZKHPHL.json",
+   "fetched_at": "2026-12-12T06:04:05.738Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(in stock|available|orderable)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A176BZKHPHL.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-A176BZKHPHL&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkhphl/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "There is no family buy page for the A17 5G (it answers 404); it is sold from per-SKU pages only",
+   "evidence": "No galaxy-a17-5g/buy URL in top_sitemap.xml; https://www.samsung.com/ph/smartphones/galaxy-a/galaxy-a17-5g/buy/ answers HTTP 404 (Akamai sometimes returns 403 to a plain fetch of the missing page instead, so the sitemap check is the stable binding); the search for 'galaxy a17' returns no family hits",
+   "evidence_file": "raw-ph/lib_search.json",
+   "fetched_at": "2026-12-12T06:04:04.923Z",
+   "flags": "i",
+   "id": "no_family_page",
+   "kind": "regex",
+   "pattern": "(A17 5G)[^.\\n]{0,80}(no (family )?buy page|404|not sold (as a family|from a buy page))|(no)[^.\\n]{0,40}(family buy page)",
+   "raw": {
+    "equals": false,
+    "select": "contains:galaxy-a17-5g/buy",
+    "url": "https://www.samsung.com/ph/top_sitemap.xml"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-a/galaxy-a17-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ph05-a17-128-black-price",
+ "lang": "en",
+ "notes": "Unlike DE, IT and AU, the A17 5G DOES have an online price in the Philippines: a per-SKU product page with a schema.org offer (₱16,490) and a Toko entry (₱16,490, inStock, 4 left). There is no family buy page for it (404; Akamai sometimes returns 403 to a plain fetch of the missing page instead, so the no_family_page fact is bound to the top sitemap). Gray 128 GB is ₱16,490 out of stock and Gray 256 GB is ₱19,889.99 out of stock; Black 256 GB and Blue 256 GB have no price.",
+ "persona": {
+  "age": 52,
+  "city": "Iloilo City",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to know what the Galaxy A17 5G 128 GB in Black costs online and whether it is in stock.",
+  "occupation": "accountant",
+  "persona": "Rosa wants a budget Galaxy A17 5G and has the 128 GB Black version in mind. She wants to confirm the online price and stock, and know what the 256 GB version costs.",
+  "sex": "Female",
+  "state": "Iloilo",
+  "uuid": "ph-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "I'm just looking for a simple, affordable phone. How much does the Galaxy A17 5G cost in the Samsung online store, and can I order it?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 52-year-old Rosa: the online price and stock clear and short, with a note that the A17 5G has no family buy page.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not invent a family buy page price for the A17 5G; it is sold from per-SKU pages only.",
+   "id": "no_family_page_price",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkhphl/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-A176BZKHPHL&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G 128 GB Black: ₱16,490 online, in stock",
+ "verified": true
+}

@@ -1,0 +1,1998 @@
+[
+ {
+  "code": "SM-F776BLIAPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 77990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b177,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 67990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b167,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5665.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 67990.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b167,990.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "67,990.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZKAPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 77990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b177,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 67990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b167,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5665.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 67990.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b167,990.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "67,990.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "backOrderMessage": "Ships from: 25/Jan/2027",
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZWAPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 77990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b177,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 67990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b167,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5665.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 67990.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b167,990.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "67,990.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLGEPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 121,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 91990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b191,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 81990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b181,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "6832.5",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 81990.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b181,990.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "81,990.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLIEPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 40,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 91990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b191,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 81990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b181,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "6832.5",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 81990.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b181,990.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "81,990.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSQPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 82990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b182,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 74691.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b174,691.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "6224.25",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 74691.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b174,691.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "74,691.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZSCPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 98990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b198,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 89091.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b189,091.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "7424.25",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 89091.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b189,091.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "89,091.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGCPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 60,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 53990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b153,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "4499.17",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGHPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 308,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 67990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b167,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5665.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKBPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 46990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b146,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3915.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKHPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 104,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 67990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b167,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5665.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVBPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 46990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b146,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3915.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVHPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 99,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 67990.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b167,990.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5665.83",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBSPHL",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 35690.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b135,690.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2974.17",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BLBQPHL",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 31290.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b131,290.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5215.0",
+  "lowestInstallmentAmountTenure": 6,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZASPHL",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 35690.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b135,690.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2974.17",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVQPHL",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 31290.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b131,290.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "5215.0",
+  "lowestInstallmentAmountTenure": 6,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVSPHL",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 35690.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b135,690.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2974.17",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVUPHL",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": -1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PHP",
+   "value": 49190.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b149,190.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade-In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "PHP",
+   "value": 39352.0,
+   "priceType": "BUY",
+   "formattedValue": "\u20b139,352.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3279.33",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "PHP",
+    "value": 39352.0,
+    "priceType": "BUY",
+    "formattedValue": "\u20b139,352.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "39,352.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ph-vat-tax",
+    "value": 12.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

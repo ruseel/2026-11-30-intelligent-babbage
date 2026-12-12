@@ -206,6 +206,15 @@ src/markets/at/        AtSamsungService, createAtSamsungExtension(): samsung_at_
                        promotionPrice below its list price. Unpriced S26+ 256 GB SKUs get Toko skeleton entries (no price),
                        unlike NL's ARCHIVED entries. No trade-in: AT is not in the buy pages' newHybrisGpvTradein list and the
                        checked buy pages carry no tradeInText at all. Export "pi-durable-samsung/at".
+src/markets/ph/        PhSamsungService, createPhSamsungExtension(): samsung_ph_search / samsung_ph_get_product for family buy
+                       pages (BC_GROUP; Flip8/S26/S26 Ultra in top_sitemap.xml, A57 at /smartphones/galaxy-a57/buy/ in
+                       im-sitemap.xml, like AU) and samsung_ph_search_sku_pages / samsung_ph_get_sku_page for models sold
+                       from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like FR/TR — Black
+                       128 GB ₱16,490, inStock; the A17 family buy page is a 404). No trade-in tool: PH is not in the
+                       buy pages' newHybrisGpvTradein list and GPV sku-devices phl/ph and gbr/ph are 404s. PHP including
+                       12 % VAT (Toko taxInfos ph-vat-tax 12). Many SKUs have no page price and Toko returns skeletons
+                       for them (Flip8 Mint 256 GB; every S26/S26+ SKU except Silver Shadow 512 GB). Export
+                       "pi-durable-samsung/ph".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

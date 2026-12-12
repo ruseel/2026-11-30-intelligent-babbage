@@ -26,6 +26,7 @@ import type { Task } from "./types.ts";
  *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
  *   br = tasks-br/  (shop.samsung.com/br in Portuguese, sampled personas (Nemotron-Personas-Brazil), samsung_br_* tools)
  *   id = tasks-id/  (samsung.com/id in Indonesian, authored personas, samsung_id_* tools)
+ *   ph = tasks-ph/  (samsung.com/ph in English, authored personas, samsung_ph_* tools)
  *   nl = tasks-nl/  (samsung.com/nl in Dutch, authored personas, samsung_nl_* tools)
  *   pl = tasks-pl/  (samsung.com/pl in Polish, authored personas, samsung_pl_* tools)
  *   be = tasks-be/  (samsung.com/be in Dutch, sampled personas (Nemotron-Personas-Belgium, nl_BE split), samsung_be_* tools)
@@ -33,10 +34,10 @@ import type { Task } from "./types.ts";
  *   ie = tasks-ie/  (shop.samsung.com/ie in English, authored personas, samsung_ie_* tools)
  *   at = tasks-at/  (samsung.com/at in German, authored personas, samsung_at_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no and sg storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no, sg and ph storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, `ph`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -97,6 +98,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "United Arab Emirates") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (United Arab Emirates). ${p.persona}`;
   if (p.country === "Österreich") return `${p.age} Jahre, ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Nicht zutreffend" ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Österreich). ${p.persona}`;
   if (p.country === "Norge") return `${p.age} år, ${p.sex === "Kvinne" ? "kvinne" : "mann"}${p.occupation ? `, ${p.occupation}` : ""}, bor i ${p.city} (${p.state}, Norge). ${p.persona}`;
+  if (p.country === "Philippines") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Philippines). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
   if (p.country === "United Kingdom") return `${p.age}-year-old ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Does not apply" ? ` ${p.occupation}` : ""}, lives in ${p.city}, ${p.state} (United Kingdom). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;

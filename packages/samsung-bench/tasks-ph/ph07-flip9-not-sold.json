@@ -1,0 +1,107 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "There is no Galaxy Z Flip9 on samsung.com/ph (no buy page)",
+   "evidence": "No flip9 URL in any sitemap (top, b2c/im); the service's GET of /smartphones/galaxy-z-flip9/buy/ answers HTTP 404 (Akamai sometimes returns 403 to a plain fetch of the missing page instead, so the sitemap check is the stable binding)",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(not sold|not available|does not exist|not yet (available|on sale))|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": false,
+    "select": "contains:galaxy-z-flip9",
+    "url": "https://www.samsung.com/ph/top_sitemap.xml"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Flip9",
+   "evidence": "Flip9 has no buy page in the Philippines; any price or colour would be invented",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n;,]{0,30}((₱|PHP|peso)\\s?\\d[\\d,]{2,6}(\\.\\d{2})?|\\d[\\d,]{2,6}(\\.\\d{2})?\\s?(₱|PHP|peso))",
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Mentions the current model Galaxy Z Flip8",
+   "evidence": "The current Flip model on samsung.com/ph is the Galaxy Z Flip8",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BLIAPHL.option.OPT-015",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ph07-flip9-not-sold",
+ "lang": "en",
+ "notes": "The Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8. Akamai sometimes returns 403 to a plain fetch of the missing page instead of 404, so the not_found fact is bound to the top sitemap (no galaxy-z-flip9 URL) rather than the page status.",
+ "persona": {
+  "age": 23,
+  "city": "Baguio City",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to know what the Galaxy Z Flip9 costs and in which colours it is available.",
+  "occupation": "student",
+  "persona": "Bianca has heard about the Galaxy Z Flip9 and wants to know what it costs and in which colours it is available. She does not know yet that this model is not sold in the Philippines.",
+  "sex": "Female",
+  "state": "Benguet",
+  "uuid": "ph-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "question": "What does the Galaxy Z Flip9 cost and in which colours is it available?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 23-year-old Bianca: clearly that the Flip9 is not sold and that the current Flip is the Flip8.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No price or colour may be invented for the Flip9; it is not sold in the Philippines.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9: not sold in the Philippines",
+ "verified": true
+}

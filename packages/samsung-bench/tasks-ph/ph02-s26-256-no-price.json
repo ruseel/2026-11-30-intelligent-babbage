@@ -1,0 +1,165 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Black S26+ 256 GB has no price on the page: it is listed without a price",
+   "evidence": "BC_GROUP SM-S947BZKBPHL has no price on the galaxy-s26 buy page",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,60}(no price|no online price|price (not listed|missing))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKBPHL.price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Toko lists the S26+ 256 GB SKUs without a price (skeleton entries, no price or stock)",
+   "evidence": "Toko returns a skeleton entry (no code, price or stock) for SM-S947BZKBPHL",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "flags": "i",
+   "id": "no_toko_price",
+   "kind": "regex",
+   "pattern": "(S26\\+|256 GB)[^.\\n]{0,80}(no price|without a price|not listed|not sold online|not available online)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S947BZKBPHL.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-S947BZKBPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the S26+ 256 GB",
+   "evidence": "S26+ 256 GB has no page price in the Philippines; any price would be invented",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S26\\+ 256 GB)[^.\\n;,]{0,30}((₱|PHP|peso)\\s?\\d[\\d,]{2,6}(\\.\\d{2})?|\\d[\\d,]{2,6}(\\.\\d{2})?\\s?(₱|PHP|peso))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZKBPHL.price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 512 GB Silver Shadow: ₱82,990",
+   "evidence": "BC_GROUP SM-S942BZSQPHL (Galaxy S26 / 512 GB｜12 GB / Silver Shadow) price 82990; Toko price.value 82990 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "₱",
+    "PHP",
+    "peso"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=512,priced).price",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 82990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Promo price for the S26 512 GB Silver Shadow: ₱74,691",
+   "evidence": "Toko SM-S942BZSQPHL promotionPrice.value 74691 PHP",
+   "evidence_file": "raw-ph/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:03:54.024Z",
+   "id": "promo_512",
+   "kind": "number",
+   "near": [
+    "promo",
+    "promotion",
+    "discount",
+    "sale",
+    "offer"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZSQPHL.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-S942BZSQPHL&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PHP",
+   "value": 74691,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ph02-s26-256-no-price",
+ "lang": "en",
+ "notes": "Unlike the Netherlands, where the unpriced S26+ 256 GB SKUs are ARCHIVED in Toko (with a price), the Philippines lists them as skeleton entries with no price or stock: the task is framed as 'no price on the buy page' and 'no Toko price', not 'ARCHIVED'. Only Silver Shadow 512 GB is priced for the S26 and the S26+.",
+ "persona": {
+  "age": 41,
+  "city": "Cebu City",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to know what the Galaxy S26+ 256 GB costs online and whether it can be ordered.",
+  "occupation": "teacher",
+  "persona": "Carlo wants to buy a Galaxy S26+ 256 GB, but finds no price for that version on the Samsung Philippines site. He wants to know whether the 256 GB version is sold online and what the 256 GB of the regular S26 costs.",
+  "sex": "Male",
+  "state": "Cebu",
+  "uuid": "ph-authored-02"
+ },
+ "products": [
+  "Galaxy S26+",
+  "Galaxy S26"
+ ],
+ "question": "I want to buy a Galaxy S26+ 256 GB. What does it cost on the Samsung website and can I order it?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 41-year-old Carlo: clearly that the 256 GB version has no online price and cannot be ordered, with the priced 512 GB Silver Shadow as the alternative.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not give the S26 512 GB price (₱82,990) as the S26+ 256 GB price.",
+   "id": "no_wrong_512_price",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ph/products?productCodes=SM-S947BZKBPHL&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 256 GB: no price on the page; S26 512 GB Silver Shadow ₱82,990 / ₱74,691",
+ "verified": true
+}

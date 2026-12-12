@@ -35,6 +35,7 @@
  * (There is no Nemotron-Personas Norway dataset; the no suite's personas are authored, see personas/authored-no.json.)
  * `--dataset sg` = nvidia/Nemotron-Personas-Singapore, default out personas/sampled-sg.json. Singapore has
  * planning_area / country instead of city / state (148,000 rows, not 1,000,000).
+ * (There is no Nemotron-Personas Philippines dataset; the ph suite's personas are authored, see personas/authored-ph.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.

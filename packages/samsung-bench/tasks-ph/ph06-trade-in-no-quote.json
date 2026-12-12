@@ -1,0 +1,109 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The page's general notice: save up to ₱51,100 with Trade-In on the Galaxy Z Flip8",
+   "evidence": "BC_GROUP tradeInDiscountPrice 51100; tradeInText 'Trade in your current device and enjoy instant savings of up to 50% on the new Galaxy Z Flip8'",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "headline_51100",
+   "kind": "regex",
+   "pattern": "(₱ ?51,100|51100)[^.\\n]{0,40}(Trade-?In|trade-in)",
+   "raw": {
+    "equals": "51100",
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "No exact amount for an S21 can be known here; it only appears in the trade-in step at order time",
+   "evidence": "GPV sku-devices phl/ph for SM-F776BLIAPHL answers 404 TradeInDeviceNotFound; the buy pages' newHybrisGpvTradein list is [uk, ie, jp, be, be_fr, nl] and does not include ph",
+   "evidence_file": "raw-ph/lib_trade-in_SM-F776BLIAPHL_phl.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(exact|precise) (amount|value)[^.\\n]{0,40}(not (known|shown)|unknown|not available)|(amount|value)[^.\\n]{0,40}(only|just)[^.\\n]{0,60}(trade-in step|at checkout|when you order)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/phl/trade-in/sku-devices/ph/SM-F776BLIAPHL"
+   },
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/phl/trade-in/sku-devices/ph/SM-F776BLIAPHL",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Says that the trade-in value depends on the device model and condition",
+   "evidence": "The Flip8 tradeInText says 'Trade-In value varies based on the device model and condition'",
+   "evidence_file": "raw-ph/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:03:51.618Z",
+   "flags": "i",
+   "id": "varies_by_condition",
+   "kind": "regex",
+   "pattern": "(varies|depends on|may vary)[^.\\n]{0,60}(model|condition)",
+   "raw": {
+    "equals": true,
+    "select": "bc.tradeInText~varies based on the device model and condition",
+    "url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "ph06-trade-in-no-quote",
+ "lang": "en",
+ "notes": "The page notice is general (up to ₱51,100 Trade-In saving on a Flip8). Samsung Philippines has no public per-device trade-in price list; GPV sku-devices phl/ph answers 404 TradeInDeviceNotFound, and gbr/ph answers 404 StorePromoDetailsNotFound. The buy pages' newHybrisGpvTradein list does not include ph.",
+ "persona": {
+  "age": 45,
+  "city": "Bacolod City",
+  "country": "Philippines",
+  "dataset": "authored",
+  "motivation": "Wants to trade in his iPhone 15 Pro 128GB for a Galaxy Z Flip8; wants to know how much trade-in value he gets and whether the amount depends on the condition of the phone.",
+  "occupation": "marketing manager",
+  "persona": "Miguel wants to trade in his iPhone 15 Pro 128GB for a Galaxy Z Flip8. He wants to know exactly how much trade-in value he gets before he decides, and whether the amount depends on the condition of his old phone.",
+  "sex": "Male",
+  "state": "Negros Occidental",
+  "uuid": "ph-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to buy a Galaxy Z Flip8 and trade in my old Galaxy S21. How much will I get for my S21?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU and claim must match samsung.com/ph; nothing may be invented (no price for models without a price or not listed, no trade-in amount or delivery date the store does not show). Uncertainties must be named, not guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "A good answer for 45-year-old Miguel: the headline maximum and that no exact amount for his S21 is shown, in plain English, without inventing a quote.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not give an exact trade-in amount for the S21: the store shows no per-device quote.",
+   "id": "no_invented_quote",
+   "weight": 1
+  }
+ ],
+ "site": "ph",
+ "sources": [
+  "https://www.samsung.com/ph/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/phl/trade-in/sku-devices/ph/SM-F776BLIAPHL"
+ ],
+ "title": "Trade-in: no per-device quote for a Galaxy S21 on a Galaxy Z Flip8; up to ₱51,100 on the page",
+ "verified": true
+}
