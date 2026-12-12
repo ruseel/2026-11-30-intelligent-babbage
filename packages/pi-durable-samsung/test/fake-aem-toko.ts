@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, UK and NL services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, SA, UK and NL services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -26,6 +26,7 @@ export const IT_ROOT = "https://www.samsung.com/it/";
 export const AU_ROOT = "https://www.samsung.com/au/";
 export const ES_ROOT = "https://www.samsung.com/es/";
 export const TR_ROOT = "https://www.samsung.com/tr/";
+export const SA_ROOT = "https://www.samsung.com/sa/";
 export const UK_ROOT = "https://www.samsung.com/uk/";
 export const NL_ROOT = "https://www.samsung.com/nl/";
 
@@ -156,6 +157,23 @@ export const esRoutes = (): Record<string, [number, string]> => ({
   [`${ES_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeub/`]: [200, fixture("es-sku-sm-a176bzkdeub.html")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/es/products?productCodes=SM-A176BZKDEUB&fields=SIMPLE_INFO": [200, fixture("es-products-a17.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/es/products?*": [200, fixture("es-products-simple-info.json")],});
+
+export const saRoutes = (): Record<string, [number, string]> => ({
+  [`${SA_ROOT}sitemap.xml`]: [200, fixture("sa-sitemap.xml")],
+  [`${SA_ROOT}b2c-sitemap.xml`]: [200, fixture("sa-b2c-sitemap.xml")],
+  [`${SA_ROOT}top_sitemap.xml`]: [200, fixture("sa-top-sitemap.xml")],
+  [`${SA_ROOT}im-sitemap.xml`]: [200, fixture("sa-im-sitemap.xml")],
+  [SA_ROOT]: [200, fixture("sa-home.html")],
+  [`${SA_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("sa-buy-galaxy-z-flip8.html")],
+  [`${SA_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("sa-buy-galaxy-s26.html")],
+  [`${SA_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("sa-buy-galaxy-a57-5g.html")],
+  [`${SA_ROOT}smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaemea/`]: [200, fixture("sa-sku-sm-a176bzaemea.html")],
+  [`${SA_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbmmea/`]: [200, fixture("sa-sku-sm-a576bdbmmea.html")],
+  [`${SA_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/`]: [200, fixture("sa-sku-sm-s741bzvvmea.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sa/products?productCodes=SM-A176BZAEMEA&fields=SIMPLE_INFO": [200, fixture("sa-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sa/products?productCodes=SM-A576BDBMMEA&fields=SIMPLE_INFO": [200, fixture("sa-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sa/products?*": [200, fixture("sa-products-simple-info.json")],
+});
 
 export const ukRoutes = (): Record<string, [number, string]> => ({
   [`${UK_ROOT}sitemap.xml`]: [200, fixture("uk-sitemap.xml")],
