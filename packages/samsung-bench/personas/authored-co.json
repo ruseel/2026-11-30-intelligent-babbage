@@ -1,0 +1,83 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Colombia suite (tasks-co). As of 2026-12-12 there is no nvidia Nemotron-Personas Colombia dataset on Hugging Face (the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany, Finance-Japan), so the personas were authored in Spanish instead of sampled.",
+ "personas": [
+  {
+   "age": 26,
+   "city": "Bogotá",
+   "country": "Colombia",
+   "motivation": "Quiere comprar un Galaxy Z Flip8 de 256 GB; quiere confirmar el precio y si está disponible en Colombia.",
+   "occupation": "diseñadora gráfica",
+   "persona": "Valentina quiere un teléfono plegable y le gusta el Galaxy Z Flip8. Antes de comprar, quiere confirmar el precio y la disponibilidad en línea; también quiere saber en qué colores viene el de 256 GB.",
+   "sex": "Mujer",
+   "state": "Cundinamarca",
+   "uuid": "co-authored-01"
+  },
+  {
+   "age": 41,
+   "city": "Medellín",
+   "country": "Colombia",
+   "motivation": "Quiere saber el precio del Galaxy S26 de 256 GB en línea y si está en stock, y qué pasa con el S26+.",
+   "occupation": "profesor",
+   "persona": "Santiago quiere comprar un Galaxy S26 de 256 GB, pero no encuentra el precio del S26+ en la página de Samsung Colombia. Quiere saber si el S26+ se vende en línea y cuánto cuesta el S26 de 256 GB.",
+   "sex": "Hombre",
+   "state": "Antioquia",
+   "uuid": "co-authored-02"
+  },
+  {
+   "age": 34,
+   "city": "Cali",
+   "country": "Colombia",
+   "motivation": "Quiere comprar un Galaxy A57 5G de 256 GB en Azul Marino; quiere confirmar el precio y la disponibilidad.",
+   "occupation": "enfermera",
+   "persona": "Mariana busca un teléfono asequible con buena cámara y tiene en mente el Galaxy A57 5G de 256 GB en Azul Marino. Quiere confirmar el precio y la disponibilidad, y saber cuánto cuesta la versión de 128 GB.",
+   "sex": "Mujer",
+   "state": "Valle del Cauca",
+   "uuid": "co-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "Barranquilla",
+   "country": "Colombia",
+   "motivation": "Quiere saber el precio del Galaxy S26 FE de 256 GB, en qué colores viene y cuánto cuesta el de 512 GB.",
+   "occupation": "desarrollador de software",
+   "persona": "Andrés está pensando en comprar un Galaxy S26 FE y ha oído que es más barato que el S26 y el S26+. Quiere saber el precio de 256 GB, los colores disponibles y si el de 512 GB se vende en línea.",
+   "sex": "Hombre",
+   "state": "Atlántico",
+   "uuid": "co-authored-04"
+  },
+  {
+   "age": 36,
+   "city": "Bucaramanga",
+   "country": "Colombia",
+   "motivation": "Quiere saber el precio del Galaxy A17 5G de 256 GB en línea y si la versión de 128 GB con 6 GB de RAM se vende.",
+   "occupation": "contadora",
+   "persona": "Paola busca un teléfono barato. Quiere saber cuánto cuesta el Galaxy A17 5G de 256 GB en Samsung Colombia y si la versión de 128 GB con 6 GB de RAM tiene precio en línea.",
+   "sex": "Mujer",
+   "state": "Santander",
+   "uuid": "co-authored-05"
+  },
+  {
+   "age": 45,
+   "city": "Cartagena",
+   "country": "Colombia",
+   "motivation": "Quiere entregar su teléfono antiguo por un Galaxy S26; quiere saber cuánto le dan por él con Estreno y Entrego.",
+   "occupation": "gerente de mercadeo",
+   "persona": "Carlos quiere entregar su teléfono antiguo por un Galaxy S26. Quiere saber exactamente cuánto le dan por su equipo usado antes de decidir, y si el monto depende del estado del teléfono.",
+   "sex": "Hombre",
+   "state": "Bolívar",
+   "uuid": "co-authored-06"
+  },
+  {
+   "age": 23,
+   "city": "Pereira",
+   "country": "Colombia",
+   "motivation": "Quiere saber cuánto cuesta el Galaxy Z Flip9 y en qué colores viene.",
+   "occupation": "estudiante",
+   "persona": "Lucía oyó hablar del Galaxy Z Flip9 y quiere saber cuánto cuesta y en qué colores viene. Todavía no sabe que este modelo no se vende en Colombia.",
+   "sex": "Mujer",
+   "state": "Risaralda",
+   "uuid": "co-authored-07"
+  }
+ ]
+}

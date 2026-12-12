@@ -1,0 +1,132 @@
+[
+ {
+  "code": "SM-S741BLGPLTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 5249900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 5.249.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 3109160.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.109.160",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.109.160"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 4411681.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.411.681",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 4.411.681"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3109160.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.109.160",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.109.160"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3699900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.699.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "308325",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3699900.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.699.900",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.699.900"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE_NOT_VISIBLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

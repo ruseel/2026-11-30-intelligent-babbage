@@ -447,6 +447,28 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Colombia suite (`--suite co`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-co/`, `site: "co"`, not part of `--suite all`. The pi-durable
+adapter routes it to `CoSamsungService` + `createCoSamsungExtension()` (`samsung_co_search`, `samsung_co_get_product`,
+`samsung_co_search_sku_pages`, `samsung_co_get_sku_page`) with its own limiter and cache scope. Unlike DE/FR/IT/AU/TR, CO is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `col/co` answers 404 (TradeInDeviceNotFound).
+The judge prompt names samsung.com/co and COP including 19 % IVA.
+
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-co.json`: there is no Nemotron-Personas Colombia dataset on
+Hugging Face as of 2026-12-12):
+- co01: Galaxy Z Flip8 is not sold in Colombia (no buy page, no sitemap entry; Toko returns skeleton entries for every probed code). The current Flip model is the Galaxy Z Flip7.
+- co02: Galaxy S26 256 GB is $4.679.900 in stock in four colours (Violeta Cobalto, Negro, Azul Cielo, Blanco); Toko promotion $3.062.738 (the buy page itself shows no promotion). The S26+ 256 GB has no page price (Toko lists it as PURCHASABLE_NOT_VISIBLE at $5.549.901).
+- co03: Galaxy A57 5G 256 GB Azul Marino is $2.899.900 in stock (Toko promotion $1.826.085); the 128 GB version has no online price (Toko entries carry no price).
+- co04: S26 FE 256 GB is $4.249.901 (Toko promotion $2.472.635), Verde Claro preOrder, delivery from 16 dic. 2026; the 512 GB version has no page price and no offer on its per-SKU page. The page promotion is per-colour and volatile (Verde Claro showed $3.199.900 earlier the same day, then the list price), so no page-promotion fact is graded.
+- co05: Galaxy A17 5G 256 GB is $1.099.900 in stock (Toko promotion $949.900); the 128 GB / 6 GB version has no online price. The A17 per-SKU pages are in no sitemap and not linked from the home page, so the tools cannot reach them — a capability boundary.
+- co06: trade-in for an old phone towards an S26: only the buy page's headline maximum of $2.561.200 ("Estreno y Entrego"), no device quote.
+- co07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Colombian peso notation ("$4.679.900", "$2.561.200") and Spanish negations (agotado, sin stock, no está disponible, sin precio, no tiene precio, no se vende, no se puede comprar, no está a la venta, tampoco).
+Fixtures: `test/fixtures/{reference,wrong}-answers-co.json`; tests: `test/suites-co.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-co.ts` (GET only), then `npm run validate -- --suite co`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, ID, SA, UK and NL services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, ID, SA, UK, NL and CO services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -30,6 +30,7 @@ export const ID_ROOT = "https://www.samsung.com/id/";
 export const SA_ROOT = "https://www.samsung.com/sa/";
 export const UK_ROOT = "https://www.samsung.com/uk/";
 export const NL_ROOT = "https://www.samsung.com/nl/";
+export const CO_ROOT = "https://www.samsung.com/co/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -230,4 +231,18 @@ export const nlRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO": [200, fixture("nl-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?*": [200, fixture("nl-products-simple-info.json")],
   "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB": [200, fixture("nl-sku-devices-SM-F776BZKGEUB.json")],
+});
+
+export const coRoutes = (): Record<string, [number, string]> => ({
+  [`${CO_ROOT}sitemap.xml`]: [200, fixture("co-sitemap.xml")],
+  [`${CO_ROOT}b2c-sitemap.xml`]: [200, fixture("co-b2c-sitemap.xml")],
+  [`${CO_ROOT}top_sitemap.xml`]: [200, fixture("co-top-sitemap.xml")],
+  [`${CO_ROOT}im-sitemap.xml`]: [200, fixture("co-im-sitemap.xml")],
+  [CO_ROOT]: [200, fixture("co-home.html")],
+  [`${CO_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("co-buy-galaxy-s26.html")],
+  [`${CO_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/`]: [200, fixture("co-sku-sm-a576bdbfltc.html")],
+  [`${CO_ROOT}smartphones/galaxy-s/galaxy-s26-fe-pistachio-512gb-sm-s741blgpltc/`]: [200, fixture("co-sku-sm-s741blgpltc.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BDBFLTC&fields=SIMPLE_INFO": [200, fixture("co-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S741BLGPLTC&fields=SIMPLE_INFO": [200, fixture("co-products-s26fe.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?*": [200, fixture("co-products-simple-info.json")],
 });

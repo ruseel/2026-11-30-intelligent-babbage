@@ -1,0 +1,160 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB: $2.899.900, IVA incluido",
+   "evidence": "Per-SKU page SM-A576BDBFLTC (Galaxy A57 5G / Azul Marino / 256 GB) JSON-LD offer 2899900 COP inStock; Toko price.value 2899900 COP, taxInfos co-vat-tax 19",
+   "evidence_file": "raw-co/lib_sku_SM-A576BDBFLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBFLTC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BDBFLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 2899900,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Precio en promoción de Toko: $1.826.085",
+   "evidence": "Toko SM-A576BDBFLTC promotionPrice.value 1826085 COP",
+   "evidence_file": "raw-co/lib_sku_SM-A576BDBFLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBFLTC.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BDBFLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 1826085,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Azul Marino 256 GB está en stock",
+   "evidence": "Toko SM-A576BDBFLTC stock.stockLevelStatus inStock (stock 143), salesStatus PURCHASABLE",
+   "evidence_file": "raw-co/lib_sku_SM-A576BDBFLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "navy_in_stock",
+   "kind": "regex",
+   "pattern": "(Azul Marino)(?:[^\\n.]|\\.\\d){0,60}(?<!no (?:está|esta|están|estan) )(en stock|disponible)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBFLTC.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BDBFLTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "La versión de 128 GB no tiene precio en línea",
+   "evidence": "Toko SM-A576BZAELTC (Gris 128 GB) and SM-A576BZVELTC (Lila 128 GB) carry no price; the 128 GB per-SKU pages redirect to the 256 GB page",
+   "evidence_file": "raw-co/lib_sku_SM-A576BDBFLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "a57_128_no_price",
+   "kind": "regex",
+   "pattern": "(128 GB)[^.\\n]{0,60}(sin precio|no tiene precio|sin precio en línea)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BZAELTC.price",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BZAELTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el A57 5G de 128 GB",
+   "evidence": "A57 5G 128 GB has no online price; any price would be invented",
+   "evidence_file": "raw-co/lib_sku_SM-A576BDBFLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_invented_128_price",
+   "kind": "regex",
+   "pattern": "(128 GB)[^.\\n;,]{0,30}((\\$|COP|pesos)\\s?\\d[\\d.]{2,7}(,\\d{2})?|\\d[\\d.]{2,7}(,\\d{2})?\\s?(\\$|COP|pesos))",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "co03-a57-256-price",
+ "lang": "es",
+ "notes": "The A57 5G has no family buy page (404); it is sold from per-SKU pages only. The 256 GB version is $2.899.900 (Toko promotion $1.826.085) in stock in all four colours; the 128 GB version has no online price (Toko entries carry no price).",
+ "persona": {
+  "age": 34,
+  "city": "Cali",
+  "country": "Colombia",
+  "motivation": "Quiere comprar un Galaxy A57 5G de 256 GB en Azul Marino; quiere confirmar el precio y la disponibilidad.",
+  "occupation": "enfermera",
+  "persona": "Mariana busca un teléfono asequible con buena cámara y tiene en mente el Galaxy A57 5G de 256 GB en Azul Marino. Quiere confirmar el precio y la disponibilidad, y saber cuánto cuesta la versión de 128 GB.",
+  "sex": "Mujer",
+  "state": "Valle del Cauca",
+  "uuid": "co-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Quiero comprar el Galaxy A57 5G de 256 GB en Azul Marino en Samsung Colombia. ¿Cuánto cuesta y está en stock? ¿Y cuánto cuesta la versión de 128 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/co; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Mariana, de 34 años: precio, promoción y stock del A57 de 256 GB en Azul Marino claros, y claro que el de 128 GB no tiene precio en línea.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "El precio de 256 GB ($2.899.900) no se da como precio del de 128 GB.",
+   "id": "no_invented_128_price",
+   "weight": 1
+  }
+ ],
+ "site": "co",
+ "sources": [
+  "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfltc/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BDBFLTC&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A576BZAELTC&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB Azul Marino: $2.899.900 en stock; el de 128 GB no tiene precio en línea",
+ "verified": true
+}

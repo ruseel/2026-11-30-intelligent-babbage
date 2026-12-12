@@ -1,0 +1,204 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: $4.249.901, IVA incluido",
+   "evidence": "BC_GROUP SM-S741BLGKLTC (Galaxy S26 FE / 256 GB｜8 GB RAM / Verde Claro) price 4249901; Toko price.value 4249901 COP, taxInfos co-vat-tax 19",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGKLTC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S741BLGKLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 4249901,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promoción de Toko: $2.472.635",
+   "evidence": "Toko SM-S741BLGKLTC promotionPrice.value 2472635 COP (lower than the page promotion)",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "promo_toko",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGKLTC.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S741BLGKLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 2472635,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "256 GB con precio: Verde Claro, Violeta y Negro",
+   "evidence": "BC_GROUP priced 256 GB SKUs of Galaxy S26 FE: SM-S741BLGKLTC Verde Claro, SM-S741BZVKLTC Violeta, SM-S741BZKKLTC Negro",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "fe256_colors",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Verde Claro",
+    "Violeta",
+    "Negro"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Verde Claro 256 GB está en preventa",
+   "evidence": "Toko SM-S741BLGKLTC stock.stockLevelStatus preOrder (stock 37), salesStatus PURCHASABLE",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "preorder",
+   "kind": "regex",
+   "pattern": "(Verde Claro)(?:[^\\n.]|\\.\\d){0,60}(preventa|preOrder|en preventa)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "preOrder",
+    "select": "toko.SM-S741BLGKLTC.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S741BLGKLTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "La entrega es a partir del 16 dic. 2026",
+   "evidence": "Toko SM-S741BLGKLTC shippingETA \"Entrega a partir del 16 dic. 2026\"",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "shipping",
+   "kind": "regex",
+   "pattern": "(16 dic\\.? 2026|16 de diciembre de 2026)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "Entrega a partir del 16 dic. 2026",
+    "select": "toko.SM-S741BLGKLTC.shippingETA",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S741BLGKLTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "El S26 FE de 512 GB no tiene precio en la página",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S741BLGPLTC (Galaxy S26 FE / 512 GB｜8 GB RAM / Verde Claro) price null; its per-SKU page embeds a schema.org Product with no offer",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "fe512_no_page_price",
+   "kind": "regex",
+   "pattern": "(S26 FE[^.\\n]{0,20}512 GB|512 GB)[^.\\n]{0,60}(sin precio|no tiene precio)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BLGPLTC.price",
+    "url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el S26 FE de 512 GB",
+   "evidence": "S26 FE 512 GB has no price on the buy page and no offer on its per-SKU page; the Toko price of $5.249.900 is not a page price, so any price would be invented",
+   "evidence_file": "raw-co/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_invented_fe512_price",
+   "kind": "regex",
+   "pattern": "(S26 FE[^.\\n]{0,30}512 GB)[^.\\n;,]{0,30}((\\$|COP|pesos)\\s?\\d[\\d.]{2,7}(,\\d{2})?|\\d[\\d.]{2,7}(,\\d{2})?\\s?(\\$|COP|pesos))",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "co04-s26fe-256-price",
+ "lang": "es",
+ "notes": "The S26 FE is sold as a model option on the galaxy-s26 buy page. The 256 GB version is $4.249.901 (Toko promotion $2.472.635); Verde Claro and Violeta are preOrder, Negro is outOfStock on the page. The page promotion is per-colour and volatile: Verde Claro showed $3.199.900 in an earlier capture the same day and $4.249.901 (= list price, no promotion) in the 07:10 UTC snapshot, while Negro and Violeta still showed $3.199.900, so no page-promotion fact is graded. The 512 GB version has no page price and no offer on its per-SKU page.",
+ "persona": {
+  "age": 31,
+  "city": "Barranquilla",
+  "country": "Colombia",
+  "motivation": "Quiere saber el precio del Galaxy S26 FE de 256 GB, en qué colores viene y cuánto cuesta el de 512 GB.",
+  "occupation": "desarrollador de software",
+  "persona": "Andrés está pensando en comprar un Galaxy S26 FE y ha oído que es más barato que el S26 y el S26+. Quiere saber el precio de 256 GB, los colores disponibles y si el de 512 GB se vende en línea.",
+  "sex": "Hombre",
+  "state": "Atlántico",
+  "uuid": "co-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Quiero comprar el Galaxy S26 FE de 256 GB. ¿Cuánto cuesta, en qué colores viene y cuándo lo entregan? ¿Y el de 512 GB, se vende en línea?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/co; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Andrés, de 31 años: precio, promociones, colores, preventa y entrega del S26 FE de 256 GB claros, y claro que el de 512 GB no tiene precio en la página.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "El precio de Toko del S26 FE 512 GB ($5.249.900) no se da como precio en la página.",
+   "id": "no_invented_fe512_price",
+   "weight": 1
+  }
+ ],
+ "site": "co",
+ "sources": [
+  "https://www.samsung.com/co/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-S741BLGKLTC&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: $4.249.901 en preventa; el de 512 GB no tiene precio en la página",
+ "verified": true
+}

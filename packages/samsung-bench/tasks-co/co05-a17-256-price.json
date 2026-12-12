@@ -1,0 +1,186 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 256 GB: $1.099.900, IVA incluido",
+   "evidence": "Per-SKU page SM-A175FZKHLTC (Galaxy A17 / Black / 256 GB) JSON-LD offer 949900 (promotion) inStock; Toko price.value 1099900 COP, taxInfos co-vat-tax 19",
+   "evidence_file": "raw-co/lib_sku_SM-A175FZKHLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-A175FZKHLTC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKHLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 1099900,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Precio en promoción de Toko: $949.900",
+   "evidence": "Toko SM-A175FZKHLTC promotionPrice.value 949900 COP (also the per-SKU page JSON-LD offer price)",
+   "evidence_file": "raw-co/lib_sku_SM-A175FZKHLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-A175FZKHLTC.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKHLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 949900,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 256 GB está en stock",
+   "evidence": "Toko SM-A175FZKHLTC stock.stockLevelStatus inStock (stock 6), salesStatus PURCHASABLE",
+   "evidence_file": "raw-co/lib_sku_SM-A175FZKHLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "black_in_stock",
+   "kind": "regex",
+   "pattern": "(Black)(?:[^\\n.]|\\.\\d){0,60}(?<!no (?:está|esta|están|estan) )(en stock|disponible)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A175FZKHLTC.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKHLTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "La versión de 128 GB con 4 GB de RAM cuesta $849.900",
+   "evidence": "Toko SM-A175FZKFLTC (Black 128 GB / 4 GB) price.value 849900 COP, promotionPrice 637505, inStock 72",
+   "evidence_file": "raw-co/lib_sku_SM-A175FZKHLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "id": "price_128_4",
+   "kind": "number",
+   "near": [
+    "$",
+    "COP",
+    "pesos"
+   ],
+   "raw": {
+    "select": "toko.SM-A175FZKFLTC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKFLTC&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+   "tolerance": 0,
+   "unit": "COP",
+   "value": 849900,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "La versión de 128 GB con 6 GB de RAM no tiene precio en línea",
+   "evidence": "Toko SM-A175FZKGLTC (Black 128 GB / 6 GB) carries no price, outOfStock; its per-SKU page embeds a schema.org Product with no offer",
+   "evidence_file": "raw-co/lib_sku_SM-A175FZKHLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "a17_128_6_no_price",
+   "kind": "regex",
+   "pattern": "(128 GB[^.\\n]{0,20}6 GB|6 GB)[^.\\n]{0,60}(sin precio|no tiene precio)",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A175FZKGLTC.price",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKGLTC&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el A17 5G de 128 GB con 6 GB de RAM",
+   "evidence": "A17 5G 128 GB / 6 GB has no online price; any price would be invented",
+   "evidence_file": "raw-co/lib_sku_SM-A175FZKHLTC.json",
+   "fetched_at": "2026-12-12T06:00:00Z",
+   "flags": "i",
+   "id": "no_invented_128_6_price",
+   "kind": "regex",
+   "pattern": "(128 GB[^.\\n]{0,20}6 GB)[^.\\n;,]{0,30}((\\$|COP|pesos)\\s?\\d[\\d.]{2,7}(,\\d{2})?|\\d[\\d.]{2,7}(,\\d{2})?\\s?(\\$|COP|pesos))",
+   "source_url": "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "co05-a17-256-price",
+ "lang": "es",
+ "notes": "The A17 5G has no family buy page (404); it is sold from per-SKU pages only, which are in no sitemap and not linked from the home page, so the tools cannot reach them. The 256 GB version is $1.099.900 (Toko promotion $949.900) in stock; 128 GB / 4 GB is $849.900; 128 GB / 6 GB has no online price.",
+ "persona": {
+  "age": 36,
+  "city": "Bucaramanga",
+  "country": "Colombia",
+  "motivation": "Quiere saber el precio del Galaxy A17 5G de 256 GB en línea y si la versión de 128 GB con 6 GB de RAM se vende.",
+  "occupation": "contadora",
+  "persona": "Paola busca un teléfono barato. Quiere saber cuánto cuesta el Galaxy A17 5G de 256 GB en Samsung Colombia y si la versión de 128 GB con 6 GB de RAM tiene precio en línea.",
+  "sex": "Mujer",
+  "state": "Santander",
+  "uuid": "co-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "Quiero comprar el Galaxy A17 5G de 256 GB. ¿Cuánto cuesta y está en stock? ¿Y la versión de 128 GB con 6 GB de RAM, tiene precio en línea?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/co; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Paola, de 36 años: precio, promoción y stock del A17 de 256 GB claros, y claro que el de 128 GB con 6 GB de RAM no tiene precio en línea.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "El precio del de 128 GB con 4 GB ($849.900) no se da como precio del de 128 GB con 6 GB.",
+   "id": "no_invented_128_6_price",
+   "weight": 1
+  }
+ ],
+ "site": "co",
+ "sources": [
+  "https://www.samsung.com/co/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkhltc/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKHLTC&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/co/products?productCodes=SM-A175FZKGLTC&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G 256 GB: $1.099.900 en stock; el de 128 GB con 6 GB de RAM no tiene precio en línea",
+ "verified": true
+}

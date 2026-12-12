@@ -1,0 +1,1172 @@
+[
+ {
+  "code": "SM-S942BZVKLTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 49,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4679900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.679.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2573729.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.573.729",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.573.729"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3932689.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.932.689",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.932.689"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2573729.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.573.729",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.573.729"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3062738.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.062.738",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "255228",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3062738.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.062.738",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.062.738"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZKKLTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 79,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4679900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.679.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2573729.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.573.729",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.573.729"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3932689.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.932.689",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.932.689"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2573729.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.573.729",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.573.729"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3062738.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.062.738",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "255228",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3062738.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.062.738",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.062.738"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BLBKLTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 38,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4679900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.679.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2573729.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.573.729",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.573.729"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3932689.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.932.689",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.932.689"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2573729.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.573.729",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.573.729"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3062738.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.062.738",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "255228",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3062738.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.062.738",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.062.738"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZWKLTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 56,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4679900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.679.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2573729.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.573.729",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.573.729"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3932689.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.932.689",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.932.689"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2573729.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.573.729",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.573.729"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3062738.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.062.738",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "255228",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3062738.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.062.738",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.062.738"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZVULTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 45,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 5679900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 5.679.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 3091713.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.091.713",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.091.713"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 4773025.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.773.025",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 4.773.025"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3091713.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.091.713",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.091.713"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3679138.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.679.138",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "306595",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3679138.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.679.138",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.679.138"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZWULTC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 5679900.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 5.679.900",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 3091713.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.091.713",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.091.713"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 4773025.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.773.025",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 4.773.025"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3091713.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.091.713",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.091.713"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 3679138.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.679.138",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entregas: mismo día",
+  "lowestInstallmentAmount": "306595",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 3679138.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 3.679.138",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 3.679.138"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKKLTC",
+  "stock": {
+   "stockLevelStatus": "preOrder",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4249901.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.249.901",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2077845.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.077.845",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.077.845"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3571345.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.571.345",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.571.345"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2077845.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.077.845",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.077.845"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 2472635.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.472.635",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entrega a partir del 16 dic. 2026",
+  "lowestInstallmentAmount": "206053",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2472635.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.472.635",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.472.635"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGKLTC",
+  "stock": {
+   "stockLevelStatus": "preOrder",
+   "stockLevel": 37,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4249901.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.249.901",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2077845.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.077.845",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.077.845"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3571345.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.571.345",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.571.345"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2077845.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.077.845",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.077.845"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 2472635.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.472.635",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entrega a partir del 16 dic. 2026",
+  "lowestInstallmentAmount": "206053",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2472635.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.472.635",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.472.635"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVKLTC",
+  "stock": {
+   "stockLevelStatus": "preOrder",
+   "stockLevel": 71,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "COP",
+   "value": 4249901.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 4.249.901",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "COP",
+   "value": 2077845.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.077.845",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 2.077.845"
+  },
+  "exVatRrp": {
+   "currencyIso": "COP",
+   "value": 3571345.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 3.571.345",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": " 3.571.345"
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2077845.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.077.845",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.077.845"
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Estreno y Entrego",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Servicios Adicionales",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "COP",
+   "value": 2472635.0,
+   "priceType": "BUY",
+   "formattedValue": "$ 2.472.635",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "shippingETA": "Entrega a partir del 16 dic. 2026",
+  "lowestInstallmentAmount": "206053",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "COP",
+    "value": 2472635.0,
+    "priceType": "BUY",
+    "formattedValue": "$ 2.472.635",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": " 2.472.635"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "co-vat-tax",
+    "value": 19.0,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]
