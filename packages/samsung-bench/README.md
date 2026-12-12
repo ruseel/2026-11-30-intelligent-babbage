@@ -354,6 +354,29 @@ The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Tu
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
 
+## Sweden suite (`--suite se`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-se/`, `site: "se"`, not part of `--suite all`. The pi-durable
+adapter routes it to `SeSamsungService` + `createSeSamsungExtension()` (`samsung_se_search`, `samsung_se_get_product`,
+`samsung_se_search_sku_pages`, `samsung_se_get_sku_page`) with its own limiter and cache scope. There is no SE trade-in tool:
+no public GET endpoint quotes a device (SE is not in the buy pages' `newHybrisGpvTradein` list, GPV `swe/se` and `gbr/se`
+answer 404, and Toko servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/se and SEK including 25 % moms.
+
+7 Swedish tasks (`lang: "sv"`), personas authored (`personas/authored-se.json`: there is no Nemotron-Personas Sweden dataset on
+Hugging Face as of 2026-12-12):
+- se01: Flip8 256GB Mint is 15 490 kr and in stock; the priced 256GB colours are Mint, Graphite, Cream and Pink — Cream 256GB is out of stock.
+- se02: Galaxy S26 Pink Gold has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 12 990 kr.
+- se03: Galaxy A57 5G 256GB Awesome Gray is 7 490 kr and in stock (live Toko); the 128GB version is 6 490 kr. The A57 family buy page is listed in the im-sitemap; the model is also reachable through per-SKU pages.
+- se04: S26 FE 256GB promo price 8 690 kr (list 10 690 kr) and colours Pistachio, Graphite, Blueberry (sold as a model option on the galaxy-s26 buy page); 128GB is 7 490 kr on promo.
+- se05: Galaxy A17 5G 256GB has no online price in Sweden (unlike DE/IT the A17 does have one, but only for 128GB at 3 490 kr): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- se06: trade-in for an S21: only the page's general maximum "upp till 9 601 kr i inbyte" (tradeInDiscountPrice 9 601 kr, min 1 686 kr, no tradeInText), no device quote (capability boundary).
+- se07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Swedish krona notation ("15 490 kr", "10 690,00 kr") and Swedish negations (finns inte, finns ej, ej i lager, inte i lager, slut i lager, utsåld, saknas, inte tillgänglig, säljs inte, inte till salu, inget pris, inte, ingen, inga, inget, ej, utan, saknar).
+Fixtures: `test/fixtures/{reference,wrong}-answers-se.json`; tests: `test/suites-se.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-se.ts` (GET only), then `npm run validate -- --suite se`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

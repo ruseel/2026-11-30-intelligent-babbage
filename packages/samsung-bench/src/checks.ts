@@ -67,6 +67,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Euro amounts in German notation, recognised by the currency after them: "1.499 €" -> 1499, "521,00 €" -> 521, "1.299,99 Euro" -> 1299.99.
  * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
+ * Swedish krona amounts in space-thousands notation, recognised by the currency after them: "15 490 kr" -> 15490, "10 690,00 kr" -> 10690.
  */
 export function extractNumbers(text: string): NumberHit[] {
   const out: NumberHit[] = [];
@@ -81,6 +82,12 @@ export function extractNumbers(text: string): NumberHit[] {
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:€|EUR\b|Euro))/g)) {
     if (!/[.\s]/.test(m[1]!) && m[2] === undefined) continue; // plain "521 €": the general pattern reads it
     const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
+  // Swedish krona notation groups thousands with a space ("15 490 kr", "10 690,00 kr", "9 601 kr").
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:kr\b|SEK\b|kronor))/g)) {
+    if (!/\s/.test(m[1]!) && m[2] === undefined) continue; // plain "521 kr": the general pattern reads it
+    const value = Number(m[1]!.replace(/\s/g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // Indian-grouped rupee amounts ("₹1,17,999" -> 117999, "₹1,49,999" -> 149999): the general pattern reads Western
@@ -127,9 +134,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel/i;
-/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?)\s*$/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel|finns inte|finns ej|ej i lager|inte i lager|slut i lager|utsåld|saknas|inte tillgänglig|säljs inte|inte till salu|inget pris|inte online/i;
+/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok", "inget pris", "inte i lager"). */
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?|\binte|\bingen|\binga|\binget|\bej|\butan|\bsaknar)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {

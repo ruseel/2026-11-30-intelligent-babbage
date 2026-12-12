@@ -145,8 +145,8 @@ function writeEval(id: string): EvalReport {
   const f = join(RUNS, id, "grades.json");
   if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
   const meta = readMeta(RUNS, id);
-  // A jp / cn / ca / de / fr / au / uk run is reported against its own suite; us and kr runs keep the us + kr task set.
-  const reportSuite = meta?.suite && /\b(?:jp|cn|ca|de|fr|au|uk)\b/.test(meta.suite) ? meta.suite : "all";
+  // A jp / cn / ca / de / fr / au / uk / se run is reported against its own suite; us and kr runs keep the us + kr task set.
+  const reportSuite = meta?.suite && /\b(?:jp|cn|ca|de|fr|au|uk|se)\b/.test(meta.suite) ? meta.suite : "all";
   const report = buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, ...(meta ? { meta } : {}), tasks: loadSuite(ROOT, reportSuite) });
   mkdirSync(join(RUNS, id), { recursive: true });
   writeFileSync(join(RUNS, id, "eval.json"), JSON.stringify(report, null, 2));

@@ -79,6 +79,12 @@ src/markets/tr/        TrSamsungService, createTrSamsungExtension(): samsung_tr_
                        in im-sitemap.xml; Galaxy A17 5G: schema.org Product offer + Toko live for most variants, unlike DE/IT).
                        TRY including 20 % KDV. Toko lives on the p1-smi CDN host (like IN). No trade-in: TR values only come
                        from servicesv2. Export "pi-durable-samsung/tr".
+src/markets/se/        SeSamsungService, createSeSamsungExtension(): samsung_se_search / samsung_se_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_se_search_sku_pages / samsung_se_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits under /galaxy-a/ and is listed
+                       in im-sitemap.xml; Galaxy A17 5G: schema.org Product offer + Toko live for the 128 GB variants, unlike DE/IT).
+                       SEK including 25 % moms. Toko lives on api.shop.samsung.com (unlike TR/IN). No trade-in: SE values only come
+                       from servicesv2. Export "pi-durable-samsung/se".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and
