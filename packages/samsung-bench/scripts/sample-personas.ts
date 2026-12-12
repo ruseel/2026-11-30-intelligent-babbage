@@ -38,6 +38,7 @@
  * planning_area / country instead of city / state (148,000 rows, not 1,000,000).
  * (There is no Nemotron-Personas Philippines dataset; the ph suite's personas are authored, see personas/authored-ph.json.)
  * (There is no Nemotron-Personas Malaysia dataset; the my suite's personas are authored, see personas/authored-my.json.)
+ * (There is no Nemotron-Personas Hong Kong dataset; the hk suite's personas are authored, see personas/authored-hk.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.
