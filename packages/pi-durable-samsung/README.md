@@ -161,6 +161,9 @@ src/markets/dk/        DkSamsungService, createDkSamsungExtension(): samsung_dk_
                        with no online price). DKK including 25 % moms. Toko lives on api.shop.samsung.com (the p1-smi CDN
                        host answers 400 for /v2/dk). No trade-in: DK values only come from servicesv2. Export
                        "pi-durable-samsung/dk".
+src/markets/fi/        FiSamsungService, createFiSamsungExtension(): samsung_fi_search / samsung_fi_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml), samsung_fi_search_sku_pages /
+                       samsung_fi_get_sku_page for models sold from per-SKU pages only (Galaxy A17 5G: no family buy page, 404)
 src/markets/za/        ZaSamsungService, createZaSamsungExtension(): samsung_za_search / samsung_za_get_product for family buy
                        pages (BC_GROUP; Flip8 / S26 / S26 Ultra in top_sitemap.xml, the Galaxy A57 page at
                        /smartphones/galaxy-a/galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_za_search_sku_pages / samsung_za_get_sku_page

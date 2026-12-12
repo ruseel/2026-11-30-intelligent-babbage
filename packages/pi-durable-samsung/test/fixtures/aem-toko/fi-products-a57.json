@@ -1,0 +1,38 @@
+[
+ {
+  "code": "SM-A576BDBDEUB",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 72,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 679.01,
+   "priceType": "BUY",
+   "formattedValue": "679,01 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 499.0,
+   "priceType": "BUY",
+   "formattedValue": "499,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "fi-vat-tax",
+    "value": 25.5,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "19.99",
+  "lowestInstallmentAmountTenure": 36,
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

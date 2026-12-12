@@ -928,6 +928,29 @@ The fact checks read Argentine peso notation ("$2.399.999") and Spanish negation
 Fixtures: `test/fixtures/{reference,wrong}-answers-ar.json`; tests: `test/suites-ar.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ar.ts` (GET only), then `npm run validate -- --suite ar`.
 
+## Finland suite (`--suite fi`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-fi/`, `site: "fi"`, not part of `--suite all`. The pi-durable
+adapter routes it to `FiSamsungService` + `createFiSamsungExtension()` (`samsung_fi_search`, `samsung_fi_get_product`,
+`samsung_fi_search_sku_pages`, `samsung_fi_get_sku_page`) with its own limiter and cache scope. There is no FI trade-in tool:
+no public GET endpoint quotes a device (FI is not in the buy pages' `newHybrisGpvTradein` list, GPV `fin/fi` answers 404
+TradeInDeviceNotFound, and Toko servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/fi and EUR including 25.5 % ALV. The site's default language is Finnish (fi-FI).
+
+7 Finnish tasks (`lang: "fi"`), personas authored (`personas/authored-fi.json`: there is no Nemotron-Personas Finland dataset on
+Hugging Face as of 2026-12-12; the datasets-server answers 404 for Nemotron-Personas-Finland):
+- fi01: Flip8 256GB Mint is 1 369 € and in stock; the priced 256GB colours are Mint, Pink, Graphite and Cream — Cream 256GB is out of stock, and Mint 512GB has no online price.
+- fi02: Galaxy S26 512GB White has no online price (listed with no price, Toko does not list it); the 512GB version is 1 349 €, promo 1 099 €.
+- fi03: Galaxy A57 5G 256GB Gray is 679,01 €, promo 499 €, and in stock. The 128GB version is 599 €, promo 449 €.
+- fi04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): 919 €, promo 899 €, Pistachio, Graphite and Blueberry, all in stock; the 128GB version is 819 €, promo 799 €.
+- fi05: Galaxy A17 5G 128GB Black is 299 € and low in stock (1 unit left); the 256GB version has no online price. Gray and Blue 128GB carry a 199 € promotion price.
+- fi06: trade-in for an S21 towards a Flip8: only the page's "up to 872 €" headline (tradeInDiscountPrice), no device quote (capability boundary).
+- fi07: Galaxy Z Flip9 is not sold.
+
+The fact checks read euro notation ("1 369 €", "679,01 €") and Finnish negations (ei myynnissä, ei saatavilla, ei hintaa, ei varastossa, ei myydä, loppu, loppunut, varastosta loppu, ei ole, ei verkossa, ei verkossa myynnissä).
+Fixtures: `test/fixtures/{reference,wrong}-answers-fi.json`; tests: `test/suites-fi.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-fi.ts` (GET only), then `npm run validate -- --suite fi`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -108,6 +108,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   tw: { store: "samsung.com/tw (Samsung Taiwan; prices in TWD including 5 % VAT)", lang: "Chinese (Traditional)" },
   ar: { store: "shop.samsung.com/ar (Samsung Argentina; prices in ARS including 21 % IVA)", lang: "Spanish" },
   dk: { store: "samsung.com/dk (Samsung Denmark; prices in DKK including 25 % moms)", lang: "Danish" },
+  fi: { store: "samsung.com/fi (Samsung Suomi; prices in EUR including 25.5 % ALV)", lang: "Finnish" },
 };
 
 /** The judge's system prompt for a task's storefront. */
