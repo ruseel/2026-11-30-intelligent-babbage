@@ -1,0 +1,7471 @@
+[
+ {
+  "code": "SM-F776BLGAXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 31990000.0,
+   "priceType": "BUY",
+   "formattedValue": "31.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.665.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLIAXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 6,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 31990000.0,
+   "priceType": "BUY",
+   "formattedValue": "31.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.665.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZKAXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 31990000.0,
+   "priceType": "BUY",
+   "formattedValue": "31.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.665.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZWAXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 5,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 31990000.0,
+   "priceType": "BUY",
+   "formattedValue": "31.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.665.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLGEXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 37990000.0,
+   "priceType": "BUY",
+   "formattedValue": "37.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.165.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BLIEXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 9,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 37990000.0,
+   "priceType": "BUY",
+   "formattedValue": "37.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.165.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZKEXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 7,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 5,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 37990000.0,
+   "priceType": "BUY",
+   "formattedValue": "37.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.165.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-F776BZWEXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 8,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 37990000.0,
+   "priceType": "BUY",
+   "formattedValue": "37.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.165.833 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZVBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 33990000.0,
+   "priceType": "BUY",
+   "formattedValue": "33.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZKBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 33990000.0,
+   "priceType": "BUY",
+   "formattedValue": "33.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BLBBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 33990000.0,
+   "priceType": "BUY",
+   "formattedValue": "33.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZWBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 33990000.0,
+   "priceType": "BUY",
+   "formattedValue": "33.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZDCXXV",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 39990000.0,
+   "priceType": "BUY",
+   "formattedValue": "39.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.332.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZSCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 39990000.0,
+   "priceType": "BUY",
+   "formattedValue": "39.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.332.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZVCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 39990000.0,
+   "priceType": "BUY",
+   "formattedValue": "39.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.332.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZKCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 39990000.0,
+   "priceType": "BUY",
+   "formattedValue": "39.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.332.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BLBCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 4,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 4,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 39990000.0,
+   "priceType": "BUY",
+   "formattedValue": "39.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.332.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZWCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 39990000.0,
+   "priceType": "BUY",
+   "formattedValue": "39.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "3.332.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZDCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 5,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 29990001,
+   "priceType": "BUY",
+   "formattedValue": "29.990.001 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.499.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZVCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 20,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 10,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 7,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 29990001,
+   "priceType": "BUY",
+   "formattedValue": "29.990.001 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.499.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZKCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 13,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -1,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 8,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 29990001,
+   "priceType": "BUY",
+   "formattedValue": "29.990.001 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.499.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BLBCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 27,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 13,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 29990001,
+   "priceType": "BUY",
+   "formattedValue": "29.990.001 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.499.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZWCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 7,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 8,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 29990001,
+   "priceType": "BUY",
+   "formattedValue": "29.990.001 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.499.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSQXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 35990000.0,
+   "priceType": "BUY",
+   "formattedValue": "35.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "2.999.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 3,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -1,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 10,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 18990000.0,
+   "priceType": "BUY",
+   "formattedValue": "18.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.582.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 28,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 13,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 12,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 18990000.0,
+   "priceType": "BUY",
+   "formattedValue": "18.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.582.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVBXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 34,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 16,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 17,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 18990000.0,
+   "priceType": "BUY",
+   "formattedValue": "18.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.582.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV09-S551",
+     "name": "CE_EXT EPP_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV09",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 9,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "WV09-S552",
+     "name": "CE_EXT EPP_North_10%",
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV09",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 8,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 21990000.0,
+   "priceType": "BUY",
+   "formattedValue": "21.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 6,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 21990000.0,
+   "priceType": "BUY",
+   "formattedValue": "21.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVCXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 7,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 10,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 21990000.0,
+   "priceType": "BUY",
+   "formattedValue": "21.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Sản phẩm mua cùng",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.832.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBQXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 25,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 9,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -1,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 15,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 13490280.0,
+   "priceType": "BUY",
+   "formattedValue": "13.490.280 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 12990000.0,
+   "priceType": "BUY",
+   "formattedValue": "12.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.082.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 12990000.0,
+    "priceType": "BUY",
+    "formattedValue": "12.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "12.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBSXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 30,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 9,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -2,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 21,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 15490440.0,
+   "priceType": "BUY",
+   "formattedValue": "15.490.440 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 14990000.0,
+   "priceType": "BUY",
+   "formattedValue": "14.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.249.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 14990000.0,
+    "priceType": "BUY",
+    "formattedValue": "14.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "14.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BLBQXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 15,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 10,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -2,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 5,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 13490280.0,
+   "priceType": "BUY",
+   "formattedValue": "13.490.280 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 12990000.0,
+   "priceType": "BUY",
+   "formattedValue": "12.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.082.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 12990000.0,
+    "priceType": "BUY",
+    "formattedValue": "12.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "12.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BLBSXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 15,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 15490440.0,
+   "priceType": "BUY",
+   "formattedValue": "15.490.440 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 14990000.0,
+   "priceType": "BUY",
+   "formattedValue": "14.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.249.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 14990000.0,
+    "priceType": "BUY",
+    "formattedValue": "14.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "14.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZAQXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 8,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 9,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 13490280.0,
+   "priceType": "BUY",
+   "formattedValue": "13.490.280 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 12990000.0,
+   "priceType": "BUY",
+   "formattedValue": "12.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.082.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 12990000.0,
+    "priceType": "BUY",
+    "formattedValue": "12.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "12.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZASXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 25,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 7,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 15,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 15490440.0,
+   "priceType": "BUY",
+   "formattedValue": "15.490.440 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 14990000.0,
+   "priceType": "BUY",
+   "formattedValue": "14.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.249.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 14990000.0,
+    "priceType": "BUY",
+    "formattedValue": "14.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "14.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVQXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 20,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 12,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 1,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 5,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 13490280.0,
+   "priceType": "BUY",
+   "formattedValue": "13.490.280 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 12990000.0,
+   "priceType": "BUY",
+   "formattedValue": "12.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.082.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 12990000.0,
+    "priceType": "BUY",
+    "formattedValue": "12.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "12.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVSXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 17,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 6,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -2,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 11,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 15490440.0,
+   "priceType": "BUY",
+   "formattedValue": "15.490.440 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 14990000.0,
+   "priceType": "BUY",
+   "formattedValue": "14.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.249.167 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 14990000.0,
+    "priceType": "BUY",
+    "formattedValue": "14.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "14.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ }
+]

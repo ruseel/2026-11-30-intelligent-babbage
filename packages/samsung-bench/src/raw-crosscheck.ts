@@ -222,5 +222,5 @@ function text(html: string, oneLine = false): string {
   let s = html;
   for (let i = 0; i < 2; i++) s = s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => (e[0] === "#" ? String.fromCodePoint(e[1]?.toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e.toLowerCase()] ?? m)));
   s = s.replace(/<br\s*\/?>/gi, oneLine ? " " : "\n").replace(/<[^>]*>/g, "");
-  return oneLine ? s.replace(/\s+/g, " ").trim() : s;
+  return (oneLine ? s.replace(/\s+/g, " ").trim() : s).normalize("NFC"); // the S26 page writes "Xám" decomposed; canonicalize like checks.normalize
 }

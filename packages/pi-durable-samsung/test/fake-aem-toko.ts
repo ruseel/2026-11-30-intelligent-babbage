@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, AU, TR, UK and NL services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, NL and VN services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -27,6 +27,7 @@ export const AU_ROOT = "https://www.samsung.com/au/";
 export const TR_ROOT = "https://www.samsung.com/tr/";
 export const UK_ROOT = "https://www.samsung.com/uk/";
 export const NL_ROOT = "https://www.samsung.com/nl/";
+export const VN_ROOT = "https://www.samsung.com/vn/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -174,4 +175,20 @@ export const nlRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO": [200, fixture("nl-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?*": [200, fixture("nl-products-simple-info.json")],
   "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB": [200, fixture("nl-sku-devices-SM-F776BZKGEUB.json")],
+});
+
+export const vnRoutes = (): Record<string, [number, string]> => ({
+  [`${VN_ROOT}sitemap.xml`]: [200, fixture("vn-sitemap.xml")],
+  [`${VN_ROOT}b2c-sitemap.xml`]: [200, fixture("vn-b2c-sitemap.xml")],
+  [`${VN_ROOT}top_sitemap.xml`]: [200, fixture("vn-top-sitemap.xml")],
+  [`${VN_ROOT}im-sitemap.xml`]: [200, fixture("vn-im-sitemap.xml")],
+  [VN_ROOT]: [200, fixture("vn-home.html")],
+  [`${VN_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("vn-buy-galaxy-z-flip8.html")],
+  [`${VN_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("vn-buy-galaxy-s26.html")],
+  [`${VN_ROOT}smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzahxxv/`]: [200, fixture("vn-sku-sm-a176bzahxxv.html")],
+  [`${VN_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbqxxv/`]: [200, fixture("vn-sku-sm-a576bdbqxxv.html")],
+  [`${VN_ROOT}smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcxxv/`]: [200, fixture("vn-sku-sm-s741blgcxxv.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A176BZAHXXV&fields=SIMPLE_INFO": [200, fixture("vn-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BDBQXXV&fields=SIMPLE_INFO": [200, fixture("vn-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?*": [200, fixture("vn-products-simple-info.json")],
 });

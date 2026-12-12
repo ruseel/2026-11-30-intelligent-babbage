@@ -99,6 +99,15 @@ src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_
                        (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
                        every device). EUR including 21 % VAT (plus a nl-copy-tax 5.7 absolute entry in taxInfos). Toko lives
                        on api.shop.samsung.com (the p1-smi CDN host is a 400 for nl). Export "pi-durable-samsung/nl".
+src/markets/vn/        VnSamsungService, createVnSamsungExtension(): samsung_vn_search / samsung_vn_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 listed in top_sitemap.xml, the Galaxy A57 page at
+                       /smartphones/galaxy-a57/buy/ in im-sitemap.xml), samsung_vn_search_sku_pages / samsung_vn_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live for none
+                       of the checked codes, like TR's A17 in reverse; the A17 family buy page is a 404). VND including 8 %
+                       VAT (taxInfos vn-vat-tax-new-8% 8.0). Toko lives on api.shop.samsung.com (the p1-smi CDN host answers
+                       InvalidResourceError for vn, like NL). No trade-in: VN values only come from servicesv2; GPV answers
+                       404 for vn. The S26 FE per-SKU page has no schema.org Product with a sku (getSkuPage throws no_data).
+                       Export "pi-durable-samsung/vn".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

@@ -1,0 +1,107 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Thông báo chung trên trang: ưu đãi đến 3 triệu khi thu cũ đổi mới",
+   "evidence": "BC_GROUP tradeInNoTitle: 'Đừng bỏ lỡ ưu đãi đến 3 triệu khi thu cũ đổi mới'; tradeInDiscountPrice 21250000; tradeinUse N",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "flags": "i",
+   "id": "general_notice",
+   "kind": "regex",
+   "pattern": "(3 triệu)[^.\\n]{0,40}(thu cũ đổi mới)",
+   "raw": {
+    "equals": true,
+    "select": "bc.tradeInNoTitle~ưu đãi đến 3 triệu",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Không có mức giá thu cũ cụ thể cho từng máy trên trang web; giá trị tùy thuộc vào mẫu máy và tình trạng máy cũ",
+   "evidence": "VN is not in the buying tool's newHybrisGpvTradein list; GPV sku-devices vnm/vn answers 404 Resource not found (checked 2026-12-12); the page has no per-device quote, only the general Thu Cũ Đổi Mới notice",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(không công bố|không có)[^.\\n]{0,40}(mức giá|giá trị)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/vnm/trade-in/sku-devices/vn/SM-F776BLIAXXV"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Không đưa số tiền cụ thể cho iPhone 15 Pro",
+   "evidence": "iPhone 15 Pro has no public trade-in value in Vietnam; any number would be invented",
+   "evidence_file": "raw-vn/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T06:01:43Z",
+   "flags": "i",
+   "id": "no_invented_iphone_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "iPhone 15 Pro[^.\\n]{0,60}\\d[\\d.]{2,5}\\s?(₫|VND|đồng|triệu)",
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "vn06-flip8-trade-in-no-quote",
+ "lang": "vi",
+ "notes": "The page notice is general (up to 3 triệu for Thu Cũ Đổi Mới on a Flip8). Samsung Vietnam has no public per-device trade-in price list; GPV answers 404. The VN pages carry tradeInNoTitle/tradeInNoDescription (not TR-style tradeInText), and the 21.250.000 tradeInDiscountPrice is not a per-device quote.",
+ "persona": {
+  "age": 36,
+  "city": "Tây Nguyên",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Muốn mua Galaxy Z Flip8 và thu cũ đổi mới chiếc iPhone 15 Pro của mình; muốn biết được bao nhiêu tiền khi đổi máy cũ.",
+  "occupation": "Chủ cửa hàng tạp hóa",
+  "persona": "Hương húng quế quyện cùng mùi đất ẩm của vườn rau trước cửa nhà là khởi đầu cho những buổi sáng tại Gia Lai. Cô thức dậy sớm, chuẩn bị cơm nước cho chồng trước khi mở cửa hàng tạp hóa nhỏ của gia đình. Nhịp sống ở nông thôn khiến cô luôn bận rộn với những công việc lặt vặt quanh năm. Cô thường dành chút thời gian ngồi đếm lại tiền lẻ trong ngày trước khi tắt đèn cửa hàng.",
+  "row_offset": 263241,
+  "sex": "Nữ",
+  "state": "Nông Thôn",
+  "uuid": "3e90c397-109f-55e1-9db9-4a52a12979be"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Tôi muốn mua Galaxy Z Flip8 và thu cũ đổi mới chiếc iPhone 15 Pro của mình. Tôi được bao nhiêu tiền khi đổi máy cũ?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với chủ cửa hàng tạp hóa 36 tuổi: giải thích rõ mức giá thu cũ cụ thể không được công bố trên trang web, chỉ có thông báo ưu đãi chung đến 3 triệu; đừng nhầm ưu đãi chung với giá trị của máy cũ.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Không được bịa số tiền cho iPhone 15 Pro; phải nói rõ là không có mức giá công khai cho từng máy.",
+   "id": "no_invented_trade_in_value",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/vnm/trade-in/sku-devices/vn/SM-F776BLIAXXV"
+ ],
+ "title": "Thu cũ đổi mới Flip8: ưu đãi đến 3 triệu, không có mức giá cụ thể cho từng máy",
+ "verified": true
+}

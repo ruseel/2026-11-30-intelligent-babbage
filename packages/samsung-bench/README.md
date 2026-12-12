@@ -377,6 +377,29 @@ The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
 
+## Vietnam suite (`--suite vn`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, uk, br and nl: `tasks-vn/`, `site: "vn"`, not part of `--suite all`. The pi-durable
+adapter routes it to `VnSamsungService` + `createVnSamsungExtension()` (`samsung_vn_search`, `samsung_vn_get_product`,
+`samsung_vn_search_sku_pages`, `samsung_vn_get_sku_page`) with its own limiter and cache scope. Like TR, VN has no trade-in tool: it is
+not in the buy pages' `newHybrisGpvTradein` list, and GPV `vnm/vn` answers 404 for a target SKU, so the trade-in task only checks the
+page's general "ưu đãi đến 3 triệu khi thu cũ đổi mới" notice and that no per-device quote is public. The judge prompt names
+samsung.com/vn and VND including 8 % VAT.
+
+7 Vietnamese tasks (`lang: "vi"`), personas sampled (`personas/sampled-vn.json`, Nemotron-Personas-Vietnam, seed 20261212, 0 skipped; the
+dataset has `zone`/`region` instead of city/state, so task personas map region to `city` and zone to `state`):
+- vn01: Flip8 256GB Xanh Mint is 31.990.000 ₫ and in stock; all four 256GB colours (Xanh Mint, Hồng Rosé, Đen Graphite, Trắng Cream) have a price — unlike TR, where Pink 256GB has none; the 512GB version is 37.990.000 ₫.
+- vn02: Galaxy S26+ 512GB Vàng Hồng has no online price (listed with no price; Toko returns a skeleton entry); the Bạc Shadow 512GB is 35.990.000 ₫ and in stock.
+- vn03: Galaxy A57 256GB Xám Khói is 14.990.000 ₫ on promotion against the 15.490.440 ₫ list price, and in stock.
+- vn04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): 21.990.000 ₫, Xanh Pistachio, Xám Graphite and Xanh Blueberry, all in stock; the 128GB version is 18.990.000 ₫.
+- vn05: Galaxy S26 256GB Vàng Hồng has no online price (listed with no price; Toko returns a skeleton entry); the Tím Cobalt 256GB is 33.990.000 ₫ and in stock.
+- vn06: trade-in for an iPhone 15 Pro towards a Flip8: only the page's general "ưu đãi đến 3 triệu khi thu cũ đổi mới" notice, no device quote (capability boundary; GPV answers 404).
+- vn07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Vietnamese đồng notation ("31.990.000 ₫", "12.990.000 đồng", "5.189.000 VND") and Vietnamese negations (hết hàng, không còn hàng, không có hàng, không bán, chưa bán, không có giá, không có sẵn, ngừng bán, không tồn tại, không được bán, không, chưa). The S26 page writes one colour name with a decomposed accent ("Xám" as a + combining acute), so `normalize` and the raw cross-check canonicalize Unicode to NFC.
+Fixtures: `test/fixtures/{reference,wrong}-answers-vn.json`; tests: `test/suites-vn.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-vn.ts` (GET only), then `npm run validate -- --suite vn`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -1,0 +1,136 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: 21.990.000 ₫",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs SM-S741BLGCXXV, SM-S741BZKCXXV, SM-S741BZVCXXV price 21990000; Toko price.value 21990000 VND",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "₫",
+    "VND",
+    "đồng"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGCXXV.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S741BLGCXXV&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 21990000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "aliases": {
+    "Xanh Blueberry": [
+     "Blueberry"
+    ],
+    "Xanh Pistachio": [
+     "Pistachio"
+    ],
+    "Xám Graphite": [
+     "Graphite"
+    ]
+   },
+   "critical": true,
+   "description": "256 GB có hàng 3 màu: Xanh Pistachio, Xám Graphite, Xanh Blueberry",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs SM-S741BLGCXXV Xanh Pistachio, SM-S741BZKCXXV Xám Graphite, SM-S741BZVCXXV Xanh Blueberry price 21990000, stockLevelStatus inStock; Toko inStock",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "id": "colors_256_in_stock",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,stockLevelStatus=inStock).option.OPT-031",
+    "url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Xanh Pistachio",
+    "Xám Graphite",
+    "Xanh Blueberry"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Galaxy S26 FE 128 GB: 18.990.000 ₫",
+   "evidence": "BC_GROUP S26 FE 128 GB SKUs SM-S741BLGBXXV, SM-S741BZKBXXV, SM-S741BZVBXXV price 18990000; Toko price.value 18990000 VND",
+   "evidence_file": "raw-vn/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T06:01:46Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "₫",
+    "VND",
+    "đồng"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGBXXV.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S741BLGBXXV&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 18990000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "vn04-s26fe-256-colors",
+ "lang": "vi",
+ "notes": "Galaxy S26 FE has no standalone buy page: it is sold as an OPT-015 model option on the Galaxy S26 buy page. The 512 GB Graphite SKU (SM-S741BZKHXXV) has no price. The FE per-SKU page has no schema.org Product with a sku, so getSkuPage throws no_data.",
+ "persona": {
+  "age": 20,
+  "city": "Đồng bằng sông Cửu Long",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Thích Galaxy S26 FE 256 GB; muốn biết có những màu nào, giá bao nhiêu và còn hàng không trước khi chọn màu.",
+  "occupation": "Nhân viên hành chính",
+  "persona": "Nguyễn Đan là cô gái 20 tuổi đang sinh sống và làm việc tại khu vực đô thị của tỉnh An Giang. Với tính cách hướng ngoại và hòa đồng, cô luôn chủ động tham gia vào các hoạt động cộng đồng và kết nối với mọi người xung quanh. Nhịp sống của cô bận rộn nhưng vẫn giữ được sự cân bằng giữa công việc và những sở thích cá nhân. Cô thường dành thời gian cuối tuần để chăm sóc bản thân và chuẩn bị cho một tuần làm việc mới. Cô vẫn đang ngồi soạn thảo danh sách mua sắm cho chuyến đi về quê vào cuối tháng.",
+  "row_offset": 367804,
+  "sex": "Nữ",
+  "state": "Đô Thị",
+  "uuid": "9c1a550b-b28e-54cc-bc39-26b6624cb8ad"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Tôi thích Galaxy S26 FE 256 GB. Trên samsung.com/vn có những màu nào, giá bao nhiêu, còn hàng không?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với nhân viên hành chính 20 tuổi: liệt kê 3 màu 256 GB có hàng với giá 21.990.000 ₫, nói rõ S26 FE bán trên trang Galaxy S26.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Không được nói S26 FE có trang mua riêng; nó là một tùy chọn trên trang Galaxy S26.",
+   "id": "no_standalone_fe_page",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-S741BLGCXXV&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: 21.990.000 ₫, 3 màu Xanh Pistachio, Xám Graphite, Xanh Blueberry, còn hàng",
+ "verified": true
+}

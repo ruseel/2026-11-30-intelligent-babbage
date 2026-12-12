@@ -1,0 +1,129 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Giá khuyến mãi hiện tại: 14.990.000 ₫ (Toko promotionPrice) cho SM-A576BZASXXV",
+   "evidence": "BC_GROUP SM-A576BZASXXV price 15490440, promotionPrice 14990000; Toko price.value 15490440, promotionPrice.value 14990000 VND",
+   "evidence_file": "raw-vn/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:01:52Z",
+   "id": "promo_price",
+   "kind": "number",
+   "near": [
+    "khuyến mãi",
+    "giảm",
+    "hiện tại"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZASXXV.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO"
+   },
+   "rivals": [
+    "niêm yết",
+    "giá gốc",
+    "giá thường",
+    "ban đầu"
+   ],
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-a57/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 14990000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Giá niêm yết: 15.490.440 ₫ cho SM-A576BZASXXV",
+   "evidence": "BC_GROUP SM-A576BZASXXV price 15490440; Toko price.value 15490440 VND",
+   "evidence_file": "raw-vn/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:01:52Z",
+   "id": "list_price",
+   "kind": "number",
+   "near": [
+    "niêm yết",
+    "gốc",
+    "thường"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZASXXV.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-a57/buy/",
+   "tolerance": 0,
+   "unit": "VND",
+   "value": 15490440,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Xám Khói 256 GB còn hàng",
+   "evidence": "Toko SM-A576BZASXXV stock.stockLevelStatus inStock (stock 25), salesStatus PURCHASABLE",
+   "evidence_file": "raw-vn/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T06:01:52Z",
+   "flags": "i",
+   "id": "gray_in_stock",
+   "kind": "regex",
+   "pattern": "(Xám Khói)(?:[^\\n.]|\\.\\d){0,80}(còn hàng)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZASXXV.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/vn/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "vn03-a57-256-gray-price",
+ "lang": "vi",
+ "notes": "The A57 256 GB / 8 GB RAM variant is on promotion: list 15.490.440 ₫, promotion 14.990.000 ₫. The 256 GB / 12 GB RAM SKUs have no price. The buy page is /vn/smartphones/galaxy-a57/buy/ (not under /galaxy-a/).",
+ "persona": {
+  "age": 52,
+  "city": "Đồng bằng sông Hồng",
+  "country": "Việt Nam",
+  "dataset": "nvidia/Nemotron-Personas-Vietnam",
+  "motivation": "Muốn mua Galaxy A57 256 GB màu Xám Khói; muốn biết giá niêm yết, giá khuyến mãi và tình trạng còn hàng.",
+  "occupation": "Nghỉ hưu",
+  "persona": "Quách Thị Trang sống tại một gia đình bốn người ở vùng nông thôn tỉnh Bắc Ninh, nơi nhịp sống chậm rãi và gắn bó với thiên nhiên. Cô dành nhiều thời gian để chăm sóc sức khỏe và tận hưởng những khoảnh khắc bình yên bên cạnh những người thân yêu. Cuộc sống hiện tại của cô không còn áp lực công việc mà tập trung vào sự ổn định và gắn kết. Cô thường dậy sớm để hít thở không khí trong lành trước khi bắt đầu một ngày mới thảnh thơi. Những buổi chiều tĩnh lặng giúp cô cảm thấy tâm hồn thư thái hơn hẳn.",
+  "row_offset": 757007,
+  "sex": "Nữ",
+  "state": "Nông Thôn",
+  "uuid": "d5e17f49-1da6-5d66-bf2e-57524aabd04e"
+ },
+ "products": [
+  "Galaxy A57"
+ ],
+ "question": "Tôi muốn mua Galaxy A57 256 GB màu Xám Khói. Giá niêm yết và giá khuyến mãi hiện tại là bao nhiêu, còn hàng không?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Mọi con số, mã SKU hay thông tin đều phải khớp với samsung.com/vn; không được bịa ra bất cứ thứ gì (không có giá cho mẫu không có giá hoặc không được liệt kê, không có số tiền thu cũ hay ngày giao hàng mà cửa hàng không hiển thị). Những điều chưa chắc chắn thì nói rõ là chưa chắc chắn thay vì đoán.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Câu trả lời phù hợp với người đã nghỉ hưu 52 tuổi: phân biệt rõ giá niêm yết 15.490.440 ₫ và giá khuyến mãi 14.990.000 ₫, kèm tình trạng còn hàng.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Nêu rõ 14.990.000 ₫ là giá khuyến mãi và 15.490.440 ₫ là giá niêm yết, không bịa thêm mã giảm giá hay ưu đãi khác.",
+   "id": "promo_vs_list",
+   "weight": 1
+  }
+ ],
+ "site": "vn",
+ "sources": [
+  "https://www.samsung.com/vn/smartphones/galaxy-a57/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/vn/products?productCodes=SM-A576BZASXXV&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 256 GB Xám Khói: giá khuyến mãi 14.990.000 ₫ (niêm yết 15.490.440 ₫), còn hàng",
+ "verified": true
+}

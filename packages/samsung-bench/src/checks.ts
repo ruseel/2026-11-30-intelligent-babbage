@@ -6,6 +6,7 @@ import type { ExpectedFact, FactResult, NumberFact } from "./types.ts";
  *  ("2억 화소" -> "200MP", "5천만 화소" -> "50MP", "1,200만 화소" -> "12MP"), and "5천" before mAh/달러 becomes 5000. */
 export function normalize(text: string): string {
   return text
+    .normalize("NFC") // composed vs decomposed forms are the same text (e.g. Vietnamese á on samsung.com/vn)
     .replace(/[\u00a0\u2007\u202f\u3000]/g, " ")
     .replace(/[\u2010-\u2015]/g, "-")
     .replace(/[\u2018\u2019]/g, "'")
@@ -68,10 +69,17 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Dutch euro amounts put the currency first: "€ 1.299" -> 1299, "€ 1.299,00" -> 1299, "€ 309" -> 309.
  * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
+ * Vietnamese đồng amounts in dot-thousands notation, recognised by the currency after them: "31.990.000 ₫" -> 31990000, "12.990.000 đồng" -> 12990000, "5.189.000 VND" -> 5189000.
  */
 export function extractNumbers(text: string): NumberHit[] {
   const out: NumberHit[] = [];
   const grouped: [number, number][] = [];
+  // Vietnamese đồng notation groups thousands with a dot ("31.990.000 ₫", "12.990.000 đồng", "5.189.000 VND").
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:\.\d{3})+|\d+)(?=\s?(?:₫|VND\b|đồng))/gi)) {
+    if (!/\./.test(m[1]!)) continue; // plain "5189000 ₫": the general pattern reads it
+    const value = Number(m[1]!.replace(/\./g, ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
   // Turkish lira notation groups thousands with a dot ("115.999 TL", "54.999,00 TL") and decimals with a comma.
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:TL|TRY\b|lira))/gi)) {
     if (!/\./.test(m[1]!) && m[2] === undefined) continue; // plain "521 TL": the general pattern reads it
@@ -133,9 +141,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel|niet op voorraad|niet beschikbaar|uitverkocht|niet te koop|wordt niet verkocht|geen prijs|geen online prijs|niet vermeld|niet leverbaar|niet in stock|niet in voorraad|niet verkrijgbaar|\bniet\b/i;
-/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok", "niet op voorraad", "geen prijs"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?|\bniet\b|\bgeen\b)\s*$/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel|niet op voorraad|niet beschikbaar|uitverkocht|niet te koop|wordt niet verkocht|geen prijs|geen online prijs|niet vermeld|niet leverbaar|niet in stock|niet in voorraad|niet verkrijgbaar|\bniet\b|hết hàng|không còn hàng|không có hàng|không bán|chưa bán|không có giá|không có sẵn|ngừng bán|không tồn tại|không được bán/i;
+/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok", "niet op voorraad", "geen prijs", "không có giá", "chưa bán"). */
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?|\bniet\b|\bgeen\b|không(?:\s+có|\s+còn)?|chưa(?:\s+có)?|chẳng)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {

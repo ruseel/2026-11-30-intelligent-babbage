@@ -1,0 +1,200 @@
+[
+ {
+  "code": "SM-A576BDBQXXV",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 25,
+   "isValueRounded": false,
+   "warehouse": [
+    {
+     "code": "WV22-S553",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S553",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV10-S520",
+     "name": "MX_South",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV10",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 9,
+     "isOnline": true
+    },
+    {
+     "code": "WV27-S520",
+     "name": "MX_eShop Lotte HAN",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV27",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 2,
+     "isOnline": false
+    },
+    {
+     "code": "VirtualWarehouse-vn",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": null,
+     "erpWarehouseCode": null,
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": -1,
+     "isOnline": true
+    },
+    {
+     "code": "WV20-S551",
+     "name": "CE_EPP D2C 3PD_South_10%",
+     "providerId": null,
+     "gerpPlant": "S551",
+     "erpWarehouseCode": "WV20",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV12-S520",
+     "name": "MX_SS68",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV12",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": false
+    },
+    {
+     "code": "WV30-S520",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV30",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV22-S552",
+     "name": null,
+     "providerId": null,
+     "gerpPlant": "S552",
+     "erpWarehouseCode": "WV22",
+     "stockLevelStatus": "outOfStock",
+     "stockLevel": 0,
+     "isOnline": true
+    },
+    {
+     "code": "WV05-S520",
+     "name": "MX_D2C Master",
+     "providerId": null,
+     "gerpPlant": "S520",
+     "erpWarehouseCode": "WV05",
+     "stockLevelStatus": "inStock",
+     "stockLevel": 15,
+     "isOnline": true
+    }
+   ]
+  },
+  "price": {
+   "currencyIso": "VND",
+   "value": 13490280.0,
+   "priceType": "BUY",
+   "formattedValue": "13.490.280 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "THU CŨ ĐỔI MỚI",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "VND",
+   "value": 12990000.0,
+   "priceType": "BUY",
+   "formattedValue": "12.990.000 VND",
+   "additionalPriceCurrencies": [],
+   "conversion": 16789.43
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "1.082.500 VND",
+  "lowestInstallmentAmountTenure": 12,
+  "tieredPrices": [
+   {
+    "currencyIso": "VND",
+    "value": 12990000.0,
+    "priceType": "BUY",
+    "formattedValue": "12.990.000 VND",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 16789.43,
+    "formattedValueNoCurrency": "12.990.000 VND"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "vn-vat-tax-new-8%",
+    "value": 8.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]
