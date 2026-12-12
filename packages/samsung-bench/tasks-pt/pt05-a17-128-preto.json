@@ -1,0 +1,184 @@
+{
+ "id": "pt05-a17-128-preto",
+ "lang": "pt",
+ "site": "pt",
+ "category": "availability",
+ "title": "Galaxy A17 128 GB Preto: 269,90 €, promo 199,90 €, esgotado; 256 GB 279,90 € em stock",
+ "question": "Quero comprar o Galaxy A17 de 128 GB em Preto para o meu filho usar nas aulas online, na Samsung.com Portugal. Quanto custa, há promoção, há stock e quanto custa o modelo de 256 GB?",
+ "persona": {
+  "age": 52,
+  "city": "Faro",
+  "country": "Portugal",
+  "id": "pt-authored-05",
+  "motivation": "Quero comprar um telemóvel barato e fiável para o meu filho usar nas aulas online",
+  "occupation": "enfermeira",
+  "persona": "Sou enfermeira de 52 anos e vivo em Faro. Quero comprar um Galaxy A17 para o meu filho usar nas aulas online. Quero saber quanto custa o modelo de 128 GB em Preto, qual é o preço promocional, se está em stock e quanto custa o modelo de 256 GB.",
+  "sex": "Feminino",
+  "state": "Faro",
+  "uuid": "pt-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17"
+ ],
+ "sources": [
+  "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeub/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZKBEUB&fields=SIMPLE_INFO",
+  "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkeeub/"
+ ],
+ "notes": "Em Portugal vende-se o Galaxy A17 (LTE, SM-A175F), não o A17 5G. Só há páginas per-SKU, sem página de compra da família. A oferta da página per-SKU (199,90 €) é o preço promocional, não o preço normal (269,90 €). Cinza 128 GB tem oferta de 179,90 € na página mas não tem entrada na Toko.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todos os números, SKU ou dados têm de corresponder a samsung.com/pt; nada pode ser inventado (sem preço para modelos sem preço ou sem entrada, sem valor de retoma nem data de entrega que a loja não mostre). A incerteza tem de ser indicada, não adivinhada."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Resposta adequada a um utilizador de 52 anos: clara, curta e em português."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_128_list",
+   "kind": "number",
+   "description": "Galaxy A17 128 GB (Preto SM-A175FZKBEUB): 269,90 € com IVA de 23% incluído",
+   "value": 269.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKBEUB price.value 269.9 EUR, taxInfos pt-vat-tax 23, pt-copyright-tax 15 absolute",
+   "evidence_file": "raw-pt/lib_sku_SM-A175FZKBEUB.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeub/",
+   "raw": {
+    "select": "toko.SM-A175FZKBEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZKBEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_128_promo",
+   "kind": "number",
+   "description": "Galaxy A17 128 GB (Preto SM-A175FZKBEUB): preço promocional 199,90 €",
+   "value": 199.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKBEUB promotionPrice.value 199.9 EUR; a oferta da página per-SKU é 199.9 EUR",
+   "evidence_file": "raw-pt/lib_sku_SM-A175FZKBEUB.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeub/",
+   "raw": {
+    "select": "toko.SM-A175FZKBEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZKBEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "preto_out_of_stock",
+   "kind": "regex",
+   "description": "Preto 128 GB está esgotado",
+   "pattern": "(Preto)(?:[^\\n.]|\\.\\d){0,60}(128 GB)(?:[^\\n.]|\\.\\d){0,60}(esgotado|sem stock|não tem stock|indisponível)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKBEUB stock.stockLevelStatus outOfStock (stockLevel 0); a oferta da página per-SKU também está outOfStock",
+   "evidence_file": "raw-pt/lib_sku_SM-A175FZKBEUB.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeub/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A175FZKBEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZKBEUB&fields=SIMPLE_INFO",
+    "equals": "outOfStock"
+   }
+  },
+  {
+   "id": "price_256_promo",
+   "kind": "number",
+   "description": "Galaxy A17 256 GB (Preto SM-A175FZKEEUB): preço promocional 279,90 €",
+   "value": 279.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKEEUB promotionPrice.value 279.9 EUR (list 439.9 EUR); a oferta da página per-SKU é 279.9 EUR em stock",
+   "evidence_file": "raw-pt/lib_sku_SM-A175FZKEEUB.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkeeub/",
+   "raw": {
+    "select": "toko.SM-A175FZKEEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZKEEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "black256_in_stock",
+   "kind": "regex",
+   "description": "Preto 256 GB está em stock",
+   "pattern": "(Preto)(?:(?!(?:não|sem|esgotado))[^\\n.]|\\.\\d){0,60}(256 GB)(?:(?!(?:não|sem|esgotado))[^\\n.]|\\.\\d){0,60}(em stock|em estoque|disponível)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A175FZKEEUB stock.stockLevelStatus inStock (stockLevel 8)",
+   "evidence_file": "raw-pt/lib_sku_SM-A175FZKEEUB.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkeeub/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A175FZKEEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZKEEUB&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "gray128_no_toko",
+   "kind": "regex",
+   "description": "A Toko não tem entrada para o Cinza 128 GB",
+   "pattern": "(Toko)(?:[^\\n.]|\\.\\d){0,60}(não tem entrada|não tem|sem entrada)",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "A página per-SKU de Cinza 128 GB (SM-A175FZABEUB) tem uma oferta de 179,90 € mas a Toko não tem entrada para esse código",
+   "evidence_file": "raw-pt/lib_sku_SM-A175FZKBEUB.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeub/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A175FZABEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A175FZABEUB&fields=SIMPLE_INFO",
+    "equals": null
+   }
+  }
+ ]
+}

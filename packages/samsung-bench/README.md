@@ -1072,6 +1072,29 @@ bases); the Colombian loop on main already had the grouped-span guard, so the re
 Fixtures: `test/fixtures/{reference,wrong}-answers-cl.json`; tests: `test/suites-cl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-cl.ts` (GET only), then `npm run validate -- --suite cl`.
 
+## Portugal suite (`--suite pt`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-pt/`, `site: "pt"`, not part of `--suite all`. The pi-durable
+adapter routes it to `PtSamsungService` + `createPtSamsungExtension()` (`samsung_pt_search`, `samsung_pt_get_product`,
+`samsung_pt_search_sku_pages`, `samsung_pt_get_sku_page`) with its own limiter and cache scope. Like ES/RO, PT is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `prt/pt` answers 404.
+The judge prompt names samsung.com/pt and EUR including 23 % VAT.
+
+7 Portuguese tasks (`lang: "pt"`), personas authored (`personas/authored-pt.json`: there is no Nemotron-Personas Portugal dataset on
+Hugging Face as of 2026-12-12):
+- pt01: Galaxy Z Flip8 256 GB Menta is 1.349,90 € in stock (promotion 949,90 €).
+- pt02: Galaxy S26 512 GB Preto is 1.339,90 € in stock (promotion 929,90 €); S26 Azul and Branco have no page price and no Toko entry (their per-SKU pages embed JSON-LD ghost offers of 849,90 €, never cited as prices).
+- pt03: Galaxy A57 5G 256 GB Cinzento is 699,89 € in stock (promotion 529,90 €); the A57 colour axis is OPT-027 and its BC_GROUP colour names are Azul Escuro, Cinzento, Azul Claro, Violeta.
+- pt04: S26 FE 256 GB Grafite is 899,90 € in stock (promotion 699,90 €); the S26 FE is an OPT-015 model option of the galaxy-s26 buy page, with no 128 GB in Portugal.
+- pt05: Galaxy A17 (LTE, SM-A175F, not A17 5G) 128 GB Preto has a page offer of 199,90 € but is outOfStock; the 256 GB version is 279,90 € in stock.
+- pt06: trade-in for an old phone towards a Flip8: only the buy page's headline maximum of 700 € ("Retomas"), no device quote.
+- pt07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Portuguese euro notation ("1.349,90 €") and Portuguese negations (esgotado, sem stock, não disponível, sem preço,
+indisponível). The S26 Ultra groupName is PT_M3, the same code RO noted. Fixtures: `test/fixtures/{reference,wrong}-answers-pt.json`;
+tests: `test/suites-pt.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pt.ts` (GET only), then `npm run validate -- --suite pt`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

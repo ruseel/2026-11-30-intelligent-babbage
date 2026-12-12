@@ -371,6 +371,22 @@ export type AemTokoSite = {
  * carries no prices (Toko lists it as ARCHIVED, outOfStock). No promotion is running: Toko promotionPrice is null on
  * every checked SKU. Akamai intermittently 403s individual CL URLs (the Flip8 family page answered 403, then 404);
  * a retry answers 200.
+ * PT, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/pt (the buy pages' bcNewHyvStoreDomain
+ * is https://api.shop.samsung.com; newBcStoreDomain is https://shop.samsung.com; p1-smi-api-cdn.shop.samsung.com/…/v2/pt
+ * answers 400 InvalidResourceError). pt is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV
+ * sku-devices prt/pt and gbr/pt are 404s. PT trade-in values only come from servicesv2, so PT has no exchange entry.
+ * Toko taxInfos carry pt-vat-tax 23 (23 % VAT included) plus pt-copyright-tax 15 (absolute, EUR) on every priced SKU.
+ * The Flip8 / S26 / S26 Ultra family buy pages are listed only in top_sitemap.xml; the A57 family buy page
+ * (/smartphones/galaxy-a/galaxy-a57-5g/buy/) is listed in im-sitemap.xml, which also lists the A17 per-SKU pages; A17
+ * has no family buy page (404). Unlike ES/RO, the A17 sold in Portugal is the LTE Galaxy A17 (SM-A175F), not A17 5G:
+ * its per-SKU pages embed schema.org offers (128 GB Preto 199,90 €, Cinzento and Azul claro 179,90 €, all outOfStock;
+ * 256 GB 279,90 € inStock) and Toko lists Preto 128 GB (269,90 € / promo 199,90 €) and all three 256 GB codes
+ * (439,90 € / promo 279,90 €). The S26 FE is an OPT-015 model option of the galaxy-s26 page (no family buy page, no
+ * 128 GB in Portugal); S26 Azul and Branco have no page price and no Toko entry, although their per-SKU pages embed
+ * JSON-LD ghost offers — those must not be cited as prices. S26+ Violeta 256 GB has no page price but Toko lists it
+ * ARCHIVED (1.399,90 € / promo 1.099,90 €, outOfStock), so a "no online price" fact must be framed as "no price on
+ * the buy page". BC_GROUP groupName values are store codes (PT_B8_New, PT_M1/M2, PT_A57, PT_M3 — the S26 Ultra code
+ * is shared with Romania). Akamai intermittently 403s individual PT URLs; a retry with a browser User-Agent answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -390,6 +406,7 @@ export const AEM_TOKO_SITES = {
   nl: { siteCode: "nl", pageRoot: "https://www.samsung.com/nl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "nld" }, extraSitemaps: ["top_sitemap.xml"] },
   co: { siteCode: "co", pageRoot: "https://www.samsung.com/co/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "co is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices col/co and gbr/co are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   th: { siteCode: "th", pageRoot: "https://www.samsung.com/th/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "th is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices tha/th and gbr/th are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
+  pt: { siteCode: "pt", pageRoot: "https://www.samsung.com/pt/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pt is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices prt/pt and gbr/pt are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   pk: { siteCode: "pk", pageRoot: "https://www.samsung.com/pk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices pak/pk and gbr/pk are 404" }, extraSitemaps: ["top_sitemap.xml"] },
   dk: { siteCode: "dk", pageRoot: "https://www.samsung.com/dk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "dk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices dnk/dk and gbr/dk are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
   pe: { siteCode: "pe", pageRoot: "https://www.samsung.com/pe/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pe is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices per/pe and gbr/pe are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },

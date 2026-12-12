@@ -356,6 +356,14 @@ src/markets/cl/        ClSamsungService, createClSamsungExtension(): samsung_cl_
                        { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9 are
                        not sold; the current Flip model is the Flip7, whose BC_GROUP carries no prices (Toko lists it
                        as ARCHIVED, outOfStock). Export "pi-durable-samsung/cl".
+src/markets/pt/        PtSamsungService, createPtSamsungExtension(): samsung_pt_search / samsung_pt_get_product for family buy
+                        pages (BC_GROUP), samsung_pt_search_sku_pages / samsung_pt_get_sku_page for models sold from
+                        per-SKU pages only (Galaxy A17 LTE, SM-A175F, not A17 5G: per-SKU pages only, no family buy page;
+                        Galaxy S26 FE: OPT-015 option of the galaxy-s26 page, no 128 GB in Portugal). EUR including
+                        23 % VAT (pt-vat-tax 23) plus an absolute 15 € copyright tax (pt-copyright-tax 15) on every
+                        priced SKU. No trade-in: GPV sku-devices prt/pt and gbr/pt are 404s; the absence is declared as
+                        tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip9 is not
+                        sold; the current Flip model is the Flip8. Export "pi-durable-samsung/pt".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

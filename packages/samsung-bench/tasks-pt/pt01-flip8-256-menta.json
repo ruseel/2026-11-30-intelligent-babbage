@@ -1,0 +1,141 @@
+{
+ "id": "pt01-flip8-256-menta",
+ "lang": "pt",
+ "site": "pt",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 GB Menta: 1.349,90 €, promo 949,90 €, em stock; cores de 256 GB: Menta, Rosa, Cinza, Creme",
+ "question": "Quero comprar o Galaxy Z Flip8 de 256 GB em Menta na Samsung.com Portugal. Quanto custa, há stock e que cores têm preço no modelo de 256 GB?",
+ "persona": {
+  "age": 27,
+  "city": "Lisboa",
+  "country": "Portugal",
+  "id": "pt-authored-01",
+  "motivation": "Quero um telemóvel dobrável novo que tire boas fotografias, caiba no bolso e permita ver as notificações no ecrã exterior",
+  "occupation": "designer gráfica",
+  "persona": "Sou designer gráfica de 27 anos e vivo em Lisboa. Uso o telemóvel para fotografar o meu trabalho e ver notificações ao longo do dia. Interesso-me pelo Galaxy Z Flip8 porque é dobrável e tira selfies com a câmara traseira. Quero saber quanto custa o modelo de 256 GB em Menta, se está em stock e que cores têm preço neste modelo.",
+  "sex": "Feminino",
+  "state": "Lisboa",
+  "uuid": "pt-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+ ],
+ "notes": "Menta 512 GB tem preço 1.549,90 € / promo 1.199,90 € em stock. Os 8 SKU do Flip8 têm preço e estão em stock.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todos os números, SKU ou dados têm de corresponder a samsung.com/pt; nada pode ser inventado (sem preço para modelos sem preço ou sem entrada, sem valor de retoma nem data de entrega que a loja não mostre). A incerteza tem de ser indicada, não adivinhada."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Resposta adequada a um utilizador de 27 anos: clara, curta e em português."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy Z Flip8 256 GB (Menta SM-F776BLGGEUB): 1.349,90 € com IVA de 23% incluído",
+   "value": 1349.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-F776BLGGEUB (Galaxy Z Flip8 / 256 GB｜12 GB / Menta) price 1349.9; Toko price.value 1349.9 EUR, taxInfos pt-vat-tax 23, pt-copyright-tax 15 absolute",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "toko.SM-F776BLGGEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_256_promo",
+   "kind": "number",
+   "description": "Galaxy Z Flip8 256 GB (Menta SM-F776BLGGEUB): preço promocional 949,90 €",
+   "value": 949.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-F776BLGGEUB promotionPrice.value 949.9 EUR",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "toko.SM-F776BLGGEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "menta_in_stock",
+   "kind": "regex",
+   "description": "Menta 256 GB está em stock",
+   "pattern": "(Menta)(?:(?!(?:não|sem|esgotado))[^\\n.]|\\.\\d){0,60}(em stock|em estoque|disponível)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-F776BLGGEUB stock.stockLevelStatus inStock (stockLevel 16)",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-F776BLGGEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "Cores com preço no modelo de 256 GB: Menta, Rosa, Cinza, Creme",
+   "values": [
+    "Menta",
+    "Rosa",
+    "Cinza",
+    "Creme"
+   ],
+   "min": 4,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKU com preço: SM-F776BLGGEUB Menta, SM-F776BLIGEUB Rosa, SM-F776BZKGEUB Cinza, SM-F776BZWGEUB Creme",
+   "evidence_file": "raw-pt/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ]
+}

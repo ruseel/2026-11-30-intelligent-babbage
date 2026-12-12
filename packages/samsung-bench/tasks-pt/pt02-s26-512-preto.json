@@ -1,0 +1,137 @@
+{
+ "id": "pt02-s26-512-preto",
+ "lang": "pt",
+ "site": "pt",
+ "category": "availability",
+ "title": "Galaxy S26 512 GB Preto: 1.339,90 €, promo 929,90 €, em stock; S26 512 GB Branco não tem preço",
+ "question": "Quero comprar o Galaxy S26 de 512 GB em Preto na Samsung.com Portugal. Quanto custa o preço normal e o promocional, há stock e que cores de 512 GB não têm preço online?",
+ "persona": {
+  "age": 34,
+  "city": "Porto",
+  "country": "Portugal",
+  "id": "pt-authored-02",
+  "motivation": "Quero um telemóvel topo de gama com muito armazenamento para fotografias e aplicações de trabalho",
+  "occupation": "engenheiro de software",
+  "persona": "Sou engenheiro de software de 34 anos e vivo no Porto. Uso o telemóvel para trabalho e fotografia e preciso de muito armazenamento. Quero saber quanto custa o Galaxy S26 de 512 GB em Preto, qual é o preço promocional, se está em stock e que cores de 512 GB não têm preço online.",
+  "sex": "Masculino",
+  "state": "Porto",
+  "uuid": "pt-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/pt/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-S942BZKHEUB&fields=SIMPLE_INFO"
+ ],
+ "notes": "S26 512 GB com preço: Preto, Violeta, Cinza, Dourado. Azul e Branco não têm preço na página nem entrada na Toko, apesar de as páginas per-SKU terem ofertas JSON-LD (849,90 €) — essas ofertas não são preços.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todos os números, SKU ou dados têm de corresponder a samsung.com/pt; nada pode ser inventado (sem preço para modelos sem preço ou sem entrada, sem valor de retoma nem data de entrega que a loja não mostre). A incerteza tem de ser indicada, não adivinhada."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Resposta adequada a um utilizador de 34 anos: clara, curta e em português."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_512_list",
+   "kind": "number",
+   "description": "Galaxy S26 512 GB (Preto SM-S942BZKHEUB): 1.339,90 € com IVA de 23% incluído",
+   "value": 1339.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-S942BZKHEUB (Galaxy S26 / 512 GB｜12 GB / Preto) price 1339.9; Toko price.value 1339.9 EUR, taxInfos pt-vat-tax 23, pt-copyright-tax 15 absolute",
+   "evidence_file": "raw-pt/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZKHEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-S942BZKHEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_512_promo",
+   "kind": "number",
+   "description": "Galaxy S26 512 GB (Preto SM-S942BZKHEUB): preço promocional 929,90 €",
+   "value": 929.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-S942BZKHEUB promotionPrice.value 929.9 EUR",
+   "evidence_file": "raw-pt/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZKHEUB.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-S942BZKHEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "preto_in_stock",
+   "kind": "regex",
+   "description": "Preto 512 GB está em stock",
+   "pattern": "(Preto)(?:(?!(?:não|sem|esgotado))[^\\n.]|\\.\\d){0,60}(em stock|em estoque|disponível)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-S942BZKHEUB stock.stockLevelStatus inStock",
+   "evidence_file": "raw-pt/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZKHEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-S942BZKHEUB&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "branco512_no_price",
+   "kind": "regex",
+   "description": "Branco 512 GB não tem preço online",
+   "pattern": "(Branco)(?:[^\\n.]|\\.\\d){0,60}(512 GB)(?:[^\\n.]|\\.\\d){0,60}(sem preço|não tem preço|não está disponível|não é vendido)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-S942BZWHEUB (Galaxy S26 / 512 GB｜12 GB / Branco) price null; Toko não tem entrada SM-S942BZWHEUB",
+   "evidence_file": "raw-pt/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/pt/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S942BZWHEUB.price",
+    "url": "https://www.samsung.com/pt/smartphones/galaxy-s26/buy/",
+    "equals": null
+   }
+  }
+ ]
+}
