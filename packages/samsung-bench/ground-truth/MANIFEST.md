@@ -126,9 +126,31 @@ Note on fr06 `no_device_quote`: its raw binding only confirms the general "repri
 the absence of a per-device quote rests on the GPV 404 recorded in that fact's evidence, not on the binding.
 The FR personas are sampled from `nvidia/Nemotron-Personas-France` (`personas/sampled-fr.json`, seed 20261212, 7 personas, 0 skipped; first sampled 2026-12-12T01:05Z). An earlier sampling attempt the same day failed with a datasets-server timeout and the suite temporarily used authored personas; those were replaced by the sampled ones.
 
-## Raw cross-check (jp, cn, ca, de, fr) — raw-crosscheck.json
+## India suite (tasks-in/) — raw-in/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE and FR
+Fetched 2026-12-12 01:48:26–01:49:18 UTC (2026-12-12 10:48 KST) with GET requests only, through `InSamsungService`
+(`scripts/snapshot-in.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57 (flat buy page `/smartphones/galaxy-a57/buy/`, not under the series path), galaxy-a17 (flat buy page
+`/smartphones/galaxy-a17/buy/`) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and
+`lib_sku_SM-A576BLBFINS.json` (Galaxy A57 5G per-SKU page: schema.org offer ₹63,999, inStock; Toko does not know the
+INS-suffixed sitemap code, so no live fields). 21 facts, all verified. Source URLs: www.samsung.com/in/ buy and per-SKU
+pages and Toko `p1-smi-api-cdn.shop.samsung.com/tokocommercewebservices/v2/in/products?fields=SIMPLE_INFO`
+(`api.shop.samsung.com/.../v2/in` is a 403; the buy pages' Toko host is the p1-smi CDN). Prices are INR including 18 % GST
+(`taxInfos`: in-gst-tax 18).
+
+Not graded: trade-in amounts per device (GPV has no Indian store: sku-devices ind/in returns 404 TradeInDeviceNotFound;
+Toko `availableServices` says `tradein: false`; the only public figure is the buy page's "up to ₹69,800" notice),
+installments and offers. The Flip8 is the exception to the live path: its buy page carries no per-SKU price in BC_GROUP
+and Toko answers skeleton entries for all eight of its variant SKUs (its base code SM-F776B answers outOfStock with no
+price), so no Flip8 price is obtainable from the store.
+The IN personas are sampled from `nvidia/Nemotron-Personas-India` (`personas/sampled-in.json`, split en_IN, seed 20261212,
+7 personas, 0 skipped; sampled 2026-12-12T01:44:22Z). The dataset has no "train" split (splits are en_IN / hi_Deva_IN /
+hi_Latn_IN); `scripts/sample-personas.ts` gained an India profile and a `--split` option for it.
+
+## Raw cross-check (jp, cn, ca, de, fr, in) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR
+and IN
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -137,6 +159,7 @@ the body) and saves the bodies under `ground-truth/raw-<suite>/http/` (not commi
 with the same selector, and the fact's value has not changed since. Run 2026-12-11 23:23:46–23:24:49 UTC (2026-12-12
 08:23–08:24 KST): 55 bindings, all match. DE run 2026-12-11 23:43:43–23:44:11 UTC (2026-12-12 08:43–08:44 KST): 18
 bindings, all match; 73 in the digest.
+IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match; 111 in the digest.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

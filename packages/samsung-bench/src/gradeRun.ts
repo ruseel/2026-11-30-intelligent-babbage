@@ -15,10 +15,10 @@ const readTranscript = (f: string): Transcript | undefined => {
   }
 };
 
-/** Suite name from the task ids when there is no meta.json: q* = us, k* = kr, j* = jp, c* = cn, ca* = ca, de* = de, fr* = fr; us + kr alone = "all". */
+/** Suite name from the task ids when there is no meta.json: q* = us, k* = kr, j* = jp, c* = cn, ca* = ca, de* = de, fr* = fr, in* = in; us + kr alone = "all". */
 export const inferSuite = (ids: string[]): string => {
   const has = (p: RegExp) => ids.some((i) => p.test(i));
-  const names = [["us", /^q\d/], ["kr", /^k\d/], ["jp", /^j\d/], ["cn", /^c\d/], ["ca", /^ca\d/], ["de", /^de\d/], ["fr", /^fr\d/]].filter(([, p]) => has(p as RegExp)).map(([n]) => n as string);
+  const names = [["us", /^q\d/], ["kr", /^k\d/], ["jp", /^j\d/], ["cn", /^c\d/], ["ca", /^ca\d/], ["de", /^de\d/], ["fr", /^fr\d/], ["in", /^in\d/]].filter(([, p]) => has(p as RegExp)).map(([n]) => n as string);
   if (names.length === 0) return "us";
   if (names.join(",") === "us,kr") return "all";
   return names.join(",");

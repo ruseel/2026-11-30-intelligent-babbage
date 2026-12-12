@@ -10,6 +10,8 @@
  * `--dataset de` = nvidia/Nemotron-Personas-Germany, default out personas/sampled-de.json. (There is no Nemotron-Personas China
  * dataset; the cn suite's personas are authored, see personas/authored-cn.json.)
  * `--dataset fr` = nvidia/Nemotron-Personas-France, default out personas/sampled-fr.json.
+ * `--dataset in` = nvidia/Nemotron-Personas-India, default out personas/sampled-in.json. India has no "train" split:
+ * the English split is en_IN (Hindi: hi_Deva_IN, hi_Latn_IN), so the profile carries its split.
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.
@@ -20,7 +22,7 @@ import { dirname } from "node:path";
 const args = process.argv.slice(2);
 const opt = (k: string, d: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1]! : d; };
 
-type DatasetProfile = { id: string; total: number; keep: string[]; out: string; line: (r: any) => string };
+type DatasetProfile = { id: string; total: number; keep: string[]; out: string; line: (r: any) => string; split?: string };
 const US_KEEP = ["uuid", "persona", "professional_persona", "occupation", "age", "sex", "marital_status", "education_level", "city", "state", "zipcode", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 // Korea has district ("서울-강남구") / province ("서울") instead of city / state / zipcode, plus extra persona facets.
 const KR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "family_persona", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "family_type", "education_level", "district", "province", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
@@ -30,12 +32,15 @@ const JP_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "c
 const DE_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "kreis", "bundesland", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 // France has commune / departement instead of city / state, plus persona facets in French.
 const FR_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "commune", "departement", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
+// India has zone / state / district instead of city / state, plus persona facets in English.
+const IN_KEEP = ["uuid", "persona", "professional_persona", "travel_persona", "culinary_persona", "arts_persona", "sports_persona", "cultural_background", "hobbies_and_interests", "occupation", "age", "sex", "marital_status", "education_level", "zone", "state", "district", "country", "hobbies_and_interests_list", "skills_and_expertise_list", "career_goals_and_ambitions"];
 const PROFILES: Record<string, DatasetProfile> = {
   usa: { id: "nvidia/Nemotron-Personas-USA", total: 1_000_000, keep: US_KEEP, out: "personas/sampled.json", line: (r) => `${r.city}, ${r.state}` },
   kr: { id: "nvidia/Nemotron-Personas-Korea", total: 1_000_000, keep: KR_KEEP, out: "personas/sampled-kr.json", line: (r) => `${r.district}` },
   jp: { id: "nvidia/Nemotron-Personas-Japan", total: 1_000_000, keep: JP_KEEP, out: "personas/sampled-jp.json", line: (r) => `${r.prefecture} (${r.region})` },
   de: { id: "nvidia/Nemotron-Personas-Germany", total: 1_000_000, keep: DE_KEEP, out: "personas/sampled-de.json", line: (r) => `${r.kreis} (${r.bundesland})` },
   fr: { id: "nvidia/Nemotron-Personas-France", total: 1_000_000, keep: FR_KEEP, out: "personas/sampled-fr.json", line: (r) => `${r.commune} (${r.departement})` },
+  in: { id: "nvidia/Nemotron-Personas-India", total: 1_000_000, keep: IN_KEEP, out: "personas/sampled-in.json", line: (r) => `${r.district} (${r.state})`, split: "en_IN" },
 };
 const dsArg = opt("--dataset", "usa");
 const profile = PROFILES[dsArg] ?? Object.values(PROFILES).find((p) => p.id === dsArg);
@@ -54,7 +59,7 @@ const rnd = mulberry32(SEED);
 const seen = new Set<number>();
 
 async function fetchRow(offset: number): Promise<any> {
-  const url = `https://datasets-server.huggingface.co/rows?dataset=${encodeURIComponent(DATASET)}&config=default&split=train&offset=${offset}&length=1`;
+  const url = `https://datasets-server.huggingface.co/rows?dataset=${encodeURIComponent(DATASET)}&config=default&split=${profile.split ?? "train"}&offset=${offset}&length=1`;
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(url);
     if (res.ok) return (await res.json()).rows[0].row;
@@ -77,5 +82,5 @@ while (out.length < N) {
   console.log(offset, row.uuid, row.age, row.sex, row.occupation, profile.line(row));
 }
 mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, JSON.stringify({ dataset: DATASET, split: "train", seed: SEED, n: N, min_age: MIN_AGE, prng: "mulberry32", sampledAt: new Date().toISOString(), personas: out, skipped }, null, 2));
+writeFileSync(OUT, JSON.stringify({ dataset: DATASET, split: profile.split ?? "train", seed: SEED, n: N, min_age: MIN_AGE, prng: "mulberry32", sampledAt: new Date().toISOString(), personas: out, skipped }, null, 2));
 console.log(`wrote ${OUT}: ${out.length} personas, ${skipped.length} skipped`);

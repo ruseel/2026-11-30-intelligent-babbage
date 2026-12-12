@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE and FR services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR and IN services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -21,6 +21,7 @@ export const CN_ROOT = "https://www.samsung.com.cn/";
 export const CA_ROOT = "https://www.samsung.com/ca/";
 export const DE_ROOT = "https://www.samsung.com/de/";
 export const FR_ROOT = "https://www.samsung.com/fr/";
+export const IN_ROOT = "https://www.samsung.com/in/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -78,4 +79,19 @@ export const frRoutes = (): Record<string, [number, string]> => ({
   [`${FR_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/`]: [200, fixture("fr-sku-sm-a176bzkaeub.html")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/fr/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO": [200, fixture("fr-products-a17.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/fr/products?*": [200, fixture("fr-products-simple-info.json")],
+});
+
+export const inRoutes = (): Record<string, [number, string]> => ({
+  [`${IN_ROOT}sitemap.xml`]: [200, fixture("in-sitemap.xml")],
+  [`${IN_ROOT}b2c-sitemap.xml`]: [200, fixture("in-b2c-sitemap.xml")],
+  [`${IN_ROOT}top_sitemap.xml`]: [200, fixture("in-top-sitemap.xml")],
+  [`${IN_ROOT}im-sitemap.xml`]: [200, fixture("in-im-sitemap.xml")],
+  [IN_ROOT]: [200, fixture("in-home.html")],
+  [`${IN_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("in-buy-galaxy-z-flip8.html")],
+  [`${IN_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("in-buy-galaxy-s26.html")],
+  [`${IN_ROOT}smartphones/galaxy-a17/buy/`]: [200, fixture("in-buy-galaxy-a17.html")],
+  [`${IN_ROOT}smartphones/galaxy-a57/buy/`]: [200, fixture("in-buy-galaxy-a57.html")],
+  [`${IN_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/`]: [200, fixture("in-sku-sm-a576blbfins.html")],
+  "https://p1-smi-api-cdn.shop.samsung.com/tokocommercewebservices/v2/in/products?productCodes=SM-A576BLBFINS&fields=SIMPLE_INFO": [200, fixture("in-products-a57.json")],
+  "https://p1-smi-api-cdn.shop.samsung.com/tokocommercewebservices/v2/in/products?*": [200, fixture("in-products-simple-info.json")],
 });

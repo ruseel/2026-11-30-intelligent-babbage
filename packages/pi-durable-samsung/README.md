@@ -54,6 +54,13 @@ src/markets/fr/        FrSamsungService, createFrSamsungExtension(): samsung_fr_
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_fr_search_sku_pages / samsung_fr_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, unlike DE).
                        EUR including 20 % VAT. No trade-in: FR values only come from servicesv2. Export "pi-durable-samsung/fr".
+src/markets/in/        InSamsungService, createInSamsungExtension(): samsung_in_search / samsung_in_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_in_search_sku_pages / samsung_in_get_sku_page
+                       for per-SKU pages (Galaxy A57 5G: schema.org Product offer ₹63,999; Toko does not know the INS-suffixed
+                       sitemap codes, so no live fields there). INR including 18 % GST. Toko lives on the p1-smi CDN host
+                       (api.shop.samsung.com/.../v2/in is a 403). No trade-in: IN values only come from servicesv2.
+                       The Flip8 buy page carries no per-SKU price and Toko answers skeleton entries for its SKUs.
+                       Export "pi-durable-samsung/in".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
