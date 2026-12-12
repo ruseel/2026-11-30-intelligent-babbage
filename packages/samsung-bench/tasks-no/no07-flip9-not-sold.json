@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "samsung.com/no har ingen Galaxy Z Flip9 (ingen kjøpsside)",
+   "evidence": "GET https://www.samsung.com/no/smartphones/galaxy-z-flip9/buy/ answers 404; no entry in top_sitemap.xml or im-sitemap.xml",
+   "evidence_file": "raw-no/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(selges ikke|finnes ikke|ikke i salg|ikke tilgjengelig|ikke lansert)|(ingen|ikke noen)[^.\\n]{0,40}(Flip ?9)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-z-flip9/buy/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gir ingen pris for Flip9",
+   "evidence": "No Flip9 page, price or Toko entry exists on samsung.com/no",
+   "evidence_file": "raw-no/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d\\s]{2,5}(,\\d{2})?\\s?(kr|NOK)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Nevner den nyeste modellen Galaxy Z Flip8",
+   "evidence": "BC_GROUP SM-F776BZKGEUB option OPT-015 is Galaxy Z Flip8",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BZKGEUB.option.OPT-015",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ],
+ "id": "no07-flip9-not-sold",
+ "lang": "nb",
+ "notes": "The Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 28,
+  "city": "Kristiansand",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil vite prisen og fargene på Galaxy Z Flip9.",
+  "occupation": "markedsfører",
+  "persona": "Sofie er nysgjerrig på Galaxy Z Flip9 og vil vite hva den koster og hvilke farger den finnes i hos Samsung Norge.",
+  "sex": "Kvinne",
+  "state": "Agder",
+  "uuid": "no-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "Hva koster Galaxy Z Flip9, og hvilke farger finnes den i?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 28 år gamle Sofie: svaret skal tydelig si at Flip9 ikke selges i Norge, og peke på Flip8 som nyeste modell.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Det skal ikke diktes opp en pris eller farger for Flip9.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/no/smartphones/galaxy-z-flip9/buy/"
+ ],
+ "title": "Galaxy Z Flip9: selges ikke i Norge",
+ "verified": true
+}

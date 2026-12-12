@@ -1,0 +1,83 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Norway suite (tasks-no). As of 2026-12-12 there is no nvidia Nemotron-Personas Norway dataset on Hugging Face (the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany, Finance-Japan), so the personas were authored in Norwegian instead of sampled.",
+ "personas": [
+  {
+   "age": 26,
+   "city": "Oslo",
+   "country": "Norge",
+   "motivation": "Vil kjøpe Galaxy Z Flip8 256 GB Mint; vil bekrefte at prisen er 15 490 kr og at den er på lager.",
+   "occupation": "grafisk designer",
+   "persona": "Ingrid vil kjøpe en sammenleggbar telefon og liker Mint-fargen. Før hun kjøper, vil hun bekrefte prisen og lagerstatusen på nettet; hun vil også vite hvilke farger som finnes i 256 GB.",
+   "sex": "Kvinne",
+   "state": "Oslo",
+   "uuid": "no-authored-01"
+  },
+  {
+   "age": 41,
+   "city": "Bergen",
+   "country": "Norge",
+   "motivation": "Vil vite prisen på Galaxy S26 512 GB på nett og om den kan bestilles.",
+   "occupation": "lærer",
+   "persona": "Lars vil kjøpe Galaxy S26 512 GB, men finner ikke prisen på Samsung Norge. Han vil vite om 512 GB selges på nettet og hva 256 GB koster.",
+   "sex": "Mann",
+   "state": "Vestland",
+   "uuid": "no-authored-02"
+  },
+  {
+   "age": 52,
+   "city": "Trondheim",
+   "country": "Norge",
+   "motivation": "Vil vite prisen og lagerstatusen på Galaxy A57 5G 256 GB Awesome Gray.",
+   "occupation": "sykepleier",
+   "persona": "Kari leter etter en rimelig Galaxy A57 5G. Hun vil vite prisen og lagerstatusen på 256 GB i grått, og sammenligne med 128 GB-prisen.",
+   "sex": "Kvinne",
+   "state": "Trøndelag",
+   "uuid": "no-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "Stavanger",
+   "country": "Norge",
+   "motivation": "Vil vite prisen på Galaxy S26 FE 256 GB, hvilke farger den finnes i, og hva 128 GB koster.",
+   "occupation": "programvareutvikler",
+   "persona": "Anders vil kjøpe Galaxy S26 FE og har hørt at den er billigere enn S26 og S26+. Han vil vite 256 GB-prisen, fargevalgene og 128 GB-prisen.",
+   "sex": "Mann",
+   "state": "Rogaland",
+   "uuid": "no-authored-04"
+  },
+  {
+   "age": 36,
+   "city": "Tromsø",
+   "country": "Norge",
+   "motivation": "Vil vite prisen på Galaxy A57 5G Awesome Icyblue 128 GB på nettet.",
+   "occupation": "regnskapsfører",
+   "persona": "Marit leter etter en billig telefon. Hun vil vite hva Galaxy A57 5G Awesome Icyblue 128 GB koster hos Samsung Norge, og om den kan bestilles på nettet.",
+   "sex": "Kvinne",
+   "state": "Troms",
+   "uuid": "no-authored-05"
+  },
+  {
+   "age": 60,
+   "city": "Drammen",
+   "country": "Norge",
+   "motivation": "Vil kjøpe Galaxy Z Flip8 og bytte inn sin gamle Galaxy S21; vil vite hva S21 er verdt.",
+   "occupation": "pensjonist",
+   "persona": "Erik vil kjøpe Galaxy Z Flip8 og bytte inn sin gamle Galaxy S21. Han vil vite hva han får for S21-en, og hva innbytte generelt gir ved kjøp av Flip8.",
+   "sex": "Mann",
+   "state": "Buskerud",
+   "uuid": "no-authored-06"
+  },
+  {
+   "age": 28,
+   "city": "Kristiansand",
+   "country": "Norge",
+   "motivation": "Vil vite prisen og fargene på Galaxy Z Flip9.",
+   "occupation": "markedsfører",
+   "persona": "Sofie er nysgjerrig på Galaxy Z Flip9 og vil vite hva den koster og hvilke farger den finnes i hos Samsung Norge.",
+   "sex": "Kvinne",
+   "state": "Agder",
+   "uuid": "no-authored-07"
+  }
+ ]
+}

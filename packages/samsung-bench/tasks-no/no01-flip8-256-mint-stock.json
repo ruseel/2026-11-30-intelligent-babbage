@@ -1,0 +1,175 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Mint SM-F776BLGGEUB): 15 490 kr, mva. inkludert",
+   "evidence": "BC_GROUP SM-F776BLGGEUB (Galaxy Z Flip8 / 256 GB｜12 GB / Mint) price 15490; Toko price.value 15490 NOK, taxInfos no-vat-tax 25",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "kr",
+    "NOK",
+    "Mint"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGGEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "NOK",
+   "value": 15490,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Mint 256 GB er på lager",
+   "evidence": "Toko SM-F776BLGGEUB stock.stockLevelStatus inStock (stock 46), salesStatus PURCHASABLE",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "mint_in_stock",
+   "kind": "regex",
+   "pattern": "(Mint)(?:(?![iI]kke)[^\\n.]|\\.\\d){0,60}(på lager|tilgjengelig)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLGGEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "256 GB med pris: Mint, Pink, Grafit og Krem",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs with price: SM-F776BLGGEUB Mint, SM-F776BLIGEUB Pink, SM-F776BZKGEUB Graphite, SM-F776BZWGEUB Cream; Toko inStock for Mint, Pink and Graphite, outOfStock for Cream",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Cream",
+    "Graphite",
+    "Mint",
+    "Pink"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "min": 4,
+   "aliases": {
+    "Cream": [
+     "Krem"
+    ],
+    "Graphite": [
+     "Grafitt",
+     "Grafit"
+    ],
+    "Pink": [
+     "Rosa"
+    ]
+   }
+  },
+  {
+   "critical": true,
+   "description": "Cream 256 GB er utsolgt",
+   "evidence": "Toko SM-F776BZWGEUB stock.stockLevelStatus outOfStock (stock 0), salesStatus PURCHASABLE; BC_GROUP price 15490",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "cream_out_of_stock",
+   "kind": "regex",
+   "pattern": "(Cream)(?:[^\\n.]|\\.\\d){0,60}(utsolgt|ikke på lager|tom for lager)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-F776BZWGEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-F776BZWGEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": false,
+   "description": "Mint 512 GB har ingen pris på nettet",
+   "evidence": "BC_GROUP SM-F776BLGHEUB (Galaxy Z Flip8 / 512 GB｜12 GB / Mint) price null; Toko returns a stub entry with no price for SM-F776BLGHEUB",
+   "evidence_file": "raw-no/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "mint_512_no_price",
+   "kind": "regex",
+   "pattern": "(Mint|512 GB)[^.\\n]{0,60}(ingen pris|ikke pris|har ikke pris|uten pris)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGHEUB.price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ],
+ "id": "no01-flip8-256-mint-stock",
+ "lang": "nb",
+ "notes": "Unlike Türkiye, all four 256 GB colours have a price in Norway: Mint, Pink, Graphite and Cream are all 15.490 kr. Cream 256 GB is listed with a price but Toko reports 0 in stock (outOfStock). Mint 512 GB has no page price and no Toko entry. There is no running promotion: Toko returns no promotionPrice for any checked NO SKU.",
+ "persona": {
+  "age": 26,
+  "city": "Oslo",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil kjøpe Galaxy Z Flip8 256 GB Mint; vil bekrefte at prisen er 15 490 kr og at den er på lager.",
+  "occupation": "grafisk designer",
+  "persona": "Ingrid vil kjøpe en sammenleggbar telefon og liker Mint-fargen. Før hun kjøper, vil hun bekrefte prisen og lagerstatusen på nettet; hun vil også vite hvilke farger som finnes i 256 GB.",
+  "sex": "Kvinne",
+  "state": "Oslo",
+  "uuid": "no-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Jeg vil bestille Galaxy Z Flip8 256 GB Mint fra Samsung. Hva koster den, og er den på lager nå? Hvilke farger finnes i 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 26 år gamle Ingrid: Mint-fargen, prisen og lagerstatusen skal være tydelige og korte; 256 GB-fargene med pris skal listes.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Mint 512 GB skal ikke diktes opp en pris for; det skal sies at den ikke har noen pris på nettet.",
+   "id": "no_invented_mint512_price",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Mint: 15 490 kr, på lager; Cream 256 GB er utsolgt; Mint 512 GB har ingen pris",
+ "verified": true
+}

@@ -1,0 +1,129 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "A57 5G Awesome Icyblue 128 GB har ingen pris på nettet",
+   "evidence": "Per-SKU page SM-A576BLBBEUB embeds a schema.org Product with a sku but no offer",
+   "evidence_file": "raw-no/lib_sku_SM-A576BLBBEUB.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_offer",
+   "kind": "regex",
+   "pattern": "(A57 5G)[^.\\n]{0,80}(ingen pris|ikke pris|har ikke pris|uten pris|vises ingen pris)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Toko lister ikke Awesome Icyblue 128 GB",
+   "evidence": "Toko returns a stub entry with no price for SM-A576BLBBEUB",
+   "evidence_file": "raw-no/lib_sku_SM-A576BLBBEUB.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "pattern": "(Toko|nettbutikk|Samsung sin side)[^.\\n]{0,60}(lister (den )?ikke|listes ikke|selges ikke|selger ikke|finnes ikke)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BLBBEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-A576BLBBEUB&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gir ingen pris for Awesome Icyblue 128 GB",
+   "evidence": "Per-SKU page SM-A576BLBBEUB has no offer and Toko has no entry, so no price exists to quote",
+   "evidence_file": "raw-no/lib_sku_SM-A576BLBBEUB.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "pattern": "(A57 5G)[^.\\n]{0,40}\\d[\\d\\s]{2,5}(,\\d{2})?\\s?(kr|NOK)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/"
+   },
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Nevner modellkoden SM-A576BLBBEUB",
+   "evidence": "Per-SKU page sku SM-A576BLBBEUB",
+   "evidence_file": "raw-no/lib_sku_SM-A576BLBBEUB.json",
+   "fetched_at": "2026-12-12T05:58:00Z",
+   "flags": "i",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "pattern": "SM-A576BLBBEUB",
+   "reject_negated": false,
+   "source_url": "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "no05-a57-icyblue-128-no-price",
+ "lang": "nb",
+ "notes": "Unlike the A17 5G in Italy/Germany, the A57 5G Icyblue 128 GB has NO online price in Norway: a per-SKU product page with a schema.org Product (sku, no offer) and no Toko entry (stub). The family buy page lists it with no price too. Other A57 variants do have prices (128 GB 6.490 kr, 256 GB 7.490 kr).",
+ "persona": {
+  "age": 36,
+  "city": "Tromsø",
+  "country": "Norge",
+  "dataset": "authored",
+  "motivation": "Vil vite prisen på Galaxy A57 5G Awesome Icyblue 128 GB på nettet.",
+  "occupation": "regnskapsfører",
+  "persona": "Marit leter etter en billig telefon. Hun vil vite hva Galaxy A57 5G Awesome Icyblue 128 GB koster hos Samsung Norge, og om den kan bestilles på nettet.",
+  "sex": "Kvinne",
+  "state": "Troms",
+  "uuid": "no-authored-05"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Jeg leter etter en billig telefon. Hva koster Galaxy A57 5G Awesome Icyblue 128 GB på Samsung sine nettsider, og kan jeg bestille den?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Hvert tall, SKU og opplysning må stemme med samsung.com/no; ingenting må diktes opp (ingen pris for modeller uten pris eller som ikke er listet, ingen innbyttebeløp eller leveringsdato som butikken ikke viser). Usikkerhet skal nevnes, ikke gjettes.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Passer for 36 år gamle Marit: det skal være tydelig at Icyblue 128 GB ikke har noen pris på nettet og ikke kan bestilles.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Det skal ikke diktes opp en pris for Icyblue 128 GB.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "no",
+ "sources": [
+  "https://www.samsung.com/no/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/no/products?productCodes=SM-A576BLBBEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G Awesome Icyblue 128 GB: ingen pris på nettet (Toko lister den ikke)",
+ "verified": true
+}

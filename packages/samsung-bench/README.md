@@ -354,6 +354,29 @@ The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Tu
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
 
+## Norway suite (`--suite no`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-no/`, `site: "no"`, not part of `--suite all`. The pi-durable
+adapter routes it to `NoSamsungService` + `createNoSamsungExtension()` (`samsung_no_search`, `samsung_no_get_product`,
+`samsung_no_search_sku_pages`, `samsung_no_get_sku_page`) with its own limiter and cache scope. There is no NO trade-in tool:
+no public GET endpoint quotes a device (NO is not in the buy pages' `newHybrisGpvTradein` list, GPV `nor/no` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/no and NOK including 25 % VAT.
+
+7 Norwegian tasks (`lang: "nb"`), personas authored (`personas/authored-no.json`: there is no Nemotron-Personas Norway dataset on
+Hugging Face as of 2026-12-12):
+- no01: Flip8 256GB Mint is 15 490 kr and in stock; the priced 256GB colours are Mint, Pink, Graphite and Cream — Cream 256GB is out of stock, and Mint 512GB has no online price.
+- no02: Galaxy S26 White 512GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 13 490 kr. No out-of-stock SKU was found among the live-checked NO families, so this task uses the no-online-price variant.
+- no03: Galaxy A57 5G 256GB Awesome Gray is 7 490 kr and in stock (live Toko); the 128GB version is 6 490 kr. The A57 family buy page is listed in the im-sitemap; the model is also reachable through per-SKU pages.
+- no04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); 128GB is 9 490 kr. No shipping fact: Toko returns an empty shippingETA for every checked NO SKU.
+- no05: Galaxy A57 5G Awesome Icyblue 128GB has no online price in Norway (unlike the A17 5G, which does have one): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- no06: trade-in for an S21: only the page's "up to 1 749 kr" headline (tradeInDiscountPrice), no device quote (capability boundary).
+- no07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Norwegian krone notation ("15 490 kr", "10 690,00 kr") and Norwegian negations (ikke, ingen, utsolgt, utgått, ikke på lager, ikke tilgjengelig, ikke i salg).
+Fixtures: `test/fixtures/{reference,wrong}-answers-no.json`; tests: `test/suites-no.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-no.ts` (GET only), then `npm run validate -- --suite no`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
