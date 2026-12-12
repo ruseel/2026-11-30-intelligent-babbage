@@ -1,0 +1,126 @@
+{
+  "id": "uk04-s26fe-256",
+  "title": "Galaxy S26 FE 256GB: price and colours (sold on the galaxy-s26 buy page)",
+  "category": "availability",
+  "lang": "en",
+  "question": "What does the Galaxy S26 FE with 256GB cost on Samsung's UK website, and what colours does it come in? What about the 128GB version?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "fdf4c21a-7698-4b0e-8477-8cb653e186a1",
+    "row_offset": 367804,
+    "age": 73,
+    "sex": "Female",
+    "occupation": "Does not apply",
+    "city": "Mole Valley",
+    "state": "South East",
+    "country": "United Kingdom",
+    "persona": "Lucy is a curious, art-loving former homemaker who balances her physical limitations with a sophisticated, cosmopolitan appetite for philosophy and global travel.",
+    "motivation": "Curious former homemaker who wants the cheaper FE model and likes to know all the colours before choosing."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "price_256",
+      "description": "Galaxy S26 FE 256GB: £799 (all colours)",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-12T01:00:08Z",
+      "evidence": "BC_GROUP SM-S741BZKGEUB (Galaxy S26 FE / 256 GB | 8 GB / Graphite) price 799; Toko price.value 799 GBP",
+      "evidence_file": "raw-uk/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-S741BZKGEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-S741BZKGEUB.price.value"
+      },
+      "value": 799,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "£",
+        "GBP",
+        "Pound"
+      ],
+      "window": 40
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "set",
+      "id": "colours",
+      "description": "S26 FE colours: Pistachio, Graphite, Blueberry",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-12T01:00:08Z",
+      "evidence": "BC_GROUP Galaxy S26 FE SKUs in Pistachio, Graphite and Blueberry, all stockLevelStatus inStock",
+      "evidence_file": "raw-uk/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256 GB,stockLevelStatus=inStock).option.OPT-031"
+      },
+      "values": [
+        "Pistachio",
+        "Graphite",
+        "Blueberry"
+      ],
+      "min": 3,
+      "reject_negated": true
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "id": "price_128",
+      "description": "Galaxy S26 FE 128GB: £699",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-12T01:00:08Z",
+      "evidence": "BC_GROUP SM-S741BZKDEUB (Galaxy S26 FE / 128 GB | 8 GB / Graphite) price 699; Toko price.value 699 GBP",
+      "evidence_file": "raw-uk/lib_galaxy-s26_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-S741BZKDEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-S741BZKDEUB.price.value"
+      },
+      "value": 699,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "£",
+        "GBP",
+        "Pound"
+      ],
+      "window": 40
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (price and colours of the S26 FE 256GB, and the 128GB price) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "fe_on_s26_page",
+      "description": "Says the S26 FE is sold from the Galaxy S26 buy page, without inventing a separate S26 FE buy page.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-S741BZKGEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The S26 FE has no family buy page of its own in the UK; it is an OPT-015 option of the galaxy-s26 page (S26 FE 128GB £699, 256GB £799, 512GB £949)."
+}

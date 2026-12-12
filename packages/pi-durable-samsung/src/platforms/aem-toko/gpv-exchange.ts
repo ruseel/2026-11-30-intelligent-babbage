@@ -1,6 +1,11 @@
 /**
  * GPV trade-in exchange API (`gpvStoreDomain`, p1.ecom.samsung.com): the read-only list of devices Samsung takes in trade
  * for one SKU, with the API's own field names. The POST endpoints on this API (create-exchange, check-imei) are never built here.
+ *
+ * Two shapes of `discount_range` are served: JP's condition tiers {recycle, fair, good, upto} (upto = the maximum, equal to
+ * `estimated_discount.total`) and the UK's {min, max} (max = the maximum, equal to `estimated_discount.total`; min is the
+ * floor). The UK's `estimated_discount.exchange_discount` is {min, max} too, where JP's is a single amount. `parseSkuDevices`
+ * keeps both shapes; each market reads the fields its store serves.
  */
 import { SamsungApiError, type SamsungHttpClient } from "../../core/http.ts";
 import { SamsungLookupError } from "../../core/errors.ts";
@@ -9,7 +14,7 @@ import type { AemTokoSite } from "./site.ts";
 
 export type GpvAmount = { amount: number; currency: string };
 
-/** One device in the trade-in price map. `discount_range` is the credit by condition: `upto` (the maximum, equal to `estimated_discount.total`), then good, fair and recycle. */
+/** One device in the trade-in price map. JP `discount_range` is the credit by condition: `upto` (the maximum, equal to `estimated_discount.total`), then good, fair and recycle. The UK serves `min` (the floor) and `max` (the maximum, equal to `estimated_discount.total`) instead. */
 export type GpvSkuDevice = {
   id: string;
   category: string;
@@ -17,8 +22,8 @@ export type GpvSkuDevice = {
   name: string;
   memory: string;
   model: string;
-  estimated_discount: { exchange_value: GpvAmount; exchange_discount: GpvAmount; total: GpvAmount };
-  discount_range: { recycle: GpvAmount; fair: GpvAmount; good: GpvAmount; upto: GpvAmount };
+  estimated_discount: { exchange_value: GpvAmount; exchange_discount: GpvAmount | { min: GpvAmount; max: GpvAmount }; total: GpvAmount };
+  discount_range: { recycle?: GpvAmount; fair?: GpvAmount; good?: GpvAmount; upto?: GpvAmount; min?: GpvAmount; max?: GpvAmount };
   tenant_id: string;
 };
 
@@ -57,5 +62,8 @@ const amount = (a: unknown) => typeof (a as GpvAmount | undefined)?.amount === "
 function isDevice(d: unknown): d is GpvSkuDevice {
   const x = d as Partial<GpvSkuDevice> | null;
   const r = x?.discount_range;
-  return typeof x?.id === "string" && typeof x.name === "string" && amount(x.estimated_discount?.total) && !!r && amount(r.upto) && amount(r.good) && amount(r.fair) && amount(r.recycle);
+  // JP: all four condition tiers; UK: min and max only. Either shape counts; anything else is dropped.
+  const jp = !!r && amount(r.upto) && amount(r.good) && amount(r.fair) && amount(r.recycle);
+  const uk = !!r && amount(r.min) && amount(r.max);
+  return typeof x?.id === "string" && typeof x.name === "string" && amount(x.estimated_discount?.total) && (jp || uk);
 }

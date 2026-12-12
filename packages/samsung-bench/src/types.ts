@@ -119,11 +119,11 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "uk";
 
 export type PersonaRef = {
   /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada); such personas have no row_offset. */
-  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "authored";
+  dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "nvidia/Nemotron-Personas-UK" | "authored";
   uuid: string;
   row_offset?: number;
   age: number;

@@ -12,11 +12,12 @@ import type { Task } from "./types.ts";
  *   de = tasks-de/  (samsung.com/de in German, sampled personas (Nemotron-Personas-Germany), samsung_de_* tools)
  *   fr = tasks-fr/  (samsung.com/fr in French, sampled personas (Nemotron-Personas-France), samsung_fr_* tools)
  *   in = tasks-in/  (samsung.com/in in English, sampled personas (Nemotron-Personas-India), samsung_in_* tools)
+ *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", uk: "tasks-uk" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr and in storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in and uk storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `uk`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -25,7 +26,7 @@ export function loadTasks(dir: string, filter?: string[]): Task[] {
   return tasks.filter((t) => filter.some((x) => t.id === x || t.id.startsWith(x)));
 }
 
-/** Directories of a suite spec: "us" | "kr" | "jp" | "cn" | "ca" | "de" | "all" (= us,kr), or a comma list "us,jp". */
+/** Directories of a suite spec: "us" | "kr" | "jp" | "cn" | "ca" | "de" | "uk" | "all" (= us,kr), or a comma list "us,jp". */
 export function suiteDirs(root: string, suite: string): string[] {
   const names = suite === "all" ? ALL_SUITES : suite.split(",").map((s) => s.trim());
   return names.map((n) => {
@@ -61,5 +62,6 @@ export function personaSummary(t: Task): string {
   if (p.country === "France") return `${p.age} ans, ${p.sex === "Femme" ? "femme" : "homme"}${p.occupation ? `, ${p.occupation}` : ""}, habite à ${p.city} (${p.state}, France). ${p.persona}`;
   if (p.country === "India") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city} district, ${p.state} (India). ${p.persona}`;
   if (p.country === "Canada") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city}, ${p.state} (Canada). ${p.persona}`;
+  if (p.country === "United Kingdom") return `${p.age}-year-old ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Does not apply" ? ` ${p.occupation}` : ""}, lives in ${p.city}, ${p.state} (United Kingdom). ${p.persona}`;
   return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation.replace(/_/g, " ")} in ${p.city}, ${p.state}. ${p.persona}`;
 }

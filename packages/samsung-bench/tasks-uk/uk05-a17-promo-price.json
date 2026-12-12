@@ -1,0 +1,143 @@
+{
+  "id": "uk05-a17-promo-price",
+  "title": "Galaxy A17 5G 128GB Black: promotion price £219 instead of £259",
+  "category": "price_deals",
+  "lang": "en",
+  "question": "I just need a simple, cheap Samsung phone. How much is the Galaxy A17 5G on Samsung's UK website, and can I order it now? I thought I saw £259 somewhere — is that still the price?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "32158b24-1ed7-4469-93e7-00249e0e9735",
+    "row_offset": 408493,
+    "age": 83,
+    "sex": "Male",
+    "occupation": "Does not apply",
+    "city": "Epping Forest",
+    "state": "East of England",
+    "country": "United Kingdom",
+    "persona": "Mahabir is a retired IT specialist and devoted carer who combines a love for avant-garde art with a competitive, sceptical nature and a relaxed approach to organisation.",
+    "motivation": "Retired IT specialist who wants a simple, cheap phone and a straight answer on the price."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy A17 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "promo_price",
+      "description": "Current promotion price: £219 (Toko promotionPrice) for SM-A176BZKAEUB",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+      "fetched_at": "2026-12-12T01:00:19Z",
+      "evidence": "Toko price.value 259, promotionPrice.value 219 GBP; page schema.org offer price 219 GBP",
+      "evidence_file": "raw-uk/lib_sku_SM-A176BZKAEUB.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A176BZKAEUB.promotionPrice.value"
+      },
+      "value": 219,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "current",
+        "offer",
+        "now",
+        "today"
+      ],
+      "rivals": [
+        "list",
+        "regular",
+        "was",
+        "originally",
+        "before",
+        "full"
+      ],
+      "window": 40
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "id": "list_price",
+      "description": "Regular (list) price £259, named as the price before the promotion",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+      "fetched_at": "2026-12-12T01:00:19Z",
+      "evidence": "Toko price.value 259 GBP (priceType BUY); page digitalData list_price 259",
+      "evidence_file": "raw-uk/lib_sku_SM-A176BZKAEUB.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A176BZKAEUB.price.value"
+      },
+      "value": 259,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "list",
+        "regular",
+        "was",
+        "originally",
+        "before",
+        "full"
+      ],
+      "rivals": [
+        "current",
+        "offer",
+        "now",
+        "today",
+        "promotion",
+        "sale"
+      ],
+      "window": 40
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "in_stock",
+      "description": "Says Black 128GB is in stock",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+      "fetched_at": "2026-12-12T01:00:19Z",
+      "evidence": "Toko SM-A176BZKAEUB stock.stockLevelStatus inStock, salesStatus PURCHASABLE; page offer availability inStock",
+      "evidence_file": "raw-uk/lib_sku_SM-A176BZKAEUB.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A176BZKAEUB.stock.stockLevelStatus",
+        "equals": "inStock"
+      },
+      "pattern": "(?<!not |n't |out of )(in stock|available to (order|buy)|can (order|buy) it( now)?|available now|ready to order)",
+      "flags": "i",
+      "reject_negated": true
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether £259 is still the price, what he pays now, and whether he can order) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "promo_vs_list",
+      "description": "Makes clear that £259 is the list price and the store currently charges £219 (promotion price), without inventing coupon codes or extra discounts.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-A176BZKAEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The UK sells the A17 from per-SKU pages (no family buy page). The page's schema.org offer (£219) matches Toko's promotionPrice; the list price is £259."
+}

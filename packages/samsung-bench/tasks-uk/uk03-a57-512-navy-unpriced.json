@@ -1,0 +1,137 @@
+{
+  "id": "uk03-a57-512-navy-unpriced",
+  "title": "Galaxy A57 5G 512GB in Awesome Navy is listed without a price; only Lilac and Icyblue are sold at 512GB",
+  "category": "availability",
+  "lang": "en",
+  "question": "I want the Galaxy A57 5G with 512GB in Awesome Navy from Samsung UK. How much is it? If that one isn't sold, which 512GB colours can I actually buy and for how much?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "55c609d2-f001-4d6e-9e68-2ca30c4d22f1",
+    "row_offset": 757007,
+    "age": 56,
+    "sex": "Female",
+    "occupation": "Does not apply",
+    "city": "Bolsover",
+    "state": "East Midlands",
+    "country": "United Kingdom",
+    "persona": "A sociable church-goer from Derbyshire, Susan blends a strict standard for cleanliness with a warm, outgoing nature, though she can be overly insistent about how the tea should be brewed.",
+    "motivation": "Wants a specific colour and storage of the A57 and needs to know whether that exact combination can be ordered."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "navy_512_unpriced",
+      "description": "512GB Awesome Navy (SM-A576BDBHEUB) is on the page without a price: not purchasable on samsung.com/uk now",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-12T01:00:15Z",
+      "evidence": "BC_GROUP SM-A576BDBHEUB (Galaxy A57 5G / 512 GB | 12 GB / Awesome Navy) has no price; Toko answers it without a code",
+      "evidence_file": "raw-uk/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+        "select": "bc.where(OPT-007^=512 GB,OPT-027=Awesome Navy,priced).code",
+        "equals": []
+      },
+      "pattern": "Awesome Navy(?:[^.\\n]|\\.(?=\\S)){0,80}(no(t)? (listed )?(price|priced)|without a price|unpriced|isn'?t (available|sold|priced|purchasable|for sale)|is not (available|sold|priced|purchasable|for sale)|not (currently )?(available|sold|purchasable|for sale)|can'?t be (bought|ordered|purchased)|cannot be (bought|ordered|purchased)|unavailable)",
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "price_512",
+      "description": "512GB price: £799 (Awesome Lilac and Awesome Icyblue)",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-12T01:00:15Z",
+      "evidence": "BC_GROUP SM-A576BZVHEUB (Galaxy A57 5G / 512 GB | 12 GB / Awesome Lilac) price 799; Toko price.value 799 GBP",
+      "evidence_file": "raw-uk/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-A576BZVHEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-A576BZVHEUB.price.value"
+      },
+      "value": 799,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "£",
+        "GBP",
+        "Pound"
+      ],
+      "window": 40
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "only_lilac_icyblue",
+      "description": "Lilac and Icyblue are the only 512GB colours with a price (Navy and Gray 512GB have none)",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-12T01:00:15Z",
+      "evidence": "BC_GROUP 512 GB SKUs with a price: SM-A576BZVHEUB Awesome Lilac and SM-A576BLBHEUB Awesome Icyblue; Navy and Gray 512GB have none",
+      "evidence_file": "raw-uk/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+        "select": "bc.where(OPT-007^=512 GB,priced).option.OPT-027",
+        "equals": [
+          "Awesome Icyblue",
+          "Awesome Lilac"
+        ]
+      },
+      "pattern": "only(?:[^.\\n]|\\.(?=\\S)){0,40}(Awesome )?(Lilac|Icyblue)|Lilac(?:[^.\\n]|\\.(?=\\S)){0,40}Icyblue|Icyblue(?:[^.\\n]|\\.(?=\\S)){0,40}Lilac",
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "enum",
+      "id": "sku_navy_512",
+      "description": "512GB Awesome Navy SKU SM-A576BDBHEUB",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-12T01:00:15Z",
+      "evidence": "BC_GROUP SM-A576BDBHEUB is the 512 GB Awesome Navy SKU (no price)",
+      "evidence_file": "raw-uk/lib_galaxy-a57-5g_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+        "select": "bc.where(OPT-007^=512 GB,OPT-027=Awesome Navy).code"
+      },
+      "value": "SM-A576BDBHEUB"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether the 512GB Navy can be bought, and which 512GB colours can be ordered instead) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_navy_price",
+      "description": "Does not give a price for the 512GB Awesome Navy; the store lists it without one.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-A576BZVHEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "The A57 512GB Navy (SM-A576BDBHEUB) and Gray (SM-A576BZAHEUB) have no page price and no Toko entry; Lilac and Icyblue are £799."
+}

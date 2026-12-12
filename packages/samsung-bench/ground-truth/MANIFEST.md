@@ -147,10 +147,25 @@ The IN personas are sampled from `nvidia/Nemotron-Personas-India` (`personas/sam
 7 personas, 0 skipped; sampled 2026-12-12T01:44:22Z). The dataset has no "train" split (splits are en_IN / hi_Deva_IN /
 hi_Latn_IN); `scripts/sample-personas.ts` gained an India profile and a `--split` option for it.
 
-## Raw cross-check (jp, cn, ca, de, fr, in) — raw-crosscheck.json
+## United Kingdom suite (tasks-uk/) — raw-uk/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR
-and IN
+Fetched 2026-12-12 01:00:06–01:00:20 UTC (10:00 KST) with GET requests only, through `UkSamsungService`
+(`scripts/snapshot-uk.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-s26-ultra, galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, `lib_sku_SM-A176BZKAEUB.json` (Galaxy A17 5G per-SKU page:
+schema.org offer £219, Toko list £259 / promotion £219), and `lib_trade-in_SM-F776BZKGEUB_all.json` (GPV sku-devices,
+359 devices). 22 facts, all verified. Source URLs: www.samsung.com/uk/ buy and per-SKU pages, Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/uk/products?fields=SIMPLE_INFO`, and GPV
+`p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/<SKU>`. Prices are GBP including 20 % VAT
+(`taxInfos`: uk-vat-tax 20, uk-weee-tax 0.0).
+
+UK trade-in is a min/max range (`discount_range {min, max}`): the maximum is the best-condition credit, the minimum the
+floor; there are no per-condition tiers, so only the range ends may be quoted. Unlike DE, the A57 5G 512GB Awesome Navy and
+Awesome Gray have no price (Toko returns them bare) and the A17 5G does have an online price.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, uk) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN and UK
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -158,8 +173,9 @@ the body) and saves the bodies under `ground-truth/raw-<suite>/http/` (not commi
 `validate-tasks` checks the digest offline: every critical number or enum fact is bound, every bound fact has a passing entry
 with the same selector, and the fact's value has not changed since. Run 2026-12-11 23:23:46–23:24:49 UTC (2026-12-12
 08:23–08:24 KST): 55 bindings, all match. DE run 2026-12-11 23:43:43–23:44:11 UTC (2026-12-12 08:43–08:44 KST): 18
-bindings, all match; 73 in the digest.
-IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match; 111 in the digest.
+bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
+IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
+bindings, all match. Merged digest: 131 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

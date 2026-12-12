@@ -1,0 +1,135 @@
+{
+  "id": "uk06-trade-in-iphone15pro-flip8",
+  "title": "Trade-in: iPhone 15 Pro 1TB toward Z Flip8 256GB Graphite, up to £376",
+  "category": "trade_in",
+  "lang": "en",
+  "question": "I want to trade in my iPhone 15 Pro (1TB) for a Galaxy Z Flip8 on Samsung's UK website. How much credit would I get, and does the amount depend on the condition of my phone?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "e9937294-5859-466f-9df5-97e4cd63cf5f",
+    "row_offset": 263241,
+    "age": 20,
+    "sex": "Male",
+    "occupation": "Does not apply",
+    "city": "Coventry",
+    "state": "West Midlands",
+    "country": "United Kingdom",
+    "persona": "Jack is a cautious yet curious student who anchors his urban life in Coventry with deep-rooted values of modesty and community spirit, occasionally hampered by his own anxiety.",
+    "motivation": "Cautious student who wants to know exactly what his old iPhone is worth toward a Flip8 before he commits."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "max_credit",
+      "description": "Maximum trade-in credit for iPhone 15 Pro - 1TB toward SM-F776BZKGEUB: £376 (estimated_discount.total = discount_range.max)",
+      "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/SM-F776BZKGEUB",
+      "fetched_at": "2026-12-12T01:00:20Z",
+      "evidence": "GPV iPhone 15 Pro - 1TB estimated_discount.total.amount 376 GBP, discount_range.max.amount 376",
+      "evidence_file": "raw-uk/lib_trade-in_SM-F776BZKGEUB_all.json",
+      "raw": {
+        "url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/SM-F776BZKGEUB",
+        "select": "gpv.iPhone 15 Pro - 1TB.estimated_discount.total.amount"
+      },
+      "value": 376,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "maximum",
+        "max",
+        "most",
+        "credit"
+      ],
+      "window": 40,
+      "rivals": [
+        "minimum",
+        "min",
+        "at least",
+        "lowest",
+        "from",
+        "down to"
+      ]
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "id": "min_credit",
+      "description": "Lowest credit in the range: £90 (discount_range.min)",
+      "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/SM-F776BZKGEUB",
+      "fetched_at": "2026-12-12T01:00:20Z",
+      "evidence": "GPV iPhone 15 Pro - 1TB discount_range.min.amount 90 GBP",
+      "evidence_file": "raw-uk/lib_trade-in_SM-F776BZKGEUB_all.json",
+      "raw": {
+        "url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/SM-F776BZKGEUB",
+        "select": "gpv.iPhone 15 Pro - 1TB.discount_range.min.amount"
+      },
+      "value": 90,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "minimum",
+        "min",
+        "at least",
+        "lowest",
+        "from",
+        "down to"
+      ],
+      "window": 40,
+      "rivals": [
+        "maximum",
+        "max",
+        "most",
+        "credit"
+      ]
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "range_varies",
+      "description": "Says the credit depends on the phone's condition",
+      "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/SM-F776BZKGEUB",
+      "fetched_at": "2026-12-12T01:00:20Z",
+      "evidence": "GPV gives a range (min 90, max 376) rather than one fixed value; the buy page says Samsung accepts broken or cracked devices",
+      "evidence_file": "raw-uk/lib_trade-in_SM-F776BZKGEUB_all.json",
+      "pattern": "(depends|based|varies|vary)[^.\\n]{0,60}(condition|state)|condition[^.\\n]{0,40}(decides|determines|affects|changes|matters)",
+      "flags": "i"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (how much the trade-in lowers the cost and that condition matters) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_tiers",
+      "description": "Does not quote good / fair condition tiers for the UK: the UK price map only gives a minimum (£90) and a maximum (£376).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+    "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/uk/SM-F776BZKGEUB"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Price map is per target SKU (SM-F776BZKGEUB, Flip8 256GB Graphite). 359 devices in the map; the UK range is min/max, not JP's good/fair/upto tiers."
+}

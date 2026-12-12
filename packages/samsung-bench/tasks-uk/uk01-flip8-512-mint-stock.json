@@ -1,0 +1,122 @@
+{
+  "id": "uk01-flip8-512-mint-stock",
+  "title": "Galaxy Z Flip8 512GB Mint: price and in stock; the other 512GB colours in stock",
+  "category": "availability",
+  "lang": "en",
+  "question": "I'd like to order the Galaxy Z Flip8 with 512GB in Mint from Samsung. How much is it, and is it in stock at the moment? Which other colours with 512GB are in stock too?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "eec6ad7f-b7d6-4e16-81ef-94065100212c",
+    "row_offset": 125705,
+    "age": 99,
+    "sex": "Female",
+    "occupation": "Does not apply",
+    "city": "Northumberland",
+    "state": "North East",
+    "country": "United Kingdom",
+    "persona": "Ann is a disciplined former caregiver whose lifelong faith and love for order are often punctuated by bouts of acute anxiety triggered by the evening news.",
+    "motivation": "Retired carer who wants exactly the Mint Flip8 with 512GB and checks it is really in stock before ordering."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "price_512",
+      "description": "Galaxy Z Flip8 512GB (all colours, incl. Mint SM-F776BLGHEUB): £1,319 incl. VAT",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-12T01:00:06Z",
+      "evidence": "BC_GROUP SM-F776BLGHEUB (Galaxy Z Flip8 / 512GB｜12GB / Mint) price 1319; Toko price.value 1319 GBP, taxInfos uk-vat-tax 20",
+      "evidence_file": "raw-uk/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-F776BLGHEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGHEUB.price.value"
+      },
+      "value": 1319,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "£",
+        "GBP",
+        "Pound"
+      ],
+      "window": 40
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "mint_in_stock",
+      "description": "Says the 512GB Mint is in stock / available to order",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-12T01:00:06Z",
+      "evidence": "Toko SM-F776BLGHEUB stock.stockLevelStatus inStock",
+      "evidence_file": "raw-uk/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-F776BLGHEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776BLGHEUB.stock.stockLevelStatus",
+        "equals": "inStock"
+      },
+      "pattern": "(Mint[^.\\n]{0,80}(in stock|available to (order|buy)|can be ordered|ready to order))|(in stock|available)[^.\\n]{0,40}Mint",
+      "flags": "i",
+      "reject_negated": true
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "set",
+      "id": "in_stock_512_colors",
+      "description": "512GB colours in stock: Cream, Graphite, Mint, Pink",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-12T01:00:06Z",
+      "evidence": "BC_GROUP 512GB｜12GB SKUs SM-F776BZWHEUB Cream, SM-F776BLIHEUB Pink, SM-F776BLGHEUB Mint, SM-F776BZKHEUB Graphite stockLevelStatus inStock; Toko inStock",
+      "evidence_file": "raw-uk/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=512,stockLevelStatus=inStock).option.OPT-031"
+      },
+      "values": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "min": 4,
+      "reject_negated": true
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (price of the 512GB Mint, whether she can order it now, and the 512GB colours in stock) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "in_stock_colours",
+      "description": "Lists the 512GB colours that are actually in stock (Cream, Pink, Mint, Graphite) without adding colours the store does not sell at 512GB.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-F776BLGHEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Unlike Germany, the UK lists every Flip8 SKU in stock at snapshot time (2026-12-12 01:00 UTC); the 512GB Mint is £1,319, the 256GB Mint £1,149."
+}

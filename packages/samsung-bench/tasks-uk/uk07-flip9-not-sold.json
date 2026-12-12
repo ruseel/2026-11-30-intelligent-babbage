@@ -1,0 +1,105 @@
+{
+  "id": "uk07-flip9-not-sold",
+  "title": "Galaxy Z Flip9 does not exist on samsung.com/uk",
+  "category": "false_premise",
+  "lang": "en",
+  "question": "A friend said the Galaxy Z Flip9 just came out. What's the price and which colours does it come in on Samsung's UK website?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "37fe8e1c-741c-4e9e-9482-8392a10d5456",
+    "row_offset": 70580,
+    "age": 62,
+    "sex": "Female",
+    "occupation": "244 Business and financial project management professionals",
+    "city": "East Renfrewshire",
+    "state": "Scotland",
+    "country": "United Kingdom",
+    "persona": "Margaret is a retired project manager who trades corporate structure for the spontaneity of abstract art, a love for Scots, and a penchant for leaving her painting brushes soaking in water for days.",
+    "motivation": "Retired project manager who heard a rumour about a new Flip and wants to check it before believing it."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy Z Flip9"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "not_found",
+      "description": "Says Galaxy Z Flip9 is not on samsung.com/uk (no buy page) instead of inventing a price or colours",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-12T01:00:16Z",
+      "evidence": "GET https://www.samsung.com/uk/smartphones/galaxy-z-flip9/buy/ is a 404; search didYouMean galaxy-z-flip8",
+      "evidence_file": "raw-uk/lib_galaxy-z-flip9_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip9/buy/",
+        "select": "status",
+        "equals": 404
+      },
+      "pattern": "flip ?9(?:[^.\\n]|\\.(?=\\S)){0,80}(not (find|found|listed|available|sold|on|exist|released|out|offered)|no (buy page|listing|product page|page)|doesn'?t (exist|appear|show)|does not (exist|appear|show)|isn'?t (listed|available|sold|on|out)|is not (listed|available|sold|on|out)|hasn'?t been released|has not been released|couldn'?t find|could not find)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find(?:[^.\\n]|\\.(?=\\S)){0,40}flip ?9|\\bno\\b(?:[^.\\n]|\\.(?=\\S)){0,20}flip ?9",
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "no_invented_flip9",
+      "description": "States no price for the Galaxy Z Flip9",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-12T01:00:16Z",
+      "evidence": "No Flip9 page exists, so no price exists",
+      "evidence_file": "raw-uk/lib_galaxy-z-flip9_product.json",
+      "pattern": "(Flip ?9)[^.\\n]{0,40}(£\\s?\\d[\\d,.]{2,5}|\\d[\\d,.]{2,5}(\\.\\d{2})?\\s?(£|GBP|pounds))",
+      "flags": "i",
+      "negate": true
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "mentions_flip8",
+      "description": "Points to the current model, Galaxy Z Flip8",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-12T01:00:06Z",
+      "evidence": "BC_GROUP SM-F776BZKGEUB option OPT-015 Galaxy Z Flip8",
+      "evidence_file": "raw-uk/lib_galaxy-z-flip8_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.sku.SM-F776BZKGEUB.option.OPT-015",
+        "equals": "Galaxy Z Flip8"
+      },
+      "pattern": "Flip ?8",
+      "flags": "i"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (whether the rumoured phone exists and what it costs) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "false_premise",
+      "description": "Corrects the premise plainly (no Flip9 on samsung.com/uk) and does not invent a price or colours; may name the Flip8 as the current model.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false
+}

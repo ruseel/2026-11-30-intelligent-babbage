@@ -8,13 +8,13 @@ import { skuDevicesBase } from "./gpv-exchange.ts";
 
 export type AemTokoSite = {
   siteCode: string;
-  /** Root of the AEM pages (sitemaps, home page, /buy/ pages). JP, CA and DE pages live under /jp/, /ca/ and /de/; CN pages have no site prefix. */
+  /** Root of the AEM pages (sitemaps, home page, /buy/ pages). JP, CA, DE and UK pages live under /jp/, /ca/, /de/ and /uk/; CN pages have no site prefix. */
   pageRoot: string;
-  /** Toko Commerce origin. JP, CA and DE: api.shop.samsung.com; CN: newBcStoreDomain. */
+  /** Toko Commerce origin. JP, CA, DE and UK: api.shop.samsung.com; CN: newBcStoreDomain. */
   tokoOrigin: string;
   /** GPV trade-in exchange API, only on sites in the page's newHybrisGpvTradein list. `country` is countryIsoCode lower-cased. */
   exchange?: { origin: string; country: string };
-  /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA and DE list their family /buy/ pages only in top_sitemap.xml. */
+  /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA, DE and UK list their family /buy/ pages only in top_sitemap.xml. */
   extraSitemaps?: readonly string[];
 };
 
@@ -36,6 +36,10 @@ export type AemTokoSite = {
  * base code SM-F776B answers outOfStock with no price — so no per-SKU Flip8 price is obtainable from the store. in is
  * not in the newHybrisGpvTradein list; sku-devices ind/in is a 404 (TradeInDeviceNotFound) and gbr/in a 404
  * (StorePromoDetailsNotFound). IN trade-in values only come from servicesv2, so IN has no exchange entry.
+ * UK, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/uk; uk IS in the buying tool's
+ * newHybrisGpvTradein list (["uk", "ie", "jp", "be", "be_fr", "nl"], countryIsoCode GBR) and sku-devices for gbr/uk answers
+ * (359 devices for SM-F776BZKGEUB, GBP). UK discount_range is {min, max}, not JP's {recycle, fair, good, upto}, and
+ * exchange_discount is {min, max} too; see gpv-exchange.ts.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -43,6 +47,7 @@ export const AEM_TOKO_SITES = {
   de: { siteCode: "de", pageRoot: "https://www.samsung.com/de/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   fr: { siteCode: "fr", pageRoot: "https://www.samsung.com/fr/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   in: { siteCode: "in", pageRoot: "https://www.samsung.com/in/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", exchange: { origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn" },
 } as const satisfies Record<string, AemTokoSite>;
 

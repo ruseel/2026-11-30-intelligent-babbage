@@ -1,0 +1,73 @@
+[
+ {
+  "availableCoupons": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "SIM Plan"
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In"
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+"
+    },
+    "validity": false
+   }
+  ],
+  "buyBackPrice": 0.0,
+  "code": "SM-A176BZKAEUB",
+  "freeMonths": 0,
+  "isComingSoon": false,
+  "lowestInstallmentAmount": "73.0",
+  "lowestInstallmentAmountTenure": 3,
+  "price": {
+   "currencyIso": "GBP",
+   "value": 259.0,
+   "priceType": "BUY",
+   "formattedValue": "\u00a3259.00"
+  },
+  "promotionPrice": {
+   "currencyIso": "GBP",
+   "value": 219.0,
+   "priceType": "BUY",
+   "formattedValue": "\u00a3219.00"
+  },
+  "salesStatus": "PURCHASABLE",
+  "shippingETA": "",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 40,
+   "isValueRounded": false
+  },
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM_PLAN"
+  ],
+  "taxInfos": [
+   {
+    "code": "uk-weee-tax",
+    "value": 0.0,
+    "absolute": true
+   },
+   {
+    "code": "uk-vat-tax",
+    "value": 20.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false
+ }
+]

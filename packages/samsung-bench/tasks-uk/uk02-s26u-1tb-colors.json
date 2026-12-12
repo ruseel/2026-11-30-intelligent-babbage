@@ -1,0 +1,129 @@
+{
+  "id": "uk02-s26u-1tb-colors",
+  "title": "Galaxy S26 Ultra 1TB: price and colours; 256GB for comparison",
+  "category": "availability",
+  "lang": "en",
+  "question": "I'm looking at the Galaxy S26 Ultra with 1TB on Samsung's UK website. How much is it, which colours can I get it in, and what would the 256GB version cost instead?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-UK",
+    "uuid": "9877aef8-0c0a-4c92-b95d-c88438ef5147",
+    "row_offset": 954635,
+    "age": 48,
+    "sex": "Female",
+    "occupation": "412 Administrative occupations: Finance",
+    "city": "Renfrewshire",
+    "state": "Scotland",
+    "country": "United Kingdom",
+    "persona": "Maxine is a reserved, art-loving finance professional and lone parent who balances high-level analytical skills with a cluttered desk and a prone-to-worry disposition.",
+    "motivation": "Finance professional and lone parent who stores years of family photos and video, so the biggest storage matters most."
+  },
+  "site": "uk",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "price_1tb",
+      "description": "Galaxy S26 Ultra 1TB (all colours): £1,859 incl. VAT",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-12T01:00:10Z",
+      "evidence": "BC_GROUP SM-S948BZKHEUB (Galaxy S26 Ultra / 1TB | 16GB / Black) price 1859; Toko price.value 1859 GBP, taxInfos uk-vat-tax 20",
+      "evidence_file": "raw-uk/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-S948BZKHEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-S948BZKHEUB.price.value"
+      },
+      "value": 1859,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "£",
+        "GBP",
+        "Pound"
+      ],
+      "window": 40
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "set",
+      "id": "colours_1tb",
+      "description": "1TB colours: Black, Silver Shadow, Cobalt Violet, Sky Blue, Pink Gold, White",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-12T01:00:10Z",
+      "evidence": "BC_GROUP 1TB | 16GB SKUs in Black, Silver Shadow, White, Cobalt Violet, Sky Blue, Pink Gold, all stockLevelStatus inStock; Toko inStock",
+      "evidence_file": "raw-uk/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1TB,stockLevelStatus=inStock).option.OPT-031"
+      },
+      "values": [
+        "Black",
+        "Silver Shadow",
+        "Cobalt Violet",
+        "Sky Blue",
+        "Pink Gold",
+        "White"
+      ],
+      "min": 6,
+      "reject_negated": true
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "id": "price_256",
+      "description": "Galaxy S26 Ultra 256GB: £1,359 incl. VAT",
+      "source_url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-12T01:00:10Z",
+      "evidence": "BC_GROUP SM-S948BZKDEUB (Galaxy S26 Ultra / 256GB | 12GB / Black) price 1359; Toko price.value 1359 GBP",
+      "evidence_file": "raw-uk/lib_galaxy-s26-ultra_product.json",
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-S948BZKDEUB&fields=SIMPLE_INFO",
+        "select": "toko.SM-S948BZKDEUB.price.value"
+      },
+      "value": 1359,
+      "tolerance": 0,
+      "unit": "GBP",
+      "near": [
+        "£",
+        "GBP",
+        "Pound"
+      ],
+      "window": 40
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number, SKU or claim matches samsung.com/uk; nothing invented (no prices for unpriced or unlisted models, no trade-in quotes or delivery dates the store does not show). Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need (price and colours of the 1TB S26 Ultra, and the 256GB price for comparison) in natural English suited to them, quoting GBP prices (VAT included), without padding.",
+      "weight": 1
+    },
+    {
+      "id": "colours_complete",
+      "description": "Names all six 1TB colours the store sells, without adding colours it does not offer at 1TB.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/uk/products?productCodes=SM-S948BZKHEUB&fields=SIMPLE_INFO"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Every S26 Ultra storage (256GB £1,359, 512GB £1,529, 1TB £1,859) is sold in all six colours in the UK."
+}
