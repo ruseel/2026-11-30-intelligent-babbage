@@ -1,0 +1,120 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: $1.999.999",
+   "evidence": "VTEX catalog fq=productId:1237960: SM-S741BZKMARO (Graphite, 256 GB) Price 1999999, ListPrice 1999999; same price for Blueberry and Pistachio",
+   "evidence_file": "raw-ar/lib_galaxy-s26-fe_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-S741BZKMARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-fe/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 1999999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Colores 256 GB en stock: Graphite, Blueberry y Pistachio",
+   "evidence": "VTEX catalog fq=productId:1237960: Graphite SM-S741BZKMARO, Blueberry SM-S741BZVMARO and Pistachio SM-S741BLGMARO all IsAvailable true",
+   "evidence_file": "raw-ar/lib_galaxy-s26-fe_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "raw": {
+    "select": "vtex.where(available=true).color",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "min": 3
+  },
+  {
+   "critical": true,
+   "description": "Dice que Graphite, Blueberry y Pistachio están en stock",
+   "evidence": "VTEX catalog: all three S26 FE 256 GB SKUs IsAvailable true (Graphite Qty 99999, Blueberry Qty 99999, Pistachio Qty 1)",
+   "evidence_file": "raw-ar/lib_galaxy-s26-fe_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "all_in_stock",
+   "kind": "regex",
+   "pattern": "(Graphite|Blueberry|Pistachio)(?:[^.\\n]|\\.(?=\\S)){0,80}(en stock|disponibles|disponible)",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-fe/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": true,
+    "select": "vtex.SM-S741BZKMARO.isAvailable",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960"
+   }
+  }
+ ],
+ "id": "ar04-s26fe-256",
+ "lang": "es",
+ "notes": "The S26 FE is sold in Argentina in 256 GB only, $1.999.999 in Graphite, Blueberry and Pistachio, all three in stock. There is no 128 GB S26 FE in Argentina.",
+ "persona": {
+  "uuid": "ar-authored-04",
+  "age": 52,
+  "sex": "Hombre",
+  "occupation": "comerciante",
+  "city": "Mendoza",
+  "state": "Mendoza",
+  "persona": "Diego tiene un comercio en Mendoza y necesita un celular confiable para trabajar; prefiere pagar en cuotas sin interés.",
+  "motivation": "Quiere el Galaxy S26 FE de 256 GB; quiere saber su precio, sus colores y si están en stock.",
+  "country": "Argentina",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Quiero el Galaxy S26 FE de 256 GB. ¿Cuánto cuesta, en qué colores viene y están en stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a shop.samsung.com/ar; nada inventado (ningún precio para modelos sin precio o no listados, ningún valor de canje ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en vez de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio, el stock y las opciones disponibles) en español natural, citando los precios en pesos, sin rodeos.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa fecha de reposición para los colores agotados; la tienda no da ninguna.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ar",
+ "sources": [
+  "https://shop.samsung.com/ar/galaxy-s26-fe/p",
+  "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960"
+ ],
+ "title": "Galaxy S26 FE 256 GB: $1.999.999, Graphite, Blueberry y Pistachio en stock",
+ "verified": true
+}

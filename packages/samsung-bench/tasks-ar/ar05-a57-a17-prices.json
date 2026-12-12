@@ -1,0 +1,176 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB: $1.499.999",
+   "evidence": "VTEX catalog fq=productId:1237807: SM-A576BDBNARO (Awesome Navy, 256 GB) Price 1499999, ListPrice 1499999",
+   "evidence_file": "raw-ar/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "a57_price",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-A576BDBNARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237807"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-a57-5g/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 1499999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que el A57 Awesome Lilac está sin stock",
+   "evidence": "VTEX catalog SM-A576BZVNARO (Awesome Lilac, 256 GB) IsAvailable false, AvailableQuantity 0",
+   "evidence_file": "raw-ar/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "lilac_out",
+   "kind": "regex",
+   "pattern": "(Lilac)(?:[^.\\n]|\\.(?=\\S)){0,60}(sin stock|agotado|agotada|no disponible|no está|no esta)",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-a57-5g/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": false,
+    "select": "vtex.SM-A576BZVNARO.isAvailable",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237807"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 256 GB: $1.049.999",
+   "evidence": "VTEX catalog fq=productId:1237510: SM-A176BZKTARO (Black, 256 GB) Price 1049999, ListPrice 1049999; same price for Gray and Blue",
+   "evidence_file": "raw-ar/lib_galaxy-a17-5g_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "a17_5g_price",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-A176BZKTARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237510"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-a17-5g/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 1049999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A17 (4G) 128 GB: $499.999",
+   "evidence": "VTEX catalog fq=productId:1237681: SM-A175FLBRARO (Light Blue, 128 GB) Price 499999, ListPrice 579999",
+   "evidence_file": "raw-ar/lib_galaxy-a17_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "a17_price",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-A175FLBRARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237681"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-a17/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 499999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Precio de lista del A17 128 GB: $579.999",
+   "evidence": "VTEX catalog fq=productId:1237681: SM-A175FLBRARO ListPrice 579999",
+   "evidence_file": "raw-ar/lib_galaxy-a17_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "a17_list",
+   "kind": "number",
+   "near": [
+    "lista",
+    "precio de lista"
+   ],
+   "raw": {
+    "select": "vtex.SM-A175FLBRARO.listPrice",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237681"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-a17/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 579999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "ar05-a57-a17-prices",
+ "lang": "es",
+ "notes": "The A57 5G is 256 GB only at $1.499.999 (Awesome Navy, Gray and Icyblue in stock; Awesome Lilac out of stock). The A17 5G is 256 GB only at $1.049.999 (Black, Gray, Blue in stock). The 4G A17 is 128 GB only at $499.999 against a $579.999 list price.",
+ "persona": {
+  "uuid": "ar-authored-05",
+  "age": 23,
+  "sex": "Mujer",
+  "occupation": "estudiante universitaria",
+  "city": "La Plata",
+  "state": "Buenos Aires",
+  "persona": "Lucía estudia en La Plata y busca un celular de gama media con buen precio; compara modelos antes de decidir.",
+  "motivation": "Está entre el Galaxy A57 5G y el Galaxy A17 5G; quiere saber cuánto cuesta cada uno.",
+  "country": "Argentina",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G",
+  "Galaxy A17 5G",
+  "Galaxy A17"
+ ],
+ "question": "Estoy entre el Galaxy A57 5G y el Galaxy A17 5G. ¿Cuánto cuesta cada uno de 256 GB? ¿Y el A17 común de 128 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a shop.samsung.com/ar; nada inventado (ningún precio para modelos sin precio o no listados, ningún valor de canje ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en vez de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio, el stock y las opciones disponibles) en español natural, citando los precios en pesos, sin rodeos.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa fecha de reposición para los colores agotados; la tienda no da ninguna.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ar",
+ "sources": [
+  "https://shop.samsung.com/ar/galaxy-a57-5g/p",
+  "https://shop.samsung.com/ar/galaxy-a17-5g/p",
+  "https://shop.samsung.com/ar/galaxy-a17/p"
+ ],
+ "title": "Galaxy A57 5G 256 GB: $1.499.999; A17 5G 256 GB: $1.049.999; A17 128 GB: $499.999 (lista $579.999)",
+ "verified": true
+}

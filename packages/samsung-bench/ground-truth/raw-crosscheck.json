@@ -9578,6 +9578,277 @@
       "status": 404,
       "sha256": "c963cea3a01604d4582fd3b79e965f2be1fdd4c2374c5af50cb6efc3eb26ec76",
       "fetchedAt": "2026-12-12T09:47:29.198Z"
+    },
+    "ar01-flip8-not-sold/mentions_flip7": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/galaxy-z-flip7/p",
+      "select": "status",
+      "expected": 200,
+      "got": 200,
+      "ok": true,
+      "status": 200,
+      "sha256": "c4908ba2601262120525ca411633aab2fb4afafb00be51137dc9698d3c3aad84",
+      "fetchedAt": "2026-12-12T09:34:46.959Z"
+    },
+    "ar01-flip8-not-sold/not_found": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/galaxy-z-flip8/p",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "0617ccf1d74077a75f32e680f009498b83fa7b664a5eac6538d8884b7c95b0e9",
+      "fetchedAt": "2026-12-12T09:34:44.888Z"
+    },
+    "ar02-s26-ultra-512-out-of-stock/black_512_out": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "vtex.SM-S948BZKMARO.isAvailable",
+      "expected": false,
+      "got": false,
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar02-s26-ultra-512-out-of-stock/in_stock_256": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "vtex.where(available=true).color",
+      "expected": [
+        "Black",
+        "Sky Blue"
+      ],
+      "got": [
+        "Black",
+        "Sky Blue"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar02-s26-ultra-512-out-of-stock/inst_24": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "vtex.SM-S948BZKLARO.installmentsMax",
+      "expected": 24,
+      "got": 24,
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar02-s26-ultra-512-out-of-stock/list_512": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "vtex.SM-S948BZKMARO.listPrice",
+      "expected": 3799999,
+      "got": 3799999,
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar02-s26-ultra-512-out-of-stock/price_512": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "vtex.SM-S948BZKMARO.price",
+      "expected": 3099999,
+      "got": 3099999,
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar03-s26-256-black/black_256_in_stock": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718",
+      "select": "vtex.SM-S942BZKMARO.isAvailable",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "6a824e2854b72fc81c5ec3ddfaf4916bd8e9e90811966e1a0a34545fc1a1733d",
+      "fetchedAt": "2026-12-12T09:34:50.918Z"
+    },
+    "ar03-s26-256-black/in_stock_colors": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718",
+      "select": "vtex.where(available=true).color",
+      "expected": [
+        "Black"
+      ],
+      "got": [
+        "Black"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "6a824e2854b72fc81c5ec3ddfaf4916bd8e9e90811966e1a0a34545fc1a1733d",
+      "fetchedAt": "2026-12-12T09:34:50.918Z"
+    },
+    "ar03-s26-256-black/price_256": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718",
+      "select": "vtex.SM-S942BZKMARO.price",
+      "expected": 2329999,
+      "got": 2329999,
+      "ok": true,
+      "status": 200,
+      "sha256": "6a824e2854b72fc81c5ec3ddfaf4916bd8e9e90811966e1a0a34545fc1a1733d",
+      "fetchedAt": "2026-12-12T09:34:50.918Z"
+    },
+    "ar03-s26-256-black/price_512": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237718",
+      "select": "vtex.SM-S942BZKVARO.price",
+      "expected": 2849999,
+      "got": 2849999,
+      "ok": true,
+      "status": 200,
+      "sha256": "6a824e2854b72fc81c5ec3ddfaf4916bd8e9e90811966e1a0a34545fc1a1733d",
+      "fetchedAt": "2026-12-12T09:34:50.918Z"
+    },
+    "ar04-s26fe-256/all_in_stock": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960",
+      "select": "vtex.SM-S741BZKMARO.isAvailable",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "226c27871294b848e6e106bfcb9f77f1b4a653c0b1e509be84715e0cab95207c",
+      "fetchedAt": "2026-12-12T09:34:52.852Z"
+    },
+    "ar04-s26fe-256/colors_256": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960",
+      "select": "vtex.where(available=true).color",
+      "expected": [
+        "Blueberry",
+        "Graphite",
+        "Pistachio"
+      ],
+      "got": [
+        "Blueberry",
+        "Graphite",
+        "Pistachio"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "226c27871294b848e6e106bfcb9f77f1b4a653c0b1e509be84715e0cab95207c",
+      "fetchedAt": "2026-12-12T09:34:52.852Z"
+    },
+    "ar04-s26fe-256/price_256": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237960",
+      "select": "vtex.SM-S741BZKMARO.price",
+      "expected": 1999999,
+      "got": 1999999,
+      "ok": true,
+      "status": 200,
+      "sha256": "226c27871294b848e6e106bfcb9f77f1b4a653c0b1e509be84715e0cab95207c",
+      "fetchedAt": "2026-12-12T09:34:52.852Z"
+    },
+    "ar05-a57-a17-prices/a17_5g_price": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237510",
+      "select": "vtex.SM-A176BZKTARO.price",
+      "expected": 1049999,
+      "got": 1049999,
+      "ok": true,
+      "status": 200,
+      "sha256": "70eb71887d8a1fce005c9330bbae113831d128b6b5b3fec4f93f8f3c921821ce",
+      "fetchedAt": "2026-12-12T09:34:56.637Z"
+    },
+    "ar05-a57-a17-prices/a17_list": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237681",
+      "select": "vtex.SM-A175FLBRARO.listPrice",
+      "expected": 579999,
+      "got": 579999,
+      "ok": true,
+      "status": 200,
+      "sha256": "1a4f94607d0031a8487873f3e40da318a077c622a30e7089f479b02f40756ff0",
+      "fetchedAt": "2026-12-12T09:34:58.786Z"
+    },
+    "ar05-a57-a17-prices/a17_price": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237681",
+      "select": "vtex.SM-A175FLBRARO.price",
+      "expected": 499999,
+      "got": 499999,
+      "ok": true,
+      "status": 200,
+      "sha256": "1a4f94607d0031a8487873f3e40da318a077c622a30e7089f479b02f40756ff0",
+      "fetchedAt": "2026-12-12T09:34:58.786Z"
+    },
+    "ar05-a57-a17-prices/a57_price": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237807",
+      "select": "vtex.SM-A576BDBNARO.price",
+      "expected": 1499999,
+      "got": 1499999,
+      "ok": true,
+      "status": 200,
+      "sha256": "4d5c3470b8f1c48488319ca054c6347c60800133a9d76be7471e04ad72025ece",
+      "fetchedAt": "2026-12-12T09:34:54.751Z"
+    },
+    "ar05-a57-a17-prices/lilac_out": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237807",
+      "select": "vtex.SM-A576BZVNARO.isAvailable",
+      "expected": false,
+      "got": false,
+      "ok": true,
+      "status": 200,
+      "sha256": "4d5c3470b8f1c48488319ca054c6347c60800133a9d76be7471e04ad72025ece",
+      "fetchedAt": "2026-12-12T09:34:54.751Z"
+    },
+    "ar06-trade-in-no-quote/canje_44": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "vtex.tradeInPercent",
+      "expected": 44,
+      "got": 44,
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar06-trade-in-no-quote/no_device_quote": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+      "select": "contains:Plan Canje",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "9c753c69065a919e471740c41fbaeb1b35f6fd364f45ee32b884ff39e5a78893",
+      "fetchedAt": "2026-12-12T09:34:49.054Z"
+    },
+    "ar07-flip9-not-sold/mentions_flip7": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/galaxy-z-flip7/p",
+      "select": "status",
+      "expected": 200,
+      "got": 200,
+      "ok": true,
+      "status": 200,
+      "sha256": "c4908ba2601262120525ca411633aab2fb4afafb00be51137dc9698d3c3aad84",
+      "fetchedAt": "2026-12-12T09:34:46.959Z"
+    },
+    "ar07-flip9-not-sold/not_found": {
+      "suite": "ar",
+      "url": "https://shop.samsung.com/ar/galaxy-z-flip9/p",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "d387034a27581621fe79596556e85c5ff10278be0ca5c83de9eea3ebfa96ec6e",
+      "fetchedAt": "2026-12-12T09:35:01.716Z"
     }
   }
 }

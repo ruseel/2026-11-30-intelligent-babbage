@@ -882,6 +882,29 @@ The fact checks read New Taiwan dollar notation ("NT$44,900", "台幣$39,900") a
 Fixtures: `test/fixtures/{reference,wrong}-answers-tw.json`; tests: `test/suites-tw.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tw.ts` (GET only), then `npm run validate -- --suite tw`.
 
+## Argentina suite (`--suite ar`)
+A storefront suite like br: `tasks-ar/`, `site: "ar"`, not part of `--suite all`. The pi-durable
+adapter routes it to `ArSamsungService` + `createArSamsungExtension()` (`samsung_ar_search`,
+`samsung_ar_get_product`) with its own limiter and cache scope. Argentina's store is VTEX IO (account
+`samsungar`), not AEM+Toko: product pages are `shop.samsung.com/ar/<linkText>/p` and prices come from the
+public catalog API `shop.samsung.com/ar/api/catalog_system/pub/products/search`. Like BR, AR has no
+trade-in quote tool: trade-in is Plan Canje, notice-only — the catalog product's `text_shelf` carries a
+general maximum ("Ahorrá hasta 44% con Plan Canje." on the S26 Ultra) and per-device values appear only
+in the interactive Plan Canje flow (`/plan-canje`). The judge prompt names shop.samsung.com/ar and ARS
+including 21 % IVA. The site's default language is Spanish (es-AR).
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-ar.json`: there is no Nemotron-Personas Argentina dataset on
+Hugging Face as of 2026-12-12; a check of nvidia/Nemotron-Personas-Argentina returned 401):
+- ar01: Galaxy Z Flip8 is not sold in Argentina (shop PDP 404, no sitemap entry, no www.samsung.com/ar page). The current Flip is the Galaxy Z Flip7 (512 GB only, $2.399.999, all four colours out of stock).
+- ar02: Galaxy S26 Ultra 512 GB Black is out of stock on the live catalog (past crawls differed); the 1 TB version is also listed.
+- ar03: Galaxy S26 256 GB Black is in stock; the S26+ lives at linkText `galaxy-s26-` (trailing dash) and is only resolvable by model code (SM-S947…).
+- ar04: Galaxy S26 FE 256 GB is in stock; the 128 GB version has no online price.
+- ar05: Galaxy A57 5G and A17 5G prices from the catalog; "Precio sin impuestos nacionales" (≈ price / 1.21) and "15% OFF en 1 pago" are listing-page copy, not in the catalog API, and are not graded.
+- ar06: trade-in for an old phone towards a Flip8: only the general Plan Canje notice, no per-device quote.
+- ar07: Galaxy Z Flip9 is not sold.
+The fact checks read Argentine peso notation ("$2.399.999") and Spanish negations (agotado, sin stock, no está disponible, sin precio, no tiene precio, no se vende).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ar.json`; tests: `test/suites-ar.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ar.ts` (GET only), then `npm run validate -- --suite ar`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

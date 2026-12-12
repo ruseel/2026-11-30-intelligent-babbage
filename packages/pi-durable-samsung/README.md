@@ -186,6 +186,7 @@ src/platforms/vtex/    VTEX storefronts (br) in the catalog API's own field name
                        (productId + Troca Smart maximum from the runtime JSON), public catalog search API
                        (fq=productId: / fq=alternateIds_RefId:). Export "pi-durable-samsung/vtex".
 src/markets/br/        BrSamsungService, createBrSamsungExtension(): samsung_br_search / samsung_br_get_product for shop
+src/markets/ar/        ArSamsungService, createArSamsungExtension(): samsung_ar_search / samsung_ar_get_product (VTEX, shop.samsung.com/ar)
                        products (one product per storage variant; prices from the catalog API, trade-in notice from the
                        PDP). BRL consumer prices with Brazilian taxes embedded (no VAT breakdown); Pix at sight is 10 %
                        below the card price. No trade-in tool: only the PDP's general Troca Smart maximum is public.

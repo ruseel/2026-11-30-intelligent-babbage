@@ -43,11 +43,12 @@ import type { Task } from "./types.ts";
  *   th = tasks-th/  (samsung.com/th in Thai, authored personas, samsung_th_* tools)
  *   co = tasks-co/  (samsung.com/co in Spanish, authored personas, samsung_co_* tools)
  *   tw = tasks-tw/  (samsung.com/tw in Traditional Chinese, authored personas, samsung_tw_* tools)
+ *   ar = tasks-ar/  (shop.samsung.com/ar in Spanish, authored personas, samsung_ar_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph", vn: "tasks-vn", my: "tasks-my", hk: "tasks-hk", za: "tasks-za", ro: "tasks-ro", pk: "tasks-pk", th: "tasks-th", co: "tasks-co", tw: "tasks-tw" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph", vn: "tasks-vn", my: "tasks-my", hk: "tasks-hk", za: "tasks-za", ro: "tasks-ro", pk: "tasks-pk", th: "tasks-th", co: "tasks-co", tw: "tasks-tw", ar: "tasks-ar" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co and tw storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, `ph`, `vn`, `my`, `hk`, `za`, `ro`, `pk`, `th`, `co`, `tw`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw and ar storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, `ph`, `vn`, `my`, `hk`, `za`, `ro`, `pk`, `th`, `co`, `tw`, `ar`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {
@@ -103,6 +104,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "السعودية") return `${p.age} سنة، ${p.sex === "امرأة" ? "امرأة" : "رجل"}${p.occupation ? `، ${p.occupation}` : ""}، يعيش في ${p.city} (${p.state}، السعودية). ${p.persona}`;
   if (p.country === "Nederland") return `${p.age} jaar, ${p.sex === "Vrouw" ? "vrouw" : "man"}${p.occupation ? `, ${p.occupation}` : ""}, woont in ${p.city} (${p.state}, Nederland). ${p.persona}`;
   if (p.country === "México") return `${p.age} años, ${p.sex === "Mujer" ? "mujer" : "hombre"}${p.occupation ? `, ${p.occupation}` : ""}, vive en ${p.city} (${p.state}, México). ${p.persona}`;
+  if (p.country === "Argentina") return `${p.age} años, ${p.sex === "Mujer" ? "mujer" : "hombre"}${p.occupation ? `, ${p.occupation}` : ""}, vive en ${p.city} (${p.state}, Argentina). ${p.persona}`;
   if (p.country === "Polska") return `${p.age} lat, ${p.sex === "Kobieta" ? "kobieta" : "mężczyzna"}${p.occupation ? `, ${p.occupation}` : ""}, mieszka w ${p.city} (${p.state}, Polska). ${p.persona}`;
   if (p.country === "Schweiz") return `${p.age} Jahre alt, ${p.sex === "Weiblich" ? "Frau" : "Mann"}${p.occupation ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Schweiz). ${p.persona}`;
   if (p.country === "België") return `${p.age} jaar, ${p.sex === "Vrouw" ? "vrouw" : "man"}${p.occupation ? `, ${p.occupation}` : ""}, woont in ${p.city} (${p.state}, België). ${p.persona}`;

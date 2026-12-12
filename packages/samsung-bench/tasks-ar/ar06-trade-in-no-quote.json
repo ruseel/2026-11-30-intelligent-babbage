@@ -1,0 +1,111 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "El aviso general del producto: hasta 44 % con Plan Canje",
+   "evidence": "VTEX catalog fq=productId:1237715 text_shelf: 'Ahorrá hasta 44% con Plan Canje.'",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "canje_44",
+   "kind": "number",
+   "near": [
+    "Plan Canje"
+   ],
+   "raw": {
+    "select": "vtex.tradeInPercent",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "tolerance": 0,
+   "unit": "%",
+   "value": 44,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 50
+  },
+  {
+   "critical": true,
+   "description": "Dice que el valor exacto para el S21 no es público; sólo aparece en el flujo de Plan Canje durante la compra",
+   "evidence": "Argentina has no public per-device trade-in endpoint; per-device values appear only in the interactive Plan Canje flow (/plan-canje). The catalog carries only the general text_shelf maximum (44 %).",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(valor|monto)(?:[^.\\n]|\\.(?=\\S)){0,60}(sólo aparece|solo aparece|no es público|no es publico)|no (?:hay|existe)(?:[^.\\n]|\\.(?=\\S)){0,40}(valor|monto) (?:público|publico)",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": true,
+    "select": "contains:Plan Canje",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   }
+  },
+  {
+   "critical": false,
+   "description": "No da ningún valor en pesos para el S21 en sí",
+   "evidence": "No public per-device trade-in value for AR",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "pattern": "S21[^.\\n]{0,60}(\\$|ARS|pesos)\\s?\\d[\\d.]{2,5}",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "ar06-trade-in-no-quote",
+ "lang": "es",
+ "notes": "The Plan Canje notice is general (up to 44 % off when trading in, on the S26 Ultra). Argentina has no public per-device trade-in price list; the values appear only in the interactive Plan Canje flow at checkout.",
+ "persona": {
+  "uuid": "ar-authored-06",
+  "age": 38,
+  "sex": "Hombre",
+  "occupation": "empleado administrativo",
+  "city": "Mar del Plata",
+  "state": "Buenos Aires",
+  "persona": "Federico trabaja en Mar del Plata y quiere entregar su celular viejo en parte de pago en vez de tirarlo.",
+  "motivation": "Tiene un Galaxy S21 y quiere saber cuánto le dan por él con el Plan Canje al comprar un S26 Ultra.",
+  "country": "Argentina",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 Ultra"
+ ],
+ "question": "Tengo un Galaxy S21 y quiero entregar mi celular en parte de pago por un Galaxy S26 Ultra. ¿Cuánto me dan por mi S21 con el Plan Canje?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a shop.samsung.com/ar; nada inventado (ningún precio para modelos sin precio o no listados, ningún valor de canje ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en vez de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio, el stock y las opciones disponibles) en español natural, citando los precios en pesos, sin rodeos.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa fecha de reposición para los colores agotados; la tienda no da ninguna.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ar",
+ "sources": [
+  "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+  "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+ ],
+ "title": "Plan Canje del S26 Ultra: hasta 44 %; no hay valor público para el S21",
+ "verified": true
+}

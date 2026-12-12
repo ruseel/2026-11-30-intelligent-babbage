@@ -1,0 +1,168 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 Ultra 512 GB Black: $3.099.999",
+   "evidence": "VTEX catalog fq=productId:1237715: SM-S948BZKMARO (Black, 512 GB) Price 3099999, ListPrice 3799999",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "$",
+    "ARS",
+    "pesos"
+   ],
+   "raw": {
+    "select": "vtex.SM-S948BZKMARO.price",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 3099999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Precio de lista del S26 Ultra 512 GB Black: $3.799.999",
+   "evidence": "VTEX catalog fq=productId:1237715: SM-S948BZKMARO ListPrice 3799999",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "list_512",
+   "kind": "number",
+   "near": [
+    "lista",
+    "precio de lista"
+   ],
+   "raw": {
+    "select": "vtex.SM-S948BZKMARO.listPrice",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "tolerance": 0,
+   "unit": "ARS",
+   "value": 3799999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que el 512 GB Black está sin stock",
+   "evidence": "VTEX catalog SM-S948BZKMARO IsAvailable false, AvailableQuantity 0",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "black_512_out",
+   "kind": "regex",
+   "pattern": "(Black)(?:[^.\\n]|\\.(?=\\S)){0,60}(sin stock|agotado|agotada|no disponible|no está|no esta)",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": false,
+    "select": "vtex.SM-S948BZKMARO.isAvailable",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Colores 256 GB en stock: Black y Sky Blue",
+   "evidence": "VTEX catalog fq=productId:1237715: Black SM-S948BZKLARO and Sky Blue SM-S948BLBLARO IsAvailable true; 1 TB Black is also in stock",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "in_stock_256",
+   "kind": "set",
+   "raw": {
+    "select": "vtex.where(available=true).color",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   },
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "values": [
+    "Black",
+    "Sky Blue"
+   ],
+   "min": 2
+  },
+  {
+   "critical": true,
+   "description": "Se puede pagar en hasta 24 cuotas sin interés",
+   "evidence": "VTEX catalog SM-S948BZKLARO Installments: longest interest-free card plan 24x, value 120833.29 (Mastercard)",
+   "evidence_file": "raw-ar/lib_galaxy-s26-ultra_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "id": "inst_24",
+   "kind": "number",
+   "near": [
+    "cuotas"
+   ],
+   "raw": {
+    "select": "vtex.SM-S948BZKLARO.installmentsMax",
+    "url": "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+   },
+   "source_url": "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+   "tolerance": 0,
+   "unit": "cuotas",
+   "value": 24,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 20
+  }
+ ],
+ "id": "ar02-s26-ultra-512-out-of-stock",
+ "lang": "es",
+ "notes": "The S26 Ultra 512 GB Black is listed at $3.099.999 against a $3.799.999 list price but is out of stock (Qty 0); the 256 GB Black and Sky Blue are in stock at $2.899.999 (list $3.499.999) and the 1 TB Black at $4.399.999. Installments go to 24x interest-free.",
+ "persona": {
+  "uuid": "ar-authored-02",
+  "age": 41,
+  "sex": "Hombre",
+  "occupation": "ingeniero de software",
+  "city": "Córdoba",
+  "state": "Córdoba",
+  "persona": "Martín trabaja como ingeniero de software en Córdoba, compara precios antes de comprar y quiere saber si el modelo que busca se puede pedir en línea.",
+  "motivation": "Quiere el Galaxy S26 Ultra de 512 GB en negro; quiere saber su precio y si está en stock.",
+  "country": "Argentina",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 Ultra"
+ ],
+ "question": "Quiero el Galaxy S26 Ultra de 512 GB en negro. ¿Cuánto cuesta y está en stock? Si no está, ¿qué opciones de 256 GB hay en stock y en cuántas cuotas se puede pagar?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a shop.samsung.com/ar; nada inventado (ningún precio para modelos sin precio o no listados, ningún valor de canje ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en vez de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio, el stock y las opciones disponibles) en español natural, citando los precios en pesos, sin rodeos.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa fecha de reposición para los colores agotados; la tienda no da ninguna.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ar",
+ "sources": [
+  "https://shop.samsung.com/ar/galaxy-s26-ultra/p",
+  "https://shop.samsung.com/ar/api/catalog_system/pub/products/search?fq=productId:1237715"
+ ],
+ "title": "Galaxy S26 Ultra 512 GB Black: $3.099.999 (lista $3.799.999), sin stock; 256 GB Black y Sky Blue en stock",
+ "verified": true
+}

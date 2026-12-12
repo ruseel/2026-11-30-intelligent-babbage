@@ -1,6 +1,6 @@
 /**
  * The read path every VTEX storefront shares: find a product in the shop sitemap, read its PDP page for the VTEX
- * productId and the Troca Smart notice, and refresh its SKUs from the public catalog search API. Fields keep the
+ * productId and the trade-in notice, and refresh its SKUs from the public catalog search API. Fields keep the
  * catalog API's own names (Price, ListPrice, AvailableQuantity, IsAvailable); markets add their own extras on top.
  */
 import { SamsungHttpClient, type SamsungApiOptions } from "../../core/http.ts";
@@ -14,8 +14,12 @@ import { vtexAllowList, type VtexSite } from "./site.ts";
 /** What one market adds to the shared service: its site, page language, search aliases and page timeout. */
 export type VtexMarket = {
   site: VtexSite;
-  /** Prices are BRL consumer prices with Brazilian taxes embedded (no VAT-style breakdown). Always true for VTEX. */
+  /** Currency of the storefront's prices (BRL in Brazil, ARS in Argentina). */
+  currency: "BRL" | "ARS";
+  /** Prices are consumer prices with local taxes embedded (no VAT-style breakdown). Always true for VTEX. */
   priceTaxIncluded: true;
+  /** The trade-in program whose general notice the PDP/catalog carries (Troca Smart in Brazil, Plan Canje in Argentina). */
+  tradeInProgram: "Troca Smart" | "Plan Canje";
   acceptLanguage: string;
   /** Local model words mapped to slug words, e.g. dobrável → flip. */
   aliases: Readonly<Record<string, string>>;
@@ -41,24 +45,27 @@ export type VtexSku = {
   modelCode: string;
   name: string;
   ean?: string;
-  /** Colour name (the `Cor` variation), e.g. "Rosa". */
+  /** Colour name (the `Cor`/`Color` variation), e.g. "Rosa" / "Black". */
   color?: string;
-  /** Storage (the `Memória` variation), e.g. "512 GB". */
+  /** Storage (the `Memória`/`Memoria` variation), e.g. "512 GB". */
   storage?: string;
-  /** Card/installment price in BRL (what the store charges; below ListPrice during a promotion). */
+  /** Card/installment price (what the store charges; below ListPrice during a promotion). */
   price: number;
-  /** List price in BRL. */
+  /** List price. */
   listPrice: number;
   availableQuantity: number;
   isAvailable: boolean;
-  /** Pix at sight, 10 % below Price when the SKU is in stock. */
+  /** Pix at sight, 10 % below Price when the SKU is in stock (Brazil only; Argentina has no Pix price). */
   pixPrice?: number;
   /** Longest interest-free card installment plan. */
   installments?: { count: number; value: number };
 };
 
 /** The PDP's general Troca Smart notice: a maximum, not a quote for a device. */
-export type VtexTradeIn = { program: "Troca Smart"; maxValue: number; currency: "BRL" };
+export type VtexTradeIn =
+  | { program: "Troca Smart"; maxValue: number; currency: "BRL" }
+  /** The catalog's general Plan Canje notice: a maximum saving percentage, not a quote for a device. */
+  | { program: "Plan Canje"; maxSavingPercent: number; currency: "ARS" };
 
 export type VtexProduct = {
   siteCode: string;
@@ -67,13 +74,14 @@ export type VtexProduct = {
   productId: string;
   name: string;
   url: string;
-  currency: "BRL";
-  /** Whether prices include tax: true, Brazilian taxes are embedded in the price. */
+  currency: "BRL" | "ARS";
+  /** Whether prices include tax: true, local taxes are embedded in the price. */
   priceTaxIncluded: true;
   products: VtexSku[];
   /** SKUs on the product, when a filter left out some. */
   skuCount?: number;
-  /** The PDP's general Troca Smart notice, when the page carries one. */
+  /** The PDP's general trade-in notice (Troca Smart maximum in Brazil) or the catalog's (Plan Canje maximum saving
+   *  percentage in Argentina), when the page/catalog carries one. Never a quote for a device. */
   tradeIn?: VtexTradeIn;
   /** When the PDP page was fetched (ISO). */
   fetchedAt: string;
@@ -141,7 +149,8 @@ export class VtexService {
 
   /**
    * One product: its SKUs (all, or those matching `filter`) with catalog prices and stock, plus the PDP's general
-   * Troca Smart notice when the page carries one. A linkText the sitemap does not list is `unknown_family`.
+   * trade-in notice when the page carries one (Troca Smart maximum in Brazil, Plan Canje maximum saving percentage
+   * from the catalog in Argentina). A linkText the sitemap does not list is `unknown_family`.
    */
   async getProduct(ref: { family: string }, opts: { signal?: AbortSignal; filter?: VtexSkuFilter } = {}): Promise<VtexProduct> {
     const family = ref.family;
@@ -155,17 +164,18 @@ export class VtexService {
     const catalog = await this.cached("live", `product:${page.productId}`, "live", () => this.#catalog(page.productId), opts.signal);
     const all = catalog.value.items.map(sku);
     const products = opts.filter ? filterSkus(all, opts.filter, family) : all;
+    const tradeIn = page.tradeIn ?? planCanjeNotice(catalog.value.textShelf, this.market);
     const out: VtexProduct = {
       siteCode: this.site.siteCode,
       family,
       productId: page.productId,
       name: catalog.value.productName,
       url: listed.url,
-      currency: "BRL",
+      currency: this.market.currency,
       priceTaxIncluded: true,
       products,
       ...(products.length < all.length ? { skuCount: all.length } : {}),
-      ...(page.tradeIn ? { tradeIn: page.tradeIn } : {}),
+      ...(tradeIn ? { tradeIn } : {}),
       fetchedAt: new Date(page.fetchedAt).toISOString(),
       catalogFetchedAt: new Date(catalog.fetchedAt).toISOString(),
     };
@@ -197,18 +207,25 @@ export class VtexService {
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** Argentina only: the catalog's "Ahorrá hasta N% con Plan Canje" shelf line becomes the general Plan Canje notice. */
+function planCanjeNotice(textShelf: string | undefined, market: VtexMarket): VtexTradeIn | undefined {
+  if (market.tradeInProgram !== "Plan Canje" || !textShelf) return undefined;
+  const m = /hasta\s+(\d+)\s*%\s*con Plan Canje/i.exec(textShelf);
+  return m ? { program: "Plan Canje", maxSavingPercent: Number(m[1]), currency: "ARS" } : undefined;
+}
+
 function sku(item: VtexCatalogProduct["items"][number]): VtexSku {
   const offer: VtexOffer = item.offer;
   // VTEX omits the Cor variation for exclusive colours (Verde Menta has no Cor value, only its name); the item name
-  // is the colour then. The Memória variation names the storage.
-  const color = item.variations.Cor?.[0] ?? item.name;
+  // is the colour then. The Memória variation names the storage. Argentina uses the Spanish names (Color, Memoria).
+  const color = item.variations.Cor?.[0] ?? item.variations.Color?.[0] ?? item.name;
   return {
     itemId: item.itemId,
     modelCode: item.modelCode,
     name: item.name,
     ...(item.ean ? { ean: item.ean } : {}),
     ...(color ? { color } : {}),
-    ...(item.variations["Memória"]?.[0] ? { storage: item.variations["Memória"][0] } : {}),
+    ...(item.variations["Memória"]?.[0] ?? item.variations["Memoria"]?.[0] ? { storage: (item.variations["Memória"]?.[0] ?? item.variations["Memoria"]?.[0])! } : {}),
     price: offer.price,
     listPrice: offer.listPrice,
     availableQuantity: offer.availableQuantity,

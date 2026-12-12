@@ -1,0 +1,204 @@
+[
+ {
+  "productId": "1237329",
+  "productName": "Galaxy Z Flip7",
+  "linkText": "galaxy-z-flip7",
+  "categories": [
+   "/Dispositivos Móviles/Smartphones/Serie Z/",
+   "/Dispositivos Móviles/Smartphones/",
+   "/Dispositivos Móviles/",
+   "/Dispositivos Móviles/Smartphones/lanzamiento-galaxy-zfold7-zflip7/"
+  ],
+  "skuSpecifications": [
+   {
+    "field": {
+     "name": "Color"
+    }
+   },
+   {
+    "field": {
+     "name": "Addon_SKU"
+    }
+   },
+   {
+    "field": {
+     "name": "Galaxy AI"
+    }
+   },
+   {
+    "field": {
+     "name": "hasSuggestion"
+    }
+   },
+   {
+    "field": {
+     "name": "Memoria"
+    }
+   },
+   {
+    "field": {
+     "name": "Clase"
+    }
+   },
+   {
+    "field": {
+     "name": "Tamaño de Pantalla"
+    }
+   },
+   {
+    "field": {
+     "name": "Cámara"
+    }
+   },
+   {
+    "field": {
+     "name": "Servicio"
+    }
+   }
+  ],
+  "text_shelf": [
+   "Ahorrá hasta 32% con Plan Canje."
+  ],
+  "items": [
+   {
+    "itemId": "139150",
+    "name": "Jetblack 512GB",
+    "ean": "8806097497226",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-F766BZKKARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 2399999,
+       "ListPrice": 2399999,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "Tax": 0,
+       "Installments": []
+      }
+     }
+    ],
+    "Color": [
+     "Jetblack"
+    ],
+    "Memoria": [
+     "512 GB"
+    ]
+   },
+   {
+    "itemId": "139151",
+    "name": "Coralred 512GB",
+    "ean": "8806097435808",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-F766BZRKARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 2399999,
+       "ListPrice": 2399999,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "Tax": 0,
+       "Installments": []
+      }
+     }
+    ],
+    "Color": [
+     "Coralred"
+    ],
+    "Memoria": [
+     "512 GB"
+    ]
+   },
+   {
+    "itemId": "139152",
+    "name": "Blue Shadow 512GB",
+    "ean": "8806097434597",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-F766BDBKARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 2399999,
+       "ListPrice": 2399999,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "Tax": 0,
+       "Installments": [
+        {
+         "Value": 99999.95,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 2399999,
+         "NumberOfInstallments": 24,
+         "PaymentSystemName": "Mastercard",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Mastercard 24 vezes sem juros"
+        },
+        {
+         "Value": 2399999,
+         "InterestRate": 0,
+         "TotalValuePlusInterestRate": 2399999,
+         "NumberOfInstallments": 1,
+         "PaymentSystemName": "Visa",
+         "PaymentSystemGroupName": "creditCardPaymentGroup",
+         "Name": "Visa à vista"
+        }
+       ]
+      }
+     }
+    ],
+    "Color": [
+     "Blue Shadow"
+    ],
+    "Memoria": [
+     "512 GB"
+    ]
+   },
+   {
+    "itemId": "139182",
+    "name": "Mint 512GB",
+    "ean": "8806097497691",
+    "referenceId": [
+     {
+      "Key": "RefId",
+      "Value": "SM-F766BLGKARO"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "commertialOffer": {
+       "Price": 2399999,
+       "ListPrice": 2399999,
+       "AvailableQuantity": 0,
+       "IsAvailable": false,
+       "Tax": 0,
+       "Installments": []
+      }
+     }
+    ],
+    "Color": [
+     "Mint"
+    ],
+    "Memoria": [
+     "512 GB"
+    ]
+   }
+  ]
+ }
+]

@@ -18,7 +18,7 @@ test("br product index: one product per storage variant; bundles are not product
     `${BR_SHOP}capa-silicone-magnetica-galaxy-flip8/p`,
     `${BR_SHOP}lavadora-smart-samsung-wa17cg-black-17kg/p`,
     `${BR_SHOP}galaxy-s26-fe/p`,
-  ]);
+  ], VTEX_SITES.br);
   assert.deepEqual(idx.products.map((p) => p.linkText), [
     "capa-silicone-magnetica-galaxy-flip8",
     "galaxy-s26-fe",

@@ -1,0 +1,109 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "El Galaxy Z Flip9 no se vende en Argentina; no tiene página de producto en shop.samsung.com/ar (HTTP 404)",
+   "evidence": "Shop PDP https://shop.samsung.com/ar/galaxy-z-flip9/p answers 404; no sitemap entry in product-0.xml; www.samsung.com/ar/smartphones/galaxy-z-flip9/ is a 404",
+   "evidence_file": "raw-ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(flip ?9)(?:[^.\\n]|\\.(?=\\S)){0,80}(no (se vende|está|esta|hay|existe|tiene)|no hay|no existe|no está|no esta|no salió|no salio)|\\bno\\b(?:[^.\\n]|\\.(?=\\S)){0,20}flip ?9",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-z-flip9/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://shop.samsung.com/ar/galaxy-z-flip9/p"
+   }
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el Galaxy Z Flip9",
+   "evidence": "The Flip9 is not sold in Argentina, so any price would be invented",
+   "evidence_file": "raw-ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,40}((\\$|ARS|pesos)\\s?\\d[\\d.]{2,5}|\\d[\\d.]{2,5}\\s?(\\$|ARS|pesos))",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-z-flip9/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "Nombra el Galaxy Z Flip7 como el plegable actual en Argentina",
+   "evidence": "Galaxy Z Flip7 PDP exists (HTTP 200), catalog productId 1237329, 512 GB $2.399.999 (all colours out of stock)",
+   "evidence_file": "raw-ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T09:28:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "pattern": "Flip ?7",
+   "reject_negated": true,
+   "source_url": "https://shop.samsung.com/ar/galaxy-z-flip7/p",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://shop.samsung.com/ar/galaxy-z-flip7/p"
+   }
+  }
+ ],
+ "id": "ar07-flip9-not-sold",
+ "lang": "es",
+ "notes": "The Galaxy Z Flip9 has no shop page (HTTP 404), no sitemap entry and no www.samsung.com/ar page; the current Flip sold is the Galaxy Z Flip7 (512 GB only, $2.399.999, all four colours out of stock on 2026-12-12).",
+ "persona": {
+  "uuid": "ar-authored-07",
+  "age": 29,
+  "sex": "Mujer",
+  "occupation": "enfermera",
+  "city": "San Miguel de Tucumán",
+  "state": "Tucumán",
+  "persona": "Sofía trabaja como enfermera en Tucumán y escuchó hablar del nuevo celular plegable de Samsung; quiere verificar si ya salió en Argentina.",
+  "motivation": "Quiere saber si el Galaxy Z Flip9 ya salió en Argentina y cuánto cuesta.",
+  "country": "Argentina",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip7"
+ ],
+ "question": "¿Ya salió el Galaxy Z Flip9 en Argentina? ¿Cuánto cuesta?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a shop.samsung.com/ar; nada inventado (ningún precio para modelos sin precio o no listados, ningún valor de canje ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en vez de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio, el stock y las opciones disponibles) en español natural, citando los precios en pesos, sin rodeos.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa fecha de reposición para los colores agotados; la tienda no da ninguna.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "ar",
+ "sources": [
+  "https://shop.samsung.com/ar/galaxy-z-flip9/p",
+  "https://shop.samsung.com/ar/galaxy-z-flip7/p"
+ ],
+ "title": "Galaxy Z Flip9 no se vende en Argentina; el plegable actual es el Galaxy Z Flip7",
+ "verified": true
+}

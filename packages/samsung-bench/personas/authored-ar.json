@@ -1,0 +1,76 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Argentina suite (tasks-ar). As of 2026-12-12 there is no nvidia Nemotron-Personas Argentina dataset on Hugging Face (the datasets-server returns 401 for nvidia/Nemotron-Personas-Argentina), so the personas were authored in Spanish instead of sampled.",
+ "personas": [
+  {
+   "uuid": "ar-authored-01",
+   "age": 34,
+   "sex": "Mujer",
+   "occupation": "docente",
+   "city": "Buenos Aires",
+   "state": "Ciudad Autónoma de Buenos Aires",
+   "persona": "Valentina enseña en una escuela primaria en Buenos Aires, le gustan los celulares plegables y siempre verifica el precio y la disponibilidad antes de pedir en línea.",
+   "motivation": "Quiere el Galaxy Z Flip8; quiere saber su precio y sus colores en la tienda online de Samsung Argentina."
+  },
+  {
+   "uuid": "ar-authored-02",
+   "age": 41,
+   "sex": "Hombre",
+   "occupation": "ingeniero de software",
+   "city": "Córdoba",
+   "state": "Córdoba",
+   "persona": "Martín trabaja como ingeniero de software en Córdoba, compara precios antes de comprar y quiere saber si el modelo que busca se puede pedir en línea.",
+   "motivation": "Quiere el Galaxy S26 Ultra de 512 GB en negro; quiere saber su precio y si está en stock."
+  },
+  {
+   "uuid": "ar-authored-03",
+   "age": 28,
+   "sex": "Mujer",
+   "occupation": "diseñadora gráfica",
+   "city": "Rosario",
+   "state": "Santa Fe",
+   "persona": "Camila trabaja como diseñadora gráfica en Rosario y busca un celular nuevo con buena cámara; revisa los colores antes que las especificaciones.",
+   "motivation": "Quiere el Galaxy S26 de 256 GB en negro; quiere saber su precio y si está disponible."
+  },
+  {
+   "uuid": "ar-authored-04",
+   "age": 52,
+   "sex": "Hombre",
+   "occupation": "comerciante",
+   "city": "Mendoza",
+   "state": "Mendoza",
+   "persona": "Diego tiene un comercio en Mendoza y necesita un celular confiable para trabajar; prefiere pagar en cuotas sin interés.",
+   "motivation": "Quiere el Galaxy S26 FE de 256 GB; quiere saber su precio, sus colores y si están en stock."
+  },
+  {
+   "uuid": "ar-authored-05",
+   "age": 23,
+   "sex": "Mujer",
+   "occupation": "estudiante universitaria",
+   "city": "La Plata",
+   "state": "Buenos Aires",
+   "persona": "Lucía estudia en La Plata y busca un celular de gama media con buen precio; compara modelos antes de decidir.",
+   "motivation": "Está entre el Galaxy A57 5G y el Galaxy A17 5G; quiere saber cuánto cuesta cada uno."
+  },
+  {
+   "uuid": "ar-authored-06",
+   "age": 38,
+   "sex": "Hombre",
+   "occupation": "empleado administrativo",
+   "city": "Mar del Plata",
+   "state": "Buenos Aires",
+   "persona": "Federico trabaja en Mar del Plata y quiere entregar su celular viejo en parte de pago en vez de tirarlo.",
+   "motivation": "Tiene un Galaxy S21 y quiere saber cuánto le dan por él con el Plan Canje al comprar un S26 Ultra."
+  },
+  {
+   "uuid": "ar-authored-07",
+   "age": 29,
+   "sex": "Mujer",
+   "occupation": "enfermera",
+   "city": "San Miguel de Tucumán",
+   "state": "Tucumán",
+   "persona": "Sofía trabaja como enfermera en Tucumán y escuchó hablar del nuevo celular plegable de Samsung; quiere verificar si ya salió en Argentina.",
+   "motivation": "Quiere saber si el Galaxy Z Flip9 ya salió en Argentina y cuánto cuesta."
+  }
+ ]
+}

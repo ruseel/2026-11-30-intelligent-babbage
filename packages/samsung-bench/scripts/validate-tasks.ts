@@ -33,12 +33,13 @@
  *   th: tasks-th/ has exactly 7 tasks, personas in personas/authored-th.json (authored: no Nemotron Thailand set), Thai questions, samsung.com/th sources
  *   co: tasks-co/ has exactly 7 tasks, personas in personas/authored-co.json (authored: no Nemotron Colombia set), Spanish questions, samsung.com/co sources
  *   tw: tasks-tw/ has exactly 7 tasks, personas in personas/authored-tw.json (authored: no Nemotron Taiwan set), Traditional Chinese questions, samsung.com/tw sources
+ *   ar: tasks-ar/ has exactly 7 tasks, personas in personas/authored-ar.json (authored: no Nemotron Argentina set), Spanish questions, shop.samsung.com/ar sources
  *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on its storefront (us/kr: samsung.com/us or Samsung's US order-help articles), fetch
  *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
- *  jp/cn/ca/de/fr/il/in/it/mx/es/au/tr/ch/sa/uk/br/id/nl/pl/be/se/ie/ae/at/no/sg/ph/vn/my/hk/za/ro/pk/th/co/tw: every critical number or enum fact carries a raw binding, and ground-truth/raw-crosscheck.json (written by scripts/crosscheck-raw.ts
+ *  jp/cn/ca/de/fr/il/in/it/mx/es/au/tr/ch/sa/uk/br/id/nl/pl/be/se/ie/ae/at/no/sg/ph/vn/my/hk/za/ro/pk/th/co/tw/ar: every critical number or enum fact carries a raw binding, and ground-truth/raw-crosscheck.json (written by scripts/crosscheck-raw.ts
  *  from plain GETs of the storefront) holds a passing entry for every bound fact whose expected value is the fact's current value.
  *  The digest check is offline: it proves the task values were cross-checked against the raw storefront responses, not against the tool under test.
- *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|ca|de|fr|il|in|it|mx|es|au|tr|ch|sa|uk|br|id|nl|pl|be|se|ie|ae|at|no|sg|ph|vn|my|hk|za|ro|pk|th|co|tw|all|jp,cn] (all = us,kr) */
+ *    node --experimental-strip-types scripts/validate-tasks.ts [--suite us|kr|jp|cn|ca|de|fr|il|in|it|mx|es|au|tr|ch|sa|uk|br|id|nl|pl|be|se|ie|ae|at|no|sg|ph|vn|my|hk|za|ro|pk|th|co|tw|ar|all|jp,cn] (all = us,kr) */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkFact } from "../src/checks.ts";
@@ -137,6 +138,8 @@ const SPEC: Record<SuiteName, Spec> = {
   co: { count: 7, personas: "authored-co.json", dataset: "authored", fixtures: "reference-answers-co.json", lang: "es", source: /^https:\/\/(?:www\.samsung\.com\/co\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/co\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/(?:col|gbr)\/)/ },
   // samsung.com/tw pages, the Toko products API its buy pages call, and the GPV trade-in API (which answers 404 for TW)
   tw: { count: 7, personas: "authored-tw.json", dataset: "authored", fixtures: "reference-answers-tw.json", lang: "zh", source: /^https:\/\/(?:www\.samsung\.com\/tw\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/tw\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/twn\/)/ },
+  // shop.samsung.com/ar VTEX store pages and the VTEX catalog API (no trade-in quote tool; Plan Canje is notice-only)
+  ar: { count: 7, personas: "authored-ar.json", dataset: "authored", fixtures: "reference-answers-ar.json", lang: "es", source: /^https:\/\/(?:shop\.samsung\.com\/ar\/|www\.samsung\.com\/ar\/)/ },
 };
 /** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese, German function words for German, French function words for French, Hebrew script for Hebrew, Italian function words for Italian, Spanish function words for Spanish, Portuguese function words for Portuguese, Turkish function words for Turkish, Norwegian function words for Norwegian, Arabic script for Arabic, Indonesian function words for Indonesian, Dutch function words for Dutch, Swedish function words for Swedish, Vietnamese function words for Vietnamese, Romanian function words for Romanian). */
 const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
@@ -163,7 +166,7 @@ const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
 type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue; ok: boolean };
 const DIGEST_PATH = join(ROOT, "ground-truth", "raw-crosscheck.json");
 const digest: Record<string, DigestEntry> = existsSync(DIGEST_PATH) ? JSON.parse(readFileSync(DIGEST_PATH, "utf8")).entries : {};
-const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg", "ph", "vn", "my", "hk", "za", "ro", "pk", "th", "co", "tw"]);
+const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg", "ph", "vn", "my", "hk", "za", "ro", "pk", "th", "co", "tw", "ar"]);
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";
 const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];
