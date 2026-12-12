@@ -29,6 +29,12 @@ export type AemTokoSite = {
  * FR, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/fr; fr is not in the newHybrisGpvTradein list
  * (uk, ie, jp, be, be_fr, nl); sku-devices fra/fr is a 404 (TradeInDeviceNotFound) and gbr/fr a 404 (StorePromoDetailsNotFound).
  * FR trade-in values only come from servicesv2, so FR has no exchange entry. Toko taxInfos carry fr-vat-tax 20.
+ * IL, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/il; il is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); sku-devices isr/il is a 404 and gbr/il a 404 (StorePromoDetailsNotFound). IL trade-in values
+ * only come from servicesv2, so IL has no exchange entry. Toko taxInfos carry il-vat-tax 18. The A57 buy page
+ * (/smartphones/galaxy-a/galaxy-a57-5g/buy/) exists and is listed in im-sitemap.xml; the A17 5G has no family buy page and
+ * no online price (per-SKU pages carry a schema.org Product with no offer, Toko lists no SM-A175F code). Akamai
+ * intermittently 403s individual IL URLs (the A57 buy page); a retry answers 200.
  * IN, checked 2026-12-12: the buy pages' Toko host is the CDN p1-smi-api-cdn.shop.samsung.com (hidden input newBcStoreDomain;
  * api.shop.samsung.com/…/v2/in is a 403). products/stockinfo answer 200 there, in full, for the S26, A17 and A57 codes
  * (price, promotionPrice, stock, taxInfos in-gst-tax 18). The Galaxy Z Flip8 is the exception: its BC_GROUP carries no
@@ -139,6 +145,7 @@ export const AEM_TOKO_SITES = {
   ca: { siteCode: "ca", pageRoot: "https://www.samsung.com/ca/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   de: { siteCode: "de", pageRoot: "https://www.samsung.com/de/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   fr: { siteCode: "fr", pageRoot: "https://www.samsung.com/fr/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
+  il: { siteCode: "il", pageRoot: "https://www.samsung.com/il/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   in: { siteCode: "in", pageRoot: "https://www.samsung.com/in/", tokoOrigin: "https://p1-smi-api-cdn.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   it: { siteCode: "it", pageRoot: "https://www.samsung.com/it/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },
   au: { siteCode: "au", pageRoot: "https://www.samsung.com/au/", tokoOrigin: "https://api.shop.samsung.com", extraSitemaps: ["top_sitemap.xml"] },

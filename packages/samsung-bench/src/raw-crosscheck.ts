@@ -1,5 +1,5 @@
 /**
- * Ground truth for the JP, CN, CA, DE, FR, IN, IT, AU, UK, BR and IE suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
+ * Ground truth for the JP, CN, CA, DE, FR, IL, IN, IT, AU, UK, BR and IE suites, re-read from raw HTTP bodies without pi-durable-samsung: the tool under test
  * must not be the only witness of the values it is graded on. Pure functions over a body; scripts/crosscheck-raw.ts
  * fetches the bodies (GET) and writes ground-truth/raw-crosscheck.json, which validate-tasks checks offline.
  *

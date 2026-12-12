@@ -565,6 +565,29 @@ The fact checks read Swedish krona notation ("15 490 kr", "10 690,00 kr") and Sw
 Fixtures: `test/fixtures/{reference,wrong}-answers-se.json`; tests: `test/suites-se.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-se.ts` (GET only), then `npm run validate -- --suite se`.
 
+## Israel suite (`--suite il`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-il/`, `site: "il"`, not part of `--suite all`. The pi-durable
+adapter routes it to `IlSamsungService` + `createIlSamsungExtension()` (`samsung_il_search`, `samsung_il_get_product`,
+`samsung_il_search_sku_pages`, `samsung_il_get_sku_page`) with its own limiter and cache scope. There is no IL trade-in tool:
+no public GET endpoint quotes a device (IL is not in the buy pages' `newHybrisGpvTradein` list, GPV `isr/il` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/il and ILS including 18 % VAT.
+
+7 Hebrew tasks (`lang: "he"`), personas authored (`personas/authored-il.json`: there is no Nemotron-Personas Israel dataset on
+Hugging Face as of 2026-12-12):
+- il01: Flip8 256GB Graphite (שחור) is 3,999 ₪ and in stock; the priced 256GB colours are Mint (ירוק), Graphite and Cream (קרם) — Pink (ורוד) 256GB has no online price.
+- il02: Galaxy S26 FE Pistachio (פיסטוק) 128GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 2,649 ₪.
+- il03: Galaxy A57 5G 256GB Gray (אפור) is 1,999 ₪ and in stock; the 128GB version is 1,749 ₪. The A57 family buy page sits under /galaxy-a/ and is listed in the im-sitemap; the model is also reachable through per-SKU pages.
+- il04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); Pistachio 512GB has no online price. No shipping fact: IL Toko answers no shippingETA for the checked SKUs.
+- il05: Galaxy A17 5G Black 128GB has no online price in Israel (like DE/IT, unlike TR): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- il06: trade-in for an S21: only the page's general notice (up to 4,440 ₪ for the old device; Flip8's tradeInDiscountPrice is the JSON number 4440), no device quote (capability boundary).
+- il07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Israeli shekel notation ("3,999 ₪", "1,749.00 ₪") and Hebrew negations (אין במלאי, לא במלאי, אזל מהמלאי, לא זמין, לא נמכר, אין מחיר, לא קיים, אין, לא, ללא). The in-stock patterns carry a lookbehind so "לא במלאי" / "אין במלאי" fail the stock fact instead of matching "במלאי" inside the negation.
+Fixtures: `test/fixtures/{reference,wrong}-answers-il.json`; tests: `test/suites-il.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-il.ts` (GET only), then `npm run validate -- --suite il`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
