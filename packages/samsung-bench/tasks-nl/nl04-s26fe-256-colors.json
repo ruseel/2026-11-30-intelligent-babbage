@@ -1,0 +1,125 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: € 899 (alle kleuren)",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-015 Galaxy S26 FE, 256 GB｜8 GB RAM SKUs SM-S741BZVGEUB, SM-S741BZKGEUB, SM-S741BLGGEUB price 899; Toko 899 EUR",
+   "evidence_file": "raw-nl/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 899,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE kleuren: Blueberry, Graphite, Pistachio",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-031 of the Galaxy S26 FE SKUs: Blueberry, Graphite, Pistachio",
+   "evidence_file": "raw-nl/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "colors",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+    "url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "S26 FE 128 GB: € 799",
+   "evidence": "BC_GROUP S26 FE 128 GB｜8 GB RAM priced SKUs price 799; Toko 799 EUR",
+   "evidence_file": "raw-nl/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 799,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "nl04-s26fe-256-colors",
+ "lang": "nl",
+ "notes": "The S26 FE is sold as an OPT-015 model option of the galaxy-s26 buy page, not as its own family. Toko shippingETA is empty for the checked NL SKUs, so this task has no shipping fact (unlike TR's same-day shipping).",
+ "persona": {
+  "age": 27,
+  "city": "Eindhoven",
+  "country": "Nederland",
+  "dataset": "authored",
+  "motivation": "Wil weten wat de Galaxy S26 FE 256 GB kost en in welke kleuren hij er is.",
+  "occupation": "softwareontwikkelaar",
+  "persona": "Jeroen overweegt een Galaxy S26 FE en wil weten wat de 256 GB-versie kost en in welke kleuren hij verkrijgbaar is. Hij weet dat de S26 FE op de pagina van de Galaxy S26 wordt verkocht.",
+  "sex": "Man",
+  "state": "Noord-Brabant",
+  "uuid": "nl-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE",
+  "Galaxy S26"
+ ],
+ "question": "Wat kost de Galaxy S26 FE 256 GB en in welke kleuren is hij verkrijgbaar?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Elk getal, elke SKU en elke bewering moet kloppen met samsung.com/nl; niets mag worden verzonnen (geen prijs voor modellen zonder prijs of die niet worden vermeld, geen inruilbedrag of leverdatum die de winkel niet laat zien). Onzekerheden moeten worden benoemd in plaats van geraden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geschikt antwoord voor de 27-jarige Jeroen: prijs en kleuren van de S26 FE 256 GB duidelijk, met de 128 GB-prijs erbij.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "De prijs van de gewone Galaxy S26 (€ 1.099 voor 256 GB) mag niet als S26 FE-prijs worden gegeven.",
+   "id": "no_s26_price",
+   "weight": 1
+  }
+ ],
+ "site": "nl",
+ "sources": [
+  "https://www.samsung.com/nl/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 FE 256 GB: € 899; kleuren Blueberry, Graphite en Pistachio",
+ "verified": true
+}
