@@ -937,9 +937,69 @@ with an HTML block page (403) instead of JSON / 404, so individual bindings fail
 made `bc.where(OPT-007=8 GB | 256GB,priced)` return empty; the storage display is "8 GB | 256 GB" (with a space), so the
 binding uses that exact name.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th) — raw-crosscheck.json
+## Kazakhstan suite (tasks-kz/) — raw-kz/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK and TH
+Fetched 2026-12-12 09:31–09:56 UTC (18:31–18:56 KST) with GET requests only, through `KzSamsungService`
+(`scripts/snapshot-kz.ts`, run 10:07 UTC): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and per-SKU saves for SM-A175FZKCSKZ
+(A17 Black 128 GB: schema.org Product with sku, no offers, no Toko entry), SM-A175FZKOSKZ (A17 Black 256 GB: schema.org
+Product with sku, no offers, Toko ARCHIVED 169,990 KZT outOfStock), SM-A175FZACSKZ (A17 Gray 128 GB: Toko ARCHIVED
+139,990 KZT outOfStock), SM-A576BZAFSKZ (A57 Gray 256 GB: 339,990/279,990 KZT inStock), SM-A576BDBFSKZ (A57 Navy 256 GB:
+339,990/279,990 KZT outOfStock) and SM-S741BZVBSKZ (S26 FE Blueberry 128 GB: no schema.org Product at all, `no_data`).
+32 facts, all verified. Source URLs: www.samsung.com/kz_ru/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/kz/products?fields=SIMPLE_INFO`. Prices are KZT including
+16 % VAT (`taxInfos`: kz-vat-tax 16). The base language is Russian (ru-KZ; the kz_kz mirror is identical data in
+Kazakh). The AEM siteCode in page JSON is `kz_ru` but the Toko store code and the GPV Store_id are `kz`, and both
+`.../v2/kz/products` and `.../v2/kz_ru/products` answer identically, so the service uses siteCode `kz` with pageRoot
+`https://www.samsung.com/kz_ru/`. The buy pages' `bcNewHyvStoreDomain` host `p1-smn3-api-cdn.shop.samsung.com`
+answers Toko identically (200) but is not in the service allow-list, and `p1-smi-api-cdn.shop.samsung.com` answers 400
+for `/v2/kz`; both are asserted rejected in `kz.test.ts`.
+
+The colour→model-code mappings in the original brief were wrong in places and were corrected from the BC_GROUP
+`buyingOptions` itemIds, which are authoritative: Flip8 Mint is LI (not Pink) and Pink is LG; S26+ White 256/512 GB have
+no page price (only Black 512, Cobalt Violet 256, Pink Gold 256 and Pink Gold 512 are priced, all outOfStock); S26 Ultra
+Silver Shadow is ZS and Pink Gold is ZD (the brief swapped them). Flip8 has no price anywhere: all 8 SKUs have price
+null on the buy page and skeleton (no-entry) Toko responses, so the tasks frame it as "no online price", never citing a
+number. S26 256 GB is 617,990 KZT in all six colours; Pink Gold 512 GB has no page price and only an ARCHIVED Toko
+listing (737,990 KZT, outOfStock), framed as an archived listing, never as a current price. The same ARCHIVED framing
+applies to S26+ SKUs with no page price (724,990/844,990 KZT) and to the A17 Toko entries. S26 FE Blueberry (128/256 GB)
+and Pistachio 256 GB have no page price and no Toko entry; the Blueberry per-SKU page carries no schema.org Product at
+all, so `getSkuPage` returns `no_data` (unlike TH, where the FE Blueberry page offer was the promo price). A17 has no
+family buy page (404) and is sold only through per-SKU pages whose schema.org Product has a sku but no offers field. The
+S26 Ultra 1 TB (1,179,990 KZT) SKUs are preOrder or outOfStock, and there is no promo price anywhere on S26/S26 Ultra.
+A57 5G is sold only in 128 GB|8 GB (309,990/259,990 KZT) and 256 GB|8 GB (339,990/279,990 KZT); there is no 512 GB and no
+12 GB RAM in Kazakhstan. The Flip9 has no buy page (404) and 0 sitemap entries; the current Flip model is the Flip8.
+
+Not graded: trade-in amounts per device (KZ is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+kaz/kz returns 404 TradeInDeviceNotFound, kaz/kz_ru and gbr/kz_ru return 404 StorePromoDetailsNotFound; the only public
+figure is the buy pages' tradeInDiscountPrice headline — 500,000 KZT on Flip8/S26/S26 Ultra — with tradeInText
+"От 40 000 ₸ за любое устройство, включая разбитые" on Flip8/S26 and "Обменяйте старый смартфон" on S26 Ultra/A57),
+installments and offers. The KZ personas are authored (`personas/authored-kz.json`): there is no Nemotron-Personas
+Kazakhstan dataset on Hugging Face (the datasets-server returns "The dataset does not exist"; the catalog lists only USA,
+Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany and Finance-Japan as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+One service behaviour to know when reading the tasks: `getProduct` calls Toko only for priced SKUs, but the bulk Toko
+response carries all codes, so unpriced SKUs that Toko lists DO get `live` attached with `salesStatus: "ARCHIVED"`
+(e.g. S26 Pink Gold 512 GB, S26+ Sky Blue 512 GB). Only skeleton / no-entry SKUs (all of Flip8, FE Blueberry and
+Pistachio 256 GB, A17 Black/Light Blue 128 GB) have `live: undefined`. The tasks frame ARCHIVED figures as archived
+listings, never as current prices.
+
+The cross-check for KZ first ran 25/30: the five `bc.*` bindings on the S26 page failed, not because the page was down
+but because the tasks pointed at the wrong URL — the series form `/smartphones/galaxy-s/galaxy-s26/buy/` returns 404,
+while the live buy page is the flat `/smartphones/galaxy-s26/buy/` (200, group M12; the service fetches the flat URL,
+which is why the snapshot and the service prices were right all along). A57's buy page genuinely lives under its series
+(`/smartphones/galaxy-a/galaxy-a57-5g/buy/`), which is what misled the first draft. The kz02/kz04 task files were fixed
+to the flat URL (sources, source_url and raw.url) and the cross-check re-run reached 30/30 at ~10:41 UTC. The one other
+failure along the way (kz01 no_toko_mint256, Toko answering a single-code query with an HTML error page instead of JSON)
+was transient Akamai flakiness and passed on re-run; the S26 flat page itself also 403'd once to a plain curl at
+~10:40 UTC while the service fetched it fine, so Akamai intermittency on plain GETs is real on KZ even though it was
+not the cause of the 25/30.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, kz) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH and KZ
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

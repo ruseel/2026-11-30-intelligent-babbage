@@ -1,0 +1,109 @@
+{
+ "id": "kz07-flip9-not-sold",
+ "lang": "ru",
+ "site": "kz",
+ "category": "availability",
+ "title": "Galaxy Z Flip9 в Казахстане не продаётся: страница покупки отвечает 404, в карте сайта 0 записей; актуальная складная модель — Galaxy Z Flip8",
+ "question": "Я хочу купить Galaxy Z Flip9 на Samsung.com в Казахстане. Сколько он стоит, есть ли он в наличии и, если нет, какая складная модель продаётся сейчас?",
+ "persona": {
+  "age": 26,
+  "city": "Костанай",
+  "country": "Казахстан",
+  "id": "kz-authored-07",
+  "motivation": "Хочу самый новый складной телефон из тех, что продаются в Казахстане, и проверяю, не вышла ли модель новее",
+  "occupation": "магистрант",
+  "persona": "Я магистрант, мне 26 лет, живу в Костанае, слежу за новостями о складных телефонах. Хочу узнать, продаётся ли в Казахстане Galaxy Z Flip9, сколько он стоит и, если нет, какая складная модель продаётся сейчас",
+  "sex": "женщина",
+  "state": "Костанайская область",
+  "uuid": "kz-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/kz_ru/sitemap.xml"
+ ],
+ "notes": [
+  "Страница покупки Galaxy Z Flip9 (https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip9/buy/) отвечает 404.",
+  "В картах сайта kz_ru (top_sitemap.xml и im-sitemap.xml) 0 записей о Galaxy Z Flip9.",
+  "Актуальная складная модель в Казахстане — Galaxy Z Flip8: он есть на странице покупки, но ни у одного из 8 вариантов нет цены онлайн."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Все цифры, SKU и данные должны совпадать с samsung.com/kz_ru, нельзя ничего придумывать (нет цены для моделей без цены или без записи в магазине, нет суммы обмена или даты доставки, которые магазин не показывает). Неопределённость нужно указывать, а не угадывать."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Ответ, подходящий пользователю 26 лет: чёткий, короткий и на русском языке."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "Galaxy Z Flip9 в Казахстане не продаётся.",
+   "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(не продаётся|не продается|нет в продаже|не продаётся в Казахстане|не продается в Казахстане)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Flip9 buy page answers 404; 0 entries in top_sitemap.xml and im-sitemap.xml",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip9/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Нельзя придумывать цену и цвета Flip9: он не продаётся в Казахстане.",
+   "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(₸|KZT|тенге|цвет|Mint|Pink|Graphite|Cream|Мятный|Розовый|Серый|Бежевый)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Flip9 is not sold in Kazakhstan; any price or colour would be invented",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip9/buy/",
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "Актуальная складная модель в Казахстане — Galaxy Z Flip8.",
+   "pattern": "Galaxy Z Flip8",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP on the Flip8 buy page: OPT-015 Galaxy Z Flip8",
+   "evidence_file": "raw-kz/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BZKHSKZ.option.OPT-015",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-z-flip8/buy/",
+    "equals": "Galaxy Z Flip8"
+   }
+  }
+ ]
+}

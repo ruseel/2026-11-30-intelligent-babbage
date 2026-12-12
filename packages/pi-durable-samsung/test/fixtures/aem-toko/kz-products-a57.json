@@ -1,0 +1,36 @@
+[
+ {
+  "code": "SM-A576BZAFSKZ",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 13,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "KZT",
+   "value": 339990.0,
+   "priceType": "BUY",
+   "formattedValue": "339 990 ₸",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "KZT",
+   "value": 279990.0,
+   "priceType": "BUY",
+   "formattedValue": "279 990 ₸",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "kz-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

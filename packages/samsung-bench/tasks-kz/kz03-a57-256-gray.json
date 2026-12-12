@@ -1,0 +1,170 @@
+{
+ "id": "kz03-a57-256-gray",
+ "lang": "ru",
+ "site": "kz",
+ "category": "availability",
+ "title": "Galaxy A57 5G 256 ГБ Gray: 339 990 ₸, по акции 279 990 ₸, в наличии",
+ "question": "Я хочу купить Galaxy A57 5G версии 8 ГБ 256 ГБ в цвете Awesome Gray на Samsung.com в Казахстане. Сколько он стоит, есть ли акция, есть ли он в наличии и какие цвета есть?",
+ "persona": {
+  "age": 31,
+  "city": "Шымкент",
+  "country": "Казахстан",
+  "id": "kz-authored-03",
+  "motivation": "Хочу смартфон среднего класса с хорошей камерой и ёмкой батареей по доступной цене, смотрю в первую очередь версию 256 ГБ",
+  "occupation": "сотрудник банка",
+  "persona": "Я сотрудник банка, мне 31 год, живу в Шымкенте, использую телефон для работы и фотографирую семью. Мне интересен Galaxy A57 5G версии 8 ГБ 256 ГБ в цвете Awesome Gray, потому что цена подходящая. Хочу узнать, сколько он стоит, есть ли акция, есть ли он в наличии и какие цвета есть",
+  "sex": "женщина",
+  "state": "Шымкент",
+  "uuid": "kz-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A576BZAFSKZ&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy A57 5G продаётся в Казахстане в версиях 128 ГБ|8 ГБ (309 990 ₸, по акции 259 990 ₸) и 256 ГБ|8 ГБ (339 990 ₸, по акции 279 990 ₸). Версии 512 ГБ и 12 ГБ оперативной памяти в Казахстане нет.",
+  "Цвета: Awesome Navy (Синий), Awesome Gray (Серый), Awesome Lilac (Лавандовый), Awesome Icyblue (Голубой).",
+  "В наличии: Gray 256 ГБ (SM-A576BZAFSKZ) есть в наличии; Navy 256 ГБ (SM-A576BDBFSKZ) и Lilac 256 ГБ (SM-A576BZVFSKZ) нет в наличии; Icyblue 256 ГБ (SM-A576BLBFSKZ) есть в наличии."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Все цифры, SKU и данные должны совпадать с samsung.com/kz_ru, нельзя ничего придумывать (нет цены для моделей без цены или без записи в магазине, нет суммы обмена или даты доставки, которые магазин не показывает). Неопределённость нужно указывать, а не угадывать."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Ответ, подходящий пользователю 31 год: чёткий, короткий и на русском языке."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a57_256_price",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 ГБ Gray (SM-A576BZAFSKZ) стоит 339 990 ₸.",
+   "value": 339990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-A576BZAFSKZ (Galaxy A57 5G / 256 ГБ｜8 ГБ / Gray) price 339990; Toko price.value 339990 KZT, taxInfos kz-vat-tax 16",
+   "evidence_file": "raw-kz/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.sku.SM-A576BZAFSKZ.price",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  },
+  {
+   "id": "a57_256_promo_price",
+   "kind": "number",
+   "description": "Цена по акции для Galaxy A57 5G 256 ГБ Gray (SM-A576BZAFSKZ) — 279 990 ₸.",
+   "value": 279990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-A576BZAFSKZ promotionPrice 279990; Toko promotionPrice.value 279990 KZT",
+   "evidence_file": "raw-kz/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZAFSKZ.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A576BZAFSKZ&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "a57_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy A57 5G 256 ГБ Gray (SM-A576BZAFSKZ) есть в наличии.",
+   "pattern": "(Gray|Серый)(?:[^\\n.]|\\.\\d){0,80}(?<!нет )(?<!не )(в наличии|есть в наличии|есть на складе)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "Toko SM-A576BZAFSKZ stock.stockLevelStatus inStock",
+   "evidence_file": "raw-kz/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A576BZAFSKZ.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A576BZAFSKZ&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "a57_colors",
+   "kind": "set",
+   "description": "Цвета A57 5G: Awesome Navy (Синий), Awesome Gray (Серый), Awesome Lilac (Лавандовый), Awesome Icyblue (Голубой).",
+   "values": [
+    "Синий",
+    "Серый",
+    "Лавандовый",
+    "Голубой"
+   ],
+   "min": 4,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP 256 ГБ｜8 ГБ SKUs с ценой: SM-A576BDBFSKZ Navy, SM-A576BLBFSKZ Icyblue, SM-A576BZAFSKZ Gray, SM-A576BZVFSKZ Lilac",
+   "evidence_file": "raw-kz/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  },
+  {
+   "id": "a57_128_price",
+   "kind": "number",
+   "description": "Galaxy A57 5G 128 ГБ стоит 309 990 ₸ (по акции 259 990 ₸).",
+   "value": 309990,
+   "unit": "KZT",
+   "near": [
+    "₸",
+    "KZT"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T09:35:00Z",
+   "evidence": "BC_GROUP SM-A576BZAESKZ (Galaxy A57 5G / 128 ГБ｜8 ГБ / Gray) price 309990, promotionPrice 259990",
+   "evidence_file": "raw-kz/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.sku.SM-A576BZAESKZ.price",
+    "url": "https://www.samsung.com/kz_ru/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  }
+ ]
+}
