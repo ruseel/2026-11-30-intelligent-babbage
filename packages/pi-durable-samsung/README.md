@@ -66,6 +66,13 @@ src/markets/it/        ItSamsungService, createItSamsungExtension(): samsung_it_
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer and no
                        Toko entry, like DE). EUR including 22 % VAT. No trade-in: IT values only come from servicesv2.
                        Export "pi-durable-samsung/it".
+src/markets/au/        AuSamsungService, createAuSamsungExtension(): samsung_au_search / samsung_au_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml, the Galaxy A57 page at
+                       /smartphones/galaxy-a57/buy/ in im-sitemap.xml), samsung_au_search_sku_pages / samsung_au_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer and no
+                       Toko entry, like IT/DE). AUD including 10 % GST. Only one Flip8 SKU is priced (Mint 256 GB, $1,949,
+                       low stock); the other seven have no online price. No trade-in: AU values only come from servicesv2.
+                       Export "pi-durable-samsung/au".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and
@@ -204,7 +211,8 @@ Workers should keep passing their own `fetch` and must not import that module. `
   The BazaarVoice fixtures are archived samples.
 - `test/jp.test.ts`, `test/cn.test.ts`, `test/ca.test.ts`: family discovery (small sitemap and home-page fixtures), search in English, katakana,
   Chinese and model codes, the BC_GROUP + Toko merge, JP trade-in, the allow-list, and the market tools (CN and CA have no trade-in tool), CA per-SKU pages,
-  on `test/fixtures/aem-toko/` through `test/fake-aem-toko.ts`.
+  on `test/fixtures/aem-toko/` through `test/fake-aem-toko.ts`. `test/de.test.ts`, `test/fr.test.ts`, `test/in.test.ts`,
+  `test/it.test.ts`, `test/au.test.ts` and `test/uk.test.ts` cover the same for those markets.
 - `test/codemode-e2e.test.ts`: a real Harness + `CodemodeSandbox` + faux model run a script that calls `tools.samsung_*`.
 
 ## Files

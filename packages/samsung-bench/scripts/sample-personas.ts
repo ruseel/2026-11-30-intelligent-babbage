@@ -14,6 +14,7 @@
  * `--dataset in` = nvidia/Nemotron-Personas-India, default out personas/sampled-in.json. India has no "train" split:
  * the English split is en_IN (Hindi: hi_Deva_IN, hi_Latn_IN), so the profile carries its split.
  * (There is no Nemotron-Personas Italy dataset; the it suite's personas are authored, see personas/authored-it.json.)
+ * (There is no Nemotron-Personas Australia dataset; the au suite's personas are authored, see personas/authored-au.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.

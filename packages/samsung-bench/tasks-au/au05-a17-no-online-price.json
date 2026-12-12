@@ -1,0 +1,118 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Says the A17 5G has no online price on the Samsung Australia site",
+   "evidence": "Per-SKU page schema.org Product with sku SM-A176BZKCATS but no offers; Toko does not list the code",
+   "evidence_file": "raw-au/lib_sku_SM-A176BZKCATS.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_offer",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkcats/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(A17 5G)[^.\\n]{0,80}(has no (online )?price|no online price|without a price|no price (listed|shown|indicated))",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkcats/"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Says Toko does not list the A17 5G",
+   "evidence": "Toko products for SM-A176BZKCATS returns a stub entry with no code, price or stock: the code is not listed",
+   "evidence_file": "raw-au/lib_sku_SM-A176BZKCATS.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkcats/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Toko|online store|Samsung site)[^.\\n]{0,60}(doesn'?t|does not) (list|sell) (it|the A17 5G)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A176BZKCATS.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-A176BZKCATS&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the A17 5G",
+   "evidence": "No online price for the A17 5G in Australia",
+   "evidence_file": "raw-au/lib_sku_SM-A176BZKCATS.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkcats/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "flags": "i",
+   "negate": true,
+   "pattern": "(A17 5G)[^.\\n]{0,40}(\\$\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(\\$|AUD|dollars))"
+  },
+  {
+   "critical": false,
+   "description": "Quotes the model code SM-A176BZKCATS",
+   "evidence": "SKU page URL and schema.org sku SM-A176BZKCATS",
+   "evidence_file": "raw-au/lib_sku_SM-A176BZKCATS.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkcats/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "SM-A176BZKCATS"
+  }
+ ],
+ "id": "au05-a17-no-online-price",
+ "lang": "en",
+ "notes": "Unlike FR and the UK, the A17 5G has NO online price in Australia: a per-SKU product page with a schema.org Product (sku, no offer) and no Toko entry (stub). Like IT and DE. There is no family buy page for it; its /buy/ page exists but embeds no BC_GROUP.",
+ "persona": {
+  "age": 45,
+  "city": "Adelaide",
+  "country": "Australia",
+  "dataset": "authored",
+  "motivation": "Is looking for a simple and affordable phone and wants to know whether the A17 5G can be bought online and how much it costs.",
+  "occupation": "administration officer",
+  "persona": "Emma Davis works in administration in Adelaide, is organised and looks for a simple, affordable phone.",
+  "sex": "Female",
+  "state": "South Australia",
+  "uuid": "au-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "I'm looking for a simple, affordable phone. How much is the Galaxy A17 5G at the Samsung online store, and can I order it online?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/au; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (whether the A17 5G can be bought online and how much it costs) in natural English, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for the A17 5G or say it can be ordered when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "au",
+ "sources": [
+  "https://www.samsung.com/au/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkcats/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-A176BZKCATS&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G: no online price in Australia (like Italy)",
+ "verified": true
+}

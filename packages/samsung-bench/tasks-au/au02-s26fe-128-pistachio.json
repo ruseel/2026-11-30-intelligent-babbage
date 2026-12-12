@@ -1,0 +1,114 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE Pistachio 128 GB: $1,149 AUD",
+   "evidence": "BC_GROUP S26 FE Pistachio 128 GB SM-S741BLGAATS price 1149; Toko 1149 AUD, inStock",
+   "evidence_file": "raw-au/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "$",
+    "AUD"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGAATS.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-S741BLGAATS&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "AUD",
+   "value": 1149,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Says the Pistachio 128 GB is in stock",
+   "evidence": "Toko SM-S741BLGAATS stock.stockLevelStatus inStock (stock 147), salesStatus PURCHASABLE",
+   "evidence_file": "raw-au/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Pistachio|128 ?GB)[^.\\n]{0,60}(in stock|available to order|can be ordered)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S741BLGAATS.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-S741BLGAATS&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Says the Pistachio 256 GB has no online price",
+   "evidence": "BC_GROUP SM-S741BLGEATS (Galaxy S26 FE / 256 GB | 8 GB / Pistachio) price null; Toko returns a stub entry for it",
+   "evidence_file": "raw-au/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_price_256_pistachio",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Pistachio 256 ?GB|256 ?GB Pistachio)[^.\\n]{0,80}(has no (online )?price|no online price|isn'?t (sold|listed) online|not (sold|listed) online)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BLGEATS.price",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/"
+   }
+  }
+ ],
+ "id": "au02-s26fe-128-pistachio",
+ "lang": "en",
+ "notes": "The S26 FE is sold as an OPT-015 model option of the galaxy-s26 buy page (with S26 and S26+). Unlike IT (Pistachio 128 GB unpriced), the Pistachio 128 GB IS priced in Australia ($1,149, in stock); it is the Pistachio 256 GB that has no online price here.",
+ "persona": {
+  "age": 34,
+  "city": "Melbourne",
+  "country": "Australia",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy S26 FE Pistachio 128 GB and asks how much it costs and whether it can be ordered.",
+  "occupation": "office worker",
+  "persona": "Jack Wilson works in an office in Melbourne, photographs his son's soccer games with his phone and cares more about storage space than anything else.",
+  "sex": "Male",
+  "state": "Victoria",
+  "uuid": "au-authored-02"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "I'd like the Galaxy S26 FE in Pistachio, 128 GB. How much is it on the Samsung site, and can I order it? What about the 256 GB Pistachio?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/au; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (whether the Pistachio 128 GB can be bought online and how much it costs, and the 256 GB alternative) in natural English, quoting prices in AUD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for the Pistachio 256 GB and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "au",
+ "sources": [
+  "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-S741BLGAATS&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE Pistachio 128 GB: $1,149, in stock; Pistachio 256 GB has no online price",
+ "verified": true
+}

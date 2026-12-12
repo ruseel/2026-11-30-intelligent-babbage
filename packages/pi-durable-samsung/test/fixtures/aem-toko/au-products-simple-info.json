@@ -1,0 +1,3434 @@
+[
+ {
+  "code": "SM-F776BLGAATS",
+  "stock": {
+   "stockLevelStatus": "lowStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "BENEFIT",
+   "ACCESSORIES"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "81.20833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBIATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 93,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 949.0,
+   "priceType": "BUY",
+   "formattedValue": "$949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$150 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 799.0,
+   "priceType": "BUY",
+   "formattedValue": "$799.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "33.29166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 799.0,
+    "priceType": "BUY",
+    "formattedValue": "$799.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "799.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BDBOATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 90,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 849.0,
+   "priceType": "BUY",
+   "formattedValue": "$849.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$150 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 699.0,
+   "priceType": "BUY",
+   "formattedValue": "$699.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "58.25",
+  "lowestInstallmentAmountTenure": 12,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 699.0,
+    "priceType": "BUY",
+    "formattedValue": "$699.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "699.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVIATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 27,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 949.0,
+   "priceType": "BUY",
+   "formattedValue": "$949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$150 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 799.0,
+   "priceType": "BUY",
+   "formattedValue": "$799.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "33.29166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 799.0,
+    "priceType": "BUY",
+    "formattedValue": "$799.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "799.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-A576BZVOATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 82,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 849.0,
+   "priceType": "BUY",
+   "formattedValue": "$849.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$150 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 699.0,
+   "priceType": "BUY",
+   "formattedValue": "$699.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "58.25",
+  "lowestInstallmentAmountTenure": 12,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 699.0,
+    "priceType": "BUY",
+    "formattedValue": "$699.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "699.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZDAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "81.20833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZVAATS",
+  "stock": {
+   "stockLevelStatus": "lowStock",
+   "stockLevel": 7,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "81.20833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZKAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "81.20833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BLBAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "81.20833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZWAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 18,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "81.20833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZDEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 19,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 2249.0,
+   "priceType": "BUY",
+   "formattedValue": "$2,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "93.70833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZVEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 17,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 2249.0,
+   "priceType": "BUY",
+   "formattedValue": "$2,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "93.70833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZKEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 28,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 2249.0,
+   "priceType": "BUY",
+   "formattedValue": "$2,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "93.70833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BLBEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 22,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 2249.0,
+   "priceType": "BUY",
+   "formattedValue": "$2,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "93.70833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S947BZWEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 14,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 2249.0,
+   "priceType": "BUY",
+   "formattedValue": "$2,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "93.70833333",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZDEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 15,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1649.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,649.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1249.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "52.04166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1249.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,249.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,249.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 12,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1649.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,649.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1249.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "52.04166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1249.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,249.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,249.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZVEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 23,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1649.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,649.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1249.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "52.04166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1249.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,249.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,249.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZKEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 69,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1649.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,649.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1249.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "52.04166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1249.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,249.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,249.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BLBEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 34,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1649.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,649.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1249.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,249.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "52.04166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1249.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,249.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,249.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZDFATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 35,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,549.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "64.54166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,549.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,549.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZSFATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 33,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,549.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "64.54166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,549.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,549.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BLBFATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 24,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,549.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "64.54166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,549.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,549.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S942BZWFATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 25,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1949.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,949.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [
+   {
+    "code": "$400 OFF RRP",
+    "url": null,
+    "color": "",
+    "attributes": null
+   }
+  ],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "promotionPrice": {
+   "currencyIso": "AUD",
+   "value": 1549.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,549.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "INSURANCE",
+   "BENEFIT"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "64.54166667",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [
+   {
+    "currencyIso": "AUD",
+    "value": 1549.0,
+    "priceType": "BUY",
+    "formattedValue": "$1,549.00",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1.0,
+    "formattedValueNoCurrency": "1,549.00"
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BLGAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 147,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1149.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,149.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "47.875",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 247,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1149.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,149.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "47.875",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZKFATS",
+  "stock": {
+   "stockLevelStatus": "lowStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1599.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,599.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "66.625",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVEATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 138,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1299.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,299.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "54.125",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "code": "SM-S741BZVAATS",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 77,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "AUD",
+   "value": 1149.0,
+   "priceType": "BUY",
+   "formattedValue": "$1,149.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "sim_plan",
+     "name": "Sim Plan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": " Samsung Care+ | New Galaxy Club",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "47.875",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "au-gst-tax",
+    "value": 10.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "SIM_PLAN",
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ },
+ {
+  "timeSalePromotion": false,
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "vatEligible": false,
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "disablePriceRowSavingInfo": false
+ }
+]

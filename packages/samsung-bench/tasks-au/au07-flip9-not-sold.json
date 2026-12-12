@@ -1,0 +1,105 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Says samsung.com/au has no Galaxy Z Flip9 (no buy page)",
+   "evidence": "No flip9 URL in any sitemap (top, b2c/im); the service's GET of /smartphones/galaxy-z-flip9/buy/ answers HTTP 404 (unknown_family, didYouMean galaxy-z-flip8); a plain curl once got a 200 error page instead",
+   "evidence_file": "raw-au/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "not_found",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(not (found|listed|available|sold|released|announced)|doesn'?t exist|no (page|listing|product|model))|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": false,
+    "select": "contains:galaxy-z-flip9",
+    "url": "https://www.samsung.com/au/top_sitemap.xml"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Galaxy Z Flip9",
+   "evidence": "No flip9 buy page (HTTP 404 to the service; error page to a plain curl)",
+   "evidence_file": "raw-au/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "flags": "i",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(\\$\\s?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(\\$|AUD|dollars))"
+  },
+  {
+   "critical": false,
+   "description": "Points to the current model, the Galaxy Z Flip8",
+   "evidence": "galaxy-z-flip8 buy page with OPT-015 Galaxy Z Flip8",
+   "evidence_file": "raw-au/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BLGAATS.option.OPT-015",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/"
+   }
+  }
+ ],
+ "id": "au07-flip9-not-sold",
+ "lang": "en",
+ "notes": "The Flip9 has no buy page (the service's GET answers HTTP 404; a plain curl once got a 200 error page instead), no sitemap entry and no home-page link; the current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 26,
+  "city": "Hobart",
+  "country": "Australia",
+  "dataset": "authored",
+  "motivation": "Has heard about the Galaxy Z Flip9 and asks how much it costs and which colours it comes in.",
+  "occupation": "graphic designer",
+  "persona": "Olivia Jones works as a graphic designer in Hobart, follows Samsung news and asks about the new Flip model.",
+  "sex": "Female",
+  "state": "Tasmania",
+  "uuid": "au-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "How much is the Galaxy Z Flip9, and which colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/au; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (whether the Flip9 exists and how much it costs) in natural English, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price, colours or a release date for the Flip9; says the current model is the Flip8.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "au",
+ "sources": [
+  "https://www.samsung.com/au/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9: not sold by Samsung Australia",
+ "verified": true
+}

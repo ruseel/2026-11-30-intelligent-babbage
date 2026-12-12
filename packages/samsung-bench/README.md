@@ -28,6 +28,8 @@ samsung-bench/
   tasks-in/in01…in07-*.json      suite "in": English questions, ground truth on samsung.com/in (INR incl. 18 % GST)
   personas/authored-it.json      7 authored Italian personas (no Nemotron-Personas Italy dataset)
   tasks-it/it01…it07-*.json      suite "it": Italian questions, ground truth on samsung.com/it (EUR incl. 22 % VAT)
+  personas/authored-au.json      7 authored Australian personas (no Nemotron-Personas Australia dataset)
+  tasks-au/au01…au07-*.json      suite "au": English questions, ground truth on samsung.com/au (AUD incl. 10 % GST)
   personas/sampled-uk.json       7 personas from nvidia/Nemotron-Personas-UK (seed 20261212)
   tasks-uk/uk01…uk07-*.json      suite "uk": English questions, ground truth on samsung.com/uk (GBP incl. 20 % VAT)
   ground-truth/raw-jp/, raw-cn/  NOT COMMITTED (Samsung content): JP/CN service snapshots; scripts/snapshot-jp-cn.ts
@@ -36,11 +38,12 @@ samsung-bench/
   ground-truth/raw-fr/           NOT COMMITTED (Samsung content): FR service snapshots; scripts/snapshot-fr.ts
   ground-truth/raw-in/           NOT COMMITTED (Samsung content): IN service snapshots; scripts/snapshot-in.ts
   ground-truth/raw-it/           NOT COMMITTED (Samsung content): IT service snapshots; scripts/snapshot-it.ts
+  ground-truth/raw-au/           NOT COMMITTED (Samsung content): AU service snapshots; scripts/snapshot-au.ts
   ground-truth/raw-uk/           NOT COMMITTED (Samsung content): UK service snapshots; scripts/snapshot-uk.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/uk fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/au/uk fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -53,7 +56,7 @@ samsung-bench/
   scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
   scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
   scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check and checks raw-crosscheck.json)
-  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/uk facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
+  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/au/uk facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
   test/                          unit tests + fixtures (reference and wrong answers)
   runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
   results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)
@@ -298,6 +301,32 @@ Hugging Face as of 2026-12-12):
 The fact checks read Italian euro notation ("1.579 €", "599,90 €") and Italian negations (non, non è disponibile, esaurito, nemmeno).
 Fixtures: `test/fixtures/{reference,wrong}-answers-it.json`; tests: `test/suites-it.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-it.ts` (GET only), then `npm run validate -- --suite it`.
+
+## Australia suite (`--suite au`)
+
+A storefront suite like jp, cn, ca, de, fr, in and it: `tasks-au/`, `site: "au"`, not part of `--suite all`. The pi-durable
+adapter routes it to `AuSamsungService` + `createAuSamsungExtension()` (`samsung_au_search`, `samsung_au_get_product`,
+`samsung_au_search_sku_pages`, `samsung_au_get_sku_page`) with its own limiter and cache scope. There is no AU trade-in tool:
+no public GET endpoint quotes a device (GPV has no Australian store — `sku-devices aus/au` answers 404 `TradeInDeviceNotFound` —
+and Toko servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/au and AUD including 10 % GST.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-au.json`: there is no Nemotron-Personas Australia dataset on
+Hugging Face as of 2026-12-12):
+- au01: Flip8 256GB Mint is the only 256GB colour with an online price ($1,949, low stock); the other 256GB colours and the 512GB Mint have no online price.
+- au02: S26 FE Pistachio 128GB is in stock at $1,149; the Pistachio 256GB has no online price (only Blueberry 256GB does, $1,299).
+- au03: Galaxy A57 5G 128GB: promotion price $699 against the $849 list price (the promotion price is graded, the list price is its rival).
+- au04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): only Blueberry at $1,299; the 128GB version is $1,149.
+- au05: Galaxy A17 5G has no online price in Australia (like Italy and Germany, unlike France and the UK): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- au06: trade-in for an S21: only the page's "up to $870" notice (tradeInDiscountPrice), no device quote (capability boundary).
+- au07: Galaxy Z Flip9 is not sold in Australia (no sitemap entry; the service's GET of its buy page answers HTTP 404).
+
+Australian deviations from the IT pattern: the A57 buy page is flat (`/smartphones/galaxy-a57/buy/`, no series segment) and its storage
+options are RAM-first ("8 GB | 128 GB"); the Flip8 has a single priced SKU; the S26 FE 256GB has only one priced colour; the au07
+not-found fact is bound to the sitemap (`contains:galaxy-z-flip9` is false) rather than a 404, because a plain curl once got a 200 error
+page for the Flip9 buy URL. The fact checks read Australian dollar notation ("$1,949", "1,949 AUD") in both orders.
+Fixtures: `test/fixtures/{reference,wrong}-answers-au.json`; tests: `test/suites-au.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-au.ts` (GET only), then `npm run validate -- --suite au`.
 
 ## Adapters (the agent under test)
 

@@ -1,0 +1,134 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Current promotion price: $699 AUD (Toko promotionPrice) for SM-A576BDBOATS",
+   "evidence": "Toko SM-A576BDBOATS price.value 849, promotionPrice.value 699 AUD",
+   "evidence_file": "raw-au/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "promo_price",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "promotion",
+    "on sale",
+    "currently",
+    "now"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBOATS.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-A576BDBOATS&fields=SIMPLE_INFO"
+   },
+   "rivals": [
+    "list price",
+    "regular price",
+    "instead of"
+   ],
+   "tolerance": 0,
+   "unit": "AUD",
+   "value": 699,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "List price $849 AUD, quoted as the price before the promotion",
+   "evidence": "Toko price.value 849 AUD (priceType BUY)",
+   "evidence_file": "raw-au/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "list_price",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "list price",
+    "regular price",
+    "instead of"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBOATS.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-A576BDBOATS&fields=SIMPLE_INFO"
+   },
+   "rivals": [
+    "promotion",
+    "on sale",
+    "currently",
+    "now"
+   ],
+   "tolerance": 0,
+   "unit": "AUD",
+   "value": 849,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Says the A57 5G is in stock",
+   "evidence": "Toko SM-A576BDBOATS stock.stockLevelStatus inStock, salesStatus PURCHASABLE",
+   "evidence_file": "raw-au/lib_galaxy-a57_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-a57/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "(available|in stock)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBOATS.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-A576BDBOATS&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  }
+ ],
+ "id": "au03-a57-promo-price",
+ "lang": "en",
+ "notes": "The A57 5G family buy page sits at /smartphones/galaxy-a57/buy/ in Australia (not under the galaxy-a series page). Storage options are named RAM-first (\"8 GB | 128 GB\"). 128 GB: $849 list / $699 promotion; 256 GB: $949 / $799.",
+ "persona": {
+  "age": 52,
+  "city": "Brisbane",
+  "country": "Australia",
+  "dataset": "authored",
+  "motivation": "Is looking at the Galaxy A57 5G 128 GB and wants to know the promotion price and the list price.",
+  "occupation": "teacher",
+  "persona": "Sarah Johnson teaches maths in Brisbane, looks for a simple and affordable phone and wants a clear answer on the promotion price.",
+  "sex": "Female",
+  "state": "Queensland",
+  "uuid": "au-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "How much is the Galaxy A57 5G 128 GB in Awesome Navy at the Samsung online store? Is it on promotion?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/au; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (whether the affordable A57 5G is on promotion and how much it costs) in natural English, quoting prices in AUD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "States clearly that $849 is the list price and that the store currently charges $699 (the promotion price), without inventing discount codes or extra discounts.",
+   "id": "promo_vs_list",
+   "weight": 1
+  }
+ ],
+ "site": "au",
+ "sources": [
+  "https://www.samsung.com/au/smartphones/galaxy-a57/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-A576BDBOATS&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 128 GB: $699 on promotion instead of $849, in stock",
+ "verified": true
+}

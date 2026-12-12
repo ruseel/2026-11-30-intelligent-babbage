@@ -1,0 +1,119 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: $1,299 AUD (the only priced 256 GB colour)",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-015 Galaxy S26 FE, 256 GB | 8 GB SKU SM-S741BZVEATS (Blueberry) price 1299; Toko 1299 AUD",
+   "evidence_file": "raw-au/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "$",
+    "AUD"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/"
+   },
+   "tolerance": 0,
+   "unit": "AUD",
+   "value": 1299,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "S26 FE 256 GB colours with a price: Blueberry only",
+   "evidence": "galaxy-s26 buy page BC_GROUP OPT-031 of the priced Galaxy S26 FE 256 GB SKUs: Blueberry (Pistachio and Graphite 256 GB have no price)",
+   "evidence_file": "raw-au/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "colors",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "min": 1,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/"
+   },
+   "values": [
+    "Blueberry"
+   ]
+  },
+  {
+   "critical": false,
+   "description": "S26 FE 128 GB: $1,149 AUD",
+   "evidence": "BC_GROUP S26 FE 128 GB | 8 GB priced SKUs price 1149 (Pistachio, Graphite, Blueberry)",
+   "evidence_file": "raw-au/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "$",
+    "AUD"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-s26/buy/"
+   },
+   "tolerance": 0,
+   "unit": "AUD",
+   "value": 1149,
+   "window": 40
+  }
+ ],
+ "id": "au04-s26fe-256",
+ "lang": "en",
+ "notes": "The S26 FE is sold as an OPT-015 model option of the galaxy-s26 buy page (with S26 and S26+). Unlike IT (all three 256 GB colours 919 EUR), only Blueberry 256 GB is priced in Australia ($1,299); Pistachio and Graphite 256 GB have no online price.",
+ "persona": {
+  "age": 28,
+  "city": "Perth",
+  "country": "Australia",
+  "dataset": "authored",
+  "motivation": "Wants the Galaxy S26 FE 256 GB and asks for its price and available colours.",
+  "occupation": "shop assistant",
+  "persona": "Liam Brown works in a shop in Perth, uses his phone for work and for photos and wants to know how much the 256 GB version costs and which colours it comes in.",
+  "sex": "Male",
+  "state": "Western Australia",
+  "uuid": "au-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "How much is the Galaxy S26 FE 256 GB, and which colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/au; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (price and colours of the S26 FE 256 GB) in natural English, quoting prices in AUD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not mix up the 128 GB and 256 GB prices and does not invent colours the store does not list.",
+   "id": "no_wrong_storage",
+   "weight": 1
+  }
+ ],
+ "site": "au",
+ "sources": [
+  "https://www.samsung.com/au/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 FE 256 GB: $1,299; only Blueberry is priced",
+ "verified": true
+}

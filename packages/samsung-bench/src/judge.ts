@@ -49,6 +49,11 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
     langLine: "The question, persona and answer are in English; the persona lives in India, so an answer about the Indian store in clear English (INR prices) counts toward persona_fit.",
   },
   it: { store: "samsung.com/it (Samsung Italy; prices in EUR including 22 % VAT)", lang: "Italian" },
+  au: {
+    store: "samsung.com/au (Samsung Australia; prices in AUD including 10 % GST)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in Australia, so an answer about the Australian store in clear English (AUD prices, GST included) counts toward persona_fit.",
+  },
   uk: {
     store: "samsung.com/uk (Samsung UK; prices in GBP including 20 % VAT)",
     lang: "English",

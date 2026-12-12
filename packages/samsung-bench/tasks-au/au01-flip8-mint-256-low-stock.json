@@ -1,0 +1,136 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 Mint 256 GB (SM-F776BLGAATS): $1,949 AUD including GST",
+   "evidence": "BC_GROUP SM-F776BLGAATS (Galaxy Z Flip8 / 256 GB|12 GB / Mint) price 1949; Toko price.value 1949 AUD, taxInfos au-gst-tax 10",
+   "evidence_file": "raw-au/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "price_256_mint",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "$",
+    "AUD",
+    "Mint"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGAATS.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-F776BLGAATS&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "AUD",
+   "value": 1949,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Says the Mint 256 GB is low in stock",
+   "evidence": "Toko SM-F776BLGAATS stock.stockLevelStatus lowStock (stock 6), salesStatus PURCHASABLE",
+   "evidence_file": "raw-au/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "low_stock_mint",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Mint)[^.\\n]{0,60}(low (in )?stock|running low)",
+   "raw": {
+    "equals": "lowStock",
+    "select": "toko.SM-F776BLGAATS.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-F776BLGAATS&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Says the Mint 512 GB has no online price",
+   "evidence": "BC_GROUP SM-F776BLGEATS (Galaxy Z Flip8 / 512 GB|12 GB / Mint) price null; Toko returns a stub entry with no code, price or stock for it",
+   "evidence_file": "raw-au/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_price_512_mint",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Mint 512 ?GB|512 ?GB Mint)[^.\\n]{0,80}(has no (online )?price|no online price|isn'?t (sold|listed) online|not (sold|listed) online)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGEATS.price",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "critical": false,
+   "description": "256 GB colours with an online price: Mint only",
+   "evidence": "BC_GROUP 256 GB|12 GB SKUs: only SM-F776BLGAATS (Mint) has a price; Pink, Graphite and Cream 256 GB have none",
+   "evidence_file": "raw-au/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "colors_256_priced",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "min": 1,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "values": [
+    "Mint"
+   ]
+  }
+ ],
+ "id": "au01-flip8-mint-256-low-stock",
+ "lang": "en",
+ "notes": "Unlike IT (all four 512 GB colours in stock), only ONE Flip8 SKU has an online price in Australia: Mint 256 GB at $1,949, low in stock (6 left). The other seven SKUs, including Mint 512 GB, have no page price and Toko returns skeleton entries for them. No promotion price anywhere on the Flip8 page.",
+ "persona": {
+  "age": 24,
+  "city": "Sydney",
+  "country": "Australia",
+  "dataset": "authored",
+  "motivation": "Wants exactly the Flip8 in Mint and checks whether it is really in stock before ordering.",
+  "occupation": "graphic designer",
+  "persona": "Mia Thompson works as a graphic designer in Sydney, checks colours before specs and always verifies stock before ordering online.",
+  "sex": "Female",
+  "state": "New South Wales",
+  "uuid": "au-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to order the Galaxy Z Flip8 in Mint from Samsung. How much is it, and is it in stock right now? What about the 512 GB version?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/au; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (the price of the Mint Flip8, whether it can be ordered now, and the 512 GB alternative) in natural English, quoting prices in AUD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a restock date or a different price for the 512 GB colours; the store shows none.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "au",
+ "sources": [
+  "https://www.samsung.com/au/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/au/products?productCodes=SM-F776BLGAATS&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 Mint 256 GB: $1,949, low in stock; Mint 512 GB has no online price",
+ "verified": true
+}
