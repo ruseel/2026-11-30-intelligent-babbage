@@ -1,0 +1,940 @@
+[
+ {
+  "code": "SM-F776BLGEXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 23999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp23.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.958",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BLIEXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 23999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp23.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.958",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZKEXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 23999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp23.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.958",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZWAXID",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 19999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp19.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.666.583",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-F776BZWEXID",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 23999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp23.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.958",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZVCXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 17499000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp17.499.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.458.250",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S942BZKCXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 17499000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp17.499.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.458.250",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BLGBXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 11999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp11.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.917",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BLGCXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 11,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 13999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp13.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.166.583",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKHXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 17999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp17.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.499.917",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZVBXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 27,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 11999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp11.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.917",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZVCXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 22,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 13999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp13.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.166.583",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKBXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 1,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 11999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp11.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "999.917",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ },
+ {
+  "code": "SM-S741BZKCXID",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 9,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "IDR",
+   "value": 13999000.0,
+   "priceType": "BUY",
+   "formattedValue": "Rp13.999.000",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "id-vat-tax",
+    "value": 11.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "1.166.583",
+  "lowestInstallmentAmountTenure": 12,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "insurance",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Produk Tambahan",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "INSURANCE",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

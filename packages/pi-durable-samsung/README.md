@@ -79,6 +79,15 @@ src/markets/tr/        TrSamsungService, createTrSamsungExtension(): samsung_tr_
                        in im-sitemap.xml; Galaxy A17 5G: schema.org Product offer + Toko live for most variants, unlike DE/IT).
                        TRY including 20 % KDV. Toko lives on the p1-smi CDN host (like IN). No trade-in: TR values only come
                        from servicesv2. Export "pi-durable-samsung/tr".
+src/markets/id/        IdSamsungService, createIdSamsungExtension(): samsung_id_search / samsung_id_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml, the Galaxy A57 page at
+                       /smartphones/galaxy-a57/buy/ in im-sitemap.xml), samsung_id_search_sku_pages / samsung_id_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer and no
+                       Toko entry, like DE/IT; Galaxy A57 5G: its family buy page carries no prices at all, so prices come from
+                       Toko through the per-SKU pages). IDR including 11 % PPN. Toko lives on api.shop.samsung.com (the p1-smi
+                       CDN host answers 400 for /v2/id). Only Cream 256 GB of the Flip8 is priced (19.999.000 Rp, out of stock);
+                       the other three 256 GB colours have no online price. No trade-in: ID values only come from servicesv2.
+                       Export "pi-durable-samsung/id".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and
