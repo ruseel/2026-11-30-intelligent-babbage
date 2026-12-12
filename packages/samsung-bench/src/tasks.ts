@@ -22,7 +22,7 @@ import type { Task } from "./types.ts";
  *   id = tasks-id/  (samsung.com/id in Indonesian, authored personas, samsung_id_* tools)
  *   nl = tasks-nl/  (samsung.com/nl in Dutch, authored personas, samsung_nl_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", in: "tasks-in", it: "tasks-it", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", hk: "tasks-hk" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
 /** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, in, it, es, au, tr, sa, uk, br, id and nl storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `in`, `it`, `es`, `au`, `tr`, `sa`, `uk`, `br`, `id`, `nl`, or a list). */
@@ -66,6 +66,7 @@ export function personaSummary(t: Task): string {
   if (p.country === "대한민국") return `${p.age}세 ${p.sex} ${p.occupation}, ${p.city} 거주 (대한민국). ${p.persona}`;
   if (p.country === "日本") return `${p.age}歳 ${p.sex} ${p.occupation}、${personaLocation(t)}在住（日本）。${p.persona}`;
   if (p.country === "中国") return `${p.age}岁 ${p.sex} ${p.occupation}，居住在${personaLocation(t)}（中国）。${p.persona}`;
+  if (p.country === "香港") return `${p.age}歲 ${p.sex} ${p.occupation}，居住在${p.city}（香港）。${p.persona}`;
   if (p.country === "Deutschland") return `${p.age} Jahre, ${p.sex.toLowerCase()}${p.occupation && p.occupation !== "Nicht zutreffend" ? `, ${p.occupation}` : ""}, wohnt in ${p.city} (${p.state}, Deutschland). ${p.persona}`;
   if (p.country === "France") return `${p.age} ans, ${p.sex === "Femme" ? "femme" : "homme"}${p.occupation ? `, ${p.occupation}` : ""}, habite à ${p.city} (${p.state}, France). ${p.persona}`;
   if (p.country === "India") return `${p.age}-year-old ${p.sex.toLowerCase()} ${p.occupation}, lives in ${p.city} district, ${p.state} (India). ${p.persona}`;

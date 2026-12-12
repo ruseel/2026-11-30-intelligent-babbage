@@ -1,6 +1,6 @@
 /**
- * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, ID, SA, UK). Each market names its own tools
- * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*, samsung_fr_*, samsung_in_*, samsung_it_*, samsung_es_*, samsung_au_*, samsung_tr_*, samsung_id_*, samsung_sa_*, samsung_uk_*) and writes its own namespace text; the shapes are the platform's native ones.
+ * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE, FR, IN, IT, ES, AU, TR, ID, SA, UK, HK). Each market names its own tools
+ * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*, samsung_fr_*, samsung_in_*, samsung_it_*, samsung_es_*, samsung_au_*, samsung_tr_*, samsung_id_*, samsung_sa_*, samsung_uk_*, samsung_hk_*) and writes its own namespace text; the shapes are the platform's native ones.
  */
 import { defineTool } from "@earendil-works/pi-durable";
 import { arr, bool, int, nullable, num, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
@@ -53,7 +53,7 @@ const optionItemSchema = obj({ itemId: str(), displayName: str(), englishName: o
 export const tokoLiveSchema = obj(
   {
     stock: opt(obj({ stockLevelStatus: str(), stockLevel: opt(num()), isValueRounded: opt(bool()) }, open)),
-    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com list price (JP, CN, DE, FR, IN, IT, ES, AU, TR, SA, UK: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
+    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com list price (JP, CN, DE, FR, IN, IT, ES, AU, TR, SA, UK, HK: tax included; CA: before sales tax; HK levies no sales tax)" }), priceType: str(), formattedValue: str() }, open)),
     promotionPrice: opt(obj({ currencyIso: str(), value: num({ description: "Price during a running store promotion; what the store charges when it is below price.value" }), formattedValue: str() }, open)),
     salesStatus: opt(str({ description: "PURCHASABLE when it can be bought now" })),
     isComingSoon: opt(bool()),

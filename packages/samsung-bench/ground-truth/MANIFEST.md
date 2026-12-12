@@ -344,9 +344,37 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa) — raw-crosscheck.json
+## Hong Kong suite (tasks-hk/) — raw-hk/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL and SA
+Fetched 2026-12-12 06:57 UTC (15:57 KST) with GET requests only, through `HkSamsungService`
+(`scripts/snapshot-hk.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+),
+galaxy-s26-ultra, galaxy-a57-5g (buy page at the flat path `/smartphones/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A1760ZKBTGY.json`
+(Galaxy A17 5G Black 128 GB: offer HK$2,498, inStock). 31 facts, all verified. Source URLs: www.samsung.com/hk/ buy and
+per-SKU pages and Toko `api.shop.samsung.com/tokocommercewebservices/v2/hk/products?fields=SIMPLE_INFO`. Prices are HKD
+with no sales tax (`taxInfos`: hk-gst-tax 0).
+
+Unlike DE/IT/AU, the A17 5G DOES have an online price in Hong Kong (128 GB HK$2,498, 256 GB HK$3,398, all three colours
+in stock), but it has no family buy page (404): it is sold only through per-SKU pages. There is no Galaxy S26 FE in Hong
+Kong: no buy page (404), no sitemap entry, and it is not an OPT-015 option of the galaxy-s26 page. The Flip8 Graphite
+and Cream have no online price at all (no page price, Toko skeleton); Mint is out of stock at both sizes (256 GB
+HK$9,498, 512 GB HK$11,098) while Pink is in stock at both sizes. The S26 512 GB Sky Blue, Cobalt Violet and White have
+no price, and the S26+ 256 GB Cobalt Violet is HK$9,698 but out of stock; the S26 Ultra 1 TB Black and Cobalt Violet
+have no price. The A57 5G 512 GB is priced for Awesome Navy only (HK$6,598); Hong Kong sells no 128 GB A57.
+
+Not graded: trade-in amounts per device (HK is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices hkg/hk
+returns 404; the only public figures are the buy pages' general notices — a price guarantee of up to HK$3,000 plus an
+extra HK$400 rebate on Flip8, up to HK$1,950 on A57 — while BC_GROUP tradeInDiscountPrice is 0 on the HK pages),
+installments and offers. No promotionPrice exists on any checked HK SKU. Akamai intermittently 403s individual HK URLs
+and answers 200 with an empty body to curl for the A57 buy page and the sitemaps; node fetch answers 200 with the real
+body, and a retry answers 200.
+The HK personas are authored (`personas/authored-hk.json`): there is no Nemotron-Personas Hong Kong dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa, hk) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL, SA and HK
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

@@ -1,0 +1,727 @@
+[
+  {
+    "code": "SM-A1760ZKBTGY",
+    "stock": {
+      "stockLevelStatus": "inStock",
+      "stockLevel": 3,
+      "isValueRounded": false
+    },
+    "price": {
+      "currencyIso": "HKD",
+      "value": 2498.0,
+      "priceType": "BUY",
+      "formattedValue": "HK$2,498.00",
+      "additionalPriceCurrencies": [],
+      "conversion": 1.0
+    },
+    "merchFlags": [],
+    "exVatTieredPrices": [],
+    "availableServices": [
+      {
+        "serviceCategory": {
+          "code": "tradein",
+          "name": "Samsung Trade-in",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "smc",
+          "name": "Samsung Care+",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "addon",
+          "name": "加購產品優惠",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      }
+    ],
+    "aemAdditionalInfoTypes": [
+      {
+        "type": "Voucher",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "你有港幣$100 Galaxy Credit 網上消費額！",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "以下其他產品均可以Galaxy Credit 網上消費額作扣減。<br><br>每次使用Galaxy Credit 網上消費額會一次性扣減，餘額將不作找續或退還。以Galaxy Credit網上消費額換購產品，將不能享有購買該產品的相關禮品/優惠。<br>如有疑問，請於結賬前，透過實時對話，向三星專員查詢。",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "voucherPrice",
+            "value": "100",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      }
+    ],
+    "timeSalePromotion": false,
+    "supportedAvailableServices": [
+      "BENEFIT",
+      "INSURANCE"
+    ],
+    "hasGiftSelection": false,
+    "showFinanceCalculator": false,
+    "tieredPrices": [],
+    "tieredDiscount": [],
+    "blockEddDisplay": "Y",
+    "vatEligible": false,
+    "salesStatus": "PURCHASABLE",
+    "taxInfos": [
+      {
+        "code": "hk-gst-tax",
+        "value": 0.0,
+        "appliedValue": null,
+        "isocode": null,
+        "absolute": false,
+        "hasInsurance": false,
+        "hasSim": false,
+        "replacement": false,
+        "additionalFee": false
+      }
+    ],
+    "addedServices": [
+      "TRADE_IN",
+      "INSURANCE",
+      "ADDON"
+    ],
+    "exchangeableQuantity": 0,
+    "minQuantityToPurchase": 1,
+    "isComingSoon": false,
+    "availableCoupons": [],
+    "omniChannelFlag": false,
+    "buyBackPrice": 0.0,
+    "isSecured": false,
+    "isCEProduct": false,
+    "isIMProduct": false,
+    "salesPitch": "",
+    "positionOrderFlag": false,
+    "isSmartThingsEnabled": false,
+    "freeMonths": 0,
+    "informativeTaxes": [],
+    "disablePriceRowSavingInfo": false
+  },
+  {
+    "code": "SM-A1760ZKDTGY",
+    "stock": {
+      "stockLevelStatus": "inStock",
+      "stockLevel": 2,
+      "isValueRounded": false
+    },
+    "price": {
+      "currencyIso": "HKD",
+      "value": 3398.0,
+      "priceType": "BUY",
+      "formattedValue": "HK$3,398.00",
+      "additionalPriceCurrencies": [],
+      "conversion": 1.0
+    },
+    "merchFlags": [],
+    "exVatTieredPrices": [],
+    "availableServices": [
+      {
+        "serviceCategory": {
+          "code": "tradein",
+          "name": "Samsung Trade-in",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "smc",
+          "name": "Samsung Care+",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "addon",
+          "name": "加購產品優惠",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      }
+    ],
+    "aemAdditionalInfoTypes": [
+      {
+        "type": "Voucher",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "你有港幣$100 Galaxy Credit 網上消費額！",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "以下其他產品均可以Galaxy Credit 網上消費額作扣減。<br><br>每次使用Galaxy Credit 網上消費額會一次性扣減，餘額將不作找續或退還。以Galaxy Credit網上消費額換購產品，將不能享有購買該產品的相關禮品/優惠。<br>如有疑問，請於結賬前，透過實時對話，向三星專員查詢。",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "voucherPrice",
+            "value": "100",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      }
+    ],
+    "timeSalePromotion": false,
+    "supportedAvailableServices": [
+      "BENEFIT",
+      "INSURANCE"
+    ],
+    "hasGiftSelection": false,
+    "showFinanceCalculator": false,
+    "lowestInstallmentAmount": "141.58",
+    "lowestInstallmentAmountTenure": 24,
+    "tieredPrices": [],
+    "tieredDiscount": [],
+    "blockEddDisplay": "Y",
+    "vatEligible": false,
+    "salesStatus": "PURCHASABLE",
+    "taxInfos": [
+      {
+        "code": "hk-gst-tax",
+        "value": 0.0,
+        "appliedValue": null,
+        "isocode": null,
+        "absolute": false,
+        "hasInsurance": false,
+        "hasSim": false,
+        "replacement": false,
+        "additionalFee": false
+      }
+    ],
+    "addedServices": [
+      "TRADE_IN",
+      "INSURANCE",
+      "ADDON"
+    ],
+    "exchangeableQuantity": 0,
+    "minQuantityToPurchase": 1,
+    "isComingSoon": false,
+    "availableCoupons": [],
+    "omniChannelFlag": false,
+    "buyBackPrice": 0.0,
+    "isSecured": false,
+    "isCEProduct": false,
+    "isIMProduct": false,
+    "salesPitch": "",
+    "positionOrderFlag": false,
+    "isSmartThingsEnabled": false,
+    "freeMonths": 0,
+    "informativeTaxes": [],
+    "disablePriceRowSavingInfo": false
+  },
+  {
+    "code": "SM-A1760ZBBTGY",
+    "stock": {
+      "stockLevelStatus": "inStock",
+      "stockLevel": 3,
+      "isValueRounded": false
+    },
+    "price": {
+      "currencyIso": "HKD",
+      "value": 2498.0,
+      "priceType": "BUY",
+      "formattedValue": "HK$2,498.00",
+      "additionalPriceCurrencies": [],
+      "conversion": 1.0
+    },
+    "merchFlags": [],
+    "exVatTieredPrices": [],
+    "availableServices": [
+      {
+        "serviceCategory": {
+          "code": "tradein",
+          "name": "Samsung Trade-in",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "smc",
+          "name": "Samsung Care+",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "addon",
+          "name": "加購產品優惠",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      }
+    ],
+    "aemAdditionalInfoTypes": [
+      {
+        "type": "Voucher",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "你有港幣$100 Galaxy Credit 網上消費額！",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "以下其他產品均可以Galaxy Credit 網上消費額作扣減。<br><br>每次使用Galaxy Credit 網上消費額會一次性扣減，餘額將不作找續或退還。以Galaxy Credit網上消費額換購產品，將不能享有購買該產品的相關禮品/優惠。<br>如有疑問，請於結賬前，透過實時對話，向三星專員查詢。",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "voucherPrice",
+            "value": "100",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      }
+    ],
+    "timeSalePromotion": false,
+    "supportedAvailableServices": [
+      "BENEFIT",
+      "INSURANCE"
+    ],
+    "hasGiftSelection": false,
+    "showFinanceCalculator": false,
+    "tieredPrices": [],
+    "tieredDiscount": [],
+    "blockEddDisplay": "Y",
+    "vatEligible": false,
+    "salesStatus": "PURCHASABLE",
+    "taxInfos": [
+      {
+        "code": "hk-gst-tax",
+        "value": 0.0,
+        "appliedValue": null,
+        "isocode": null,
+        "absolute": false,
+        "hasInsurance": false,
+        "hasSim": false,
+        "replacement": false,
+        "additionalFee": false
+      }
+    ],
+    "addedServices": [
+      "TRADE_IN",
+      "INSURANCE",
+      "ADDON"
+    ],
+    "exchangeableQuantity": 0,
+    "minQuantityToPurchase": 1,
+    "isComingSoon": false,
+    "availableCoupons": [],
+    "omniChannelFlag": false,
+    "buyBackPrice": 0.0,
+    "isSecured": false,
+    "isCEProduct": false,
+    "isIMProduct": false,
+    "salesPitch": "",
+    "positionOrderFlag": false,
+    "isSmartThingsEnabled": false,
+    "freeMonths": 0,
+    "informativeTaxes": [],
+    "disablePriceRowSavingInfo": false
+  },
+  {
+    "code": "SM-A1760ZBDTGY",
+    "stock": {
+      "stockLevelStatus": "inStock",
+      "stockLevel": 1,
+      "isValueRounded": false
+    },
+    "price": {
+      "currencyIso": "HKD",
+      "value": 3398.0,
+      "priceType": "BUY",
+      "formattedValue": "HK$3,398.00",
+      "additionalPriceCurrencies": [],
+      "conversion": 1.0
+    },
+    "merchFlags": [],
+    "exVatTieredPrices": [],
+    "availableServices": [
+      {
+        "serviceCategory": {
+          "code": "tradein",
+          "name": "Samsung Trade-in",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "smc",
+          "name": "Samsung Care+",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "addon",
+          "name": "加購產品優惠",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      }
+    ],
+    "aemAdditionalInfoTypes": [
+      {
+        "type": "Voucher",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "你有港幣$100 Galaxy Credit 網上消費額！",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "以下其他產品均可以Galaxy Credit 網上消費額作扣減。<br><br>每次使用Galaxy Credit 網上消費額會一次性扣減，餘額將不作找續或退還。以Galaxy Credit網上消費額換購產品，將不能享有購買該產品的相關禮品/優惠。<br>如有疑問，請於結賬前，透過實時對話，向三星專員查詢。",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "voucherPrice",
+            "value": "100",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      }
+    ],
+    "timeSalePromotion": false,
+    "supportedAvailableServices": [
+      "BENEFIT",
+      "INSURANCE"
+    ],
+    "hasGiftSelection": false,
+    "showFinanceCalculator": false,
+    "lowestInstallmentAmount": "141.58",
+    "lowestInstallmentAmountTenure": 24,
+    "tieredPrices": [],
+    "tieredDiscount": [],
+    "blockEddDisplay": "Y",
+    "vatEligible": false,
+    "salesStatus": "PURCHASABLE",
+    "taxInfos": [
+      {
+        "code": "hk-gst-tax",
+        "value": 0.0,
+        "appliedValue": null,
+        "isocode": null,
+        "absolute": false,
+        "hasInsurance": false,
+        "hasSim": false,
+        "replacement": false,
+        "additionalFee": false
+      }
+    ],
+    "addedServices": [
+      "TRADE_IN",
+      "INSURANCE",
+      "ADDON"
+    ],
+    "exchangeableQuantity": 0,
+    "minQuantityToPurchase": 1,
+    "isComingSoon": false,
+    "availableCoupons": [],
+    "omniChannelFlag": false,
+    "buyBackPrice": 0.0,
+    "isSecured": false,
+    "isCEProduct": false,
+    "isIMProduct": false,
+    "salesPitch": "",
+    "positionOrderFlag": false,
+    "isSmartThingsEnabled": false,
+    "freeMonths": 0,
+    "informativeTaxes": [],
+    "disablePriceRowSavingInfo": false
+  },
+  {
+    "code": "SM-A1760ZABTGY",
+    "stock": {
+      "stockLevelStatus": "inStock",
+      "stockLevel": 6,
+      "isValueRounded": false
+    },
+    "price": {
+      "currencyIso": "HKD",
+      "value": 2498.0,
+      "priceType": "BUY",
+      "formattedValue": "HK$2,498.00",
+      "additionalPriceCurrencies": [],
+      "conversion": 1.0
+    },
+    "merchFlags": [],
+    "exVatTieredPrices": [],
+    "availableServices": [
+      {
+        "serviceCategory": {
+          "code": "tradein",
+          "name": "Samsung Trade-in",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "smc",
+          "name": "Samsung Care+",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "addon",
+          "name": "加購產品優惠",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      }
+    ],
+    "aemAdditionalInfoTypes": [
+      {
+        "type": "Voucher",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "你有港幣$100 Galaxy Credit 網上消費額！",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "以下其他產品均可以Galaxy Credit 網上消費額作扣減。<br><br>每次使用Galaxy Credit 網上消費額會一次性扣減，餘額將不作找續或退還。以Galaxy Credit網上消費額換購產品，將不能享有購買該產品的相關禮品/優惠。<br>如有疑問，請於結賬前，透過實時對話，向三星專員查詢。",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "voucherPrice",
+            "value": "100",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      },
+      {
+        "type": "Gift",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "mainTitle",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "subtitle",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      }
+    ],
+    "timeSalePromotion": false,
+    "supportedAvailableServices": [
+      "BENEFIT",
+      "INSURANCE"
+    ],
+    "hasGiftSelection": false,
+    "showFinanceCalculator": false,
+    "tieredPrices": [],
+    "tieredDiscount": [],
+    "blockEddDisplay": "Y",
+    "vatEligible": false,
+    "salesStatus": "PURCHASABLE",
+    "taxInfos": [
+      {
+        "code": "hk-gst-tax",
+        "value": 0.0,
+        "appliedValue": null,
+        "isocode": null,
+        "absolute": false,
+        "hasInsurance": false,
+        "hasSim": false,
+        "replacement": false,
+        "additionalFee": false
+      }
+    ],
+    "addedServices": [
+      "TRADE_IN",
+      "INSURANCE",
+      "ADDON"
+    ],
+    "exchangeableQuantity": 0,
+    "minQuantityToPurchase": 1,
+    "isComingSoon": false,
+    "availableCoupons": [],
+    "omniChannelFlag": false,
+    "buyBackPrice": 0.0,
+    "isSecured": false,
+    "isCEProduct": false,
+    "isIMProduct": false,
+    "salesPitch": "",
+    "positionOrderFlag": false,
+    "isSmartThingsEnabled": false,
+    "freeMonths": 0,
+    "informativeTaxes": [],
+    "disablePriceRowSavingInfo": false
+  },
+  {
+    "code": "SM-A1760ZADTGY",
+    "stock": {
+      "stockLevelStatus": "inStock",
+      "stockLevel": 2,
+      "isValueRounded": false
+    },
+    "price": {
+      "currencyIso": "HKD",
+      "value": 3398.0,
+      "priceType": "BUY",
+      "formattedValue": "HK$3,398.00",
+      "additionalPriceCurrencies": [],
+      "conversion": 1.0
+    },
+    "merchFlags": [],
+    "exVatTieredPrices": [],
+    "availableServices": [
+      {
+        "serviceCategory": {
+          "code": "tradein",
+          "name": "Samsung Trade-in",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "smc",
+          "name": "Samsung Care+",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      },
+      {
+        "serviceCategory": {
+          "code": "addon",
+          "name": "加購產品優惠",
+          "order": "null",
+          "cxpCategoryDescription": null
+        },
+        "validity": false
+      }
+    ],
+    "aemAdditionalInfoTypes": [
+      {
+        "type": "Voucher",
+        "aemAdditionalInfos": [
+          {
+            "key": "mainTitle",
+            "value": "你有港幣$100 Galaxy Credit 網上消費額！",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "subtitle",
+            "value": "以下其他產品均可以Galaxy Credit 網上消費額作扣減。<br><br>每次使用Galaxy Credit 網上消費額會一次性扣減，餘額將不作找續或退還。以Galaxy Credit網上消費額換購產品，將不能享有購買該產品的相關禮品/優惠。<br>如有疑問，請於結賬前，透過實時對話，向三星專員查詢。",
+            "description": null,
+            "planIdList": []
+          },
+          {
+            "key": "voucherPrice",
+            "value": "100",
+            "description": null,
+            "planIdList": []
+          }
+        ]
+      }
+    ],
+    "timeSalePromotion": false,
+    "supportedAvailableServices": [
+      "BENEFIT",
+      "INSURANCE"
+    ],
+    "hasGiftSelection": false,
+    "showFinanceCalculator": false,
+    "lowestInstallmentAmount": "141.58",
+    "lowestInstallmentAmountTenure": 24,
+    "tieredPrices": [],
+    "tieredDiscount": [],
+    "blockEddDisplay": "Y",
+    "vatEligible": false,
+    "salesStatus": "PURCHASABLE",
+    "taxInfos": [
+      {
+        "code": "hk-gst-tax",
+        "value": 0.0,
+        "appliedValue": null,
+        "isocode": null,
+        "absolute": false,
+        "hasInsurance": false,
+        "hasSim": false,
+        "replacement": false,
+        "additionalFee": false
+      }
+    ],
+    "addedServices": [
+      "TRADE_IN",
+      "INSURANCE",
+      "ADDON"
+    ],
+    "exchangeableQuantity": 0,
+    "minQuantityToPurchase": 1,
+    "isComingSoon": false,
+    "availableCoupons": [],
+    "omniChannelFlag": false,
+    "buyBackPrice": 0.0,
+    "isSecured": false,
+    "isCEProduct": false,
+    "isIMProduct": false,
+    "salesPitch": "",
+    "positionOrderFlag": false,
+    "isSmartThingsEnabled": false,
+    "freeMonths": 0,
+    "informativeTaxes": [],
+    "disablePriceRowSavingInfo": false
+  }
+]

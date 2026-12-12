@@ -30,6 +30,7 @@ export const ID_ROOT = "https://www.samsung.com/id/";
 export const SA_ROOT = "https://www.samsung.com/sa/";
 export const UK_ROOT = "https://www.samsung.com/uk/";
 export const NL_ROOT = "https://www.samsung.com/nl/";
+export const HK_ROOT = "https://www.samsung.com/hk/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -230,4 +231,19 @@ export const nlRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO": [200, fixture("nl-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?*": [200, fixture("nl-products-simple-info.json")],
   "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB": [200, fixture("nl-sku-devices-SM-F776BZKGEUB.json")],
+});
+
+export const hkRoutes = (): Record<string, [number, string]> => ({
+  [`${HK_ROOT}sitemap.xml`]: [200, fixture("hk-sitemap.xml")],
+  [`${HK_ROOT}b2c-sitemap.xml`]: [200, fixture("hk-b2c-sitemap.xml")],
+  [`${HK_ROOT}top_sitemap.xml`]: [200, fixture("hk-top-sitemap.xml")],
+  [`${HK_ROOT}im-sitemap.xml`]: [200, fixture("hk-im-sitemap.xml")],
+  [HK_ROOT]: [200, fixture("hk-home.html")],
+  [`${HK_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("hk-buy-galaxy-z-flip8.html")],
+  [`${HK_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("hk-buy-galaxy-s26.html")],
+  [`${HK_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("hk-buy-galaxy-s26-ultra.html")],
+  [`${HK_ROOT}smartphones/galaxy-a57-5g/buy/`]: [200, fixture("hk-buy-galaxy-a57-5g.html")],
+  [`${HK_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/`]: [200, fixture("hk-sku-sm-a1760zkbtgy.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk/products?productCodes=SM-A1760ZKBTGY&fields=SIMPLE_INFO": [200, fixture("hk-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk/products?*": [200, fixture("hk-products-simple-info.json")],
 });

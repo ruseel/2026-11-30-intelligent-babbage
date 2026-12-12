@@ -10,7 +10,7 @@ const TASKS = new URL("../tasks", import.meta.url).pathname;
 const ENV = ["PI_PROVIDER", "PI_MODEL_ID", "PI_BASE_URL", "PI_FAUX_TEXT", "PI_FAUX_CODE"] as const;
 
 /** The faux model runs one codemode script that only lists the tools it was given: no samsung.com request. */
-test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN, ca → CA, de → DE, fr → FR, in → IN, it → IT, es → ES, au → AU, tr → TR, sa → SA, uk → UK, br → BR, id → ID, nl → NL", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
+test("pi-durable routes each task to its storefront's tools: us/kr → US, jp → JP, cn → CN, ca → CA, de → DE, fr → FR, in → IN, it → IT, es → ES, au → AU, tr → TR, sa → SA, uk → UK, br → BR, id → ID, nl → NL, hk → HK", { skip: !existsSync(join(PI_DIR, "src", "index.ts")) }, async () => {
   const prev = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
   Object.assign(process.env, { PI_PROVIDER: "faux", PI_MODEL_ID: "faux-1", PI_FAUX_TEXT: "done", PI_FAUX_CODE: 'console.log("TOOLS=" + Object.keys(tools).sort().join(","))' });
   delete process.env.PI_BASE_URL;
@@ -22,7 +22,7 @@ test("pi-durable routes each task to its storefront's tools: us/kr → US, jp �
     };
     const us = await toolsFor("us");
     assert.ok(us && us.includes("samsung_search") && us.includes("samsung_get_trade_in_quote"), "US tools");
-    assert.ok(!us.some((t) => /^samsung_(jp|cn|ca|de|fr|in|it|es|au|tr|sa|uk|br|id|nl)_/.test(t)), "no JP/CN/CA/DE/FR/IN/IT/ES/AU/TR/SA/UK/BR/ID/NL tools on the US storefront");
+    assert.ok(!us.some((t) => /^samsung_(jp|cn|ca|de|fr|in|it|es|au|tr|sa|uk|br|id|nl|hk)_/.test(t)), "no JP/CN/CA/DE/FR/IN/IT/ES/AU/TR/SA/UK/BR/ID/NL/HK tools on the US storefront");
     assert.deepEqual(await toolsFor("jp"), ["samsung_jp_get_product", "samsung_jp_get_trade_in", "samsung_jp_search"]);
     assert.deepEqual(await toolsFor("cn"), ["samsung_cn_get_product", "samsung_cn_search"]);
     assert.deepEqual(await toolsFor("ca"), ["samsung_ca_get_product", "samsung_ca_get_sku_page", "samsung_ca_search", "samsung_ca_search_sku_pages"]);
@@ -38,10 +38,11 @@ test("pi-durable routes each task to its storefront's tools: us/kr → US, jp �
     assert.deepEqual(await toolsFor("br"), ["samsung_br_get_product", "samsung_br_search"], "no BR trade-in tool");
     assert.deepEqual(await toolsFor("id"), ["samsung_id_get_product", "samsung_id_get_sku_page", "samsung_id_search", "samsung_id_search_sku_pages"], "no ID trade-in tool");
     assert.deepEqual(await toolsFor("nl"), ["samsung_nl_get_product", "samsung_nl_get_sku_page", "samsung_nl_get_trade_in", "samsung_nl_search", "samsung_nl_search_sku_pages"]);
-    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR/IN/IT/ES/AU/TR/SA/UK/BR/ID/NL task leaves no tools behind");
+    assert.deepEqual(await toolsFor("hk"), ["samsung_hk_get_product", "samsung_hk_get_sku_page", "samsung_hk_search", "samsung_hk_search_sku_pages"], "no HK trade-in tool");
+    assert.deepEqual(await toolsFor("us"), us, "a JP/CN/CA/DE/FR/IN/IT/ES/AU/TR/SA/UK/BR/ID/NL/HK task leaves no tools behind");
     const s = a.summary?.() as { samsung: { requests: number }; markets?: Record<string, { requests: number; services: number }> };
-    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["au", "br", "ca", "cn", "de", "es", "fr", "id", "in", "it", "jp", "nl", "sa", "tr", "uk"], "each market has its own scope and limiter");
-    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests + s.markets!.in!.requests + s.markets!.it!.requests + s.markets!.es!.requests + s.markets!.au!.requests + s.markets!.tr!.requests + s.markets!.sa!.requests + s.markets!.uk!.requests + s.markets!.br!.requests + s.markets!.id!.requests + s.markets!.nl!.requests, 0, "no network");
+    assert.deepEqual(Object.keys(s.markets ?? {}).sort(), ["au", "br", "ca", "cn", "de", "es", "fr", "hk", "id", "in", "it", "jp", "nl", "sa", "tr", "uk"], "each market has its own scope and limiter");
+    assert.equal(s.samsung.requests + s.markets!.jp!.requests + s.markets!.cn!.requests + s.markets!.ca!.requests + s.markets!.de!.requests + s.markets!.fr!.requests + s.markets!.in!.requests + s.markets!.it!.requests + s.markets!.es!.requests + s.markets!.au!.requests + s.markets!.tr!.requests + s.markets!.sa!.requests + s.markets!.uk!.requests + s.markets!.br!.requests + s.markets!.id!.requests + s.markets!.nl!.requests + s.markets!.hk!.requests, 0, "no network");
   } finally {
     for (const k of ENV) if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k];
   }

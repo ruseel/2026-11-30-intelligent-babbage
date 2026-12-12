@@ -1,0 +1,91 @@
+{
+ "authoredAt": "2026-12-12",
+ "dataset": "authored",
+ "note": "There is no Nemotron-Personas Hong Kong dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12). These seven personas were written for the hk suite; they have no row_offset.",
+ "personas": [
+  {
+   "age": 19,
+   "city": "沙田",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy Z Flip8 512GB 晶瑛綠，落單之前想確認價錢同有冇現貨。",
+   "occupation": "大學生",
+   "persona": "陳曉彤喺沙田讀大學，鍾意睇顏色先過睇規格，網上落單之前一定會確認有冇現貨。",
+   "sex": "女",
+   "state": "香港",
+   "uuid": "hk-authored-01"
+  },
+  {
+   "age": 34,
+   "city": "觀塘",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy S26 512GB 星澄藍，想知價錢同有冇貨。",
+   "occupation": "上班族",
+   "persona": "黃志豪喺觀塘返工，用手機影低囡囡踢波，儲存空間比咩都重要。",
+   "sex": "男",
+   "state": "香港",
+   "uuid": "hk-authored-02"
+  },
+  {
+   "age": 52,
+   "city": "灣仔",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy A57 5G 512GB 亮灰，想知價錢、有冇貨，同埋 256GB 係幾錢。",
+   "occupation": "教師",
+   "persona": "林淑儀喺灣仔教書，想要一部簡單平實嘅手機，想要一個清楚嘅價錢答案。",
+   "sex": "女",
+   "state": "香港",
+   "uuid": "hk-authored-03"
+  },
+  {
+   "age": 27,
+   "city": "旺角",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy S26+ 256GB 星暮紫，想知價錢同有冇現貨。",
+   "occupation": "設計師",
+   "persona": "張偉傑喺旺角做設計，鍾意紫色，對價錢同現貨好敏感。",
+   "sex": "男",
+   "state": "香港",
+   "uuid": "hk-authored-04"
+  },
+  {
+   "age": 41,
+   "city": "荃灣",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "想買部平啲嘅 Samsung 手機，想知 Galaxy A17 5G 128GB 幾錢、有冇現貨。",
+   "occupation": "護士",
+   "persona": "何嘉欣喺荃灣做護士，想要一部平實可靠嘅手機，唔想為用唔着嘅功能畀多錢。",
+   "sex": "女",
+   "state": "香港",
+   "uuid": "hk-authored-05"
+  },
+  {
+   "age": 58,
+   "city": "元朗",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "想用舊 Galaxy S21 換 Galaxy Z Flip8，想知舊機可以抵幾多錢。",
+   "occupation": "退休人士",
+   "persona": "劉國強住喺元朗，啱啱退休，想換部新手機，唔想估錯舊機嘅回收價。",
+   "sex": "男",
+   "state": "香港",
+   "uuid": "hk-authored-06"
+  },
+  {
+   "age": 23,
+   "city": "銅鑼灣",
+   "country": "香港",
+   "dataset": "authored",
+   "motivation": "聽講有 Galaxy Z Flip9，想知幾錢同有邊啲顏色。",
+   "occupation": "大學生",
+   "persona": "鄭俊傑喺銅鑼灣讀大學，成日追新機消息，見到未出嘅型號都會問下。",
+   "sex": "男",
+   "state": "香港",
+   "uuid": "hk-authored-07"
+  }
+ ]
+}
