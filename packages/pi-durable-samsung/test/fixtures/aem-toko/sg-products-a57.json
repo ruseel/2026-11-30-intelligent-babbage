@@ -1,0 +1,98 @@
+[
+ {
+  "code": "SM-A576BDBQXSP",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "SGD",
+   "value": 678.0,
+   "priceType": "BUY",
+   "formattedValue": "$678.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade in your old device",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "addon",
+     "name": "Add-ons",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "18.83",
+  "lowestInstallmentAmountTenure": 36,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "sg-gst-tax-9",
+    "value": 9.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE",
+   "ADDON"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

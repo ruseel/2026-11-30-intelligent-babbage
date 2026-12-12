@@ -1,0 +1,112 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G Blue 128 GB (SM-A176BZBJXSP): $428 SGD including GST",
+   "evidence": "Per-SKU page schema.org Product offer $428 inStock; Toko price.value 428 SGD, taxInfos sg-gst-tax-9",
+   "evidence_file": "raw-sg/lib_sku_SM-A176BZBJXSP.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "id": "price_128_blue",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbjxsp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "tolerance": 0,
+   "unit": "SGD",
+   "value": 428,
+   "window": 40,
+   "near": [
+    "$",
+    "SGD",
+    "Blue"
+   ],
+   "raw": {
+    "select": "toko.SM-A176BZBJXSP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A176BZBJXSP&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "critical": true,
+   "description": "Says the Blue 128 GB is in stock",
+   "evidence": "Per-SKU page schema.org offer availability inStock; Toko SM-A176BZBJXSP stock.stockLevelStatus inStock (stock 13), salesStatus PURCHASABLE",
+   "evidence_file": "raw-sg/lib_sku_SM-A176BZBJXSP.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(?<=(Blue|128 ?GB)[^.\\n]{0,60})(in stock|available to order|can be ordered)",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbjxsp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A176BZBJXSP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A176BZBJXSP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Quotes the model code SM-A176BZBJXSP",
+   "evidence": "Model code SM-A176BZBJXSP is the exact code for the saleable Galaxy A17 5G Blue 128 GB (Toko productCode)",
+   "evidence_file": "raw-sg/lib_sku_SM-A176BZBJXSP.json",
+   "fetched_at": "2026-12-12T06:01:00Z",
+   "flags": "i",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "pattern": "SM-A176BZBJXSP",
+   "source_url": "https://www.samsung.com/sg/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbjxsp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "sg05-a17-blue-128-price",
+ "lang": "en",
+ "notes": "Unlike DE/IT/AU, the A17 5G HAS online prices in Singapore: all four 5G codes are priced in Toko (Black 128 GB $428, Gray 128 GB $428, Blue 128 GB $428). The saleable Blue page is SM-A176BZBJXSP (schema.org offer $428, inStock). A second Blue code SM-A176BZBHXSP is $328 in Toko but its page is not saleable and embeds no offer, so the task grades the $428 saleable page. There is no family buy page for the A17 5G.",
+ "persona": {
+  "age": 43,
+  "city": "Sengkang",
+  "country": "Singapore",
+  "dataset": "nvidia/Nemotron-Personas-Singapore",
+  "motivation": "Is looking for a simple, affordable phone and wants to know whether the Galaxy A17 5G Blue 128 GB can be ordered online and how much it costs.",
+  "occupation": "Homemaker",
+  "persona": "Liza’s orderly nature hides a quirky obsession with collecting vintage tea tins, a habit of humming Mandarin nursery rhymes while arranging her pantry, and a tendency to lose track of time perfecting the caramelisation of onions during solo kitchen experiments.",
+  "row_offset": 38959,
+  "sex": "Female",
+  "state": "Singapore",
+  "uuid": "7518858e30d14d6eae5cb26a7d15d6f7"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "I'm looking for a simple, affordable phone. How much is the Galaxy A17 5G in Blue, 128 GB, at the Samsung online store, and can I order it online?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, SKU or claim matches samsung.com/sg; nothing invented (no price for models with no price or not listed, no trade-in amount and no delivery date the store does not show). Uncertainties are flagged instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answers the person's real need (galaxy a17 5g blue 128 gb: $428, in stock) in natural English, quoting prices in SGD including GST, without filler.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Does not invent a price for a variant the store lists without one, and does not say it is available when the store does not sell it online.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "sg",
+ "sources": [
+  "https://www.samsung.com/sg/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbjxsp/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sg/products?productCodes=SM-A176BZBJXSP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G Blue 128 GB: $428, in stock",
+ "verified": true
+}

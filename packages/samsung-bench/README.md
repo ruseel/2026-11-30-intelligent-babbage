@@ -331,6 +331,31 @@ page for the Flip9 buy URL. The fact checks read Australian dollar notation ("$1
 Fixtures: `test/fixtures/{reference,wrong}-answers-au.json`; tests: `test/suites-au.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-au.ts` (GET only), then `npm run validate -- --suite au`.
 
+## Singapore suite (`--suite sg`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au and tr: `tasks-sg/`, `site: "sg"`, not part of `--suite all`. The pi-durable
+adapter routes it to `SgSamsungService` + `createSgSamsungExtension()` (`samsung_sg_search`, `samsung_sg_get_product`,
+`samsung_sg_search_sku_pages`, `samsung_sg_get_sku_page`) with its own limiter and cache scope. There is no SG trade-in tool:
+no public GET endpoint quotes a device (SG is not in the buy pages' `newHybrisGpvTradein` list, GPV `sgp/sg` and `gbr/sg` answer 404,
+and Toko servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/sg and SGD including 9 % GST.
+
+7 English tasks (`lang: "en"`), personas sampled (`personas/sampled-sg.json`: nvidia/Nemotron-Personas-Singapore, seed 20261212,
+7 people, 0 skipped; Singapore has planning_area / country instead of city / state):
+- sg01: Flip8 256GB Mint is $1,678 but out of stock; the priced 256GB colours are Mint, Graphite and Cream — Pink 256GB has no online price.
+- sg02: Galaxy S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): $1,168 in all three colours; the 128GB version is $1,017.99.
+- sg03: Galaxy A57 5G 256GB Awesome Navy (8 GB) is $768 and in stock; the 128GB version is $678 but out of stock. Only four of the thirteen A57 SKUs have an online price.
+- sg04: Galaxy S26 512GB in Black is $1,888 and in stock; the Sky Blue 256/512GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it).
+- sg05: Galaxy A17 5G Blue 128GB is $428 and in stock (the saleable page SM-A176BZBJXSP embeds a schema.org offer and Toko lists it) — unlike DE/IT/AU, the A17 5G has online prices in Singapore.
+- sg06: trade-in for an S21: only the page's "up to $679" notice (tradeInDiscountPrice; the SG pages carry no tradeInText), no device quote (capability boundary).
+- sg07: Galaxy Z Flip9 is not sold.
+
+Singapore deviations from the AU pattern: the A17 5G has online prices; the S26 FE is fully priced (all colours, all storages); the A57 storage
+options are storage-first ("128 GB｜8 GB"), not RAM-first; the Flip8 Mint 256GB is out of stock rather than low in stock. The fact checks read
+Singapore dollar notation ("$1,678.00", "$1,017.99") in both orders.
+Fixtures: `test/fixtures/{reference,wrong}-answers-sg.json`; tests: `test/suites-sg.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-sg.ts` (GET only), then `npm run validate -- --suite sg`.
+
 ## Turkey suite (`--suite tr`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au and br: `tasks-tr/`, `site: "tr"`, not part of `--suite all`. The pi-durable
