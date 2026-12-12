@@ -344,6 +344,18 @@ src/markets/eg/        EgSamsungService, createEgSamsungExtension(): samsung_eg_
                        tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9
                        are not sold at all; the newest Flip with a buy page is the Flip5 (every SKU unpriced). Export
                        "pi-durable-samsung/eg".
+src/markets/cl/        ClSamsungService, createClSamsungExtension(): samsung_cl_search / samsung_cl_get_product for family buy
+                       pages (BC_GROUP), samsung_cl_search_sku_pages / samsung_cl_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A57 5G: $659.989 at 128 GB, $749.990 at 256 GB, all four colours in
+                       stock — but its per-SKU pages carry no schema.org Product, so get_sku_page answers no_data for
+                       A57 codes and the price lives only in Toko; Galaxy A17 5G: $299.989 at 128 GB, $479.990 at 256 GB, per-SKU pages with schema.org offers; Gray 256 GB has no per-SKU page
+                       and Toko answers a skeleton entry for its code. Galaxy S26 FE is an OPT-015 option of the
+                       galaxy-s26 page). CLP including 19 % IVA (taxInfos cl-vat-tax 19); no promotion is running
+                       (Toko promotionPrice is null on every checked SKU). No trade-in: CL values only come from
+                       servicesv2; GPV sku-devices chl/cl and gbr/cl are 404s; the absence is declared as tradeIn
+                       { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9 are
+                       not sold; the current Flip model is the Flip7, whose BC_GROUP carries no prices (Toko lists it
+                       as ARCHIVED, outOfStock). Export "pi-durable-samsung/cl".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

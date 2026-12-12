@@ -73,6 +73,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Euro amounts in German notation, recognised by the currency after them: "1.499 €" -> 1499, "521,00 €" -> 521, "1.299,99 Euro" -> 1299.99.
  * Dutch euro amounts put the currency first: "€ 1.299" -> 1299, "€ 1.299,00" -> 1299, "€ 309" -> 309.
  * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
+ * Chilean and Colombian peso amounts in dot-thousands notation, recognised by the $ before them: "$1.209.990" -> 1209990, "$4.679.900" -> 4679900. (Mexico writes $32,999 with commas; the general pattern reads that.)
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
  * Romanian leu amounts in dot-thousands notation, recognised by the currency after them: "6.849,00 lei" -> 6849, "4.198,64 lei" -> 4198.64.
  * Indonesian rupiah amounts in dot-thousands notation, recognised by the currency before them: "Rp23.999.000" -> 23999000, "Rp9.499.000" -> 9499000.
@@ -176,7 +177,9 @@ export function extractNumbers(text: string): NumberHit[] {
     const value = Number(digits.replace(/,/g, ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index! + m[0].indexOf(digits), raw: digits }), grouped.push([m.index!, m.index! + m[0].length]));
   }
-  // Colombian peso notation groups thousands with a dot ("$4.679.900", "$2.561.200") and decimals with a comma; the $ comes first.
+  // Chilean and Colombian peso notation groups thousands with a dot ("$1.209.990", "$4.679.900") and decimals with a comma; the $ comes first.
+  // (Restored 2026-12-12: the Colombian-only version of this loop was lost in a merge between the CO and TH bases, so
+  // "$"-prefixed dot-thousands prices stopped parsing; CL needs the same notation for Chilean pesos.)
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])\$\s?(\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?/g)) {
     const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));

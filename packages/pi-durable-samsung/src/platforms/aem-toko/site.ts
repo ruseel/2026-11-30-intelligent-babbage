@@ -359,6 +359,18 @@ export type AemTokoSite = {
  * 256 GB Cobalt Violet, S26 512 GB Cobalt Violet and Black, S26 FE 256 GB Graphite, S26 Ultra 256 GB Pink Gold and
  * 1 TB Black/Sky Blue) have no page price and Toko answers skeleton entries for them, not ARCHIVED with a price.
  * Akamai intermittently 403s individual n_africa URLs (an S26 FE per-SKU page, the S25 buy page); a retry answers 200.
+ * CL, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/cl (the buy pages' newBcStoreDomain;
+ * p1-smi-api-cdn.shop.samsung.com/…/v2/cl answers 400 InvalidResourceError). cl is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); sku-devices chl/cl and gbr/cl are 404s (Resource not found; a per-SKU probe is a 404
+ * TradeInDeviceNotFound). CL trade-in values only come from servicesv2, so CL has no exchange entry. Toko taxInfos
+ * carry cl-vat-tax 19. The site's default language is Spanish (es-CL). The Flip8 / S26 / S26 Ultra family buy pages
+ * are listed only in top_sitemap.xml; the A57 and A17 have no family buy page (404, per-SKU pages only, listed in
+ * im-sitemap.xml). The S26 FE is an OPT-015 model option of the galaxy-s26 buy page. The Flip8 is not sold in Chile
+ * at all (no family page, no buy page, no sitemap or home-page mention; Toko answers skeleton entries for probed
+ * codes) and neither is the Flip9; the current Flip model is the Flip7, whose buy page answers 200 but whose BC_GROUP
+ * carries no prices (Toko lists it as ARCHIVED, outOfStock). No promotion is running: Toko promotionPrice is null on
+ * every checked SKU. Akamai intermittently 403s individual CL URLs (the Flip8 family page answered 403, then 404);
+ * a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -401,6 +413,7 @@ export const AEM_TOKO_SITES = {
   cz: { siteCode: "cz", pageRoot: "https://www.samsung.com/cz/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "cz is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices cze/cz and gbr/cz are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },
   n_africa: { siteCode: "n_africa", pageRoot: "https://www.samsung.com/n_africa/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "ma", tradeIn: { kind: "none", reason: "n_africa is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mar/n_africa, dza/n_africa, tun/n_africa and gbr/n_africa are all 404s" }, extraSitemaps: ["top_sitemap.xml"] },
+  cl: { siteCode: "cl", pageRoot: "https://www.samsung.com/cl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "cl is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chl/cl and gbr/cl are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**

@@ -27,7 +27,7 @@
  * (tools.samsung_cn_*); ca = CaSamsungService + createCaSamsungExtension() (tools.samsung_ca_*); de = DeSamsungService +
  * createDeSamsungExtension() (tools.samsung_de_*); fr = FrSamsungService + createFrSamsungExtension() (tools.samsung_fr_*); il = IlSamsungService + createIlSamsungExtension() (tools.samsung_il_*); in = InSamsungService + createInSamsungExtension() (tools.samsung_in_*); it = ItSamsungService + createItSamsungExtension() (tools.samsung_it_*); mx = MxSamsungService + createMxSamsungExtension() (tools.samsung_mx_*); es = EsSamsungService + createEsSamsungExtension() (tools.samsung_es_*); au = AuSamsungService + createAuSamsungExtension() (tools.samsung_au_*); tr = TrSamsungService + createTrSamsungExtension() (tools.samsung_tr_*); ch = ChSamsungService + createChSamsungExtension() (tools.samsung_ch_*); sa = SaSamsungService + createSaSamsungExtension() (tools.samsung_sa_*); uk = UkSamsungService + createUkSamsungExtension() (tools.samsung_uk_*); pl = PlSamsungService + createPlSamsungExtension() (tools.samsung_pl_*); id = IdSamsungService + createIdSamsungExtension() (tools.samsung_id_*); nl = NlSamsungService + createNlSamsungExtension() (tools.samsung_nl_*); be = BeSamsungService + createBeSamsungExtension() (tools.samsung_be_*); se = SeSamsungService + createSeSamsungExtension() (tools.samsung_se_*); ie = IeSamsungService + createIeSamsungExtension() (tools.samsung_ie_*); ae = AeSamsungService + createAeSamsungExtension() (tools.samsung_ae_*); at = AtSamsungService + createAtSamsungExtension() (tools.samsung_at_*); no = NoSamsungService + createNoSamsungExtension() (tools.samsung_no_*); sg = SgSamsungService + createSgSamsungExtension() (tools.samsung_sg_*); ph = PhSamsungService + createPhSamsungExtension() (tools.samsung_ph_*); vn = VnSamsungService + createVnSamsungExtension() (tools.samsung_vn_*); my = MySamsungService + createMySamsungExtension() (tools.samsung_my_*); hk = HkSamsungService + createHkSamsungExtension() (tools.samsung_hk_*); za = ZaSamsungService + createZaSamsungExtension() (tools.samsung_za_*); ro = RoSamsungService + createRoSamsungExtension() (tools.samsung_ro_*); pk = PkSamsungService + createPkSamsungExtension() (tools.samsung_pk_*); tw = TwSamsungService + createTwSamsungExtension() (tools.samsung_tw_*).
  * A market is set up on its first request with its own limiter and service
- * scope, so jp/cn/ca/de/fr/il/in/it/mx/es/au/tr/ch/sa/uk/br/id/nl/pl/be/se/ie/ae/at/no/sg/ph/vn/my/hk/za/ro/pk/th/co/tw/ar/dk/fi/cz/pe/n_africa/eg share no cache,
+ * scope, so jp/cn/ca/de/fr/il/in/it/mx/es/au/tr/ch/sa/uk/br/id/nl/pl/be/se/ie/ae/at/no/sg/ph/vn/my/hk/za/ro/pk/th/co/tw/ar/dk/fi/cz/pe/n_africa/eg/cl share no cache,
  * limiter or catalog with us or with each other. Only the optional on-disk HTTP cache (keyed by URL) is shared.
  *
  * Profiling (options.profile, on in the bench CLI and scripts/ask.ts): each question runs with an in-memory pi-telemetry recorder
@@ -99,12 +99,13 @@ const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
   pe: "You answer shopping questions about Samsung products on samsung.com/pe (Samsung Perú). Use code mode and the samsung_pe_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in PEN (including 18 % IGV) with the fetchedAt time, cite the samsung.com/pe URLs you used, say when something could not be verified, and answer in the user's language.",
   n_africa: "You answer shopping questions about Samsung products on samsung.com/n_africa (Samsung North Africa: Algeria, Morocco and Tunisia share this French-language storefront; the online store prices in MAD including 20 % VAT). Use code mode and the samsung_n_africa_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in MAD (including 20 % VAT) with the fetchedAt time, cite the samsung.com/n_africa URLs you used, say when something could not be verified, and answer in the user's language (French).",
   eg: "You answer shopping questions about Samsung products on samsung.com/eg (Samsung Egypt). Use code mode and the samsung_eg_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in EGP (including 14 % VAT) with the fetchedAt time, cite the samsung.com/eg URLs you used, say when something could not be verified, and answer in the user's language.",
+  cl: "You answer shopping questions about Samsung products on samsung.com/cl (Samsung Chile). Use code mode and the samsung_cl_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in CLP (including 19 % IVA) with the fetchedAt time, cite the samsung.com/cl URLs you used, say when something could not be verified, and answer in the user's language.",
 };
 
 /** One storefront's tool set for a request: the extension to install and the scope that hands out its service. */
 type Market = { install(registry: ReturnType<typeof durable.createRegistry>): () => void; scope: ServiceScope<unknown>; limiter: { stats: { waitedMs: number; penalties: number; peakInFlight: number } } };
 
-/** JP, CN, CA, DE, FR, IN, IT, MX, AU, TR, CH, SA, UK, BR, ID, NL, PL, BE, SE, IE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW and AR, CZ, PE, N_AFRICA, EG markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
+/** JP, CN, CA, DE, FR, IN, IT, MX, AU, TR, CH, SA, UK, BR, ID, NL, PL, BE, SE, IE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW and AR, CZ, PE, N_AFRICA, EG, CL markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
 async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: AdapterOptions, fetch: typeof globalThis.fetch | undefined): Promise<Market> {
   const o = opt.samsung;
   const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
@@ -320,6 +321,11 @@ async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: Ada
     const eg = await importMarketLib("eg");
     const scope = createServiceScope(opt.cacheScope, () => new eg.EgSamsungService(options), stats);
     return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(eg.createEgSamsungExtension({ service: lease.service })); return lease.release; } };
+  }
+  if (site === "cl") {
+    const cl = await importMarketLib("cl");
+    const scope = createServiceScope(opt.cacheScope, () => new cl.ClSamsungService(options), stats);
+    return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(cl.createClSamsungExtension({ service: lease.service })); return lease.release; } };
   }
   const cn = await importMarketLib("cn");
   const scope = createServiceScope(opt.cacheScope, () => new cn.CnSamsungService(options), stats);

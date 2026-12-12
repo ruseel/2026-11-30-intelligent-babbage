@@ -1048,6 +1048,30 @@ The fact checks read Egyptian pound notation ("EGP 35,060", "EGP 57,700") and En
 Fixtures: `test/fixtures/{reference,wrong}-answers-eg.json`; tests: `test/suites-eg.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-eg.ts` (GET only), then `npm run validate -- --suite eg`.
 
+## Chile suite (`--suite cl`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-cl/`, `site: "cl"`, not part of `--suite all`. The pi-durable
+adapter routes it to `ClSamsungService` + `createClSamsungExtension()` (`samsung_cl_search`, `samsung_cl_get_product`,
+`samsung_cl_search_sku_pages`, `samsung_cl_get_sku_page`) with its own limiter and cache scope. Like CO, CL is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `chl/cl` answers 404 (Resource not found).
+The judge prompt names samsung.com/cl and CLP including 19 % IVA.
+
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-cl.json`: there is no Nemotron-Personas Chile dataset on
+Hugging Face as of 2026-12-12):
+- cl01: Galaxy Z Flip8 is not sold in Chile (no buy page, no sitemap entry, no home mention).
+- cl02: Galaxy S26 256 GB is $1.209.990 in stock (Cobalt Violet, Black, Sky Blue, White); S26+ 256 GB has a page price only in Black ($1.439.990), and its 512 GB has no page price at all.
+- cl03: Galaxy A57 5G 256 GB is $749.990 (128 GB $659.989); its per-SKU pages carry no schema.org Product, so get_sku_page answers no_data and the price lives only in Toko.
+- cl04: S26 FE 256 GB is $959.990 (sold as an OPT-015 model option of the galaxy-s26 buy page, no family buy page of its own).
+- cl05: Galaxy A17 5G 256 GB is $479.990 (128 GB $299.989); Gray 256 GB has no per-SKU page and Toko answers a skeleton entry for its code, so it has no online price.
+- cl06: trade-in for an old phone towards an S26: only the buy page's headline maximum of $523,000 ("Recicla y Ahorra"), no device quote.
+- cl07: Galaxy Z Flip9 is not sold. The current Flip model is the Flip7, whose BC_GROUP carries no prices and whose Toko entries are ARCHIVED/outOfStock.
+
+The fact checks read Chilean peso notation ("$1.209.990") and Spanish negations (agotado, sin stock, no está disponible, sin precio,
+no disponible). The `$`-prefixed dot-thousands peso loop was restored in this branch (it had been lost in a merge between the CO and TH
+bases); the Colombian loop on main already had the grouped-span guard, so the restored loop is the same code with a Chile+Colombia comment.
+Fixtures: `test/fixtures/{reference,wrong}-answers-cl.json`; tests: `test/suites-cl.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-cl.ts` (GET only), then `npm run validate -- --suite cl`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
