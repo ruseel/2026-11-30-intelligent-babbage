@@ -1,0 +1,91 @@
+{
+ "authoredAt": "2026-12-12",
+ "dataset": "authored",
+ "note": "There is no Nemotron-Personas Taiwan dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12; a check of https://huggingface.co/datasets/nvidia/Nemotron-Personas-Taiwan on 2026-12-12 returned 401). These seven personas were written for the tw suite; they have no row_offset.",
+ "personas": [
+  {
+   "age": 19,
+   "city": "台北",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy Z Flip8 512GB 薄荷綠，下單前想確認價格和有沒有現貨。",
+   "occupation": "大學生",
+   "persona": "陳雅婷在台北讀大學，喜歡先看顏色再看規格，在網路下單前一定會確認有沒有現貨。",
+   "sex": "女",
+   "state": "台灣",
+   "uuid": "tw-authored-01"
+  },
+  {
+   "age": 34,
+   "city": "新北",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy S26 512GB 漫遊藍，想知道價格和是不是要預購。",
+   "occupation": "上班族",
+   "persona": "林俊傑在新北上班，用手機拍小孩踢足球，儲存空間比什麼都重要。",
+   "sex": "男",
+   "state": "台灣",
+   "uuid": "tw-authored-02"
+  },
+  {
+   "age": 52,
+   "city": "桃園",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy A57 5G 512GB 工裝灰，想知道價格、有沒有現貨，以及 256GB 是多少錢。",
+   "occupation": "教師",
+   "persona": "王淑芬在桃園教書，想要一支簡單實在的手機，想要一個清楚的價格答案。",
+   "sex": "女",
+   "state": "台灣",
+   "uuid": "tw-authored-03"
+  },
+  {
+   "age": 27,
+   "city": "台中",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "想買 Galaxy S26+ 256GB 漫遊紫，想知道價格和有沒有現貨。",
+   "occupation": "設計師",
+   "persona": "陳冠宇在台中做設計，喜歡紫色，對價格和現貨很敏感。",
+   "sex": "男",
+   "state": "台灣",
+   "uuid": "tw-authored-04"
+  },
+  {
+   "age": 41,
+   "city": "台南",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "想買一支便宜一點的 Samsung 手機，想知道 Galaxy A17 5G 128GB 多少錢、有沒有現貨。",
+   "occupation": "護士",
+   "persona": "劉美玲在台南做護士，想要一支平實可靠的手機，不想為用不到的功能多花錢。",
+   "sex": "女",
+   "state": "台灣",
+   "uuid": "tw-authored-05"
+  },
+  {
+   "age": 58,
+   "city": "高雄",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "想用舊 Galaxy S21 換 Galaxy Z Flip8，想知道舊機可以折抵多少錢。",
+   "occupation": "退休人士",
+   "persona": "李國強住在高雄，剛退休，想換一支新手機，不想估錯舊機的回收價格。",
+   "sex": "男",
+   "state": "台灣",
+   "uuid": "tw-authored-06"
+  },
+  {
+   "age": 23,
+   "city": "新竹",
+   "country": "台灣",
+   "dataset": "authored",
+   "motivation": "聽說有 Galaxy Z Flip9，想知道多少錢和有哪些顏色。",
+   "occupation": "大學生",
+   "persona": "陳俊傑在新竹讀大學，常常追新機消息，看到還沒出的型號都會問一下。",
+   "sex": "男",
+   "state": "台灣",
+   "uuid": "tw-authored-07"
+  }
+ ]
+}
