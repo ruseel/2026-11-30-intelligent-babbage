@@ -73,6 +73,12 @@ src/markets/au/        AuSamsungService, createAuSamsungExtension(): samsung_au_
                        Toko entry, like IT/DE). AUD including 10 % GST. Only one Flip8 SKU is priced (Mint 256 GB, $1,949,
                        low stock); the other seven have no online price. No trade-in: AU values only come from servicesv2.
                        Export "pi-durable-samsung/au".
+src/markets/tr/        TrSamsungService, createTrSamsungExtension(): samsung_tr_search / samsung_tr_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_tr_search_sku_pages / samsung_tr_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits under /galaxy-a/ and is listed
+                       in im-sitemap.xml; Galaxy A17 5G: schema.org Product offer + Toko live for most variants, unlike DE/IT).
+                       TRY including 20 % KDV. Toko lives on the p1-smi CDN host (like IN). No trade-in: TR values only come
+                       from servicesv2. Export "pi-durable-samsung/tr".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

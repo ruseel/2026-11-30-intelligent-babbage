@@ -1,0 +1,83 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Türkiye suite (tasks-tr). As of 2026-12-12 there is no nvidia Nemotron-Personas Turkey / Türkiye dataset on Hugging Face (the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany, Finance-Japan), so the personas were authored in Turkish instead of sampled.",
+ "personas": [
+  {
+   "age": 24,
+   "city": "İstanbul",
+   "country": "Türkiye",
+   "motivation": "Galaxy Z Flip8 256 GB Mint almak istiyor; fiyatın 115.999 TL olduğunu ve stokta olduğunu doğrulamak istiyor.",
+   "occupation": "grafik tasarımcı",
+   "persona": "Elif, katlanır telefon almak istiyor ve Mint rengini beğeniyor. Satın almadan önce çevrimiçi fiyatı ve stok durumunu teyit etmek istiyor; 256 GB'de hangi renklerin fiyatlı olduğunu bilmek istiyor.",
+   "sex": "Kadın",
+   "state": "İstanbul",
+   "uuid": "tr-authored-01"
+  },
+  {
+   "age": 38,
+   "city": "Ankara",
+   "country": "Türkiye",
+   "motivation": "Galaxy S26 512 GB'nin çevrimiçi fiyatını ve satın alınabilirliğini öğrenmek istiyor.",
+   "occupation": "öğretmen",
+   "persona": "Mehmet, Galaxy S26 512 GB almak istiyor ancak Samsung Türkiye'de bu kapasitenin fiyatını bulamıyor. 512 GB'nin çevrimiçi satılıp satılmadığını ve 256 GB fiyatını öğrenmek istiyor.",
+   "sex": "Erkek",
+   "state": "Ankara",
+   "uuid": "tr-authored-02"
+  },
+  {
+   "age": 47,
+   "city": "İzmir",
+   "country": "Türkiye",
+   "motivation": "Galaxy A57 5G 256 GB Gri'nin fiyatını ve stok durumunu öğrenmek istiyor.",
+   "occupation": "hemşire",
+   "persona": "Ayşe, fiyatı uygun bir Galaxy A57 5G arıyor. Gri renkli 256 GB sürümünün fiyatını ve stokta olup olmadığını öğrenmek istiyor; 128 GB fiyatını da karşılaştırmak istiyor.",
+   "sex": "Kadın",
+   "state": "İzmir",
+   "uuid": "tr-authored-03"
+  },
+  {
+   "age": 29,
+   "city": "İstanbul",
+   "country": "Türkiye",
+   "motivation": "Galaxy S26 FE 256 GB'nin fiyatını, renklerini ve gönderim süresini öğrenmek istiyor.",
+   "occupation": "yazılım geliştirici",
+   "persona": "Emre, Galaxy S26 FE almak istiyor ve S26 ile S26+'dan daha ucuz olduğunu duymuş. 256 GB fiyatını, renk seçeneklerini ve gönderim süresini öğrenmek istiyor.",
+   "sex": "Erkek",
+   "state": "İstanbul",
+   "uuid": "tr-authored-04"
+  },
+  {
+   "age": 33,
+   "city": "Bursa",
+   "country": "Türkiye",
+   "motivation": "Galaxy A57 5G Lacivert 128 GB'nin çevrimiçi fiyatını ve sipariş edilebilirliğini öğrenmek istiyor.",
+   "occupation": "muhasebeci",
+   "persona": "Zeynep, bütçesine uygun ucuz bir telefon arıyor. Lacivert 128 GB Galaxy A57 5G'nin Samsung Türkiye sitesinde fiyatının olup olmadığını ve çevrimiçi sipariş verilip verilemeyeceğini öğrenmek istiyor.",
+   "sex": "Kadın",
+   "state": "Bursa",
+   "uuid": "tr-authored-05"
+  },
+  {
+   "age": 58,
+   "city": "Antalya",
+   "country": "Türkiye",
+   "motivation": "Eski Galaxy S21'ini takas ederek Galaxy Z Flip8 almak istiyor; takas tutarını öğrenmek istiyor.",
+   "occupation": "emekli",
+   "persona": "Ahmet, eski Galaxy S21'ini takas ederek Galaxy Z Flip8 almak istiyor. Takas için ne kadar alacağını öğrenmek istiyor ancak cihaza özel tutarların çevrimiçi gösterilmediğini bilmiyor.",
+   "sex": "Erkek",
+   "state": "Antalya",
+   "uuid": "tr-authored-06"
+  },
+  {
+   "age": 26,
+   "city": "Ankara",
+   "country": "Türkiye",
+   "motivation": "Galaxy Z Flip9'un fiyatını ve renklerini öğrenmek istiyor.",
+   "occupation": "pazarlama uzmanı",
+   "persona": "Selin, Galaxy Z Flip9'un çıktığını duymuş ve Samsung Türkiye'de fiyatını ve renklerini öğrenmek istiyor. Henüz satışta olmadığını bilmiyor.",
+   "sex": "Kadın",
+   "state": "Ankara",
+   "uuid": "tr-authored-07"
+  }
+ ]
+}

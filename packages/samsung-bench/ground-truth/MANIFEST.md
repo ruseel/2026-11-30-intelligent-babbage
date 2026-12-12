@@ -226,9 +226,45 @@ The AU personas are authored (`personas/authored-au.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, uk, br) — raw-crosscheck.json
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, UK and BR
+## Turkey suite (tasks-tr/) — raw-tr/
+
+Fetched 2026-12-12 04:48–04:57 UTC (13:48–13:57 KST) with GET requests only, through `TrSamsungService`
+(`scripts/snapshot-tr.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZABTUR.json` (Galaxy A17 5G Gray 128 GB:
+page offer 19.999 TL outOfStock, no Toko entry), `lib_sku_SM-A576BDBBTUR.json` (Galaxy A57 5G Navy 128 GB: no offer, no
+Toko entry), `lib_sku_SM-A576BZADTUR.json` and `lib_sku_SM-A576BZABTUR.json` (Galaxy A57 5G Gray 256/128 GB: 42.999/36.999
+TL, inStock), `lib_sku_SM-S741BZVGTUR.json` (Galaxy S26 FE Blueberry 256 GB: 54.999 TL inStock, same-day shipping).
+24 facts, all verified. Source URLs: www.samsung.com/tr/ buy and per-SKU pages and Toko
+`p1-smi-api-cdn.shop.samsung.com/tokocommercewebservices/v2/tr/products?fields=SIMPLE_INFO`. Prices are TRY including
+20 % KDV (`taxInfos`: tr-vat-tax 20).
+
+Unlike DE/IT, the A17 5G DOES have online prices in Türkiye: Black 128 GB is 19.999 TL and every 256 GB variant is
+25.999 TL; only Gray and Blue 128 GB have a page offer with no Toko entry. The live im-sitemap also lists Galaxy A17 (4G,
+SM-A175F) SKU pages. S26/S26+ 512 GB and Flip8 Pink 256/512 GB and Cream 512 GB have no online price. The A57 family buy
+page's static stock disagrees with Toko for Gray 256 GB (page outOfStock, Toko inStock with 18 units); the tasks grade the
+live value.
+
+The Flip8 buy page intermittently serves a BC_GROUP without price or stock fields: four consecutive service fetches
+04:48–04:57 UTC all came back priceless, while plain GETs in the same window sometimes returned prices (Mint 256 GB
+115.999 TL), and rapid repeat fetches also tripped Akamai "Access Denied". In the priceless variant the service returns
+no page prices and makes no Toko call (it only queries Toko for page-priced SKUs), so `lib_galaxy-z-flip8_product.json`
+has no prices; the prices are nevertheless stable in Toko (every `toko.*` cross-check select passed) and in the priced
+page variant, and the fixtures carry them. Possible follow-up: have the shared service fall back to Toko for all SKUs
+when a buy page carries no prices.
+
+Not graded: trade-in amounts per device (TR is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices tur/tr
+returns 404 TradeInDeviceNotFound; the only public figure is the buy page's tradeInText, "7.000 TL Takas+ desteği" on
+Flip8, with tradeInDiscountPrice "0"), installments and offers.
+The TR personas are authored (`personas/authored-tr.json`): there is no Nemotron-Personas Turkey dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK and BR
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -239,7 +275,7 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries.
+all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

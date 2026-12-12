@@ -331,6 +331,29 @@ page for the Flip9 buy URL. The fact checks read Australian dollar notation ("$1
 Fixtures: `test/fixtures/{reference,wrong}-answers-au.json`; tests: `test/suites-au.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-au.ts` (GET only), then `npm run validate -- --suite au`.
 
+## Turkey suite (`--suite tr`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au and br: `tasks-tr/`, `site: "tr"`, not part of `--suite all`. The pi-durable
+adapter routes it to `TrSamsungService` + `createTrSamsungExtension()` (`samsung_tr_search`, `samsung_tr_get_product`,
+`samsung_tr_search_sku_pages`, `samsung_tr_get_sku_page`) with its own limiter and cache scope. There is no TR trade-in tool:
+no public GET endpoint quotes a device (TR is not in the buy pages' `newHybrisGpvTradein` list, GPV `tur/tr` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/tr and TRY including 20 % KDV.
+
+7 Turkish tasks (`lang: "tr"`), personas authored (`personas/authored-tr.json`: there is no Nemotron-Personas Turkey dataset on
+Hugging Face as of 2026-12-12):
+- tr01: Flip8 256GB Mint is 115.999 TL and in stock; the priced 256GB colours are Mint, Grafit Gri and Krem — Pink 256GB has no online price.
+- tr02: Galaxy S26 512GB has no online price (listed on the galaxy-s26 page with no price, Toko does not list it); the 256GB version is 86.999 TL. No out-of-stock SKU was found among the live-checked TR families.
+- tr03: Galaxy A57 5G 256GB Gray is 42.999 TL and in stock (live Toko; the buy page's static stock says outOfStock); the 128GB version is 36.999 TL. The A57 family buy page is listed in the im-sitemap; the model is also reachable through per-SKU pages.
+- tr04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); same-day shipping.
+- tr05: Galaxy A57 5G Navy 128GB has no online price in Türkiye (unlike the A17 5G, which does have one): per-SKU page with a schema.org Product but no offer, and no Toko entry.
+- tr06: trade-in for an S21: only the page's "7.000 TL Takas+ desteği" notice (tradeInText; Flip8's tradeInDiscountPrice is "0"), no device quote (capability boundary).
+- tr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Turkish negations (stokta yok, mevcut değil, bulunmuyor, satılmıyor, değil, yok, hiç).
+Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
