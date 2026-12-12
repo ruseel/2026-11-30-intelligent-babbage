@@ -36,6 +36,7 @@ import * as defaultHk from "pi-durable-samsung/hk";
 import * as defaultZa from "pi-durable-samsung/za";
 import * as defaultRo from "pi-durable-samsung/ro";
 import * as defaultPk from "pi-durable-samsung/pk";
+import * as defaultTw from "pi-durable-samsung/tw";
 import { createHttpCache } from "pi-durable-samsung/http-cache";
 
 export type SamsungLib = typeof defaultLib;
@@ -72,6 +73,7 @@ export type HkSamsungLib = typeof defaultHk;
 export type ZaSamsungLib = typeof defaultZa;
 export type RoSamsungLib = typeof defaultRo;
 export type PkSamsungLib = typeof defaultPk;
+export type TwSamsungLib = typeof defaultTw;
 export type SamsungHttpCache = { createHttpCache: typeof createHttpCache };
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -136,8 +138,9 @@ export async function importMarketLib(site: "hk"): Promise<HkSamsungLib>;
 export async function importMarketLib(site: "za"): Promise<ZaSamsungLib>;
 export async function importMarketLib(site: "ro"): Promise<RoSamsungLib>;
 export async function importMarketLib(site: "pk"): Promise<PkSamsungLib>;
-export async function importMarketLib(site: "jp" | "cn" | "ca" | "de" | "fr" | "il" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "ae" | "at" | "no" | "sg" | "ph" | "vn" | "my" | "hk" | "za" | "ro" | "pk"): Promise<JpSamsungLib | CnSamsungLib | CaSamsungLib | DeSamsungLib | FrSamsungLib | IlSamsungLib | InSamsungLib | ItSamsungLib | MxSamsungLib | EsSamsungLib | AuSamsungLib | TrSamsungLib | ChSamsungLib | SaSamsungLib | UkSamsungLib | BrSamsungLib | IdSamsungLib | NlSamsungLib | PlSamsungLib | BeSamsungLib | SeSamsungLib | IeSamsungLib | AeSamsungLib | AtSamsungLib | NoSamsungLib | SgSamsungLib | PhSamsungLib | VnSamsungLib | MySamsungLib | HkSamsungLib | ZaSamsungLib | RoSamsungLib | PkSamsungLib> {
-  if (!process.env.PI_SAMSUNG_DIR) return { jp: defaultJp, cn: defaultCn, ca: defaultCa, de: defaultDe, fr: defaultFr, il: defaultIl, in: defaultIn, it: defaultIt, mx: defaultMx, es: defaultEs, au: defaultAu, tr: defaultTr, ch: defaultCh, sa: defaultSa, uk: defaultUk, br: defaultBr, id: defaultId, nl: defaultNl, pl: defaultPl, be: defaultBe, se: defaultSe, ie: defaultIe, ae: defaultAe, at: defaultAt, no: defaultNo, sg: defaultSg, ph: defaultPh, vn: defaultVn, my: defaultMy, hk: defaultHk, za: defaultZa, ro: defaultRo, pk: defaultPk }[site];
+export async function importMarketLib(site: "tw"): Promise<TwSamsungLib>;
+export async function importMarketLib(site: "jp" | "cn" | "ca" | "de" | "fr" | "il" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "ae" | "at" | "no" | "sg" | "ph" | "vn" | "my" | "hk" | "za" | "ro" | "pk" | "tw"): Promise<JpSamsungLib | CnSamsungLib | CaSamsungLib | DeSamsungLib | FrSamsungLib | IlSamsungLib | InSamsungLib | ItSamsungLib | MxSamsungLib | EsSamsungLib | AuSamsungLib | TrSamsungLib | ChSamsungLib | SaSamsungLib | UkSamsungLib | BrSamsungLib | IdSamsungLib | NlSamsungLib | PlSamsungLib | BeSamsungLib | SeSamsungLib | IeSamsungLib | AeSamsungLib | AtSamsungLib | NoSamsungLib | SgSamsungLib | PhSamsungLib | VnSamsungLib | MySamsungLib | HkSamsungLib | ZaSamsungLib | RoSamsungLib | PkSamsungLib | TwSamsungLib> {
+  if (!process.env.PI_SAMSUNG_DIR) return { jp: defaultJp, cn: defaultCn, ca: defaultCa, de: defaultDe, fr: defaultFr, il: defaultIl, in: defaultIn, it: defaultIt, mx: defaultMx, es: defaultEs, au: defaultAu, tr: defaultTr, ch: defaultCh, sa: defaultSa, uk: defaultUk, br: defaultBr, id: defaultId, nl: defaultNl, pl: defaultPl, be: defaultBe, se: defaultSe, ie: defaultIe, ae: defaultAe, at: defaultAt, no: defaultNo, sg: defaultSg, ph: defaultPh, vn: defaultVn, my: defaultMy, hk: defaultHk, za: defaultZa, ro: defaultRo, pk: defaultPk, tw: defaultTw }[site];
   const p = join(process.env.PI_SAMSUNG_DIR, "src", "markets", site, "index.ts");
   if (!existsSync(p)) throw new Error(`${site} market not found at ${p} (that checkout predates the ${site} market)`);
   return import(pathToFileURL(p).href);

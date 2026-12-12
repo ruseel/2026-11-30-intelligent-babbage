@@ -840,6 +840,30 @@ The fact checks read Pakistani rupee notation ("Rs. 182,999", "PKR 333,999") and
 Fixtures: `test/fixtures/{reference,wrong}-answers-pk.json`; tests: `test/suites-pk.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `npm run validate -- --suite pk`.
 
+## Taiwan suite (`--suite tw`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-tw/`, `site: "tw"`, not part of `--suite all`. The pi-durable
+adapter routes it to `TwSamsungService` + `createTwSamsungExtension()` (`samsung_tw_search`, `samsung_tw_get_product`,
+`samsung_tw_search_sku_pages`, `samsung_tw_get_sku_page`) with its own limiter and cache scope. Like TR/IN, TW has no trade-in
+quote tool: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `twn/tw` returns 404 TradeInDeviceNotFound on a
+live re-check 2026-12-12 (the pi-durable side's "200 skeleton" note describes the Toko products entry field
+`exchangeableQuantity` 0, not a GPV device list). The judge prompt names samsung.com/tw and TWD including 5 % VAT. The
+site's default language is Traditional Chinese (zh-TW).
+
+7 Traditional Chinese tasks (`lang: "zh"`), personas authored (`personas/authored-tw.json`: there is no Nemotron-Personas Taiwan dataset on
+Hugging Face as of 2026-12-12; a check of nvidia/Nemotron-Personas-Taiwan returned 401):
+- tw01: Flip8 512GB Mint is NT$44,900 in stock; Mint has no 256GB SKU; Pink 512GB is NT$44,900 in stock.
+- tw02: Galaxy S26 512GB Blue is NT$39,900 but preOrder in Toko (shipping from 2027/01/08); Gold 512GB is also preOrder (from 2026/12/18); the 256GB version is NT$33,900.
+- tw03: Galaxy A57 5G 512GB Navy is NT$26,990 in stock; Gray has no 512GB SKU; the 256GB|12GB version is NT$22,490.
+- tw04: S26+ 256GB Violet is NT$42,900 in stock; S26+ has no family buy page, it is an OPT-015 option of the galaxy-s26 buy page.
+- tw05: Galaxy A17 5G 128GB 8GB is NT$11,490 in stock, the 6GB version is NT$10,490; it has no family buy page, only per-SKU pages.
+- tw06: trade-in for a Galaxy S21 towards a Flip8: the page only gives the general notice (舊換新 up to NT$26,300 off); the exact S21 value is only shown in the trade-in step at checkout.
+- tw07: Galaxy Z Flip9 is not sold.
+
+The fact checks read New Taiwan dollar notation ("NT$44,900", "台幣$39,900") and Traditional Chinese negations (沒有, 無貨, 缺貨, 暫無, 尚未, 未有, 不設, 未發售, 尚未發售, 不出售, 已售罄, 售完, 並無, 尚無).
+Fixtures: `test/fixtures/{reference,wrong}-answers-tw.json`; tests: `test/suites-tw.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-tw.ts` (GET only), then `npm run validate -- --suite tw`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

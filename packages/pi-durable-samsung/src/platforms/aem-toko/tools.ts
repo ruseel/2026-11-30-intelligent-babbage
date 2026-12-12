@@ -1,6 +1,6 @@
 /**
- * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE, FR, IL, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, SE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK). Each market names its own tools
- * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*, samsung_fr_*, samsung_il_*, samsung_in_*, samsung_it_*, samsung_mx_*, samsung_es_*, samsung_au_*, samsung_tr_*, samsung_ch_*, samsung_id_*, samsung_sa_*, samsung_uk_*, samsung_pl_*, samsung_se_*, samsung_ae_*, samsung_at_*, samsung_no_*, samsung_sg_*, samsung_ph_*, samsung_vn_*, samsung_my_*, samsung_hk_*, samsung_za_*, samsung_ro_*, samsung_pk_*) and writes its own namespace text; the shapes are the platform's native ones.
+ * Schemas and tool builders shared by the AEM + Toko market extensions (JP, CN, CA, DE, FR, IL, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, SE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TW). Each market names its own tools
+ * (samsung_jp_*, samsung_cn_*, samsung_ca_*, samsung_de_*, samsung_fr_*, samsung_il_*, samsung_in_*, samsung_it_*, samsung_mx_*, samsung_es_*, samsung_au_*, samsung_tr_*, samsung_ch_*, samsung_id_*, samsung_sa_*, samsung_uk_*, samsung_pl_*, samsung_se_*, samsung_ae_*, samsung_at_*, samsung_no_*, samsung_sg_*, samsung_ph_*, samsung_vn_*, samsung_my_*, samsung_hk_*, samsung_za_*, samsung_ro_*, samsung_pk_*, samsung_tw_*) and writes its own namespace text; the shapes are the platform's native ones.
  */
 import { defineTool } from "@earendil-works/pi-durable";
 import { arr, bool, int, nullable, num, obj, opt, str, union, type Schema } from "@earendil-works/pi-schema";
@@ -53,7 +53,7 @@ const optionItemSchema = obj({ itemId: str(), displayName: str(), englishName: o
 export const tokoLiveSchema = obj(
   {
     stock: opt(obj({ stockLevelStatus: str(), stockLevel: opt(num()), isValueRounded: opt(bool()) }, open)),
-    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com list price (JP, CN, DE, FR, IL, IN, IT, MX, ES, AU, TR, CH, SA, UK, PL, SE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
+    price: opt(obj({ currencyIso: str(), value: num({ description: "Live Samsung.com list price (JP, CN, DE, FR, IL, IN, IT, MX, ES, AU, TR, CH, SA, UK, PL, SE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TW: tax included; CA: before sales tax)" }), priceType: str(), formattedValue: str() }, open)),
     promotionPrice: opt(obj({ currencyIso: str(), value: num({ description: "Price during a running store promotion; what the store charges when it is below price.value" }), formattedValue: str() }, open)),
     salesStatus: opt(str({ description: "PURCHASABLE when it can be bought now" })),
     isComingSoon: opt(bool()),

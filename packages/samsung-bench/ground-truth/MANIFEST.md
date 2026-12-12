@@ -899,7 +899,36 @@ The PK personas are authored (`personas/authored-pk.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk) — raw-crosscheck.json
+## Taiwan suite (tasks-tw/) — raw-tw/
+
+Fetched 2026-12-12 09:39 UTC (18:39 KST) with GET requests only, through `TwSamsungService`
+(`scripts/snapshot-tw.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-s26-ultra, galaxy-a57-5g (404 `unknown_family`: no family buy page) and galaxy-z-flip9 (404 `unknown_family`),
+`lib_search.json`, and `lib_sku_SM-A1760ZKCBRI.json` (Galaxy A17 5G Black 128 GB 8 GB: offer NT$11,490, inStock) and
+`lib_sku_SM-A576BDBTBRI.json` (Galaxy A57 5G Navy 256 GB|12 GB: offer NT$22,490, inStock). 28 facts, all verified. Source
+URLs: www.samsung.com/tw/ buy and per-SKU pages and Toko `api.shop.samsung.com/tokocommercewebservices/v2/tw/products?fields=SIMPLE_INFO`. Prices are TWD including
+5 % VAT (`taxInfos`: tw-vat-tax 5 on every SKU).
+
+The Flip8 512 GB is NT$44,900 in all four colours, all in stock; Mint has no 256 GB SKU (256 GB is NT$38,900 in Pink,
+Graphite and Cream only). The S26 512 GB is NT$39,900; Blue and Gold are preOrder in Toko (shippingETA 2027/01/08 and
+2026/12/18) while the buy page BC_GROUP still says inStock, and the 256 GB is NT$33,900. The S26+ 256 GB is NT$42,900;
+S26+ has no family buy page (404) and is an OPT-015 option of the galaxy-s26 buy page, as is the S26 FE (256 GB|8 GB
+only, NT$25,900). The A57 5G 512 GB is priced for Icyblue and Navy only (NT$26,990, in stock); Gray and Lilac 512 GB have
+no SKU at all (Toko skeleton for the would-be code SM-A576BZAUTBRI). The A17 5G 128 GB is NT$11,490 with 8 GB RAM and
+NT$10,490 with 6 GB RAM, all three colours in stock; it has no family buy page (404), only per-SKU pages. The Flip9 is
+not sold: buy page 404, no sitemap entry. No promotionPrice exists on any checked TW SKU.
+
+Not graded: trade-in amounts per device (TW is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices twn/tw
+returns 404 TradeInDeviceNotFound on a live re-check 2026-12-12 — the pi-durable side's "200 skeleton" note describes
+the Toko products entry field `exchangeableQuantity` 0, not a GPV device list; the only public figure is the Flip8 buy
+page's general notice, 舊換新 up to NT$26,300 off), installments and offers. Akamai intermittently 403s individual TW
+URLs; a retry answers 200.
+The TW personas are authored (`personas/authored-tw.json`): there is no Nemotron-Personas Taiwan dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12; a check of nvidia/Nemotron-Personas-Taiwan on 2026-12-12 returned 401); sampling was not possible, so 7
+personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, tw) — raw-crosscheck.json
 
 The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO and PK
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
