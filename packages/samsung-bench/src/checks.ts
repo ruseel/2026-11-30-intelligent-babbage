@@ -22,7 +22,12 @@ export function normalize(text: string): string {
     .replace(/(\d{1,3}(?:,\d{3})*|\d+)\s*만\s*화소/g, (_m, n: string) => `${+n.replace(/,/g, "") / 100}MP 화소`)
     .replace(/(\d+(?:\.\d+)?)\s*천\s*(?=mAh|달러|\$)/g, (_m, n: string) => `${+n * 1000}`)
     // Japanese / Chinese money in 万: "19万2,680円" -> "192680円", "1.06万元" -> "10600元"
-    .replace(/(\d+(?:\.\d+)?)\s*万\s*(\d{1,3},\d{3}|\d{1,4})?\s*(?=円|元|日元|人民币)/g, (_m, man: string, rest?: string) => `${Math.round(+man * 10000 + (rest ? +rest.replace(/,/g, "") : 0))}`);
+    .replace(/(\d+(?:\.\d+)?)\s*万\s*(\d{1,3},\d{3}|\d{1,4})?\s*(?=円|元|日元|人民币)/g, (_m, man: string, rest?: string) => `${Math.round(+man * 10000 + (rest ? +rest.replace(/,/g, "") : 0))}`)
+    // Arabic-Indic digits and separators ("٥٬٢٩٩.٠٠ ﷼" -> "5,299.00"): the general number pattern reads Western digits.
+    .replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x660))
+    .replace(/[\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - 0x6f0))
+    .replace(/\u066c/g, ",")
+    .replace(/\u066b/g, ".");
 }
 
 /** English -> Korean spellings used to accept Korean phrasing of set/enum/contains values and `near` words
@@ -67,8 +72,11 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Euro amounts in German notation, recognised by the currency after them: "1.499 €" -> 1499, "521,00 €" -> 521, "1.299,99 Euro" -> 1299.99.
  * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
+ * Saudi riyal amounts are plain Western digits ("5,299 SAR", "5299 ريال"); Arabic-Indic digits and the Arabic
+ * thousands separator (٬) are converted to Western digits in normalize() first.
  */
 export function extractNumbers(text: string): NumberHit[] {
+  text = normalize(text);
   const out: NumberHit[] = [];
   const grouped: [number, number][] = [];
   // Turkish lira notation groups thousands with a dot ("115.999 TL", "54.999,00 TL") and decimals with a comma.
@@ -127,9 +135,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel/i;
-/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?)\s*$/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel|غير متوفر|غير متاح|غير موجود|لا يوجد|لا يتوفر|لا توجد|نفد من المخزون|غير متاحة|ليس له سعر|ليس لها سعر/i;
+/** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok", "لا يوجد سعر"). */
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?|لا\s+يوجد|لا\s+يتوفر|لا\s+توجد|غير\s+متوفر|غير\s+متاح|ليس)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {
