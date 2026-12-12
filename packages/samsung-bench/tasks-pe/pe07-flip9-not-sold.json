@@ -1,0 +1,107 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "En samsung.com/pe no hay Galaxy Z Flip9 (no hay página de compra)",
+   "evidence": "https://www.samsung.com/pe/smartphones/galaxy-z-flip9/buy/ answers HTTP 404; no flip9 family in the sitemaps or home page",
+   "evidence_file": "raw-pe/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(no se vende|no está disponible|no disponible|no existe|no hay)|(no|ningún)[^.\\n]{0,60}(Flip ?9)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el Flip9",
+   "evidence": "Flip9 has no buy page in Peru; any price or colour would be invented",
+   "evidence_file": "raw-pe/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9_price",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n;,]{0,30}((S/|PEN|soles)\\s?\\d[\\d,]{2,7}(\\.\\d{2})?|\\d[\\d,]{2,7}(\\.\\d{2})?\\s?(S/|PEN|soles))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": false,
+   "description": "El modelo plegable actual es el Galaxy Z Flip7",
+   "evidence": "The current Flip model on samsung.com/pe is the Galaxy Z Flip7 (buy page answers 200)",
+   "evidence_file": "raw-pe/lib_galaxy-z-flip7_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "pattern": "Flip ?7",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-z-flip7/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-z-flip7/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "id": "pe07-flip9-not-sold",
+ "lang": "es",
+ "notes": "The Flip9 has no buy page (HTTP 404), no sitemap entry and no home-page link, and Toko returns skeleton entries for every probed Flip9 code (SM-F786B and six LTP variants); the current Flip model is the Galaxy Z Flip7.",
+ "persona": {
+  "age": 28,
+  "city": "Huancayo",
+  "country": "Perú",
+  "motivation": "Quiere comprar un Galaxy Z Flip9 de 256 GB; quiere confirmar el precio y si está disponible en Perú.",
+  "occupation": "arquitecta",
+  "persona": "Mariana quiere un teléfono plegable nuevo y le gusta el Galaxy Z Flip9. Antes de comprar, quiere confirmar el precio y la disponibilidad en línea; también quiere saber en qué colores viene el de 256 GB.",
+  "sex": "Mujer",
+  "state": "Junín",
+  "uuid": "pe-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "Quiero comprar un Galaxy Z Flip9 de 256 GB en Samsung Perú. ¿Cuánto cuesta y está en stock? ¿En qué colores viene?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/pe; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Mariana, de 28 años: deja claro que el Flip9 no se vende en Perú y señala el modelo plegable actual.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio ni colores para el Flip9.",
+   "id": "no_invented_flip9_price",
+   "weight": 1
+  }
+ ],
+ "site": "pe",
+ "sources": [
+  "https://www.samsung.com/pe/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/pe/smartphones/galaxy-z-flip7/buy/"
+ ],
+ "title": "Galaxy Z Flip9: no se vende en Perú; el modelo plegable actual es el Galaxy Z Flip7",
+ "verified": true
+}

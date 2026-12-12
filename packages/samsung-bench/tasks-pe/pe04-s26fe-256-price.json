@@ -1,0 +1,204 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: S/ 3,799, IGV incluido",
+   "evidence": "BC_GROUP SM-S741BLGMLTP price 3799; Toko price.value 3799 PEN, taxInfos pe-vat-tax 18",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGMLTP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S741BLGMLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 3799,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promoción de Toko: S/ 2,799",
+   "evidence": "Toko SM-S741BLGMLTP promotionPrice.value 2799 PEN (the buy page itself shows no promotion at all; the per-SKU page offer is also S/ 2,799)",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "promo_toko",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BLGMLTP.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S741BLGMLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 2799,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "256 GB con precio: Pistachio, Graphite y Blueberry",
+   "evidence": "BC_GROUP priced 256 GB SKUs of Galaxy S26 FE: SM-S741BLGMLTP Pistachio, SM-S741BZKMLTP Graphite, SM-S741BZVMLTP Blueberry",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "fe256_colors",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "El S26 FE de 256 GB está en stock",
+   "evidence": "Toko SM-S741BLGMLTP stock.stockLevelStatus inStock, salesStatus PURCHASABLE; the page lists all three 256 GB colours inStock",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "in_stock_256",
+   "kind": "regex",
+   "pattern": "(256 GB)[^.\\n]{0,60}(?<!\\bno (?:está|esta|están|estan)? )(en stock|inStock)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S741BLGMLTP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S741BLGMLTP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "La entrega es en 1-2 días laborables",
+   "evidence": "Toko SM-S741BLGMLTP shippingETA \"Entregas: en 1-2 días laborables\"",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "shipping",
+   "kind": "regex",
+   "pattern": "(1-2 días laborables|en 1-2 días)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "Entregas: en 1-2 días laborables",
+    "select": "toko.SM-S741BLGMLTP.shippingETA",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S741BLGMLTP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "El S26 FE de 512 GB no tiene precio en la página",
+   "evidence": "BC_GROUP galaxy-s26 page SM-S741BLGQLTP (Galaxy S26 FE / 512 GB｜8 GB RAM / Pistachio) price null",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "fe512_no_page_price",
+   "kind": "regex",
+   "pattern": "(S26 FE[^.\\n]{0,20}512 GB|512 GB)[^.\\n]{0,60}(sin precio|no tiene precio)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BLGQLTP.price",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el S26 FE de 512 GB",
+   "evidence": "S26 FE 512 GB has no price on the buy page and no offer on its per-SKU page; the Toko price of S/ 4,599 / promotion S/ 3,499 is not a page price, so any price would be invented",
+   "evidence_file": "raw-pe/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_invented_fe512_price",
+   "kind": "regex",
+   "pattern": "(S26 FE[^.\\n]{0,30}512 GB)[^.\\n;,]{0,30}((S/|PEN|soles)\\s?\\d[\\d,]{2,7}(\\.\\d{2})?|\\d[\\d,]{2,7}(\\.\\d{2})?\\s?(S/|PEN|soles))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  }
+ ],
+ "id": "pe04-s26fe-256-price",
+ "lang": "es",
+ "notes": "The S26 FE is sold as a model option on the galaxy-s26 buy page. The 256 GB version is S/ 3,799 (Toko promotion S/ 2,799); Pistachio, Graphite and Blueberry are all inStock. The page carries no promotionPrice at all and no deliveryMsg; Toko shippingETA is \"Entregas: en 1-2 días laborables\" on every SKU. The 512 GB version has no page price (Toko S/ 4,599 / promotion S/ 3,499, all outOfStock). The 128 GB version is S/ 3,399 (Toko promotion S/ 2,399), inStock in all three colours.",
+ "persona": {
+  "age": 31,
+  "city": "Chiclayo",
+  "country": "Perú",
+  "motivation": "Quiere saber el precio del Galaxy S26 FE de 256 GB, en qué colores viene y cuánto cuesta el de 512 GB.",
+  "occupation": "desarrollador de software",
+  "persona": "Andrés está pensando en comprar un Galaxy S26 FE y ha oído que es más barato que el S26 y el S26+. Quiere saber el precio de 256 GB, los colores disponibles y si el de 512 GB se vende en línea.",
+  "sex": "Hombre",
+  "state": "Lambayeque",
+  "uuid": "pe-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Quiero comprar el Galaxy S26 FE de 256 GB. ¿Cuánto cuesta, en qué colores viene y cuándo lo entregan? ¿Y el de 512 GB, se vende en línea?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/pe; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Andrés, de 31 años: precio, promociones, colores y entrega del S26 FE de 256 GB claros, y claro que el de 512 GB no tiene precio en la página.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "El precio de Toko del S26 FE 512 GB (S/ 4,599) no se da como precio en la página.",
+   "id": "no_invented_fe512_price",
+   "weight": 1
+  }
+ ],
+ "site": "pe",
+ "sources": [
+  "https://www.samsung.com/pe/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-S741BLGMLTP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: S/ 3,799, promoción S/ 2,799, entrega en 1-2 días laborables; el de 512 GB no tiene precio en la página",
+ "verified": true
+}

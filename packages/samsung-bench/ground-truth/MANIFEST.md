@@ -899,7 +899,41 @@ The PK personas are authored (`personas/authored-pk.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk) — raw-crosscheck.json
+## Peru suite (tasks-pe/) — raw-pe/
+
+Fetched 2026-12-12 09:40 UTC (18:40 KST) with GET requests only, through `PeSamsungService`
+(`scripts/snapshot-pe.ts`): `lib_<family>_product.json` for galaxy-z-flip8 (404 `unknown_family`), galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-s26-ultra and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A576BZANLTP.json` (Galaxy A57 5G Gray 256 GB:
+page offer 1,899 PEN (the promotion price), live 2,399/1,899 PEN, inStock), `lib_sku_SM-A576BDBNLTP.json` (Galaxy A57 5G Navy 256 GB:
+no schema.org Product, `no_data`), `lib_sku_SM-A576BDBZLTP.json` (Galaxy A57 5G Navy 512 GB: offer 2,499 PEN, live 3,299/2,499 PEN,
+inStock), `lib_sku_SM-A175FZKKLTP.json` (Galaxy A17 Black 256 GB: offer 1,149 PEN, live 1,549/1,149 PEN, inStock) and
+`lib_sku_SM-S741BLGMLTP.json` (Galaxy S26 FE Pistachio 256 GB: offer 2,799 PEN, live 3,799/2,799 PEN, inStock). 39 facts, all verified.
+Source URLs: www.samsung.com/pe/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/pe/products?fields=SIMPLE_INFO`. Prices are PEN including 18 % IGV
+(`taxInfos`: pe-vat-tax 18). The buy pages carry no `promotionPrice` at all; the per-SKU page offers are the promotion prices.
+
+The Galaxy Z Flip8 is not sold in Peru at all: no family page, no buy page (404 after retries) and no sitemap entry; the newest
+Flip sold is the Galaxy Z Flip7 (buy page 200). The Flip9 is not sold either. Only 10 of the 25 SKUs on the galaxy-s26 buy page
+carry a page price (S26 512 GB, S26 FE 128/256 GB); the S26 256 GB, all S26+ and the S26 FE 512 GB have no price on the buy page,
+and `getProduct` attaches no live entry to them (it only sends priced SKUs to Toko), even though Toko lists them — all out of stock —
+so the "no price" tasks are framed as "no price on the page", never quoting the Toko prices as buyable. The S26 Ultra 256 GB is
+priced only in Black (6,299.01 PEN; the other colours have no page price). The A57 5G has no family buy page (404) and only
+256/512 GB variants are sold; the Navy 256 GB per-SKU page embeds no schema.org Product, so `getSkuPage` returns `no_data` for it
+while Gray/Lilac 256 GB and Navy 512 GB work. The A17 in Peru is the 4G model (Black 256 GB: 1,549/1,149 PEN, inStock; Light Blue
+256 GB: out of stock) and has no 128 GB variant and no family buy page (404). Family buy pages are listed in top_sitemap.xml;
+the A57/A17/S26 FE per-SKU pages are listed in im-sitemap.xml. Akamai intermittently returns tiny 403 Access Denied bodies for
+individual Samsung URLs (S26 Ultra, Flip8, S26 FE probes, one Toko stockinfo call, the p1-smi host); a single 403 is not evidence
+of absence, and every 404/price claim above was confirmed on retry. The Black 256 GB codes on the S26 and S26 Ultra buy pages
+carry an LEP suffix (SM-S942BZKMLEP, SM-S948BZKLLEP) while most other codes end in LTP.
+
+Not graded: trade-in amounts per device (PE is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices per/pe and
+gbr/pe return 404; the buy pages carry only the general "¡Ahorra más con Plan Canje Galaxy!" headline, up to S/ 3,180, not a
+per-device quote), installments and offers.
+The PE personas are authored (`personas/authored-pe.json`): there is no Nemotron-Personas Peru dataset on Hugging Face
+(the datasets-server API returns "The dataset does not exist" and the dataset page returns 401 as of 2026-12-12); sampling was
+not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, pe) — raw-crosscheck.json
 
 The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO and PK
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and

@@ -1,0 +1,65 @@
+[
+ {
+  "code": "SM-S741BLGMLTP",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "PEN",
+   "value": 3799.0,
+   "priceType": "BUY",
+   "formattedValue": "S/ 3,799.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "PEN",
+   "value": 2799.0,
+   "priceType": "BUY",
+   "formattedValue": "S/ 2,799.00",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "pe-vat-tax",
+    "value": 18.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "shippingETA": "Entregas: en 1-2 días laborables",
+  "lowestInstallmentAmount": "155.50",
+  "lowestInstallmentAmountTenure": 18,
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Plan Canje Galaxy",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "BENEFIT",
+   "ACCESSORIES",
+   "TRADE_IN"
+  ],
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "freeMonths": 0,
+  "buyBackPrice": 0.0,
+  "aemAdditionalInfoTypes": [],
+  "availableCoupons": []
+ }
+]

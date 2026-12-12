@@ -268,6 +268,16 @@ src/markets/pk/        PkSamsungService, createPkSamsungExtension(): samsung_pk_
                        from servicesv2; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
                        site.ts TradeInSupport). The Flip8 is not sold at all; the newest Flip sold is the Flip6, from
                        per-SKU pages. Export "pi-durable-samsung/pk".
+src/markets/pe/        PeSamsungService, createPeSamsungExtension(): samsung_pe_search / samsung_pe_get_product for family buy
+                       pages (BC_GROUP; the S26 / S26 Ultra buy pages are listed only in top_sitemap.xml), samsung_pe_search_sku_pages /
+                       samsung_pe_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G and Galaxy A17, all
+                       of whose per-SKU pages are in im-sitemap.xml; the A17 sold in Peru is the 4G model and there is no
+                       128 GB A17 or A57 variant; the A57 Navy 256 GB page embeds no schema.org Product, so get_sku_page
+                       answers no_data for it). Only ten of the S26 page's 25 SKUs carry a page price (S26 512 GB S/ 5,599.01,
+                       S26 FE 128/256 GB S/ 3,399/3,799); the page carries no promotionPrice at all. PEN including 18 % IGV
+                       (pe-vat-tax 18). No trade-in: PE values only come from servicesv2; the S26 page carries only the
+                       general "Plan Canje Galaxy" notice (up to S/ 3,180). The Galaxy Z Flip8 and Galaxy Z Flip9 are not
+                       sold in Peru at all. Export "pi-durable-samsung/pe".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

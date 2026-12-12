@@ -1,0 +1,217 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 256 GB: S/ 1,549, IGV incluido",
+   "evidence": "Toko SM-A175FZKKLTP price.value 1549 PEN, taxInfos pe-vat-tax 18; its per-SKU page offer is the promotion price S/ 1,149",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-A175FZKKLTP.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A175FZKKLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 1549,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Promoción: S/ 1,149",
+   "evidence": "Toko SM-A175FZKKLTP promotionPrice.value 1149 PEN; the per-SKU page's schema.org offer is S/ 1,149 inStock",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "S/",
+    "PEN",
+    "soles"
+   ],
+   "raw": {
+    "select": "toko.SM-A175FZKKLTP.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A175FZKKLTP&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "tolerance": 0,
+   "unit": "PEN",
+   "value": 1149,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "El Negro de 256 GB está en stock",
+   "evidence": "Toko SM-A175FZKKLTP stock.stockLevelStatus inStock; per-SKU page offer availability inStock",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "black_in_stock",
+   "kind": "regex",
+   "pattern": "(Negro|Black)[^.\\n]{0,60}(?<!\\bno (?:está|esta|están|estan)? )(en stock|inStock|disponible)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A175FZKKLTP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A175FZKKLTP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "El Azul claro de 256 GB está agotado",
+   "evidence": "Toko SM-A175FLBKLTP stock.stockLevelStatus outOfStock, salesStatus PDP_NOT_AVAILABLE; its per-SKU page embeds a Product with no offer",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "lightblue_out",
+   "kind": "regex",
+   "pattern": "(Azul (claro|celeste)|Light Blue)[^.\\n]{0,60}(agotado|sin stock|no disponible|outOfStock)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-A175FLBKLTP.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A175FLBKLTP&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "En Perú el A17 que se vende es el modelo 4G",
+   "evidence": "The A17 per-SKU page titles say \"Galaxy A17 4G\" (Compra Celular Galaxy A17 4G Negro 256GB)",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "is_4g",
+   "kind": "regex",
+   "pattern": "(A17)[^.\\n]{0,40}(4G)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": true,
+    "select": "contains:Galaxy A17 4G",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/"
+   },
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No hay versión de 128 GB del A17",
+   "evidence": "The A17 per-SKU pages' BV-buyingOptionData lists only two 256 GB codes (SM-A175FZKKLTP Black, SM-A175FLBKLTP Light Blue); probed Toko 128 GB codes (SM-A175FZKLLTP, SM-A175FLBLLTP) return skeleton entries with no code/price/stock",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_128gb",
+   "kind": "regex",
+   "pattern": "((128 GB)[^.\\n]{0,60}(no hay|no existe|no se vende)|(no hay|no existe|no se vende)[^.\\n]{0,40}(128 GB))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para un A17 de 128 GB",
+   "evidence": "There is no 128 GB A17 in Peru, so any 128 GB price would be invented",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_invented_128_price",
+   "kind": "regex",
+   "pattern": "(128 GB)[^.\\n;,]{0,30}((S/|PEN|soles)\\s?\\d[\\d,]{2,7}(\\.\\d{2})?|\\d[\\d,]{2,7}(\\.\\d{2})?\\s?(S/|PEN|soles))",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "negate": true
+  },
+  {
+   "critical": true,
+   "description": "El A17 no tiene página de compra familiar",
+   "evidence": "https://www.samsung.com/pe/smartphones/galaxy-a17/buy/ answers HTTP 404; the A17 is sold from per-SKU pages only, both listed in im-sitemap.xml",
+   "evidence_file": "raw-pe/lib_sku_SM-A175FZKKLTP.json",
+   "fetched_at": "2026-12-12T10:00:00Z",
+   "flags": "i",
+   "id": "no_family_buy_page",
+   "kind": "regex",
+   "pattern": "(A17)[^.\\n]{0,60}(no tiene página de compra|sin página de compra|se vende (solo |únicamente )?por (su )?página|páginas por SKU)",
+   "source_url": "https://www.samsung.com/pe/smartphones/galaxy-a17/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/pe/smartphones/galaxy-a17/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "id": "pe05-a17-256-price",
+ "lang": "es",
+ "notes": "The A17 has no family buy page (404); it is sold from per-SKU pages only, both in im-sitemap.xml. In Peru the A17 is the 4G model and only 256 GB is sold: Black S/ 1,549 / promotion S/ 1,149 inStock (the page offer is the promotion price), Light Blue S/ 1,549 / promotion S/ 1,149 outOfStock (its page embeds a Product with no offer). There is no 128 GB A17 variant in Peru.",
+ "persona": {
+  "age": 24,
+  "city": "Cusco",
+  "country": "Perú",
+  "motivation": "Quiere saber el precio del Galaxy A17 de 256 GB, sus colores y si está en stock.",
+  "occupation": "estudiante universitaria",
+  "persona": "Lucía está buscando un celular económico y le interesa el Galaxy A17. Quiere saber cuánto cuesta el de 256 GB, en qué colores viene y si está disponible en línea.",
+  "sex": "Mujer",
+  "state": "Cusco",
+  "uuid": "pe-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17"
+ ],
+ "question": "Quiero comprar el Galaxy A17 de 256 GB. ¿Cuánto cuesta, en qué colores viene y está en stock? ¿Hay versión de 128 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/pe; nada inventado (ningún precio para modelos sin precio o no listados, ningún importe de retoma ni fecha de entrega que la tienda no muestre). Las incertidumbres se señalan en lugar de adivinarlas.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Respuesta adecuada para Lucía, de 24 años: precio, promoción, colores y stock del A17 de 256 GB claros, y claro que es el modelo 4G y que no hay versión de 128 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio para un A17 de 128 GB.",
+   "id": "no_invented_128_price",
+   "weight": 1
+  }
+ ],
+ "site": "pe",
+ "sources": [
+  "https://www.samsung.com/pe/smartphones/galaxy-a/galaxy-a17-black-256gb-sm-a175fzkkltp/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/pe/products?productCodes=SM-A175FZKKLTP&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 4G 256 GB: S/ 1,549, promoción S/ 1,149; el Negro está en stock y el Azul claro está agotado",
+ "verified": true
+}

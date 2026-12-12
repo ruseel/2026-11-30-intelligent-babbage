@@ -840,6 +840,30 @@ The fact checks read Pakistani rupee notation ("Rs. 182,999", "PKR 333,999") and
 Fixtures: `test/fixtures/{reference,wrong}-answers-pk.json`; tests: `test/suites-pk.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `npm run validate -- --suite pk`.
 
+## Peru suite (`--suite pe`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-pe/`, `site: "pe"`, not part of `--suite all`. The pi-durable
+adapter routes it to `PeSamsungService` + `createPeSamsungExtension()` (`samsung_pe_search`, `samsung_pe_get_product`,
+`samsung_pe_search_sku_pages`, `samsung_pe_get_sku_page`) with its own limiter and cache scope. Like TR/IN/PK, PE has no trade-in
+quote tool: it is not in the buy pages' `newHybrisGpvTradein` list, GPV `per/pe` and `gbr/pe` answer 404, and the S26 buy page
+carries only the general "¡Ahorra más con Plan Canje Galaxy!" headline (up to S/ 3,180); the market declares this as
+`tradeIn: { kind: "none", ... }` on its site entry (`TradeInSupport` in pi-durable-samsung `site.ts`), so the absence is a type,
+not just prose. The judge prompt names samsung.com/pe and PEN including 18 % IGV.
+
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-pe.json`: there is no Nemotron-Personas Peru dataset on
+Hugging Face as of 2026-12-12):
+- pe01: Galaxy Z Flip8 is not sold in Peru at all (buy page 404, no sitemap entry); the newest Flip sold is the Flip7, which has a buy page.
+- pe02: Galaxy S26 256GB has no price on the buy page (Toko lists it out of stock at S/ 4,799, promotion S/ 3,699, which is not a buyable price); the S26 512GB is S/ 5,599.01 (promotion S/ 3,999) in Cobalt Violet, Black, Sky Blue and White; the S26+ has no page price either.
+- pe03: Galaxy A57 5G 256GB Gris is S/ 2,399 (promotion S/ 1,899) and in stock; the 512GB Azul Marino is S/ 3,299 (promotion S/ 2,499) and in stock; there is no 128GB version.
+- pe04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): S/ 3,799 (promotion S/ 2,799), Pistachio, Graphite and Blueberry, all in stock; delivery in 1-2 días laborables; the 512GB version has no page price.
+- pe05: Galaxy A17 256GB Negro is S/ 1,549 (promotion S/ 1,149) and in stock; the Azul claro is out of stock; in Peru the A17 is the 4G model, there is no 128GB version, and it has no family buy page (404, per-SKU pages only).
+- pe06: trade-in for a Galaxy S21 towards a Galaxy S26: at most S/ 3,180 with Plan Canje Galaxy, no per-device quote — the exact amount appears only in the trade-in step of the order flow.
+- pe07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Peruvian sol notation ("S/ 5,599.01", "PEN 1,149", "S/ 3,180") and Spanish negations (no está en stock, agotado, sin stock, no disponible, sin precio, no tiene precio, no se vende, no existe, no hay).
+Fixtures: `test/fixtures/{reference,wrong}-answers-pe.json`; tests: `test/suites-pe.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pe.ts` (GET only), then `npm run validate -- --suite pe`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
