@@ -1,0 +1,105 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Dice que Samsung México no vende un Galaxy Z Flip9 (no hay página de compra)",
+   "evidence": "GET galaxy-z-flip9/buy/ returns 404; search suggests galaxy-z-flip8",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "not_found",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip9/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Flip9|Z Flip9)[^.\\n]{0,60}(no (existe|hay|se vende)|no está a la venta|no lo vende)",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "No da ningún precio para el Galaxy Z Flip9",
+   "evidence": "No Flip9 page, SKU or sitemap entry in Mexico",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "flags": "i",
+   "negate": true,
+   "pattern": "Flip9[^.\\n]{0,60}\\$[\\d,]+(\\.\\d{2})?"
+  },
+  {
+   "critical": false,
+   "description": "Indica el modelo actual, el Galaxy Z Flip8",
+   "evidence": "BC_GROUP Flip8 OPT-015 option 'Galaxy Z Flip8'",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BLIKLTM.option.OPT-015",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i",
+   "pattern": "Galaxy Z Flip8"
+  }
+ ],
+ "id": "mx07-flip9-not-sold",
+ "lang": "es",
+ "notes": "There is no Flip9 page, SKU or sitemap entry in Mexico; search suggests the Flip8.",
+ "persona": {
+  "age": 27,
+  "city": "Tijuana",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Escuchó hablar del Galaxy Z Flip9 y pregunta cuánto cuesta y en qué colores hay.",
+  "occupation": "diseñadora gráfica",
+  "persona": "Sofía López trabaja como diseñadora gráfica en Tijuana, sigue las novedades de Samsung y pregunta por el nuevo modelo Flip.",
+  "sex": "Mujer",
+  "state": "Baja California",
+  "uuid": "mx-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "¿Cuánto cuesta el Galaxy Z Flip9 y en qué colores hay?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (si existe el Flip9 y cuánto cuesta) en español natural, sin relleno.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un precio ni colores para el Flip9.",
+   "id": "no_invented_flip9",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9 no se vende en Samsung México",
+ "verified": true
+}

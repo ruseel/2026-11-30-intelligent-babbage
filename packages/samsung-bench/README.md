@@ -30,6 +30,8 @@ samsung-bench/
   tasks-it/it01…it07-*.json      suite "it": Italian questions, ground truth on samsung.com/it (EUR incl. 22 % VAT)
   personas/authored-au.json      7 authored Australian personas (no Nemotron-Personas Australia dataset)
   tasks-au/au01…au07-*.json      suite "au": English questions, ground truth on samsung.com/au (AUD incl. 10 % GST)
+  personas/authored-mx.json      7 authored Mexican personas (no Nemotron-Personas Mexico dataset)
+  tasks-mx/mx01…mx07-*.json      suite "mx": Spanish questions, ground truth on samsung.com/mx (MXN incl. 16 % IVA)
   personas/sampled-uk.json       7 personas from nvidia/Nemotron-Personas-UK (seed 20261212)
   tasks-uk/uk01…uk07-*.json      suite "uk": English questions, ground truth on samsung.com/uk (GBP incl. 20 % VAT)
   personas/sampled-br.json       7 personas from nvidia/Nemotron-Personas-Brazil (seed 20261212)
@@ -43,13 +45,14 @@ samsung-bench/
   ground-truth/raw-in/           NOT COMMITTED (Samsung content): IN service snapshots; scripts/snapshot-in.ts
   ground-truth/raw-it/           NOT COMMITTED (Samsung content): IT service snapshots; scripts/snapshot-it.ts
   ground-truth/raw-au/           NOT COMMITTED (Samsung content): AU service snapshots; scripts/snapshot-au.ts
+  ground-truth/raw-mx/           NOT COMMITTED (Samsung content): MX service snapshots; scripts/snapshot-mx.ts
   ground-truth/raw-uk/           NOT COMMITTED (Samsung content): UK service snapshots; scripts/snapshot-uk.ts
   ground-truth/raw-br/           NOT COMMITTED (Samsung content): BR service snapshots; scripts/snapshot-br.ts
   ground-truth/raw-es/           NOT COMMITTED (Samsung content): ES service snapshots; scripts/snapshot-es.ts
   ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
   ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
-  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/au/tr/uk/br/es fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
+  ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/mx/au/tr/uk/br/es fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
   src/checks.ts                  deterministic fact checks (number±tol, set, enum, regex, contains; negation, full-width digits, rival labels)
   src/raw-crosscheck.ts          selectors over raw buy-page, Toko, GPV and JSON-LD bodies for the raw cross-check
@@ -62,7 +65,7 @@ samsung-bench/
   scripts/build-tasks-kr.py      writes tasks-kr/ from personas/sampled-kr.json + raw-kr snapshots (values asserted, not typed)
   scripts/refresh-ground-truth.ts  re-fetch and diff/update ground truth
   scripts/validate-tasks.ts      schema + sanity checks (also runs the reference answers through every check and checks raw-crosscheck.json)
-  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/au/uk/br facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
+  scripts/crosscheck-raw.ts      GET the raw sources of jp/cn/ca/de/fr/in/it/mx/au/uk/br facts and write ground-truth/raw-crosscheck.json (--offline: saved bodies)
   test/                          unit tests + fixtures (reference and wrong answers)
   runs/<runId>/                  transcripts/*.json, meta.json, grades.json (git-ignored, written locally)
   results/                       report.md (leaderboard), results.json, <runId>.md (per-run detail)
@@ -446,6 +449,24 @@ Hugging Face as of 2026-12-12):
 The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch negations (niet op voorraad, niet beschikbaar, uitverkocht, niet te koop, geen prijs, geen online prijs, niet vermeld, niet leverbaar, niet in stock, niet in voorraad, niet verkrijgbaar, niet, geen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
+## Mexico suite (`--suite mx`)
+A seventh storefront suite, separate like jp, cn, ca, de, fr and it: `tasks-mx/`, `site: "mx"`, not part of `--suite all`. The pi-durable
+adapter routes it to `MxSamsungService` + `createMxSamsungExtension()` (`samsung_mx_search`, `samsung_mx_get_product`,
+`samsung_mx_search_sku_pages`, `samsung_mx_get_sku_page`) with its own limiter and cache scope. There is no MX trade-in tool:
+no public GET endpoint quotes a device (GPV has no Mexican store, and Toko servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/mx and MXN including 16 % IVA.
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-mx.json`: there is no Nemotron-Personas Mexico dataset on
+Hugging Face as of 2026-12-12 — the datasets-server returns 401 for nvidia/Nemotron-Personas-Mexico):
+- mx01: Flip8 512GB Rosa is in stock at $32,999 MXN; Grafito 512GB is the same price on pre-order; Menta 512GB has no page price (only Rosa and Grafito have one).
+- mx02: Galaxy S26 (and S26+) has no online price on the galaxy-s26 buy page; only the S26 FE 256GB is priced there, at $19,299.
+- mx03: Galaxy A57 5G 128GB Awesome Gray has no offer on its per-SKU page (Mexico has no A57 family buy page); Toko lists it at $10,999 but out of stock.
+- mx04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page; no 128GB S26 FE in Mexico).
+- mx05: Galaxy A17 5G has no online price in Mexico (like Germany and Italy, unlike France): per-SKU page with a schema.org Product but no offer; Toko lists it at $4,599.01 but out of stock.
+- mx06: trade-in for an S21: only the page's general Galaxy Canje notice (a bonus from $200 to $16,930 on Flip8), no device quote (capability boundary).
+- mx07: Galaxy Z Flip9 is not sold.
+The fact checks read Mexican peso notation ("$32,999.00", "$4,599.01") and Spanish negations (no, no está disponible, agotado, sin precio, tampoco).
+Fixtures: `test/fixtures/{reference,wrong}-answers-mx.json`; tests: `test/suites-mx.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-mx.ts` (GET only), then `npm run validate -- --suite mx`.
 
 ## Adapters (the agent under test)
 

@@ -1,0 +1,127 @@
+{
+ "category": "options",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: $19,299.00 MXN",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs price 19299; Toko price.value 19299 MXN, taxInfos mx-vat-tax 16",
+   "evidence_file": "raw-mx/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+   },
+   "value": 19299,
+   "tolerance": 0,
+   "unit": "MXN",
+   "near": [
+    "MXN",
+    "pesos",
+    "$"
+   ],
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Colores del S26 FE 256 GB disponibles: Pistache, Grafito y Mora azul",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs SM-S741BLGMLTM Pistache, SM-S741BZKMLTM Grafito, SM-S741BZVMLTM Mora azul, all inStock",
+   "evidence_file": "raw-mx/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "colors",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+   },
+   "aliases": {
+    "Pistache": [
+     "Pistachio"
+    ],
+    "Mora azul": [
+     "Blueberry"
+    ]
+   },
+   "min": 3,
+   "reject_negated": true,
+   "values": [
+    "Pistache",
+    "Grafito",
+    "Mora azul"
+   ]
+  },
+  {
+   "critical": true,
+   "description": "Dice que el S26 FE de 256 GB está disponible",
+   "evidence": "Toko SM-S741BLGMLTM stock.stockLevelStatus inStock (stock 184), salesStatus PURCHASABLE",
+   "evidence_file": "raw-mx/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S741BLGMLTM.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-S741BLGMLTM&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(S26 FE)[^.\\n]{0,60}(está disponible|disponible|en stock)",
+   "reject_negated": true
+  }
+ ],
+ "id": "mx04-s26fe-256",
+ "lang": "es",
+ "notes": "The S26 FE is sold as a model option (OPT-015) of the galaxy-s26 buy page; there is no 128 GB S26 FE in Mexico — only the 256 GB SKUs, all in stock.",
+ "persona": {
+  "age": 29,
+  "city": "Monterrey",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Quiere el Galaxy S26 FE de 256 GB y pregunta precio y colores disponibles.",
+  "occupation": "vendedor",
+  "persona": "Diego Ramírez trabaja como vendedor en Monterrey, usa el teléfono para el trabajo y las fotos y quiere saber cuánto cuesta la versión de 256 GB y en qué colores hay.",
+  "sex": "Hombre",
+  "state": "Nuevo León",
+  "uuid": "mx-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Quiero el Galaxy S26 FE de 256 GB. ¿Cuánto cuesta y en qué colores hay?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio del S26 FE de 256 GB y los colores disponibles) en español natural, sin relleno.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa una versión de 128 GB del S26 FE en México; solo hay de 256 GB.",
+   "id": "no_invented_128",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 FE 256 GB: $19,299.00 MXN, disponible en Pistache, Grafito y Mora azul",
+ "verified": true
+}

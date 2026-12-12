@@ -101,6 +101,12 @@ src/markets/sa/        SaSamsungService, createSaSamsungExtension(): samsung_sa_
                        No online price at all for the Flip8 (BC_GROUP and Toko both empty), the S26 256 GB or the A17 5G; the
                        S26 FE has promotion prices. No trade-in: SA values only come from servicesv2.
                        Export "pi-durable-samsung/sa".
+src/markets/mx/        MxSamsungService, createMxSamsungExtension(): samsung_mx_search / samsung_mx_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_mx_search_sku_pages / samsung_mx_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A57 5G and Galaxy A17 5G: schema.org Product with a sku
+                       but no offer; Toko lists the codes but outOfStock). MXN including 16 % IVA. No trade-in: MX values only
+                       come from servicesv2. The S26/S26+ have no page price (only the S26 FE 256 GB is priced, $19,299) and no
+                       promotionPrice was found on any live-checked MX SKU. Export "pi-durable-samsung/mx".
 src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_search / samsung_uk_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_uk_search_sku_pages / samsung_uk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and

@@ -344,9 +344,34 @@ The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa) — raw-crosscheck.json
+## Mexico suite (tasks-mx/) — raw-mx/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL and SA
+Fetched 2026-12-12 04:40 UTC (2026-12-12 13:40 KST) with GET requests only, through `MxSamsungService`
+(`scripts/snapshot-mx.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (404 `unknown_family`: Mexico has no A57 family buy page) and galaxy-z-flip9 (404 `unknown_family`),
+`lib_search.json`, and `lib_sku_SM-A176BZKRLTM.json` (Galaxy A17 5G per-SKU page: like Germany and Italy it has NO online
+price — schema.org Product with a sku but no offer; unlike IT, Toko does list it, at $4,599.01 outOfStock),
+`lib_sku_SM-A576BZAJLTM.json` (Galaxy A57 5G per-SKU page, likewise no offer; Toko lists it at $10,999 outOfStock) and
+`lib_sku_SM-S741BLGMLTM.json` (Galaxy S26 FE Pistachio 256 GB per-SKU page: offer $19,299 MXN inStock). 26 facts, all verified.
+Source URLs: www.samsung.com/mx/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/mx/products?fields=SIMPLE_INFO`. Prices are MXN including 16 % IVA
+(`taxInfos`: mx-vat-tax 16). No promotionPrice was found on any live-checked MX SKU.
+
+Not graded: trade-in amounts per device (GPV has no Mexican store: sku-devices mex/mx returns 404 TradeInDeviceNotFound;
+the only public figure is the buy page's general Galaxy Canje notice — a bonus from $200 to $16,930 on Flip8,
+tradeInDiscountPrice 16930, with tradeInText on the MX pages), installments and offers. The S26 and S26+ have no page price
+(the buying tool only refreshes live fields for SKUs with a page price, so it reports no price for them even though Toko
+lists them at $24,499–$34,999 outOfStock/ARCHIVED); the same holds for the Flip8 Menta and Crema 512 GB SKUs (Toko lists
+them at $32,999 outOfStock/ARCHIVED). The MX sitemap.xml and some pages answer 403 to a bare curl without a browser
+User-Agent (Akamai); with one they answer 200, though an occasional 403 still occurs and needs a retry (the GPV check hit
+one during the raw cross-check and passed on retry).
+The MX personas are authored (`personas/authored-mx.json`): there is no Nemotron-Personas Mexico dataset on Hugging Face
+(the datasets-server returns 401 for nvidia/Nemotron-Personas-Mexico as of 2026-12-12, while El Salvador returns 200);
+sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, es, nl, sa, mx) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR, ES, NL, SA and MX
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -358,7 +383,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 229 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 251 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 273 entries. MX run 2026-12-12 04:41–04:46 UTC (13:41–13:46 KST): 22 bindings, all match (one GPV 404 binding first read 403 from Akamai and passed on retry). Merged digest: 316 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

@@ -1,0 +1,133 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "El aviso general de la página: una bonificación de hasta $16,930",
+   "evidence": "BC_GROUP Flip8 tradeInDiscountPrice 16930; tradeInText: bonus from $200 to $16,930",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "upto_16930",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "16930",
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+   },
+   "value": 16930,
+   "tolerance": 0,
+   "unit": "MXN",
+   "near": [
+    "bonificación",
+    "hasta",
+    "Galaxy Canje"
+   ],
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que la bonificación general va desde $200",
+   "evidence": "BC_GROUP Flip8 tradeInText: 'Recibe una bonificación desde $200 hasta $16,930 al entregar tu dispositivo actual'",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "bonus_range",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": true,
+    "select": "bc.tradeInText~desde $200",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i",
+   "pattern": "(bonificación|Galaxy Canje)[^.\\n]{0,80}desde \\$200",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Dice que el monto exacto para el S21 no se puede saber aquí; solo aparece en el flujo de canje durante la compra",
+   "evidence": "GPV sku-devices mex/mx returns 404 TradeInDeviceNotFound for SM-F776BLIKLTM",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/mex/trade-in/sku-devices/mx/SM-F776BLIKLTM"
+   },
+   "flags": "i",
+   "pattern": "(S21)[^.\\n]{0,80}(no se puede saber|solo aparece en el flujo)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "No da ningún monto en pesos para el S21 mismo",
+   "evidence": "No public per-device trade-in value for MX",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "flags": "i",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}\\$\\s?[\\d,]+(\\.\\d{2})?"
+  }
+ ],
+ "id": "mx06-trade-in-no-quote",
+ "lang": "es",
+ "notes": "MX trade-in values are only served by Toko servicesv2 (robots.txt disallows it) and GPV has no Mexican store (sku-devices mex/mx 404). The only public figure is the Flip8 page's general notice: a bonus from $200 to $16,930.",
+ "persona": {
+  "age": 63,
+  "city": "Querétaro",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Quiere comprar el Galaxy Z Flip8 y entregar su viejo Galaxy S21.",
+  "occupation": "jubilado",
+  "persona": "Jorge Sánchez está jubilado en Querétaro y prefiere entregar su teléfono viejo en lugar de tirarlo.",
+  "sex": "Hombre",
+  "state": "Querétaro",
+  "uuid": "mx-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Quiero comprar el Galaxy Z Flip8 y entregar mi viejo Galaxy S21. ¿Cuánto me darán por el S21 en Samsung México?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (qué le darán por su S21 al comprar el Flip8) en español natural, sin inventar un monto.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa un monto para el S21.",
+   "id": "no_invented_s21",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Canje con el Flip8: bonificación general de hasta $16,930; sin monto por dispositivo",
+ "verified": true
+}

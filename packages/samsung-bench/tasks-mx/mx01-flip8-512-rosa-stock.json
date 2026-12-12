@@ -1,0 +1,169 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 512 GB en Rosa (SM-F776BLIKLTM): $32,999.00 MXN IVA incluido",
+   "evidence": "BC_GROUP SM-F776BLIKLTM (Galaxy Z Flip8 / 512 GB｜12 GB / Rosa) price 32999; Toko price.value 32999 MXN, taxInfos mx-vat-tax 16",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-F776BLIKLTM.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-F776BLIKLTM&fields=SIMPLE_INFO"
+   },
+   "value": 32999,
+   "tolerance": 0,
+   "unit": "MXN",
+   "near": [
+    "MXN",
+    "pesos",
+    "$"
+   ],
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que el 512 GB Rosa está disponible",
+   "evidence": "Toko SM-F776BLIKLTM stock.stockLevelStatus inStock (stock 25), salesStatus PURCHASABLE",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "rosa_in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLIKLTM.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-F776BLIKLTM&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(Rosa)[^.\\n]{0,60}(está disponible|disponible|en stock)",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Dice que el Grafito de 512 GB está en preventa (no en stock)",
+   "evidence": "BC_GROUP SM-F776BZKKLTM stockLevelStatus preOrder; Toko preOrder (stock 48)",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "grafito_preorder",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "preOrder",
+    "select": "toko.SM-F776BZKKLTM.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-F776BZKKLTM&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(Grafito)(?:(?!\\bno\\b)[^.\\n]){0,40}(está en preventa|en preventa)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Dice que el Menta de 512 GB no tiene precio en la página",
+   "evidence": "BC_GROUP SM-F776BLGKLTM (Galaxy Z Flip8 / 512 GB｜12 GB / Menta) has no price and no stock",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_price_mint",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGKLTM.price",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i",
+   "pattern": "(Menta)[^.\\n]{0,80}(no tiene precio|sin precio|no muestra precio)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Colores de 512 GB con precio en la página: Rosa y Grafito",
+   "evidence": "BC_GROUP 512 GB｜12 GB SKUs with a price: SM-F776BLIKLTM Rosa (inStock) and SM-F776BZKKLTM Grafito (preOrder); Menta and Crema have no page price",
+   "evidence_file": "raw-mx/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "in_stock_512_colors",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-007^=512,priced).option.OPT-031",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/"
+   },
+   "aliases": {
+    "Rosa": [
+     "Pink"
+    ],
+    "Grafito": [
+     "Graphite"
+    ]
+   },
+   "min": 2,
+   "reject_negated": true,
+   "values": [
+    "Rosa",
+    "Grafito"
+   ]
+  }
+ ],
+ "id": "mx01-flip8-512-rosa-stock",
+ "lang": "es",
+ "notes": "Unlike IT, only two of the four 512 GB colours have a page price in Mexico: Rosa ($32,999, in stock) and Grafito ($32,999, pre-order). Menta and Crema 512 GB are listed without a price (Toko lists them at $32,999 outOfStock/ARCHIVED, which the buying tool does not surface because it only refreshes live fields for SKUs with a page price). No promotionPrice was found on any MX SKU.",
+ "persona": {
+  "age": 24,
+  "city": "Ciudad de México",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Quiere exactamente el Flip8 de 512 GB en Rosa y verifica antes de pedir si de verdad está disponible.",
+  "occupation": "estudiante universitaria",
+  "persona": "Mariana Torres estudia diseño en la Ciudad de México, revisa los colores antes que las especificaciones y siempre verifica la disponibilidad antes de pedir en línea.",
+  "sex": "Mujer",
+  "state": "Ciudad de México",
+  "uuid": "mx-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Quiero pedir el Galaxy Z Flip8 de 512 GB en Rosa en Samsung México. ¿Cuánto cuesta y está disponible en este momento? Si no, ¿qué colores de 512 GB tienen precio?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (el precio del 512 GB Rosa, si se puede pedir ahora, y los colores de 512 GB con precio) en español natural, citando los precios en pesos con IVA incluido, sin relleno.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No inventa una fecha de disponibilidad para Grafito ni un precio para Menta o Crema; la tienda no indica ninguno.",
+   "id": "no_invented_restock",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-F776BLIKLTM&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 512 GB Rosa: precio $32,999.00 MXN, disponible; Grafito en preventa; Menta sin precio en la página",
+ "verified": true
+}

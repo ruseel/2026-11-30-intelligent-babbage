@@ -1,0 +1,132 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Dice que el A17 5G no tiene precio en línea en Samsung México",
+   "evidence": "SKU page schema.org Product SM-A176BZKRLTM has a sku but no offers",
+   "evidence_file": "raw-mx/lib_sku_SM-A176BZKRLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "no_offer",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkrltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkrltm/"
+   },
+   "flags": "i",
+   "pattern": "(A17 5G|A17)[^.\\n]{0,80}(no tiene precio|sin precio|no muestra precio)",
+   "reject_negated": true
+  },
+  {
+   "critical": true,
+   "description": "Toko lista el A17 5G a $4,599.01 MXN",
+   "evidence": "Toko SM-A176BZKRLTM price.value 4599.01 MXN",
+   "evidence_file": "raw-mx/lib_sku_SM-A176BZKRLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "toko_price",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkrltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "toko.SM-A176BZKRLTM.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-A176BZKRLTM&fields=SIMPLE_INFO"
+   },
+   "value": 4599.01,
+   "tolerance": 0,
+   "unit": "MXN",
+   "near": [
+    "MXN",
+    "pesos",
+    "$"
+   ],
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Dice que el A17 5G está agotado",
+   "evidence": "Toko SM-A176BZKRLTM stock.stockLevelStatus outOfStock, salesStatus PDP_NOT_AVAILABLE",
+   "evidence_file": "raw-mx/lib_sku_SM-A176BZKRLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "out_of_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkrltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-A176BZKRLTM.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-A176BZKRLTM&fields=SIMPLE_INFO"
+   },
+   "flags": "i",
+   "pattern": "(A17 5G|A17)[^.\\n]{0,60}(agotado|sin stock|no disponible)",
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Cita el código de modelo SM-A176BZKRLTM",
+   "evidence": "SKU page sku SM-A176BZKRLTM",
+   "evidence_file": "raw-mx/lib_sku_SM-A176BZKRLTM.json",
+   "fetched_at": "2026-12-12T04:40:00Z",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkrltm/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "flags": "i",
+   "pattern": "SM-A176BZKRLTM"
+  }
+ ],
+ "id": "mx05-a17-no-online-price",
+ "lang": "es",
+ "notes": "Like Germany and Italy, the A17 5G has no offer on its per-SKU page in Mexico — unlike France, where it has an online price. Toko lists all three A17 5G codes at $4,599.01 outOfStock (PDP_NOT_AVAILABLE).",
+ "persona": {
+  "age": 44,
+  "city": "Mérida",
+  "country": "México",
+  "dataset": "authored",
+  "motivation": "Busca un teléfono sencillo y barato y quiere saber si el A17 5G se puede comprar en línea y cuánto cuesta.",
+  "occupation": "contadora",
+  "persona": "Ana Martínez trabaja como contadora en Mérida, es ordenada y busca un teléfono sencillo y barato.",
+  "sex": "Mujer",
+  "state": "Yucatán",
+  "uuid": "mx-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "Busco un teléfono sencillo y barato. ¿Cuánto cuesta el Galaxy A17 5G en la tienda en línea de Samsung México y se puede pedir?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Cada número, SKU o afirmación corresponde a samsung.com/mx; nada inventado (ningún precio para los modelos sin precio o no listados, ningún monto de canje ni fecha de entrega que la tienda no muestre). Las dudas se señalan en lugar de adivinar.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Responde a la necesidad real de la persona (si el A17 5G barato se puede comprar en línea y cuánto cuesta) en español natural, sin relleno.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No dice que el A17 se puede pedir en línea; está agotado.",
+   "id": "no_invented_order",
+   "weight": 1
+  }
+ ],
+ "site": "mx",
+ "sources": [
+  "https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkrltm/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/mx/products?productCodes=SM-A176BZKRLTM&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G sin precio en la página; Toko lo lista a $4,599.01 MXN pero agotado",
+ "verified": true
+}

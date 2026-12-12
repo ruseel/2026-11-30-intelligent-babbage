@@ -1,0 +1,56 @@
+[
+ {
+  "code": "SM-A576BZAJLTM",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "MXN",
+   "value": 10999.0,
+   "priceType": "BUY",
+   "formattedValue": "$10,999.00"
+  },
+  "salesStatus": "ARCHIVED",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "mx-vat-tax",
+    "value": 16.0,
+    "absolute": false
+   }
+  ],
+  "lowestInstallmentAmount": "458.29",
+  "lowestInstallmentAmountTenure": 24,
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Galaxy Canje",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]
