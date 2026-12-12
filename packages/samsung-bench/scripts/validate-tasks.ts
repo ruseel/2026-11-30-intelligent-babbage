@@ -131,6 +131,8 @@ const SPEC: Record<SuiteName, Spec> = {
   pk: { count: 7, personas: "authored-pk.json", dataset: "authored", fixtures: "reference-answers-pk.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/pk\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/pk\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/pak\/)/ },
   // samsung.com/th pages, the Toko products API its buy pages call, and the GPV trade-in API (which answers 404 for TH)
   th: { count: 7, personas: "authored-th.json", dataset: "authored", fixtures: "reference-answers-th.json", lang: "th", source: /^https:\/\/(?:www\.samsung\.com\/th\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/th\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/tha\/)/ },
+  // samsung.com/cl pages, the Toko products API its buy pages call, and the GPV trade-in API (which answers 404 for CL)
+  cl: { count: 7, personas: "authored-cl.json", dataset: "authored", fixtures: "reference-answers-cl.json", lang: "es", source: /^https:\/\/(?:www\.samsung\.com\/cl\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/cl\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/chl\/)/ },
 };
 /** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese, German function words for German, French function words for French, Hebrew script for Hebrew, Italian function words for Italian, Spanish function words for Spanish, Portuguese function words for Portuguese, Turkish function words for Turkish, Norwegian function words for Norwegian, Arabic script for Arabic, Indonesian function words for Indonesian, Dutch function words for Dutch, Swedish function words for Swedish, Vietnamese function words for Vietnamese, Romanian function words for Romanian). */
 const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
@@ -157,7 +159,7 @@ const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
 type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue; ok: boolean };
 const DIGEST_PATH = join(ROOT, "ground-truth", "raw-crosscheck.json");
 const digest: Record<string, DigestEntry> = existsSync(DIGEST_PATH) ? JSON.parse(readFileSync(DIGEST_PATH, "utf8")).entries : {};
-const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg", "ph", "vn", "my", "hk", "za", "ro", "pk", "th"]);
+const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "sa", "uk", "br", "id", "nl", "pl", "be", "se", "ie", "ae", "at", "no", "sg", "ph", "vn", "my", "hk", "za", "ro", "pk", "th", "cl"]);
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";
 const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];

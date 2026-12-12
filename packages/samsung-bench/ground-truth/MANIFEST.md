@@ -937,9 +937,49 @@ with an HTML block page (403) instead of JSON / 404, so individual bindings fail
 made `bc.where(OPT-007=8 GB | 256GB,priced)` return empty; the storage display is "8 GB | 256 GB" (with a space), so the
 binding uses that exact name.
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th) — raw-crosscheck.json
+## Chile suite (tasks-cl/) — raw-cl/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK and TH
+Fetched 2026-12-12 09:45–09:48 UTC (18:45–18:48 KST) with GET requests only, through `ClSamsungService`
+(`scripts/snapshot-cl.ts`, run 09:47 UTC): `lib_<family>_product.json` for galaxy-z-flip8 (404 `unknown_family`),
+galaxy-s26 (also sells S26+ and S26 FE), galaxy-s26-ultra, galaxy-z-flip7 (BC_GROUP carries no prices at all) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, `lib_sku_SM-A176BZKQLTL.json` (Galaxy A17 5G Black 256 GB:
+page offer 479,990 CLP inStock, live 479,990 CLP inStock), `lib_sku_SM-S741BLGPLTL.json` (Galaxy S26 FE Pistachio
+512 GB: page offer 1,189,990 CLP inStock, live 1,189,990 CLP inStock), `lib_sku_SM-A576BDBFLTL.json` (Galaxy A57 5G
+Navy 256 GB: `no_data` — the per-SKU page carries no schema.org Product), and `lib_toko_<CODE>.json` direct Toko
+SIMPLE_INFO entries for the A57 codes and the A17 128 GB and Gray 256 GB codes (the Gray 256 GB entry is a skeleton
+with no price). 31 facts, all verified. Source URLs: www.samsung.com/cl/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/cl/products?fields=SIMPLE_INFO`. Prices are CLP including
+19 % IVA (`taxInfos`: cl-vat-tax 19).
+
+The A57 5G has no family buy page (404) and its per-SKU pages carry no schema.org Product, so `get_sku_page`
+answers `no_data` for A57 codes and the A57 prices ($659.989 at 128 GB, $749.990 at 256 GB) live only in Toko. The
+A17 5G likewise has no family buy page, but its per-SKU pages do carry schema.org offers; Gray 256 GB has no
+per-SKU page and Toko answers a skeleton entry for its code, so it has no online price. The S26 256 GB is priced
+only in Cobalt Violet, Black, Sky Blue and White ($1.209.990); Pink Gold and Silver Shadow have no page price. The
+S26+ 256 GB has a page price only in Black ($1.439.990) and its 512 GB has no page price at all; the S26 512 GB is
+priced only in Cobalt Violet, Black and Sky Blue ($1.429.990), White has no page price. The S26 Ultra 512 GB White
+and 256 GB Pink Gold have no page price. The Flip8 and Flip9 are not sold (buy pages 404, no sitemap entries); the
+current Flip model is the Flip7, whose BC_GROUP carries no prices and whose Toko entries are ARCHIVED/outOfStock.
+No promotion is running (Toko `promotionPrice` is null on every checked SKU). Toko lists some page-priceless SKUs
+with a price but outOfStock (S26 256 GB Pink Gold, S26 512 GB White); the tasks cite page prices only, and
+`getProduct` attaches live fields only to SKUs with a page price. Toko shippingETA is "Entregas: en 1-3 días
+laborables".
+
+Not graded: trade-in amounts per device (CL is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+chl/cl returns 404; the only public figure is the buy pages' tradeInDiscountPrice headline — 523,000 CLP on S26,
+0 on S26 Ultra — under the service name Recicla y Ahorra), installments and offers. The CL personas are authored
+(`personas/authored-cl.json`): there is no Nemotron-Personas Chile dataset on Hugging Face (the datasets-server
+returns "Not Found"); sampling was not possible, so 7 personas were written for the suite.
+
+The crosscheck for CL passed 26/26 on the first run. Two things the snapshot caught: the Flip8 intro page answered
+403 once, then 404 on retry (Akamai intermittency), and the A17 Black 256 GB per-SKU page answered 403 once, then
+200 on retry. The `$`-prefixed dot-thousands pattern for CLP/COP prices ("$1.209.990" -> 1209990) was missing from
+`src/checks.ts` at this base — the Colombian-only version was lost in a merge between the CO and TH bases — so it
+was restored in this branch as the Chilean and Colombian peso loop, with a regression test in `test/suites-cl.test.ts`.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, cl) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH and CL
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

@@ -119,10 +119,10 @@ export type RubricCriterion = {
 };
 
 /** samsung.com storefronts with a tool set in pi-durable-samsung. */
-export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "il" | "ae" | "at" | "no" | "sg" | "ph" | "vn" | "my" | "hk" | "za" | "ro" | "pk" | "th";
+export type Site = "us" | "jp" | "cn" | "ca" | "de" | "fr" | "in" | "it" | "mx" | "es" | "au" | "tr" | "ch" | "sa" | "uk" | "br" | "id" | "nl" | "pl" | "be" | "se" | "ie" | "il" | "ae" | "at" | "no" | "sg" | "ph" | "vn" | "my" | "hk" | "za" | "ro" | "pk" | "th" | "cl";
 
 export type PersonaRef = {
-  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Mexico, Spain, Australia, Türkiye, Switzerland, Saudi Arabia, Indonesia, Netherlands, Poland, Sweden, Ireland, Israel, United Arab Emirates, Norway, Philippines, Malaysia, Hong Kong, Romania, Pakistan, Thailand); such personas have no row_offset. */
+  /** "authored": written for the bench where no Nemotron-Personas dataset exists (China, Canada, Italy, Mexico, Spain, Australia, Türkiye, Switzerland, Saudi Arabia, Indonesia, Netherlands, Poland, Sweden, Ireland, Israel, United Arab Emirates, Norway, Philippines, Malaysia, Hong Kong, Romania, Pakistan, Thailand, Chile); such personas have no row_offset. */
   dataset: "nvidia/Nemotron-Personas-USA" | "nvidia/Nemotron-Personas-Korea" | "nvidia/Nemotron-Personas-Japan" | "nvidia/Nemotron-Personas-Germany" | "nvidia/Nemotron-Personas-France" | "nvidia/Nemotron-Personas-India" | "nvidia/Nemotron-Personas-UK" | "nvidia/Nemotron-Personas-Brazil" | "nvidia/Nemotron-Personas-Belgium" | "nvidia/Nemotron-Personas-Singapore" | "nvidia/Nemotron-Personas-Vietnam" | "authored";
   uuid: string;
   row_offset?: number;
@@ -150,7 +150,7 @@ export type Task = {
   persona: PersonaRef;
   /** Suite language of the question (default "en"). */
   lang?: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "es" | "pt" | "tr" | "ar" | "id" | "nl" | "pl" | "sv" | "he" | "nb" | "vi" | "ro" | "th";
-  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, il = samsung.com/il, in = samsung.com/in, it = samsung.com/it, mx = samsung.com/mx, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, ch = samsung.com/ch, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl, pl = samsung.com/pl, be = samsung.com/be, se = samsung.com/se, ie = shop.samsung.com/ie, ae = samsung.com/ae, at = samsung.com/at, no = samsung.com/no, sg = samsung.com/sg, ph = samsung.com/ph, vn = samsung.com/vn, my = samsung.com/my, hk = samsung.com/hk, za = samsung.com/za, ro = samsung.com/ro, pk = samsung.com/pk, th = samsung.com/th. */
+  /** samsung.com storefront the answer must be about: us = samsung.com/us, jp = samsung.com/jp, cn = samsung.com.cn, ca = samsung.com/ca, de = samsung.com/de, fr = samsung.com/fr, il = samsung.com/il, in = samsung.com/in, it = samsung.com/it, mx = samsung.com/mx, es = samsung.com/es, au = samsung.com/au, tr = samsung.com/tr, ch = samsung.com/ch, sa = samsung.com/sa, uk = samsung.com/uk, br = shop.samsung.com/br, id = samsung.com/id, nl = samsung.com/nl, pl = samsung.com/pl, be = samsung.com/be, se = samsung.com/se, ie = shop.samsung.com/ie, ae = samsung.com/ae, at = samsung.com/at, no = samsung.com/no, sg = samsung.com/sg, ph = samsung.com/ph, vn = samsung.com/vn, my = samsung.com/my, hk = samsung.com/hk, za = samsung.com/za, ro = samsung.com/ro, pk = samsung.com/pk, th = samsung.com/th, cl = samsung.com/cl. */
   site: Site;
   products: string[];
   expected_facts: ExpectedFact[];

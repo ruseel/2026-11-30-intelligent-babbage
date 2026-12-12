@@ -1,8 +1,8 @@
 /**
- * Re-reads every JP / CN / CA / DE / FR / IL / IN / IT / MX / ES / AU / TR / SA / UK / BR / ID / SE / IE / AE / AT / NO / SG / PH / VN / MY / HK / ZA / RO / PK / TH fact that has a `raw` binding from the raw HTTP body, with plain GET requests and no
+ * Re-reads every JP / CN / CA / DE / FR / IL / IN / IT / MX / ES / AU / TR / SA / UK / BR / ID / SE / IE / AE / AT / NO / SG / PH / VN / MY / HK / ZA / RO / PK / TH / CL fact that has a `raw` binding from the raw HTTP body, with plain GET requests and no
  * pi-durable-samsung code, and writes ground-truth/raw-crosscheck.json (values and body hashes only; the bodies stay in
  * ground-truth/raw-<suite>/http/, not committed). validate-tasks checks the tasks against that file offline.
- *    node --experimental-strip-types scripts/crosscheck-raw.ts [--suite jp,cn,ca,de,fr,il,in,it,mx,es,au,tr,ch,sa,uk,br,id,nl,pl,be,se,ie,ae,at,no,sg,ph,vn,my,hk,za,ro,pk,th] [--offline]
+ *    node --experimental-strip-types scripts/crosscheck-raw.ts [--suite jp,cn,ca,de,fr,il,in,it,mx,es,au,tr,ch,sa,uk,br,id,nl,pl,be,se,ie,ae,at,no,sg,ph,vn,my,hk,za,ro,pk,th,cl] [--offline]
  * --offline re-runs the selectors on the saved bodies without any request.
  */
 import { createHash } from "node:crypto";
@@ -15,9 +15,9 @@ import type { ExpectedFact, RawBinding, RawValue } from "../src/types.ts";
 const ROOT = new URL("..", import.meta.url).pathname;
 const GT = join(ROOT, "ground-truth");
 const DIGEST = join(GT, "raw-crosscheck.json");
-const LANG: Record<string, string> = { jp: "ja-JP,ja;q=0.9", cn: "zh-CN,zh;q=0.9", ca: "en-CA,en;q=0.9", de: "de-DE,de;q=0.9", fr: "fr-FR,fr;q=0.9", il: "he-IL,he;q=0.9", in: "en-IN,en;q=0.9", it: "it-IT,it;q=0.9", mx: "es-MX,es;q=0.9", es: "es-ES,es;q=0.9", tr: "tr-TR,tr;q=0.9", sg: "en-SG,en;q=0.9", no: "nb-NO,nb;q=0.9", ae: "en-AE,en;q=0.9", ch: "de-CH,de;q=0.9", sa: "ar-SA,ar;q=0.9", au: "en-AU,en;q=0.9", uk: "en-GB,en;q=0.9", br: "pt-BR,pt;q=0.9", id: "id-ID,id;q=0.9", nl: "nl-NL,nl;q=0.9", hk: "zh-HK,zh;q=0.9", my: "en-MY,en;q=0.9", vn: "vi-VN,vi;q=0.9", ph: "en-PH,en;q=0.9", at: "de-AT,de;q=0.9", pl: "pl-PL,pl;q=0.9", be: "nl-BE,nl;q=0.9", se: "sv-SE,sv;q=0.9", ie: "en-IE,en;q=0.9", za: "en-ZA,en;q=0.9", ro: "ro-RO,ro;q=0.9", pk: "en-PK,en;q=0.9", th: "th-TH,th;q=0.9" };
+const LANG: Record<string, string> = { jp: "ja-JP,ja;q=0.9", cn: "zh-CN,zh;q=0.9", ca: "en-CA,en;q=0.9", de: "de-DE,de;q=0.9", fr: "fr-FR,fr;q=0.9", il: "he-IL,he;q=0.9", in: "en-IN,en;q=0.9", it: "it-IT,it;q=0.9", mx: "es-MX,es;q=0.9", es: "es-ES,es;q=0.9", tr: "tr-TR,tr;q=0.9", sg: "en-SG,en;q=0.9", no: "nb-NO,nb;q=0.9", ae: "en-AE,en;q=0.9", ch: "de-CH,de;q=0.9", sa: "ar-SA,ar;q=0.9", au: "en-AU,en;q=0.9", uk: "en-GB,en;q=0.9", br: "pt-BR,pt;q=0.9", id: "id-ID,id;q=0.9", nl: "nl-NL,nl;q=0.9", hk: "zh-HK,zh;q=0.9", my: "en-MY,en;q=0.9", vn: "vi-VN,vi;q=0.9", ph: "en-PH,en;q=0.9", at: "de-AT,de;q=0.9", pl: "pl-PL,pl;q=0.9", be: "nl-BE,nl;q=0.9", se: "sv-SE,sv;q=0.9", ie: "en-IE,en;q=0.9", za: "en-ZA,en;q=0.9", ro: "ro-RO,ro;q=0.9", pk: "en-PK,en;q=0.9", th: "th-TH,th;q=0.9", cl: "es-CL,es;q=0.9" };
 /** GET-only hosts and paths; Toko servicesv2, carts and checkout are never reachable from here. */
-const ALLOWED = /^https:\/\/(?:www\.samsung\.com\/(?:jp|ca|de|fr|il|in|it|mx|es|au|tr|ch|sa|uk|br|id|nl|pl|be|se|ae|at|no|sg|ph|vn|my|hk|za|ro|pk)|th\/|shop\.samsung\.com\/(?:br|ie)\/|www\.samsung\.com\.cn\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:jp|ca|de|fr|il|it|mx|es|au|ch|sa|uk|id|nl|pl|be|se|ae|at|no|sg|ph|vn|my|hk|za|ro|pk)|th\/products\?|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/products\?|p1-smi-api-cdn\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:in|tr)\/products\?|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/(?:jpn|gbr|ita|mex|aus|tur|che|sau|esp|idn|nld|pol|bel|swe|isr|are|aut|nor|sgp|phl|vnm|mys|hkg|zaf|rou|pak)|tha\/trade-in\/sku-devices\/)/;
+const ALLOWED = /^https:\/\/(?:www\.samsung\.com\/(?:jp|ca|de|fr|il|in|it|mx|es|au|tr|ch|sa|uk|br|id|nl|pl|be|se|ae|at|no|sg|ph|vn|my|hk|za|ro|pk|th|co|cl)\/|shop\.samsung\.com\/(?:br|ie)\/|www\.samsung\.com\.cn\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:jp|ca|de|fr|il|it|mx|es|au|ch|sa|uk|id|nl|pl|be|se|ae|at|no|sg|ph|vn|my|hk|za|ro|pk|th|co|cl)\/products\?|p1-smz-api-cdn\.shop\.samsung\.com\.cn\/tokocommercewebservices\/v2\/cn\/products\?|p1-smi-api-cdn\.shop\.samsung\.com\/tokocommercewebservices\/v2\/(?:in|tr)\/products\?|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/(?:jpn|gbr|ita|mex|aus|tur|che|sau|esp|idn|nld|pol|bel|swe|isr|are|aut|nor|sgp|phl|vnm|mys|hkg|zaf|rou|pak|tha|col|chl)\/trade-in\/sku-devices\/)/;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36";
 
 export type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue | { error: string }; ok: boolean; status: number; sha256: string; fetchedAt: string };
@@ -27,7 +27,7 @@ const arg = (name: string) => {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : undefined;
 };
-const suites = (arg("--suite") ?? "jp,cn,ca,de,fr,il,in,it,mx,es,au,tr,ch,sa,uk,br,id,nl,pl,be,se,ie,ae,at,no,sg,ph,vn,my,hk,za,ro,pk,th").split(",") as SuiteName[];
+const suites = (arg("--suite") ?? "jp,cn,ca,de,fr,il,in,it,mx,es,au,tr,ch,sa,uk,br,id,nl,pl,be,se,ie,ae,at,no,sg,ph,vn,my,hk,za,ro,pk,th,cl").split(",") as SuiteName[];
 const offline = process.argv.includes("--offline");
 
 type Saved = { file: string; status: number; sha256: string; fetchedAt: string };
