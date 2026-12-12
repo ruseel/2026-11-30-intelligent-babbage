@@ -354,6 +354,29 @@ The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Tu
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
 
+## Netherlands suite (`--suite nl`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-nl/`, `site: "nl"`, not part of `--suite all`. The pi-durable
+adapter routes it to `NlSamsungService` + `createNlSamsungExtension()` (`samsung_nl_search`, `samsung_nl_get_product`,
+`samsung_nl_search_sku_pages`, `samsung_nl_get_sku_page`, `samsung_nl_get_trade_in`) with its own limiter and cache scope. Unlike
+DE/FR/IT/AU/TR, NL is a GPV trade-in site: it is in the buy pages' `newHybrisGpvTradein` list, and GPV `nld/nl` returns a 379-device
+price map for a target SKU (discount_range min/max like UK, but `estimated_discount.exchange_discount` is a single amount, €0 for
+every device). The judge prompt names samsung.com/nl and EUR including 21 % VAT.
+
+7 Dutch tasks (`lang: "nl"`), personas authored (`personas/authored-nl.json`: there is no Nemotron-Personas Netherlands dataset on
+Hugging Face as of 2026-12-12):
+- nl01: Flip8 256GB Mint is € 1.299 and in stock; all four 256GB colours (Mint, Pink, Graphite, Cream) have a price — unlike TR, where Pink 256GB has none; the 512GB version is € 1.499.
+- nl02: Galaxy S26+ 256GB has no price on the buy page (listed with no price; Toko lists it as ARCHIVED at € 1.349, which is not a buyable price); the S26 256GB is € 1.099.
+- nl03: Galaxy A57 5G 256GB Awesome Gray is € 659 and in stock; the 128GB version is € 579.
+- nl04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): € 899, Blueberry, Graphite and Pistachio; the 128GB version is € 799. No shipping fact: Toko shippingETA is empty for the checked NL SKUs.
+- nl05: Galaxy A57 5G 512GB Awesome Lilac has no price on the buy page (Toko lists it as ARCHIVED at € 549, out of stock); the 256GB version is € 659.
+- nl06: trade-in for an iPhone 15 Pro 128GB towards a Flip8: at most € 309, at least € 77, depending on the phone's condition.
+- nl07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch negations (niet op voorraad, niet beschikbaar, uitverkocht, niet te koop, geen prijs, geen online prijs, niet vermeld, niet leverbaar, niet in stock, niet in voorraad, niet verkrijgbaar, niet, geen).
+Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

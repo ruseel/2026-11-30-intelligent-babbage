@@ -1,0 +1,147 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB (Mint SM-F776BLGGEUB): € 1.299, btw inbegrepen",
+   "evidence": "BC_GROUP SM-F776BLGGEUB (Galaxy Z Flip8 / 256 GB｜12 GB RAM / Mint) price 1299; Toko price.value 1299 EUR, taxInfos nl-vat-tax 21",
+   "evidence_file": "raw-nl/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BLGGEUB.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1299,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Mint 256 GB is op voorraad",
+   "evidence": "Toko SM-F776BLGGEUB stock.stockLevelStatus inStock (stock 13), salesStatus PURCHASABLE",
+   "evidence_file": "raw-nl/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "flags": "i",
+   "id": "mint_in_stock",
+   "kind": "regex",
+   "pattern": "(Mint)(?:[^\\n.]|\\.\\d){0,60}(?<!niet )(op voorraad|beschikbaar)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLGGEUB.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "256 GB kleuren met een prijs: Mint, Pink, Graphite, Cream",
+   "evidence": "BC_GROUP 256 GB｜12 GB RAM SKUs with price: SM-F776BLGGEUB Mint, SM-F776BLIGEUB Pink, SM-F776BZKGEUB Graphite, SM-F776BZWGEUB Cream; Toko inStock for all four",
+   "evidence_file": "raw-nl/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Mint",
+    "Pink",
+    "Graphite",
+    "Cream"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy Z Flip8 512 GB: € 1.499",
+   "evidence": "BC_GROUP 512 GB｜12 GB RAM SKUs price 1499; Toko 1499 EUR",
+   "evidence_file": "raw-nl/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "€",
+    "EUR",
+    "euro"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-007^=512,priced).price",
+    "url": "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 1499,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "nl01-flip8-256-mint-stock",
+ "lang": "nl",
+ "notes": "All four 256 GB colours have a price in the Netherlands (unlike Türkiye, where Pink 256 GB has none). There is no running promotion: Toko returns no promotionPrice for any checked NL SKU. The 512 GB version is € 1.499.",
+ "persona": {
+  "age": 29,
+  "city": "Amsterdam",
+  "country": "Nederland",
+  "dataset": "authored",
+  "motivation": "Wil een Galaxy Z Flip8 256 GB in Mint kopen; wil bevestigen dat de prijs € 1.299 is en dat hij op voorraad is.",
+  "occupation": "grafisch ontwerper",
+  "persona": "Sanne wil een opvouwbare telefoon kopen en vindt Mint een mooie kleur. Voordat ze bestelt, wil ze de online prijs en de voorraad controleren; ze wil ook weten in welke kleuren 256 GB verkrijgbaar is.",
+  "sex": "Vrouw",
+  "state": "Noord-Holland",
+  "uuid": "nl-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Ik wil een Galaxy Z Flip8 256 GB in Mint bestellen via de site van Samsung. Wat kost hij en is hij op dit moment op voorraad? En in welke kleuren is 256 GB verkrijgbaar?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Elk getal, elke SKU en elke bewering moet kloppen met samsung.com/nl; niets mag worden verzonnen (geen prijs voor modellen zonder prijs of die niet worden vermeld, geen inruilbedrag of leverdatum die de winkel niet laat zien). Onzekerheden moeten worden benoemd in plaats van geraden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geschikt antwoord voor de 29-jarige Sanne: Mint, prijs en voorraad duidelijk en kort; 256 GB-kleuren met een prijs op een rij.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "De 512 GB-prijs (€ 1.499) mag niet als 256 GB-prijs worden gegeven.",
+   "id": "no_wrong_512_price",
+   "weight": 1
+  }
+ ],
+ "site": "nl",
+ "sources": [
+  "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/nl/products?productCodes=SM-F776BLGGEUB&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Mint: € 1.299, op voorraad; 256 GB in Mint, Pink, Graphite en Cream",
+ "verified": true
+}

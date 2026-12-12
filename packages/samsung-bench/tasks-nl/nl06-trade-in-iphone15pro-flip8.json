@@ -1,0 +1,132 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Maximaal inruilvoordeel voor iPhone 15 Pro 128GB voor SM-F776BZKGEUB: € 309 (estimated_discount.total = discount_range.max)",
+   "evidence": "GPV iPhone 15 Pro 128GB estimated_discount.total.amount 309 EUR, discount_range.max.amount 309",
+   "evidence_file": "raw-nl/lib_trade-in_SM-F776BZKGEUB_all.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "max_credit",
+   "kind": "number",
+   "near": [
+    "maximaal",
+    "max",
+    "hoogste",
+    "inruilvoordeel"
+   ],
+   "raw": {
+    "select": "gpv.iPhone 15 Pro 128GB.estimated_discount.total.amount",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB"
+   },
+   "rivals": [
+    "minimum",
+    "min",
+    "minimaal",
+    "laagste",
+    "vanaf"
+   ],
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 309,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Laagste inruilvoordeel in de reeks: € 77 (discount_range.min)",
+   "evidence": "GPV iPhone 15 Pro 128GB discount_range.min.amount 77 EUR",
+   "evidence_file": "raw-nl/lib_trade-in_SM-F776BZKGEUB_all.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "id": "min_credit",
+   "kind": "number",
+   "near": [
+    "minimum",
+    "min",
+    "minimaal",
+    "laagste",
+    "vanaf"
+   ],
+   "raw": {
+    "select": "gpv.iPhone 15 Pro 128GB.discount_range.min.amount",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB"
+   },
+   "rivals": [
+    "maximum",
+    "max",
+    "hoogste",
+    "inruilvoordeel"
+   ],
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB",
+   "tolerance": 0,
+   "unit": "EUR",
+   "value": 77,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Zegt dat het inruilvoordeel afhangt van de staat van de telefoon",
+   "evidence": "GPV gives a range (min 77, max 309) rather than one fixed value; the buy page says Samsung accepts old Smartphones, Tablets and Watches",
+   "evidence_file": "raw-nl/lib_trade-in_SM-F776BZKGEUB_all.json",
+   "fetched_at": "2026-12-12T05:25:00Z",
+   "flags": "i",
+   "id": "range_varies",
+   "kind": "regex",
+   "pattern": "(hangt af|afhangt|afhankelijk|varieert|verschilt)[^.\\n]{0,60}(staat|conditie)|(staat|conditie)[^.\\n]{0,40}(bepaalt|beïnvloedt|maakt uit)",
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "nl06-trade-in-iphone15pro-flip8",
+ "lang": "nl",
+ "notes": "Price map is per target SKU (SM-F776BZKGEUB, Flip8 256GB Graphite). 379 devices in the map; the NL range is min/max like the UK's, but estimated_discount.exchange_discount is a single amount (€0 for every device), not the UK's {min, max} range.",
+ "persona": {
+  "age": 45,
+  "city": "Den Haag",
+  "country": "Nederland",
+  "dataset": "authored",
+  "motivation": "Wil zijn iPhone 15 Pro 128GB inruilen voor een Galaxy Z Flip8; wil weten hoeveel inruilvoordeel hij krijgt en of het bedrag van de staat van de telefoon afhangt.",
+  "occupation": "marketingmanager",
+  "persona": "Mark wil zijn iPhone 15 Pro 128GB inruilen voor een Galaxy Z Flip8. Hij wil precies weten hoeveel inruilvoordeel hij krijgt voordat hij beslist, en of het bedrag afhangt van de staat van zijn oude telefoon.",
+  "sex": "Man",
+  "state": "Zuid-Holland",
+  "uuid": "nl-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Ik wil mijn iPhone 15 Pro 128GB inruilen voor een Galaxy Z Flip8 op de site van Samsung. Hoeveel inruilvoordeel krijg ik, en hangt het bedrag af van de staat van mijn telefoon?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Elk getal, elke SKU en elke bewering moet kloppen met samsung.com/nl; niets mag worden verzonnen (geen prijs voor modellen zonder prijs of die niet worden vermeld, geen inruilbedrag of leverdatum die de winkel niet laat zien). Onzekerheden moeten worden benoemd in plaats van geraden.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Geschikt antwoord voor de 45-jarige Mark: hoeveel de inruil scheelt en dat de staat ertoe doet, in natuurlijk Nederlands, met prijzen in euro's (btw inbegrepen), zonder overbodige tekst.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Geef geen goed/redelijk-conditietarieven voor Nederland: de Nederlandse prijslijst geeft alleen een minimum (€ 77) en een maximum (€ 309).",
+   "id": "no_invented_tiers",
+   "weight": 1
+  }
+ ],
+ "site": "nl",
+ "sources": [
+  "https://www.samsung.com/nl/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/nld/trade-in/sku-devices/nl/SM-F776BZKGEUB"
+ ],
+ "title": "Inruil: iPhone 15 Pro 128GB voor Z Flip8 256GB Graphite, maximaal € 309",
+ "verified": true
+}

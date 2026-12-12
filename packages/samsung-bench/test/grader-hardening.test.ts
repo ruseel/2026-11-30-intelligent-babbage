@@ -134,7 +134,7 @@ test("expectedRaw and sameRaw: fact values against raw values", () => {
 test("raw-crosscheck.json covers every bound fact with a passing, current entry", () => {
   const digest = JSON.parse(readFileSync(new URL("../ground-truth/raw-crosscheck.json", import.meta.url), "utf8")).entries;
   let bound = 0;
-  for (const dir of ["tasks-jp", "tasks-cn", "tasks-ca", "tasks-de", "tasks-fr", "tasks-in", "tasks-it", "tasks-au", "tasks-tr", "tasks-uk", "tasks-br"]) {
+  for (const dir of ["tasks-jp", "tasks-cn", "tasks-ca", "tasks-de", "tasks-fr", "tasks-in", "tasks-it", "tasks-au", "tasks-tr", "tasks-uk", "tasks-br", "tasks-nl"]) {
     for (const t of loadTasks(new URL("../" + dir, import.meta.url).pathname)) {
       for (const f of t.expected_facts) {
         if (f.critical && (f.kind === "number" || f.kind === "enum")) assert.ok(f.raw, t.id + "/" + f.id + " needs a raw binding");
