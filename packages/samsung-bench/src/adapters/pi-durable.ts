@@ -89,6 +89,7 @@ const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
   hk: "You answer shopping questions about Samsung products on samsung.com/hk (Samsung Hong Kong). Use code mode and the samsung_hk_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in HKD (Hong Kong levies no sales tax) with the fetchedAt time, cite the samsung.com/hk URLs you used, say when something could not be verified, and answer in the user's language.",
   ro: "You answer shopping questions about Samsung products on samsung.com/ro (Samsung Romania). Use code mode and the samsung_ro_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in RON (including 21 % VAT) with the fetchedAt time, cite the samsung.com/ro URLs you used, say when something could not be verified, and answer in the user's language.",
   pk: "You answer shopping questions about Samsung products on samsung.com/pk (Samsung Pakistan). Use code mode and the samsung_pk_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in PKR (including 17 % GST) with the fetchedAt time, cite the samsung.com/pk URLs you used, say when something could not be verified, and answer in the user's language.",
+  dk: "You answer shopping questions about Samsung products on samsung.com/dk (Samsung Denmark). Use code mode and the samsung_dk_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in DKK (including 25 % moms) with the fetchedAt time, cite the samsung.com/dk URLs you used, say when something could not be verified, and answer in the user's language.",
 };
 
 /** One storefront's tool set for a request: the extension to install and the scope that hands out its service. */
@@ -260,6 +261,11 @@ async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: Ada
     const pk = await importMarketLib("pk");
     const scope = createServiceScope(opt.cacheScope, () => new pk.PkSamsungService(options), stats);
     return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(pk.createPkSamsungExtension({ service: lease.service })); return lease.release; } };
+  }
+  if (site === "dk") {
+    const dk = await importMarketLib("dk");
+    const scope = createServiceScope(opt.cacheScope, () => new dk.DkSamsungService(options), stats);
+    return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(dk.createDkSamsungExtension({ service: lease.service })); return lease.release; } };
   }
   const cn = await importMarketLib("cn");
   const scope = createServiceScope(opt.cacheScope, () => new cn.CnSamsungService(options), stats);

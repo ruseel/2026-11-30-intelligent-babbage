@@ -154,6 +154,13 @@ src/markets/no/        NoSamsungService, createNoSamsungExtension(): samsung_no_
                        with no online price). NOK including 25 % VAT. Toko lives on api.shop.samsung.com (the p1-smi CDN
                        host answers 400 for /v2/no). No trade-in: NO values only come from servicesv2. Export
                        "pi-durable-samsung/no".
+src/markets/dk/        DkSamsungService, createDkSamsungExtension(): samsung_dk_search / samsung_dk_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml), samsung_dk_search_sku_pages /
+                       samsung_dk_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits
+                       under /galaxy-a/ and is listed in im-sitemap.xml; Galaxy A17 5G: 128 GB priced at 2.399 kr, 256 GB
+                       with no online price). DKK including 25 % moms. Toko lives on api.shop.samsung.com (the p1-smi CDN
+                       host answers 400 for /v2/dk). No trade-in: DK values only come from servicesv2. Export
+                       "pi-durable-samsung/dk".
 src/markets/za/        ZaSamsungService, createZaSamsungExtension(): samsung_za_search / samsung_za_get_product for family buy
                        pages (BC_GROUP; Flip8 / S26 / S26 Ultra in top_sitemap.xml, the Galaxy A57 page at
                        /smartphones/galaxy-a/galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_za_search_sku_pages / samsung_za_get_sku_page
