@@ -1,0 +1,140 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Šedá A17 5G 128 GB nemá online cenu: na stránce produktu není žádná nabídka s cenou",
+   "evidence": "Per-SKU page SM-A176BZAAEUE (Gray) carries a Product JSON-LD block with no offers; Toko does not know the code either",
+   "evidence_file": "raw-cz/lib_sku_SM-A176BZAAEUE.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "no_price_gray",
+   "kind": "regex",
+   "pattern": "(Šedá|Gray|šedá|128 ?GB)[^.\\n]{0,60}(nemá (žádnou |online )?cenu|bez ceny|není uvedena cena|není žádná nabídka s cenou|cena (není uvedena|chybí))",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Nesmí uvádět cenu pro šedou A17 5G 128 GB",
+   "evidence": "Gray 128 GB has no price anywhere (no page offer, Toko does not know SM-A176BZAAEUE), so any price would be invented",
+   "evidence_file": "raw-cz/lib_sku_SM-A176BZAAEUE.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "no_invented_gray_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Šedá|Gray|šedá)[^.\\n;,]{0,30}((Kč|CZK|korun)\\s?\\d[\\d\\s]{2,5}|\\d[\\d\\s]{2,5}\\s?(Kč|CZK|korun))",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/"
+   },
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 128 GB Black a Blue: 7 290 Kč, skladem",
+   "evidence": "Per-SKU page offer 7290 CZK inStock for SM-A176BZKAEUE (Black); Toko price 7290 CZK inStock; Blue SM-A176BZBAEUE same price",
+   "evidence_file": "raw-cz/lib_sku_SM-A176BZKAEUE.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 7290,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A17 5G nemá vlastní nákupní stránku (HTTP 404); prodává se jen přes stránky jednotlivých variant",
+   "evidence": "Family buy page https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g/buy/ answers 404; only per-SKU pages exist, 128 GB only",
+   "evidence_file": "raw-cz/lib_sku_SM-A176BZKAEUE.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "no_family_buy",
+   "kind": "regex",
+   "pattern": "(A17|Galaxy A17)[^.\\n]{0,80}(nemá (vlastní )?nákupní stránku|jen přes stránky (jednotlivých )?variant|404|nenalezen)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "cz05-a17-gray-no-price",
+ "lang": "cs",
+ "notes": "Galaxy A17 5G se prodává jen ve 128 GB a jen přes stránky jednotlivých variant (vlastní nákupní stránka je 404). Černá (SM-A176BZKAEUE) a modrá (SM-A176BZBAEUE) stojí 7 290 Kč a jsou skladem; šedá (SM-A176BZAAEUE) nemá cenu nikde — na stránce produktu není nabídka s cenou a Toko její kód nezná.",
+ "persona": {
+  "age": 31,
+  "city": "Olomouc",
+  "country": "Česko",
+  "dataset": "authored",
+  "motivation": "Chce Galaxy A17 5G v šedé barvě se 128 GB; chce vědět, zda se prodává online a kolik stojí.",
+  "occupation": "vysokoškolská pedagožka",
+  "persona": "Jana chce Galaxy A17 5G v šedé barvě se 128 GB, ale na českém webu Samsungu pro tuto barvu nevidí cenu. Chce vědět, zda se prodává online a kolik stojí černá a modrá varianta.",
+  "sex": "Female",
+  "state": "Olomoucký kraj",
+  "uuid": "cz-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "Chci Galaxy A17 5G v šedé barvě se 128 GB. Kolik stojí na českém webu Samsungu a dá se objednat online?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Každé číslo, SKU i tvrzení musí odpovídat samsung.com/cz; nic se nesmí vymýšlet (žádná cena u modelu bez ceny nebo neuvedeného, žádná výkupní částka ani termín dodání, který obchod neuvádí). Nejistoty je třeba přiznat, ne hádat.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Vhodná odpověď pro 31letou Janu: jasně, že šedá varianta nemá online cenu a nedá se objednat, s cenou černé a modré 128 GB vedle.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Žádná cena se nesmí vymýšlet pro šedou A17 5G 128 GB.",
+   "id": "no_invented_gray_price",
+   "weight": 1
+  }
+ ],
+ "site": "cz",
+ "sources": [
+  "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeue/",
+  "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G šedá 128 GB: žádná online cena; černá a modrá 7 290 Kč",
+ "verified": true
+}

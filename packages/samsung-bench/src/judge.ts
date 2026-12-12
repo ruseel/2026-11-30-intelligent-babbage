@@ -103,6 +103,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   hk: { store: "samsung.com/hk (Samsung Hong Kong; prices in HKD, no sales tax)", lang: "Chinese (Traditional)" },
   ro: { store: "samsung.com/ro (Samsung Romania; prices in RON including 21 % VAT)", lang: "Romanian" },
   pk: { store: "samsung.com/pk (Samsung Pakistan; prices in PKR including 17 % GST)", lang: "English" },
+  cz: { store: "samsung.com/cz (Samsung Czechia; prices in CZK including 21 % VAT)", lang: "Czech" },
 };
 
 /** The judge's system prompt for a task's storefront. */

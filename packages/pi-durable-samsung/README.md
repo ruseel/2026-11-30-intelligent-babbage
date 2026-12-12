@@ -268,6 +268,15 @@ src/markets/pk/        PkSamsungService, createPkSamsungExtension(): samsung_pk_
                        from servicesv2; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
                        site.ts TradeInSupport). The Flip8 is not sold at all; the newest Flip sold is the Flip6, from
                        per-SKU pages. Export "pi-durable-samsung/pk".
+src/markets/cz/        CzSamsungService, createCzSamsungExtension(): samsung_cz_search / samsung_cz_get_product for family buy
+                       pages (BC_GROUP; family buy pages listed in im-sitemap.xml, not top_sitemap.xml), samsung_cz_search_sku_pages / samsung_cz_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live for Black
+                       and Blue, like FR; Gray has no offer at all and Toko does not know its code; Galaxy S26 FE: per-SKU
+                       offer price is the promotion price). CZK including 21 % VAT (cz-vat-tax 21; A57 and A17 SKUs also
+                       carry cz-weee-tax 2.38 absolute). No trade-in: CZ values only come from servicesv2; the absence is
+                       declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The S26+
+                       has no family buy page (sold as a model option on the galaxy-s26 page); the Flip9 is not sold.
+                       Export "pi-durable-samsung/cz".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

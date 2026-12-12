@@ -1,0 +1,151 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB|8 GB Awesome Navy: 16 090 Kč",
+   "evidence": "Toko price.value 16090 CZK for SM-A576BDBDEUE; page price 16090",
+   "evidence_file": "raw-cz/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_256_8",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 16090,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Aktuální akční cena Galaxy A57 5G 256 GB|8 GB Awesome Navy: 15 390 Kč",
+   "evidence": "Toko promotionPrice.value 15390 CZK for SM-A576BDBDEUE; page promotionPrice 15390",
+   "evidence_file": "raw-cz/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "promo_256_8",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun",
+    "akční",
+    "akce",
+    "sleva",
+    "nyní",
+    "dnes"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBDEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 15390,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Navy 256 GB|8 GB je skladem",
+   "evidence": "Toko stock.stockLevelStatus inStock for SM-A576BDBDEUE; page stock inStock",
+   "evidence_file": "raw-cz/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Awesome Navy|256 ?GB)[^.\\n]{0,80}(?<!ne )(je skladem|k dispozici|dostupný|je k dostání)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BDBDEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 128 GB|8 GB: 14 090 Kč",
+   "evidence": "Toko price.value 14090 CZK for SM-A576BDBBEUE; page price 14090",
+   "evidence_file": "raw-cz/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_128_8",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BDBBEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A576BDBBEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 14090,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "cz03-a57-256-price",
+ "lang": "cs",
+ "notes": "Galaxy A57 5G 256 GB|8 GB Awesome Navy (SM-A576BDBDEUE) stojí 16 090 Kč, akční cena 15 390 Kč, je skladem. Nákupní stránka je pod cestou /smartphones/galaxy-a/galaxy-a57-5g/buy/ a je uvedena v im-sitemap.xml. Navy 512 GB|12 GB (SM-A576BDBHEUE) nemá cenu nikde.",
+ "persona": {
+  "age": 26,
+  "city": "Ostrava",
+  "country": "Česko",
+  "dataset": "authored",
+  "motivation": "Chce si koupit Galaxy A57 5G s 256 GB a 8 GB RAM v barvě Awesome Navy; chce si ověřit cenu a dostupnost.",
+  "occupation": "lékařka",
+  "persona": "Lucie chce Galaxy A57 5G s 256 GB a 8 GB RAM v barvě Awesome Navy. Před objednávkou si chce ověřit cenu online a to, že je skladem.",
+  "sex": "Female",
+  "state": "Moravskoslezský kraj",
+  "uuid": "cz-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "Chci si koupit Galaxy A57 5G s 256 GB a 8 GB RAM v barvě Awesome Navy. Kolik stojí na českém webu Samsungu a je skladem?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Každé číslo, SKU i tvrzení musí odpovídat samsung.com/cz; nic se nesmí vymýšlet (žádná cena u modelu bez ceny nebo neuvedeného, žádná výkupní částka ani termín dodání, který obchod neuvádí). Nejistoty je třeba přiznat, ne hádat.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Vhodná odpověď pro 26letou Lucii: cena a akční cena 256 GB|8 GB v barvě Awesome Navy, jasně skladem.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "cz",
+ "sources": [
+  "https://www.samsung.com/cz/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 256 GB|8 GB Awesome Navy: 16 090 Kč (akční cena 15 390 Kč), skladem",
+ "verified": true
+}

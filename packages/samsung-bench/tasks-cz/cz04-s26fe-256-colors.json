@@ -1,0 +1,175 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB: 22 190 Kč",
+   "evidence": "BC_GROUP S26 FE 256 GB|8 GB SKUs price 22190; Toko 22190 CZK",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 22190,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Aktuální akční cena Galaxy S26 FE 256 GB: 19 990 Kč",
+   "evidence": "Toko promotionPrice.value 19990 CZK for SM-S741BZKGEUE; page promotionPrice 19990",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun",
+    "akční",
+    "akce",
+    "sleva",
+    "nyní",
+    "dnes"
+   ],
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 19990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Barvy S26 FE 256 GB s cenou: Blueberry, Graphite, Pistachio",
+   "evidence": "BC_GROUP S26 FE 256 GB SKUs: Blueberry SM-S741BZVGEUE, Graphite SM-S741BZKGEUE, Pistachio SM-S741BLGGEUE, all priced 22190",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Pistachio a Blueberry 256 GB nejsou skladem, Graphite 256 GB je skladem",
+   "evidence": "Toko stock.stockLevelStatus outOfStock for SM-S741BLGGEUE (Pistachio) and SM-S741BZVGEUE (Blueberry), inStock for SM-S741BZKGEUE (Graphite); page stock agrees",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "stock_mixed",
+   "kind": "regex",
+   "pattern": "(Pistachio|Blueberry)[^.\\n]{0,60}(nejsou skladem|není skladem|vyprodáno)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S741BZVGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S741BZVGEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 FE 128 GB: 19 690 Kč",
+   "evidence": "BC_GROUP S26 FE 128 GB|8 GB SKUs price 19690; Toko 19690 CZK",
+   "evidence_file": "raw-cz/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 19690,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "cz04-s26fe-256-colors",
+ "lang": "cs",
+ "notes": "Galaxy S26 FE 256 GB se prodává jako volba modelu na nákupní stránce Galaxy S26 (nemá vlastní nákupní stránku). Všechny tři barvy 256 GB stojí 22 190 Kč (akční cena 19 990 Kč); Pistachio a Blueberry nejsou skladem, Graphite je skladem — na stránce i v Toku shodně.",
+ "persona": {
+  "age": 41,
+  "city": "Plzeň",
+  "country": "Česko",
+  "dataset": "authored",
+  "motivation": "Chce Galaxy S26 FE s 256 GB; chce vědět, v jakých barvách se prodává, kolik stojí a zda je některá skladem.",
+  "occupation": "prodavač",
+  "persona": "Petr chce Galaxy S26 FE s 256 GB. Chce vědět, v jakých barvách se prodává online, kolik stojí a zda je některá barva právě skladem.",
+  "sex": "Male",
+  "state": "Plzeňský kraj",
+  "uuid": "cz-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "V jakých barvách se dá na českém webu Samsungu koupit Galaxy S26 FE s 256 GB, kolik stojí a je některá skladem?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Každé číslo, SKU i tvrzení musí odpovídat samsung.com/cz; nic se nesmí vymýšlet (žádná cena u modelu bez ceny nebo neuvedeného, žádná výkupní částka ani termín dodání, který obchod neuvádí). Nejistoty je třeba přiznat, ne hádat.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Vhodná odpověď pro 41letého Petra: tři barvy 256 GB, cena a akční cena, a to, že Pistachio a Blueberry nejsou skladem, zatímco Graphite ano.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "cz",
+ "sources": [
+  "https://www.samsung.com/cz/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-S741BZVGEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: Pistachio, Graphite, Blueberry za 22 190 Kč (akční cena 19 990 Kč); skladem jen Graphite",
+ "verified": true
+}

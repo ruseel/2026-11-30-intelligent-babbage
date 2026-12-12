@@ -1,0 +1,117 @@
+[
+ {
+  "code": "SM-A176BZKAEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 49,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "CZK",
+   "value": 7290,
+   "priceType": "BUY",
+   "formattedValue": "7 290,00 Kč",
+   "additionalPriceCurrencies": [],
+   "conversion": 1
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "CZK",
+   "value": 6022.41,
+   "priceType": "BUY",
+   "formattedValue": "6 022,41 Kč",
+   "additionalPriceCurrencies": [],
+   "conversion": 1,
+   "formattedValueNoCurrency": "6 022,41 "
+  },
+  "exVatRrp": {
+   "currencyIso": "CZK",
+   "value": 6022.41,
+   "priceType": "BUY",
+   "formattedValue": "6 022,41 Kč",
+   "additionalPriceCurrencies": [],
+   "conversion": 1,
+   "formattedValueNoCurrency": "6 022,41 "
+  },
+  "exVatTieredPrices": [
+   {
+    "currencyIso": "CZK",
+    "value": 6022.41,
+    "priceType": "BUY",
+    "formattedValue": "6 022,41 Kč",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1,
+    "formattedValueNoCurrency": "6 022,41 "
+   }
+  ],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "SMC",
+     "name": "Samsung Care+",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE",
+   "TRADE_IN",
+   "SIM"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "tieredPrices": [
+   {
+    "currencyIso": "CZK",
+    "value": 7290,
+    "priceType": "BUY",
+    "formattedValue": "7 290,00 Kč",
+    "minQuantity": 1,
+    "additionalPriceCurrencies": [],
+    "conversion": 1,
+    "formattedValueNoCurrency": "7 290,00 "
+   }
+  ],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "cz-weee-tax",
+    "value": 2.38,
+    "absolute": true
+   },
+   {
+    "code": "cz-vat-tax",
+    "value": 21,
+    "absolute": false
+   }
+  ],
+  "addedServices": [
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

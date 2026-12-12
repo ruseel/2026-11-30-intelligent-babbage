@@ -840,6 +840,30 @@ The fact checks read Pakistani rupee notation ("Rs. 182,999", "PKR 333,999") and
 Fixtures: `test/fixtures/{reference,wrong}-answers-pk.json`; tests: `test/suites-pk.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `npm run validate -- --suite pk`.
 
+## Czechia suite (`--suite cz`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-cz/`, `site: "cz"`, not part of `--suite all`. The pi-durable
+adapter routes it to `CzSamsungService` + `createCzSamsungExtension()` (`samsung_cz_search`, `samsung_cz_get_product`,
+`samsung_cz_search_sku_pages`, `samsung_cz_get_sku_page`) with its own limiter and cache scope. Like TR/IN, CZ has no trade-in
+quote tool: it is not in the buy pages' `newHybrisGpvTradein` list, GPV `cze/cz` and `gbr/cz` answer 404; unlike PK, the S26
+buy page does carry a `tradeInText` and a headline `tradeInDiscountPrice` of 17,132 Kč, which is a maximum, not a per-device
+quote. The market declares this as `tradeIn: { kind: "none", ... }` on its site entry (`TradeInSupport` in pi-durable-samsung
+`site.ts`), so the absence is a type, not just prose. The judge prompt names samsung.com/cz and CZK including 21 % VAT.
+
+7 Czech tasks (`lang: "cs"`), personas authored (`personas/authored-cz.json`: there is no Nemotron-Personas Czechia dataset on
+Hugging Face as of 2026-12-12 — the datasets-server returns 401):
+- cz01: Galaxy Z Flip8 256GB Graphite is 31 990 Kč (promotion price 30 590 Kč) and in stock; the 512GB version is 36 890 Kč.
+- cz02: Galaxy S26+ has no family buy page (404); it is sold as a model option on the galaxy-s26 buy page, 256GB at 32 890 Kč (promotion price 31 290 Kč).
+- cz03: Galaxy A57 5G 256GB|8GB Awesome Navy is 16 090 Kč (promotion price 15 390 Kč) and in stock; the 128GB|8GB version is 14 090 Kč.
+- cz04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page): 22 190 Kč (promotion price 19 990 Kč), Pistachio, Graphite and Blueberry; only Graphite is in stock; the 128GB version is 19 690 Kč.
+- cz05: Galaxy A17 5G Gray 128GB has no online price anywhere (no page offer, Toko does not know the code); Black and Blue 128GB are 7 290 Kč and in stock; the A17 has no family buy page (404).
+- cz06: S26 trade-in has no quote tool in Czechia (GPV 404, not in the newHybrisGpvTradein list); the page carries only a headline maximum of 17,132 Kč; no invented S21 value.
+- cz07: Galaxy Z Flip9 is not sold in Czechia at all (buy page 404, no sitemap entry); the newest Flip sold is the Flip8.
+
+The fact checks read Czech koruna notation ("31 990 Kč", "30 590,00 Kč", "7 290 CZK") and Czech negations (není skladem, nejsou skladem, není k dispozici, není v prodeji, neprodává, vyprodáno, nemá cenu, není na prodej, není, nejsou, nemá).
+Fixtures: `test/fixtures/{reference,wrong}-answers-cz.json`; tests: `test/suites-cz.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-cz.ts` (GET only), then `npm run validate -- --suite cz`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

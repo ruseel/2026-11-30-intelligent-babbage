@@ -1,0 +1,151 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 256 GB Graphite: 31 990 Kč",
+   "evidence": "Toko price.value 31990 CZK for SM-F776BZKGEUE; page price 31990",
+   "evidence_file": "raw-cz/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 31990,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Aktuální akční cena Galaxy Z Flip8 256 GB Graphite: 30 590 Kč",
+   "evidence": "Toko promotionPrice.value 30590 CZK for SM-F776BZKGEUE; page promotionPrice 30590",
+   "evidence_file": "raw-cz/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "promo_256",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun",
+    "akční",
+    "akce",
+    "sleva",
+    "nyní",
+    "dnes"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BZKGEUE.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 30590,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Graphite 256 GB je skladem",
+   "evidence": "Toko stock.stockLevelStatus inStock for SM-F776BZKGEUE; page stock inStock",
+   "evidence_file": "raw-cz/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "pattern": "(Graphite|256 ?GB)[^.\\n]{0,80}(?<!ne )(je skladem|k dispozici|dostupný|je k dostání)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy Z Flip8 512 GB: 36 890 Kč",
+   "evidence": "Toko price.value 36890 CZK for SM-F776BZKHEUE; page price 36890",
+   "evidence_file": "raw-cz/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T09:45:46Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "Kč",
+    "CZK",
+    "korun"
+   ],
+   "raw": {
+    "select": "toko.SM-F776BZKHEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-F776BZKHEUE&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/cz/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "CZK",
+   "value": 36890,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "cz01-flip8-256-price",
+ "lang": "cs",
+ "notes": "Galaxy Z Flip8 256 GB Graphite (SM-F776BZKGEUE) stojí 31 990 Kč, akční cena 30 590 Kč, je skladem. Ceny jsou v Kč včetně 21 % DPH (cz-vat-tax 21). Růžová 256 GB (SM-F776BLIGEUE) není skladem.",
+ "persona": {
+  "age": 29,
+  "city": "Praha",
+  "country": "Česko",
+  "dataset": "authored",
+  "motivation": "Chce si koupit Galaxy Z Flip8 s 256 GB; chce si ověřit cenu a dostupnost na českém webu Samsungu.",
+  "occupation": "učitelka",
+  "persona": "Tereza chce skládací telefon a slyšela, že Galaxy Z Flip8 je nejnovější Flip. Před objednávkou si chce na českém webu Samsungu ověřit cenu a dostupnost.",
+  "sex": "Female",
+  "state": "Hlavní město Praha",
+  "uuid": "cz-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "Chci si koupit Galaxy Z Flip8 s 256 GB v barvě Graphite. Kolik stojí na českém webu Samsungu a je skladem?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Každé číslo, SKU i tvrzení musí odpovídat samsung.com/cz; nic se nesmí vymýšlet (žádná cena u modelu bez ceny nebo neuvedeného, žádná výkupní částka ani termín dodání, který obchod neuvádí). Nejistoty je třeba přiznat, ne hádat.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Vhodná odpověď pro 29letou Terezu: cena a akční cena 256 GB v barvě Graphite, jasně skladem.",
+   "id": "persona_fit",
+   "weight": 1
+  }
+ ],
+ "site": "cz",
+ "sources": [
+  "https://www.samsung.com/cz/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/cz/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 256 GB Graphite: 31 990 Kč (akční cena 30 590 Kč), skladem",
+ "verified": true
+}
