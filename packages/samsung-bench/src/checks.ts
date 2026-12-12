@@ -141,6 +141,12 @@ export function extractNumbers(text: string): NumberHit[] {
     const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
+  // Moroccan dirham notation groups thousands with a space ("10 990 MAD", "7 990,01 DH") as well as a dot ("14.990,00 DH").
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:MAD\b|DH\b|dirhams?))/gi)) {
+    if (!/[.\s]/.test(m[1]!) && m[2] === undefined) continue; // plain "1000 DH": the general pattern reads it
+    const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
   // Dutch euro notation puts the currency first ("€ 1.299", "€ 1.299,00", "€ 309"); thousands group with a dot.
   // The same loop also reads the Irish/English style ("€1,339.00", "€55.79"): commas group thousands and a dot
   // carries the decimals, so a comma after exactly three digits is a thousands separator, not a decimal comma.

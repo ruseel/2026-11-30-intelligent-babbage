@@ -28,6 +28,12 @@ export type AemTokoSite = {
   pageRoot: string;
   /** Toko Commerce origin. JP, CA, DE and UK: api.shop.samsung.com; CN: newBcStoreDomain. */
   tokoOrigin: string;
+  /**
+   * The Toko store code, when it differs from the AEM `siteCode`: the shared North Africa AEM site is `n_africa`
+   * but its Toko store is Morocco's (`ma`) — `…/v2/n_africa/products` is a 503 DNS failure while `…/v2/ma/products`
+   * answers 200. Every other market leaves it unset and uses `siteCode`.
+   */
+  tokoSiteCode?: string;
   /** Trade-in quote support: GPV on the sites in the page's newHybrisGpvTradein list, `none` (with the checked reason) everywhere else. Required, so every market declares it. */
   tradeIn: TradeInSupport;
   /** Child sitemaps to read besides b2c-sitemap and im-sitemap, relative to pageRoot. CA, DE and UK list their family /buy/ pages only in top_sitemap.xml. */
@@ -250,8 +256,26 @@ export type AemTokoSite = {
  * S26 FE has none either (sold as an OPT-015 option of the galaxy-s26 page and through per-SKU pages whose offer price is the
  * promotion price). S26 256 GB Pink Gold and Silver Shadow, S26 Ultra 512 GB Black and Silver Shadow and A57 Navy 256 GB|12 GB
  * have no page price but Toko lists them as ARCHIVED (with a price), so a "no online price" fact must be framed as "no price
- * on the buy page". Every priced S26/S26+/S26 FE/S26 Ultra/A57 SKU carries a promotion price. Akamai intermittently 403s
+ * on the buy page\". Every priced S26/S26+/S26 FE/S26 Ultra/A57 SKU carries a promotion price. Akamai intermittently 403s
  * individual PK URLs (an A17 per-SKU page); a retry answers 200.
+ * N_AFRICA, checked 2026-12-12: the shared North Africa AEM site (Algérie, Maroc, Tunisie all link to
+ * samsung.com/n_africa/, French, siteCode n_africa, lang fr-MA, title "Samsung Maroc"); /dz/, /ma/ and /tn/ are all
+ * 404, so there is no standalone Algerian site. The store is Morocco's: buy pages carry priceCurrency MAD, Toko
+ * answers only under /v2/ma (api.shop.samsung.com/…/v2/n_africa is a 503 DNS failure, p1-smi-api-cdn 400
+ * InvalidResourceError for /v2/n_africa), cart/account links point to shop.samsung.com/ma, and every SKU code ends
+ * in MWD. There are no DZD amounts anywhere on the site, so ground truth is in MAD and must say so. Toko taxInfos
+ * carry ma-vat-tax 20 (prices include 20 % Moroccan VAT). n_africa is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); sku-devices mar/n_africa, dza/n_africa, tun/n_africa and gbr/n_africa are all 404s.
+ * The /offer/mobile-trade-in/ page is program info only: a 1 000 DH supplement on the trade-in value when buying a
+ * Galaxy S25 series phone, with no per-device amounts, so n_africa has no exchange entry. The Flip8 and Flip9 are
+ * not sold (buy pages 404, no sitemap entry); the newest Flip listed is the Flip6, whose buy URL answers 301 to the
+ * Galaxy Z series listing page, which has no BC_GROUP and no prices. The S26 / S26 Ultra family buy pages are only in top_sitemap.xml; the A57 family buy page
+ * (/smartphones/galaxy-a/galaxy-a57-5g/buy/) is listed in im-sitemap.xml, which also lists the A17 5G per-SKU pages;
+ * A17 5G has no family buy page (404). The S26 FE has no family buy page either (sold as an OPT-015 model option of
+ * the galaxy-s26 page and through three per-SKU pages). Unpriced SKUs (S26+ 256 GB Cobalt Violet and Black, S26
+ * 256 GB Cobalt Violet, S26 512 GB Cobalt Violet and Black, S26 FE 256 GB Graphite, S26 Ultra 256 GB Pink Gold and
+ * 1 TB Black/Sky Blue) have no page price and Toko answers skeleton entries for them, not ARCHIVED with a price.
+ * Akamai intermittently 403s individual n_africa URLs (an S26 FE per-SKU page, the S25 buy page); a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -285,6 +309,7 @@ export const AEM_TOKO_SITES = {
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   hk: { siteCode: "hk", pageRoot: "https://www.samsung.com/hk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "hk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices hkg/hk and gbr/hk are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },
+  n_africa: { siteCode: "n_africa", pageRoot: "https://www.samsung.com/n_africa/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "ma", tradeIn: { kind: "none", reason: "n_africa is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mar/n_africa, dza/n_africa, tun/n_africa and gbr/n_africa are all 404s" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**

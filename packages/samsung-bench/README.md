@@ -840,6 +840,34 @@ The fact checks read Pakistani rupee notation ("Rs. 182,999", "PKR 333,999") and
 Fixtures: `test/fixtures/{reference,wrong}-answers-pk.json`; tests: `test/suites-pk.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `npm run validate -- --suite pk`.
 
+## North Africa suite (`--suite n_africa`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-n_africa/`, `site: "n_africa"`, not part of `--suite all`. The pi-durable
+adapter routes it to `NAfricaSamsungService` + `createNAfricaSamsungExtension()` (`samsung_n_africa_search`, `samsung_n_africa_get_product`,
+`samsung_n_africa_search_sku_pages`, `samsung_n_africa_get_sku_page`) with its own limiter and cache scope. The storefront is shared:
+Algérie, Maroc and Tunisie all link to samsung.com/n_africa (French), and the reference country is Algeria (the largest GDP of the
+three) — but the online store is Morocco's: prices are in MAD (not DZD), the Toko store code is `ma` (the AEM site code is `n_africa`,
+and `/v2/n_africa/products` answers 503 DNS failure while `/v2/ma/products` answers 200), and prices include 20 % Moroccan VAT.
+The pi-durable site entry carries this as `tokoSiteCode: "ma"`. Like PK, N_AFRICA has no trade-in quote tool: it is not in the buy pages'
+`newHybrisGpvTradein` list, GPV `mar`/`dza`/`tun`/`gbr` sku-devices answer 404, and the buy pages carry `tradeinUse: "N"`; the market
+declares this as `tradeIn: { kind: "none", ... }` on its site entry (`TradeInSupport` in pi-durable-samsung `site.ts`), so the absence
+is a type, not just prose. The trade-in offer page advertises a 1,000 DH supplement on buying a Galaxy S25 series phone, which is a
+headline, not a per-device quote. The judge prompt names samsung.com/n_africa and MAD including 20 % VAT.
+
+7 French tasks (`lang: "fr"`), personas authored (`personas/authored-n_africa.json`: there is no Nemotron-Personas Algeria/Morocco/
+Tunisia/North-Africa dataset on Hugging Face as of 2026-12-12):
+- n_africa01: Galaxy Z Flip8 is not sold on the North Africa storefront (buy page 404, no sitemap entry); the newest Flip listed is the Flip6, whose buy URL answers 301 to the Galaxy Z series listing page (no BC_GROUP, no prices).
+- n_africa02: Galaxy S26 256 Go Cobalt Violet has no price on the buy page (Toko lists it as a skeleton entry, not ARCHIVED); the S26 256 Go Black is 10 990 MAD (promotion 9 980 MAD) and in stock.
+- n_africa03: Galaxy A57 5G 256 Go Awesome Gray is 6 249 MAD with no promotion; the 256 Go colours are Awesome Gray, Awesome IcyBlue, Awesome Lilac and Awesome Navy; Gray is out of stock.
+- n_africa04: S26 FE 256 Go price and colours (sold as a model option on the galaxy-s26 buy page): 7990.01 MAD, Blueberry and Pistachio with a price; Graphite 256 Go has no page price and no Toko entry; Blueberry is out of stock.
+- n_africa05: Galaxy A17 5G 128 Go Black (4 Go RAM) is 2749.01 MAD and in stock, orderable online (no family buy page; per-SKU pages and Toko); the 256 Go Black is 4 249 MAD.
+- n_africa06: S25 trade-in has no quote tool (GPV 404, not in the newHybrisGpvTradein list); the offer page announces a 1,000 DH supplement on buying a Galaxy S25, which is not an S21 value — no invented S21 amount.
+- n_africa07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Moroccan dirham notation ("10 990 MAD", "7 990,01 DH", "7990.01 MAD") and French negations (pas de prix, pas en stock, rupture de stock, n'est pas vendu).
+Fixtures: `test/fixtures/{reference,wrong}-answers-n_africa.json`; tests: `test/suites-n_africa.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-n_africa.ts` (GET only), then `npm run validate -- --suite n_africa`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
