@@ -354,6 +354,29 @@ The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Tu
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
 
+## Saudi Arabia suite (`--suite sa`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au and tr: `tasks-sa/`, `site: "sa"`, not part of `--suite all`. The pi-durable
+adapter routes it to `SaSamsungService` + `createSaSamsungExtension()` (`samsung_sa_search`, `samsung_sa_get_product`,
+`samsung_sa_search_sku_pages`, `samsung_sa_get_sku_page`) with its own limiter and cache scope. There is no SA trade-in tool:
+no public GET endpoint quotes a device (SA is not in the buy pages' `newHybrisGpvTradein` list, GPV `sau/sa` answers 404).
+The judge prompt names samsung.com/sa and SAR including 15 % VAT. The site default is Arabic (`lang="ar-SA"`, RTL); the tasks
+are in Arabic (`lang: "ar"`), and the service does not use the `/sa_en/` English mirror.
+
+7 Arabic tasks (`lang: "ar"`), personas authored (`personas/authored-sa.json`: there is no Nemotron-Personas Saudi Arabia dataset on
+Hugging Face as of 2026-12-12):
+- sa01: Galaxy Z Flip8 has no online price at all (all 8 SKUs priceless on the page and in Toko); the 256 GB colours are أخضر فاتح، زهري، جرافيتي، كريمي.
+- sa02: Galaxy S26 512 GB ذهبي وردي is 5,299 SAR and in stock; S26 256 GB has no online price; S26+ 256 GB is 5,049 SAR.
+- sa03: Galaxy A57 5G ليلكي أوسوم 256 GB / 12 GB RAM is 2,349 SAR and in stock; the 128 GB version is 1,799 SAR. The priced 256 GB / 12 GB colours are كحلي أوسوم and ليلكي أوسوم (the 256 GB / 8 GB variant is 2,099 SAR — a different SKU).
+- sa04: S26 FE 256 GB list 3,199 SAR / promotion 2,949 SAR (the per-SKU page's JSON-LD offer is the promotion price); colours فستقي، جرافيتي، أزرق بلوبيري; 512 GB list 3,999 SAR. No same-day shipping fact: Toko shippingETA is null for SA SKUs.
+- sa05: Galaxy A57 5G كحلي أوسوم 128 GB has no online price (SM-A576BDBMMEA): per-SKU page with a schema.org Product but no offer, and no Toko price.
+- sa06: trade-in for an S21: only the buy page's headline maximum of 3,085 SAR (tradeInDiscountPrice; the A57 page shows 2,945 SAR), no device quote (capability boundary).
+- sa07: Galaxy Z Flip9 is not sold.
+
+The fact checks read SAR notation ("5,299 ريال", "5299 SAR") including Arabic-Indic digits and the Arabic thousands separator (٥٬٢٩٩ → 5,299), and Arabic negations (غير متوفر، غير متاح، غير موجود، لا يوجد، لا يتوفر، نفد من المخزون، ليس).
+Fixtures: `test/fixtures/{reference,wrong}-answers-sa.json`; tests: `test/suites-sa.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-sa.ts` (GET only), then `npm run validate -- --suite sa`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -28,7 +28,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 // The raw evidence dumps (ground-truth/raw, raw-kr) are Samsung content and not committed; regenerate with `npm run refresh -- --write` / `npm run snapshot:kr`.
 const RAW = join(ROOT, "ground-truth", "raw");
 const RAW_KR = join(ROOT, "ground-truth", "raw-kr");
-const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca"), "raw-de/": join(ROOT, "ground-truth", "raw-de"), "raw-fr/": join(ROOT, "ground-truth", "raw-fr"), "raw-it/": join(ROOT, "ground-truth", "raw-it"), "raw-tr/": join(ROOT, "ground-truth", "raw-tr"), "raw-in/": join(ROOT, "ground-truth", "raw-in"), "raw-au/": join(ROOT, "ground-truth", "raw-au"), "raw-uk/": join(ROOT, "ground-truth", "raw-uk"), "raw-br/": join(ROOT, "ground-truth", "raw-br") };
+const RAW_MARKET: Record<string, string> = { "raw-jp/": join(ROOT, "ground-truth", "raw-jp"), "raw-cn/": join(ROOT, "ground-truth", "raw-cn"), "raw-ca/": join(ROOT, "ground-truth", "raw-ca"), "raw-de/": join(ROOT, "ground-truth", "raw-de"), "raw-fr/": join(ROOT, "ground-truth", "raw-fr"), "raw-it/": join(ROOT, "ground-truth", "raw-it"), "raw-tr/": join(ROOT, "ground-truth", "raw-tr"), "raw-sa/": join(ROOT, "ground-truth", "raw-sa"), "raw-in/": join(ROOT, "ground-truth", "raw-in"), "raw-au/": join(ROOT, "ground-truth", "raw-au"), "raw-uk/": join(ROOT, "ground-truth", "raw-uk"), "raw-br/": join(ROOT, "ground-truth", "raw-br") };
 if (!existsSync(RAW) && !existsSync(RAW_KR)) console.log("note: ground-truth/raw* not present; skipping evidence_file existence checks");
 /** Only require an evidence dump when its catalog directory is in the checkout. raw/ existing must not fail facts that still point at raw-kr/ or legacy webfetch excerpts. */
 function evidenceFileMissing(file: string): boolean {
@@ -40,7 +40,7 @@ function evidenceFileMissing(file: string): boolean {
 }
 /** samsung.com/us pages, the US buy pages' Compare-section data on Samsung's asset CDN, or Samsung's US order-help articles (return policy) */
 const US_SOURCE = /^https:\/\/(?:www\.samsung\.com\/us\/|asset\.ecom\.samsung\.com\/public\/configurator-pdp\/|order-help\.us\.samsung\.com\/articles\/)/;
-type Spec = { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "pt" | "tr"; source: RegExp };
+type Spec = { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "pt" | "tr" | "ar"; source: RegExp };
 const SPEC: Record<SuiteName, Spec> = {
   us: { count: 46, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en", source: US_SOURCE },
   kr: { count: 35, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko", source: US_SOURCE },
@@ -61,12 +61,14 @@ const SPEC: Record<SuiteName, Spec> = {
   au: { count: 7, personas: "authored-au.json", dataset: "authored", fixtures: "reference-answers-au.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/au\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/au\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/aus\/)/ },
   // samsung.com/tr pages, the Toko products API its buy pages call (on the p1-smi CDN host), and the GPV trade-in API (which answers 404 for TR)
   tr: { count: 7, personas: "authored-tr.json", dataset: "authored", fixtures: "reference-answers-tr.json", lang: "tr", source: /^https:\/\/(?:www\.samsung\.com\/tr\/|p1-smi-api-cdn\.shop\.samsung\.com\/tokocommercewebservices\/v2\/tr\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/tur\/)/ },
+  // samsung.com/sa pages, the Toko products API its buy pages call, and the GPV trade-in API (404 for SA: no trade-in tool)
+  sa: { count: 7, personas: "authored-sa.json", dataset: "authored", fixtures: "reference-answers-sa.json", lang: "ar", source: /^https:\/\/(?:www\.samsung\.com\/sa\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/sa\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/sau\/)/ },
   // samsung.com/uk pages, the Toko products API its buy pages call, and the GPV trade-in API its buy pages offer
   uk: { count: 7, personas: "sampled-uk.json", dataset: "nvidia/Nemotron-Personas-UK", fixtures: "reference-answers-uk.json", lang: "en", source: /^https:\/\/(?:www\.samsung\.com\/uk\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/uk\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/gbr\/)/ },
   // shop.samsung.com/br pages and the VTEX catalog API its product pages call
   br: { count: 7, personas: "sampled-br.json", dataset: "nvidia/Nemotron-Personas-Brazil", fixtures: "reference-answers-br.json", lang: "pt", source: /^https:\/\/(?:shop\.samsung\.com\/br\/|www\.samsung\.com\/br\/)/ },
 };
-/** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese, German function words for German, French function words for French, Italian function words for Italian, Portuguese function words for Portuguese, Turkish function words for Turkish). */
+/** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese, German function words for German, French function words for French, Italian function words for Italian, Portuguese function words for Portuguese, Turkish function words for Turkish, Arabic script for Arabic). */
 const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
   ko: { re: /[\uac00-\ud7a3]/, name: "Korean" },
   ja: { re: /[\u3040-\u30ff]/, name: "Japanese" },
@@ -76,11 +78,12 @@ const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
   it: { re: /\b(?:io|che|di|e|il|la|lo|gli|le|non|per|con|quanto|costa|disponibile|venduto)\b/i, name: "Italian" },
   pt: { re: /\b(?:eu|e|é|o|a|os|as|de|do|da|dos|das|não|que|qual|quanto|como|para|com|em|por)\b/i, name: "Portuguese" },
   tr: { re: /\b(?:ne kadar|kaç|fiyat|lira|stokta|almak istiyorum|satılıyor)\b/i, name: "Turkish" },
+  ar: { re: /[\u0600-\u06ff]/, name: "Arabic" },
 };
 type DigestEntry = { suite: string; url: string; select: string; expected: RawValue; got: RawValue; ok: boolean };
 const DIGEST_PATH = join(ROOT, "ground-truth", "raw-crosscheck.json");
 const digest: Record<string, DigestEntry> = existsSync(DIGEST_PATH) ? JSON.parse(readFileSync(DIGEST_PATH, "utf8")).entries : {};
-const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "in", "it", "au", "tr", "uk", "br"]);
+const RAW_SUITES = new Set<SuiteName>(["jp", "cn", "ca", "de", "fr", "in", "it", "au", "tr", "sa", "uk", "br"]);
 const si = process.argv.indexOf("--suite");
 const arg = si >= 0 ? process.argv[si + 1]! : "all";
 const suites = (arg === "all" ? SUITE_NAMES : arg.split(",")) as SuiteName[];
