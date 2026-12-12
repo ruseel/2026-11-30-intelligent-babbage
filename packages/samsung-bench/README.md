@@ -468,6 +468,30 @@ The fact checks read Mexican peso notation ("$32,999.00", "$4,599.01") and Spani
 Fixtures: `test/fixtures/{reference,wrong}-answers-mx.json`; tests: `test/suites-mx.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-mx.ts` (GET only), then `npm run validate -- --suite mx`.
 
+## Poland suite (`--suite pl`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, br and tr: `tasks-pl/`, `site: "pl"`, not part of `--suite all`. The pi-durable
+adapter routes it to `PlSamsungService` + `createPlSamsungExtension()` (`samsung_pl_search`, `samsung_pl_get_product`,
+`samsung_pl_search_sku_pages`, `samsung_pl_get_sku_page`) with its own limiter and cache scope. There is no PL trade-in tool:
+no public GET endpoint quotes a device (PL is not in the buy pages' `newHybrisGpvTradein` list, GPV `pol/pl` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/pl and PLN including 23 % VAT.
+
+7 Polish tasks (`lang: "pl"`), personas authored (`personas/authored-pl.json`: there is no Nemotron-Personas Poland dataset on
+Hugging Face as of 2026-12-12):
+- pl01: Flip8 256GB Zielony is 5.699 zł (in promotion 5.419 zł) and in stock; the priced 256GB colours are Zielony, Różowy, Grafitowy and Kremowy.
+- pl02: Galaxy S26+ 256GB Biały is 5.999 zł (in promotion 5.599 zł) and in stock — the exception on the page, since the other five 256GB colours promote at 5.409 zł.
+- pl03: Galaxy A57 5G 256GB Szary is 2.879 zł (in promotion 2.449 zł) and in stock; the 128GB version is 2.529 zł (in promotion 2.159 zł).
+- pl04: S26 FE 256GB Niebieski is 3.899 zł (in promotion 3.519 zł) and in stock; the colours are Jasnozielony, Czarny and Niebieski (sold as a model option on the galaxy-s26 buy page).
+- pl05: Galaxy A17 5G 128GB Czarny is 1.299 zł (in promotion 919 zł) but out of stock; the 256GB version has no online price. The Gray 128GB per-SKU page's schema.org offer (1.199 zł) is stale and disagrees with Toko live (promotion 1.069 zł); Toko is authoritative.
+- pl06: trade-in for an S21: only the page's general "Program Odkup — nawet do 3.000 zł" notice (tradeInText), no device quote (capability boundary).
+- pl07: Galaxy Z Flip9 is not sold.
+
+Unlike TR, every checked PL SKU has a promotion price below its list price, so the tasks grade list and promotion prices separately.
+The fact checks read Polish zloty notation ("5 699 zł", "5 419,00 zł", "3 489,01 zł") and Polish negations (niedostępny, brak w magazynie, wyprzedany, nie jest sprzedawany, brak ceny, nie ma ceny).
+Fixtures: `test/fixtures/{reference,wrong}-answers-pl.json`; tests: `test/suites-pl.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pl.ts` (GET only), then `npm run validate -- --suite pl`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

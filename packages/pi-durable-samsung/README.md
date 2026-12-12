@@ -112,6 +112,13 @@ src/markets/uk/        UkSamsungService, createUkSamsungExtension(): samsung_uk_
                        for models sold from per-SKU pages only (Galaxy A17: schema.org Product offer + Toko live), and
                        samsung_uk_get_trade_in on the GPV sku-devices price map (discount_range min/max, not JP's condition
                        tiers). GBP including 20 % VAT. Export "pi-durable-samsung/uk".
+src/markets/pl/        PlSamsungService, createPlSamsungExtension(): samsung_pl_search / samsung_pl_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml, the Galaxy A57 5G buy page under /galaxy-a/ in
+                       im-sitemap.xml), samsung_pl_search_sku_pages / samsung_pl_get_sku_page for models sold from per-SKU
+                       pages only (Galaxy A17 5G; Galaxy Z Flip9 is not sold). PLN including 23 % VAT. Every checked PL SKU
+                       has a promotion price below its list price. No trade-in: PL values only come from the buy page's
+                       interactive flow (GPV pol/pl answers 404); the pages carry only a general Program Odkup notice (up to
+                       3,000 zł). Export "pi-durable-samsung/pl".
 src/platforms/vtex/    VTEX storefronts (br) in the catalog API's own field names: shop sitemap product list, PDP pages
                        (productId + Troca Smart maximum from the runtime JSON), public catalog search API
                        (fq=productId: / fq=alternateIds_RefId:). Export "pi-durable-samsung/vtex".

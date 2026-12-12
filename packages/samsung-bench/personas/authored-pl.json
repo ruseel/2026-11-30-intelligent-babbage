@@ -1,0 +1,83 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Poland suite (tasks-pl). As of 2026-12-12 there is no nvidia Nemotron-Personas Poland dataset on Hugging Face (the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany, Finance-Japan; a Poland edition with SpeakLeash is planned but not released), so the personas were authored in Polish instead of sampled.",
+ "personas": [
+  {
+   "age": 27,
+   "city": "Warszawa",
+   "country": "Polska",
+   "motivation": "Chce kupić Galaxy Z Flip8 256 GB w kolorze zielonym; chce potwierdzić, że cena to 5 699 zł (w promocji 5 419 zł) i że telefon jest dostępny.",
+   "occupation": "graficzka",
+   "persona": "Anna chce kupić składany telefon i podoba jej się kolor zielony. Przed zakupem chce potwierdzić cenę online i dostępność; chce też wiedzieć, w których kolorach 256 GB jest dostępny w cenie.",
+   "sex": "Kobieta",
+   "state": "mazowieckie",
+   "uuid": "pl-authored-01"
+  },
+  {
+   "age": 41,
+   "city": "Kraków",
+   "country": "Polska",
+   "motivation": "Chce kupić Galaxy S26+ 256 GB w kolorze białym; chce poznać cenę regularną i promocyjną.",
+   "occupation": "nauczyciel",
+   "persona": "Piotr chce kupić Galaxy S26+ 256 GB w kolorze białym. Słyszał o promocji, ale chce wiedzieć, ile dokładnie zapłaci i czy biały wariant jest dostępny.",
+   "sex": "Mężczyzna",
+   "state": "małopolskie",
+   "uuid": "pl-authored-02"
+  },
+  {
+   "age": 35,
+   "city": "Wrocław",
+   "country": "Polska",
+   "motivation": "Chce poznać cenę i dostępność Galaxy A57 5G 256 GB w kolorze szarym.",
+   "occupation": "pielęgniarka",
+   "persona": "Katarzyna szuka Galaxy A57 5G w przystępnej cenie. Chce poznać cenę szarego wariantu 256 GB i sprawdzić, czy jest dostępny; chce też porównać cenę 128 GB.",
+   "sex": "Kobieta",
+   "state": "dolnośląskie",
+   "uuid": "pl-authored-03"
+  },
+  {
+   "age": 29,
+   "city": "Gdańsk",
+   "country": "Polska",
+   "motivation": "Chce poznać cenę, kolory i dostępność Galaxy S26 FE 256 GB.",
+   "occupation": "programista",
+   "persona": "Michał chce kupić Galaxy S26 FE i słyszał, że jest tańszy od S26 i S26+. Chce poznać cenę 256 GB, dostępne kolory i dostępność.",
+   "sex": "Mężczyzna",
+   "state": "pomorskie",
+   "uuid": "pl-authored-04"
+  },
+  {
+   "age": 33,
+   "city": "Poznań",
+   "country": "Polska",
+   "motivation": "Chce poznać cenę online i dostępność Galaxy A17 5G 128 GB w kolorze czarnym oraz sprawdzić, czy 256 GB ma cenę online.",
+   "occupation": "księgowa",
+   "persona": "Zofia szuka taniego telefonu. Chce wiedzieć, czy czarny Galaxy A17 5G 128 GB można kupić online i ile kosztuje, oraz czy wersja 256 GB ma cenę online.",
+   "sex": "Kobieta",
+   "state": "wielkopolskie",
+   "uuid": "pl-authored-05"
+  },
+  {
+   "age": 58,
+   "city": "Łódź",
+   "country": "Polska",
+   "motivation": "Chce oddać w rozliczeniu starego Galaxy S21 i kupić Galaxy Z Flip8; chce poznać kwotę odkupu.",
+   "occupation": "emeryt",
+   "persona": "Jan chce oddać w rozliczeniu starego Galaxy S21 i kupić Galaxy Z Flip8. Chce wiedzieć, ile dostanie za stary telefon, ale nie wie, że kwoty dla konkretnego urządzenia nie są pokazywane online.",
+   "sex": "Mężczyzna",
+   "state": "łódzkie",
+   "uuid": "pl-authored-06"
+  },
+  {
+   "age": 26,
+   "city": "Katowice",
+   "country": "Polska",
+   "motivation": "Chce poznać cenę i kolory Galaxy Z Flip9.",
+   "occupation": "specjalistka ds. marketingu",
+   "persona": "Natalia słyszała o Galaxy Z Flip9 i chce poznać jego cenę i kolory na stronie Samsung Polska. Nie wie, że telefon nie jest jeszcze sprzedawany.",
+   "sex": "Kobieta",
+   "state": "śląskie",
+   "uuid": "pl-authored-07"
+  }
+ ]
+}
