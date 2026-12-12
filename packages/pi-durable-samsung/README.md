@@ -100,6 +100,13 @@ src/markets/br/        BrSamsungService, createBrSamsungExtension(): samsung_br_
                        PDP). BRL consumer prices with Brazilian taxes embedded (no VAT breakdown); Pix at sight is 10 %
                        below the card price. No trade-in tool: only the PDP's general Troca Smart maximum is public.
                        Export "pi-durable-samsung/br".
+src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_search / samsung_nl_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_nl_search_sku_pages / samsung_nl_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like FR;
+                       the A17 family buy page is a 404), and samsung_nl_get_trade_in on the GPV sku-devices price map
+                       (discount_range min/max like UK, but estimated_discount.exchange_discount is a single amount, €0 for
+                       every device). EUR including 21 % VAT (plus a nl-copy-tax 5.7 absolute entry in taxInfos). Toko lives
+                       on api.shop.samsung.com (the p1-smi CDN host is a 400 for nl). Export "pi-durable-samsung/nl".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

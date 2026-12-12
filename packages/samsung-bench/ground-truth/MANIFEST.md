@@ -261,6 +261,7 @@ The TR personas are authored (`personas/authored-tr.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
+## Netherlands suite (tasks-nl/) — raw-nl/
 
 ## Saudi Arabia suite (tasks-sa/) — raw-sa/
 
@@ -294,10 +295,37 @@ The SA personas are authored (`personas/authored-sa.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
+Fetched 2026-12-12 05:16–05:30 UTC (14:16–14:30 KST) with GET requests only, through `NlSamsungService`
+(`scripts/snapshot-nl.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAAEUB.json` (Galaxy A17 5G Gray 128 GB:
+page offer € 299, inStock), `lib_sku_SM-A576BDBBEUB.json` (Galaxy A57 5G Navy 128 GB: € 579, inStock),
+`lib_sku_SM-A576BZADEUB.json` (Galaxy A57 5G Gray 256 GB: € 659, inStock) and `lib_sku_SM-S741BZVGEUB.json`
+(Galaxy S26 FE Blueberry 256 GB: € 899, inStock), plus `lib_trade-in_SM-F776BZKGEUB_all.json` (GPV sku-devices for the
+Flip8 256 GB Graphite: 379 devices). 25 facts, all verified. Source URLs: www.samsung.com/nl/ buy and per-SKU pages and
+Toko `api.shop.samsung.com/tokocommercewebservices/v2/nl/products?fields=SIMPLE_INFO`. Prices are EUR including 21 % VAT
+(`taxInfos`: nl-vat-tax 21, plus nl-copy-tax 5.7 absolute).
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, sa, uk, br) — raw-crosscheck.json
+Unlike DE/FR/IT/AU/TR, NL is a GPV trade-in site: it is in the buy pages' `newHybrisGpvTradein` list, and GPV
+`nld/trade-in/sku-devices/nl/<code>` returns a 379-device price map (discount_range min/max like UK, but
+estimated_discount.exchange_discount is a single amount, €0 for every device). Top credit: Galaxy Z Fold7 1TB € 701
+(min € 175); iPhone 15 Pro 128GB € 309 (min € 77).
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, SA, UK and BR
+The A17 5G DOES have online prices in the Netherlands (Gray/Blue/Black 128 GB, € 299 each, inStock), but it has no family buy
+page (404): it is sold only through per-SKU pages. The S26+ 256 GB SKUs and the S26+ 512 GB Pink Gold SKU and the A57 5G
+512 GB Awesome Lilac SKU have no price on the buy page, but Toko still lists them as ARCHIVED with a price (€ 1.349,
+€ 1.549 and € 549; the A57 512 Lilac is outOfStock) — so the "no price" tasks are framed as "no price on the buy page",
+not "Toko does not list it". The Flip9 has no buy page (404) and no sitemap entry; the current Flip model is the Flip8.
+Toko shippingETA is empty for the checked NL SKUs, so no shipping fact is graded.
+
+Not graded: trade-in amounts per device beyond the iPhone 15 Pro 128GB quote in nl06, installments and offers.
+The NL personas are authored (`personas/authored-nl.json`): there is no Nemotron-Personas Netherlands dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, sa, uk, br, nl) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, SA, UK, BR and NL
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -308,7 +336,7 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 230 entries.
+all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. SA run 2026-12-12 05:25 UTC (14:25 KST): 22 bindings, all match. Merged digest: 230 entries. NL run 2026-12-12 05:26 UTC (14:26 KST): 22 bindings, all match. Merged digest: 252 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
