@@ -262,9 +262,42 @@ The TR personas are authored (`personas/authored-tr.json`): there is no Nemotron
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
 
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br) — raw-crosscheck.json
+## Poland suite (tasks-pl/) — raw-pl/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK and BR
+Fetched 2026-12-12 05:52–05:53 UTC (14:52–14:53 KST) with GET requests only, through `PlSamsungService`
+(`scripts/snapshot-pl.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAAEUE.json` (Galaxy A17 5G Gray 128 GB:
+page offer 1.199 zł inStock, Toko live 1.299 zł / promotion 1.069 zł inStock — the page offer is stale),
+`lib_sku_SM-A176BZBAEUE.json` (Blue 128 GB: promotion 1.069 zł inStock), `lib_sku_SM-A176BZKAEUE.json` (Black 128 GB:
+promotion 919 zł outOfStock), `lib_sku_SM-A176BZADEUE.json`, `lib_sku_SM-A176BZBDEUE.json` and
+`lib_sku_SM-A176BZKDEUE.json` (Galaxy A17 5G 256 GB: no offer, Toko skeleton entry with no price),
+`lib_sku_SM-A576BDBBEUE.json` (Galaxy A57 5G Navy 128 GB: page offer 2.159 zł inStock, Toko live 2.529 zł / promotion
+2.159 zł inStock), `lib_sku_SM-A576BZADEUE.json` (Galaxy A57 5G Gray 256 GB: 2.879 zł / promotion 2.449 zł inStock) and
+`lib_sku_SM-S741BZVGEUE.json` (Galaxy S26 FE Blueberry 256 GB: 3.899 zł / promotion 3.519 zł inStock, no shippingETA).
+26 facts, all verified. Source URLs: www.samsung.com/pl/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/pl/products?fields=SIMPLE_INFO`. Prices are PLN including 23 % VAT
+(`taxInfos`: pl-vat-tax 23).
+
+Unlike TR, every checked PL SKU has a promotion price below its list price, so the tasks grade list and promotion prices
+separately. The A17 5G has no family buy page (404) and is sold only from per-SKU pages; the Galaxy Z Flip9 has no buy
+page (404, not sold in Poland). The S26 FE is an OPT-015 model option of the galaxy-s26 buy page (128/256 GB in three
+colours, 512 GB only in Czarny). S26+ 256 GB Biały promotes at 5.599 zł while the other five colours promote at 5.409 zł,
+all from a 5.999 zł list price. Toko shippingETA is empty for the checked PL SKUs, so no shipping fact is graded.
+
+Not graded: trade-in amounts per device (PL is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices pol/pl
+returns 404 Resource not found; the only public figure is the buy page's tradeInText, "Program Odkup – nawet do 3000 zł"
+on Flip8, with no tradeInDiscountPrice), installments and offers. The A57 buy page's tradeInText also carries a holiday
+code "HOLIDAY-ODKUP" (extra 150 zł off, valid to 2026-12-13), which is not graded.
+The PL personas are authored (`personas/authored-pl.json`): there is no Nemotron-Personas Poland dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12; a Poland edition with SpeakLeash is planned but not released); sampling was not possible, so 7 personas were
+written for the suite.
+
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, uk, br, pl) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, UK, BR and PL
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -275,7 +308,7 @@ with the same selector, and the fact's value has not changed since. Run 2026-12-
 bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries.
+all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. PL run 2026-12-12 05:59:11 UTC (14:59 KST): 24 bindings, all match. Merged digest: 232 entries.
 
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 

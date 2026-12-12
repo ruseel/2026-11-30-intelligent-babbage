@@ -4,7 +4,7 @@
  * Options:
  *   --adapter <spec>      mock:oracle (default) | mock:naive | cli:<cmd> | module:<file>#<fn> | pi-retrieval | pi-durable
  *   --run-id <id>         default: <adapter>-<timestamp>. An id is used once: reusing one is refused unless --overwrite
- *   --suite us|kr|jp|cn|ca|de|fr|in|it|au|uk|all  task suite: us = tasks/ (default), kr = tasks-kr/, jp = tasks-jp/ (samsung.com/jp), cn = tasks-cn/
+ *   --suite us|kr|jp|cn|ca|de|fr|in|it|au|tr|uk|br|pl|all  task suite: us = tasks/ (default), kr = tasks-kr/, jp = tasks-jp/ (samsung.com/jp), cn = tasks-cn/
  *                         (samsung.com.cn), ca = tasks-ca/ (samsung.com/ca), de = tasks-de/ (samsung.com/de), fr = tasks-fr/ (samsung.com/fr), in = tasks-in/ (samsung.com/in), it = tasks-it/ (samsung.com/it), au = tasks-au/ (samsung.com/au), uk = tasks-uk/ (samsung.com/uk), all = us + kr; a comma list (us,jp) runs several
  *   --tasks q01,q05       task id prefixes (default all in the suite)
  *   --repeats <n>         ask every task n times (default 1); grading reports mean, sd, 95% interval, per-task pass rate
@@ -146,7 +146,7 @@ function writeEval(id: string): EvalReport {
   if (!existsSync(f)) throw new Error(`${id} is not graded yet`);
   const meta = readMeta(RUNS, id);
   // A jp / cn / ca / de / fr / au / uk run is reported against its own suite; us and kr runs keep the us + kr task set.
-  const reportSuite = meta?.suite && /\b(?:jp|cn|ca|de|fr|au|uk)\b/.test(meta.suite) ? meta.suite : "all";
+  const reportSuite = meta?.suite && /\b(?:jp|cn|ca|de|fr|in|it|au|tr|uk|br|pl)\b/.test(meta.suite) ? meta.suite : "all";
   const report = buildEvalReport({ summary: JSON.parse(readFileSync(f, "utf8")) as RunSummary, ...(meta ? { meta } : {}), tasks: loadSuite(ROOT, reportSuite) });
   mkdirSync(join(RUNS, id), { recursive: true });
   writeFileSync(join(RUNS, id, "eval.json"), JSON.stringify(report, null, 2));

@@ -67,6 +67,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Euro amounts in German notation, recognised by the currency after them: "1.499 €" -> 1499, "521,00 €" -> 521, "1.299,99 Euro" -> 1299.99.
  * Real amounts in Brazilian notation, recognised by the currency before them: "R$ 10.799,00" -> 10799, "R$ 6.998,89" -> 6998.89, "R$ 1.999" -> 1999.
  * Turkish lira amounts in dot-thousands notation, recognised by the currency after them: "115.999 TL" -> 115999, "54.999,00 TL" -> 54999.
+ * Polish złoty amounts in space-thousands notation, recognised by the currency after them: "5 699 zł" -> 5699, "5 419,00 zł" -> 5419, "3 489,01 zł" -> 3489.01.
  */
 export function extractNumbers(text: string): NumberHit[] {
   const out: NumberHit[] = [];
@@ -75,6 +76,12 @@ export function extractNumbers(text: string): NumberHit[] {
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:TL|TRY\b|lira))/gi)) {
     if (!/\./.test(m[1]!) && m[2] === undefined) continue; // plain "521 TL": the general pattern reads it
     const value = Number(m[1]!.replace(/\./g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
+  // Polish złoty notation groups thousands with a space ("5 699 zł", "5 419,00 zł", "3 489,01 zł") and decimals with a comma.
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:zł|PLN\b))/g)) {
+    if (!/[.\s]/.test(m[1]!) && m[2] === undefined) continue; // plain "521 zł": the general pattern reads it
+    const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // French euro notation groups thousands with a space ("1 299 €", "1 499,00 €") as well as a dot ("1.499 €").
@@ -127,9 +134,9 @@ const has = (hay: string, needle: string) => hay.toLowerCase().includes(normaliz
 const CLAUSE_END = /[。．！？!?；;、，\n]|,(?!\d)|\.(?!\d)/;
 const CLAUSE_END_G = new RegExp(CLAUSE_END.source, "g");
 /** Negation after a phrase, in the rest of its clause ("在庫あり" + "ません", "购买" + "不了", "in stock" + "? No"). */
-const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel/i;
+const NEG_AFTER = /ません|ない|なく|なし|ず(?:に|で)?$|切れ|不可|できな|未定|\bnot\b|n't\b|unavailable|out of stock|sold out|不了|没有|无货|缺货|售罄|暂无|\bnicht\b|ausverkauft|vergriffen|rupture de stock|épuisé(?:e|s)?|indisponible|non disponible|non plus|pas en stock|pas disponible|plus en stock|esaurito|non acquistabile|non (?:è|e|sono) (?:disponibile|disponibili|in stock|acquistabile)|nemmeno|neanche|tükenmiş|tükenmiştir|stokta yok|mevcut değil|satışta değil|bulunmuyor|bulunmamaktadır|satılmıyor|\bdeğil\b|\byok\b|esgotado|indisponível|indisponivel|não disponível|não disponivel|não est(?:á|a|ão)|também não|sem estoque|fora de estoque|não há|não tem|sem preço|não está disponível|não esta disponivel|niedostępny|niedostępne|niedostępna|brak w magazynie|wyprzedany|wyprzedana|nie jest sprzedawany|nie jest sprzedawana|nie jest dostępny|nie jest dostępna|brak ceny|brak ceny online|cena nie jest podana|nie ma ceny|nie ma w sprzedaży|nie sprzedawany|nie sprzedawana/i;
 /** Negation right before a phrase in its clause ("没有货", "not in stock", "no longer", "pas en stock", "pas de prix", "não tem preço", "hiç stokta yok"). */
-const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?)\s*$/i;
+const NEG_BEFORE = /(?:没有?|无|不|未|非|\bnot|\bno|n't|\bnever|out of|\bnicht|\bkein(?:e|en|er)?|\bpas(?: de)?|\bnon(?:\s+(?:è|e|sono))?|\baucun(?:e)?(?: de)?|\bsans|\bnão|\bnem|\bsem|hiç(?:bir)?|\bnie\b|\bbrak\b|\bbez\b)\s*$/i;
 
 /** True when the phrase at [index, index+length) sits in a negated clause. */
 export function negatedAt(text: string, index: number, length: number): boolean {
