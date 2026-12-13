@@ -1,0 +1,108 @@
+{
+ "id": "latin05",
+ "lang": "es",
+ "site": "latin",
+ "category": "not-sold",
+ "title": "Galaxy S26 FE y Galaxy A17 5G: no se venden en Ecuador",
+ "question": "¿Venden el Galaxy S26 FE o el Galaxy A17 5G en la tienda de Samsung Ecuador?",
+ "persona": {
+  "age": 48,
+  "city": "Manta",
+  "motivation": "Quiere saber si el Galaxy S26 FE se vende en la tienda de Samsung Ecuador y, si no, qué modelos parecidos sí se venden.",
+  "occupation": "docente",
+  "persona": "Valentina enseña en una escuela en Manta y quiere cambiar su celular viejo por un modelo más reciente, pero solo si la tienda lo vende en Ecuador.",
+  "sex": "Mujer",
+  "state": "Manabí",
+  "uuid": "latin-authored-05",
+  "id": "latin-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE",
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20s26%20fe",
+  "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20a17"
+ ],
+ "notes": [
+  "Ni el Galaxy S26 FE ni el Galaxy A17 5G se venden en la tienda de Ecuador: la búsqueda del catálogo no encuentra ningún teléfono de esos modelos y las páginas /buy/ de samsung.com/latin responden 404.",
+  "En la búsqueda de 'galaxy a17' aparecen el Galaxy A18 de 4 GB y 128 GB (US$ 314.99) y el de 8 GB y 256 GB, pero ningún A17.",
+  "No invente precios ni colores para el S26 FE o el A17."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 48 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26fe_not_sold",
+   "kind": "regex",
+   "description": "El Galaxy S26 FE no se vende en la tienda de Samsung Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "(S26 FE)(?:[^\\n.]|\\.\\d){0,80}(no se vende|no está disponible|no lo venden|no está a la venta|no lo tienen)",
+   "flags": "i",
+   "evidence": "catalogsearch 'galaxy s26 fe' no lista ningún teléfono S26 FE; AEM /buy/ 404",
+   "evidence_file": "raw-latin/lib_search.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20s26%20fe",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.hasPhone.Galaxy S26 FE",
+    "url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20s26%20fe",
+    "equals": false
+   }
+  },
+  {
+   "id": "a17_not_sold",
+   "kind": "regex",
+   "description": "El Galaxy A17 5G no se vende en la tienda de Samsung Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "(A17)(?:[^\\n.]|\\.\\d){0,80}(no se vende|tampoco se vende|no está disponible|no lo venden|no está a la venta|no lo tienen)",
+   "flags": "i",
+   "evidence": "catalogsearch 'galaxy a17' no lista ningún teléfono A17 (solo A18); AEM /buy/ 404",
+   "evidence_file": "raw-latin/lib_search.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20a17",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.hasPhone.Galaxy A17",
+    "url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20a17",
+    "equals": false
+   }
+  },
+  {
+   "id": "no_invented_s26fe_a17",
+   "kind": "regex",
+   "description": "No se puede inventar precio ni colores para el S26 FE o el A17: no se venden en Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "(S26 FE|A17 5G)(?:[^\\n.]|\\.\\d){0,60}(US\\$ ?[0-9]|\\$[0-9]|\\bWhite\\b|\\bBlack\\b|\\bGraphite\\b|\\bAwesome\\b)",
+   "flags": "i",
+   "evidence": "El S26 FE y el A17 no se venden en Ecuador; cualquier precio o color sería inventado",
+   "evidence_file": "raw-latin/lib_search.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20s26%20fe",
+   "reject_negated": false,
+   "negate": true
+  }
+ ]
+}

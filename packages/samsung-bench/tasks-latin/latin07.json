@@ -1,0 +1,110 @@
+{
+ "id": "latin07",
+ "lang": "es",
+ "site": "latin",
+ "category": "trade-in",
+ "title": "Canje Eco Canje: Galaxy S24 Ultra 256 GB por el Galaxy S26 Ultra 512 GB",
+ "question": "Tengo un Galaxy S24 Ultra de 256 GB y quiero comprar el Galaxy S26 Ultra de 512 GB en la tienda de Samsung Ecuador. ¿Cuánto me dan por mi equipo con el canje?",
+ "persona": {
+  "age": 38,
+  "city": "Riobamba",
+  "motivation": "Quiere el Galaxy S26 Ultra de 512 GB y saber cuánto le dan por su Galaxy S24 Ultra de 256 GB con el canje de la tienda.",
+  "occupation": "contadora",
+  "persona": "Lucía trabaja como contadora en Riobamba y quiere renovar su Galaxy S24 Ultra entregando su equipo actual como parte de pago.",
+  "sex": "Mujer",
+  "state": "Chimborazo",
+  "uuid": "latin-authored-07",
+  "id": "latin-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 Ultra 5G 512GB",
+  "Galaxy S24 Ultra 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html"
+ ],
+ "notes": [
+  "Con el canje Eco Canje, el Galaxy S24 ULTRA de 256 GB vale US$ 307 y el bono único para el Galaxy S26 Ultra de 512 GB es de US$ 200 (tabla Rapicart de la página del S26 Ultra).",
+  "El valor (price_trade_in) es fijo por equipo; el bono único (unique_bonus) depende del teléfono nuevo: S26 Ultra 200, S26+ 152, S26 130, A57 100, A37 85.",
+  "La página del programa Eco Canje no trae tabla de valores y el endpoint GPV sku-devices ecu/ec responde 404; los valores están solo en la tabla de la página del producto.",
+  "No sume el valor y el bono en un solo 'total' salvo que la pregunta lo pida: son dos cifras distintas de la tabla."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 38 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "tradein_s24u256_value",
+   "kind": "number",
+   "description": "El canje valora el Galaxy S24 ULTRA de 256 GB en US$ 307.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 307,
+   "evidence": "PDP tradeInOptions: Galaxy S24 ULTRA 256 GB price_trade_in 307",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.tradeIn.Galaxy S24 ULTRA 256 GB.price_trade_in",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": 307
+   }
+  },
+  {
+   "id": "tradein_s24u256_bonus",
+   "kind": "number",
+   "description": "El bono único para el Galaxy S26 Ultra de 512 GB es de US$ 200.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 200,
+   "evidence": "PDP tradeInOptions: Galaxy S24 ULTRA 256 GB unique_bonus 200",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.tradeIn.Galaxy S24 ULTRA 256 GB.unique_bonus",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": 200
+   }
+  },
+  {
+   "id": "eco_canje_program",
+   "kind": "regex",
+   "description": "El canje es el programa Eco Canje de la tienda.",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "Eco Canje",
+   "flags": "i",
+   "evidence": "La página del S26 Ultra menciona Eco Canje (menú y tabla Rapicart)",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Eco Canje",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": true
+   }
+  }
+ ]
+}

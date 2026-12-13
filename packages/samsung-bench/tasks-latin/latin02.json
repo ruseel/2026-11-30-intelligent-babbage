@@ -1,0 +1,156 @@
+{
+ "id": "latin02",
+ "lang": "es",
+ "site": "latin",
+ "category": "availability",
+ "title": "Galaxy S26 Ultra 5G 512 GB: precio, disponibilidad y cuotas en Ecuador",
+ "question": "Quiero comprar el Galaxy S26 Ultra 5G de 512 GB en la tienda de Samsung Ecuador. ¿Cuánto cuesta, está disponible y en cuántas cuotas sin intereses lo puedo pagar?",
+ "persona": {
+  "age": 41,
+  "city": "Guayaquil",
+  "motivation": "Quiere el Galaxy S26 Ultra de 512 GB en negro; quiere saber su precio y si está en stock.",
+  "occupation": "ingeniero de software",
+  "persona": "Martín trabaja como ingeniero de software en Guayaquil, compara precios antes de comprar y quiere saber si el modelo que busca se puede pedir en línea.",
+  "sex": "Hombre",
+  "state": "Guayas",
+  "uuid": "latin-authored-02",
+  "id": "latin-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 Ultra 5G 512GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+  "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html"
+ ],
+ "notes": [
+  "El Galaxy S26 Ultra 5G de 512 GB (SM-S948BZKKGTO) se vende en la tienda de Ecuador a US$ 1,555.00 (precio habitual US$ 2,024.99), está Disponible y se puede pagar hasta en 15 cuotas sin intereses de US$ 103.67.",
+  "El SKU listado se llama 'Sky Black' en los datos de variantes de la tienda (la etiqueta del selector de color es 'Black').",
+  "Los precios son de la vista de Ecuador; otras vistas tienen precios distintos.",
+  "Responda solo la pregunta: precio, disponibilidad y cuotas. No invente precios de otros modelos."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 41 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_ultra_512",
+   "kind": "number",
+   "description": "Precio final del Galaxy S26 Ultra 5G 512 GB (SM-S948BZKKGTO): US$ 1,555.00.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 1555.0,
+   "evidence": "PDP data-price-amount finalPrice 1554.9955 (US$ 1,555.00)",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S948BZKKGTO.final",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": 1554.9955
+   }
+  },
+  {
+   "id": "list_ultra_512",
+   "kind": "number",
+   "description": "Precio habitual del Galaxy S26 Ultra 5G 512 GB: US$ 2,024.99.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 2024.99,
+   "evidence": "PDP data-price-amount oldPrice 2024.989 (US$ 2,024.99)",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S948BZKKGTO.old",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": 2024.989
+   }
+  },
+  {
+   "id": "inst_ultra_512",
+   "kind": "number",
+   "description": "Hasta 15 cuotas sin intereses de US$ 103.67.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 103.67,
+   "evidence": "PDP 'Hasta 15 cuotas sin intereses de US$ 103.67'",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S948BZKKGTO.instValue",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": 103.67
+   }
+  },
+  {
+   "id": "in_stock_ultra_512",
+   "kind": "regex",
+   "description": "El Galaxy S26 Ultra 5G 512 GB está Disponible en la tienda de Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "Disponible",
+   "flags": "i",
+   "evidence": "PDP muestra 'Disponible' y no muestra 'Agotado'",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Disponible",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "color_ultra_512",
+   "kind": "set",
+   "description": "El color del SKU listado es 'Sky Black' (la etiqueta del selector es 'Black').",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "values": [
+    "Sky Black"
+   ],
+   "evidence": "Per-SKU name 'Galaxy S26 Ultra 5G 512GB Sky Black' en AEC.CONFIGURABLE_SIMPLES",
+   "evidence_file": "raw-latin/lib_galaxy-s26-ultra-5g-512gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S948BZKKGTO.defaultColor",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html"
+   },
+   "aliases": {
+    "Sky Black": [
+     "Black"
+    ]
+   }
+  }
+ ]
+}

@@ -25,6 +25,15 @@
  *   vtex.where(<cond>,…).<what>              VTEX catalog items matching every cond, then <what> as a sorted unique list:
  *                                              conds: available=true|false
  *                                              what: color | modelCode
+ *   mg.<modelCode>.price                  a Magento category listing's data-modelprice for that SKU
+ *   mg.<modelCode>.final                   a Magento PDP's data-price-amount for data-price-type="finalPrice"
+ *   mg.<modelCode>.old                    a Magento PDP's data-price-amount for data-price-type="oldPrice"
+ *   mg.<modelCode>.instMonths             the "Hasta N cuotas sin intereses" count on a Magento PDP
+ *   mg.<modelCode>.instValue              the monthly value of that plan on a Magento PDP
+ *   mg.<modelCode>.colors                 the jsonConfig swatch colour labels on a Magento PDP, sorted (store spelling)
+ *   mg.<modelCode>.defaultColor           the listed SKU's colour, from the per-SKU name in AEC.CONFIGURABLE_SIMPLES
+ *   mg.hasPhone.<model name>              a catalogsearch page lists a phone of that model (a GB storage size, no case/cover words)
+ *   mg.tradeIn.<old device model>.<field> the PDP Rapicart trade-in table's price_trade_in / unique_bonus for that old device
  *   pdp.tradeInMaxValue                      the Troca Smart maximum ("trocafoneMaxValue": "4000") in the PDP's __RUNTIME__ JSON; null when absent
  *   shop.cashback                              the "Claim €N Cashback" amount on a Samsung Shop PDP; null when absent
  *   shop.tradeInMax                            the "Get up to €N off when you trade in" maximum on a Samsung Shop PDP; null when absent
@@ -61,6 +70,8 @@ export function selectRaw(select: string, raw: RawBody): RawValue {
       return scalar(at(jsonLdProduct(raw.body), rest));
     case "vtex":
       return selectVtex(raw.body, select.slice(5));
+    case "mg":
+      return selectMg(raw.body, select.slice(3));
     case "pdp":
       if (select === "pdp.tradeInMaxValue") {
         const m = /"trocafoneMaxValue"\s*:\s*"(\d+)"/.exec(raw.body);
@@ -116,6 +127,76 @@ function selectShop(body: string, path: string): RawValue {
     }
   }
   throw new Error(`bad shop select ${path}`);
+}
+
+/** Magento (shop.samsung.com/latin) listing, PDP and catalogsearch fields, read from the page HTML itself. */
+function selectMg(body: string, path: string): RawValue {
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const tradeIn = /^tradeIn\.(.+)\.(price_trade_in|unique_bonus)$/.exec(path);
+  if (tradeIn) {
+    const at = body.indexOf(`"model":"${tradeIn[1]}"`);
+    if (at < 0) return null;
+    const row = body.slice(at, at + 400);
+    const m = new RegExp(`"${tradeIn[2]}":"(\\d+)"`).exec(row);
+    return m ? Number(m[1]) : null;
+  }
+  const hasPhone = /^hasPhone\.(.+)$/.exec(path);
+  if (hasPhone) {
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const model = norm(hasPhone[1]!);
+    const accessory = /\b(case|funda|protector|cover|carcasa|keyboard|teclado|cargador|cable|audifono|auricular|reloj|watch|tablet|tab)\b/;
+    for (const m of body.matchAll(/data-modeldisplay="([^"]+)"/g)) {
+      const d = norm(m[1]!);
+      if (d.includes(model) && /\d+\s*gb/.test(d) && !accessory.test(d)) return true;
+    }
+    return false;
+  }
+  const item = /^([A-Z0-9-]+)\.(price|final|old|instMonths|instValue|colors|defaultColor)$/.exec(path);
+  if (!item) throw new Error(`bad mg select ${path}`);
+  const code = item[1]!;
+  // A PDP select answers only for its own product: a PDP body naming another model code is a wrong URL, not a
+  // value. The category listing names many products, so the price select skips this guard.
+  if (item[2] !== "price") {
+    const bodyCode = /data-modelcode="([^"]+)"/.exec(body)?.[1];
+    if (bodyCode && bodyCode !== code) return null;
+  }
+  switch (item[2]) {
+    case "price": {
+      const m = new RegExp(`data-modelcode="${esc(code)}"[^>]{0,400}?data-modelprice="([\\d.]+)"`).exec(body);
+      return m ? Number(m[1]) : null;
+    }
+    case "final": {
+      const m = /data-price-amount="([\d.]+)"\s+data-price-type="finalPrice"/.exec(body);
+      return m ? Number(m[1]) : null;
+    }
+    case "old": {
+      const m = /data-price-amount="([\d.]+)"\s+data-price-type="oldPrice"/.exec(body);
+      return m ? Number(m[1]) : null;
+    }
+    case "instMonths": {
+      const m = /Hasta (\d+) cuotas sin intereses/.exec(body);
+      return m ? Number(m[1]) : null;
+    }
+    case "instValue": {
+      const m = /Hasta \d+ cuotas sin intereses de <span[^>]*><big>US\$ ([\d,]+\.\d{2})<\/big>/.exec(body);
+      return m ? Number(m[1]!.replace(/,/g, "")) : null;
+    }
+    case "colors": {
+      const cfgAt = body.indexOf('"jsonConfig"');
+      const swatchAt = cfgAt >= 0 ? body.indexOf('"jsonSwatchConfig"', cfgAt) : -1;
+      const block = cfgAt >= 0 && swatchAt > cfgAt ? body.slice(cfgAt, swatchAt) : "";
+      const names = new Set<string>();
+      for (const m of block.matchAll(/"label":"([^"]+)"/g)) if (m[1] !== "Color") names.add(m[1]!);
+      return [...names].sort();
+    }
+    case "defaultColor": {
+      const title = /<title>(?:Comprar )?([^<|]+?)\s*\|/.exec(body)?.[1]?.trim();
+      if (!title) return null;
+      const m = new RegExp(`"id":"${esc(code)}","name":"${esc(title)} ([^"]+)"`).exec(body);
+      return m ? m[1]! : null;
+    }
+  }
+  throw new Error(`bad mg select ${path}`);
 }
 
 /** A Samsung Shop selector block, from its heading to the next selector or the trade-in widget. */

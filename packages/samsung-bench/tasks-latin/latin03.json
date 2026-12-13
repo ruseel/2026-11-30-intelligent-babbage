@@ -1,0 +1,169 @@
+{
+ "id": "latin03",
+ "lang": "es",
+ "site": "latin",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 GB: precio y colores en Ecuador",
+ "question": "Quiero comprar el Galaxy Z Flip8 de 256 GB en la tienda de Samsung Ecuador. ¿Cuánto cuesta y en qué colores viene?",
+ "persona": {
+  "age": 26,
+  "city": "Cuenca",
+  "motivation": "Quiere el Galaxy Z Flip8 de 256 GB; quiere saber su precio y sus colores en la tienda online de Samsung Ecuador.",
+  "occupation": "estudiante de medicina",
+  "persona": "Camila estudia medicina en Cuenca y busca un celular nuevo con buena cámara; revisa los colores antes que las especificaciones.",
+  "sex": "Mujer",
+  "state": "Azuay",
+  "uuid": "latin-authored-03",
+  "id": "latin-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+  "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html"
+ ],
+ "notes": [
+  "El Galaxy Z Flip8 de 256 GB (SM-F776BZKJGTO) se vende en la tienda de Ecuador a US$ 1,399.99 (precio habitual US$ 1,600.00), está Disponible y se puede pagar hasta en 15 cuotas sin intereses de US$ 93.33.",
+  "Colores del selector, como los escribe la tienda: 'Graphite.', 'Cream.' y 'Pink..' (con punto final). El SKU listado es Graphite.",
+  "Los precios son de la vista de Ecuador; otras vistas tienen precios distintos."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 26 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_flip8_256",
+   "kind": "number",
+   "description": "Precio final del Galaxy Z Flip8 256 GB (SM-F776BZKJGTO): US$ 1,399.99.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 1399.99,
+   "evidence": "PDP data-price-amount finalPrice 1399.987 (US$ 1,399.99)",
+   "evidence_file": "raw-latin/lib_galaxy-z-flip8-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F776BZKJGTO.final",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "equals": 1399.987
+   }
+  },
+  {
+   "id": "list_flip8_256",
+   "kind": "number",
+   "description": "Precio habitual del Galaxy Z Flip8 256 GB: US$ 1,600.00.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 1600.0,
+   "evidence": "PDP data-price-amount oldPrice 1599.995 (US$ 1,600.00)",
+   "evidence_file": "raw-latin/lib_galaxy-z-flip8-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F776BZKJGTO.old",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "equals": 1599.995
+   }
+  },
+  {
+   "id": "colors_flip8_256",
+   "kind": "set",
+   "description": "Colores del Galaxy Z Flip8 256 GB, como los escribe la tienda: Graphite., Cream. y Pink..",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "values": [
+    "Graphite.",
+    "Cream.",
+    "Pink.."
+   ],
+   "evidence": "jsonConfig swatch labels: Graphite., Cream., Pink..",
+   "evidence_file": "raw-latin/lib_galaxy-z-flip8-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F776BZKJGTO.colors",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html"
+   },
+   "min": 3,
+   "aliases": {
+    "Graphite.": [
+     "Graphite"
+    ],
+    "Cream.": [
+     "Cream"
+    ],
+    "Pink..": [
+     "Pink"
+    ]
+   }
+  },
+  {
+   "id": "inst_flip8_256",
+   "kind": "number",
+   "description": "Hasta 15 cuotas sin intereses de US$ 93.33.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 93.33,
+   "evidence": "PDP 'Hasta 15 cuotas sin intereses de US$ 93.33'",
+   "evidence_file": "raw-latin/lib_galaxy-z-flip8-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F776BZKJGTO.instValue",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "equals": 93.33
+   }
+  },
+  {
+   "id": "color_flip8_256",
+   "kind": "set",
+   "description": "El color del SKU listado es Graphite.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "values": [
+    "Graphite"
+   ],
+   "evidence": "Per-SKU name 'Galaxy Z Flip8 256GB Graphite' en AEC.CONFIGURABLE_SIMPLES",
+   "evidence_file": "raw-latin/lib_galaxy-z-flip8-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F776BZKJGTO.defaultColor",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html"
+   },
+   "aliases": {
+    "Graphite": [
+     "Graphite."
+    ]
+   }
+  }
+ ]
+}

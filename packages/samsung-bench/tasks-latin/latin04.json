@@ -1,0 +1,154 @@
+{
+ "id": "latin04",
+ "lang": "es",
+ "site": "latin",
+ "category": "availability",
+ "title": "Galaxy A57 5G 12 GB 256 GB: precio y colores en Ecuador",
+ "question": "Quiero comprar el Galaxy A57 5G de 12 GB y 256 GB en la tienda de Samsung Ecuador. ¿Cuánto cuesta, en qué colores viene y está disponible?",
+ "persona": {
+  "age": 35,
+  "city": "Ambato",
+  "motivation": "Quiere el Galaxy A57 5G de 256 GB; quiere saber su precio, sus colores y si está disponible.",
+  "occupation": "comerciante",
+  "persona": "Diego tiene un negocio en Ambato, usa el celular para vender por WhatsApp y necesita un equipo con buena batería y mucho almacenamiento.",
+  "sex": "Hombre",
+  "state": "Tungurahua",
+  "uuid": "latin-authored-04",
+  "id": "latin-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G 12GB 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+  "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html"
+ ],
+ "notes": [
+  "El Galaxy A57 5G de 12 GB y 256 GB (SM-A576BZAGGTO) se vende en la tienda de Ecuador a US$ 639.99 (precio habitual US$ 769.99), está Disponible y se puede pagar hasta en 15 cuotas sin intereses de US$ 42.67.",
+  "Colores: Awesome Navy, Awesome IceBlue, Awesome Lilac y Awesome Gray. El SKU listado es Awesome Gray.",
+  "Los precios son de la vista de Ecuador; otras vistas tienen precios distintos."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 35 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_a57_256",
+   "kind": "number",
+   "description": "Precio final del Galaxy A57 5G 12 GB 256 GB (SM-A576BZAGGTO): US$ 639.99.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 639.99,
+   "evidence": "PDP data-price-amount finalPrice 639.9865 (US$ 639.99)",
+   "evidence_file": "raw-latin/lib_galaxy-a57-5g-12gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A576BZAGGTO.final",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "equals": 639.9865
+   }
+  },
+  {
+   "id": "list_a57_256",
+   "kind": "number",
+   "description": "Precio habitual del Galaxy A57 5G 12 GB 256 GB: US$ 769.99.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 769.99,
+   "evidence": "PDP data-price-amount oldPrice 769.994 (US$ 769.99)",
+   "evidence_file": "raw-latin/lib_galaxy-a57-5g-12gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A576BZAGGTO.old",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "equals": 769.994
+   }
+  },
+  {
+   "id": "colors_a57_256",
+   "kind": "set",
+   "description": "Colores del Galaxy A57 5G 12 GB 256 GB: Awesome Navy, Awesome IceBlue, Awesome Lilac y Awesome Gray.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "values": [
+    "Awesome Navy",
+    "Awesome IceBlue",
+    "Awesome Lilac",
+    "Awesome Gray"
+   ],
+   "evidence": "jsonConfig swatch labels: Awesome Navy, Awesome IceBlue, Awesome Lilac, Awesome Gray",
+   "evidence_file": "raw-latin/lib_galaxy-a57-5g-12gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A576BZAGGTO.colors",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html"
+   },
+   "min": 4
+  },
+  {
+   "id": "inst_a57_256",
+   "kind": "number",
+   "description": "Hasta 15 cuotas sin intereses de US$ 42.67.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 42.67,
+   "evidence": "PDP 'Hasta 15 cuotas sin intereses de US$ 42.67'",
+   "evidence_file": "raw-latin/lib_galaxy-a57-5g-12gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A576BZAGGTO.instValue",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "equals": 42.67
+   }
+  },
+  {
+   "id": "color_a57_256",
+   "kind": "set",
+   "description": "El color del SKU listado es Awesome Gray.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "values": [
+    "Awesome Gray"
+   ],
+   "evidence": "Per-SKU name 'Galaxy A57 5G 12GB 256GB Awesome Gray' en AEC.CONFIGURABLE_SIMPLES",
+   "evidence_file": "raw-latin/lib_galaxy-a57-5g-12gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A576BZAGGTO.defaultColor",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html"
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:38:02.605Z",
+  "generatedAt": "2026-12-13T01:29:30.079Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -12504,6 +12504,340 @@
       "status": 404,
       "sha256": "1c4e1f325a29e9c024e6f31b9e9d4a41d0fec2f858f6613994609dc3e3658977",
       "fetchedAt": "2026-12-12T10:38:01.100Z"
-    }
+    },
+    "latin01/color_s26_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "select": "mg.SM-S942BZKUGTO.defaultColor",
+    "expected": [
+          "Black"
+    ],
+    "got": "Black",
+    "ok": true,
+    "status": 200,
+    "sha256": "2deee23de8ad5b59500bc20e31d495dda1ba1922e3a4179d96c80c33db762b1b",
+    "fetchedAt": "2026-12-13T00:39:47.459264Z"
+},
+    "latin01/in_stock_s26_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "select": "contains:Disponible",
+    "expected": true,
+    "got": true,
+    "ok": true,
+    "status": 200,
+    "sha256": "2deee23de8ad5b59500bc20e31d495dda1ba1922e3a4179d96c80c33db762b1b",
+    "fetchedAt": "2026-12-13T00:39:47.459264Z"
+},
+    "latin01/inst_months_s26_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "select": "mg.SM-S942BZKUGTO.instMonths",
+    "expected": 15,
+    "got": 15,
+    "ok": true,
+    "status": 200,
+    "sha256": "2deee23de8ad5b59500bc20e31d495dda1ba1922e3a4179d96c80c33db762b1b",
+    "fetchedAt": "2026-12-13T00:39:47.459264Z"
+},
+    "latin01/inst_s26_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "select": "mg.SM-S942BZKUGTO.instValue",
+    "expected": 72.67,
+    "got": 72.67,
+    "ok": true,
+    "status": 200,
+    "sha256": "2deee23de8ad5b59500bc20e31d495dda1ba1922e3a4179d96c80c33db762b1b",
+    "fetchedAt": "2026-12-13T00:39:47.459264Z"
+},
+    "latin01/list_s26_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "select": "mg.SM-S942BZKUGTO.old",
+    "expected": 1464.985,
+    "got": 1464.985,
+    "ok": true,
+    "status": 200,
+    "sha256": "2deee23de8ad5b59500bc20e31d495dda1ba1922e3a4179d96c80c33db762b1b",
+    "fetchedAt": "2026-12-13T00:39:47.459264Z"
+},
+    "latin01/price_s26_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "select": "mg.SM-S942BZKUGTO.final",
+    "expected": 1089.993,
+    "got": 1089.993,
+    "ok": true,
+    "status": 200,
+    "sha256": "2deee23de8ad5b59500bc20e31d495dda1ba1922e3a4179d96c80c33db762b1b",
+    "fetchedAt": "2026-12-13T00:39:47.459264Z"
+},
+    "latin02/color_ultra_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "mg.SM-S948BZKKGTO.defaultColor",
+    "expected": [
+          "Sky Black"
+    ],
+    "got": "Sky Black",
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin02/in_stock_ultra_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "contains:Disponible",
+    "expected": true,
+    "got": true,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin02/inst_ultra_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "mg.SM-S948BZKKGTO.instValue",
+    "expected": 103.67,
+    "got": 103.67,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin02/list_ultra_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "mg.SM-S948BZKKGTO.old",
+    "expected": 2024.989,
+    "got": 2024.989,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin02/price_ultra_512": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "mg.SM-S948BZKKGTO.final",
+    "expected": 1554.9955,
+    "got": 1554.9955,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin03/color_flip8_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "select": "mg.SM-F776BZKJGTO.defaultColor",
+    "expected": [
+          "Graphite"
+    ],
+    "got": "Graphite",
+    "ok": true,
+    "status": 200,
+    "sha256": "6c514c707a8c36f60caedec3fac99929929d0b97f1d563f852266c28c112a1b3",
+    "fetchedAt": "2026-12-13T00:39:57.255264Z"
+},
+    "latin03/colors_flip8_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "select": "mg.SM-F776BZKJGTO.colors",
+    "expected": [
+          "Cream.",
+          "Graphite.",
+          "Pink.."
+    ],
+    "got": [
+          "Cream.",
+          "Graphite.",
+          "Pink.."
+    ],
+    "ok": true,
+    "status": 200,
+    "sha256": "6c514c707a8c36f60caedec3fac99929929d0b97f1d563f852266c28c112a1b3",
+    "fetchedAt": "2026-12-13T00:39:57.255264Z"
+},
+    "latin03/inst_flip8_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "select": "mg.SM-F776BZKJGTO.instValue",
+    "expected": 93.33,
+    "got": 93.33,
+    "ok": true,
+    "status": 200,
+    "sha256": "6c514c707a8c36f60caedec3fac99929929d0b97f1d563f852266c28c112a1b3",
+    "fetchedAt": "2026-12-13T00:39:57.255264Z"
+},
+    "latin03/list_flip8_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "select": "mg.SM-F776BZKJGTO.old",
+    "expected": 1599.995,
+    "got": 1599.995,
+    "ok": true,
+    "status": 200,
+    "sha256": "6c514c707a8c36f60caedec3fac99929929d0b97f1d563f852266c28c112a1b3",
+    "fetchedAt": "2026-12-13T00:39:57.255264Z"
+},
+    "latin03/price_flip8_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html",
+    "select": "mg.SM-F776BZKJGTO.final",
+    "expected": 1399.987,
+    "got": 1399.987,
+    "ok": true,
+    "status": 200,
+    "sha256": "6c514c707a8c36f60caedec3fac99929929d0b97f1d563f852266c28c112a1b3",
+    "fetchedAt": "2026-12-13T00:39:57.255264Z"
+},
+    "latin04/color_a57_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "select": "mg.SM-A576BZAGGTO.defaultColor",
+    "expected": [
+          "Awesome Gray"
+    ],
+    "got": "Awesome Gray",
+    "ok": true,
+    "status": 200,
+    "sha256": "762da7c36e07e62368a0d4c5aeab34b4f9432cfe0f9f96674e75098d0656b138",
+    "fetchedAt": "2026-12-13T00:40:06.546264Z"
+},
+    "latin04/colors_a57_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "select": "mg.SM-A576BZAGGTO.colors",
+    "expected": [
+          "Awesome Gray",
+          "Awesome IceBlue",
+          "Awesome Lilac",
+          "Awesome Navy"
+    ],
+    "got": [
+          "Awesome Gray",
+          "Awesome IceBlue",
+          "Awesome Lilac",
+          "Awesome Navy"
+    ],
+    "ok": true,
+    "status": 200,
+    "sha256": "762da7c36e07e62368a0d4c5aeab34b4f9432cfe0f9f96674e75098d0656b138",
+    "fetchedAt": "2026-12-13T00:40:06.546264Z"
+},
+    "latin04/inst_a57_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "select": "mg.SM-A576BZAGGTO.instValue",
+    "expected": 42.67,
+    "got": 42.67,
+    "ok": true,
+    "status": 200,
+    "sha256": "762da7c36e07e62368a0d4c5aeab34b4f9432cfe0f9f96674e75098d0656b138",
+    "fetchedAt": "2026-12-13T00:40:06.546264Z"
+},
+    "latin04/list_a57_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "select": "mg.SM-A576BZAGGTO.old",
+    "expected": 769.994,
+    "got": 769.994,
+    "ok": true,
+    "status": 200,
+    "sha256": "762da7c36e07e62368a0d4c5aeab34b4f9432cfe0f9f96674e75098d0656b138",
+    "fetchedAt": "2026-12-13T00:40:06.546264Z"
+},
+    "latin04/price_a57_256": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-a57-5g-12gb-256gb.html",
+    "select": "mg.SM-A576BZAGGTO.final",
+    "expected": 639.9865,
+    "got": 639.9865,
+    "ok": true,
+    "status": 200,
+    "sha256": "762da7c36e07e62368a0d4c5aeab34b4f9432cfe0f9f96674e75098d0656b138",
+    "fetchedAt": "2026-12-13T00:40:06.546264Z"
+},
+    "latin05/a17_not_sold": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20a17",
+    "select": "mg.hasPhone.Galaxy A17",
+    "expected": false,
+    "got": false,
+    "ok": true,
+    "status": 200,
+    "sha256": "435fcc75e1954ef9394883967f52fce49606328cc37ef946e1d8ffc10d88ac38",
+    "fetchedAt": "2026-12-13T00:40:28.745264Z"
+},
+    "latin05/s26fe_not_sold": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20s26%20fe",
+    "select": "mg.hasPhone.Galaxy S26 FE",
+    "expected": false,
+    "got": false,
+    "ok": true,
+    "status": 200,
+    "sha256": "93e01e3fca1ee67ab2db3288ad7ef32597a5f793e91e5ccae14c4079655dec10",
+    "fetchedAt": "2026-12-13T00:40:35.050263Z"
+},
+    "latin06/flip8_is_current": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html",
+    "select": "mg.SM-F776BZKJGTO.price",
+    "expected": 1399.987,
+    "got": 1399.987,
+    "ok": true,
+    "status": 200,
+    "sha256": "20eb7a0f9bca7732a7752c5fe96fba3e396a3e447203c33cdf0ce9a75ae161fc",
+    "fetchedAt": "2026-12-13T00:39:38.848264Z"
+},
+    "latin06/flip9_not_sold": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20z%20flip9",
+    "select": "mg.hasPhone.Galaxy Z Flip9",
+    "expected": false,
+    "got": false,
+    "ok": true,
+    "status": 200,
+    "sha256": "c4b17fe72adbf1b9e5754b02e579d71752888b4582e71a885217a54194025374",
+    "fetchedAt": "2026-12-13T00:40:21.471264Z"
+},
+    "latin07/eco_canje_program": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "contains:Eco Canje",
+    "expected": true,
+    "got": true,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin07/tradein_s24u256_bonus": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "mg.tradeIn.Galaxy S24 ULTRA 256 GB.unique_bonus",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+},
+    "latin07/tradein_s24u256_value": {
+    "suite": "latin",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-ultra-5g-512gb.html",
+    "select": "mg.tradeIn.Galaxy S24 ULTRA 256 GB.price_trade_in",
+    "expected": 307,
+    "got": 307,
+    "ok": true,
+    "status": 200,
+    "sha256": "9bedc2a68c4783302146c33d3903d0befffd5a5ec1dc746add4b8c66c8f7b216",
+    "fetchedAt": "2026-12-13T00:39:53.871264Z"
+}
   }
 }

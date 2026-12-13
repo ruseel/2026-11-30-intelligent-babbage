@@ -1350,9 +1350,44 @@ failure along the way (kz01 no_toko_mint256, Toko answering a single-code query 
 was transient Akamai flakiness and passed on re-run; the S26 flat page itself also 403'd once to a plain curl at
 ~10:40 UTC while the service fetched it fine, so Akamai intermittency on plain GETs is real on KZ even though it was
 not the cause of the 25/30.
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
+## Latin America suite (tasks-latin/) — raw-latin/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
+Fetched 2026-12-13 ~01:00 UTC (10:00 KST) with GET requests only, through `LatinSamsungService`
+(`scripts/snapshot-latin.ts`, re-run offline over the live HTML captured that morning because Akamai 403'd the shop
+for the rest of the day): `lib_<family>_product.json` for galaxy-s26-5g-512gb-ec (base S26 512 GB), galaxy-s26-5g-512gb
+(S26+ 512 GB), galaxy-s26-ultra-5g-512gb, galaxy-z-flip8-256gb, galaxy-a57-5g-12gb-256gb and galaxy-z-flip9
+(`unknown_family`), `lib_search.json` (name searches plus the Rapicart trade-in quotes), and per-SKU saves for
+SM-S942BZKUGTO, SM-S947BZKKGTO, SM-S948BZKKGTO, SM-F776BZKJGTO and SM-A576BZAGGTO. 25 facts, all verified. Source URLs:
+shop.samsung.com/latin/ecu/ec/ PDPs and catalogsearch, plus the samsung.com/latin brochure buy pages (404s for unsold
+models). Prices are USD including IVA (condiciones-de-compra: "Los precios de los productos incluyen el impuesto sobre
+valor agregado"). The base language is Spanish (es-EC); the suite's reference country is Ecuador, the largest GDP of
+the 9 countries the shop serves (Costa Rica, Ecuador, El Salvador, Guatemala, Honduras, Nicaragua, Panamá, Puerto Rico,
+Dominican Republic). The shop is Magento, not AEM+Toko: samsung.com/latin is a brochure site (no buy pages, Toko
+answers 503 DNS failure) and the store lives at shop.samsung.com/latin with one view per country (Ecuador
+`/ecu/ec/`, Panamá `/pa/`, ...). Prices differ by view (Panamá S26 512 GB is $895 vs Ecuador $1,089.99), so every task
+says Ecuador. The service uses siteCode `latin` with shopRoot `https://shop.samsung.com/latin/ecu/ec/` and pageRoot
+`https://www.samsung.com/latin/`. There is no GraphQL endpoint (403) and no Magento REST (401); the data source is the
+server-rendered HTML: the category listing's data-model* attributes, the PDP's data-price-amount final/old prices, the
+jsonConfig swatch colours and the AEC.CONFIGURABLE_SIMPLES per-SKU names.
+
+The trade-in story changed during the build: the Eco Canje program page carries no device values and GPV sku-devices
+ecu/ec and gbr/ec are 404s, so the first draft recorded "no trade-in quote tool" — but the PDPs carry a real per-device
+Rapicart trade-in table (164 devices on the S26/S26+/S26 Ultra/A57/A37 PDPs; none on Flip8/Fold8/Fold8 Ultra/A27), so
+the platform declares tradeIn { kind: "table", program: "Eco Canje" } and `samsung_latin_get_trade_in` quotes one old
+device against one new phone (price_trade_in + unique_bonus: e.g. Galaxy S24 ULTRA 256 GB towards the S26 Ultra is
+$307 + $200). The two figures are graded separately; the tasks never add them into a single "total". The S26 and S26+
+slugs differ only by the `-ec` suffix, and search disambiguates by the raw query (ultra/plus, or the base variant when
+neither is named). Colour quirks: the store spells some swatch labels with a trailing dot ("Graphite.", "Cream.",
+"Pink..", graded as values with clean aliases), and the Ultra's listed SKU is named "Sky Black" in the variant data
+while the swatch label is "Black" (graded as a set fact with the "Black" alias). The S26 FE, Galaxy Z Flip9 and Galaxy
+A17 are not sold in the Ecuador store (catalogsearch finds no such phone; AEM /buy/ 404). The latin personas are
+authored (`personas/authored-latin.json`): there is no Nemotron-Personas Ecuador dataset on Hugging Face (the
+datasets-server returns 401 for nvidia/Nemotron-Personas-Ecuador as of 2026-12-13); sampling was not possible, so 7
+personas were written for the suite.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, latin) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ and LATIN
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
