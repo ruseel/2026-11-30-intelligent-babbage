@@ -1,0 +1,158 @@
+{
+ "id": "gr05-a17-128-black",
+ "lang": "el",
+ "site": "gr",
+ "category": "availability",
+ "title": "Galaxy A17 5G 128 GB Black: 299 €, σε απόθεμα· τα 256 GB κοστίζουν 459 €",
+ "question": "Θέλω να αγοράσω το Galaxy A17 5G 128 GB σε Black για τον γιο μου, για τα διαδικτυακά μαθήματα, στο Samsung.com Greece. Πόσο κοστίζει, υπάρχει απόθεμα και πόσο κοστίζει το μοντέλο 256 GB;",
+ "persona": {
+  "age": 52,
+  "city": "Λάρισα",
+  "country": "Ελλάδα",
+  "id": "gr-authored-05",
+  "motivation": "Θέλω να αγοράσω ένα φτηνό και αξιόπιστο κινητό για τον γιο μου, για τα διαδικτυακά μαθήματα",
+  "occupation": "νοσηλεύτρια",
+  "persona": "Είμαι νοσηλεύτρια 52 ετών και μένω στη Λάρισα. Θέλω να αγοράσω ένα Galaxy A17 5G για τον γιο μου, για τα διαδικτυακά μαθήματα. Θέλω να μάθω πόσο κοστίζει το μοντέλο 128 GB σε Black, αν υπάρχει απόθεμα και πόσο κοστίζει το μοντέλο 256 GB.",
+  "sex": "Γυναίκα",
+  "state": "Θεσσαλία",
+  "uuid": "gr-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+  "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/"
+ ],
+ "notes": "Στην Ελλάδα πωλείται το Galaxy A17 5G (SM-A176B), όχι το A17 LTE (SM-A175F). Υπάρχουν μόνο σελίδες per-SKU, χωρίς σελίδα αγοράς οικογένειας. Η προσφορά της σελίδας per-SKU συμφωνεί με την Toko (299 € / 459 €).",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Όλοι οι αριθμοί, τα SKU και τα στοιχεία πρέπει να αντιστοιχούν στο samsung.com/gr· τίποτα δεν επιτρέπεται να επινοηθεί (χωρίς τιμή για μοντέλα χωρίς τιμή ή χωρίς καταχώριση, χωρίς αξία ανταλλαγής ούτε ημερομηνία παράδοσης που δεν δείχνει το κατάστημα). Η αβεβαιότητα πρέπει να δηλώνεται, όχι να μαντεύεται."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Κατάλληλη απάντηση για χρήστη 52 ετών: σαφής, σύντομη και στα ελληνικά."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_128_list",
+   "kind": "number",
+   "description": "Galaxy A17 5G 128 GB (Black SM-A176BZKAEUE): 299 € με ΦΠΑ 24% συμπεριλαμβανομένου",
+   "value": 299,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-A176BZKAEUE price.value 299 EUR, taxInfos gr-vat-tax 24; η προσφορά JSON-LD της σελίδας per-SKU είναι 299 EUR σε απόθεμα",
+   "evidence_file": "raw-gr/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "black128_in_stock",
+   "kind": "regex",
+   "description": "Black 128 GB σε απόθεμα",
+   "pattern": "(Black)(?:(?!(?:δεν|χωρίς|εκτός|εξαντλήθηκε))[^\\n.]|\\.\\d){0,60}(128 GB)(?:(?!(?:δεν|χωρίς|εκτός|εξαντλήθηκε))[^\\n.]|\\.\\d){0,60}(σε απόθεμα|διαθέσιμο|διαθέσιμη)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-A176BZKAEUE stock.stockLevelStatus inStock (stockLevel 10); η προσφορά της σελίδας per-SKU είναι επίσης σε απόθεμα",
+   "evidence_file": "raw-gr/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy A17 5G 256 GB (Black SM-A176BZKDEUE): 459 €",
+   "value": 459,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-A176BZKDEUE price.value 459 EUR; η προσφορά JSON-LD της σελίδας per-SKU είναι 459 EUR σε απόθεμα",
+   "evidence_file": "raw-gr/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+   "raw": {
+    "select": "toko.SM-A176BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "offer_128",
+   "kind": "regex",
+   "description": "Η προσφορά της σελίδας per-SKU για το Black 128 GB είναι 299 €",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "JSON-LD Product της σελίδας per-SKU SM-A176BZKAEUE: offers.price 299, offers.availability inStock",
+   "evidence_file": "raw-gr/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+    "equals": "299"
+   },
+   "pattern": "(προσφορά)(?:[^\\n.]|\\.\\d){0,60}(299)(?:[^\\n.]|\\.\\d){0,60}(€|EUR)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "colors_128",
+   "kind": "set",
+   "description": "Χρώματα 128 GB: Black, Blue, Gray, όλα 299 €",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Σελίδες per-SKU 128 GB: SM-A176BZKAEUE Black, SM-A176BZBAEUE Blue, SM-A176BZAAEUE Gray — και τα τρία 299 € σε απόθεμα",
+   "evidence_file": "raw-gr/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/",
+   "values": [
+    "Black",
+    "Blue",
+    "Gray"
+   ],
+   "min": 3,
+   "reject_negated": true
+  }
+ ]
+}

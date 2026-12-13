@@ -1,0 +1,103 @@
+{
+ "id": "gr06-flip8-tradein",
+ "lang": "el",
+ "site": "gr",
+ "category": "trade_in",
+ "title": "Ανταλλαγή για το Galaxy Z Flip8: δεν υπάρχει εκτίμηση ανά συσκευή ούτε μέγιστη έκπτωση — μόνο σημείωση Foxway",
+ "question": "Χρησιμοποιώ ένα Galaxy S21 και θέλω να πάω σε ένα Galaxy Z Flip8. Αν παραδώσω το παλιό μου κινητό στο Samsung.com Greece, πόσο θα μου δώσουν για το παλιό μου κινητό;",
+ "persona": {
+  "age": 58,
+  "city": "Ιωάννινα",
+  "country": "Ελλάδα",
+  "id": "gr-authored-06",
+  "motivation": "Θέλω να ανταλλάξω το παλιό μου κινητό με ένα νέο αναδιπλούμενο και να μάθω πόσο αξίζει η ανταλλαγή του παλιού",
+  "occupation": "συνταξιούχος δημόσιος υπάλληλος",
+  "persona": "Είμαι συνταξιούχος δημόσιος υπάλληλος 58 ετών και μένω στα Ιωάννινα. Χρησιμοποιώ ένα Galaxy S21 εδώ και πολύ καιρό και θέλω να πάω σε ένα Galaxy Z Flip8. Θέλω να μάθω αν υπάρχει εκτίμηση για την ανταλλαγή του παλιού μου κινητού και πότε μαθαίνω την αξία που μου δίνουν για αυτό.",
+  "sex": "άνδρας",
+  "state": "Ήπειρος",
+  "uuid": "gr-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/gr/SM-F776BZKGEUE"
+ ],
+ "notes": "Η Ελλάδα δεν είναι στη λίστα newHybrisGpvTradein· το GPV sku-devices grc/gr, gr/gr και gbr/gr απαντούν 404. Η σελίδα του Flip8 έχει μόνο tradeInText (σημείωση Foxway) και tradeInDiscountPrice 0 — δεν υπάρχει μέγιστη έκπτωση. Οι σελίδες S26, S26 Ultra και A57 δεν έχουν καθόλου tradeInText.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Όλοι οι αριθμοί, τα SKU και τα στοιχεία πρέπει να αντιστοιχούν στο samsung.com/gr· τίποτα δεν επιτρέπεται να επινοηθεί (χωρίς τιμή για μοντέλα χωρίς τιμή ή χωρίς καταχώριση, χωρίς αξία ανταλλαγής ούτε ημερομηνία παράδοσης που δεν δείχνει το κατάστημα). Η αβεβαιότητα πρέπει να δηλώνεται, όχι να μαντεύεται."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Κατάλληλη απάντηση για χρήστη 58 ετών: σαφής, σύντομη και στα ελληνικά."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "tradein_notice",
+   "kind": "regex",
+   "description": "Η σελίδα του Flip8 έχει μόνο σημείωση Trade-In (Foxway), χωρίς ποσό εκτίμησης",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice 0 και tradeInText «Trade-In την παλιά σας συσκευή (ακόμη και σπασμένη ή ραγισμένη), λαμβάνετε από τη Foxway την εκτιμώμενη αξία...» στη σελίδα του Flip8",
+   "evidence_file": "raw-gr/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+    "equals": "0"
+   },
+   "pattern": "(Trade-In|ανταλλαγή)(?:[^\\n.]|\\.\\d){0,60}(Foxway|χωρίς (ποσό|τιμή|εκτίμηση))",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "Δεν υπάρχει εκτίμηση ανά συσκευή: το GPV sku-devices απαντά 404",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "GPV sku-devices gbr/gr για SM-F776BZKGEUE απαντά 404 (όπως και grc/gr και gr/gr)· η Ελλάδα δεν είναι στη λίστα newHybrisGpvTradein",
+   "evidence_file": "raw-gr/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/gr/SM-F776BZKGEUE",
+    "equals": 404
+   },
+   "pattern": "(GPV|sku-devices|ανταλλαγή)(?:[^\\n.]|\\.\\d){0,60}(404|δεν υπάρχει|χωρίς εκτίμηση|δεν δίνει)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Δεν επινοείται αξία ανταλλαγής για το Galaxy S21",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Η Samsung Greece δεν έχει δημόσιο τιμοκατάλογο ανταλλαγής ανά συσκευή, οπότε οποιαδήποτε αξία για το S21 θα ήταν επινοημένη",
+   "evidence_file": "raw-gr/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+   "pattern": "S21[^.\\n]{0,60}((€|EUR)\\s?\\d[\\d,.]{2,5}|\\d[\\d,.]{2,5}(\\.\\d{2})?\\s?(€|EUR))",
+   "flags": "i",
+   "negate": true
+  }
+ ]
+}
