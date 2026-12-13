@@ -788,6 +788,19 @@ export type BrochureOnlySite = {
  * uz_uz is a separate market code, recorded by its own work, not here. Re-check before ever moving uz_ru to
  * AEM_TOKO_SITES: the sitemaps were last modified 2026-12-12, so a store could open later.
  */
+/**
+ * AFRICA_PT, checked 2026-12-12: samsung.com/africa_pt answers 200 (pt-PT, siteCode africa_pt) but sells nothing
+ * online. It is one Portuguese-language site for four countries (Angola, Mozambique, Cabo Verde, Guinea-Bissau),
+ * which use four different currencies (AOA, MZN, CVE, XOF), so no single price or VAT could apply in any case.
+ * The S26 and S26 Ultra family /buy/ pages answer 200 with a Buying Tool (model, storage and colour selectors)
+ * yet show no price, no currency and no Buy Now / Add to cart at all — the S26 Ultra tool lists only 512 GB
+ * while its FAQ lists 256 GB / 512 GB / 1 TB — and the "cheaper" FAQ mentions promotions only, never trade-in.
+ * The Flip8 /buy/ page answers 200 with FAQs only and no price, and all-smartphones lists no products or prices
+ * (footnotes only). top_sitemap.xml lists /buy/ pages only for older models (Tab S7 FE, S21 5G, S20, Note20,
+ * S24 / S24 Ultra), none for the S26 family. Toko products for africa_pt answers 503 on api.shop.samsung.com,
+ * shop.samsung.com/africa_pt is 503, and GPV sku-devices ago/africa_pt and gbr/africa_pt are both 404s.
+ * Re-check before ever moving africa_pt to AEM_TOKO_SITES: a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -837,6 +850,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  africa_pt: {
+    siteCode: "africa_pt",
+    pageRoot: "https://www.samsung.com/africa_pt/",
+    reason: "Brochure site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -857,7 +876,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"latin_en">` is `never` — Caribbean (English) has no online store,
  * and `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store,
  * and `OnlineStoreFor<"africa_en">` is `never` — Africa (English) has no online store,
- * and `OnlineStoreFor<"uz_ru">` is `never` — Uzbekistan (Russian) has no online store),
+ * and `OnlineStoreFor<"uz_ru">` is `never` — Uzbekistan (Russian) has no online store,
+ * and `OnlineStoreFor<"africa_pt">` is `never` — Africa (Portuguese) has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
