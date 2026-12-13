@@ -1,0 +1,142 @@
+{
+ "category": "price",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G Awesome Lilac 256 GB / 12 GB RAM (SM-A576BZVVMEA): 2,349 SAR",
+   "evidence": "BC_GROUP SM-A576BZVVMEA (Galaxy A57 5G / 256 GB｜12 GB / Awesome Lilac) price 2349; Toko price.value 2349 SAR",
+   "evidence_file": "raw-sa_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "id": "price_256_12_lilac",
+   "kind": "number",
+   "near": [
+    "SAR"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZVVMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?productCodes=SM-A576BZVVMEA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "SAR",
+   "value": 2349,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Lilac 256 GB / 12 GB is in stock",
+   "evidence": "Toko SM-A576BZVVMEA stock.stockLevelStatus inStock",
+   "evidence_file": "raw-sa_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "lilac_in_stock",
+   "kind": "regex",
+   "pattern": "(Awesome Lilac)[^.\\n]{0,90}(?<!not |n't |out of )(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-A576BZVVMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?productCodes=SM-A576BZVVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 128 GB (Awesome Lilac SM-A576BZVMMEA): 1,799 SAR",
+   "evidence": "BC_GROUP SM-A576BZVMMEA (Galaxy A57 5G / 128 GB｜8 GB / Awesome Lilac) price 1799; Toko price.value 1799 SAR",
+   "evidence_file": "raw-sa_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "id": "price_128",
+   "kind": "number",
+   "near": [
+    "SAR"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BZVMMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?productCodes=SM-A576BZVMMEA&fields=SIMPLE_INFO"
+   },
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "tolerance": 0,
+   "unit": "SAR",
+   "value": 1799,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Priced colours for 256 GB / 12 GB RAM: Awesome Navy, Awesome Lilac",
+   "evidence": "Priced 256 GB｜12 GB SKUs (code suffix VMEA): SM-A576BDBVMEA Awesome Navy 2349, SM-A576BZVVMEA Awesome Lilac 2349; Gray and Icyblue 256/12 have no price",
+   "evidence_file": "raw-sa_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "id": "colors_256_12",
+   "kind": "set",
+   "min": 2,
+   "raw": {
+    "select": "bc.where(code$=VMEA,priced).option.OPT-027",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "values": [
+    "Awesome Navy",
+    "Awesome Lilac"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "sa_en03-a57-256-12-lilac",
+ "lang": "en",
+ "notes": "A57 has two different 256 GB variants per colour: 256 GB / 12 GB RAM at 2,349 SAR and 256 GB / 8 GB RAM at 2,099 SAR. The task is about the 12 GB RAM one. Note the subagent's shop-API check showed different stockLevel values for some A57 SKUs than Toko; the task grades the live Toko value, which is what the service's tools return.",
+ "persona": {
+  "age": 41,
+  "city": "Jeddah",
+  "country": "Saudi Arabia",
+  "dataset": "authored",
+  "motivation": "Looking for a Galaxy A57 5G with 256 GB and 12 GB RAM in Lilac; wants to check the price and availability, and the price of the 128 GB version.",
+  "occupation": "teacher",
+  "persona": "An Arabic teacher in her early forties in Jeddah who uses her phone to communicate with parents and prepare lessons. She looks for a reasonably priced phone with a battery that lasts all day, and prefers calm colours.",
+  "sex": "woman",
+  "state": "Makkah Province",
+  "uuid": "sa_en-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I am looking for a Galaxy A57 5G with 256 GB storage and 12 GB RAM in Awesome Lilac on Samsung Saudi Arabia. How much does it cost and is it in stock? And how much is the 128 GB version of the same phone?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, code or fact must match samsung.com/sa_en; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). State uncertainty instead of guessing."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "An answer suitable for a 41-year-old teacher: price and availability clearly, distinguishing the two 256 GB versions by RAM (12 GB vs 8 GB)."
+  },
+  {
+   "id": "no_ram_price_confusion",
+   "weight": 1,
+   "description": "The 256 GB / 12 GB price (2,349 SAR) must not be confused with the 256 GB / 8 GB price (2,099 SAR)."
+  }
+ ],
+ "site": "sa_en",
+ "sources": [
+  "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?productCodes=SM-A576BZVVMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?productCodes=SM-A576BZVMMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G Lilac 256 GB / 12 GB: 2,349 SAR in stock; 128 GB: 1,799 SAR",
+ "verified": true
+}

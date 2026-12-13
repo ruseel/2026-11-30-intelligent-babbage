@@ -386,6 +386,41 @@ The SA personas are authored (`personas/authored-sa.json`): there is no Nemotron
 (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
+## Saudi Arabia (English) suite (tasks-sa_en/) — raw-sa_en/
+
+Fetched 2026-12-12 12:38 UTC (21:38 KST) with GET requests only, through `SaEnSamsungService`
+(`scripts/snapshot-sa_en.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAEMEA.json` (Galaxy A17 5G Gray 128 GB:
+no offer, no Toko entry), `lib_sku_SM-A576BDBMMEA.json` (Galaxy A57 5G Navy 128 GB: no offer, no Toko entry),
+`lib_sku_SM-A576BZAVMEA.json` (Galaxy A57 5G Gray 256 GB / 12 GB RAM: no offer, no Toko entry — that variant has no price),
+`lib_sku_SM-A576BZABMEA.json` (`unknown_sku`: no such per-SKU page on samsung.com/sa_en) and
+`lib_sku_SM-S741BZVVMEA.json` (Galaxy S26 FE Blueberry 256 GB: offer 2,949 SAR, live 3,199/2,949 SAR inStock).
+25 facts, all verified. Source URLs: www.samsung.com/sa_en/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?fields=SIMPLE_INFO`. Prices are SAR including
+15 % VAT (`taxInfos`: sa-vat-tax 15).
+
+sa_en is the English mirror of the Saudi store at /sa/, with its own Toko store code sa_en serving the same catalog: a
+programmatic diff of all 75 buy-page SKUs between the two locales found 0 differences in code, price, promo, currency
+and stock; only the display language, the per-locale groupId and the siteCode hidden input differ. The A17 5G has NO online
+price in Saudi Arabia (no family buy page, 404; per-SKU pages carry a schema.org Product with no offer, Toko returns
+skeletons for all 8 codes). The Flip8 has no online price either (all 8 SKUs priceless on the page and in Toko; a
+Google-cached listing from ~12 days earlier showed 256 GB from 4,799 SAR, so the price records appear to have dropped out
+of the shop backend), and the S26 256 GB has no online price while the S26 512 GB is 5,299 SAR. S26 FE has no family buy
+page (404); it is sold through the S26 buy page's OPT-015 model axis and per-SKU pages, whose JSON-LD offer price is the
+promotion price (2,949 SAR) while Toko's live price is 3,199 SAR. The A57 has two different 256 GB variants per colour:
+256 GB / 12 GB RAM at 2,349 SAR and 256 GB / 8 GB RAM at 2,099 SAR. Toko shippingETA is null for SA_EN SKUs, so there is
+no same-day shipping fact.
+
+Not graded: trade-in amounts per device (SA_EN is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+sau/sa_en returns 404; the only public figures are the buy pages' tradeInDiscountPrice headlines — 3,085 SAR on Flip8/S26,
+2,945 SAR on A57 — while the trade-in offer page advertises up to 4,260 SAR and the Flip8 PDP up to 3,750 SAR in marketing
+copy), installments and offers.
+The SA_EN personas are authored (`personas/authored-sa_en.json`): there is no Nemotron-Personas Saudi Arabia dataset on Hugging Face
+(the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite, as English versions of the same 7 Saudi
+personas used by the sa suite.
+
 Fetched 2026-12-12 05:16–05:30 UTC (14:16–14:30 KST) with GET requests only, through `NlSamsungService`
 (`scripts/snapshot-nl.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
 galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and

@@ -24,6 +24,7 @@
  * (There is no Nemotron-Personas Indonesia dataset; the id suite's personas are authored, see personas/authored-id.json.)
  * (There is no Nemotron-Personas Spain dataset; the es suite's personas are authored, see personas/authored-es.json.)
  * (There is no Nemotron-Personas Saudi Arabia dataset; the sa suite's personas are authored, see personas/authored-sa.json.)
+ * (There is no Nemotron-Personas Saudi Arabia dataset either; the sa_en suite's personas are authored English versions of the same 7 Saudi personas, see personas/authored-sa_en.json.)
  * (There is no Nemotron-Personas Netherlands dataset; the nl suite's personas are authored, see personas/authored-nl.json.)
  * (There is no Nemotron-Personas Mexico dataset either — the datasets-server returns 401 for nvidia/Nemotron-Personas-Mexico as of 2026-12-12, while El Salvador returns 200; the mx suite's personas are authored, see personas/authored-mx.json.)
  * (There is no Nemotron-Personas Poland dataset; the pl suite's personas are authored, see personas/authored-pl.json.)

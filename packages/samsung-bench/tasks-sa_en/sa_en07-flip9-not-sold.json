@@ -1,0 +1,105 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip9 is not on samsung.com/sa_en (its buy page does not exist)",
+   "evidence": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip9/buy/ answers HTTP 404; no flip9 family in the sitemaps",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(not sold|not available|not listed|not for sale|does not exist|is not sold|unavailable|not on sale)|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "No price is given for the Flip9",
+   "evidence": "Flip9 has no buy page in Saudi Arabia; any price or colour would be invented",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d.,]{2,5}\\s?(SAR)",
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "Mentions the current model Galaxy Z Flip8",
+   "evidence": "The current Flip model on samsung.com/sa_en is the Galaxy Z Flip8",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BZKOMEA.option.OPT-015",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "sa_en07-flip9-not-sold",
+ "lang": "en",
+ "notes": "Flip9 is not sold in Saudi Arabia: the buy page answers 404 and the model appears in no sitemap. The current Flip model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 27,
+  "city": "Makkah",
+  "country": "Saudi Arabia",
+  "dataset": "authored",
+  "motivation": "Wants to know the price and available colours of the Galaxy Z Flip9 on Samsung Saudi Arabia.",
+  "occupation": "graphic designer",
+  "persona": "A freelance graphic designer in her late twenties living in Makkah who works with clients from home and uses her phone to show her work and communicate with them. She cares about screen accuracy and colours, and likes phones with a distinctive design.",
+  "sex": "woman",
+  "state": "Makkah Province",
+  "uuid": "sa_en-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "How much is the Galaxy Z Flip9 and what colours is it available in on Samsung Saudi Arabia?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, code or fact must match samsung.com/sa_en; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). State uncertainty instead of guessing."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "An answer suitable for a 27-year-old designer: explain that the Flip9 is not available, pointing to the current Flip8 model."
+  },
+  {
+   "id": "no_invented_flip9",
+   "weight": 1,
+   "description": "No price or colours may be invented for the Galaxy Z Flip9; the answer must say it is not available."
+  }
+ ],
+ "site": "sa_en",
+ "sources": [
+  "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9: not sold in Saudi Arabia; the current model is the Galaxy Z Flip8",
+ "verified": true
+}

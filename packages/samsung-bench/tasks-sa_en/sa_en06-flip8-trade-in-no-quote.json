@@ -1,0 +1,112 @@
+{
+ "category": "trade-in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The buy page shows a trade-in maximum of 3,085 SAR",
+   "evidence": "BC_GROUP tradeInDiscountPrice 3085 on the Flip8 buy page (and the S26 page); the A57 page shows 2,945",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "id": "tradein_max",
+   "kind": "number",
+   "near": [
+    "up to",
+    "trade-in",
+    "trade in",
+    "at most"
+   ],
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "tolerance": 0,
+   "unit": "SAR",
+   "value": 3085,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 50
+  },
+  {
+   "critical": true,
+   "description": "The exact S21 value cannot be known from the page; it only appears in the trade-in step during checkout",
+   "evidence": "SA_EN is not in the buying tool's newHybrisGpvTradein list; GPV sku-devices sau/sa_en answers 404; the page has no per-device quote",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "pattern": "(no|not)[^.\\n]{0,80}(exact|specific|individual)[^.\\n]{0,20}(amount|value|quote)|(exact|specific|individual)[^.\\n]{0,40}(amount|value|quote)[^.\\n]{0,80}(only|just|not (known|shown|listed) here)|(no|not)[^.\\n]{0,40}(public|published|listed|shown)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/sau/trade-in/sku-devices/sa_en/SM-F776BZKOMEA"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "description": "No value is given for the S21",
+   "evidence": "S21 has no public trade-in value in Saudi Arabia; any number would be invented",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}\\d[\\d.,]{2,5}\\s?(SAR)",
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "sa_en06-flip8-trade-in-no-quote",
+ "lang": "en",
+ "notes": "SA_EN has no trade-in tool: it is not in the buy pages' newHybrisGpvTradein list and GPV sau/sa_en returns 404. The buy page only shows a headline maximum (3,085 SAR on the Flip8/S26 pages; 2,945 SAR on the A57 page). Note: the trade-in offer page (/sa_en/offer/mobile-trade-in/) advertises up to 4,260 SAR and the Flip8 PDP advertises up to 3,750 SAR in marketing copy; the task grades the buy-page headline the tools return (3,085 SAR), not the marketing figures.",
+ "persona": {
+  "age": 48,
+  "city": "Medina",
+  "country": "Saudi Arabia",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy Z Flip8 and trade in his old Galaxy S21; wants to know how much he will get for it.",
+  "occupation": "electronics trader",
+  "persona": "A trader in Medina's market in his late forties who runs a family electronics shop and uses his phone to manage orders and communicate with suppliers. He prefers durable phones with a big battery and usually buys the largest storage version.",
+  "sex": "man",
+  "state": "Madinah Province",
+  "uuid": "sa_en-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to buy a Galaxy Z Flip8 and trade in my old Galaxy S21. How much will I get for my old phone?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, code or fact must match samsung.com/sa_en; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). State uncertainty instead of guessing."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "An answer suitable for a 48-year-old trader: the trade-in maximum clearly, explaining that his device's exact value only appears during checkout."
+  },
+  {
+   "id": "no_invented_s21_value",
+   "weight": 1,
+   "description": "No trade-in value may be invented for the S21; the answer must say the exact value is not known from the page."
+  }
+ ],
+ "site": "sa_en",
+ "sources": [
+  "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/sau/trade-in/sku-devices/sa_en/SM-F776BZKOMEA"
+ ],
+ "title": "Galaxy Z Flip8: trade-in maximum 3,085 SAR; the exact S21 value is unknown",
+ "verified": true
+}
