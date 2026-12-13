@@ -225,6 +225,34 @@ Every Canadian phone SKU is an unlocked `…XAC` model; there are no carrier SKU
 `test/fixtures/{reference,wrong}-answers-ca.json`; tests: `test/suites-ca.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ca.ts` (GET only), then `npm run validate -- --suite ca`.
 
+## Canada French suite (`--suite ca_fr`)
+
+A storefront suite like jp, cn and ca: `tasks-ca_fr/`, `site: "ca_fr"`, not part of `--suite all`. The pi-durable adapter
+routes it to `CaFrSamsungService` + `createCaFrSamsungExtension()` (`samsung_ca_fr_search`, `samsung_ca_fr_get_product`,
+`samsung_ca_fr_search_sku_pages`, `samsung_ca_fr_get_sku_page`) with its own limiter and cache scope. ca_fr is the French mirror
+of the same Canadian store as ca: the same SKUs, CAD prices and stock, only the language differs (`lang="fr-CA"`, option axes
+Appareil/Stockage/Couleur, French colour names, prices formatted "1 679,99 $"). The Toko store code is `ca_fr` directly
+(`v2/ca_fr/products` returns the same live data as `v2/ca`); no `tokoSiteCode` override. There is no ca_fr trade-in tool:
+no public GET endpoint quotes a device (ca_fr is not in the buy pages' `newHybrisGpvTradein` list, GPV `can/ca_fr` answers
+404). The judge prompt names samsung.com/ca_fr and CAD before sales tax. The site default is French (`lang="fr-CA"`,
+`acceptLanguage: "fr-CA,fr;q=0.9,en;q=0.8"`).
+
+7 French tasks (`lang: "fr"`), personas authored (`personas/authored-ca_fr.json`: there is no Nemotron-Personas Canada dataset on
+Hugging Face):
+- ca_fr01: Galaxy Z Flip8 Menthe 256 Go is 1 549,99 $ CAD, 512 Go 1 829,99 $; the exact SKU is SM-F776WLGAXAC (256 Go).
+- ca_fr02: S26 Ultra 1TB Bleu ciel has no price; Noir is the only priced 1TB colour (SM-S948WZKFXAC, 2 849,99 $).
+- ca_fr03: S26 512 Go and S26+ 256 Go cost the same (1 679,99 $); S26 256 Go is 1 399,99 $.
+- ca_fr04: Galaxy A57 5G price and stock from its per-SKU pages (Canada has no A57 family buy page): 128 Go 779,99 $, 256 Go 899,99 $.
+- ca_fr05: S26 FE 256 Go price and colours (Pistache, Graphite, Bleuet; sold on the galaxy-s26 buy page): 256 Go 1 189,99 $, 128 Go 1 049,99 $.
+- ca_fr06: trade-in for an S22: only the buy page's headline maximum of 738 $ ("Éco. jusqu’à 738 $ sur le Galaxy Z Flip8"), no device quote (capability boundary).
+- ca_fr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Canadian dollar notation ("1 549,99 $", "379,99 CAD" — space thousands separator, comma decimal, trailing
+$ or CAD) and French negations (pas de prix, en rupture de stock, non disponible). Unlike ch_fr, the Flip8 Menthe is priced in
+Canada and the A17 5G has an online price (Black 128 Go, 379,99 $). Fixtures:
+`test/fixtures/{reference,wrong}-answers-ca_fr.json`; tests: `test/suites-ca_fr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ca_fr.ts` (GET only), then `npm run validate -- --suite ca_fr`.
+
 ## Germany suite (`--suite de`)
 
 A fourth storefront suite, separate like jp, cn and ca: `tasks-de/`, `site: "de"`, not part of `--suite all`. The pi-durable

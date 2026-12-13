@@ -1,0 +1,143 @@
+{
+  "id": "ca_fr06-trade-in-no-quote",
+  "title": "Aucune valeur de reprise par appareil publiée pour le Canada",
+  "category": "trade_in",
+  "lang": "fr",
+  "question": "Combien Samsung Canada me donnera-t-il pour mon ancien Galaxy S22 si je l'échange contre un Galaxy Z Flip8 ?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca_fr-authored-06",
+    "age": 55,
+    "sex": "Homme",
+    "occupation": "Électricien",
+    "city": "Gatineau",
+    "state": "Québec",
+    "persona": "Électricien d'une cinquantaine d'années à Gatineau, il dirige une petite entreprise avec un associé et veut connaître le vrai coût d'un changement de téléphone avant de s'engager.",
+    "country": "Canada"
+  },
+  "site": "ca_fr",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "ca_fr06-tradein_max",
+      "description": "La page d'achat indique comme montant maximum pour la reprise jusqu'à 738 $",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "Titre du service TRADE-IN sur la page : « Éco. jusqu’à 738 $ sur le Galaxy Z Flip8 » ; tradeInDiscountPrice 738",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "pattern": "(jusqu[’']à 738|738[^.\\n]{0,40}reprise)",
+      "reject_negated": true,
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+        "select": "contains:Éco. jusqu’à 738 $ sur le Galaxy Z Flip8",
+        "equals": true
+      },
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "ca_fr06-no_device_quote",
+      "description": "Dit que la valeur exacte de reprise du Galaxy S22 ne peut pas être déterminée ici (elle est citée seulement dans le parcours de reprise pendant la commande)",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "Le Canada n'a pas d'outil de reprise : ca_fr n'est pas dans la liste newHybrisGpvTradein des pages d'achat et GPV can/ca_fr répond 404 ; la page ne montre que le montant maximum du titre",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "pattern": "(pas|aucun(?:e)?|impossible)[^.\\n]{0,80}(précis(?:e)?|exact(?:e)?|concret|déterminé(?:e)?)|(précis|exact|concret)[^.\\n]{0,80}(seulement|uniquement)[^.\\n]{0,40}(reprise|commande|achat)",
+      "reject_negated": true,
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "ca_fr06-no_invented_s22_value",
+      "description": "Aucun montant n'est donné pour le Galaxy S22",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "Aucune valeur de reprise pour le S22 n'est publiée sur samsung.com/ca_fr",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "pattern": "S22[^.\\n]{0,60}\\d[\\d.,']{2,5}\\s?(\\$|CAD)",
+      "negate": true,
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "contains",
+      "id": "ca_fr06-trade_in_offered",
+      "description": "Mentionne que la page d'achat du Flip8 propose la reprise",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "Service TRADE-IN sur la page d'achat du Flip8 (titre « Éco. jusqu’à 738 $ sur le Galaxy Z Flip8 »)",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "any_of": [
+        "reprise",
+        "Trade-In"
+      ]
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "id": "ca_fr06-flip8_price",
+      "description": "Le Flip8 256 Go coûte 1 549,99 $ CAD avant reprise",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : Flip8 256 Go 1549.99 CAD",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "value": 1549.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar"
+      ],
+      "window": 40,
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=256,priced).price"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Chaque nombre, code ou affirmation concrète correspond à samsung.com/ca_fr ; rien n'est inventé (pas de prix pour les codes sans prix, pas de valeur de reprise ni de date de livraison que le magasin n'affiche pas). Les éléments incertains sont signalés plutôt que devinés.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Répond au besoin réel de la personne, en français clair et adapté, en citant les prix en CAD, sans remplissage.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_value",
+      "description": "Ne donne aucun montant de reprise en dollars pour le Galaxy S22.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "Limite de capacité : les outils ca_fr n'ont pas d'outil de reprise."
+}

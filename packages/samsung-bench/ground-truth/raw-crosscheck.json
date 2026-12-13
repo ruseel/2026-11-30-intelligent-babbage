@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:38:02.605Z",
+  "generatedAt": "2026-12-13T00:30:27.779Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -12504,6 +12504,245 @@
       "status": 404,
       "sha256": "1c4e1f325a29e9c024e6f31b9e9d4a41d0fec2f858f6613994609dc3e3658977",
       "fetchedAt": "2026-12-12T10:38:01.100Z"
+    },
+    "ca_fr01-flip8-menthe-512/ca_fr01-price_512": {
+      "suite": "ca_fr",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ca_fr/products?productCodes=SM-F776WLGEXAC&fields=SIMPLE_INFO",
+      "select": "toko.SM-F776WLGEXAC.price.value",
+      "expected": 1829.99,
+      "got": 1829.99,
+      "ok": true,
+      "status": 200,
+      "sha256": "5206d24f2ee6f435d29b91e759057a566f1d90cce47f1ffdf69855a8c530c083",
+      "fetchedAt": "2026-12-13T00:29:55.950Z"
+    },
+    "ca_fr01-flip8-menthe-512/ca_fr01-sku_menthe_512": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=512,OPT-031=Menthe).code",
+      "expected": "SM-F776WLGEXAC",
+      "got": [
+        "SM-F776WLGEXAC"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "dd07b71e34d369c927eb3da75f553f94496d145cdcff6958fa92cb719d2aa02c",
+      "fetchedAt": "2026-12-13T00:29:59.960Z"
+    },
+    "ca_fr02-s26u-1tb-bleu-ciel/ca_fr02-bleu_ciel_1tb_unpriced": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "select": "bc.where(OPT-007^=1 TB,OPT-031=Bleu ciel,priced).code",
+      "expected": [],
+      "got": [],
+      "ok": true,
+      "status": 200,
+      "sha256": "9575fc43ba7528a057b4c05d38db4b7595e81aa6f88f06bec9a79d16cd717477",
+      "fetchedAt": "2026-12-13T00:30:02.966Z"
+    },
+    "ca_fr02-s26u-1tb-bleu-ciel/ca_fr02-only_noir": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "select": "bc.where(OPT-007^=1 TB,priced).option.OPT-031",
+      "expected": [
+        "Noir"
+      ],
+      "got": [
+        "Noir"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "9575fc43ba7528a057b4c05d38db4b7595e81aa6f88f06bec9a79d16cd717477",
+      "fetchedAt": "2026-12-13T00:30:02.966Z"
+    },
+    "ca_fr02-s26u-1tb-bleu-ciel/ca_fr02-price_1tb_noir": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "select": "bc.where(OPT-007^=1 TB,priced).price",
+      "expected": 2849.99,
+      "got": [
+        "2849.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "9575fc43ba7528a057b4c05d38db4b7595e81aa6f88f06bec9a79d16cd717477",
+      "fetchedAt": "2026-12-13T00:30:02.966Z"
+    },
+    "ca_fr02-s26u-1tb-bleu-ciel/ca_fr02-sku_noir_1tb": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "select": "bc.where(OPT-007^=1 TB,priced).code",
+      "expected": "SM-S948WZKFXAC",
+      "got": [
+        "SM-S948WZKFXAC"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "9575fc43ba7528a057b4c05d38db4b7595e81aa6f88f06bec9a79d16cd717477",
+      "fetchedAt": "2026-12-13T00:30:02.966Z"
+    },
+    "ca_fr03-s26-512-vs-plus-256/ca_fr03-price_both": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26+,OPT-007^=256,priced).price",
+      "expected": 1679.99,
+      "got": [
+        "1679.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "14f23940c5942a4aa82af45ec255b8d0e1b3c785ebff0086e2370134f042f02d",
+      "fetchedAt": "2026-12-13T00:30:06.390Z"
+    },
+    "ca_fr03-s26-512-vs-plus-256/ca_fr03-price_s26_256": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price",
+      "expected": 1399.99,
+      "got": [
+        "1399.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "14f23940c5942a4aa82af45ec255b8d0e1b3c785ebff0086e2370134f042f02d",
+      "fetchedAt": "2026-12-13T00:30:06.390Z"
+    },
+    "ca_fr03-s26-512-vs-plus-256/ca_fr03-same_price": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=512,priced).price",
+      "expected": "1679.99",
+      "got": [
+        "1679.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "14f23940c5942a4aa82af45ec255b8d0e1b3c785ebff0086e2370134f042f02d",
+      "fetchedAt": "2026-12-13T00:30:06.390Z"
+    },
+    "ca_fr04-a57-price-stock/ca_fr04-in_stock": {
+      "suite": "ca_fr",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ca_fr/products?productCodes=SM-A576WDBAXAC&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576WDBAXAC.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "4e7c4e31b007f8a94dd3168236ff92073fb8c5801c65a6f40925df3c51df3d04",
+      "fetchedAt": "2026-12-13T00:30:17.582Z"
+    },
+    "ca_fr04-a57-price-stock/ca_fr04-price_high": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbfxac/",
+      "select": "ld.offers.price",
+      "expected": 899.99,
+      "got": "899.99",
+      "ok": true,
+      "status": 200,
+      "sha256": "bdd4f8b6d24c888afec7cb325f34adef4eb4dcee60635da7774d1bb284b9277b",
+      "fetchedAt": "2026-12-13T00:30:22.073Z"
+    },
+    "ca_fr04-a57-price-stock/ca_fr04-price_low": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-8gb-sm-a576wdbaxac/",
+      "select": "ld.offers.price",
+      "expected": 779.99,
+      "got": "779.99",
+      "ok": true,
+      "status": 200,
+      "sha256": "61e708da9f31ba3311c4ee4b545c12301655ff5e072cadf9ac60e1deafcbba5e",
+      "fetchedAt": "2026-12-13T00:30:15.359Z"
+    },
+    "ca_fr05-s26fe-256/ca_fr05-colours": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+      "expected": [
+        "Bleuet",
+        "Graphite",
+        "Pistache"
+      ],
+      "got": [
+        "Bleuet",
+        "Graphite",
+        "Pistache"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "14f23940c5942a4aa82af45ec255b8d0e1b3c785ebff0086e2370134f042f02d",
+      "fetchedAt": "2026-12-13T00:30:06.390Z"
+    },
+    "ca_fr05-s26fe-256/ca_fr05-price_128": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+      "expected": 1049.99,
+      "got": [
+        "1049.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "14f23940c5942a4aa82af45ec255b8d0e1b3c785ebff0086e2370134f042f02d",
+      "fetchedAt": "2026-12-13T00:30:06.390Z"
+    },
+    "ca_fr05-s26fe-256/ca_fr05-price_256": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+      "expected": 1189.99,
+      "got": [
+        "1189.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "14f23940c5942a4aa82af45ec255b8d0e1b3c785ebff0086e2370134f042f02d",
+      "fetchedAt": "2026-12-13T00:30:06.390Z"
+    },
+    "ca_fr06-trade-in-no-quote/ca_fr06-flip8_price": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=256,priced).price",
+      "expected": 1549.99,
+      "got": [
+        "1549.99"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "dd07b71e34d369c927eb3da75f553f94496d145cdcff6958fa92cb719d2aa02c",
+      "fetchedAt": "2026-12-13T00:29:59.960Z"
+    },
+    "ca_fr06-trade-in-no-quote/ca_fr06-tradein_max": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "select": "contains:Éco. jusqu’à 738 $ sur le Galaxy Z Flip8",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "dd07b71e34d369c927eb3da75f553f94496d145cdcff6958fa92cb719d2aa02c",
+      "fetchedAt": "2026-12-13T00:29:59.960Z"
+    },
+    "ca_fr07-flip9-not-sold/ca_fr07-mentions_flip8": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.groupName",
+      "expected": "Galaxy Z Flip8",
+      "got": "Galaxy Z Flip8",
+      "ok": true,
+      "status": 200,
+      "sha256": "dd07b71e34d369c927eb3da75f553f94496d145cdcff6958fa92cb719d2aa02c",
+      "fetchedAt": "2026-12-13T00:29:59.960Z"
+    },
+    "ca_fr07-flip9-not-sold/ca_fr07-not_found": {
+      "suite": "ca_fr",
+      "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "ff0715d352d87f67516f0e3f9d5ee43489481bdc6add387e78885e22807c5767",
+      "fetchedAt": "2026-12-13T00:30:26.266Z"
     }
   }
 }

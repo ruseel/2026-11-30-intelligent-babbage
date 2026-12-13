@@ -41,6 +41,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
     lang: "English",
     langLine: "The question, persona and answer are in English; the persona lives in Canada, so an answer about the Canadian store in clear English (CAD prices) counts toward persona_fit.",
   },
+  ca_fr: { store: "samsung.com/ca_fr (Samsung Canada, French storefront; prices in CAD before sales tax)", lang: "French" },
   de: { store: "samsung.com/de (Samsung Germany; prices in EUR including 19 % VAT)", lang: "German" },
   fr: { store: "samsung.com/fr (Samsung France; prices in EUR including 20 % VAT)", lang: "French" },
   il: { store: "samsung.com/il (Samsung Israel; prices in ILS including 18 % VAT)", lang: "Hebrew" },

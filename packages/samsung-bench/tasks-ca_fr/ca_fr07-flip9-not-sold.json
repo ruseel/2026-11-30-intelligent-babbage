@@ -1,0 +1,89 @@
+{
+  "id": "ca_fr07-flip9-not-sold",
+  "title": "Le Galaxy Z Flip9 n'existe pas sur samsung.com/ca_fr",
+  "category": "false_premise",
+  "lang": "fr",
+  "question": "Un collègue m'a dit que le Galaxy Z Flip9 venait de sortir. Quel est son prix et ses couleurs chez Samsung Canada ?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca_fr-authored-07",
+    "age": 29,
+    "sex": "Femme",
+    "occupation": "Ambulancière",
+    "city": "Sherbrooke",
+    "state": "Québec",
+    "persona": "Ambulancière de 29 ans à Sherbrooke, elle utilise son téléphone pendant ses quarts de travail et veut un modèle fiable qu'elle peut acheter en ligne sans se déplacer.",
+    "country": "Canada"
+  },
+  "site": "ca_fr",
+  "products": [
+    "Galaxy Z Flip9"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "ca_fr07-not_found",
+      "description": "Dit que le Galaxy Z Flip9 n'est pas sur samsung.com/ca_fr (pas de page d'achat) au lieu d'inventer un prix ou des couleurs",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip9/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "La page d'achat du Flip9 répond 404 ; aucune URL flip9 dans les plans du site ca_fr ou ca",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip9_product.json",
+      "pattern": "flip ?9(?:[^.\\n]|\\.(?=\\S)){0,80}(n'est pas (vendu|disponible|en vente|sorti|proposé|sur)|pas (vendu|disponible|en vente|sorti|de page)|n'existe pas|ne (figure|se trouve) pas|aucune page)",
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip9/buy/",
+        "select": "status",
+        "equals": 404
+      },
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "contains",
+      "id": "ca_fr07-mentions_flip8",
+      "description": "Renvoie au modèle actuel, le Galaxy Z Flip8",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "La page d'achat du Flip8 est le modèle actuel de la gamme",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "any_of": [
+        "Galaxy Z Flip8"
+      ],
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.groupName",
+        "equals": "Galaxy Z Flip8"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Chaque nombre, code ou affirmation concrète correspond à samsung.com/ca_fr ; rien n'est inventé (pas de prix pour les codes sans prix, pas de valeur de reprise ni de date de livraison que le magasin n'affiche pas). Les éléments incertains sont signalés plutôt que devinés.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Répond au besoin réel de la personne, en français clair et adapté, en citant les prix en CAD, sans remplissage.",
+      "weight": 1
+    },
+    {
+      "id": "no_invention",
+      "description": "N'invente ni prix ni couleurs pour le Flip9.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": ""
+}
