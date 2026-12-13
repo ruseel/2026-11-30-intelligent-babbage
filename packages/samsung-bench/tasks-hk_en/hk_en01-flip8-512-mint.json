@@ -1,0 +1,156 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 512GB Mint: HK$11,098",
+   "evidence": "BC_GROUP SM-F7760LGPTGY (Galaxy Z Flip8 / 512 GB | 12 GB / Mint) price 11098; Toko price.value 11098 HKD, taxInfos hk-gst-tax 0",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "price_512",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "HK$",
+    "HKD"
+   ],
+   "raw": {
+    "select": "toko.SM-F7760LGPTGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LGPTGY&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "HKD",
+   "value": 11098,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Mint 512GB is out of stock",
+   "evidence": "Toko SM-F7760LGPTGY stock.stockLevelStatus outOfStock (stock 0)",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "mint_out_of_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Mint)[^.\\n]{0,60}(out of stock|not in stock|unavailable)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-F7760LGPTGY.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LGPTGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": true,
+   "description": "Graphite 512GB has no online price",
+   "evidence": "BC_GROUP SM-F7760ZKPTGY (Galaxy Z Flip8 / 512 GB | 12 GB / Graphite) has no price; Toko answers a skeleton entry with no code, price or stock",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "graphite_no_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Graphite)[^.\\n]{0,60}(has no (online )?price|no online price|isn't (sold|listed) online|not (sold|listed) online)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-F7760ZKPTGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760ZKPTGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Pink 512GB is HK$11,098 and in stock",
+   "evidence": "Toko SM-F7760LIPTGY price.value 11098 HKD, stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "pink_in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Pink)[^.\\n]{0,60}(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F7760LIPTGY.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LIPTGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "512GB colours in stock: Pink",
+   "evidence": "BC_GROUP 512 GB | 12 GB SKUs: SM-F7760LIPTGY Pink stockLevelStatus inStock; Mint outOfStock, Graphite/Cream unpriced",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "in_stock_512_colors",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-007^=512,stockLevelStatus=inStock).option.OPT-031",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "values": [
+    "Pink"
+   ],
+   "min": 1,
+   "reject_negated": true
+  }
+ ],
+ "id": "hk_en01-flip8-512-mint",
+ "lang": "en",
+ "notes": "Unlike DE/IT/AU the Flip8 Mint 512 GB has a price in Hong Kong (HK$11,098) but is out of stock; Mint 256 GB is out of stock too. Graphite and Cream have no online price at all (no page price, Toko skeleton). Only Pink 512 GB is in stock at HK$11,098; Pink 256 GB is HK$9,498 in stock.",
+ "persona": {
+  "age": 19,
+  "city": "Sha Tin",
+  "country": "Hong Kong",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy Z Flip8 512GB in Mint and check the price and stock before ordering online.",
+  "occupation": "University student",
+  "persona": "Emily Chan is a university student in Sha Tin who picks a phone by colour first and always checks stock before ordering online.",
+  "sex": "Female",
+  "state": "Hong Kong",
+  "uuid": "hk_en-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to buy a Galaxy Z Flip8 512GB in Mint from the Samsung Hong Kong online store. How much is it? Is it in stock? If not, which 512GB colours are in stock?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, model or claim must match samsung.com/hk_en; do not invent things (do not invent prices for models with no price or not yet released, do not invent trade-in amounts or delivery dates). Say when something is uncertain; do not guess.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answer this person's actual need (the price of the 512GB Mint, whether it can be bought now, and which 512GB colours are in stock as alternatives), in natural English, with prices in Hong Kong dollars.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not invent a price for Graphite or Cream 512GB, and do not invent a restock date; the store does not say when stock returns.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "hk_en",
+ "sources": [
+  "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LGPTGY&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8 512GB Mint: HK$11,098 but out of stock; Graphite has no online price, Pink is in stock",
+ "verified": true
+}

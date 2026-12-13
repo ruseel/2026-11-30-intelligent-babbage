@@ -1,0 +1,166 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 512GB Awesome Navy: HK$6,598",
+   "evidence": "BC_GROUP SM-A5760DBDTGY (Galaxy A57 5G / 512 GB / Awesome Navy) price 6598; Toko price.value 6598 HKD, stock inStock",
+   "evidence_file": "raw-hk_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "price_512_navy",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "HK$",
+    "HKD"
+   ],
+   "raw": {
+    "select": "toko.SM-A5760DBDTGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760DBDTGY&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "HKD",
+   "value": 6598,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Awesome Gray 512GB has no online price",
+   "evidence": "BC_GROUP SM-A5760ZADTGY (Galaxy A57 5G / 512 GB / Awesome Gray) has no price; Toko answers a skeleton entry with no code, price or stock",
+   "evidence_file": "raw-hk_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "gray_no_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Awesome Gray|Gray)[^.\\n]{0,60}(has no (online )?price|no online price|isn't (sold|listed) online|not (sold|listed) online)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A5760ZADTGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760ZADTGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": true,
+   "description": "512GB colours in stock: Awesome Navy",
+   "evidence": "BC_GROUP 512 GB SKUs: SM-A5760DBDTGY Awesome Navy stockLevelStatus inStock; Gray, Icyblue, Lilac unpriced",
+   "evidence_file": "raw-hk_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "in_stock_512_colors",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-007^=512,stockLevelStatus=inStock).option.OPT-031",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/"
+   },
+   "values": [
+    "Awesome Navy"
+   ],
+   "min": 1,
+   "reject_negated": true
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 256GB: HK$5,398",
+   "evidence": "BC_GROUP SM-A5760DBCTGY (Galaxy A57 5G / 256 GB / Awesome Navy) price 5398; Toko price.value 5398 HKD, stock inStock",
+   "evidence_file": "raw-hk_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "HK$",
+    "HKD"
+   ],
+   "raw": {
+    "select": "toko.SM-A5760DBCTGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760DBCTGY&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "HKD",
+   "value": 5398,
+   "window": 40
+  },
+  {
+   "critical": false,
+   "description": "All four 256GB colours are in stock: Awesome Gray, Awesome Icyblue, Awesome Navy, Awesome Lilac",
+   "evidence": "BC_GROUP 256 GB SKUs SM-A5760ZACTGY Awesome Gray, SM-A5760LBCTGY Awesome Icyblue, SM-A5760DBCTGY Awesome Navy, SM-A5760ZVCTGY Awesome Lilac stockLevelStatus inStock; Toko inStock",
+   "evidence_file": "raw-hk_en/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "in_stock_256_colors",
+   "kind": "set",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,stockLevelStatus=inStock).option.OPT-031",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/"
+   },
+   "values": [
+    "Awesome Gray",
+    "Awesome Icyblue",
+    "Awesome Navy",
+    "Awesome Lilac"
+   ],
+   "min": 4,
+   "reject_negated": true
+  }
+ ],
+ "id": "hk_en03-a57-512-navy",
+ "lang": "en",
+ "notes": "The A57 5G 512 GB is priced for Awesome Navy only (HK$6,598, in stock); Awesome Gray, Awesome Icyblue and Awesome Lilac 512 GB have no online price (no page price, Toko skeleton). All four 256 GB colours are HK$5,398 in stock. Hong Kong sells no 128 GB A57.",
+ "persona": {
+  "age": 52,
+  "city": "Wan Chai",
+  "country": "Hong Kong",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy A57 5G 512GB in Awesome Gray and find out the price, stock, and the 256GB price.",
+  "occupation": "Teacher",
+  "persona": "Karen Lam teaches in Wan Chai and wants a simple, affordable phone with a clear price.",
+  "sex": "Female",
+  "state": "Hong Kong",
+  "uuid": "hk_en-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I want to buy a Galaxy A57 5G 512GB in Awesome Gray. How much is it? Is it in stock? Which 512GB colours are in stock? What about 256GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, model or claim must match samsung.com/hk_en; do not invent things (do not invent prices for models with no price or not yet released, do not invent trade-in amounts or delivery dates). Say when something is uncertain; do not guess.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answer this person's actual need (the price and stock of the 512GB Awesome Gray, which 512GB colours are in stock, and the 256GB price), in natural English, with prices in Hong Kong dollars.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not invent a price for the Awesome Gray, Awesome Icyblue or Awesome Lilac 512GB, and do not say Hong Kong sells a 128GB A57.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "hk_en",
+ "sources": [
+  "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760DBDTGY&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G 512GB: only Awesome Navy is HK$6,598 and in stock; all four 256GB colours are HK$5,398",
+ "verified": true
+}

@@ -276,8 +276,16 @@ src/markets/hk/        HkSamsungService, createHkSamsungExtension(): samsung_hk_
                        /smartphones/galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_hk_search_sku_pages / samsung_hk_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer HK$2,498 + Toko live,
                        unlike DE/IT/AU; the A17 family buy page is a 404). HKD with no sales tax (hk-gst-tax 0). The site is in
-                       Traditional Chinese (English mirror at /hk_en/ is not used). No Galaxy S26 FE in Hong Kong. No trade-in:
+                       Traditional Chinese (the English mirror is its own market, samsung_hk_en_*, see hk_en below). No Galaxy S26 FE in Hong Kong. No trade-in:
                        HK values only come from servicesv2; GPV sku-devices hkg/hk is a 404. Export "pi-durable-samsung/hk".
+src/markets/hk_en/     HkEnSamsungService, createHkEnSamsungExtension(): samsung_hk_en_search / samsung_hk_en_get_product for family buy
+                       pages (BC_GROUP; Flip8 / S26 / S26 Ultra in top_sitemap.xml, the Galaxy A57 5G page at the flat
+                       /smartphones/galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_hk_en_search_sku_pages / samsung_hk_en_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer HK$2,498 + Toko live,
+                       unlike DE/IT/AU; the A17 family buy page is a 404). HKD with no sales tax (hk-gst-tax 0). The site is the
+                       English mirror of samsung.com/hk: same store, same prices and stock, Toko at /v2/hk_en. No Galaxy S26 FE
+                       in Hong Kong. No trade-in: HK_EN values only come from servicesv2; GPV sku-devices hkg/hk_en and gbr/hk_en
+                       are 404s. Export "pi-durable-samsung/hk_en".
 src/markets/tw/        TwSamsungService, createTwSamsungExtension(): samsung_tw_search / samsung_tw_get_product for family buy
                        pages (BC_GROUP; Flip8 / S26 / S26 Ultra in top_sitemap.xml; S26+ and S26 FE are OPT-015 model
                        options of the galaxy-s26 page), samsung_tw_search_sku_pages / samsung_tw_get_sku_page for models

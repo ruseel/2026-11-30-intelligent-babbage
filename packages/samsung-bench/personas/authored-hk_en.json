@@ -1,0 +1,91 @@
+{
+ "authoredAt": "2026-12-12",
+ "dataset": "authored",
+ "note": "There is no Nemotron-Personas Hong Kong dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12). These seven personas were written for the hk_en suite; they have no row_offset. They mirror the hk suite's seven personas, in English for the samsung.com/hk_en storefront.",
+ "personas": [
+  {
+   "age": 19,
+   "city": "Sha Tin",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy Z Flip8 512GB in Mint and check the price and stock before ordering online.",
+   "occupation": "University student",
+   "persona": "Emily Chan is a university student in Sha Tin who picks a phone by colour first and always checks stock before ordering online.",
+   "sex": "Female",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-01"
+  },
+  {
+   "age": 34,
+   "city": "Kwun Tong",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy S26 512GB in Sky blue and find out the price and stock.",
+   "occupation": "Office worker",
+   "persona": "Jason Wong works in Kwun Tong and photographs his daughter playing football on his phone, so storage matters more than anything.",
+   "sex": "Male",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-02"
+  },
+  {
+   "age": 52,
+   "city": "Wan Chai",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy A57 5G 512GB in Awesome Gray and find out the price, stock, and the 256GB price.",
+   "occupation": "Teacher",
+   "persona": "Karen Lam teaches in Wan Chai and wants a simple, affordable phone with a clear price.",
+   "sex": "Female",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-03"
+  },
+  {
+   "age": 27,
+   "city": "Mong Kok",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy S26+ 256GB in Cobalt Violet and find out the price and stock.",
+   "occupation": "Designer",
+   "persona": "Alex Cheung is a designer in Mong Kok who loves purple and is sensitive to price and stock.",
+   "sex": "Male",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-04"
+  },
+  {
+   "age": 41,
+   "city": "Tsuen Wan",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Wants a cheaper Samsung phone and find out the Galaxy A17 5G 128GB price and stock.",
+   "occupation": "Nurse",
+   "persona": "Grace Ho is a nurse in Tsuen Wan who wants a reliable, affordable phone and does not want to pay for features she will not use.",
+   "sex": "Female",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-05"
+  },
+  {
+   "age": 58,
+   "city": "Yuen Long",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Wants to trade in an old Galaxy S21 for a Galaxy Z Flip8 and find out how much the old phone is worth.",
+   "occupation": "Retiree",
+   "persona": "David Lau lives in Yuen Long, has just retired, wants a new phone, and does not want to guess the trade-in value of his old phone wrong.",
+   "sex": "Male",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-06"
+  },
+  {
+   "age": 23,
+   "city": "Causeway Bay",
+   "country": "Hong Kong",
+   "dataset": "authored",
+   "motivation": "Has heard about the Galaxy Z Flip9 and wants to know its price and colours.",
+   "occupation": "University student",
+   "persona": "Kevin Cheng is a university student in Causeway Bay who follows new phone news and asks about models that are not out yet.",
+   "sex": "Male",
+   "state": "Hong Kong",
+   "uuid": "hk_en-authored-07"
+  }
+ ]
+}

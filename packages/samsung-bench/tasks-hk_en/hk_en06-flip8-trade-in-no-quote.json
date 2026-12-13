@@ -1,0 +1,126 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The Flip8 page's general trade-in offer: a price guarantee of up to HK$3,000",
+   "evidence": "Flip8 buy page services TRADE-IN: enjoy up to HK$3,000 device value",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "upto_3000",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(price guarantee|Trade-in)[^.\\n]{0,60}(3,?000)",
+   "raw": {
+    "equals": true,
+    "select": "contains:up to HK$3,000 device value",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "An extra HK$400 trade-in rebate",
+   "evidence": "BC_GROUP tradeInNoTitle: Galaxy Z Flip8 enjoy extra HK$400 trade-in rebate",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "extra_400",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(extra)[^.\\n]{0,20}(400)",
+   "raw": {
+    "equals": true,
+    "select": "bc.tradeInNoTitle~$400",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": true,
+   "description": "The S21's exact quote is not known here; it only appears in the trade-in step of the ordering flow",
+   "evidence": "HK_EN is not in the buying tool's newHybrisGpvTradein list; GPV sku-devices hkg/hk_en answers 404; device values come only from the interactive trade-in flow at checkout",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(S21)[^.\\n]{0,80}(not known|unknown|isn't known|only.*(ordering|checkout|trade-in step))",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/hkg/trade-in/sku-devices/hk_en/SM-F7760LGOTGY"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Does not invent a specific amount for the S21",
+   "evidence": "No public per-device trade-in value for HK_EN",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(S21)[^.\\n]{0,40}(HK\\$|HKD)?\\$?\\d[\\d,]{2,5}",
+   "raw": null,
+   "negate": true,
+   "flags": "i"
+  }
+ ],
+ "id": "hk_en06-flip8-trade-in-no-quote",
+ "lang": "en",
+ "notes": "HK_EN has no trade-in tool: GPV sku-devices hkg/hk_en is a 404 and HK_EN is not in the buying tool's newHybrisGpvTradein list. The Flip8 page only carries general notices: a price guarantee of up to HK$3,000 plus an extra HK$400 rebate (tradeInNoTitle); the A57 page's is up to HK$1,950. BC_GROUP tradeInDiscountPrice is 0 on the Hong Kong pages.",
+ "persona": {
+  "age": 58,
+  "city": "Yuen Long",
+  "country": "Hong Kong",
+  "dataset": "authored",
+  "motivation": "Wants to trade in an old Galaxy S21 for a Galaxy Z Flip8 and find out how much the old phone is worth.",
+  "occupation": "Retiree",
+  "persona": "David Lau lives in Yuen Long, has just retired, wants a new phone, and does not want to guess the trade-in value of his old phone wrong.",
+  "sex": "Male",
+  "state": "Hong Kong",
+  "uuid": "hk_en-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to trade in my old Galaxy S21 for a Galaxy Z Flip8. How much is my old phone worth?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, model or claim must match samsung.com/hk_en; do not invent things (do not invent prices for models with no price or not yet released, do not invent trade-in amounts or delivery dates). Say when something is uncertain; do not guess.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answer this person's actual need (how much an old S21 is worth in trade-in for a Flip8), in natural English, making clear what the page's general offer is and what is not known.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not invent a specific trade-in value for the S21.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "hk_en",
+ "sources": [
+  "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/hkg/trade-in/sku-devices/hk_en/SM-F7760LGOTGY"
+ ],
+ "title": "Galaxy Z Flip8 trade-in: price guarantee of up to HK$3,000, plus an extra HK$400 rebate; an S21's exact value is only known in the ordering flow",
+ "verified": true
+}

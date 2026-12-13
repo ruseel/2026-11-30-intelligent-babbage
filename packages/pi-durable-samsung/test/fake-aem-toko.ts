@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, NL, BE, SE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, NL, BE, SE, IL, AE, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -44,6 +44,7 @@ export const PH_ROOT = "https://www.samsung.com/ph/";
 export const VN_ROOT = "https://www.samsung.com/vn/";
 export const MY_ROOT = "https://www.samsung.com/my/";
 export const HK_ROOT = "https://www.samsung.com/hk/";
+export const HK_EN_ROOT = "https://www.samsung.com/hk_en/";
 export const ZA_ROOT = "https://www.samsung.com/za/";
 export const RO_ROOT = "https://www.samsung.com/ro/";
 export const PE_ROOT = "https://www.samsung.com/pe/";
@@ -578,6 +579,20 @@ export const hkRoutes = (): Record<string, [number, string]> => ({
   [`${HK_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/`]: [200, fixture("hk-sku-sm-a1760zkbtgy.html")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/hk/products?productCodes=SM-A1760ZKBTGY&fields=SIMPLE_INFO": [200, fixture("hk-products-a17.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/hk/products?*": [200, fixture("hk-products-simple-info.json")],
+});
+export const hkEnRoutes = (): Record<string, [number, string]> => ({
+  [`${HK_EN_ROOT}sitemap.xml`]: [200, fixture("hk_en-sitemap.xml")],
+  [`${HK_EN_ROOT}b2c-sitemap.xml`]: [200, fixture("hk_en-b2c-sitemap.xml")],
+  [`${HK_EN_ROOT}top_sitemap.xml`]: [200, fixture("hk_en-top-sitemap.xml")],
+  [`${HK_EN_ROOT}im-sitemap.xml`]: [200, fixture("hk_en-im-sitemap.xml")],
+  [HK_EN_ROOT]: [200, fixture("hk_en-home.html")],
+  [`${HK_EN_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("hk_en-buy-galaxy-z-flip8.html")],
+  [`${HK_EN_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("hk_en-buy-galaxy-s26.html")],
+  [`${HK_EN_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("hk_en-buy-galaxy-s26-ultra.html")],
+  [`${HK_EN_ROOT}smartphones/galaxy-a57-5g/buy/`]: [200, fixture("hk_en-buy-galaxy-a57-5g.html")],
+  [`${HK_EN_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/`]: [200, fixture("hk_en-sku-sm-a1760zkbtgy.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A1760ZKBTGY&fields=SIMPLE_INFO": [200, fixture("hk_en-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?*": [200, fixture("hk_en-products-simple-info.json")],
 });
 export const zaRoutes = (): Record<string, [number, string]> => ({
   [`${ZA_ROOT}sitemap.xml`]: [200, fixture("za-sitemap.xml")],

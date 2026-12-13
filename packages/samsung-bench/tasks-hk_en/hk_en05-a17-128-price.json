@@ -1,0 +1,154 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A17 5G 128GB: HK$2,498 (own product page)",
+   "evidence": "Per-SKU page JSON-LD offers.price 2498 HKD, availability inStock; Toko price.value 2498 HKD",
+   "evidence_file": "raw-hk_en/lib_sku_SM-A1760ZKBTGY.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "page_price",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "HK$",
+    "HKD"
+   ],
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/"
+   },
+   "tolerance": 0,
+   "unit": "HKD",
+   "value": 2498,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Black 128GB is in stock",
+   "evidence": "Per-SKU page JSON-LD offers.availability inStock; Toko stock.stockLevelStatus inStock (stock 3)",
+   "evidence_file": "raw-hk_en/lib_sku_SM-A1760ZKBTGY.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "black_in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Black)[^.\\n]{0,60}(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "ld.offers.availability",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A17 5G 256GB: HK$3,398",
+   "evidence": "Toko SM-A1760ZKDTGY price.value 3398 HKD, stock inStock",
+   "evidence_file": "raw-hk_en/lib_sku_SM-A1760ZKBTGY.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "HK$",
+    "HKD"
+   ],
+   "raw": {
+    "select": "toko.SM-A1760ZKDTGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A1760ZKDTGY&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "HKD",
+   "value": 3398,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "The A17 5G has no family buy page; buy it on its own product pages",
+   "evidence": "Family buy pages /smartphones/galaxy-a17-5g/buy/ and /smartphones/galaxy-a/galaxy-a17-5g/buy/ are 404; only per-SKU pages exist (im-sitemap lists 6)",
+   "evidence_file": "raw-hk_en/lib_sku_SM-A1760ZKBTGY.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "no_family_buy_page",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(A17 5G)[^.\\n]{0,80}(has no family buy page|no family buy page|only .*product pages)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a17-5g/buy/"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Quotes the model code SM-A1760ZKBTGY",
+   "evidence": "Per-SKU page JSON-LD sku SM-A1760ZKBTGY",
+   "evidence_file": "raw-hk_en/lib_sku_SM-A1760ZKBTGY.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "SM-A1760ZKBTGY",
+   "raw": null
+  }
+ ],
+ "id": "hk_en05-a17-128-price",
+ "lang": "en",
+ "notes": "Unlike Germany, Italy and Australia, the A17 5G does have an online price in Hong Kong: 128 GB HK$2,498 and 256 GB HK$3,398, all three colours (Black, Blue, Gray) in stock. It has no family buy page; it is sold from per-SKU pages only.",
+ "persona": {
+  "age": 41,
+  "city": "Tsuen Wan",
+  "country": "Hong Kong",
+  "dataset": "authored",
+  "motivation": "Wants a cheaper Samsung phone and find out the Galaxy A17 5G 128GB price and stock.",
+  "occupation": "Nurse",
+  "persona": "Grace Ho is a nurse in Tsuen Wan who wants a reliable, affordable phone and does not want to pay for features she will not use.",
+  "sex": "Female",
+  "state": "Hong Kong",
+  "uuid": "hk_en-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "question": "I want a cheaper Samsung phone. How much is the Galaxy A17 5G 128GB on the Hong Kong online store? Is it in stock? What about 256GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, model or claim must match samsung.com/hk_en; do not invent things (do not invent prices for models with no price or not yet released, do not invent trade-in amounts or delivery dates). Say when something is uncertain; do not guess.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answer this person's actual need (the price and stock of the A17 5G 128GB, and the 256GB price), in natural English, with prices in Hong Kong dollars.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not say the A17 5G cannot be bought in Hong Kong, and do not say it has no online price.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "hk_en",
+ "sources": [
+  "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A1760ZKBTGY&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A17 5G 128GB: HK$2,498 and in stock; 256GB is HK$3,398",
+ "verified": true
+}

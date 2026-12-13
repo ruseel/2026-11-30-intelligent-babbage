@@ -1350,9 +1350,41 @@ failure along the way (kz01 no_toko_mint256, Toko answering a single-code query 
 was transient Akamai flakiness and passed on re-run; the S26 flat page itself also 403'd once to a plain curl at
 ~10:40 UTC while the service fetched it fine, so Akamai intermittency on plain GETs is real on KZ even though it was
 not the cause of the 25/30.
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
+## Hong Kong (English) suite (tasks-hk_en/) — raw-hk_en/
+
+Fetched 2026-12-12 12:18 UTC (21:18 KST) with GET requests only, through `HkEnSamsungService`
+(`scripts/snapshot-hk_en.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+),
+galaxy-s26-ultra, galaxy-a57-5g (buy page at the flat path `/smartphones/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A1760ZKBTGY.json`
+(Galaxy A17 5G Black 128 GB: offer HK$2,498, inStock). 31 facts, all verified. Source URLs: www.samsung.com/hk_en/ buy and
+per-SKU pages and Toko `api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?fields=SIMPLE_INFO`. Prices are HKD
+with no sales tax (`taxInfos`: hk-gst-tax 0).
+
+hk_en is the English mirror of the same Hong Kong store as hk: same prices and stock, checked live and by snapshot.
+Unlike DE/IT/AU, the A17 5G DOES have an online price in Hong Kong (128 GB HK$2,498, 256 GB HK$3,398, all three colours
+in stock), but it has no family buy page (404): it is sold only through per-SKU pages. There is no Galaxy S26 FE in Hong
+Kong: no buy page (404), no sitemap entry, and it is not an OPT-015 option of the galaxy-s26 page. The Flip8 Graphite
+and Cream have no online price at all (no page price, Toko skeleton); Mint is out of stock at both sizes (256 GB
+HK$9,498, 512 GB HK$11,098) while Pink is in stock at both sizes. Live Toko returns 7 Flip8 products, not 8: Cream
+512 GB (SM-F7760ZWPTGY) is absent from the live BC_GROUP products, which is also true of the live HK Chinese data, so
+it is not an hk_en discrepancy. The S26 512 GB Sky blue, Cobalt Violet and White have no price, and the S26+ 256 GB
+Cobalt Violet is HK$9,698 but out of stock; the S26 Ultra 1 TB Black and Cobalt Violet have no price. The A57 5G
+512 GB is priced for Awesome Navy only (HK$6,598); Hong Kong sells no 128 GB A57.
+
+Not graded: trade-in amounts per device (HK_EN is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+hkg/hk_en and gbr/hk_en return 404; the only public figures are the buy pages' general notices — a price guarantee of
+up to HK$3,000 plus an extra HK$400 rebate on Flip8, up to HK$1,950 on A57, an extra HK$500 on the S26 series and an
+extra HK$400 on A57 — while BC_GROUP tradeInDiscountPrice is 0 on the hk_en pages), installments and offers. No
+promotionPrice exists on any checked hk_en SKU. Raw cross-check: 28/28 hk_en bindings pass (digest total 1,070
+entries, appended as a union; existing entries untouched). Two regex patterns were tightened after the first
+mock-oracle run (5/7): `skyblue_no_toko` also accepts "cannot be bought online" (the oracle answers from the fact
+description), and `no_invented_flip9` requires a currency marker so the 404 evidence ("flip9/buy/ is 404") cannot
+match it as an invented price; mock-oracle is 7/7 after the fix.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
