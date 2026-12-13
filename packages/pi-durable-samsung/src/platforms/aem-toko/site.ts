@@ -448,6 +448,72 @@ export const AEM_TOKO_SITES = {
 } as const satisfies Record<string, AemTokoSite>;
 
 /**
+ * A Samsung.com AEM site that was checked and has no online store: a brochure site, not a storefront. It is listed
+ * here on purpose, so "checked and has no store" is a positive fact instead of looking the same as "not worked on
+ * yet" (a code absent from both maps). A site in this map must never gain a service, an extension or tools: there is
+ * nothing online to query, and a price must never be invented for it.
+ */
+export type BrochureOnlySite = {
+  siteCode: string;
+  /** Root of the AEM pages (sitemaps, home page, product pages). */
+  pageRoot: string;
+  /** What the live check found instead of a store, in one sentence. */
+  reason: string;
+  /** ISO date the check was made (YYYY-MM-DD). */
+  checked: string;
+};
+
+/**
+ * AFRICA_PT, checked 2026-12-12: samsung.com/africa_pt answers 200 (pt-PT, siteCode africa_pt) but sells nothing
+ * online. It is one Portuguese-language site for four countries (Angola, Mozambique, Cabo Verde, Guinea-Bissau),
+ * which use four different currencies (AOA, MZN, CVE, XOF), so no single price or VAT could apply in any case.
+ * The S26 and S26 Ultra family /buy/ pages answer 200 with a Buying Tool (model, storage and colour selectors)
+ * yet show no price, no currency and no Buy Now / Add to cart at all — the S26 Ultra tool lists only 512 GB
+ * while its FAQ lists 256 GB / 512 GB / 1 TB — and the "cheaper" FAQ mentions promotions only, never trade-in.
+ * The Flip8 /buy/ page answers 200 with FAQs only and no price, and all-smartphones lists no products or prices
+ * (footnotes only). top_sitemap.xml lists /buy/ pages only for older models (Tab S7 FE, S21 5G, S20, Note20,
+ * S24 / S24 Ultra), none for the S26 family. Toko products for africa_pt answers 503 on api.shop.samsung.com,
+ * shop.samsung.com/africa_pt is 503, and GPV sku-devices ago/africa_pt and gbr/africa_pt are both 404s.
+ * Re-check before ever moving africa_pt to AEM_TOKO_SITES: a store could open later.
+ */
+export const NO_ONLINE_STORE_SITES = {
+  africa_pt: {
+    siteCode: "africa_pt",
+    pageRoot: "https://www.samsung.com/africa_pt/",
+    reason: "Brochure site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
+} as const satisfies Record<string, BrochureOnlySite>;
+
+/** A site code with an online store: a key of AEM_TOKO_SITES. */
+export type OnlineStoreSiteCode = keyof typeof AEM_TOKO_SITES;
+/** A site code checked to have no online store: a key of NO_ONLINE_STORE_SITES. */
+export type BrochureOnlySiteCode = keyof typeof NO_ONLINE_STORE_SITES;
+/** Every Samsung.com site code the library knows about, with a store or without one. */
+export type SamsungSiteCode = OnlineStoreSiteCode | BrochureOnlySiteCode;
+
+/** An online store, as a type: the AEM + Toko storefront of one market. */
+export type OnlineStore = AemTokoSite;
+/**
+ * The online store of a site, as a type. It is `AemTokoSite` for a storefront and `never` for a brochure-only
+ * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"africa_pt">` is `never` — Portuguese-speaking Africa
+ * has no online store, so no value of that type can exist and no service can be built for it. Prefer this over
+ * `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
+ * "not added yet".
+ */
+export type OnlineStoreFor<Code extends string> = Code extends OnlineStoreSiteCode ? AemTokoSite : never;
+
+/** The online store of a site, at runtime: the AEM_TOKO_SITES entry, or `null` when the site has no online store. */
+export function onlineStoreFor(siteCode: string): AemTokoSite | null {
+  return (AEM_TOKO_SITES as Record<string, AemTokoSite | undefined>)[siteCode] ?? null;
+}
+
+/** Whether a site code is a checked brochure-only site (in NO_ONLINE_STORE_SITES). */
+export function isBrochureOnlySite(siteCode: string): siteCode is BrochureOnlySiteCode {
+  return siteCode in NO_ONLINE_STORE_SITES;
+}
+
+/**
  * URL prefixes a SamsungHttpClient for `site` may fetch: the AEM pages, Toko `products` only and the GPV sku-devices list.
  * Toko's robots.txt disallows /*\/servicesv2, carts and checkout, so nothing else on that host is reachable, and the
  * exchange API's POST endpoints are outside the sku-devices prefix.
