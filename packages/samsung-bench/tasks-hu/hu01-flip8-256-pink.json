@@ -1,0 +1,169 @@
+{
+ "id": "hu01-flip8-256-pink",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 GB Rózsaszín: 499 990 Ft, készleten; 512 GB 569 990 Ft",
+ "question": "Galaxy Z Flip8 256 GB-os változatát szeretném megvenni rózsaszín színben a Samsung.com-on Magyarországon. Mennyibe kerül, van-e készleten, és milyen színekben kapható a 256 GB-os változat?",
+ "persona": {
+  "age": 27,
+  "city": "Budapest",
+  "country": "Magyarország",
+  "id": "hu-authored-01",
+  "motivation": "Összecsukható okostelefont szeretnék, amivel szépen lehet fotózni, kényelmes hordani, és gyorsan ellenőrizni az értesítéseket a külső kijelzőn",
+  "occupation": "grafikus",
+  "persona": "Grafikus vagyok, 27 éves, Budapesten élek, egész nap a telefonommal fotózom a munkáimat és ellenőrzöm az értesítéseket. A Galaxy Z Flip8 érdekel, mert összecsukható, és a fő kamerával lehet szelfizni. Szeretném megtudni, mennyibe kerül a 256 GB-os változat rózsaszín színben, van-e készleten, és milyen színekben kapható ez a változat",
+  "sex": "nő",
+  "state": "Budapest",
+  "uuid": "hu-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-F776BLIGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "A Galaxy Z Flip8 kapható Magyarországon: a 256 GB-os változat 499 990 Ft, készleten van (Rózsaszín, Grafit, Krém), az 512 GB-os változat 569 990 Ft, készleten van (Rózsaszín, Grafit).",
+  "Akció nincs: a Toko promotionPrice értéke null minden SKU-nál, az árak a 27%-os ÁFA-t tartalmazzák.",
+  "Csak a kérdésre válaszoljon: mennyibe kerül és van-e készleten. Ne találjon ki árat."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "27 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "flip8_256_price",
+   "kind": "number",
+   "description": "Galaxy Z Flip8 256 GB Rózsaszín (SM-F776BLIGEUE) ára 499 990 Ft.",
+   "value": 499990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-F776BLIGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Rózsaszín) price 499990; Toko price.value 499990 HUF, taxInfos hu-vat-tax 27",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BLIGEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "flip8_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy Z Flip8 256 GB Rózsaszín (SM-F776BLIGEUE) készleten van.",
+   "pattern": "(Rózsaszín|Pink)(?:[^\\n.]|\\.\\d){0,80}(?<!nincs )(?<!nem )készleten",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-F776BLIGEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-F776BLIGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-F776BLIGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "flip8_512_price",
+   "kind": "number",
+   "description": "Galaxy Z Flip8 512 GB Rózsaszín (SM-F776BLIHEUE) ára 569 990 Ft.",
+   "value": 569990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-F776BLIHEUE (Galaxy Z Flip8 / 512 GB｜12 GB / Rózsaszín) price 569990; Toko price.value 569990 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BLIHEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "flip8_colors",
+   "kind": "set",
+   "description": "A 256 GB-os változat színei: Rózsaszín, Grafit, Krém.",
+   "values": [
+    "Grafit",
+    "Krém",
+    "Rózsaszín"
+   ],
+   "min": 3,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKU-k árral: SM-F776BLIGEUE Rózsaszín, SM-F776BZKGEUE Grafit, SM-F776BZWGEUE Krém",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "flip8_256_toko_price",
+   "kind": "number",
+   "description": "A Toko megerősíti a 499 990 Ft-os árat a Galaxy Z Flip8 256 GB Rózsaszín (SM-F776BLIGEUE) változatra.",
+   "value": 499990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-F776BLIGEUE price.value 499990 HUF, promotionPrice null, stock inStock",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-F776BLIGEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-F776BLIGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-F776BLIGEUE&fields=SIMPLE_INFO"
+   }
+  }
+ ]
+}

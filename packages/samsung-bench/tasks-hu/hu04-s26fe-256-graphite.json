@@ -1,0 +1,187 @@
+{
+ "id": "hu04-s26fe-256-graphite",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy S26 FE 256 GB Grafit: 349 990 Ft, készleten; az 512 GB-os áfonya változat 429 990 Ft, nincs készleten",
+ "question": "Galaxy S26 FE 256 GB-os változatát szeretném megvenni grafit színben a Samsung.com-on Magyarországon. Mennyibe kerül, van-e készleten, milyen színekben kapható, és mennyibe kerül a 128 GB-os változat?",
+ "persona": {
+  "age": 29,
+  "city": "Győr",
+  "country": "Magyarország",
+  "id": "hu-authored-04",
+  "motivation": "A zászlóshajónál olcsóbb FE változatot szeretnék, jó kamerával, és a 256 GB-os változatot nézem, mert sokat fotózok az utazásaimon",
+  "occupation": "idegenvezető",
+  "persona": "Idegenvezető vagyok, 29 éves, Győrben élek, egész nap turistákat fotózok a telefonommal. A Galaxy S26 FE érdekel, mert olcsóbb a zászlóshajónál. Szeretném megtudni, mennyibe kerül a 256 GB-os változat grafit színben, van-e készleten, milyen színekben kapható, és mennyibe kerül a 128 GB-os változat",
+  "sex": "férfi",
+  "state": "Győr-Moson-Sopron vármegye",
+  "uuid": "hu-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "A Galaxy S26 FE a Galaxy S26 vásárlási oldalán kapható, mint OPT-015 modellopció (nincs külön family vásárlási oldala).",
+  "A 256 GB-os grafit változat (SM-S741BZKGEUE) 349 990 Ft, készleten van; a 128 GB-os grafit változat 309 990 Ft.",
+  "Az 512 GB-os áfonya változat (SM-S741BZVIEUE) 429 990 Ft, de nincs készleten; az 512 GB-os grafit és pisztácia változatnak nincs ára."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "29 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26fe_256_price",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 GB Grafit (SM-S741BZKGEUE) ára 349 990 Ft.",
+   "value": 349990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-S741BZKGEUE (Galaxy S26 FE / 256 GB | 8 GB / Grafit) price 349990; Toko price.value 349990 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S741BZKGEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26fe_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 FE 256 GB Grafit (SM-S741BZKGEUE) készleten van.",
+   "pattern": "(Grafit|Graphite)(?:[^\\n.]|\\.\\d){0,80}(?<!nincs )(?<!nem )készleten",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-S741BZKGEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "s26fe_256_toko_price",
+   "kind": "number",
+   "description": "A Toko megerősíti a 349 990 Ft-os árat a Galaxy S26 FE 256 GB Grafit (SM-S741BZKGEUE) változatra.",
+   "value": 349990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-S741BZKGEUE price.value 349990 HUF, stock inStock",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "s26fe_128_price",
+   "kind": "number",
+   "description": "A Galaxy S26 FE 128 GB Grafit (SM-S741BZKDEUE) ára 309 990 Ft.",
+   "value": 309990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-S741BZKDEUE (Galaxy S26 FE / 128 GB | 8 GB / Grafit) price 309990; Toko price.value 309990 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S741BZKDEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26fe_512_blueberry_out_of_stock",
+   "kind": "regex",
+   "description": "Az áfonya 512 GB-os változat (SM-S741BZVIEUE) 429 990 Ft, de nincs készleten.",
+   "pattern": "(Áfonya|Blueberry)(?:[^\\n.]|\\.\\d){0,80}(512 GB)[^\\n.]{0,60}(nincs készleten|elfogyott|nem érhető el)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-S741BZVIEUE price.value 429990 HUF, stock.stockLevelStatus outOfStock",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S741BZVIEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S741BZVIEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S741BZVIEUE&fields=SIMPLE_INFO",
+    "equals": "outOfStock"
+   }
+  },
+  {
+   "id": "s26fe_512_graphite_no_price",
+   "kind": "regex",
+   "description": "A grafit 512 GB-os változatnak (SM-S741BZKIEUE) nincs ára a vásárlási oldalon.",
+   "pattern": "(Grafit|Graphite)(?:[^\\n.]|\\.\\d){0,60}(512 GB)[^\\n.]{0,80}(nincs ára|nincs ár|nem kapható)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-S741BZKIEUE (Galaxy S26 FE / Grafit / 512 GB | 8 GB) price null; Toko no entry",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S741BZKIEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+    "equals": null
+   }
+  }
+ ]
+}

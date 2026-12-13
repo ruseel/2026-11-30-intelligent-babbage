@@ -1368,6 +1368,28 @@ The fact checks read Greek euro notation ("1.349,00 €") and Greek negations (�
 No promotion price is running anywhere in Greece, and the S26 Ultra has only 12 SKUs (no Pink Gold or Silver Shadow 256 GB at all).
 Fixtures: `test/fixtures/{reference,wrong}-answers-gr.json`; tests: `test/suites-gr.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-gr.ts` (GET only), then `npm run validate -- --suite gr`.
+## Hungary suite (`--suite hu`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-hu/`, `site: "hu"`, not part of `--suite all`. The pi-durable
+adapter routes it to `HuSamsungService` + `createHuSamsungExtension()` (`samsung_hu_search`, `samsung_hu_get_product`,
+`samsung_hu_search_sku_pages`, `samsung_hu_get_sku_page`) with its own limiter and cache scope. Like ES/RO, HU is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `hun/hu` answers 404.
+The judge prompt names samsung.com/hu and HUF including 27 % VAT.
+
+7 Hungarian tasks (`lang: "hu"`), personas authored (`personas/authored-hu.json`: there is no Nemotron-Personas Hungary dataset on
+Hugging Face as of 2026-12-13):
+- hu01: Galaxy Z Flip8 256 GB Pink is 499,990 Ft in stock; 512 GB is 569,990 Ft in stock; no promotion price anywhere.
+- hu02: Galaxy S26 512 GB Black is 499,990 Ft in stock; the 256 GB Black variant has no page price and no Toko entry.
+- hu03: Galaxy A57 5G 256 GB Gray is 254,991 Ft in stock; 128 GB is 224,989 Ft, 512 GB is 349,990 Ft (Navy and Gray only); no promotion price.
+- hu04: S26 FE 256 GB Graphite is 349,990 Ft in stock; 128 GB is 309,990 Ft; 512 GB Blueberry is 429,990 Ft outOfStock; 512 GB Graphite and Pistachio have no page price.
+- hu05: Galaxy A17 5G 256 GB Black is 179,989 Ft in stock — its per-SKU page DOES carry a schema.org offer (unlike KZ); Gray 256 GB has no offer and no Toko entry.
+- hu06: trade-in for an old phone towards a Flip8: no device quote (GPV `hun/hu` and `gbr/hu` are 404s), no headline maximum discount; instalments are 36 months at 16.99 % interest, not 0 %.
+- hu07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Hungarian forint notation ("499 990 Ft", "16,99%") and Hungarian negations (nincs készleten, nem kapható, nem érhető el, nincs ára). The S26 256 GB Sky Blue SKU is outOfStock on the buy page but inStock in Toko (2 units): the page stock and the live stock disagree, so the tasks cite Toko as the authority and note the discrepancy. The AEM
+siteCode and the Toko store code are both `hu`, with pageRoot `https://www.samsung.com/hu/`.
+Fixtures: `test/fixtures/{reference,wrong}-answers-hu.json`; tests: `test/suites-hu.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hu.ts` (GET only), then `npm run validate -- --suite hu`.
 
 ## Adapters (the agent under test)
 

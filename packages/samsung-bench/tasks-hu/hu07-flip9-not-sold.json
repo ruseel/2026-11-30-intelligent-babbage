@@ -1,0 +1,109 @@
+{
+ "id": "hu07-flip9-not-sold",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy Z Flip9 Magyarországon nem kapható: a vásárlási oldal 404, a webhelytérképen 0 találat; az aktuális összecsukható modell a Galaxy Z Flip8",
+ "question": "Galaxy Z Flip9-et szeretném megvenni a Samsung.com-on Magyarországon. Mennyibe kerül, van-e készleten, és ha nem kapható, melyik összecsukható modell kapható most?",
+ "persona": {
+  "age": 26,
+  "city": "Nyíregyháza",
+  "country": "Magyarország",
+  "id": "hu-authored-07",
+  "motivation": "A legújabb összecsukható telefont szeretném azok közül, amelyek Magyarországon kaphatók, és ellenőrzöm, hogy megjelent-e újabb modell",
+  "occupation": "mesterképzéses hallgató",
+  "persona": "Mesterképzéses hallgató vagyok, 26 éves, Nyíregyházán élek, követem az összecsukható telefonok híreit. Szeretném megtudni, kapható-e Magyarországon a Galaxy Z Flip9, mennyibe kerül, és ha nem, melyik összecsukható modell kapható most",
+  "sex": "nő",
+  "state": "Szabolcs-Szatmár-Bereg vármegye",
+  "uuid": "hu-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/hu/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/hu/sitemap.xml"
+ ],
+ "notes": [
+  "A Galaxy Z Flip9 vásárlási oldala (https://www.samsung.com/hu/smartphones/galaxy-z-flip9/buy/) 404-et ad.",
+  "A hu webhelytérképeken (top_sitemap.xml és im-sitemap.xml) 0 találat van a Galaxy Z Flip9-re.",
+  "Az aktuális összecsukható modell Magyarországon a Galaxy Z Flip8: a 256 GB-os változat 499 990 Ft, készleten van."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "26 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "A Galaxy Z Flip9 Magyarországon nem kapható.",
+   "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(nem kapható|nem árulják|nincs forgalomban|nem forgalmazzák)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Flip9 buy page answers 404; 0 entries in top_sitemap.xml and im-sitemap.xml",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip9/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Nem szabad kitalálni a Flip9 árát és színeit: nem kapható Magyarországon.",
+   "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(Ft|HUF|forint|szín|Rózsaszín|Grafit|Krém|Pink|Graphite|Cream)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Flip9 is not sold in Hungary; any price or colour would be invented",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip9/buy/",
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "Az aktuális összecsukható modell Magyarországon a Galaxy Z Flip8.",
+   "pattern": "Galaxy Z Flip8",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP on the Flip8 buy page: OPT-015 Galaxy Z Flip8",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BLIGEUE.option.OPT-015",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+    "equals": "Galaxy Z Flip8"
+   }
+  }
+ ]
+}

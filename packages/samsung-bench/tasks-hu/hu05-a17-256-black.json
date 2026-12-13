@@ -1,0 +1,184 @@
+{
+ "id": "hu05-a17-256-black",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy A17 5G 256 GB Fekete: 179 989 Ft, készleten; a szürke 256 GB-os változatnak nincs ára online",
+ "question": "Galaxy A17 5G 256 GB-os változatát szeretném megvenni fekete színben a Samsung.com-on Magyarországon. Mennyibe kerül, van-e készleten, és meg lehet-e venni online a 128 GB-os változatot?",
+ "persona": {
+  "age": 45,
+  "city": "Miskolc",
+  "country": "Magyarország",
+  "id": "hu-authored-05",
+  "motivation": "Megfizethető telefont szeretnék a gyerekemnek, ami bírja a mindennapi használatot",
+  "occupation": "étteremtulajdonos",
+  "persona": "Étteremtulajdonos vagyok, 45 éves, Miskolcon élek. A Galaxy A17 5G érdekel a gyerekemnek, mert megfizethető. Szeretném megtudni, mennyibe kerül a 256 GB-os változat fekete színben, van-e készleten, és meg lehet-e venni online a 128 GB-os változatot",
+  "sex": "nő",
+  "state": "Borsod-Abaúj-Zemplén vármegye",
+  "uuid": "hu-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "A Galaxy A17 5G-nek nincs family vásárlási oldala (404): csak per-SKU oldalakon kapható, amelyek schema.org ajánlatot hordoznak.",
+  "A 256 GB-os fekete változat (SM-A176BZKDEUE) 179 989 Ft, készleten van; a 128 GB-os fekete változat 119 990 Ft.",
+  "A szürke 256 GB-os változatnak (SM-A176BZADEUE) nincs ajánlata az oldalán, és a Toko sem listázza."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "45 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a17_256_price",
+   "kind": "number",
+   "description": "Galaxy A17 5G 256 GB Fekete (SM-A176BZKDEUE) ára 179 989 Ft.",
+   "value": 179989,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-A176BZKDEUE price.value 179989 HUF, stock inStock; per-SKU page offer 179989 HUF inStock",
+   "evidence_file": "raw-hu/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A176BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "a17_256_offer",
+   "kind": "regex",
+   "description": "A 256 GB-os fekete A17 oldalán az ajánlat 179 989 Ft.",
+   "pattern": "(256 GB)(?:[^\\n.]|\\.\\d){0,80}(179 989 Ft)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Per-SKU page schema.org Product offers.price 179989 HUF, availability inStock",
+   "evidence_file": "raw-hu/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+   "reject_negated": true,
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+    "equals": "179989"
+   }
+  },
+  {
+   "id": "a17_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy A17 5G 256 GB Fekete (SM-A176BZKDEUE) készleten van.",
+   "pattern": "(Fekete|Black)(?:[^\\n.]|\\.\\d){0,80}(?<!nincs )(?<!nem )készleten",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-A176BZKDEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hu/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A176BZKDEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "a17_128_price",
+   "kind": "number",
+   "description": "A Galaxy A17 5G 128 GB Fekete (SM-A176BZKAEUE) ára 119 990 Ft.",
+   "value": 119990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-A176BZKAEUE price.value 119990 HUF, stock inStock; per-SKU page offer 119990 HUF inStock",
+   "evidence_file": "raw-hu/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "a17_256_gray_no_offer",
+   "kind": "regex",
+   "description": "A szürke 256 GB-os változat (SM-A176BZADEUE) oldalán nincs ajánlat, ezért nincs ára online.",
+   "pattern": "(Szürke|Gray)(?:[^\\n.]|\\.\\d){0,60}(256 GB)[^\\n.]{0,80}(nincs ajánlat|nincs ára|nem kapható)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Per-SKU page schema.org Product has a sku but offers is null",
+   "evidence_file": "raw-hu/lib_sku_SM-A176BZADEUE.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeue/",
+   "reject_negated": true,
+   "raw": {
+    "select": "ld.offers",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeue/",
+    "equals": null
+   }
+  },
+  {
+   "id": "a17_256_gray_no_toko",
+   "kind": "regex",
+   "description": "A szürke 256 GB-os változatot (SM-A176BZADEUE) a Toko nem listázza: nincs Toko-bejegyzése.",
+   "pattern": "(Szürke|Gray)(?:[^\\n.]|\\.\\d){0,60}(Toko)[^\\n.]{0,60}(nincs|nem listáz)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-A176BZADEUE no entry (skeleton, no price.value)",
+   "evidence_file": "raw-hu/lib_sku_SM-A176BZADEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZADEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A176BZADEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZADEUE&fields=SIMPLE_INFO",
+    "equals": null
+   }
+  }
+ ]
+}

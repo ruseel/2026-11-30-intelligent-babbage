@@ -1,0 +1,195 @@
+{
+ "id": "hu03-a57-256-gray",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy A57 5G 256 GB Szürke: 254 991 Ft, készleten; akció nincs",
+ "question": "Galaxy A57 5G 256 GB-os változatát szeretném megvenni szürke színben a Samsung.com-on Magyarországon. Mennyibe kerül, van-e akció, van-e készleten, és milyen színekben kapható?",
+ "persona": {
+  "age": 31,
+  "city": "Szeged",
+  "country": "Magyarország",
+  "id": "hu-authored-03",
+  "motivation": "Jó ár-érték arányú telefont szeretnék, ami megbízható a mindennapokban és sokat bír egy töltéssel",
+  "occupation": "banki ügyintéző",
+  "persona": "Banki ügyintéző vagyok, 31 éves, Szegeden élek. A Galaxy A57 5G érdekel, mert jó ár-érték arányú. Szeretném megtudni, mennyibe kerül a 256 GB-os változat szürke színben, van-e akció, van-e készleten, és milyen színekben kapható",
+  "sex": "nő",
+  "state": "Csongrád-Csanád vármegye",
+  "uuid": "hu-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "A Galaxy A57 5G 256 GB|8 GB-os szürke változata (SM-A576BZADEUE) 254 991 Ft, készleten van.",
+  "Akció nincs: a Toko promotionPrice értéke null, az ár a 27%-os ÁFA-t tartalmazza.",
+  "A 128 GB|8 GB-os változat 224 989 Ft, az 512 GB|12 GB-os változat 349 990 Ft (csak Navy és Gray színben)."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "31 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a57_256_price",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 GB Szürke (SM-A576BZADEUE) ára 254 991 Ft.",
+   "value": 254991,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-A576BZADEUE (Galaxy A57 5G / 256GB｜8GB / Király szürke) price 254991; Toko price.value 254991 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.sku.SM-A576BZADEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  },
+  {
+   "id": "a57_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy A57 5G 256 GB Szürke (SM-A576BZADEUE) készleten van.",
+   "pattern": "(Szürke|Gray|Király szürke)(?:[^\\n.]|\\.\\d){0,80}(?<!nincs )(?<!nem )készleten",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-A576BZADEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hu/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "a57_256_toko_price",
+   "kind": "number",
+   "description": "A Toko megerősíti a 254 991 Ft-os árat a Galaxy A57 5G 256 GB Szürke (SM-A576BZADEUE) változatra.",
+   "value": 254991,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-A576BZADEUE price.value 254991 HUF, promotionPrice null, stock inStock",
+   "evidence_file": "raw-hu/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "a57_colors",
+   "kind": "set",
+   "description": "Az A57 5G színei: Király tengerészkék, Király szürke, Király jegeskék, Király lila.",
+   "values": [
+    "Király jegeskék",
+    "Király lila",
+    "Király szürke",
+    "Király tengerészkék"
+   ],
+   "min": 4,
+   "reject_negated": true,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP 256GB｜8GB SKU-k árral: SM-A576BDBDEUE Király tengerészkék, SM-A576BZADEUE Király szürke, SM-A576BLBDEUE Király jegeskék, SM-A576BZVDEUE Király lila",
+   "evidence_file": "raw-hu/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  },
+  {
+   "id": "a57_128_price",
+   "kind": "number",
+   "description": "A Galaxy A57 5G 128 GB-os változata 224 989 Ft.",
+   "value": 224989,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-A576BDBBEUE (Galaxy A57 5G / 128GB｜8GB / Király tengerészkék) price 224989; Toko price.value 224989 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.sku.SM-A576BDBBEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  },
+  {
+   "id": "a57_512_price",
+   "kind": "number",
+   "description": "A Galaxy A57 5G 512 GB-os változata 349 990 Ft.",
+   "value": 349990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-A576BDBHEUE (Galaxy A57 5G / 512 GB｜12 GB / Király tengerészkék) price 349990; Toko price.value 349990 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.sku.SM-A576BDBHEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   }
+  }
+ ]
+}
