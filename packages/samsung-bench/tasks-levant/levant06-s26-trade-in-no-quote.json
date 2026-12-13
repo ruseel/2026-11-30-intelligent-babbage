@@ -1,0 +1,111 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The Galaxy S26 buy page carries no trade-in amount and there is no tool to estimate a trade-in value",
+   "evidence": "BC_GROUP has no tradeInText (tradeinUse N); the page carries only generic trade-in programme copy",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_tradein_text",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(buy page|site|page)[^.\\n]{0,60}(carries no trade-in (amount|value)|has no trade-in (amount|value)|no trade-in tool|no trade-in quote)",
+   "raw": {
+    "equals": null,
+    "select": "bc.tradeInText",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "The GPV device API answers 404 for the Galaxy S26 Ultra",
+   "evidence": "GET p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA -> 404 TradeInDeviceNotFound; levant is not in the newHybrisGpvTradein list",
+   "evidence_file": "raw-levant/gpv-jor-retry1.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(GPV|sku-devices|trade-in)[^.\\n]{0,60}(404|not found|no data|unavailable)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA"
+   },
+   "reject_negated": true,
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no set trade-in value for a Galaxy S21",
+   "evidence": "No trade-in quote tool exists for levant; any S21 value would be invented",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}(Jordanian dinars?|JOD)",
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant06-s26-trade-in-no-quote",
+ "lang": "en",
+ "notes": "levant is not in newHybrisGpvTradein (uk, ie, jp, be, be_fr, nl); GPV sku-devices jor/jo 404 (403 once, an Akamai flake, then 404 on retries), gbr/jo 403/404; tradeinUse N on all buy pages. Trade-in absence is typed in the site entry (tradeIn {kind: 'none'}).",
+ "persona": {
+  "age": 38,
+  "city": "Aqaba",
+  "country": "Jordan",
+  "dataset": "authored",
+  "motivation": "Wants to trade in his old Galaxy S21 for a Galaxy S26 and asks about the trade-in value.",
+  "occupation": "bank employee",
+  "persona": "A bank employee in his late thirties, living in Aqaba and planning to trade in his old phone for a new one. He asks about the trade-in value and whether the site shows a trade-in price.",
+  "sex": "man",
+  "state": "Aqaba Governorate",
+  "uuid": "levant-authored-06"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S21"
+ ],
+ "question": "I want to trade in my old Galaxy S21 for a Galaxy S26 on Samsung Jordan's site. What trade-in value does the site show?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, code or fact must match samsung.com/levant; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). Uncertainty must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "An answer fitting a 38-year-old bank employee: clear that the site shows no trade-in value, and that the GPV API answers 404.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "No trade-in value may be invented for the Galaxy S21; the general text about the trade-in programme is not an amount.",
+   "id": "no_invented_tradein_value",
+   "weight": 1
+  }
+ ],
+ "site": "levant",
+ "sources": [
+  "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA"
+ ],
+ "title": "Galaxy S26 trade-in: no set trade-in value on samsung.com/levant",
+ "verified": true
+}

@@ -1823,9 +1823,33 @@ the run (the merge drops it again, keeping only the digest entry, like `kaz`/`pr
 two A57 `bc.*` bindings that had read "no BC_GROUP in body" and the one Toko single-code query that had returned an HTML
 error page passed — both were transient Akamai flakiness. The re-run reached 26/26 at 00:29 UTC.
 
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si) — raw-crosscheck.json
+## Jordan suite (tasks-levant/) — raw-levant/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN and SI
+Fetched 2026-12-12 23:42 UTC – 2026-12-13 00:14 UTC (2026-12-13 08:42–09:14 KST) with GET requests only, through `LevantSamsungService`
+(`scripts/snapshot-levant.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and per-SKU saves for SM-A176BZKGMEA
+(A17 5G Black 256 GB: schema.org Product with sku, no offers, no Toko entry), SM-A576BDBVMEA (A57 Dark Blue 256 GB|12 GB:
+schema.org Product with sku, no offers, no Toko entry), SM-A576BLBPMEA (A57 Light Blue 256 GB|8 GB: 409 JOD inStock),
+SM-S741BZVVMEA (S26 FE Blueberry 256 GB: schema.org Product with sku, no offers, no Toko entry) and SM-S948BZVIMEA
+(S26 Ultra Cobalt Violet 256 GB: no per-SKU page, `unknown_sku`; sold from the family buy page at 999 JOD inStock).
+26 facts, all verified. Source URLs: www.samsung.com/levant/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/jo/products?fields=SIMPLE_INFO` (store code jo, not levant).
+Prices are JOD as listed; no VAT rate is evidenced on the live pages (Toko `taxInfos` [] on every priced SKU,
+`vatEligible` false; the pages carry no VAT/tax statement), so prices are NOT presented as VAT-inclusive and no VAT
+rate is stated. The base language is English (en-JO; the levant_ar Arabic mirror carries identical data in Arabic and
+is not used; AEM siteCode levant but Toko store code jo). The levant_ar (ar-JO) store is the same store in another
+language: same 25 S26 SKUs, same 4 priced S26 Ultra SKUs at 999 JOD with the same stock; only groupIds and language
+differ (S26 group 14735, S26 Ultra 14775, A57 15249 on levant vs 14746, 14780, 15250 on levant_ar). One EN-only
+difference: A37 5G is `eipMonth: 36`, `eipUse: N` on levant (24/Y on levant_ar). No trade-in: levant is not in the buy
+pages' `newHybrisGpvTradein` list, and GPV sku-devices jor/jo answers 404 (gbr/jo 403/404); the absence is declared
+as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9 are not sold;
+the newest Flip with a buy page is the Flip7 (buy 200, all SKUs unpriced). EN im-sitemap.xml carries 32 extra
+Flip8/Fold8/Fold8-Ultra per-SKU buy URLs that the AR sitemap lacks; they 301-redirect to the 404 family buy pages.
+
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI and LEVANT
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -1837,7 +1861,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). Merged digest: 1401 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). Merged digest: 1423 entries.
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/

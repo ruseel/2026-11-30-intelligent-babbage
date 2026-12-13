@@ -503,6 +503,15 @@ src/markets/si/        SiSamsungService, createSiSamsungExtension(): samsung_si_
                        404s; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see site.ts
                        TradeInSupport). Unpriced SKUs are codeless in Toko (no entry at all), never ARCHIVED: the tasks frame them
                        as "no online price", never citing a number. The Flip9 is not sold. Export "pi-durable-samsung/si".
+src/markets/levant/ LevantSamsungService, createLevantSamsungExtension(): samsung_levant_search / samsung_levant_get_product for family buy
+                       pages (BC_GROUP), samsung_levant_search_sku_pages / samsung_levant_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer; Toko has no entry for its codes;
+                       Galaxy S26 FE per-SKU pages carry a Product with a sku but no offer). JOD as listed; no VAT rate evidenced
+                       (Toko taxInfos [] on every priced SKU, vatEligible false). The site is in English (en-JO, pages under
+                       /levant/; the /levant_ar/ Arabic mirror carries identical data; AEM siteCode levant but Toko
+                       store code jo). No trade-in: GPV sku-devices jor/jo and gbr/jo are 404/403; the absence is declared as
+                       tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8, Flip9 and Fold8 are not
+                       sold; the newest Flip with a buy page is the Flip7. Export "pi-durable-samsung/levant".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
