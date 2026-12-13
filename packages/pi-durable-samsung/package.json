@@ -79,6 +79,7 @@
     "./az": "./src/markets/az/index.ts",
     "./latin_en": "./src/markets/latin_en/index.ts",
     "./bd": "./src/markets/bd/index.ts",
+    "./uy": "./src/markets/uy/index.ts",
     "./vtex": "./src/platforms/vtex/index.ts",
     "./magento": "./src/platforms/magento/index.ts",
     "./shop": "./src/platforms/shop/index.ts",

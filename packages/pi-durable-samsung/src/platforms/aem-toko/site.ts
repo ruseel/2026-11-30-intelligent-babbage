@@ -821,6 +821,27 @@ export type BrochureOnlySite = {
  * gbr/rs a 403; rs is not in the newHybrisGpvTradein list. No VAT rate is asserted: with no prices anywhere, no
  * VAT rate was observed. Re-check before ever moving rs to AEM_TOKO_SITES: a store could open later.
  */
+/**
+ * UY, checked 2026-12-13: samsung.com/uy answers 200 (es-UY, siteCode uy, currency UYU) but sells nothing online.
+ * The home page says useStore "N" and carries no $U/UYU amount at all. top_sitemap.xml lists only 7 /buy/ pages and
+ * all are old models (S21 5G, S22 Ultra, S22, S24 Ultra, S24, Flip3 5G, Fold3 5G); im-sitemap.xml adds only S21 FE 5G,
+ * S23 Ultra and S23 /buy/ pages, also old. The S26, S26 Ultra, Flip8, Fold8 and A57 family /buy/ pages are 404s and
+ * the S23 /buy/ page is a 404 too; there is no flip9 URL in either sitemap. The old /buy/ pages that do answer 200
+ * (S24, S22, Flip3) carry no price at all: their BC_GROUP products have no salePrice/listPrice key (the "price"
+ * occurrences are only UI flags such as priceBarCtaUseYn), no $U/UYU amount appears anywhere, hybrisApiJson is empty,
+ * and the CTA is Where-To-Buy (addToCartCtaType "WTB", "Dónde comprar", wtbUseYn "Y", wtb-sitecode "uy") — partner
+ * retailers, not a Samsung checkout (the home page links out to stienda.uy, a retailer). The A57, A17 and S26 FE
+ * per-SKU pages answer 200 but their schema.org Product has a sku and no offer, no JSON-LD, no UYU amount, and the
+ * price box is an empty template shell; useStore "N", hybrisApiJson empty, wtbUseYn "Y". The S22 page's bare
+ * tradeInDiscountPrice "570" is a legacy number with no currency and no product price attached to it. Toko products
+ * for uy answers 503 (DNS failure) on api.shop.samsung.com and 400 (InvalidResourceError) on the p1-smi host,
+ * shop.samsung.com/uy is a 301 to the separate regional Magento storefront shop.samsung.com/latin/uy (currency USD,
+ * not UYU; its category/search HTML shells carry no product prices), and GPV sku-devices ury/uy and gbr/uy are 503s
+ * (DNS failure); uy is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl), /offer/mobile-trade-in/ is a
+ * 404, and "IVA" appears 0 times on the home and S26 buy pages. Re-check before ever moving uy to AEM_TOKO_SITES: a
+ * store could open later. The shop.samsung.com/latin/uy Magento storefront is a separate regional platform, not an
+ * AEM + Toko store, and belongs to the separate "latin" batch unit — it is not evidence for an AEM uy store.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -882,6 +903,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-13).",
     checked: "2026-12-13",
   },
+  uy: {
+    siteCode: "uy",
+    pageRoot: "https://www.samsung.com/uy/",
+    reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-13).",
+    checked: "2026-12-13",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -904,7 +931,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"africa_en">` is `never` — Africa (English) has no online store,
  * and `OnlineStoreFor<"uz_ru">` is `never` — Uzbekistan (Russian) has no online store,
  * and `OnlineStoreFor<"africa_pt">` is `never` — Africa (Portuguese) has no online store,
- * and `OnlineStoreFor<"rs">` is `never` — Serbia has no online store),
+ * and `OnlineStoreFor<"rs">` is `never` — Serbia has no online store,
+ * and `OnlineStoreFor<"uy">` is `never` — Uruguay has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
