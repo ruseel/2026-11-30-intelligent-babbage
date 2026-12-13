@@ -1,0 +1,90 @@
+{
+  "dataset": "authored",
+  "note": "Authored for the Estonia suite (tasks-ee). As of 2026-12-12 there is no nvidia Nemotron-Personas-Estonia dataset on Hugging Face (the API returns 401 \"Invalid username or password.\" and the datasets-server returns 401 \"The dataset does not exist, or is not accessible without authentication\"), so the personas were authored in Estonian instead of sampled.",
+  "personas": [
+    {
+      "age": 27,
+      "city": "Tallinn",
+      "country": "Eesti",
+      "id": "ee-authored-01",
+      "motivation": "Tahan kokkupandavat telefoni, mis teeb häid fotosid, mahub mugavalt taskusse ja võimaldab väliselt ekraanilt kiiresti teateid kontrollida",
+      "occupation": "graafiline disainer",
+      "persona": "Olen graafiline disainer, olen 27-aastane, elan Tallinnas, pildistan terve päeva oma töid telefoniga ja kontrollin teateid. Mind huvitab Galaxy Flip8, sest see on kokkupandav ja võimaldab teha selfisid põhikaameraga. Tahan teada, kui palju maksab 256 GB versioon Mündirohelisena, kas see on laos ja millistel värvidel on selles versioonis hind",
+      "sex": "naine",
+      "state": "Tallinn",
+      "uuid": "7429c0fd-768d-4134-92fe-c9f2fe21ca69"
+    },
+    {
+      "age": 38,
+      "city": "Tartu",
+      "country": "Eesti",
+      "id": "ee-authored-02",
+      "motivation": "Tahan uuendada telefoni lipulaevaks, millel on suur mälu fotode ja videote jaoks, võrreldes tavahinda ja soodushinda",
+      "occupation": "õpetaja",
+      "persona": "Olen õpetaja, olen 38-aastane, elan Tartus, pildistan palju õpilasi ja hoian tööfaile telefonis. Mind huvitab Galaxy S26 256 GB musta värvi, sest vaja on suurt mälu. Tahan teada, kui palju see maksab, kas see on laos ja kui palju maksab 512 GB versioon selles värvis",
+      "sex": "mees",
+      "state": "Tartu",
+      "uuid": "f32d8187-915f-433b-92b3-f5a2bd7bd7be"
+    },
+    {
+      "age": 31,
+      "city": "Pärnu",
+      "country": "Eesti",
+      "id": "ee-authored-03",
+      "motivation": "Tahan taskukohast telefoni, millel on hea kaamera ja piisavalt mälu, ning teada, kas hall 256 GB versioon on laos",
+      "occupation": "pangatöötaja",
+      "persona": "Olen pangatöötaja, olen 31-aastane, elan Pärnus, kasutan telefoni pangarakenduste ja fotode jaoks. Mind huvitab Galaxy A57 5G hall 256 GB, sest see on taskukohane ja sellel on hea kaamera. Tahan teada, kui palju see maksab, kas see on laos ja millistel värvidel on selles versioonis hind",
+      "sex": "naine",
+      "state": "Pärnu",
+      "uuid": "8bfe06cb-7d6e-4211-98ad-d33a7359cf79"
+    },
+    {
+      "age": 45,
+      "city": "Narva",
+      "country": "Eesti",
+      "id": "ee-authored-04",
+      "motivation": "Tahan Galaxy S26 FE telefoni, mis on piisavalt võimas tööks ja mille hind on mõistlik, ning võrrelda 128, 256 ja 512 GB versioone",
+      "occupation": "insener",
+      "persona": "Olen insener, olen 45-aastane, elan Narvas, kasutan telefoni töömeilide ja dokumentide jaoks. Mind huvitab Galaxy S26 FE 256 GB grafiithall, sest see on piisavalt võimas ja taskukohane. Tahan teada, kui palju see maksab, kas see on laos ja kui palju maksavad 128 ja 512 GB versioonid selles värvis",
+      "sex": "mees",
+      "state": "Narva",
+      "uuid": "3ca07338-3904-4af2-bd9c-1f5151b7eea9"
+    },
+    {
+      "age": 24,
+      "city": "Viljandi",
+      "country": "Eesti",
+      "id": "ee-authored-05",
+      "motivation": "Tahan odavat telefoni õpingute jaoks ja teada, kas Galaxy A17 on veebis ostetav, kuigi sellel pole pere ostulehte",
+      "occupation": "üliõpilane",
+      "persona": "Olen üliõpilane, olen 24-aastane, elan Viljandis, kasutan telefoni õpingute ja sotsiaalmeedia jaoks. Mind huvitab Galaxy A17 5G 128 GB must, sest see on odav ja piisav. Tahan teada, kas sellel on pere ostuleht, kui palju see maksab eraldi lehel ja kas LTE versioon on ka müügil",
+      "sex": "naine",
+      "state": "Viljandi",
+      "uuid": "47e65812-e168-4339-8328-a153c9c0c71a"
+    },
+    {
+      "age": 52,
+      "city": "Rakvere",
+      "country": "Eesti",
+      "id": "ee-authored-06",
+      "motivation": "Tahan teada, kui palju saan vana telefoni tagasi andes säästa ja kas järelmaks on 24 kuud ilma intressita",
+      "occupation": "raamatupidaja",
+      "persona": "Olen raamatupidaja, olen 52-aastane, elan Rakveres, kasutan telefoni töö ja perefotode jaoks. Mind huvitab Galaxy Flip8 tagasiost, sest tahan vana telefoni ära anda ja uue soodsamalt saada. Tahan teada, kui suur on suurim allahindlus, mida leht lubab, ja kas täpse summa saab teada alles pärast hindamist",
+      "sex": "mees",
+      "state": "Rakvere",
+      "uuid": "953e75b7-248d-4aaf-b2f0-b575b9d8a4b7"
+    },
+    {
+      "age": 33,
+      "city": "Kuressaare",
+      "country": "Eesti",
+      "id": "ee-authored-07",
+      "motivation": "Tahan teada, kas uus Galaxy Flip9 on Eestis müügil, või peaksin ostma hoopis Flip8",
+      "occupation": "turundusjuht",
+      "persona": "Olen turundusjuht, olen 33-aastane, elan Kuressaares, kasutan telefoni töö ja fotode jaoks. Mind huvitab Galaxy Flip9, sest tahan uusimat kokkupandavat mudelit. Tahan teada, kas see on Eestis müügil, ja kui ei ole, siis kui palju maksab praegune Galaxy Flip8",
+      "sex": "naine",
+      "state": "Kuressaare",
+      "uuid": "e75d9ae2-6797-4838-8ed1-d6858bcbeee2"
+    }
+  ]
+}

@@ -1120,6 +1120,23 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Estonia suite (`--suite ee`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ee/`, `site: "ee"`, not part of `--suite all`. The pi-durable
+adapter routes it to `EeSamsungService` + `createEeSamsungExtension()` (`samsung_ee_search`, `samsung_ee_get_product`,
+`samsung_ee_search_sku_pages`, `samsung_ee_get_sku_page`) with its own limiter and cache scope. Like ES/RO, EE is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `est/ee` answers 404.
+The judge prompt names samsung.com/ee and EUR including 24 % VAT.
+
+7 Estonian tasks (`lang: "et"`), personas authored (`personas/authored-ee.json`: there is no Nemotron-Personas Estonia dataset on
+Hugging Face as of 2026-12-12):
+
+The fact checks read Estonian euro notation ("1 339 €") and Estonian negations (pole hinda, ei müüda, pole laos, välja müüdud).
+Unpriced colours (S26/S26+/S26 Ultra Pink Gold and Silver Shadow) are skeleton Toko entries, not ARCHIVED listings. The A57 colour axis is
+OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion price (its promo equals its 679 € list).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ee.json`; tests: `test/suites-ee.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `npm run validate -- --suite ee`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

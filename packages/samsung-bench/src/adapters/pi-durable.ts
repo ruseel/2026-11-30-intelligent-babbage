@@ -102,12 +102,13 @@ const MARKET_PREAMBLE: Record<Exclude<Site, "us">, string> = {
   cl: "You answer shopping questions about Samsung products on samsung.com/cl (Samsung Chile). Use code mode and the samsung_cl_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in CLP (including 19 % IVA) with the fetchedAt time, cite the samsung.com/cl URLs you used, say when something could not be verified, and answer in the user's language.",
   pt: "You answer shopping questions about Samsung products on samsung.com/pt (Samsung Portugal). Use code mode and the samsung_pt_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in EUR (including 23 % VAT) with the fetchedAt time, cite the samsung.com/pt URLs you used, say when something could not be verified, and answer in the user's language.",
   kz: "You answer shopping questions about Samsung products on samsung.com/kz_ru (Samsung Kazakhstan). Use code mode and the samsung_kz_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in KZT (including 16 % VAT) with the fetchedAt time, cite the samsung.com/kz_ru URLs you used, say when something could not be verified, and answer in the user's language.",
+  ee: "You answer shopping questions about Samsung products on samsung.com/ee (Samsung Estonia). Use code mode and the samsung_ee_* tools to look things up; never guess prices, SKUs, stock or trade-in values. Quote prices in EUR (including 24 % VAT) with the fetchedAt time, cite the samsung.com/ee URLs you used, say when something could not be verified, and answer in the user's language.",
 };
 
 /** One storefront's tool set for a request: the extension to install and the scope that hands out its service. */
 type Market = { install(registry: ReturnType<typeof durable.createRegistry>): () => void; scope: ServiceScope<unknown>; limiter: { stats: { waitedMs: number; penalties: number; peakInFlight: number } } };
 
-/** JP, CN, CA, DE, FR, IN, IT, MX, AU, TR, CH, SA, UK, BR, ID, NL, PL, BE, SE, IE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW and AR, CZ, PE, N_AFRICA, EG, CL, PT, KZ markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
+/** JP, CN, CA, DE, FR, IN, IT, MX, AU, TR, CH, SA, UK, BR, ID, NL, PL, BE, SE, IE, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW and AR, CZ, PE, N_AFRICA, EG, CL, PT, KZ, EE markets, made on first use: each has its own limiter and service scope (no state shared with us or each other). */
 async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: AdapterOptions, fetch: typeof globalThis.fetch | undefined): Promise<Market> {
   const o = opt.samsung;
   const limiter = new lib.RequestLimiter({ ratePerSec: o.ratePerSec, burst: o.burst, maxConcurrent: o.maxConcurrent });
@@ -338,6 +339,11 @@ async function createMarket(site: Exclude<Site, "us">, lib: SamsungLib, opt: Ada
     const kz = await importMarketLib("kz");
     const scope = createServiceScope(opt.cacheScope, () => new kz.KzSamsungService(options), stats);
     return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(kz.createKzSamsungExtension({ service: lease.service })); return lease.release; } };
+  }
+  if (site === "ee") {
+    const kz = await importMarketLib("ee");
+    const scope = createServiceScope(opt.cacheScope, () => new kz.EeSamsungService(options), stats);
+    return { scope, limiter, install: (registry) => { const lease = scope.acquire(); registry.install(kz.createEeSamsungExtension({ service: lease.service })); return lease.release; } };
   }
   const cn = await importMarketLib("cn");
   const scope = createServiceScope(opt.cacheScope, () => new cn.CnSamsungService(options), stats);
