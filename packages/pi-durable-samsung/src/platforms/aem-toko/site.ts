@@ -659,6 +659,17 @@ export type BrochureOnlySite = {
  * never mentioned, and the home page has no store locator or where-to-buy. Re-check before ever moving latin_en
  * to AEM_TOKO_SITES: the sitemaps were last updated 2026-12-12, so a store could open later.
  */
+/**
+ * BD, checked 2026-12-12: samsung.com/bd answers 200 (en-BD, siteCode bd, currency ৳) but sells nothing online.
+ * top_sitemap.xml lists 7 /buy/ pages, all old models (Fold5, S23 Ultra, S22, Fold3 5G, Flip3/5 5G); Flip8, Flip9,
+ * A57, S26 FE, Fold7 and Flip7 are absent, Flip8 and A17 5G /buy/ pages are 404, and the S26 page is brochure-only
+ * (price ""). The A17 5G and S26 FE per-SKU /buy/ pages answer 200 but carry no priced amount at all (placeholders
+ * only); 9 fetched pages contain not one ৳ amount with a number, no Buy Now, no Add to cart and no shop.samsung.com
+ * mention. Toko products for bd answers 503 (DNS failure), the p1-smi host 400, GPV sku-devices 404, VAT is never
+ * mentioned, shop.samsung.com/bd is 503, and the home page only links a store locator: dealer sales, not an
+ * online store. Re-check before ever moving bd to AEM_TOKO_SITES: the per-SKU pages are still updated
+ * (latest lastmod 2026-12-02), so a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -690,6 +701,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure site: no online prices, no Toko backend, no checkout; Buy now links out to the /latin/ shop (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  bd: {
+    siteCode: "bd",
+    pageRoot: "https://www.samsung.com/bd/",
+    reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -707,7 +724,8 @@ export type OnlineStore = AemTokoSite;
  * has no online store (and `OnlineStoreFor<"africa_fr">` is `never` — Africa (French) has no online store,
  * and `OnlineStoreFor<"az">` is `never` — Azerbaijan has no online store,
  * and `OnlineStoreFor<"ba">` is `never` — Bosnia and Herzegovina has no online store,
- * and `OnlineStoreFor<"latin_en">` is `never` — Caribbean (English) has no online store),
+ * and `OnlineStoreFor<"latin_en">` is `never` — Caribbean (English) has no online store,
+ * and `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
