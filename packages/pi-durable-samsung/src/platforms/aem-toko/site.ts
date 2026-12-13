@@ -801,6 +801,26 @@ export type BrochureOnlySite = {
  * shop.samsung.com/africa_pt is 503, and GPV sku-devices ago/africa_pt and gbr/africa_pt are both 404s.
  * Re-check before ever moving africa_pt to AEM_TOKO_SITES: a store could open later.
  */
+/**
+ * RS, checked 2026-12-13: samsung.com/rs answers 200 (sr-RS, siteCode rs, currency RSD) but sells nothing online.
+ * The S26 (25 SKUs), S26 Ultra (12), Flip8 (6), Fold8 (9), Fold8 Ultra (9), Flip7 (6), Fold7 (8), S25 (30) and
+ * S25 Ultra (18) family /buy/ pages answer 200, yet their BC_GROUP products carry no price, promotionPrice,
+ * priceCurrency or stockLevelStatus key at all (0 occurrences of "price" in the Flip8/S26 Ultra/S25/Flip7/Fold8
+ * pages); the only RSD amounts on the pages are gift values (Google AI Pro, 15.594 RSD) and a Google One
+ * subscription (2.599 RSD/month). The A57 family /buy/ page is a 404, the A17 has no family /buy/ page, and the
+ * Flip9 /buy/ page is a 404; top_sitemap.xml lists 18 /buy/ pages and no flip9/a57/a17 family entry. The A17 5G
+ * (SM-A176B) and A17 4G (SM-A175F) per-SKU pages answer 200 but have no BC_GROUP and no schema.org Product/Offer
+ * (only a gPriceCurrency RSD hidden field). The pages say useStore "N", hybrisApiJson is empty, tradeinUse "N",
+ * eipUse "N", no tradeInDiscountPrice and no tradeInText; the "Kupi odmah" (Buy now) CTA is Where-To-Buy
+ * (addToCartCtaType "WTB", wtbUseYn "Y", wtb-sitecode "rs") — partner retailers, not a Samsung checkout. The S26
+ * page's FAQ JSON-LD claims an S26 Ultra starting price of 175.000 RSD (512GB/1TB "oko" 200.000/235.000 RSD), but
+ * that is marketing FAQ copy, not a store price: no SKU, no stock, "oko" means approximately, and the S26 Ultra
+ * page itself carries no such price — it must not be cited as a price. Toko products for rs answers 503 (DNS
+ * failure, twice) on api.shop.samsung.com, the p1-smi host answers a 200 HTML page once then 403 Access Denied
+ * with no products JSON, shop.samsung.com/rs is 503, and GPV sku-devices srb/rs is a 503 (DNS failure) and
+ * gbr/rs a 403; rs is not in the newHybrisGpvTradein list. No VAT rate is asserted: with no prices anywhere, no
+ * VAT rate was observed. Re-check before ever moving rs to AEM_TOKO_SITES: a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -856,6 +876,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  rs: {
+    siteCode: "rs",
+    pageRoot: "https://www.samsung.com/rs/",
+    reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-13).",
+    checked: "2026-12-13",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -877,7 +903,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store,
  * and `OnlineStoreFor<"africa_en">` is `never` — Africa (English) has no online store,
  * and `OnlineStoreFor<"uz_ru">` is `never` — Uzbekistan (Russian) has no online store,
- * and `OnlineStoreFor<"africa_pt">` is `never` — Africa (Portuguese) has no online store),
+ * and `OnlineStoreFor<"africa_pt">` is `never` — Africa (Portuguese) has no online store,
+ * and `OnlineStoreFor<"rs">` is `never` — Serbia has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
