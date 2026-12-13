@@ -586,10 +586,40 @@ export type BrochureOnlySite = {
  * MERGE NOTE: the bd and africa_en branches add this same infrastructure with their own entries; merging
  * must union NO_ONLINE_STORE_SITES (bd + africa_en + uz_uz), not take one branch's map.
  */
+/**
+ * Africa_fr, checked 2026-12-12: samsung.com/africa_fr answers 200 (fr, lang fr-002, siteCode africa_fr,
+ * gPriceCurrency USD — not XOF/FCFA) but sells nothing online. It is the shared French-language site for Côte
+ * d'Ivoire (the reference country, GDP largest of the group) and 23 other African countries — Benin, Burkina Faso,
+ * Burundi, Cameroon, Central African Republic, Chad, Comoros, Congo, DR Congo, Djibouti, Gabon, Guinea, Madagascar,
+ * Mali, Mauritania, Mauritius, Mayotte, Niger, Réunion, Rwanda, Senegal, Seychelles, Togo — 24 fr-XX alternates
+ * verified in top_sitemap.xml (the brief's 25th country is not corroborated there), so none of them gets a separate
+ * market. top_sitemap.xml lists 7 /buy/ pages, all old (Galaxy S22, S22 Ultra, S21 5G, Fold3 5G, Flip3 5G, S24,
+ * S24 Ultra); im-sitemap.xml lists 13 more (S25, S25 Ultra, S26, S26 Ultra, Flip7, Flip7 FE, Flip8, Fold7, Fold8,
+ * Fold8 Ultra, Tab S12, S21 FE 5G, SmartTag) but no A57, no A17 and no S26 FE family buy page, and Flip9 appears
+ * nowhere. The S26, S26 Ultra, S25 and Flip8 family buy pages answer 200, but model_price and list_price are both
+ * "", tradeinUse is "N", hybrisApiJson is empty and there is no Add to cart. The S24 and S24 Ultra buy pages are
+ * 404, and so are the A57, A17 and Flip9 family pages. The A57, A17 5G and S26 FE per-SKU pages answer 200 but
+ * carry no priced amount at all (no FCFA, no XOF, no JSON-LD offer, list_price "" / model_price "0"). Across 16
+ * fetched product pages there is not one FCFA/XOF amount, no Add to cart and no TVA/VAT mention; the home page
+ * only links a store locator (/africa_fr/storelocator/): dealer sales, not an online store. Toko products for
+ * africa_fr answers 503 (DNS failure, retried), the p1-smi host 400 (InvalidResourceError),
+ * shop.samsung.com/africa_fr 503, GPV sku-devices civ/africa_fr is a 404 (Resource not found) and gbr/africa_fr
+ * a 404 (StorePromoDetailsNotFound), and africa_fr is not in the buy pages' newHybrisGpvTradein list (uk, ie, jp,
+ * be, be_fr, nl). Re-check before ever moving africa_fr to AEM_TOKO_SITES: the buy pages are still updated (S26
+ * buy lastmod 2026-09-11, Flip8 buy 2026-09-01, S26 FE per-SKU 2026-08-21/24), so a store could open later. (BD and
+ * africa_en are sibling brochure-only sites, checked the same day; their entries land from the market/bd and
+ * market/africa_en branches — union-merge all three entries, do not drop any.)
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
     pageRoot: "https://www.samsung.com/uz_uz/",
+    reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
+  africa_fr: {
+    siteCode: "africa_fr",
+    pageRoot: "https://www.samsung.com/africa_fr/",
     reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
@@ -607,7 +637,8 @@ export type OnlineStore = AemTokoSite;
 /**
  * The online store of a site, as a type. It is `AemTokoSite` for a storefront and `never` for a brochure-only
  * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"uz_uz">` is `never` — Uzbekistan (Uzbek edition)
- * has no online store, so no value of that type can exist and no service can be built for it. Prefer this
+ * has no online store (and `OnlineStoreFor<"africa_fr">` is `never` — Africa (French) has no online store),
+ * so no value of that type can exist and no service can be built for it. Prefer this over
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
  */
