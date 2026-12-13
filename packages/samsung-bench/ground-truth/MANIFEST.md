@@ -542,6 +542,43 @@ The CH personas are authored (`personas/authored-ch.json`): there is no Nemotron
 Face (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany
 as of 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
+## Switzerland (French) suite (tasks-ch_fr/) — raw-ch_fr/
+
+Fetched 2026-12-12 12:34 UTC (21:34 KST) with GET requests only, through `ChFrSamsungService`
+(`scripts/snapshot-ch_fr.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZKA` + `EUE.json` (Galaxy A17 5G Black 128 GB:
+no offer, no Toko entry), `lib_sku_SM-A576BDBBEUE.json` (Galaxy A57 5G Navy 128 GB: stray JSON-LD offers 320.93 CHF
+outOfStock, no Toko price), `lib_sku_SM-A576BZABEUE.json` (Galaxy A57 5G Gray 128 GB: stray JSON-LD offer 419 CHF
+outOfStock, no Toko price) and `lib_sku_SM-A576BZVDEUE.json` (Galaxy A57 5G Lilac 256 GB: 549 CHF, promotion 349 CHF,
+outOfStock), `lib_sku_SM-S741BZVGEUE.json` (Galaxy S26 FE Blueberry 256 GB: offer 629 CHF, live 729/629 CHF inStock).
+25 facts, all verified. Source URLs: www.samsung.com/ch_fr/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/ch_fr/products?fields=SIMPLE_INFO`. Prices are CHF including 8.1 % VAT
+(`taxInfos`: ch-vat-tax 8.1), plus absolute ch-weee-tax 0.19 and ch-copy-tax 4.56 (5.32 on some S26 SKUs).
+
+ch_fr is the French mirror of the SAME Swiss store as /ch/, not a separate store: identical model codes, CHF prices and
+Toko data; only the UI language differs (`lang="fr-CH"`, `siteCode "ch_fr"`, Stockage/Couleur/Disponible, storage written
+"256 Go", the Flip8 page's storage axis spelled "Storage"). Colour names stay English (Mint, Pink, Graphite, Cream, Pink
+Gold, Silver Shadow, Cobalt Violet, Pistachio, Blueberry, Awesome Navy/Gray/Icyblue/Lilac). The Toko site code is `ch_fr`
+directly (`v2/ch_fr/products` returns the same live prices, promos, stock and taxInfos as `v2/ch`); no `tokoSiteCode`
+override. Prices match ch exactly: Flip8 256 GB 1,149 CHF and 512 GB 1,299 CHF (promotion 1,199 CHF); only Mint (both
+storages) and Pink 256 GB have no online price. The S26 256 GB is 979 CHF in every colour and the S26+ 256 GB is 1,159 CHF;
+Pink Gold 512 GB is 1,129 CHF and out of stock. S26 FE has no family buy page (404); it is sold through the S26 buy page's
+OPT-015 model axis and per-SKU pages, whose JSON-LD offer price is the promotion price (629 CHF) while Toko's live price
+is 729 CHF. The A57 has no RAM axis in Switzerland: storage is 128/256/512 GB only, and all 128 GB variants are unpriced
+in BC_GROUP and Toko — the per-SKU pages still carry stray JSON-LD offers (Navy 320.93 CHF, Gray 419 CHF, Icyblue 319 CHF,
+Lilac 419 CHF, all outOfStock), which are NOT shop prices and must never be quoted as such. The A17 5G has no family buy
+page (404) and no online price at all (per-SKU pages carry a schema.org Product with no offer; Toko returns skeletons for
+all 3 codes). Flip9 is not sold (buy page 404, no sitemap mention).
+
+Not graded: trade-in amounts per device (ch_fr is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+che/ch_fr returns 404; the only public figure is the buy pages' trade-in service headline, "Jusqu’à CHF 542* de valeur de
+reprise !" on Flip8/S26/S26 Ultra). Unlike the German pages, no ch_fr page carries a BC_GROUP `tradeInDiscountPrice`
+field at all (the German A57 page has "0"). Akamai intermittently answers 403 for the Flip9 buy page and the GPV endpoint
+instead of 404; both returned 404 on retry (2026-12-12 12:36–12:40 UTC). The ch_fr personas are authored
+(`personas/authored-ch_fr.json`): there is no Nemotron-Personas Switzerland dataset on Hugging Face (the API and
+datasets-server both return 401, checked 2026-12-12), so 7 French-speaking Swiss personas were written for the suite.
+
 ## Belgium suite (tasks-be/) — raw-be/
 
 Fetched 2026-12-12 06:10 UTC (15:10 KST) with GET requests only, through `BeSamsungService`
@@ -1350,9 +1387,9 @@ failure along the way (kz01 no_toko_mint256, Toko answering a single-code query 
 was transient Akamai flakiness and passed on re-run; the S26 flat page itself also 403'd once to a plain curl at
 ~10:40 UTC while the service fetched it fine, so Akamai intermittency on plain GETs is real on KZ even though it was
 not the cause of the 25/30.
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

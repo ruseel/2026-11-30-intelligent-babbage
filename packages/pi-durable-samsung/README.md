@@ -134,6 +134,19 @@ src/markets/ch/        ChSamsungService, createChSamsungExtension(): samsung_ch_
                        per-SKU pages carry stray JSON-LD offers (320.93–419 CHF) with an empty list price, which are not shop
                        prices. No trade-in: CH values only come from servicesv2.
                        Export "pi-durable-samsung/ch".
+src/markets/ch_fr/     ChFrSamsungService, createChFrSamsungExtension(): samsung_ch_fr_search / samsung_ch_fr_get_product for
+                       family buy pages (BC_GROUP; families listed in top_sitemap.xml, the Galaxy A57 5G buy page under
+                       /smartphones/galaxy-a/galaxy-a57-5g/buy/ in im-sitemap.xml), samsung_ch_fr_search_sku_pages /
+                       samsung_ch_fr_get_sku_page for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product
+                       with a sku but no offer, and no Toko entry, like DE/IT). The French mirror of the same Swiss store as
+                       /ch/: same model codes, same CHF prices and same Toko data (Toko answers under /v2/ch_fr/ identically
+                       to /v2/ch/), only the page language is French (fr-CH). CHF including 8.1 % VAT (plus the absolute
+                       ch-weee-tax 0.19 and ch-copy-tax 4.56 or 5.32 depending on the SKU). No online price for the Flip8
+                       Mint (either storage), Pink 256 GB, several S26+ variants, S26 FE Blueberry 128 GB, any A57 5G 128 GB
+                       variant or the A17 5G; the S26 FE has promotion prices. The A57 5G 128 GB per-SKU pages carry stray
+                       JSON-LD offers (320.93–419 CHF) with an empty list price, which are not shop prices. No trade-in:
+                       ch_fr values only come from servicesv2.
+                       Export "pi-durable-samsung/ch_fr".
 src/markets/se/        SeSamsungService, createSeSamsungExtension(): samsung_se_search / samsung_se_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_se_search_sku_pages / samsung_se_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits under /galaxy-a/ and is listed
