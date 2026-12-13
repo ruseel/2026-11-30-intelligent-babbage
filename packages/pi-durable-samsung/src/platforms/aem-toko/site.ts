@@ -774,6 +774,20 @@ export type BrochureOnlySite = {
  * later. (BD is a sibling brochure-only site, checked the same day; its entry lands from the market/bd branch —
  * union-merge the two entries, do not drop either.)
  */
+/**
+ * UZ_RU, checked 2026-12-12: samsung.com/uz_ru answers 200 (ru-RU, lang="uz-ru", gPriceCurrency UZS) but sells
+ * nothing online. Six family /buy/ pages answer 200 (S26, S26 Ultra, S25, Flip6, Fold6, Galaxy A) yet their
+ * BC_GROUP carries no price for any of 67 SKUs; there is no VAT/НДС mention, no priced UZS amount and no
+ * schema.org Offer anywhere, and useStore is "N", hybrisApiJson is empty, tradeinUse is "N" and eipUse is "N".
+ * The Flip8, Flip9, Fold8, A57 5G, A17 5G and S26 FE family /buy/ pages are 404, and per-SKU pages (A57 Gray
+ * 256 GB, A17 Black 128 GB, S26 FE Graphite 256 GB) answer 200 with no schema.org Product/Offer and no price.
+ * Toko products for uz and uz_ru answer 503 (DNS failure, retried, with and without productCodes), the p1-smi
+ * host 403, shop.samsung.com/uz_ru and /uz are 503, and GPV sku-devices is 503 too (the host is down). The
+ * uz_uz mirror carries identical data (its S26 buy page has the same group with all 13 prices null; the
+ * im-sitemaps differ by one Watch5 Pro SKU only), so this is the same brochure store in another language — but
+ * uz_uz is a separate market code, recorded by its own work, not here. Re-check before ever moving uz_ru to
+ * AEM_TOKO_SITES: the sitemaps were last modified 2026-12-12, so a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -817,6 +831,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  uz_ru: {
+    siteCode: "uz_ru",
+    pageRoot: "https://www.samsung.com/uz_ru/",
+    reason: "Brochure site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -836,7 +856,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"ba">` is `never` — Bosnia and Herzegovina has no online store,
  * and `OnlineStoreFor<"latin_en">` is `never` — Caribbean (English) has no online store,
  * and `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store,
- * and `OnlineStoreFor<"africa_en">` is `never` — Africa (English) has no online store),
+ * and `OnlineStoreFor<"africa_en">` is `never` — Africa (English) has no online store,
+ * and `OnlineStoreFor<"uz_ru">` is `never` — Uzbekistan (Russian) has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
