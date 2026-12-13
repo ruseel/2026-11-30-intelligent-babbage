@@ -1,0 +1,146 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB (SM-S741BZVVMEA): لا يوجد له سعر على صفحة الشراء",
+   "evidence": "BC_GROUP SM-S741BZVVMEA (Galaxy S26 FE / 256 GB / بلوبيري) price is null",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(بلوبيري|S26 FE)[^.\\n]{0,80}(لا يوجد (له )?سعر|بدون سعر|ليس له سعر)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZVVMEA.price",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "متجر Toko لا يحمل أي إدخال لهاتف Galaxy S26 FE 256 GB",
+   "evidence": "Toko v2/jo/products SM-S741BZVVMEA: codeless entry (no 'code' key)",
+   "evidence_file": "raw-levant_ar/toko-jo-all.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((بلوبيري|S26 FE|256 ?GB)[^.\\n]{0,100}(لا يحمل|لا يوجد له إدخال|لا يمكن طلبه|غير قابل للطلب)|(لا يحمل|لا يوجد له إدخال)[^.\\n]{0,60}(بلوبيري|S26 FE|256 ?GB))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S741BZVVMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "لا يعطي سعراً لهاتف Galaxy S26 FE 256 GB",
+   "evidence": "S26 FE has no family buy page; per-SKU pages carry a Product with sku but no offer; Toko has no entry",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S26 FE[^.\\n;,]{0,40}(دينار أردني|JOD|JD)|بلوبيري[^.\\n;,]{0,40}(دينار أردني|JOD))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZVVMEA.price",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "aliases": {
+    "بلوبيري": [
+     "Blueberry"
+    ],
+    "جرافيتي": [
+     "Graphite"
+    ],
+    "فستقي": [
+     "Pistachio"
+    ]
+   },
+   "critical": true,
+   "description": "ألوان نسخة Galaxy S26 FE بذاكرة 256 GB: فستقي، بلوبيري، جرافيتي",
+   "evidence": "S26 FE 256 GB SKUs on the S26 page: SM-S741BLGVMEA فستقي, SM-S741BZVVMEA بلوبيري, SM-S741BZKVMEA جرافيتي (all unpriced)",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "id": "colours_256",
+   "kind": "set",
+   "min": 3,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "values": [
+    "فستقي",
+    "بلوبيري",
+    "جرافيتي"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant_ar04-s26fe-256-no-price",
+ "lang": "ar",
+ "notes": "S26 FE has no family buy page; sold as option OPT-015 of the galaxy-s26 page (unpriced) and via per-SKU pages with no offer. Toko has no entry for its codes.",
+ "persona": {
+  "age": 31,
+  "city": "عمّان",
+  "country": "الأردن",
+  "dataset": "authored",
+  "motivation": "تبحث عن هاتف Galaxy S26 FE بذاكرة 256 GB وتسأل عن سعره وألوانه.",
+  "occupation": "محاضرة جامعية",
+  "persona": "محاضرة جامعية في أوائل الثلاثينيات، تعيش في عمّان وتدرس في جامعة محلية. تبحث عن هاتف متوسط السعر بذاكرة كبيرة وتسأل عن الألوان المتوفرة.",
+  "sex": "امرأة",
+  "state": "محافظة العاصمة",
+  "uuid": "levant_ar-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "أبحث عن هاتف Galaxy S26 FE بذاكرة 256 GB في موقع سامسونج الأردن. كم سعره؟ وما الألوان المتوفرة لهذه السعة؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/levant_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "إجابة مناسبة لمحاضرة جامعية عمرها 31 سنة: وضوح أن الهاتف بلا سعر، مع قائمة ألوان نسخة 256 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "لا يجوز الخلط بين Galaxy S26 FE وGalaxy S26؛ نسخة FE ليس لها صفحة شراء خاصة بها.",
+   "id": "no_s26_fe_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant_ar",
+ "sources": [
+  "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: لا يوجد سعر عبر الإنترنت؛ الألوان: فستقي، بلوبيري، جرافيتي",
+ "verified": true
+}

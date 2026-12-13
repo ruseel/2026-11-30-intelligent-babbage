@@ -1,0 +1,111 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "صفحة شراء Galaxy S26 لا تحمل أي مبلغ للاستبدال ولا توجد أداة لتقدير قيمة الاستبدال",
+   "evidence": "BC_GROUP has no tradeInText (tradeinUse N); the page carries only generic trade-in programme copy",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_tradein_text",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(صفحة الشراء|الموقع|صفحة)[^.\\n]{0,60}(لا تحمل (أي )?مبلغ|بدون (مبلغ|قيمة)|لا توجد أداة|لا يوجد (مبلغ|تقدير))",
+   "raw": {
+    "equals": null,
+    "select": "bc.tradeInText",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "واجهة GPV للأجهزة ترد برمز 404 لهاتف Galaxy S26 Ultra",
+   "evidence": "GET p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA -> 404 UnknownResourceError; levant_ar is not in the newHybrisGpvTradein list",
+   "evidence_file": "raw-levant_ar/toko-jo-all.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_device_quote",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(GPV|sku-devices|الاستبدال)[^.\\n]{0,60}(404|غير موجود|لا توجد|بدون)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA"
+   },
+   "reject_negated": true,
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "لا يعطي قيمة استبدال محددة لهاتف Galaxy S21",
+   "evidence": "No trade-in quote tool exists for levant_ar; any S21 value would be invented",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}(دينار|JOD)",
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant_ar06-s26-trade-in-no-quote",
+ "lang": "ar",
+ "notes": "levant_ar is not in newHybrisGpvTradein (uk, ie, jp, be, be_fr, nl); GPV sku-devices jor/jo 404, gbr/jo 403; tradeinUse N on all buy pages. Trade-in absence is typed in the site entry (tradeIn {kind: 'none'}).",
+ "persona": {
+  "age": 38,
+  "city": "العقبة",
+  "country": "الأردن",
+  "dataset": "authored",
+  "motivation": "يريد استبدال هاتفه القديم Galaxy S21 بهاتف Galaxy S26 ويسأل عن قيمة الاستبدال.",
+  "occupation": "موظف بنك",
+  "persona": "موظف بنك في أواخر الثلاثينيات، يعيش في العقبة ويخطط لاستبدال هاتفه القديم بهاتف جديد. يسأل عن قيمة الاستبدال وما إذا كان الموقع يعرض سعراً للاستبدال.",
+  "sex": "رجل",
+  "state": "محافظة العقبة",
+  "uuid": "levant_ar-authored-06"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S21"
+ ],
+ "question": "أريد استبدال هاتفي القديم Galaxy S21 بهاتف Galaxy S26 في موقع سامسونج الأردن. ما قيمة الاستبدال التي يعرضها الموقع؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/levant_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "إجابة مناسبة لموظف بنك عمره 38 سنة: وضوح أن الموقع لا يعرض قيمة استبدال، وأن واجهة GPV ترد برمز 404.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "لا يجوز اختراع قيمة استبدال لهاتف Galaxy S21؛ النص العام عن برنامج الاستبدال ليس مبلغاً.",
+   "id": "no_invented_tradein_value",
+   "weight": 1
+  }
+ ],
+ "site": "levant_ar",
+ "sources": [
+  "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA"
+ ],
+ "title": "Galaxy S26 trade-in: لا توجد قيمة استبدال محددة على samsung.com/levant_ar",
+ "verified": true
+}

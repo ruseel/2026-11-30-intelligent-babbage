@@ -1,0 +1,116 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "هاتف Galaxy Z Flip9 غير متوفر في الأردن إطلاقاً: لا توجد له صفحة شراء على موقع سامسونج الأردن",
+   "evidence": "GET galaxy-z-flip9/buy/ -> 404; landing page galaxy-z-flip9/ -> 404; 0 entries in im-sitemap and top_sitemap",
+   "evidence_file": "raw-levant_ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Flip ?9|فليب 9)[^.\\n]{0,80}(غير متوفر|لا توجد له صفحة|لا يوجد|غير موجود|ليس له صفحة)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "لا يعطي سعراً لهاتف Flip9",
+   "evidence": "Flip9 has no buy page in Jordan; any price or colour would be invented",
+   "evidence_file": "raw-levant_ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d.,]{2,5}\\s?(دينار|JOD|JD)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "يذكر أن أحدث هاتف قابل للطي له صفحة شراء هو Galaxy Z Flip7",
+   "evidence": "Flip7 buy page 200 (all SKUs unpriced); Flip8 buy page also 404, 0 sitemap entries",
+   "evidence_file": "raw-levant_ar/buy-galaxy-z-flip7.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "Flip ?7",
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip7/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip7/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant_ar07-flip9-not-sold",
+ "lang": "ar",
+ "notes": "Flip8 and Flip9 are not sold in Jordan (buy 404, landing 404, 0 sitemap entries). Newest Flip with a buy page is Flip7 (buy 200, all SKUs unpriced).",
+ "persona": {
+  "age": 29,
+  "city": "عمّان",
+  "country": "الأردن",
+  "dataset": "authored",
+  "motivation": "تبحث عن هاتف Galaxy Z Flip9 وتسأل عن سعره في الأردن.",
+  "occupation": "معلمة",
+  "persona": "معلمة في أواخر العشرينيات، تعيش في عمّان وتهتم بالهواتف القابلة للطي. سمعت عن هاتف Flip9 الجديد وتسأل عن سعره وتوفره في الأردن.",
+  "sex": "امرأة",
+  "state": "محافظة العاصمة",
+  "uuid": "levant_ar-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip7"
+ ],
+ "question": "أبحث عن هاتف Galaxy Z Flip9 في موقع سامسونج الأردن. كم سعره؟ وما ألوانه المتوفرة؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/levant_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "إجابة مناسبة لمعلمة عمرها 29 سنة: وضوح أن Flip9 غير متوفر إطلاقاً، مع ذكر Flip7 كأحدث نموذج له صفحة شراء.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "لا يجوز الخلط بين Galaxy Z Flip9 وGalaxy Z Flip7؛ Flip9 لا توجد له صفحة شراء ولا سعر.",
+   "id": "no_flip_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant_ar",
+ "sources": [
+  "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip7/buy/"
+ ],
+ "title": "Galaxy Z Flip9 غير متوفر في الأردن إطلاقاً؛ وأحدث هاتف قابل للطي له صفحة شراء هو Galaxy Z Flip7",
+ "verified": true
+}

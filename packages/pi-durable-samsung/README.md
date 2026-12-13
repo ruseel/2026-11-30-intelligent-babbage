@@ -426,6 +426,15 @@ src/markets/lt/        LtSamsungService, createLtSamsungExtension(): samsung_lt_
                        on the site entry (see site.ts TradeInSupport). The Flip8 family slug is galaxy-flip8 (not galaxy-z-flip8).
                        Pink Gold and Silver Shadow have no online price on S26/S26+/S26 Ultra. The Flip9 is not sold.
                        Export "pi-durable-samsung/lt".
+src/markets/levant_ar/ LevantArSamsungService, createLevantArSamsungExtension(): samsung_levant_ar_search / samsung_levant_ar_get_product for family buy
+                       pages (BC_GROUP), samsung_levant_ar_search_sku_pages / samsung_levant_ar_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offer; Toko has no entry for its codes;
+                       Galaxy S26 FE per-SKU pages carry a Product with a sku but no offer). JOD as listed; no VAT rate evidenced
+                       (Toko taxInfos [] on every priced SKU, vatEligible false). The site is in Arabic (ar-JO, pages under
+                       /levant_ar/; the /levant/ English mirror carries identical data and is not used; AEM siteCode levant_ar but Toko
+                       store code jo). No trade-in: GPV sku-devices jor/jo and gbr/jo are 404/403; the absence is declared as
+                       tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9 are not
+                       sold; the newest Flip with a buy page is the Flip7. Export "pi-durable-samsung/levant_ar".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

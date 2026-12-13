@@ -480,6 +480,23 @@ export type AemTokoSite = {
  * both the A17 5G (SM-A176B, 128 GB, offer 249 €) and the A17 LTE (SM-A175F, 128 GB, offer 209 €) per-SKU pages embed
  * schema.org offers and Toko lists them PURCHASABLE inStock; there is no 256 GB A17. The Flip9 is not sold: both
  * /smartphones/galaxy-flip9/buy/ and /smartphones/galaxy-z-flip9/buy/ are 404s and it appears in no sitemap.
+ * LEVANT_AR, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/jo (the Toko store code is
+ * Jordan's "jo", not the AEM siteCode: …/v2/levant_ar/products is a 503 DNS failure, …/v2/levant/products a 403 Access
+ * Denied, and p1-smi-api-cdn.shop.samsung.com/…/v2/levant_ar a 400 InvalidResourceError; the buy pages'
+ * bcNewHyvStoreDomain is api.shop.samsung.com and the cart links point at shop.samsung.com/jo_ar/). levant_ar is not
+ * in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); sku-devices jor/jo is a 404 (UnknownResourceError),
+ * gbr/jo a 403, and p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo a 404 (TradeInDeviceNotFound,
+ * Store_id: jo). Toko `taxInfos` is empty on every priced SKU found and `vatEligible` is false, and no VAT rate is
+ * stated on the live pages or in the launch-offer terms, so no VAT rate is evidenced (priceTaxIncluded false, the CA
+ * precedent). The default language is Arabic (ar-JO, RTL); the English mirror at /levant/ carries identical data
+ * (same S26 SKUs, same S26 Ultra 256 GB prices and stock; only the BC_GROUP groupIds differ), so the service uses
+ * /levant_ar/. The S26 / S26 Ultra family buy pages are listed only in top_sitemap.xml; the A57 / A36 / A56 / A37
+ * family buy pages (/smartphones/galaxy-a/.../buy/) are listed in im-sitemap.xml, which also lists the A17 and
+ * S26 FE per-SKU pages. The S26 page carries no price at all (25 SKUs, Toko codeless for all); S26 Ultra prices
+ * only 256 GB at 999 JOD; A57 prices 256 GB|8 GB at 409 JOD and 256 GB|12 GB at 459 JOD. Flip8, Flip9 and Fold8 are
+ * not sold in Jordan at all (buy and landing pages 404, zero sitemap entries); the newest Flip with a buy page is
+ * the Flip7 (unpriced). Akamai intermittently 403s individual levant_ar URLs (top_sitemap.xml, an A57 buy page,
+ * an A17 per-SKU page); a retry answers 200/404.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -531,6 +548,7 @@ export const AEM_TOKO_SITES = {
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },
   n_africa: { siteCode: "n_africa", pageRoot: "https://www.samsung.com/n_africa/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "ma", tradeIn: { kind: "none", reason: "n_africa is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mar/n_africa, dza/n_africa, tun/n_africa and gbr/n_africa are all 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   cl: { siteCode: "cl", pageRoot: "https://www.samsung.com/cl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "cl is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chl/cl and gbr/cl are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  levant_ar: { siteCode: "levant_ar", pageRoot: "https://www.samsung.com/levant_ar/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "jo", tradeIn: { kind: "none", reason: "levant_ar is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices jor/jo is a 404 (UnknownResourceError), gbr/jo a 403, and p1.ecom jor a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**
