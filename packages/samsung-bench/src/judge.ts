@@ -89,6 +89,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   nl: { store: "samsung.com/nl (Samsung Netherlands; prices in EUR including 21 % VAT)", lang: "Dutch" },
   pl: { store: "samsung.com/pl (Samsung Poland; prices in PLN including 23 % VAT)", lang: "Polish" },
   be: { store: "samsung.com/be (Samsung Belgium; prices in EUR including 21 % VAT)", lang: "Dutch" },
+  be_fr: { store: "samsung.com/be_fr (Samsung Belgium, French storefront; prices in EUR including 21 % VAT)", lang: "French" },
   ie: {
     store: "shop.samsung.com/ie (Samsung Ireland; prices in EUR including 23 % VAT)",
     lang: "English",

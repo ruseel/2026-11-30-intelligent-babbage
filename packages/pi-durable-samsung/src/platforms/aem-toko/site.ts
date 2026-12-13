@@ -189,7 +189,7 @@ export type AemTokoSite = {
  * (404). The A57 128 GB per-SKU pages carry stray JSON-LD offers (320.93–419 CHF) with an empty list price while BC_GROUP
  * and Toko have no price for those SKUs.
  * BE, checked 2026-12-12: the Dutch storefront lives at https://www.samsung.com/be/ (lang nl-BE; the French
- * variant is /be_fr/, not a baseline here). products/stockinfo answer on api.shop.samsung.com/…/v2/be; the
+ * variant is /be_fr/, now its own baseline, see BE_FR below). products/stockinfo answer on api.shop.samsung.com/…/v2/be; the
  * p1-smi CDN host was not checked for be (NL answers 400 there). be IS in the buy pages' newHybrisGpvTradein list
  * (uk, ie, jp, be, be_fr, nl) and sku-devices for bel/be answers 200 (379 devices for SM-F776BZKGEUB, EUR;
  * gbr/be is a 404 StorePromoDetailsNotFound). BE discount_range is {min, max} like UK, but exchange_discount is a
@@ -202,6 +202,23 @@ export type AemTokoSite = {
  * groupName values are store codes (BE_B8, BE_M1/M2, BE_A57), not model names. The BE im-sitemap lists no
  * plain-S26 per-SKU pages; the S26+ ones use galaxy-s26-plus slugs. Akamai intermittently 403s individual BE
  * URLs (s26 buy page, b2c-sitemap.xml); a retry answers 200.
+ * BE_FR, checked 2026-12-12: the French storefront of the same Belgian store at https://www.samsung.com/be_fr/
+ * (lang fr-BE, siteCode be_fr, countryIsoCode BEL, cart shop.samsung.com/be_fr/cart/). There is no standalone
+ * Luxembourg site (samsung.com/lu/ is a 404), so be_fr is the reference storefront for Luxembourg. Same SKUs and
+ * same prices as BE (Flip8 256 GB 1.299 € / 512 GB 1.499 €, all eight SKUs priced and inStock; S26 256 GB 1.099 €,
+ * 512 GB 1.299 €; S26+ 512 GB 1.549 €; S26 FE 128 GB 799 € / 256 GB 899 €; A57 128 GB 579 € / 256 GB 659 €; A17 5G
+ * per-SKU pages 299 €), same unpriced SKUs (S26+ 256 GB, A57 512 GB Awesome Lilac, ARCHIVED in Toko), same Toko
+ * taxInfos (be-vat-tax 21, be-copy-tax 4.3, be-environmental-tax 0.12, be-battery-tax 0.08 Flip8 / 0.18 S26, A57,
+ * A17). Only the BC_GROUP group names differ (BE_FR_B8, BE_FR_M1/M2, BE_FR_A57) and the option labels are French
+ * (Modèle, Stockage, Go for GB); colour names stay English (Mint, Awesome Gray). products/stockinfo answer on
+ * api.shop.samsung.com/…/v2/be_fr (a bare curl intermittently 403s; a retry answers 200). be_fr IS in the buy
+ * pages' newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl), but GPV sku-devices bel/be_fr is a 404
+ * (StorePromoDetailsNotFound) and gbr/be_fr is a 404 too, so be_fr has no exchange entry: the Belgian price map is
+ * served only under bel/be. The buy page shows a general reprise notice (tradeInText, no headline
+ * tradeInDiscountPrice) and a /be_fr/reprise/ page. Family buy pages are listed in top_sitemap.xml; the A57 buy
+ * page is listed in im-sitemap.xml instead. A17 5G has no family buy page (404, per-SKU pages only, listed in
+ * im-sitemap.xml); the Flip9 buy page is a 404 (not sold). The home page (https://www.samsung.com/be_fr/) once
+ * answered 403 and then 200: Akamai flake, retry.
  * SE, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/se (the buy pages' hybrisStoreDomain;
  * the p1-smi CDN host is not used). se is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl);
  * sku-devices swe/se and gbr/se are 404s (TradeInDeviceNotFound). SE trade-in values only come from servicesv2, so SE
@@ -481,6 +498,7 @@ export const AEM_TOKO_SITES = {
   ch: { siteCode: "ch", pageRoot: "https://www.samsung.com/ch/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ch is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices che/ch is a 404 (TradeInDeviceNotFound) and gbr/ch a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   ch_fr: { siteCode: "ch_fr", pageRoot: "https://www.samsung.com/ch_fr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ch_fr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices che/ch_fr and gbr/ch_fr are 404s (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   be: { siteCode: "be", pageRoot: "https://www.samsung.com/be/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "bel" }, extraSitemaps: ["top_sitemap.xml"] },
+  be_fr: { siteCode: "be_fr", pageRoot: "https://www.samsung.com/be_fr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "be_fr is in the buy pages' newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl), but GPV sku-devices bel/be_fr is a 404 (StorePromoDetailsNotFound) and gbr/be_fr is a 404; the Belgian price map is served only under bel/be" }, extraSitemaps: ["top_sitemap.xml"] },
   se: { siteCode: "se", pageRoot: "https://www.samsung.com/se/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "se is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices swe/se and gbr/se are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   fi: { siteCode: "fi", pageRoot: "https://www.samsung.com/fi/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "fi is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices fin/fi answers 404 (TradeInDeviceNotFound; an Akamai 403 block page was observed intermittently earlier on 2026-12-12)" }, extraSitemaps: ["top_sitemap.xml"] },
   ae: { siteCode: "ae", pageRoot: "https://www.samsung.com/ae/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ae is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices are/ae and gbr/ae are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
