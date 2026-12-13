@@ -239,6 +239,19 @@ src/markets/ar/        ArSamsungService, createArSamsungExtension(): samsung_ar_
                        PDP). BRL consumer prices with Brazilian taxes embedded (no VAT breakdown); Pix at sight is 10 %
                        below the card price. No trade-in tool: only the PDP's general Troca Smart maximum is public.
                        Export "pi-durable-samsung/br".
+src/platforms/magento/ Magento storefronts (latin) in the shop's own field names: the category page's data-model* listing
+                       attributes, PDP data-price-amount final/old prices (the newline between amount and type), the
+                       jsonConfig swatch colours (store spelling, some with a trailing dot) and the AEC.CONFIGURABLE_SIMPLES
+                       per-SKU names, the catalogsearch result page for model-code lookups. Export "pi-durable-samsung/magento".
+src/markets/latin/     LatinSamsungService, createLatinSamsungExtension(): samsung_latin_search / samsung_latin_get_product /
+                       samsung_latin_get_trade_in / samsung_latin_get_sku_page (Magento, shop.samsung.com/latin/ecu/ec,
+                       the Ecuador view of the 9-country Latin America shop; samsung.com/latin is an AEM brochure with no
+                       buy pages and Toko answers 503). One product is one storage variant; the S26 (galaxy-s26-5g-512gb-ec)
+                       and S26+ (galaxy-s26-5g-512gb) slugs differ only by the -ec suffix and search disambiguates by the
+                       raw query (ultra/plus, or the base variant when neither is named). USD including IVA (condiciones-de-compra).
+                       Trade-in quotes from the PDP's Rapicart trade-in table (price_trade_in + unique_bonus per old device;
+                       164 devices on the S26/S26+/S26 Ultra/A57/A37 PDPs, none on Flip8/Fold8/Fold8 Ultra/A27). The S26 FE,
+                       Galaxy Z Flip9 and Galaxy A17 are not sold in the Ecuador store. Export "pi-durable-samsung/latin".
 src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_search / samsung_nl_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_nl_search_sku_pages / samsung_nl_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like FR;

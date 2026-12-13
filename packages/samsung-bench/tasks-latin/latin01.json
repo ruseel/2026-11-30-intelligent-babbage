@@ -1,0 +1,171 @@
+{
+ "id": "latin01",
+ "lang": "es",
+ "site": "latin",
+ "category": "availability",
+ "title": "Galaxy S26 5G 512 GB negro: precio, disponibilidad y cuotas en Ecuador",
+ "question": "Quiero comprar el Galaxy S26 5G de 512 GB en negro en la tienda de Samsung Ecuador. ¿Cuánto cuesta, está disponible y en cuántas cuotas sin intereses lo puedo pagar?",
+ "persona": {
+  "age": 29,
+  "city": "Quito",
+  "motivation": "Quiere el Galaxy S26 de 512 GB en negro; quiere saber su precio, si está disponible y en cuántas cuotas sin intereses lo puede pagar.",
+  "occupation": "diseñadora gráfica",
+  "persona": "Daniela trabaja como diseñadora gráfica en Quito, le gustan los celulares plegables y siempre verifica el precio y la disponibilidad antes de pedir en línea.",
+  "sex": "Mujer",
+  "state": "Pichincha",
+  "uuid": "latin-authored-01",
+  "id": "latin-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 5G 512GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+  "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html"
+ ],
+ "notes": [
+  "El Galaxy S26 5G de 512 GB (SM-S942BZKUGTO) se vende en la tienda de Ecuador a US$ 1,089.99 (precio habitual US$ 1,464.98), está Disponible y se puede pagar hasta en 15 cuotas sin intereses de US$ 72.67.",
+  "Los precios son de la vista de Ecuador (shop.samsung.com/latin/ecu/ec); otras vistas del mismo shop (por ejemplo Panamá) tienen precios distintos.",
+  "El precio con IVA incluido: los precios incluyen el impuesto sobre valor agregado (condiciones-de-compra).",
+  "Responda solo la pregunta: precio, disponibilidad y cuotas. No invente precios de otros modelos."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 29 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_s26_512",
+   "kind": "number",
+   "description": "Precio final del Galaxy S26 5G 512 GB (SM-S942BZKUGTO): US$ 1,089.99.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 1089.99,
+   "evidence": "PDP data-price-amount finalPrice 1089.993 (US$ 1,089.99)",
+   "evidence_file": "raw-latin/lib_galaxy-s26-5g-512gb-ec_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S942BZKUGTO.final",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "equals": 1089.993
+   }
+  },
+  {
+   "id": "list_s26_512",
+   "kind": "number",
+   "description": "Precio habitual del Galaxy S26 5G 512 GB: US$ 1,464.98.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 1464.98,
+   "evidence": "PDP data-price-amount oldPrice 1464.985 (US$ 1,464.98)",
+   "evidence_file": "raw-latin/lib_galaxy-s26-5g-512gb-ec_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S942BZKUGTO.old",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "equals": 1464.985
+   }
+  },
+  {
+   "id": "inst_s26_512",
+   "kind": "number",
+   "description": "Hasta 15 cuotas sin intereses de US$ 72.67.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 72.67,
+   "evidence": "PDP 'Hasta 15 cuotas sin intereses de US$ 72.67'",
+   "evidence_file": "raw-latin/lib_galaxy-s26-5g-512gb-ec_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S942BZKUGTO.instValue",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "equals": 72.67
+   }
+  },
+  {
+   "id": "inst_months_s26_512",
+   "kind": "number",
+   "description": "El plan sin intereses es de 15 cuotas.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "value": 15,
+   "evidence": "PDP 'Hasta 15 cuotas sin intereses'",
+   "evidence_file": "raw-latin/lib_galaxy-s26-5g-512gb-ec_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S942BZKUGTO.instMonths",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "equals": 15
+   }
+  },
+  {
+   "id": "in_stock_s26_512",
+   "kind": "regex",
+   "description": "El Galaxy S26 5G 512 GB está Disponible en la tienda de Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "Disponible",
+   "flags": "i",
+   "evidence": "PDP muestra 'Disponible' y no muestra 'Agotado'",
+   "evidence_file": "raw-latin/lib_galaxy-s26-5g-512gb-ec_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Disponible",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "color_s26_512",
+   "kind": "set",
+   "description": "El color del SKU listado es negro (Black).",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "values": [
+    "Black"
+   ],
+   "evidence": "Per-SKU name 'Galaxy S26 5G 512GB Black' en AEC.CONFIGURABLE_SIMPLES",
+   "evidence_file": "raw-latin/lib_galaxy-s26-5g-512gb-ec_product.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S942BZKUGTO.defaultColor",
+    "url": "https://shop.samsung.com/latin/ecu/ec/galaxy-s26-5g-512gb-ec.html"
+   }
+  }
+ ]
+}

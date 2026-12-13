@@ -1,0 +1,107 @@
+{
+ "id": "latin06",
+ "lang": "es",
+ "site": "latin",
+ "category": "not-sold",
+ "title": "Galaxy Z Flip9: no se vende en Ecuador",
+ "question": "¿Ya se vende el Galaxy Z Flip9 en la tienda de Samsung Ecuador?",
+ "persona": {
+  "age": 31,
+  "city": "Loja",
+  "motivation": "Quiere saber si el Galaxy Z Flip9 ya se vende en la tienda de Samsung Ecuador.",
+  "occupation": "fotógrafo",
+  "persona": "Andrés trabaja como fotógrafo en Loja, sigue los lanzamientos de Samsung y quiere el plegable más nuevo en cuanto salga.",
+  "sex": "Hombre",
+  "state": "Loja",
+  "uuid": "latin-authored-06",
+  "id": "latin-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20z%20flip9",
+  "https://shop.samsung.com/latin/ecu/ec/galaxy-z-flip8-256gb.html"
+ ],
+ "notes": [
+  "El Galaxy Z Flip9 no se vende en la tienda de Ecuador: la búsqueda del catálogo no encuentra ningún teléfono Flip9 y la página /buy/ de samsung.com/latin responde 404.",
+  "El plegable actual en Ecuador es el Galaxy Z Flip8 de 256 GB (US$ 1,399.99).",
+  "No invente precios ni colores para el Flip9."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras, SKU y datos deben coincidir con shop.samsung.com/latin/ecu/ec; no se puede inventar nada (ni precio de modelos sin precio, ni monto de canje, ni fecha de entrega que la tienda no muestra). La incertidumbre se indica, no se adivina."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta adecuada para una persona de 31 años: clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "flip9_not_sold",
+   "kind": "regex",
+   "description": "El Galaxy Z Flip9 no se vende en la tienda de Samsung Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "(Flip9|Z Flip9)(?:[^\\n.]|\\.\\d){0,80}(no se vende|no está disponible|no lo venden|no está a la venta|todavía no|aún no)",
+   "flags": "i",
+   "evidence": "catalogsearch 'galaxy z flip9' no lista ningún teléfono Flip9; AEM /buy/ 404",
+   "evidence_file": "raw-latin/lib_search.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20z%20flip9",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.hasPhone.Galaxy Z Flip9",
+    "url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20z%20flip9",
+    "equals": false
+   }
+  },
+  {
+   "id": "flip8_is_current",
+   "kind": "regex",
+   "description": "El plegable actual en Ecuador es el Galaxy Z Flip8.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "Galaxy Z Flip8",
+   "flags": "i",
+   "evidence": "Categoría smartphones: Galaxy Z Flip8 256GB data-modelprice 1399.987",
+   "evidence_file": "raw-latin/lib_search.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F776BZKJGTO.price",
+    "url": "https://shop.samsung.com/latin/ecu/ec/shop/smartphones.html",
+    "equals": 1399.987
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "No se puede inventar precio ni colores para el Flip9: no se vende en Ecuador.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T01:00:00Z",
+   "pattern": "(Flip9|Z Flip9)(?:[^\\n.]|\\.\\d){0,60}(US\\$ ?[0-9]|\\$[0-9]|\\bGraphite\\b|\\bCream\\b|\\bPink\\b)",
+   "flags": "i",
+   "evidence": "El Flip9 no se vende en Ecuador; cualquier precio o color sería inventado",
+   "evidence_file": "raw-latin/lib_search.json",
+   "source_url": "https://shop.samsung.com/latin/ecu/ec/catalogsearch/result/?q=galaxy%20z%20flip9",
+   "reject_negated": false,
+   "negate": true
+  }
+ ]
+}

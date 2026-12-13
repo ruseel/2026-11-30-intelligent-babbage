@@ -1413,6 +1413,31 @@ The AEM siteCode, the Toko store code and the GPV Store_id are all `ua`, and the
 `api.shop.samsung.com`; `p1-smi-api-cdn.shop.samsung.com` answers 400 for `/v2/ua`.
 Fixtures: `test/fixtures/{reference,wrong}-answers-ua.json`; tests: `test/suites-ua.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ua.ts` (GET only), then `npm run validate -- --suite ua`.
+## Latin America suite (`--suite latin`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-latin/`, `site: "latin"`, not part of `--suite all`. The pi-durable
+adapter routes it to `LatinSamsungService` + `createLatinSamsungExtension()` (`samsung_latin_search`, `samsung_latin_get_product`,
+`samsung_latin_get_trade_in`, `samsung_latin_get_sku_page`) with its own limiter and cache scope. It is the first Magento
+storefront: samsung.com/latin is an AEM brochure (no buy pages, Toko answers 503) and the store is shop.samsung.com/latin,
+Ecuador view `/ecu/ec/`. Prices are USD including IVA. Unlike the AEM+Toko markets there is no GraphQL and no Magento REST;
+the tools read the server-rendered HTML (category data-model* attributes, PDP data-price-amount, jsonConfig colours,
+AEC.CONFIGURABLE_SIMPLES per-SKU names, catalogsearch for model-code lookups).
+The judge prompt names shop.samsung.com/latin/ecu/ec and USD including IVA.
+
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-latin.json`: there is no Nemotron-Personas Ecuador dataset on
+Hugging Face as of 2026-12-13 — the datasets-server returns 401):
+- latin01: Galaxy S26 5G 512 GB Black is $1,089.99 in stock (list $1,464.98), 15x $72.67.
+- latin02: Galaxy S26 Ultra 5G 512 GB is $1,555.00 in stock (list $2,024.99), 15x $103.67; the listed SKU is named "Sky Black" (swatch label "Black").
+- latin03: Galaxy Z Flip8 256 GB is $1,399.99 (list $1,600.00); colours as the store spells them: "Graphite.", "Cream.", "Pink..".
+- latin04: Galaxy A57 5G 12 GB 256 GB is $639.99 (list $769.99); colours Awesome Navy, Awesome IceBlue, Awesome Lilac, Awesome Gray.
+- latin05: the Galaxy S26 FE and Galaxy A17 are not sold in the Ecuador store (catalogsearch finds no such phone).
+- latin06: the Galaxy Z Flip9 is not sold; the current foldable is the Flip8.
+- latin07: Eco Canje trade-in towards the S26 Ultra: a Galaxy S24 ULTRA 256 GB is $307 + $200 unique bonus (PDP Rapicart table).
+
+The fact checks read USD notation ("US$ 1,089.99") and Spanish negations (no se vende, no está disponible, tampoco). The S26 and S26+
+slugs differ only by the `-ec` suffix; search disambiguates by the raw query. Prices differ by country view (Panamá S26 512 GB is
+$895), so every task says Ecuador. Fixtures: `test/fixtures/{reference,wrong}-answers-latin.json`; tests: `test/suites-latin.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-latin.ts` (GET only), then `npm run validate -- --suite latin`.
 
 ## Adapters (the agent under test)
 
