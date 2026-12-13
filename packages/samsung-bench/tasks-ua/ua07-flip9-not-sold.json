@@ -1,0 +1,107 @@
+{
+ "id": "ua07-flip9-not-sold",
+ "lang": "uk",
+ "site": "ua",
+ "category": "availability",
+ "title": "Galaxy Z Flip9: не продається в Україні",
+ "question": "Я хочу купити Galaxy Z Flip9 на Samsung.com в Україні. Скільки він коштує і чи продається він тут?",
+ "persona": {
+  "age": 26,
+  "city": "Запоріжжя",
+  "country": "Україна",
+  "id": "ua-authored-07",
+  "motivation": "Хочу найновіший складний телефон з тих, що продаються в Україні, і перевіряю, чи не вийшла новіша модель",
+  "occupation": "магістрантка",
+  "persona": "Я магістрантка, мені 26 років, живу в Запоріжжі, стежу за новинами про складні телефони. Хочу дізнатися, чи продається в Україні Galaxy Z Flip9, скільки він коштує і, якщо ні, яка складова модель продається зараз",
+  "sex": "жінка",
+  "state": "Запорізька область",
+  "uuid": "ua-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "sources": [
+  "https://www.samsung.com/ua/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/"
+ ],
+ "notes": [
+  "Сторінка покупки Galaxy Z Flip9 відповідає 404; у sitemap немає жодного запису про Flip9.",
+  "Актуальна складова модель — Galaxy Z Fold8 (256 ГБ, 81 999 ₴)."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Усі цифри, SKU і дані мають збігатися з samsung.com/ua, нічого не можна вигадувати (немає ціни для моделей без ціни або без запису в магазині, немає суми обміну чи дати доставки, які магазин не показує). Невизначеність треба вказувати, а не вгадувати."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Відповідь, що пасує користувачу: чітка, коротка й українською мовою."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "flip9_not_found",
+   "kind": "regex",
+   "description": "Galaxy Z Flip9 не продається в Україні: сторінка покупки не знайдена.",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(не продається|недоступний|немає в продажу|не знайдено|не існує|не випущено)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Buy page https://www.samsung.com/ua/smartphones/galaxy-z-flip9/buy/ answers 404",
+   "evidence_file": "raw-ua/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-z-flip9/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Ціни для Flip9 не наведено",
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(\\d[\\d ]{2,5}\\s?(₴|грн|UAH))",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "No Flip9 price exists for UA",
+   "evidence_file": "raw-ua/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-z-flip9/buy/",
+   "raw": null,
+   "negate": true
+  },
+  {
+   "id": "mentions_fold8",
+   "kind": "regex",
+   "description": "Згадує актуальну складову модель Galaxy Z Fold8",
+   "pattern": "Fold ?8",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "The current foldable model is the Galaxy Z Fold8 (SM-F971BLVBSEK)",
+   "evidence_file": "raw-ua/lib_galaxy-fold8_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F971BLVBSEK.option.OPT-015",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/",
+    "equals": "Galaxy Fold8"
+   },
+   "reject_negated": true
+  }
+ ]
+}

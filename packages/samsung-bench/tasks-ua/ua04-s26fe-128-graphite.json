@@ -1,0 +1,166 @@
+{
+ "id": "ua04-s26fe-128-graphite",
+ "lang": "uk",
+ "site": "ua",
+ "category": "availability",
+ "title": "Galaxy S26 FE 128 ГБ Graphite: 34 999 ₴, за акцією 31 499 ₴, у наявності",
+ "question": "Я хочу купити Galaxy S26 FE 128 ГБ у кольорі Graphite на Samsung.com в Україні. Скільки він коштує, чи є акція, чи є він у наявності і скільки коштує версія 256 ГБ?",
+ "persona": {
+  "age": 26,
+  "city": "Харків",
+  "country": "Україна",
+  "id": "ua-authored-04",
+  "motivation": "Хочу версію FE дешевшу за флагман, але з гарною камерою, дивлюся версію 128 ГБ, бо багато фотографую в поїздках",
+  "occupation": "студент",
+  "persona": "Я студент, мені 26 років, живу в Харкові, цілий день фотографую на телефон. Мені цікавий Galaxy S26 FE 128 ГБ, бо він дешевший за флагман. Хочу дізнатися, скільки він коштує, чи є акція, чи є він у наявності і скільки коштує версія 256 ГБ",
+  "sex": "чоловік",
+  "state": "Харківська область",
+  "uuid": "ua-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S741BZKDEUC&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy S26 FE продається в Україні у версіях 128 ГБ (34 999 ₴), 256 ГБ (39 499 ₴, за акцією 35 499 ₴) і 512 ГБ (48 499 ₴, за акцією 43 599 ₴).",
+  "Graphite 128 ГБ (SM-S741BZKDEUC) за акцією коштує 31 499 ₴ і є в наявності; Pistachio 128 ГБ (SM-S741BLG4EUC) коштує 34 999 ₴ без акції і немає в наявності.",
+  "Кольори: Blueberry, Graphite, Pistachio."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Усі цифри, SKU і дані мають збігатися з samsung.com/ua, нічого не можна вигадувати (немає ціни для моделей без ціни або без запису в магазині, немає суми обміну чи дати доставки, які магазин не показує). Невизначеність треба вказувати, а не вгадувати."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Відповідь, що пасує користувачу: чітка, коротка й українською мовою."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26fe_128_price",
+   "kind": "number",
+   "description": "Galaxy S26 FE 128 ГБ Graphite (SM-S741BZKDEUC) коштує 34 999 ₴.",
+   "value": 34999,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP Galaxy S26 FE 128 ГБ SKUs price 34999; Toko SM-S741BZKDEUC price.value 34999 UAH, taxInfos ua-vat-tax 20",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=128,priced).price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26fe_128_promo_price",
+   "kind": "number",
+   "description": "Акційна ціна для Galaxy S26 FE 128 ГБ Graphite (SM-S741BZKDEUC) — 31 499 ₴.",
+   "value": 31499,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP SM-S741BZKDEUC promotionPrice 31499; Toko promotionPrice.value 31499 UAH",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S741BZKDEUC&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-S741BZKDEUC.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S741BZKDEUC&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "s26fe_128_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 FE 128 ГБ Graphite (SM-S741BZKDEUC) є в наявності.",
+   "pattern": "(Graphite|Графітовий)(?:[^\\n.]|\\.\\d){0,80}(?<!немає )(?<!не )(?<!нема)(в наявності|є в наявності|є на складі)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Toko SM-S741BZKDEUC stock.stockLevelStatus inStock",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKDEUC.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S741BZKDEUC&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "s26fe_128_pistachio_no_promo",
+   "kind": "regex",
+   "description": "Pistachio 128 ГБ (SM-S741BLG4EUC) продається без акції: 34 999 ₴.",
+   "pattern": "(Pistachio|Фісташковий)(?:[^\\n.]|\\.\\d){0,80}(без акції|без знижки|немає акції)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP SM-S741BLG4EUC (Galaxy S26 FE / 128 ГБ / Pistachio) price 34999, promotionPrice 34999 (no promo)",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S741BLG4EUC.promotionPrice",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+    "equals": "34999"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "s26fe_256_price",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 ГБ коштує 39 499 ₴ (за акцією 35 499 ₴).",
+   "value": 39499,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP Galaxy S26 FE 256 ГБ SKUs price 39499, promotionPrice 35499",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/"
+   }
+  }
+ ]
+}

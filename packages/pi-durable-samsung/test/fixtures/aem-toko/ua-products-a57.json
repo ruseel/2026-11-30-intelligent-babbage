@@ -1,0 +1,36 @@
+[
+ {
+  "code": "SM-A576BZADEUC",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 6,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "UAH",
+   "value": 29899.0,
+   "priceType": "BUY",
+   "formattedValue": "29 899 ₴",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "UAH",
+   "value": 28399.0,
+   "priceType": "BUY",
+   "formattedValue": "28 399 ₴",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ua-vat-tax",
+    "value": 20.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

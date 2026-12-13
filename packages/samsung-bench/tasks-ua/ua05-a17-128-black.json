@@ -1,0 +1,166 @@
+{
+ "id": "ua05-a17-128-black",
+ "lang": "uk",
+ "site": "ua",
+ "category": "availability",
+ "title": "Galaxy A17 128 ГБ Black: 9 899 ₴, немає в наявності",
+ "question": "Я хочу купити Galaxy A17 128 ГБ у чорному кольорі на Samsung.com в Україні. Скільки він коштує, чи є акція, чи є він у наявності і скільки коштує версія 256 ГБ?",
+ "persona": {
+  "age": 41,
+  "city": "Дніпро",
+  "country": "Україна",
+  "id": "ua-authored-05",
+  "motivation": "Хочу купити телефон дитині для онлайн-навчання, дивлюся найдешевший варіант, який можна купити онлайн",
+  "occupation": "вчителька",
+  "persona": "Я вчителька, мені 41 рік, живу в Дніпрі, хочу купити телефон дитині для онлайн-навчання. Мені цікавий Galaxy A17 128 ГБ у чорному кольорі, бо він недорогий. Хочу дізнатися, скільки він коштує, чи є акція, чи є він у наявності і скільки коштує версія 256 ГБ",
+  "sex": "жінка",
+  "state": "Дніпропетровська область",
+  "uuid": "ua-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17"
+ ],
+ "sources": [
+  "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeuc/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-A175FZKBEUC&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy A17 не має сімейної сторінки покупки (404); продається лише через окремі сторінки SKU.",
+  "Black 128 ГБ (SM-A175FZKBEUC, 4/128 ГБ) коштує 9 899 ₴ і немає в наявності; Gray 256 ГБ (SM-A175FZAEEUC, 8/256 ГБ) коштує 16 199 ₴ і немає в наявності.",
+  "Усі 6 кодів A17 у Toko мають статус PURCHASABLE, але stockLevelStatus outOfStock."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Усі цифри, SKU і дані мають збігатися з samsung.com/ua, нічого не можна вигадувати (немає ціни для моделей без ціни або без запису в магазині, немає суми обміну чи дати доставки, які магазин не показує). Невизначеність треба вказувати, а не вгадувати."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Відповідь, що пасує користувачу: чітка, коротка й українською мовою."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a17_128_price",
+   "kind": "number",
+   "description": "Galaxy A17 128 ГБ Black (SM-A175FZKBEUC) коштує 9 899 ₴.",
+   "value": 9899,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Per-SKU page schema.org Product offer price 9899 UAH; Toko price.value 9899 UAH",
+   "evidence_file": "raw-ua/lib_sku_SM-A175FZKBEUC.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeuc/",
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeuc/"
+   }
+  },
+  {
+   "id": "a17_128_out_of_stock",
+   "kind": "regex",
+   "description": "Galaxy A17 128 ГБ Black (SM-A175FZKBEUC) немає в наявності.",
+   "pattern": "(Black|Чорний)(?:[^\\n.]|\\.\\d){0,80}(немає в наявності|немає на складі|недоступний|відсутній)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Per-SKU page schema.org Product offer availability outOfStock; Toko stock.stockLevelStatus outOfStock",
+   "evidence_file": "raw-ua/lib_sku_SM-A175FZKBEUC.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeuc/",
+   "raw": {
+    "select": "ld.offers.availability",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeuc/",
+    "equals": "outOfStock"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "a17_128_toko_price",
+   "kind": "number",
+   "description": "Toko показує ціну 9 899 ₴ для Galaxy A17 128 ГБ Black (SM-A175FZKBEUC).",
+   "value": 9899,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Toko SM-A175FZKBEUC price.value 9899 UAH, stock.stockLevelStatus outOfStock, salesStatus PURCHASABLE",
+   "evidence_file": "raw-ua/lib_sku_SM-A175FZKBEUC.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-A175FZKBEUC&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A175FZKBEUC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-A175FZKBEUC&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "a17_256_price",
+   "kind": "number",
+   "description": "Galaxy A17 256 ГБ Gray (SM-A175FZAEEUC) коштує 16 199 ₴.",
+   "value": 16199,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Per-SKU page schema.org Product offer price 16199 UAH; Toko price.value 16199 UAH",
+   "evidence_file": "raw-ua/lib_sku_SM-A175FZAEEUC.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-gray-256gb-sm-a175fzaeeuc/",
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-a/galaxy-a17-gray-256gb-sm-a175fzaeeuc/"
+   }
+  },
+  {
+   "id": "a17_no_family_buy",
+   "kind": "regex",
+   "description": "У Galaxy A17 немає сімейної сторінки покупки.",
+   "pattern": "(A17)[^.\\n]{0,80}(немає (сімейної )?сторінки покупки|не продається як сімейство|немає загальної сторінки)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Family buy page https://www.samsung.com/ua/smartphones/galaxy-a17/buy/ answers 404",
+   "evidence_file": "raw-ua/lib_sku_SM-A175FZKBEUC.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-a17/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-a17/buy/",
+    "equals": 404
+   },
+   "reject_negated": true
+  }
+ ]
+}

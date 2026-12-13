@@ -470,6 +470,16 @@ src/markets/hu/        HuSamsungService, createHuSamsungExtension(): samsung_hu_
                        { kind: "none", ... } on the site entry (see site.ts TradeInSupport). There is no promotion price anywhere
                        (Toko promotionPrice is null). Instalments are 36 months at 16.99 % interest, not 0 %. The Flip9 is not sold.
                        Export "pi-durable-samsung/hu".
+src/markets/ua/        UaSamsungService, createUaSamsungExtension(): samsung_ua_search / samsung_ua_get_product for family buy
+                       pages (BC_GROUP), samsung_ua_search_sku_pages / samsung_ua_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: schema.org Product WITH an offer — Black 128 GB 9,899 ₴ and Gray 256 GB
+                       16,199 ₴, both outOfStock, Toko lists both PURCHASABLE; Galaxy S26 FE per-SKU pages carry a Product with an
+                       offer at the promotion price, e.g. Graphite 128 GB 31,499 ₴ inStock; Galaxy A57 5G: per-SKU offer price is
+                       the promotion price). UAH including 20 % VAT (taxInfos ua-vat-tax 20). The site is in Ukrainian (uk-UA;
+                       AEM siteCode and Toko store code are both ua). No trade-in: UA values only come from servicesv2; GPV
+                       sku-devices ukr/ua and gbr/ua are 404s; the absence is declared as tradeIn { kind: "none", ... } on the site
+                       entry (see site.ts TradeInSupport). The Flip8 is not sold online (its /buy/ is a 404); the Flip9 is not
+                       sold. Export "pi-durable-samsung/ua".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

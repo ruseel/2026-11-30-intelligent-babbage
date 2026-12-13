@@ -1,0 +1,28 @@
+[
+ {
+  "code": "SM-A175FZAEEUC",
+  "stock": {
+   "stockLevelStatus": "outOfStock",
+   "stockLevel": 0,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "UAH",
+   "value": 16199.0,
+   "priceType": "BUY",
+   "formattedValue": "16 199 ₴",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ua-vat-tax",
+    "value": 20.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]
