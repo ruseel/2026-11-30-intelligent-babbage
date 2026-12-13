@@ -254,6 +254,18 @@ export type AemTokoSite = {
  * entry, and it is not an OPT-015 option of the galaxy-s26 page. The HK b2c-sitemap.xml is a sitemap index (assorted,
  * vd, im, da). Akamai intermittently 403s individual HK URLs, and curl answers 200 with an empty body for the A57 buy
  * page and the sitemaps; node fetch answers 200 with the real body, and a retry answers 200.
+ * HK_EN, checked 2026-12-12: the English mirror of the Hong Kong store (samsung.com/hk_en/). Same store and same data
+ * as /hk/: the buy pages carry the same SKUs at the same HKD prices (Flip8 Mint/Pink 512 GB HK$11,098, S26 256 GB
+ * HK$7,798 / 512 GB HK$9,398, A57 256 GB HK$5,398 / 512 GB Navy HK$6,598, A17 5G 128 GB HK$2,498), verified live on the
+ * English pages and through Toko. products/stockinfo answer on api.shop.samsung.com/…/v2/hk_en (its own Toko site code;
+ * /v2/hk answers the same entries). hk_en is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl);
+ * sku-devices hkg/hk_en and gbr/hk_en are 404s. HK_EN trade-in values only come from servicesv2, so HK_EN has no
+ * exchange entry. Toko taxInfos carry hk-gst-tax 0 (Hong Kong levies no sales tax). The site's language is English
+ * (en-HK). The Flip8 / S26 / S26 Ultra family buy pages are listed in top_sitemap.xml and the A57 buy page
+ * (/smartphones/galaxy-a57-5g/buy/) in im-sitemap.xml; A17 has no family buy page (404, per-SKU pages only). There is
+ * no Galaxy S26 FE in Hong Kong: no buy page (404), no sitemap entry, and it is not an OPT-015 option of the
+ * galaxy-s26 page. The hk_en sitemap.xml answers 403 from Akamai for curl (like the HK sitemap flakiness); node fetch
+ * and a retry answer 200.
  * ZA, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/za (bcNewHyvStoreDomain on the buy
  * pages; newBcStoreDomain is shop.samsung.com); the p1-smi CDN host answers the same entries. za is not in the
  * newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); sku-devices zaf/za is a 404 (Resource not found) and gbr/za a
@@ -464,6 +476,7 @@ export const AEM_TOKO_SITES = {
   ro: { siteCode: "ro", pageRoot: "https://www.samsung.com/ro/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ro is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices rou/ro and gbr/ro are 404s (TradeInDeviceNotFound / StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   uk: { siteCode: "uk", pageRoot: "https://www.samsung.com/uk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "gbr" }, extraSitemaps: ["top_sitemap.xml"] },
   hk: { siteCode: "hk", pageRoot: "https://www.samsung.com/hk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "hk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices hkg/hk and gbr/hk are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
+  hk_en: { siteCode: "hk_en", pageRoot: "https://www.samsung.com/hk_en/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "hk_en is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices hkg/hk_en and gbr/hk_en are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   tw: { siteCode: "tw", pageRoot: "https://www.samsung.com/tw/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "tw is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices twn/tw is a 404 (TradeInDeviceNotFound) and gbr/tw a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   cz: { siteCode: "cz", pageRoot: "https://www.samsung.com/cz/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "cz is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices cze/cz and gbr/cz are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },

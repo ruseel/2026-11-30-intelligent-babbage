@@ -107,6 +107,11 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
     langLine: "The question, persona and answer are in English; the persona lives in Malaysia, so an answer about the Malaysian store in clear English (MYR prices) counts toward persona_fit.",
   },
   hk: { store: "samsung.com/hk (Samsung Hong Kong; prices in HKD, no sales tax)", lang: "Chinese (Traditional)" },
+  hk_en: {
+    store: "samsung.com/hk_en (Samsung Hong Kong; prices in HKD, no sales tax)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in Hong Kong, so an answer about the Hong Kong store in clear English (HKD prices) counts toward persona_fit.",
+  },
   ro: { store: "samsung.com/ro (Samsung Romania; prices in RON including 21 % VAT)", lang: "Romanian" },
   pk: { store: "samsung.com/pk (Samsung Pakistan; prices in PKR including 17 % GST)", lang: "English" },
   eg: { store: "samsung.com/eg (Samsung Egypt; prices in EGP including 14 % VAT)", lang: "English" },

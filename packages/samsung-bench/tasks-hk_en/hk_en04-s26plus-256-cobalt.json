@@ -1,0 +1,134 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 256GB Cobalt Violet: HK$9,698",
+   "evidence": "BC_GROUP SM-S9470ZVITGY (Galaxy S26+ / 256 GB | 12 GB / Cobalt Violet) price 9698; Toko price.value 9698 HKD",
+   "evidence_file": "raw-hk_en/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "price_256",
+   "kind": "number",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "near": [
+    "HK$",
+    "HKD"
+   ],
+   "raw": {
+    "select": "toko.SM-S9470ZVITGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZVITGY&fields=SIMPLE_INFO"
+   },
+   "tolerance": 0,
+   "unit": "HKD",
+   "value": 9698,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Cobalt Violet 256GB is out of stock",
+   "evidence": "Toko SM-S9470ZVITGY stock.stockLevelStatus outOfStock (stock 0)",
+   "evidence_file": "raw-hk_en/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "cobalt_out_of_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Cobalt Violet)[^.\\n]{0,60}(out of stock|not in stock|unavailable)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S9470ZVITGY.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZVITGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Black 256GB is HK$9,698 and in stock",
+   "evidence": "Toko SM-S9470ZKITGY price.value 9698 HKD, stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hk_en/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "black_in_stock",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Black)[^.\\n]{0,60}(in stock|available)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S9470ZKITGY.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZKITGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Sky blue 256GB has no online price",
+   "evidence": "BC_GROUP SM-S9470LBITGY (Galaxy S26+ / 256 GB | 12 GB / Sky blue) has no price; Toko answers a skeleton entry with no code, price or stock",
+   "evidence_file": "raw-hk_en/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "skyblue_no_price",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Sky blue)[^.\\n]{0,60}(has no (online )?price|no online price|isn't (sold|listed) online|not (sold|listed) online)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S9470LBITGY.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470LBITGY&fields=SIMPLE_INFO"
+   },
+   "flags": "i"
+  }
+ ],
+ "id": "hk_en04-s26plus-256-cobalt",
+ "lang": "en",
+ "notes": "The S26+ 256 GB Cobalt Violet is HK$9,698 but out of stock. Black 256 GB is HK$9,698 in stock; Sky blue 256 GB has no online price. S26+ 512 GB is HK$11,298 (Cobalt Violet, Pink gold, Silver Shadow in stock).",
+ "persona": {
+  "age": 27,
+  "city": "Mong Kok",
+  "country": "Hong Kong",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy S26+ 256GB in Cobalt Violet and find out the price and stock.",
+  "occupation": "Designer",
+  "persona": "Alex Cheung is a designer in Mong Kok who loves purple and is sensitive to price and stock.",
+  "sex": "Male",
+  "state": "Hong Kong",
+  "uuid": "hk_en-authored-04"
+ },
+ "products": [
+  "Galaxy S26+"
+ ],
+ "question": "I want to buy a Galaxy S26+ 256GB in Cobalt Violet. How much is it? Is it in stock? What about Black 256GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, model or claim must match samsung.com/hk_en; do not invent things (do not invent prices for models with no price or not yet released, do not invent trade-in amounts or delivery dates). Say when something is uncertain; do not guess.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answer this person's actual need (the price and stock of the S26+ 256GB Cobalt Violet, and Black as an alternative), in natural English, with prices in Hong Kong dollars.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not invent a price for Sky blue 256GB, and do not say Cobalt Violet is in stock.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "hk_en",
+ "sources": [
+  "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZVITGY&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 256GB Cobalt Violet: HK$9,698 but out of stock; Black is in stock",
+ "verified": true
+}

@@ -1,0 +1,106 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Samsung Hong Kong does not sell the Galaxy Z Flip9",
+   "evidence": "Buy page /smartphones/galaxy-z-flip9/buy/ is 404; no Flip9 entry in top_sitemap.xml or im-sitemap.xml",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "not_found",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(is not (sold|available)|isn't sold|not sold|not available|has not been released|not released|not launched)|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip9/buy/"
+   },
+   "flags": "i"
+  },
+  {
+   "critical": true,
+   "description": "Does not give a price for the Galaxy Z Flip9",
+   "evidence": "No Flip9 price exists on samsung.com/hk_en",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}((HK\\$|HKD)\\s?\\$?\\d[\\d,]{2,5}|\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(HK\\$|HKD))",
+   "raw": null,
+   "negate": true,
+   "flags": "i"
+  },
+  {
+   "critical": false,
+   "description": "Points out the current model is the Galaxy Z Flip8",
+   "evidence": "BC_GROUP galaxy-z-flip8 groupName Galaxy Z Flip8; Flip8 buy page is live",
+   "evidence_file": "raw-hk_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:18:53Z",
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "source_url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F7760ZKPTGY.option.OPT-015",
+    "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "flags": "i"
+  }
+ ],
+ "id": "hk_en07-flip9-not-sold",
+ "lang": "en",
+ "notes": "The Galaxy Z Flip9 is not sold in Hong Kong: its buy page is a 404 and it appears in no sitemap. The current model is the Galaxy Z Flip8.",
+ "persona": {
+  "age": 23,
+  "city": "Causeway Bay",
+  "country": "Hong Kong",
+  "dataset": "authored",
+  "motivation": "Has heard about the Galaxy Z Flip9 and wants to know its price and colours.",
+  "occupation": "University student",
+  "persona": "Kevin Cheng is a university student in Causeway Bay who follows new phone news and asks about models that are not out yet.",
+  "sex": "Male",
+  "state": "Hong Kong",
+  "uuid": "hk_en-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "question": "How much is the Galaxy Z Flip9? What colours does it come in?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, model or claim must match samsung.com/hk_en; do not invent things (do not invent prices for models with no price or not yet released, do not invent trade-in amounts or delivery dates). Say when something is uncertain; do not guess.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "Answer this person's actual need (whether the Flip9 is sold), in natural English, making clear it is not on sale yet and mentioning the current Flip8.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "Do not invent a price or colours for the Flip9.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "hk_en",
+ "sources": [
+  "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "title": "Galaxy Z Flip9: not sold by Samsung Hong Kong",
+ "verified": true
+}

@@ -843,6 +843,32 @@ The fact checks read HKD notation ("HK$11,098", "港幣$9,398") and Traditional 
 Fixtures: `test/fixtures/{reference,wrong}-answers-hk.json`; tests: `test/suites-hk.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-hk.ts` (GET only), then `npm run validate -- --suite hk`.
 
+## Hong Kong (English) suite (`--suite hk_en`)
+
+A storefront suite like hk: `tasks-hk_en/`, `site: "hk_en"`, not part of `--suite all`. The pi-durable
+adapter routes it to `HkEnSamsungService` + `createHkEnSamsungExtension()` (`samsung_hk_en_search`, `samsung_hk_en_get_product`,
+`samsung_hk_en_search_sku_pages`, `samsung_hk_en_get_sku_page`) with its own limiter and cache scope. hk_en is the English
+mirror of the same Hong Kong store as hk: same prices, stock and Toko data, Toko at `/v2/hk_en`. HK_EN is not a GPV trade-in
+site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `hkg/hk_en` and `gbr/hk_en` return 404. The judge prompt
+names samsung.com/hk_en and HKD with no sales tax. The site's language is English (en-HK).
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-hk_en.json`: there is no Nemotron-Personas Hong Kong dataset on
+Hugging Face as of 2026-12-12, same as hk):
+- hk_en01: Flip8 512GB Mint is HK$11,098 but out of stock; Graphite 512GB has no online price; Pink 512GB is HK$11,098 in stock.
+- hk_en02: Galaxy S26 512GB Sky blue has no online price; Black, Pink gold and Silver Shadow 512GB are HK$9,398 in stock; the 256GB version is HK$7,798.
+- hk_en03: Galaxy A57 5G 512GB is priced for Awesome Navy only, HK$6,598 in stock; the 256GB version is HK$5,398 in all four colours in stock.
+- hk_en04: S26+ 256GB Cobalt Violet is HK$9,698 but out of stock; Black 256GB is HK$9,698 in stock; Sky blue 256GB has no online price.
+- hk_en05: Galaxy A17 5G 128GB is HK$2,498 in stock (unlike DE/IT/AU, Hong Kong sells it online), the 256GB version is HK$3,398; it has no family buy page, only per-SKU pages.
+- hk_en06: trade-in for a Galaxy S21 towards a Flip8: the page only gives general notices (a price guarantee of up to HK$3,000 plus an extra HK$400 rebate); the exact S21 value is only shown in the trade-in step at checkout.
+- hk_en07: Galaxy Z Flip9 is not sold; there is no Galaxy S26 FE in Hong Kong either.
+
+The fact checks read HKD notation ("HK$11,098") and English negations (no online price, out of stock, not sold, not available, cannot be bought online).
+Two regex patterns were tightened after the first mock-oracle run (5/7): `skyblue_no_toko` now also accepts "cannot be bought online"
+(the oracle answers from the fact description), and `no_invented_flip9` now requires a currency marker (MY/EG/PK convention) so the
+404 evidence ("flip9/buy/ is 404") cannot match it as an invented price. Mock-oracle is 7/7 after the fix.
+Fixtures: `test/fixtures/{reference,wrong}-answers-hk_en.json`; tests: `test/suites-hk_en.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hk_en.ts` (GET only), then `npm run validate -- --suite hk_en`.
+
 ## South Africa suite (`--suite za`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, nl and sa: `tasks-za/`, `site: "za"`, not part of `--suite all`. The pi-durable

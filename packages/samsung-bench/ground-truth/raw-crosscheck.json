@@ -13038,6 +13038,340 @@
       "status": 404,
       "sha256": "3e960c84af9a5685f75bf8e2e190ac091a60f0a05669d0733b48b11381c1f026",
       "fetchedAt": "2026-12-12T12:39:06.949Z"
+    },
+    "hk_en01-flip8-512-mint/graphite_no_price": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760ZKPTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-F7760ZKPTGY.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:30:43.698Z"
+    },
+    "hk_en01-flip8-512-mint/in_stock_512_colors": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=512,stockLevelStatus=inStock).option.OPT-031",
+      "expected": [
+        "Pink"
+      ],
+      "got": [
+        "Pink"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "0963adf6d7f415e2ef9ff063f42a50c3c551108510f451e8358fd0b6183e2551",
+      "fetchedAt": "2026-12-12T12:30:49.701Z"
+    },
+    "hk_en01-flip8-512-mint/mint_out_of_stock": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LGPTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-F7760LGPTGY.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "49a81713493b1be8365dc5e717662aee55446980b3c916ab54e62cecd00311e9",
+      "fetchedAt": "2026-12-12T12:30:41.458Z"
+    },
+    "hk_en01-flip8-512-mint/pink_in_stock": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LIPTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-F7760LIPTGY.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "919c57b2a2aaa2038de119ca8ef1dd064e45deaf5b5b6f517487af043ffd64b4",
+      "fetchedAt": "2026-12-12T12:30:46.251Z"
+    },
+    "hk_en01-flip8-512-mint/price_512": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-F7760LGPTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-F7760LGPTGY.price.value",
+      "expected": 11098,
+      "got": 11098,
+      "ok": true,
+      "status": 200,
+      "sha256": "49a81713493b1be8365dc5e717662aee55446980b3c916ab54e62cecd00311e9",
+      "fetchedAt": "2026-12-12T12:30:41.458Z"
+    },
+    "hk_en02-s26-512-skyblue/in_stock_512_colors": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+      "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=512,stockLevelStatus=inStock).option.OPT-031",
+      "expected": [
+        "Black",
+        "Pink gold",
+        "Silver Shadow"
+      ],
+      "got": [
+        "Black",
+        "Pink gold",
+        "Silver Shadow"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "efc5fd1cc9c09c84f46fc753241b9e19744c370fd5291ab027089fad7e6dfc0a",
+      "fetchedAt": "2026-12-12T12:30:52.977Z"
+    },
+    "hk_en02-s26-512-skyblue/price_256": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9420ZKOTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9420ZKOTGY.price.value",
+      "expected": 7798,
+      "got": 7798,
+      "ok": true,
+      "status": 200,
+      "sha256": "5c407e06d1079b5bd138e99e2e753f2fda12844987c490088752cec8801af1ac",
+      "fetchedAt": "2026-12-12T12:31:00.962Z"
+    },
+    "hk_en02-s26-512-skyblue/price_512": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9420ZKPTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9420ZKPTGY.price.value",
+      "expected": 9398,
+      "got": 9398,
+      "ok": true,
+      "status": 200,
+      "sha256": "88cd29817d0918c7f7143c6ebb6c758d35093aad5349eb0ac37bdf766c995230",
+      "fetchedAt": "2026-12-12T12:30:58.563Z"
+    },
+    "hk_en02-s26-512-skyblue/skyblue_no_price": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S9420LBPTGY.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "efc5fd1cc9c09c84f46fc753241b9e19744c370fd5291ab027089fad7e6dfc0a",
+      "fetchedAt": "2026-12-12T12:30:52.977Z"
+    },
+    "hk_en02-s26-512-skyblue/skyblue_no_toko": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9420LBPTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9420LBPTGY.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:30:55.993Z"
+    },
+    "hk_en03-a57-512-navy/gray_no_price": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760ZADTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-A5760ZADTGY.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:31:05.578Z"
+    },
+    "hk_en03-a57-512-navy/in_stock_256_colors": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+      "select": "bc.where(OPT-007^=256,stockLevelStatus=inStock).option.OPT-031",
+      "expected": [
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac",
+        "Awesome Navy"
+      ],
+      "got": [
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac",
+        "Awesome Navy"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "7e0221d98600c3fa9fcd6f047c6cdfa36e9c948fd69e32d698298d69996e07c8",
+      "fetchedAt": "2026-12-12T12:31:10.700Z"
+    },
+    "hk_en03-a57-512-navy/in_stock_512_colors": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a57-5g/buy/",
+      "select": "bc.where(OPT-007^=512,stockLevelStatus=inStock).option.OPT-031",
+      "expected": [
+        "Awesome Navy"
+      ],
+      "got": [
+        "Awesome Navy"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "7e0221d98600c3fa9fcd6f047c6cdfa36e9c948fd69e32d698298d69996e07c8",
+      "fetchedAt": "2026-12-12T12:31:10.700Z"
+    },
+    "hk_en03-a57-512-navy/price_256": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760DBCTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-A5760DBCTGY.price.value",
+      "expected": 5398,
+      "got": 5398,
+      "ok": true,
+      "status": 200,
+      "sha256": "233d7b144e60e5f4fc059eb7899940073d116ba6f80ed2a1b5cc0783558853ec",
+      "fetchedAt": "2026-12-12T12:31:13.675Z"
+    },
+    "hk_en03-a57-512-navy/price_512_navy": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A5760DBDTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-A5760DBDTGY.price.value",
+      "expected": 6598,
+      "got": 6598,
+      "ok": true,
+      "status": 200,
+      "sha256": "b46d01b5c1c410f605ba1ae749148eef4dba1384138006bd30436df1bccaca80",
+      "fetchedAt": "2026-12-12T12:31:03.376Z"
+    },
+    "hk_en04-s26plus-256-cobalt/black_in_stock": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZKITGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9470ZKITGY.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "0a570176c5e0c33a10145711053e102ad140c46506b4852e5dc521deeceeb7f9",
+      "fetchedAt": "2026-12-12T12:31:19.784Z"
+    },
+    "hk_en04-s26plus-256-cobalt/cobalt_out_of_stock": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZVITGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9470ZVITGY.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "7113c3e5d7a26622a5e7c508c902258b6da6053334f64e488d466836219dd713",
+      "fetchedAt": "2026-12-12T12:31:17.359Z"
+    },
+    "hk_en04-s26plus-256-cobalt/price_256": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470ZVITGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9470ZVITGY.price.value",
+      "expected": 9698,
+      "got": 9698,
+      "ok": true,
+      "status": 200,
+      "sha256": "7113c3e5d7a26622a5e7c508c902258b6da6053334f64e488d466836219dd713",
+      "fetchedAt": "2026-12-12T12:31:17.359Z"
+    },
+    "hk_en04-s26plus-256-cobalt/skyblue_no_price": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-S9470LBITGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-S9470LBITGY.price.value",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:31:21.954Z"
+    },
+    "hk_en05-a17-128-price/black_in_stock": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+      "select": "ld.offers.availability",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "2c62da14852a620af25745d63d4ffc7a231e61ba3f8b48085aaa874eb5b0077d",
+      "fetchedAt": "2026-12-12T12:31:25.150Z"
+    },
+    "hk_en05-a17-128-price/no_family_buy_page": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a17-5g/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "e6d945802f822d47348fe63e7aeca798f4c890d2c2be7a046681495628843779",
+      "fetchedAt": "2026-12-12T12:31:30.879Z"
+    },
+    "hk_en05-a17-128-price/page_price": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a1760zkbtgy/",
+      "select": "ld.offers.price",
+      "expected": 2498,
+      "got": "2498",
+      "ok": true,
+      "status": 200,
+      "sha256": "2c62da14852a620af25745d63d4ffc7a231e61ba3f8b48085aaa874eb5b0077d",
+      "fetchedAt": "2026-12-12T12:31:25.150Z"
+    },
+    "hk_en05-a17-128-price/price_256": {
+      "suite": "hk_en",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hk_en/products?productCodes=SM-A1760ZKDTGY&fields=SIMPLE_INFO",
+      "select": "toko.SM-A1760ZKDTGY.price.value",
+      "expected": 3398,
+      "got": 3398,
+      "ok": true,
+      "status": 200,
+      "sha256": "657987c2b28fe7e58451af9d2319734561581dd7b16597199add6150aba6f744",
+      "fetchedAt": "2026-12-12T12:31:28.178Z"
+    },
+    "hk_en06-flip8-trade-in-no-quote/extra_400": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.tradeInNoTitle~$400",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "0963adf6d7f415e2ef9ff063f42a50c3c551108510f451e8358fd0b6183e2551",
+      "fetchedAt": "2026-12-12T12:30:49.701Z"
+    },
+    "hk_en06-flip8-trade-in-no-quote/no_device_quote": {
+      "suite": "hk_en",
+      "url": "https://p1.ecom.samsung.com/v1/exchange/api/hkg/trade-in/sku-devices/hk_en/SM-F7760LGOTGY",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "105543d9a15fbc9810255e20f5cc2b005055b03dbe87423d74c288fcdd6163bd",
+      "fetchedAt": "2026-12-12T12:31:34.455Z"
+    },
+    "hk_en06-flip8-trade-in-no-quote/upto_3000": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+      "select": "contains:up to HK$3,000 device value",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "0963adf6d7f415e2ef9ff063f42a50c3c551108510f451e8358fd0b6183e2551",
+      "fetchedAt": "2026-12-12T12:30:49.701Z"
+    },
+    "hk_en07-flip9-not-sold/mentions_flip8": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F7760ZKPTGY.option.OPT-015",
+      "expected": "Galaxy Z Flip8",
+      "got": "Galaxy Z Flip8",
+      "ok": true,
+      "status": 200,
+      "sha256": "0963adf6d7f415e2ef9ff063f42a50c3c551108510f451e8358fd0b6183e2551",
+      "fetchedAt": "2026-12-12T12:30:49.701Z"
+    },
+    "hk_en07-flip9-not-sold/not_found": {
+      "suite": "hk_en",
+      "url": "https://www.samsung.com/hk_en/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "e6d945802f822d47348fe63e7aeca798f4c890d2c2be7a046681495628843779",
+      "fetchedAt": "2026-12-12T12:31:37.449Z"
     }
   }
 }
