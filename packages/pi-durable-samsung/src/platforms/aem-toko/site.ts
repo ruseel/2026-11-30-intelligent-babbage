@@ -610,6 +610,25 @@ export type BrochureOnlySite = {
  * africa_en are sibling brochure-only sites, checked the same day; their entries land from the market/bd and
  * market/africa_en branches — union-merge all three entries, do not drop any.)
  */
+/**
+ * Azerbaijan, checked 2026-12-12: samsung.com/az answers 200 (az_AZ, siteCode az, gPriceCurrency AZN) but sells
+ * nothing online. The sitemaps list 430 /buy/ URLs (im-sitemap.xml + top_sitemap.xml), including current flagships
+ * (Galaxy S26, S26 Ultra, Fold8, Flip8, A57, A17, S25 FE) — yet across 9 fetched pages (8 buy pages + 1 per-SKU
+ * product page) there is not one AZN amount, no ₼, no schema.org Product/offer, hybrisApiJson is empty and
+ * useStore is "N" everywhere. The S26 (18 SKUs), S26 Ultra (10), Fold8 (9) and Flip8 (6) family buy pages answer
+ * 200 with a BC_GROUP, but their products carry no price field at all (only priceBar*UseYn flags), tradeinUse is
+ * "N", eipUse is "N" and the call to action is "Where to buy" (WTB, "Haradan almaq olar"), not Add to cart. The
+ * S24 Ultra /buy/ page is a 404; the S26 Ultra and Fold8 /buy/ pages 403'd once (Akamai) then answered 200 on
+ * retry. Toko products for az answers 503 (DNS failure, retried 3 times, one transient Akamai 403), stockinfo 503
+ * and shop.samsung.com/az 503; the p1-smi host answers 400 InvalidResourceError (the same generic 400 other
+ * markets see there). GPV trade-in: az is not in the buy pages' newHybrisGpvTradein list (uk, ie, jp, be, be_fr,
+ * nl), api.shop.samsung.com sku-devices aze/az and gbr/az both answer 503 (DNS failure) and p1.ecom.samsung.com
+ * aze trade-in answers 403. No ƏDV (VAT) mention appears on any fetched page, and no prices exist to include VAT
+ * in. Georgia is not a separate market: /az/support/ge/ holds 35 support pages only, support content under /az/.
+ * Re-check before ever moving az to AEM_TOKO_SITES: the sitemaps are still updated (lastmod 2026-12-12), so a
+ * store could open later. (BD and africa_en are sibling brochure-only sites, checked the same day; their entries
+ * land from the market/bd and market/africa_en branches — union-merge the three entries, do not drop any.)
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -620,6 +639,12 @@ export const NO_ONLINE_STORE_SITES = {
   africa_fr: {
     siteCode: "africa_fr",
     pageRoot: "https://www.samsung.com/africa_fr/",
+    reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
+  az: {
+    siteCode: "az",
+    pageRoot: "https://www.samsung.com/az/",
     reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
@@ -637,7 +662,8 @@ export type OnlineStore = AemTokoSite;
 /**
  * The online store of a site, as a type. It is `AemTokoSite` for a storefront and `never` for a brochure-only
  * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"uz_uz">` is `never` — Uzbekistan (Uzbek edition)
- * has no online store (and `OnlineStoreFor<"africa_fr">` is `never` — Africa (French) has no online store),
+ * has no online store (and `OnlineStoreFor<"africa_fr">` is `never` — Africa (French) has no online store,
+ * and `OnlineStoreFor<"az">` is `never` — Azerbaijan has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this over
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
