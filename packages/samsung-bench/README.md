@@ -1120,6 +1120,30 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Lithuania suite (`--suite lt`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-lt/`, `site: "lt"`, not part of `--suite all`. The pi-durable
+adapter routes it to `LtSamsungService` + `createLtSamsungExtension()` (`samsung_lt_search`, `samsung_lt_get_product`,
+`samsung_lt_search_sku_pages`, `samsung_lt_get_sku_page`) with its own limiter and cache scope. Like ES/RO, LT is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `ltu/lt` answers 404.
+The judge prompt names samsung.com/lt and EUR including 21 % VAT.
+
+7 Lithuanian tasks (`lang: "lt"`), personas authored (`personas/authored-lt.json`: there is no Nemotron-Personas Lithuania dataset on
+Hugging Face as of 2026-12-12):
+- lt01: Galaxy Flip8 256 GB Mint is 1 309 € in stock (promotion 1 199 €); 512 GB Mint is 1 509 €.
+- lt02: Galaxy S26 256 GB Black is 1 109 € in stock (promotion 999 €); Pink Gold has no online price in either size.
+- lt03: Galaxy A57 5G 256 GB Awesome Gray is 659 € in stock (promotion 569 €); there is no 512 GB and no 12 GB RAM in Lithuania.
+- lt04: Galaxy S26 FE 256 GB Graphite is 899 € in stock (promotion 799 €); its per-SKU pages carry Product+offers, unlike KZ.
+- lt05: Galaxy A17 has no family buy page (404); A17 5G 128 GB Black is 299 € in stock through its per-SKU page (schema.org offer 249 €), A17 4G 128 GB Black is 249.01 € (offer 209 €).
+- lt06: trade-in for an old phone towards a Flip8: only the buy page's headline maximum of 805 €, no device quote; EIP is 24 months.
+- lt07: Galaxy Flip9 is not sold.
+
+The fact checks read Lithuanian euro notation ("1 309 €") and Lithuanian negations (nėra kainos, neparduodamas, nėra sandėlyje, išparduota).
+Unpriced colours (S26/S26+/S26 Ultra Pink Gold and Silver Shadow) are skeleton Toko entries, not ARCHIVED listings. The A57 colour axis is
+OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion price (its promo equals its 659 € list).
+Fixtures: `test/fixtures/{reference,wrong}-answers-lt.json`; tests: `test/suites-lt.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-lt.ts` (GET only), then `npm run validate -- --suite lt`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
