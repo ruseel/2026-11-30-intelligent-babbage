@@ -511,6 +511,25 @@ export type AemTokoSite = {
  * not sold in Jordan at all (buy and landing pages 404, zero sitemap entries); the newest Flip with a buy page is
  * the Flip7 (unpriced). Akamai intermittently 403s individual levant_ar URLs (top_sitemap.xml, an A57 buy page,
  * an A17 per-SKU page); a retry answers 200/404.
+ * AE_AR, checked 2026-12-13: the Arabic mirror of the UAE store (samsung.com/ae_ar/, ar-AE, RTL). Products/stockinfo
+ * answer on api.shop.samsung.com/…/v2/ae_ar, its own store code (the sa_en precedent, not the levant_ar/jo pattern):
+ * the same codes return the same prices and stock as /v2/ae/, only the formattedValue is Arabic (`5٬499.00 د.إ`
+ * instead of `5,499.00 AED`); the p1-smi host does not answer for ae_ar. ae_ar is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); GPV sku-devices are/ae_ar is a 404 (Resource not found) and gbr/ae_ar a 404
+ * (StorePromoDetailsNotFound). Toko taxInfos carry ae-vat-tax 5. A same-day programmatic diff of (code, price,
+ * promotionPrice, currency, stock) for all 69 SKUs across the Flip8 (group 15509 vs AE 15503), S26 (14763 vs 14736),
+ * S26 Ultra (14772 vs 14755) and A57 (15176 vs 15174) buy pages found 0 differences between ae_ar and ae; only the
+ * BC_GROUP groupIds and the option displayNames (Arabic vs English) differ. Flip8 is priced only at 512 GB (Mint,
+ * Graphite, Cream 5,499 AED inStock; Pink 512 GB and all 256 GB unpriced); S26 256 GB is 3,999 AED inStock except
+ * Black, S26 512 GB only Silver Shadow 4,799 AED outOfStock, S26+ only 512 GB (Silver Shadow, Sky Blue, White 5,499
+ * AED inStock), S26 Ultra only 1 TB (Sky Blue, Pink Gold, Cobalt Violet, White 7,899 AED inStock), S26 FE 256 GB
+ * 3,059 AED inStock with no promotion, A57 128 GB|8 GB 1,919 AED inStock except Gray, 256 GB|12 GB only Navy 2,619
+ * AED inStock, 512 GB|12 GB Gray and Lilac 3,199 AED inStock. The Flip9 buy page is a 404 and flip9 has zero entries
+ * in top_sitemap.xml (357 loc) or im-sitemap.xml (2,851 loc); the A17 5G has no family buy page (404). The S26 FE
+ * per-SKU pages are the one language difference: on /ae/ the Blueberry page's JSON-LD Product carries offers price
+ * 3059, but on /ae_ar/ the same page's Product has a sku and no offers at all, so the S26 FE price on ae_ar comes
+ * only from the buy page and Toko. Akamai intermittently 403s individual ae_ar URLs (home, top_sitemap, im-sitemap,
+ * an A17 per-SKU page, a GPV probe); a retry answers 200/404.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -549,6 +568,7 @@ export const AEM_TOKO_SITES = {
   se: { siteCode: "se", pageRoot: "https://www.samsung.com/se/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "se is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices swe/se and gbr/se are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   fi: { siteCode: "fi", pageRoot: "https://www.samsung.com/fi/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "fi is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices fin/fi answers 404 (TradeInDeviceNotFound; an Akamai 403 block page was observed intermittently earlier on 2026-12-12)" }, extraSitemaps: ["top_sitemap.xml"] },
   ae: { siteCode: "ae", pageRoot: "https://www.samsung.com/ae/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ae is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices are/ae and gbr/ae are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
+  ae_ar: { siteCode: "ae_ar", pageRoot: "https://www.samsung.com/ae_ar/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ae_ar is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices are/ae_ar is a 404 (Resource not found) and gbr/ae_ar a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   at: { siteCode: "at", pageRoot: "https://www.samsung.com/at/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "at is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices aut/at is a 404 (TradeInDeviceNotFound) and gbr/at a 404" }, extraSitemaps: ["top_sitemap.xml"] },
   no: { siteCode: "no", pageRoot: "https://www.samsung.com/no/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "no is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices nor/no and gbr/no are 404s (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   vn: { siteCode: "vn", pageRoot: "https://www.samsung.com/vn/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "vn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices vnm/vn is a 404 (Resource not found) and gbr/vn a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },

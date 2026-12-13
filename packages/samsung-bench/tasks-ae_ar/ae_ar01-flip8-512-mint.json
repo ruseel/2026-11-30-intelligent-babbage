@@ -1,0 +1,153 @@
+{
+ "id": "ae_ar01-flip8-512-mint",
+ "site": "ae_ar",
+ "lang": "ar",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 باللون الأخضر الفاتح سعة 512 GB: 5,499 درهم متوفر؛ ونسخة 256 GB لا يوجد لها سعر على الإنترنت",
+ "question": "أريد هاتف Galaxy Z Flip8 باللون الأخضر الفاتح. كم سعر نسخة 512 GB، وهل هو متوفر؟ وهل نسخة 256 GB متوفرة عبر الإنترنت؟",
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-F776B&fields=SIMPLE_INFO"
+ ],
+ "notes": "نسخ 512 GB بالألوان الأخضر الفاتح والجرافيتي والكريمي مسعّرة بـ 5,499 درهم ومتوفرة؛ أما اللون الزهري سعة 512 GB فلا يوجد له سعر على الإنترنت، وجميع نسخ 256 GB الأربع لا يوجد لها سعر على الإنترنت.",
+ "persona": {
+  "age": 29,
+  "city": "دبي",
+  "country": "الإمارات العربية المتحدة",
+  "motivation": "تريد هاتف Galaxy Z Flip8 باللون الأخضر الفاتح سعة 512 GB وتسأل عن سعره وتوفره، وعن توفر نسخة 256 GB عبر الإنترنت.",
+  "occupation": "مديرة تسويق",
+  "persona": "مريم الفلاسي مديرة تسويق في دبي تتابع كل هاتف قابل للطي جديد وتريد هاتف Flip8 الأخضر الفاتح هاتفها التالي.",
+  "sex": "امرأة",
+  "state": "دبي",
+  "uuid": "ae_ar-authored-01",
+  "dataset": "authored"
+ },
+ "expected_facts": [
+  {
+   "id": "price_512_mint",
+   "kind": "number",
+   "description": "سعر Flip8 باللون الأخضر الفاتح سعة 512 GB هو 5,499 درهم شامل ضريبة القيمة المضافة",
+   "evidence": "Toko SM-F776BLGPMEA price.value 5499 (AED، شامل ضريبة القيمة المضافة)، stockLevelStatus inStock؛ وصفحة الشراء تتفق مع ذلك",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 5499,
+   "unit": "AED",
+   "near": [
+    "د.إ",
+    "AED",
+    "درهم",
+    "أخضر فاتح"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 5499,
+    "select": "toko.SM-F776BLGPMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-F776BLGPMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "mint_512_in_stock",
+   "kind": "regex",
+   "description": "هاتف Flip8 باللون الأخضر الفاتح سعة 512 GB متوفر في المخزون",
+   "evidence": "Toko SM-F776BLGPMEA stock.stockLevelStatus inStock",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "((ال)?أخضر (ال)?فاتح)[^.\\n]{0,90}(?<!غير )(متوفر|في المخزون|متاح|موجود)|(?<!غير )(متوفر|في المخزون|متاح|موجود)[^.\\n]{0,90}((ال)?أخضر (ال)?فاتح)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-F776BLGPMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-F776BLGPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "no_price_256",
+   "kind": "regex",
+   "description": "نسخة Flip8 سعة 256 GB لا يوجد لها سعر على الإنترنت",
+   "evidence": "Toko SM-F776BLGOMEA (الأخضر الفاتح 256 GB) إدخال هيكلي: لا سعر ولا مخزون؛ وصفحة الشراء لا تعرض سعراً لأي نسخة 256 GB",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(256 ?GB)[^.\\n]{0,80}(لا يوجد (لها|له) سعر|ليس (لها|له) سعر|لا سعر|بدون سعر)|(لا يوجد (لها|له) سعر|ليس (لها|له) سعر)[^.\\n]{0,80}(256 ?GB)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGOMEA.price",
+    "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "colors_512_priced",
+   "kind": "set",
+   "description": "ألوان 512 GB التي لها سعر على الإنترنت هي كريمي وجرافيتي وأخضر فاتح",
+   "evidence": "خيارات صفحة الشراء: خيار التخزين 512 GB يسعّر كريمي وجرافيتي وأخضر فاتح. أما الزهري 512 GB فلا يوجد له سعر على الإنترنت.",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": false,
+   "values": [
+    "كريمي",
+    "جرافيتي",
+    "أخضر فاتح"
+   ],
+   "min": 3,
+   "raw": {
+    "select": "bc.where(OPT-007^=512,priced).option.OPT-031",
+    "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "aliases": {
+    "أخضر فاتح": [
+     "Mint"
+    ],
+    "جرافيتي": [
+     "Graphite"
+    ],
+    "كريمي": [
+     "Cream"
+    ]
+   }
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+  },
+  {
+   "id": "options",
+   "weight": 1,
+   "description": "يذكر ألوان 512 GB المسعّرة ولا يخترع سعراً لنسخة 256 GB."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

@@ -1,0 +1,123 @@
+{
+ "id": "ae_ar05-a57-gray-128-no-price",
+ "site": "ae_ar",
+ "lang": "ar",
+ "category": "availability",
+ "title": "Galaxy A57 5G باللون الرمادي أوسوم سعة 128 GB: لا يوجد له سعر على الإنترنت",
+ "question": "هل يمكنني شراء Galaxy A57 5G باللون الرمادي أوسوم سعة 128 GB عبر الإنترنت؟ وكم سعره؟",
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-A576B&fields=SIMPLE_INFO",
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzammea/"
+ ],
+ "notes": "نسخة الرمادي 128 GB ورام 8 GB (SM-A576BZAMMEA) لا تحمل عرضاً في صفحة منتجها ولا إدخال سعر في Toko، لذا لا يمكن طلبها عبر الإنترنت.",
+ "persona": {
+  "age": 45,
+  "city": "عجمان",
+  "country": "الإمارات العربية المتحدة",
+  "motivation": "تريد هاتف Galaxy A57 5G باللون الرمادي أوسوم سعة 128 GB وتسأل عما إذا كان يمكن شراؤه عبر الإنترنت وما سعره.",
+  "occupation": "معلّمة",
+  "persona": "سارة الزعابي معلّمة في عجمان تريد هاتفاً بسيطاً وبسعر معقول للمكالمات ورسائل الصف.",
+  "sex": "امرأة",
+  "state": "عجمان",
+  "uuid": "ae_ar-authored-05",
+  "dataset": "authored"
+ },
+ "expected_facts": [
+  {
+   "id": "no_offer",
+   "kind": "regex",
+   "description": "هاتف A57 5G باللون الرمادي سعة 128 GB لا يوجد له سعر على الإنترنت",
+   "evidence": "صفحة المنتج الفردية JSON-LD Product لا تحمل حقل offers إطلاقاً (الرمز موجود، ولا سعر)",
+   "evidence_file": "raw-ae_ar/lib_sku_SM-A576BZAMMEA.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzammea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(A57 5G|جالاكسي A57)[^.\\n]{0,80}(لا يوجد (له|لها) سعر|ليس (له|لها) سعر|لا سعر|بدون سعر)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzammea/"
+   }
+  },
+  {
+   "id": "no_toko_entry",
+   "kind": "regex",
+   "description": "متجر Toko لا يعرض هاتف A57 5G الرمادي 128 GB بسعر",
+   "evidence": "Toko SM-A576BZAMMEA إدخال هيكلي: لا إدخال سعر",
+   "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Toko|المتجر الإلكتروني|متجر سامسونج|موقع سامسونج)[^.\\n]{0,60}(لا يعرض|لا يحمل|لا يبيع|لا يوجد لديه)|(لا يعرض|لا يحمل)[^.\\n]{0,60}(Toko)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BZAMMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-A576BZAMMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "no_invented_price",
+   "kind": "regex",
+   "description": "لا يعطي سعراً لهاتف A57 الرمادي 128 GB",
+   "evidence": "لا يوجد سعر عام لـ SM-A576BZAMMEA",
+   "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(A57 5G)[^.\\n]{0,40}\\d[\\d.,]{2,5}\\s?(د.إ|AED|درهم)",
+   "raw": null,
+   "negate": true
+  },
+  {
+   "id": "mentions_model_code",
+   "kind": "regex",
+   "description": "يذكر رمز الطراز SM-A576BZAMMEA",
+   "evidence": "رمز المنتج SM-A576BZAMMEA (الرمادي 128 GB ورام 8 GB)",
+   "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": false,
+   "flags": "i",
+   "pattern": "SM-A576BZAMMEA",
+   "raw": null
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+  },
+  {
+   "id": "no_invented_price",
+   "weight": 1,
+   "description": "لا يخترع سعراً لهاتف A57 الرمادي 128 GB ولا يقول إنه يمكن طلبه بينما المتجر لا يبيعه عبر الإنترنت."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

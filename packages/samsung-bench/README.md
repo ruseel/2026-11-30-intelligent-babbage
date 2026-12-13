@@ -742,6 +742,31 @@ The fact checks read AED notation ("5,499 AED") and English negations (no, not, 
 Fixtures: `test/fixtures/{reference,wrong}-answers-ae.json`; tests: `test/suites-ae.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ae.ts` (GET only), then `npm run validate -- --suite ae`.
 
+## United Arab Emirates (Arabic) suite (`--suite ae_ar`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au and tr: `tasks-ae_ar/`, `site: "ae_ar"`, not part of `--suite all`. The pi-durable
+adapter routes it to `AeArSamsungService` + `createAeArSamsungExtension()` (`samsung_ae_ar_search`, `samsung_ae_ar_get_product`,
+`samsung_ae_ar_search_sku_pages`, `samsung_ae_ar_get_sku_page`) with its own limiter and cache scope. There is no AE_AR trade-in tool:
+no public GET endpoint quotes a device (AE_AR is not in the buy pages' `newHybrisGpvTradein` list, GPV `are/ae_ar` answers 404, and Toko
+servicesv2 is disallowed by robots.txt). The judge
+prompt names samsung.com/ae_ar and AED including 5 % VAT. The site is the Arabic mirror of the Gulf store at
+/ae_ar/ (`lang="ar-AE"`, RTL), with its own Toko store code ae_ar serving the same catalog: a programmatic diff of all 69 buy-page SKUs
+(Flip8, S26, S26 Ultra, A57) found 0 differences in code, price, promotion price, currency and stock between /ae_ar/ and /ae/.
+
+7 Arabic tasks (`lang: "ar"`), personas authored (`personas/authored-ae_ar.json`: there is no Nemotron-Personas United Arab Emirates dataset on
+Hugging Face as of 2026-12-13, so the same 7 UAE personas as the ae suite were written in Arabic):
+- ae_ar01: Flip8 Mint 512GB is 5,499 AED and in stock; the priced 512GB colours are Mint, Graphite and Cream — Pink 512GB has no online price, and no 256GB SKU has one.
+- ae_ar02: Galaxy S26 512GB Silver Shadow is 4,799 AED and out of stock; the 256GB version is 3,999 AED; the S26+ 512GB is 5,499 AED.
+- ae_ar03: Galaxy A57 5G Awesome Navy 256GB / 12GB is 2,619 AED and in stock; the 128GB version is 1,919 AED. Only Navy has a 256GB / 12GB price.
+- ae_ar04: S26 FE 256GB price and colours (sold as a model option on the galaxy-s26 buy page); the per-SKU page lists no offer at all on the Arabic site, unlike the English site where the offer is the list price 3,059 AED.
+- ae_ar05: Galaxy A57 5G Awesome Gray 128GB has no online price (per-SKU page with a schema.org Product but no offer, and no Toko entry).
+- ae_ar06: trade-in for an S21: only the page's "up to 1,630 AED" notice (tradeInDiscountPrice; the AE_AR pages carry no tradeInText), no device quote (capability boundary).
+- ae_ar07: Galaxy Z Flip9 is not sold.
+
+The fact checks read AED notation ("5,499 د.إ", "5,499 AED") and Arabic negations (غير متوفر, لا يوجد, ليس له سعر, لا سعر, بدون سعر). The in-stock patterns carry a `(?<!غير )` lookbehind so "غير متوفر" fails the stock fact instead of matching "متوفر" inside the negation, and colour matching is definite-article-optional per word (الأخضر الفاتح states أخضر فاتح).
+Fixtures: `test/fixtures/{reference,wrong}-answers-ae_ar.json`; tests: `test/suites-ae_ar.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ae_ar.ts` (GET only), then `npm run validate -- --suite ae_ar`.
+
 ## Austria suite (`--suite at`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, br and nl: `tasks-at/`, `site: "at"`, not part of `--suite all`. The pi-durable

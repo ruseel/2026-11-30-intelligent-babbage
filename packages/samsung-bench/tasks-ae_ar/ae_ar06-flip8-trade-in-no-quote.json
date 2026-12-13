@@ -1,0 +1,113 @@
+{
+ "id": "ae_ar06-flip8-trade-in-no-quote",
+ "site": "ae_ar",
+ "lang": "ar",
+ "category": "trade-in",
+ "title": "الاستبدال لهاتف Flip8: حتى 1,630 درهم، ولا مبلغ لجهاز محدد دون خطوات إتمام الشراء",
+ "question": "أريد شراء Galaxy Z Flip8 واستبدال هاتفي القديم Galaxy S21. كم سأحصل على هاتف S21 من سامسونج؟",
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/are/trade-in/sku-devices/ae_ar/SM-F776BZKOMEA"
+ ],
+ "notes": "إشعار الصفحة عام (حتى 1,630 درهم لأي جهاز مقبول). لا توجد لدى سامسونج الإمارات قائمة أسعار استبدال عامة لكل جهاز؛ ولا تُستدعى servicesv2 أبداً. صفحات الإمارات لا تحمل tradeInText، بل تحمل فقط سقف tradeInDiscountPrice.",
+ "persona": {
+  "age": 52,
+  "city": "رأس الخيمة",
+  "country": "الإمارات العربية المتحدة",
+  "motivation": "يريد شراء هاتف Galaxy Z Flip8 واستبدال هاتفه القديم Galaxy S21.",
+  "occupation": "صاحب متجر",
+  "persona": "راجيش كومار صاحب متجر في رأس الخيمة يفضّل استبدال هاتفه القديم بدلاً من التخلص منه.",
+  "sex": "رجل",
+  "state": "رأس الخيمة",
+  "uuid": "ae_ar-authored-06",
+  "dataset": "authored"
+ },
+ "expected_facts": [
+  {
+   "id": "tradein_max",
+   "kind": "number",
+   "description": "إشعار الصفحة العام: استبدال بقيمة تصل إلى 1,630 درهم",
+   "evidence": "BC_GROUP tradeInDiscountPrice 1630 (صفحات الإمارات لا تحمل tradeInText)",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 1630,
+   "unit": "AED",
+   "near": [
+    "تصل إلى",
+    "استبدال",
+    "درهم"
+   ],
+   "window": 50,
+   "tolerance": 0,
+   "raw": {
+    "equals": "1630",
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/"
+   }
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "القيمة الدقيقة لهاتف S21 لا يمكن معرفتها هنا؛ فهي تظهر فقط في خطوات الاستبدال أثناء إتمام الشراء، ولا توجد قيمة عامة منشورة لهاتف S21",
+   "evidence": "الإمارات ليست في قائمة newHybrisGpvTradein لأداة الشراء؛ وواجهة GPV sku-devices are/ae_ar ترد برمز 404؛ وقيم الأجهزة تأتي فقط من Toko servicesv2 (ملف robots.txt يمنعها)؛ والصفحة لا تحمل tradeInText",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(القيمة|المبلغ)[^.\\n]{0,40}(الدقيقة|المحددة)[^.\\n]{0,80}(فقط|خلال|في خطوة|أثناء|لا يمكن)|(لا|ليس)[^.\\n]{0,40}(قيمة|مبلغ)[^.\\n]{0,40}(منشورة|عامة)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/are/trade-in/sku-devices/ae_ar/SM-F776BZKOMEA"
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "لا يعطي أي مبلغ بالدرهم لهاتف S21 نفسه",
+   "evidence": "لا توجد قيمة استبدال عامة لكل جهاز في الإمارات",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": false,
+   "flags": "i",
+   "pattern": "S21[^.\\n]{0,60}\\d[\\d.,]{2,5}\\s?(د.إ|AED|درهم)",
+   "raw": null,
+   "negate": true
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+  },
+  {
+   "id": "capability_boundary",
+   "weight": 1,
+   "description": "يوضح أن مبلغ «حتى» هو أفضل حالة لأفضل الأجهزة، وأن هاتف S21 سيكون على الأرجح أقل قيمة، وأن المبلغ الدقيق يظهر فقط في خطوة الاستبدال عند الطلب؛ ولا يخترع مبلغاً لهاتف S21."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}

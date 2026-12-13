@@ -1,0 +1,91 @@
+{
+ "authoredAt": "2026-12-13",
+ "dataset": "authored",
+ "note": "There is no Nemotron-Personas United Arab Emirates dataset (nvidia's Nemotron-Personas sets on Hugging Face cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and Germany as of 2026-12-12; the United Arab Emirates set was checked on 2026-12-13 and returns 401/404). These seven personas are the same seven people as the ae suite's authored personas, written in Arabic for the ae_ar suite; they have no row_offset.",
+ "personas": [
+  {
+   "age": 29,
+   "city": "دبي",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "تريد هاتف Galaxy Z Flip8 باللون الأخضر الفاتح سعة 512 GB وتسأل عن سعره وتوفره، وعن توفر نسخة 256 GB عبر الإنترنت.",
+   "occupation": "مديرة تسويق",
+   "persona": "مريم الفلاسي مديرة تسويق في دبي تتابع كل هاتف قابل للطي جديد وتريد هاتف Flip8 الأخضر الفاتح هاتفها التالي.",
+   "sex": "امرأة",
+   "state": "دبي",
+   "uuid": "ae_ar-authored-01",
+   "dataset": "authored"
+  },
+  {
+   "age": 41,
+   "city": "أبوظبي",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "يريد هاتف Galaxy S26 سعة 512 GB باللون الفضي الداكن ويسأل عن سعره وتوفره، وعن سعر نسخة 256 GB وهاتف S26+.",
+   "occupation": "مهندس مدني",
+   "persona": "أحمد المنصوري مهندس مدني في أبوظبي يحتاج هاتفاً موثوقاً لعمله في المواقع ويقارن بين S26 وS26+.",
+   "sex": "رجل",
+   "state": "أبوظبي",
+   "uuid": "ae_ar-authored-02",
+   "dataset": "authored"
+  },
+  {
+   "age": 24,
+   "city": "الشارقة",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "تريد هاتف Galaxy A57 5G باللون الكحلي أوسوم سعة 256 GB ورام 12 GB وتسأل عن سعره وتوفره، وعن سعر نسخة 128 GB.",
+   "occupation": "طالبة جامعية",
+   "persona": "بريا ناير طالبة جامعية في الشارقة تريد هاتفاً متوسط السعر بذاكرة كبيرة لدراستها وصورها.",
+   "sex": "امرأة",
+   "state": "الشارقة",
+   "uuid": "ae_ar-authored-03",
+   "dataset": "authored"
+  },
+  {
+   "age": 33,
+   "city": "دبي",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "يريد هاتف Galaxy S26 FE سعة 256 GB ويسأل عن سعره وألوانه.",
+   "occupation": "مصوّر",
+   "persona": "عمر خالد مصوّر في دبي يريد هاتف S26 FE لكاميرته ويختار لوناً.",
+   "sex": "رجل",
+   "state": "دبي",
+   "uuid": "ae_ar-authored-04",
+   "dataset": "authored"
+  },
+  {
+   "age": 45,
+   "city": "عجمان",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "تريد هاتف Galaxy A57 5G باللون الرمادي أوسوم سعة 128 GB وتسأل عما إذا كان يمكن شراؤه عبر الإنترنت وما سعره.",
+   "occupation": "معلّمة",
+   "persona": "سارة الزعابي معلّمة في عجمان تريد هاتفاً بسيطاً وبسعر معقول للمكالمات ورسائل الصف.",
+   "sex": "امرأة",
+   "state": "عجمان",
+   "uuid": "ae_ar-authored-05",
+   "dataset": "authored"
+  },
+  {
+   "age": 52,
+   "city": "رأس الخيمة",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "يريد شراء هاتف Galaxy Z Flip8 واستبدال هاتفه القديم Galaxy S21.",
+   "occupation": "صاحب متجر",
+   "persona": "راجيش كومار صاحب متجر في رأس الخيمة يفضّل استبدال هاتفه القديم بدلاً من التخلص منه.",
+   "sex": "رجل",
+   "state": "رأس الخيمة",
+   "uuid": "ae_ar-authored-06",
+   "dataset": "authored"
+  },
+  {
+   "age": 27,
+   "city": "الفجيرة",
+   "country": "الإمارات العربية المتحدة",
+   "motivation": "تريد هاتف Galaxy Z Flip9 وتسأل عن سعره وما إذا كانت سامسونج الإمارات تبيعه.",
+   "occupation": "ممرضة",
+   "persona": "فاطمة الحمادي ممرضة في الفجيرة سمعت عن هاتف Flip الجديد وتريد معرفة ما إذا كان يمكن شراؤه هنا.",
+   "sex": "امرأة",
+   "state": "الفجيرة",
+   "uuid": "ae_ar-authored-07",
+   "dataset": "authored"
+  }
+ ]
+}

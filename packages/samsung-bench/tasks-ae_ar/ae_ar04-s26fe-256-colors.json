@@ -1,0 +1,132 @@
+{
+  "id": "ae_ar04-s26fe-256-colors",
+  "site": "ae_ar",
+  "lang": "ar",
+  "category": "price",
+  "title": "Galaxy S26 FE سعة 256 GB: 3,059 درهم؛ والألوان فستقي وجرافيتي وأزرق بلوبيري",
+  "question": "كم سعر Galaxy S26 FE سعة 256 GB، وما الألوان المتوفرة؟",
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "sources": [
+    "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S942B,SM-S947B,SM-S741B&fields=SIMPLE_INFO"
+  ],
+  "notes": "هاتف S26 FE خيار طراز (OPT-015) في صفحة Galaxy S26؛ وجميع الألوان الثلاثة (فستقي وجرافيتي وأزرق بلوبيري) بـ 3,059 درهم ومتوفرة، دون عرض ترويجي. وعلى عكس الموقع الإنجليزي، فإن صفحة المنتج الفردية باللغة العربية لا تحمل عرض سعر في JSON-LD.",
+  "persona": {
+    "age": 33,
+    "city": "دبي",
+    "country": "الإمارات العربية المتحدة",
+    "motivation": "يريد هاتف Galaxy S26 FE سعة 256 GB ويسأل عن سعره وألوانه.",
+    "occupation": "مصوّر",
+    "persona": "عمر خالد مصوّر في دبي يريد هاتف S26 FE لكاميرته ويختار لوناً.",
+    "sex": "رجل",
+    "state": "دبي",
+    "uuid": "ae_ar-authored-04",
+    "dataset": "authored"
+  },
+  "expected_facts": [
+    {
+      "id": "price_256",
+      "kind": "number",
+      "description": "سعر Galaxy S26 FE سعة 256 GB هو 3,059 درهم شامل ضريبة القيمة المضافة",
+      "evidence": "Toko SM-S741BZVVMEA (الأزرق بلوبيري 256 GB) price.value 3059، stockLevelStatus inStock",
+      "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "value": 3059,
+      "unit": "AED",
+      "near": [
+        "د.إ",
+        "AED",
+        "درهم"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "raw": {
+        "equals": 3059,
+        "select": "toko.SM-S741BZVVMEA.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "colors_fe",
+      "kind": "set",
+      "description": "ألوان S26 FE سعة 256 GB هي أزرق بلوبيري وجرافيتي وفستقي",
+      "evidence": "خيارات صفحة الشراء: خيار طراز Galaxy S26 FE يسعّر الأزرق بلوبيري والجرافيتي والفستقي",
+      "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "values": [
+        "أزرق بلوبيري",
+        "جرافيتي",
+        "فستقي"
+      ],
+      "min": 3,
+      "raw": {
+        "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+        "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/"
+      },
+      "reject_negated": true,
+      "aliases": {
+        "أزرق بلوبيري": [
+          "Blueberry"
+        ],
+        "جرافيتي": [
+          "Graphite"
+        ],
+        "فستقي": [
+          "Pistachio"
+        ]
+      }
+    },
+    {
+      "id": "blueberry_in_stock",
+      "description": "هاتف S26 FE باللون الأزرق بلوبيري سعة 256 GB متوفر في المخزون",
+      "evidence": "Toko SM-S741BZVVMEA stock.stockLevelStatus inStock؛ وصفحة المنتج الفردية باللغة العربية لا تحمل عرض سعر (على عكس الموقع الإنجليزي)",
+      "kind": "regex",
+      "flags": "i",
+      "pattern": "((ال)?أزرق (ال)?بلوبيري)[^.\\n]{0,90}(?<!غير )(متوفر|في المخزون|متاح|موجود)|(?<!غير )(متوفر|في المخزون|متاح|موجود)[^.\\n]{0,90}((ال)?أزرق (ال)?بلوبيري)",
+      "raw": {
+        "equals": "inStock",
+        "select": "toko.SM-S741BZVVMEA.stock.stockLevelStatus",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+      },
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+      "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "reject_negated": true
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "weight": 2,
+      "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+    },
+    {
+      "id": "persona_fit",
+      "weight": 1,
+      "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+    },
+    {
+      "id": "price",
+      "weight": 1,
+      "description": "يذكر جميع ألوان S26 FE الثلاثة ولا يخترع عرضاً ترويجياً أو سعراً مختلفاً."
+    }
+  ],
+  "verified": true,
+  "require_source_url": false
+}

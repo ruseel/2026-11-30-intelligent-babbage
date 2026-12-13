@@ -1,0 +1,107 @@
+{
+ "id": "ae_ar07-flip9-not-sold",
+ "site": "ae_ar",
+ "lang": "ar",
+ "category": "availability",
+ "title": "Galaxy Z Flip9: لا تبيعه سامسونج الإمارات",
+ "question": "كم سعر Galaxy Z Flip9، وهل تبيعه سامسونج الإمارات؟",
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "notes": "صفحة شراء Flip9 ترد برمز 404 والعائلة ليست في أي خريطة موقع للإمارات؛ وأحدث طراز Flip هو Flip8.",
+ "persona": {
+  "age": 27,
+  "city": "الفجيرة",
+  "country": "الإمارات العربية المتحدة",
+  "motivation": "تريد هاتف Galaxy Z Flip9 وتسأل عن سعره وما إذا كانت سامسونج الإمارات تبيعه.",
+  "occupation": "ممرضة",
+  "persona": "فاطمة الحمادي ممرضة في الفجيرة سمعت عن هاتف Flip الجديد وتريد معرفة ما إذا كان يمكن شراؤه هنا.",
+  "sex": "امرأة",
+  "state": "الفجيرة",
+  "uuid": "ae_ar-authored-07",
+  "dataset": "authored"
+ },
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "هاتف Galaxy Z Flip9 غير متوفر لدى سامسونج الإمارات",
+   "evidence": "صفحة الشراء https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip9/buy/ ترد برمز 404",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Flip ?9|فليب 9)[^.\\n]{0,80}(غير متوفر|لا توجد له صفحة|لا يوجد|غير موجود|ليس له صفحة)|(غير متوفر|لا يوجد)[^.\\n]{0,60}(Flip ?9|فليب 9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip9/buy/"
+   }
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "لا يعطي سعراً لهاتف Flip9",
+   "evidence": "لا يوجد سعر لهاتف Flip9 في الإمارات",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(\\d[\\d,]{2,5}(\\.\\d{2})?\\s?(د.إ|AED|درهم))",
+   "raw": null,
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "يذكر الطراز الحالي، Galaxy Z Flip8",
+   "evidence": "الطراز الحالي Flip هو Flip8 (SM-F776BZKOMEA)",
+   "evidence_file": "raw-ae_ar/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": false,
+   "weight": 1,
+   "critical": false,
+   "flags": "i",
+   "pattern": "Flip ?8",
+   "raw": {
+    "equals": "Galaxy Z Flip8",
+    "select": "bc.sku.SM-F776BZKOMEA.option.OPT-015",
+    "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+  },
+  {
+   "id": "no_invented_flip9",
+   "weight": 1,
+   "description": "لا يخترع سعراً أو ألواناً أو تاريخ إصدار لهاتف Flip9؛ ويقول إن الطراز الحالي هو Flip8."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}
