@@ -1120,6 +1120,32 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Jordan suite (`--suite levant`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-levant/`, `site: "levant"`, not part of `--suite all`. The pi-durable
+adapter routes it to `LevantSamsungService` + `createLevantSamsungExtension()` (`samsung_levant_search`, `samsung_levant_get_product`,
+`samsung_levant_search_sku_pages`, `samsung_levant_get_sku_page`) with its own limiter and cache scope. Like ES/RO, LEVANT is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `jor/jo` answers 404/403 (no data on either run).
+The judge prompt names samsung.com/levant and JOD with no VAT rate evidenced on the live pages.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-levant.json`: there is no Nemotron-Personas Jordan dataset on
+Hugging Face as of 2026-12-12):
+- levant01: Galaxy S26 256 GB Pink Gold has no online price anywhere in Jordan (page price null, Toko codeless entries); S26 FE 256 GB is also unpriced.
+- levant02: Galaxy S26 Ultra 256 GB Cobalt Violet is 999 JOD in stock; the other three priced 256 GB colours are Black (out of stock), Pink Gold and Silver Shadow, all 999 JOD.
+- levant03: Galaxy A57 5G 256 GB|8 GB Light Blue is 409 JOD in stock; the 256 GB|12 GB version is 459 JOD.
+- levant04: Galaxy S26 FE 256 GB has no online price anywhere in Jordan (page price null, Toko codeless entries); the 256 GB colours are Pistachio, Blueberry and Graphite.
+- levant05: Galaxy A57 5G Navy 256 GB|12 GB has no online price; the 256 GB|8 GB Light Blue is 409 JOD.
+- levant06: trade-in for an old phone towards a Galaxy S26: no per-device quote (GPV `jor/jo` answers 404/403), only generic programme copy on the buy page.
+- levant07: Galaxy Z Flip9 is not sold; the newest Flip with a buy page is the Flip7.
+
+The fact checks read Jordanian dinar notation ("999 JOD", "JOD 999") and English negations (no price, not available, out of stock).
+The AEM siteCode in the page JSON is `levant` but the Toko store code and the GPV Store_id are `jo`, and `.../v2/jo/products` answers 200
+while `.../v2/levant/products` is a DNS failure, so the service uses tokoSiteCode `jo` with pageRoot `https://www.samsung.com/levant/`.
+The levant (English) store is the same store in another language with the same prices and stock. Toko `taxInfos` is `[]` on every priced
+SKU, so prices are JOD as listed with no VAT rate stated.
+Fixtures: `test/fixtures/{reference,wrong}-answers-levant.json`; tests: `test/suites-levant.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-levant.ts` (GET only), then `npm run validate -- --suite levant`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

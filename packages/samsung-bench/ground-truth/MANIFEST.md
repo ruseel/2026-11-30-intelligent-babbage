@@ -1350,9 +1350,33 @@ failure along the way (kz01 no_toko_mint256, Toko answering a single-code query 
 was transient Akamai flakiness and passed on re-run; the S26 flat page itself also 403'd once to a plain curl at
 ~10:40 UTC while the service fetched it fine, so Akamai intermittency on plain GETs is real on KZ even though it was
 not the cause of the 25/30.
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
+## Jordan suite (tasks-levant/) — raw-levant/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
+Fetched 2026-12-12 23:42 UTC – 2026-12-13 00:14 UTC (2026-12-13 08:42–09:14 KST) with GET requests only, through `LevantSamsungService`
+(`scripts/snapshot-levant.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and per-SKU saves for SM-A176BZKGMEA
+(A17 5G Black 256 GB: schema.org Product with sku, no offers, no Toko entry), SM-A576BDBVMEA (A57 Dark Blue 256 GB|12 GB:
+schema.org Product with sku, no offers, no Toko entry), SM-A576BLBPMEA (A57 Light Blue 256 GB|8 GB: 409 JOD inStock),
+SM-S741BZVVMEA (S26 FE Blueberry 256 GB: schema.org Product with sku, no offers, no Toko entry) and SM-S948BZVIMEA
+(S26 Ultra Cobalt Violet 256 GB: no per-SKU page, `unknown_sku`; sold from the family buy page at 999 JOD inStock).
+26 facts, all verified. Source URLs: www.samsung.com/levant/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/jo/products?fields=SIMPLE_INFO` (store code jo, not levant).
+Prices are JOD as listed; no VAT rate is evidenced on the live pages (Toko `taxInfos` [] on every priced SKU,
+`vatEligible` false; the pages carry no VAT/tax statement), so prices are NOT presented as VAT-inclusive and no VAT
+rate is stated. The base language is English (en-JO; the levant_ar Arabic mirror carries identical data in Arabic and
+is not used; AEM siteCode levant but Toko store code jo). The levant_ar (ar-JO) store is the same store in another
+language: same 25 S26 SKUs, same 4 priced S26 Ultra SKUs at 999 JOD with the same stock; only groupIds and language
+differ (S26 group 14735, S26 Ultra 14775, A57 15249 on levant vs 14746, 14780, 15250 on levant_ar). One EN-only
+difference: A37 5G is `eipMonth: 36`, `eipUse: N` on levant (24/Y on levant_ar). No trade-in: levant is not in the buy
+pages' `newHybrisGpvTradein` list, and GPV sku-devices jor/jo answers 404 (gbr/jo 403/404); the absence is declared
+as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8 and Flip9 are not sold;
+the newest Flip with a buy page is the Flip7 (buy 200, all SKUs unpriced). EN im-sitemap.xml carries 32 extra
+Flip8/Fold8/Fold8-Ultra per-SKU buy URLs that the AR sitemap lacks; they 301-redirect to the 404 family buy pages.
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, levant) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ and LEVANT
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

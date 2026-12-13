@@ -1,0 +1,90 @@
+{
+ "dataset": "authored",
+ "note": "Authored Jordanian personas for the levant suite (2026-12-12). There is no nvidia/Nemotron-Personas-Jordan dataset on Hugging Face (verified via the datasets-server API, which returned 404, and the HF API, which returned 401 'Invalid username or password'; the author's dataset listing only covers USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany and Finance-Japan). Personas were therefore authored by hand from the task questions, in English, with Jordanian cities.",
+ "personas": [
+  {
+   "age": 34,
+   "city": "Amman",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Wants to buy the new Galaxy S26 phone and is checking its price on Samsung Jordan's site before deciding.",
+   "occupation": "software engineer",
+   "persona": "A software engineer in his mid-thirties, living in Amman and interested in the latest smartphones. He compares prices and specs before buying and wants to know the final price in Jordanian dinars.",
+   "sex": "man",
+   "state": "Amman Governorate",
+   "uuid": "levant-authored-01"
+  },
+  {
+   "age": 26,
+   "city": "Irbid",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Is looking for a Galaxy S26 Ultra in Cobalt Violet and asks about its price and availability.",
+   "occupation": "doctor",
+   "persona": "A doctor in her mid-twenties, living in Irbid and using her phone for work and photography. She prefers Cobalt Violet and asks about price and availability before ordering.",
+   "sex": "woman",
+   "state": "Irbid Governorate",
+   "uuid": "levant-authored-02"
+  },
+  {
+   "age": 41,
+   "city": "Zarqa",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Wants to buy a Galaxy A57 5G in Light Blue for his son and compares the prices of the 8 GB and 12 GB versions.",
+   "occupation": "shop owner",
+   "persona": "A shop owner in his early forties, living in Zarqa and running a small shop. He is buying a phone for his son and compares the RAM versions and prices in Jordanian dinars.",
+   "sex": "man",
+   "state": "Zarqa Governorate",
+   "uuid": "levant-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "Amman",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Is looking for a Galaxy S26 FE with 256 GB and asks about its price and colours.",
+   "occupation": "university lecturer",
+   "persona": "A university lecturer in her early thirties, living in Amman and teaching at a local university. She is looking for a mid-priced phone with large storage and asks about the colours available.",
+   "sex": "woman",
+   "state": "Amman Governorate",
+   "uuid": "levant-authored-04"
+  },
+  {
+   "age": 24,
+   "city": "Salt",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Is looking for a Galaxy A57 5G in Dark Blue with 256 GB and 12 GB RAM and asks about its price.",
+   "occupation": "university student",
+   "persona": "A university student in her mid-twenties, living in Salt and using her phone for study and keeping in touch. She prefers Dark Blue and asks about the price before ordering online.",
+   "sex": "woman",
+   "state": "Balqa Governorate",
+   "uuid": "levant-authored-05"
+  },
+  {
+   "age": 38,
+   "city": "Aqaba",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Wants to trade in his old Galaxy S21 for a Galaxy S26 and asks about the trade-in value.",
+   "occupation": "bank employee",
+   "persona": "A bank employee in his late thirties, living in Aqaba and planning to trade in his old phone for a new one. He asks about the trade-in value and whether the site shows a trade-in price.",
+   "sex": "man",
+   "state": "Aqaba Governorate",
+   "uuid": "levant-authored-06"
+  },
+  {
+   "age": 29,
+   "city": "Amman",
+   "country": "Jordan",
+   "dataset": "authored",
+   "motivation": "Is looking for a Galaxy Z Flip9 and asks about its price in Jordan.",
+   "occupation": "teacher",
+   "persona": "A teacher in her late twenties, living in Amman and interested in foldable phones. She has heard about the new Flip9 and asks about its price and availability in Jordan.",
+   "sex": "woman",
+   "state": "Amman Governorate",
+   "uuid": "levant-authored-07"
+  }
+ ]
+}

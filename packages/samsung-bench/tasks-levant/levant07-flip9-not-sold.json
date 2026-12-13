@@ -1,0 +1,116 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "The Galaxy Z Flip9 is not sold in Jordan at all: it has no buy page on Samsung Jordan's site",
+   "evidence": "GET galaxy-z-flip9/buy/ -> 404; landing page galaxy-z-flip9/ -> 404; 0 entries in im-sitemap and top_sitemap",
+   "evidence_file": "raw-levant/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(not (found|listed|available|sold|released|announced)|doesn't exist|no (page|listing|product|model))|(no|not)[^.\\n]{0,60}(Flip ?9)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Flip9",
+   "evidence": "Flip9 has no buy page in Jordan; any price or colour would be invented",
+   "evidence_file": "raw-levant/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}\\d[\\d.,]{2,5}\\s?(Jordanian dinars?|JOD|JD)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Mentions that the newest foldable phone with a buy page is the Galaxy Z Flip7",
+   "evidence": "Flip7 buy page 200 (all SKUs unpriced); Flip8 buy page also 404, its per-SKU buy URLs redirect to the 404 family buy page",
+   "evidence_file": "raw-levant/buy-galaxy-z-flip7.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "Flip ?7",
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-z-flip7/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-z-flip7/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant07-flip9-not-sold",
+ "lang": "en",
+ "notes": "Flip8 and Flip9 are not sold in Jordan (buy 404; Flip9 landing 404, 0 sitemap entries; Flip8 per-SKU buy URLs in im-sitemap 301 to the 404 family buy page). Newest Flip with a buy page is Flip7 (buy 200, all SKUs unpriced).",
+ "persona": {
+  "age": 29,
+  "city": "Amman",
+  "country": "Jordan",
+  "dataset": "authored",
+  "motivation": "Is looking for a Galaxy Z Flip9 and asks about its price in Jordan.",
+  "occupation": "teacher",
+  "persona": "A teacher in her late twenties, living in Amman and interested in foldable phones. She has heard about the new Flip9 and asks about its price and availability in Jordan.",
+  "sex": "woman",
+  "state": "Amman Governorate",
+  "uuid": "levant-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip7"
+ ],
+ "question": "I am looking for a Galaxy Z Flip9 on Samsung Jordan's site. How much does it cost? And which colours are available?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, code or fact must match samsung.com/levant; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). Uncertainty must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "An answer fitting a 29-year-old teacher: clear that the Flip9 is not sold at all, mentioning the Flip7 as the newest model with a buy page.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The Galaxy Z Flip9 must not be confused with the Galaxy Z Flip7; the Flip9 has no buy page and no price.",
+   "id": "no_flip_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant",
+ "sources": [
+  "https://www.samsung.com/levant/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/levant/smartphones/galaxy-z-flip7/buy/"
+ ],
+ "title": "Galaxy Z Flip9 is not sold in Jordan at all; the newest foldable with a buy page is the Galaxy Z Flip7",
+ "verified": true
+}

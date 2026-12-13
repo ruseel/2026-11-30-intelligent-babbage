@@ -1,0 +1,141 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 Ultra 256 GB in Cobalt Violet (SM-S948BZVIMEA): 999 Jordanian dinars",
+   "evidence": "BC_GROUP SM-S948BZVIMEA price 999; Toko price.value 999 JOD",
+   "evidence_file": "raw-levant/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "JOD",
+    "JD"
+   ],
+   "raw": {
+    "select": "toko.SM-S948BZVIMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "JOD",
+   "value": 999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Cobalt Violet 256 GB is in stock",
+   "evidence": "Toko SM-S948BZVIMEA stock.stockLevelStatus inStock",
+   "evidence_file": "raw-levant/toko-fixture20.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Cobalt Violet)[^.\\n]{0,60}(?<!not )(in stock|available|in-stock)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S948BZVIMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Priced colours for 256 GB: Cobalt Violet, Black, Pink Gold, Silver Shadow",
+   "evidence": "Priced 256 GB SKUs: SM-S948BZVIMEA Cobalt Violet 999, SM-S948BZKIMEA Black 999 (outOfStock), SM-S948BZDIMEA Pink Gold 999, SM-S948BZSIMEA Silver Shadow 999",
+   "evidence_file": "raw-levant/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "id": "colours_256_priced",
+   "kind": "set",
+   "min": 4,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26-ultra/buy/",
+   "values": [
+    "Cobalt Violet",
+    "Black",
+    "Pink Gold",
+    "Silver Shadow"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Black 256 GB (SM-S948BZKIMEA) is currently out of stock although its price is 999 Jordanian dinars",
+   "evidence": "Toko SM-S948BZKIMEA stock.stockLevelStatus outOfStock, price.value 999 JOD",
+   "evidence_file": "raw-levant/toko-fixture20.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "black_out_of_stock",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Black)[^.\\n]{0,80}(out of stock|not available|unavailable)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S948BZKIMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant02-s26ultra-256-cobalt-violet",
+ "lang": "en",
+ "notes": "S26 Ultra page group 14775: 18 SKUs, 4 priced — all 256 GB at 999 JOD; 512 GB/1 TB and Sky Blue/White 256 GB unpriced.",
+ "persona": {
+  "age": 26,
+  "city": "Irbid",
+  "country": "Jordan",
+  "dataset": "authored",
+  "motivation": "Is looking for a Galaxy S26 Ultra in Cobalt Violet and asks about its price and availability.",
+  "occupation": "doctor",
+  "persona": "A doctor in her mid-twenties, living in Irbid and using her phone for work and photography. She prefers Cobalt Violet and asks about price and availability before ordering.",
+  "sex": "woman",
+  "state": "Irbid Governorate",
+  "uuid": "levant-authored-02"
+ },
+ "products": [
+  "Galaxy S26 Ultra"
+ ],
+ "question": "I am looking for a Galaxy S26 Ultra with 256 GB in Cobalt Violet on Samsung Jordan's site. How much does it cost and is it available? And which colours are priced for 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, code or fact must match samsung.com/levant; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). Uncertainty must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "An answer fitting a 26-year-old doctor: price and availability clearly, with the list of priced colours for 256 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The availability of Cobalt Violet must not be confused with the unavailability of Black although the price is the same (999 Jordanian dinars).",
+   "id": "no_color_stock_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant",
+ "sources": [
+  "https://www.samsung.com/levant/smartphones/galaxy-s26-ultra/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 Ultra 256 GB in Cobalt Violet: 999 JOD in stock; Black is out of stock",
+ "verified": true
+}

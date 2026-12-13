@@ -1,0 +1,139 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB in Pink Gold (SM-S942BZDOMEA): no price on the buy page",
+   "evidence": "BC_GROUP SM-S942BZDOMEA (Galaxy S26 / 256 GB / Pink Gold) price is null",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Pink Gold|256 ?GB)[^.\\n]{0,60}(has no price|no price|not priced|unpriced)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDOMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "The Toko store carries no entry for the Galaxy S26 256 GB in Pink Gold",
+   "evidence": "Toko v2/jo/products SM-S942BZDOMEA: codeless entry (no 'code' key)",
+   "evidence_file": "raw-levant/toko-single-SM-S942BZDOMEA.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((Pink Gold|256 ?GB)[^.\\n]{0,100}(carries no entry|has no entry|does not carry it|not listed|cannot be ordered)|(carries no entry|has no entry|does not carry it|not listed|cannot be ordered)[^.\\n]{0,60}(Pink Gold|256 ?GB))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S942BZDOMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Galaxy S26 256 GB in Pink Gold",
+   "evidence": "S26 page has 0 priced SKUs out of 25; any price for this SKU would be invented",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Galaxy S26 256 ?GB|Pink Gold)[^.\\n;,]{0,40}\\d[\\d.,]{2,5}\\s?(Jordanian dinars?|JOD|JD)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDOMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "The Galaxy S26 FE with 256 GB (SM-S741BZVVMEA): also has no price",
+   "evidence": "BC_GROUP SM-S741BZVVMEA (Galaxy S26 FE / 256 GB / Blueberry) price is null",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "fe256_no_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Blueberry|S26 FE)[^.\\n]{0,80}(has no price|no price|not priced|unpriced)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZVVMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant01-s26-256-no-price",
+ "lang": "en",
+ "notes": "S26 page group 14735: 25 SKUs, 0 priced. S26, S26+ and S26 FE all unpriced; Toko single for SM-S942BZDOMEA is codeless.",
+ "persona": {
+  "age": 34,
+  "city": "Amman",
+  "country": "Jordan",
+  "dataset": "authored",
+  "motivation": "Wants to buy the new Galaxy S26 phone and is checking its price on Samsung Jordan's site before deciding.",
+  "occupation": "software engineer",
+  "persona": "A software engineer in his mid-thirties, living in Amman and interested in the latest smartphones. He compares prices and specs before buying and wants to know the final price in Jordanian dinars.",
+  "sex": "man",
+  "state": "Amman Governorate",
+  "uuid": "levant-authored-01"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26 FE"
+ ],
+ "question": "I am looking for a Galaxy S26 with 256 GB in Pink Gold on Samsung Jordan's site. How much does it cost and is it available? And is there a Galaxy S26 FE with 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, code or fact must match samsung.com/levant; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). Uncertainty must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "An answer fitting a 34-year-old software engineer: clear that the phone has no price and cannot be ordered online, mentioning the S26 FE version.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The Galaxy S26 and the Galaxy S26 FE must not be confused; both have no price for 256 GB.",
+   "id": "no_s26_fe_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant",
+ "sources": [
+  "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB in Pink Gold: no online price; S26 FE 256 GB also has no price",
+ "verified": true
+}

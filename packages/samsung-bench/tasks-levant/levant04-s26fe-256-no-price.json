@@ -1,0 +1,135 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB (SM-S741BZVVMEA): no price on the buy page",
+   "evidence": "BC_GROUP SM-S741BZVVMEA (Galaxy S26 FE / 256 GB / Blueberry) price is null",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Blueberry|S26 FE)[^.\\n]{0,80}(has no price|no price|not priced|unpriced)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZVVMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "The Toko store carries no entry for the Galaxy S26 FE 256 GB",
+   "evidence": "Toko v2/jo/products SM-S741BZVVMEA: codeless entry (no 'code' key)",
+   "evidence_file": "raw-levant/toko-single-SM-S741BZVVMEA.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((Blueberry|S26 FE|256 ?GB)[^.\\n]{0,100}(carries no entry|has no entry|does not carry it|not listed|cannot be ordered)|(carries no entry|has no entry|does not carry it|not listed|cannot be ordered)[^.\\n]{0,60}(Blueberry|S26 FE|256 ?GB))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S741BZVVMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Galaxy S26 FE 256 GB",
+   "evidence": "S26 FE has no family buy page; per-SKU pages carry a Product with sku but no offer; Toko has no entry",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S26 FE[^.\\n;,]{0,40}(Jordanian dinars?|JOD|JD)|Blueberry[^.\\n;,]{0,40}(Jordanian dinars?|JOD))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZVVMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Colours of the Galaxy S26 FE with 256 GB: Pistachio, Blueberry, Graphite",
+   "evidence": "S26 FE 256 GB SKUs on the S26 page: SM-S741BLGVMEA Pistachio, SM-S741BZVVMEA Blueberry, SM-S741BZKVMEA Graphite (all unpriced)",
+   "evidence_file": "raw-levant/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "id": "colours_256",
+   "kind": "set",
+   "min": 3,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+   "values": [
+    "Pistachio",
+    "Blueberry",
+    "Graphite"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant04-s26fe-256-no-price",
+ "lang": "en",
+ "notes": "S26 FE has no family buy page; sold as option OPT-015 of the galaxy-s26 page (unpriced) and via per-SKU pages with no offer. Toko has no entry for its codes.",
+ "persona": {
+  "age": 31,
+  "city": "Amman",
+  "country": "Jordan",
+  "dataset": "authored",
+  "motivation": "Is looking for a Galaxy S26 FE with 256 GB and asks about its price and colours.",
+  "occupation": "university lecturer",
+  "persona": "A university lecturer in her early thirties, living in Amman and teaching at a local university. She is looking for a mid-priced phone with large storage and asks about the colours available.",
+  "sex": "woman",
+  "state": "Amman Governorate",
+  "uuid": "levant-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "I am looking for a Galaxy S26 FE with 256 GB on Samsung Jordan's site. How much does it cost? And which colours are available for this size?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, code or fact must match samsung.com/levant; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). Uncertainty must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "An answer fitting a 31-year-old university lecturer: clear that the phone has no price, with the list of colours for the 256 GB version.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The Galaxy S26 FE must not be confused with the Galaxy S26; the FE version has no buy page of its own.",
+   "id": "no_s26_fe_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant",
+ "sources": [
+  "https://www.samsung.com/levant/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB: no online price; colours: Pistachio, Blueberry, Graphite",
+ "verified": true
+}

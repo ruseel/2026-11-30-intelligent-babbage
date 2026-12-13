@@ -400,6 +400,27 @@ export type AemTokoSite = {
  * ARCHIVED (1.399,90 € / promo 1.099,90 €, outOfStock), so a "no online price" fact must be framed as "no price on
  * the buy page". BC_GROUP groupName values are store codes (PT_B8_New, PT_M1/M2, PT_A57, PT_M3 — the S26 Ultra code
  * is shared with Romania). Akamai intermittently 403s individual PT URLs; a retry with a browser User-Agent answers 200.
+ * LEVANT, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/jo (the Toko store code is
+ * Jordan's "jo", not the AEM siteCode: …/v2/levant_ar/products is a 503 DNS failure, …/v2/levant/products a 403
+ * Access Denied on the levant_ar run and a 503 on the levant run, and p1-smi-api-cdn.shop.samsung.com/…/v2/levant
+ * a 400 InvalidResourceError; the buy pages' bcNewHyvStoreDomain is api.shop.samsung.com and the cart links point
+ * at shop.samsung.com/jo_ar/). levant is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl);
+ * GPV sku-devices jor/jo is a 404 (UnknownResourceError) on the levant_ar run and a 403 on the levant run, gbr/jo
+ * a 403 then a 404, and p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo a 404
+ * (TradeInDeviceNotFound, Store_id: jo) — no run returns trade-in data. Toko `taxInfos` is empty on every priced
+ * SKU found and `vatEligible` is false, and no VAT rate is stated on the live pages or in the launch-offer terms,
+ * so no VAT rate is evidenced (priceTaxIncluded false, the CA precedent). The default language is English (en-JO);
+ * the Arabic mirror at /levant_ar/ carries identical data (same S26 SKUs, same S26 Ultra 256 GB prices and stock;
+ * only the BC_GROUP groupIds differ: S26 14735 vs 14746, S26 Ultra 14775 vs 14780, A57 15249 vs 15250), so this
+ * service reads only the English pages. The S26 / S26 Ultra family buy pages are listed only in top_sitemap.xml;
+ * the A57 / A36 / A56 / A37 family buy pages (/smartphones/galaxy-a/.../buy/) are listed in im-sitemap.xml,
+ * which also lists the A17 and S26 FE per-SKU pages. The S26 page carries no price at all (25 SKUs, Toko codeless
+ * for all); S26 Ultra prices only 256 GB at 999 JOD; A57 prices 256 GB|8 GB at 409 JOD and 256 GB|12 GB at 459 JOD.
+ * Flip8, Flip9 and Fold8 are not sold in Jordan at all: their family /buy/ pages are 404 (the Flip8/Fold8 per-SKU
+ * buy URLs listed in im-sitemap.xml 301-redirect to those 404 family buy pages), Flip9's landing page is 404, and
+ * the Flip8/Fold8 marketing landing pages answer 200 with no buy page; the newest Flip with a buy page is the
+ * Flip7 (unpriced). Akamai intermittently 403s individual levant URLs (the Flip8 landing page answered 403 twice
+ * before 200 on a retry); a retry answers 200/404.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -445,6 +466,7 @@ export const AEM_TOKO_SITES = {
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },
   n_africa: { siteCode: "n_africa", pageRoot: "https://www.samsung.com/n_africa/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "ma", tradeIn: { kind: "none", reason: "n_africa is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mar/n_africa, dza/n_africa, tun/n_africa and gbr/n_africa are all 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   cl: { siteCode: "cl", pageRoot: "https://www.samsung.com/cl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "cl is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chl/cl and gbr/cl are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  levant: { siteCode: "levant", pageRoot: "https://www.samsung.com/levant/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "jo", tradeIn: { kind: "none", reason: "levant is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices jor/jo is a 404 (UnknownResourceError) on one run and a 403 on another, gbr/jo a 403/404, and p1.ecom jor a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**

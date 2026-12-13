@@ -1,0 +1,142 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G in Dark Blue 256 GB / 12 GB RAM (SM-A576BDBVMEA): no price on the buy page",
+   "evidence": "BC_GROUP SM-A576BDBVMEA (Galaxy A57 5G / 256 GB|12 GB / Dark Blue) price is null",
+   "evidence_file": "raw-levant/buy-galaxy-a57-5g.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Dark Blue|256 ?GB)[^.\\n]{0,60}(has no price|no price|not priced|unpriced)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-A576BDBVMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "The Toko store carries no entry for the Galaxy A57 5G in Dark Blue 256 GB / 12 GB RAM",
+   "evidence": "Toko v2/jo/products SM-A576BDBVMEA: codeless entry (no 'code' key)",
+   "evidence_file": "raw-levant/toko-single-SM-A576BDBVMEA.json",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((Dark Blue|256 ?GB)[^.\\n]{0,100}(carries no entry|has no entry|does not carry it|not listed|cannot be ordered)|(carries no entry|has no entry|does not carry it|not listed|cannot be ordered)[^.\\n]{0,60}(Dark Blue|256 ?GB))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BDBVMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Gives no price for the Galaxy A57 5G in Dark Blue 256 GB / 12 GB RAM",
+   "evidence": "256 GB|12 GB Dark Blue is the only 256|12 SKU without a price; Light Blue/Gray/Violet are 459 JOD",
+   "evidence_file": "raw-levant/buy-galaxy-a57-5g.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Dark Blue 256 ?GB|256 ?GB[^.\\n]{0,25}Dark Blue)[^.\\n;,]{0,40}(Jordanian dinars?|JOD|JD)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-A576BDBVMEA.price",
+    "url": "https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy A57 5G 256 GB / 8 GB RAM in Light Blue (SM-A576BLBPMEA): 409 Jordanian dinars",
+   "evidence": "BC_GROUP SM-A576BLBPMEA price 409; Toko price.value 409 JOD",
+   "evidence_file": "raw-levant/buy-galaxy-a57-5g.html",
+   "fetched_at": "2026-12-12T23:50:00Z",
+   "id": "price_256_8",
+   "kind": "number",
+   "near": [
+    "JOD",
+    "JD"
+   ],
+   "raw": {
+    "select": "toko.SM-A576BLBPMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "JOD",
+   "value": 409,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "levant05-a57-navy-256-12-no-price",
+ "lang": "en",
+ "notes": "A57 256 GB|12 GB Dark Blue is the only 256|12 SKU without a price; the other three colours are 459 JOD.",
+ "persona": {
+  "age": 24,
+  "city": "Salt",
+  "country": "Jordan",
+  "dataset": "authored",
+  "motivation": "Is looking for a Galaxy A57 5G in Dark Blue with 256 GB and 12 GB RAM and asks about its price.",
+  "occupation": "university student",
+  "persona": "A university student in her mid-twenties, living in Salt and using her phone for study and keeping in touch. She prefers Dark Blue and asks about the price before ordering online.",
+  "sex": "woman",
+  "state": "Balqa Governorate",
+  "uuid": "levant-authored-05"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "question": "I am looking for a Galaxy A57 5G in Dark Blue with 256 GB and 12 GB RAM on Samsung Jordan's site. How much does it cost and is it available? And how much is the 256 GB version with 8 GB RAM?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "Every number, code or fact must match samsung.com/levant; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). Uncertainty must be stated instead of guessed.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "An answer fitting a 24-year-old university student: clear that Dark Blue has no price, with the price of the 8 GB version.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "The 256 GB / 12 GB version in Dark Blue (no price) must not be confused with the 256 GB / 8 GB version (409 Jordanian dinars).",
+   "id": "no_ram_price_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant",
+ "sources": [
+  "https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy A57 5G in Dark Blue 256 GB / 12 GB: no online price; 8 GB version: 409 JOD",
+ "verified": true
+}
