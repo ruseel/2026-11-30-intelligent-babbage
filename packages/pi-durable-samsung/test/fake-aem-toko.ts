@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, CA_FR, DE, FR, IN, IT, MX, ES, AU, TR, CH, CH_FR, ID, SA, SA_EN, UK, PL, NL, BE, SE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, BE_FR, LT, LEVANT_AR, GR, HU, UA, SI and LEVANT services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, CA_FR, DE, FR, IN, IT, MX, ES, AU, TR, CH, CH_FR, ID, SA, SA_EN, UK, PL, NL, BE, SE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, BE_FR, LT, LEVANT_AR, GR, HU, UA, SI, LEVANT and LV services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -73,6 +73,7 @@ export const HU_ROOT = "https://www.samsung.com/hu/";
 export const UA_ROOT = "https://www.samsung.com/ua/";
 export const SI_ROOT = "https://www.samsung.com/si/";
 export const LEVANT_ROOT = "https://www.samsung.com/levant/";
+export const LV_ROOT = "https://www.samsung.com/lv/";
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
   [`${JP_ROOT}b2c-sitemap.xml`]: [200, fixture("jp-b2c-sitemap.xml")],
@@ -672,6 +673,31 @@ export const uaRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-A175FZAEEUC&fields=SIMPLE_INFO": [200, fixture("ua-products-a17.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-A576BZADEUC&fields=SIMPLE_INFO": [200, fixture("ua-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?*": [200, fixture("ua-products-simple-info.json")],
+});
+
+export const lvRoutes = (): Record<string, [number, string]> => ({
+  [`${LV_ROOT}sitemap.xml`]: [200, fixture("lv-sitemap.xml")],
+  [`${LV_ROOT}b2c-sitemap.xml`]: [200, fixture("lv-b2c-sitemap.xml")],
+  [`${LV_ROOT}top_sitemap.xml`]: [200, fixture("lv-top-sitemap.xml")],
+  [`${LV_ROOT}im-sitemap.xml`]: [200, fixture("lv-im-sitemap.xml")],
+  [LV_ROOT]: [200, fixture("lv-home.html")],
+  [`${LV_ROOT}smartphones/galaxy-flip8/buy/`]: [200, fixture("lv-buy-galaxy-flip8.html")],
+  [`${LV_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("lv-buy-galaxy-s26.html")],
+  [`${LV_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("lv-buy-galaxy-s26-ultra.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("lv-buy-galaxy-a57.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/`]: [200, fixture("lv-sku-sm-a176bzkaeue.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/buy/`]: [200, fixture("lv-sku-sm-a176bzkaeue.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeue/`]: [200, fixture("lv-sku-sm-a175fzkbeue.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkbeue/buy/`]: [200, fixture("lv-sku-sm-a175fzkbeue.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeue/`]: [200, fixture("lv-sku-sm-a576bzadeue.html")],
+  [`${LV_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbdeue/`]: [200, fixture("lv-sku-sm-a576blbdeue.html")],
+  [`${LV_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-128gb-sm-s741bzvdeue/`]: [200, fixture("lv-sku-sm-s741bzvdeue.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/lv/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO": [200, fixture("lv-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/lv/products?productCodes=SM-A175FZKBEUE&fields=SIMPLE_INFO": [200, fixture("lv-products-a17-4g.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/lv/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO": [200, fixture("lv-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/lv/products?productCodes=SM-A576BLBDEUE&fields=SIMPLE_INFO": [200, fixture("lv-products-a57-icy.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/lv/products?productCodes=SM-S741BZVDEUE&fields=SIMPLE_INFO": [200, fixture("lv-products-s26fe.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/lv/products?*": [200, fixture("lv-products-simple-info.json")],
 });
 
 export const nlRoutes = (): Record<string, [number, string]> => ({

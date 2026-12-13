@@ -512,6 +512,16 @@ src/markets/levant/ LevantSamsungService, createLevantSamsungExtension(): samsun
                        store code jo). No trade-in: GPV sku-devices jor/jo and gbr/jo are 404/403; the absence is declared as
                        tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The Flip8, Flip9 and Fold8 are not
                        sold; the newest Flip with a buy page is the Flip7. Export "pi-durable-samsung/levant".
+src/markets/lv/        LvSamsungService, createLvSamsungExtension(): samsung_lv_search / samsung_lv_get_product for family buy
+                       pages (BC_GROUP), samsung_lv_search_sku_pages / samsung_lv_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: no family buy page; the A17 5G SM-A176B 128 GB per-SKU offer is 249 € and
+                       the A17 LTE SM-A175F 128 GB offer is 209 €, both inStock in Toko at 299 € / 249 € and 249.01 € / 209 €; there
+                       is no 256 GB A17; Galaxy A57 5G and Galaxy S26 FE: per-SKU offer price is the promotion price). EUR including
+                       21 % VAT (taxInfos lv-vat-tax 21). The site is in Latvian (lv-LV). No trade-in: LV values only come from
+                       servicesv2; GPV sku-devices lva/lv and gbr/lv are 404s; the absence is declared as tradeIn { kind: "none", ... }
+                       on the site entry (see site.ts TradeInSupport). The Flip8 family slug is galaxy-flip8 (not galaxy-z-flip8).
+                       Pink Gold and Silver Shadow have no online price on S26/S26+/S26 Ultra. The Flip9 is not sold.
+                       Export "pi-durable-samsung/lv".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

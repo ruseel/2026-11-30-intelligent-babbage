@@ -1847,9 +1847,50 @@ as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport).
 the newest Flip with a buy page is the Flip7 (buy 200, all SKUs unpriced). EN im-sitemap.xml carries 32 extra
 Flip8/Fold8/Fold8-Ultra per-SKU buy URLs that the AR sitemap lacks; they 301-redirect to the 404 family buy pages.
 
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant) — raw-crosscheck.json
+## Latvia suite (tasks-lv/) — raw-lv/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI and LEVANT
+Fetched 2026-12-12 21:13–23:55 UTC (2026-12-13 06:13–08:55 KST) with GET requests only, through `LvSamsungService`
+(`scripts/snapshot-lv.ts`, run 23:55 UTC): `lib_<family>_product.json` for galaxy-flip8, galaxy-s26 (also sells S26+ and
+S26 FE as model options), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-flip9 (404 `unknown_family`), plus galaxy-a17-5g (404 `unknown_family`: A17 has no family buy
+page), `lib_search.json`, and per-SKU saves for SM-A176BZKAEUE (A17 5G Black 128 GB: schema.org offer 249 EUR, Toko
+299/249 EUR inStock), SM-A175FZKBEUE (A17 4G Black 128 GB: offer 209 EUR, Toko 249.01/209 EUR inStock),
+SM-A576BZADEUE (A57 Gray 256 GB: offer 569 EUR, Toko 659/569 EUR inStock), SM-A576BLBDEUE (A57 Icyblue 256 GB: offer
+659 EUR, Toko 659 EUR with no promotionPrice — the buy page promo equals the list price there) and SM-S741BZVDEUE
+(S26 FE Blueberry 128 GB: offer 699 EUR, Toko 799/699 EUR inStock).
+36 facts, all verified. Source URLs: www.samsung.com/lv/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/lv/products?fields=SIMPLE_INFO`. Prices are EUR including
+21 % VAT (`taxInfos`: lv-vat-tax 21). The base language is Latvian (lv-LV). The buy pages' `bcNewHyvStoreDomain`
+host is `api.shop.samsung.com`; `p1-smn3-api-cdn.shop.samsung.com` answers Toko identically (200) but is not in the
+service allow-list, and `p1-smi-api-cdn.shop.samsung.com` answers 400 for `/v2/lv`; both are asserted rejected in
+`lv.test.ts`.
+
+Unpriced colours are skeleton Toko entries (no code, price or stock), not ARCHIVED listings: S26 Pink Gold and Silver
+Shadow have no price in either size, S26+ Pink Gold has no price in either size, and S26 Ultra Pink Gold and Silver
+Shadow have no price in any size; the tasks frame them as "no online price", never citing a number. S26 Ultra White
+has no 1 TB SKU. A57 5G is sold only in 128 GB|8 GB (579/489 EUR) and 256 GB|8 GB (659/569 EUR, except Awesome Icyblue
+256 GB whose promo equals its 659 EUR list); there is no 512 GB and no 12 GB RAM in Latvia, and its colour axis is
+OPT-027 (other models use OPT-031). A17 is 128 GB only, with no 256 GB variant and no family buy page; it is sold only
+through per-SKU pages, whose schema.org offers carry the promo price (unlike KZ, where A17 per-SKU pages had no offers).
+S26 FE per-SKU pages also carry Product+offers (unlike KZ). The Flip9 has no buy page (404) and 0 sitemap entries; the
+current Flip model is the Flip8.
+
+Not graded: trade-in amounts per device (LV is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+lva/lv and gbr/lv return 404 Resource not found; the only public figure is the buy pages' tradeInDiscountPrice
+headline — 805 EUR on Flip8, 885 EUR on S26 Ultra, 209 EUR on A57 — with tradeInText "Iemaksas vērtība līdz 665 €" on
+Flip8/S26/S26 Ultra and "Ar atpirkumu ietaupi līdz 209€ uzreiz." on A57), installments beyond the 24-month EIP fact, and offers.
+The LV personas are authored (`personas/authored-lv.json`): there is no Nemotron-Personas Latvia dataset on Hugging
+Face (the API returns 401 and the datasets-server 401 as of 2026-12-12); sampling was not possible, so 7 personas
+were written for the suite.
+
+The branch adds `lva` to crosscheck-raw.ts's ALLOWED exchange group, following the TW/PT/KZ branch precedent (their
+branches added twn/prt/kaz to fetch the same 404 proof, and the merges dropped those tokens — the merge should drop
+`lva` the same way, the digest entry persists). The first LV run had one stale Lithuanian `contains:` select in lv06
+(`galite sutaupyti iki 665 €`, fixed to `Iemaksas vērtība līdz 665 €` in the task); the second run had one transient
+Akamai 403 on the Flip9 buy page (404 on retry); the third run reached 34/34, all match.
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT and LV
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -1861,7 +1902,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). Merged digest: 1423 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). Merged digest: 1457 entries.
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/
