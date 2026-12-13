@@ -493,6 +493,16 @@ src/markets/ua/        UaSamsungService, createUaSamsungExtension(): samsung_ua_
                        sku-devices ukr/ua and gbr/ua are 404s; the absence is declared as tradeIn { kind: "none", ... } on the site
                        entry (see site.ts TradeInSupport). The Flip8 is not sold online (its /buy/ is a 404); the Flip9 is not
                        sold. Export "pi-durable-samsung/ua".
+src/markets/si/        SiSamsungService, createSiSamsungExtension(): samsung_si_search / samsung_si_get_product for family buy
+                       pages (BC_GROUP), samsung_si_search_sku_pages / samsung_si_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: schema.org Product with a sku but no offer; Toko has no entry for any of
+                       its 10 codes; Galaxy S26 FE per-SKU pages DO carry a schema.org offer, e.g. Blueberry 256 GB 899 EUR
+                       inStock; Galaxy A57 5G: per-SKU offer price is the list price, 659 EUR for 256 GB). EUR including 22 % VAT
+                       (taxInfos si-vat-tax 22). The site is in Slovenian (sl-SI, pages under /si/; AEM siteCode and Toko store
+                       code are both si). No trade-in: SI values only come from servicesv2; GPV sku-devices svn/si and gbr/si are
+                       404s; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see site.ts
+                       TradeInSupport). Unpriced SKUs are codeless in Toko (no entry at all), never ARCHIVED: the tasks frame them
+                       as "no online price", never citing a number. The Flip9 is not sold. Export "pi-durable-samsung/si".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

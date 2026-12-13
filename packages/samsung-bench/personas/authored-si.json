@@ -1,0 +1,90 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Slovenia suite (tasks-si). As of 2026-12-13 there is no nvidia Nemotron-Personas-Slovenia dataset on Hugging Face (the datasets-server returns 401 and the catalog search returns no Slovenia dataset), so the personas were authored in Slovenian instead of sampled.",
+ "personas": [
+  {
+   "age": 27,
+   "city": "Ljubljana",
+   "country": "Slovenija",
+   "id": "si-authored-01",
+   "motivation": "Želim nov preklopni telefon, ki dobro fotografira, se prilega v žep in omogoča pregled obvestil na zunanjem zaslonu",
+   "occupation": "grafična oblikovalka",
+   "persona": "Sem grafična oblikovalka, stara 27 let, živim v Ljubljani. Telefon uporabljam za fotografiranje svojega dela in pregled obvestil čez dan. Zanima me Galaxy Z Flip8, ker je preklopni in dela selfije z glavno kamero. Želim izvedeti, koliko stane različica 256 GB v barvi Grafitna, ali je na zalogi in katere barve imajo ceno pri tej različici.",
+   "sex": "ženska",
+   "state": "Ljubljana",
+   "uuid": "si-authored-01"
+  },
+  {
+   "age": 34,
+   "city": "Maribor",
+   "country": "Slovenija",
+   "id": "si-authored-02",
+   "motivation": "Želim nov paradni telefon z dobro kamero in dolgo življenjsko dobo baterije",
+   "occupation": "programski inženir",
+   "persona": "Sem programski inženir, star 34 leta, živim v Mariboru. Telefon uporabljam za delo in fotografiranje. Zanima me Galaxy S26 256 GB v barvi Črna: koliko stane, ali je na zalogi, ali ima ceno različica 512 GB in koliko stane Galaxy S26+ 256 GB v barvi Bela.",
+   "sex": "moški",
+   "state": "Maribor",
+   "uuid": "si-authored-02"
+  },
+  {
+   "age": 24,
+   "city": "Celje",
+   "country": "Slovenija",
+   "id": "si-authored-03",
+   "motivation": "Želim cenovno ugoden telefon z dobro kamero za študij in družbena omrežja",
+   "occupation": "študentka",
+   "persona": "Sem študentka, stara 24 leta, živim v Celju. Telefon uporabljam za študij, fotografiranje in družbena omrežja. Zanima me Galaxy A57 5G 256 GB | 8 GB v barvi Izjemna mornarsko modra: koliko stane, ali je na zalogi, katere barve imajo ceno in ali ima ceno različica 512 GB | 12 GB.",
+   "sex": "ženska",
+   "state": "Celje",
+   "uuid": "si-authored-03"
+  },
+  {
+   "age": 41,
+   "city": "Kranj",
+   "country": "Slovenija",
+   "id": "si-authored-04",
+   "motivation": "Želim zanesljiv telefon z velikim zaslonom za delo in družino",
+   "occupation": "učitelj",
+   "persona": "Sem učitelj, star 41 let, živim v Kranju. Telefon uporabljam za delo, organizacijo in fotografiranje družine. Zanima me Galaxy S26 FE 256 GB v barvi Grafitna: koliko stane, ali je na zalogi, katere barve imajo ceno in koliko stane različica 128 GB v barvi Grafitna.",
+   "sex": "moški",
+   "state": "Kranj",
+   "uuid": "si-authored-04"
+  },
+  {
+   "age": 52,
+   "city": "Koper",
+   "country": "Slovenija",
+   "id": "si-authored-05",
+   "motivation": "Želim preprost in zanesljiv telefon za vsakdanjo rabo",
+   "occupation": "medicinska sestra",
+   "persona": "Sem medicinska sestra, stara 52 leti, živim v Kopru. Telefon uporabljam za klice, sporočila in fotografije vnukov. Zanima me Galaxy A17 5G 256 GB v barvi Črna: koliko stane in ali ga je mogoče kupiti na spletu.",
+   "sex": "ženska",
+   "state": "Koper",
+   "uuid": "si-authored-05"
+  },
+  {
+   "age": 58,
+   "city": "Novo mesto",
+   "country": "Slovenija",
+   "id": "si-authored-06",
+   "motivation": "Želim zamenjati stari telefon za nov preklopni telefon in izvedeti, koliko je vreden odkup stare naprave",
+   "occupation": "upokojeni javni uslužbenec",
+   "persona": "Sem upokojeni javni uslužbenec, star 58 let, živim v Novem mestu. Galaxy S21 uporabljam že dolgo in želim preiti na Galaxy Z Flip8. Želim izvedeti, koliko dobim za staro napravo in kdaj izvem znesek, ki mi ga dajo zanjo.",
+   "sex": "moški",
+   "state": "Novo mesto",
+   "uuid": "si-authored-06"
+  },
+  {
+   "age": 31,
+   "city": "Velenje",
+   "country": "Slovenija",
+   "id": "si-authored-07",
+   "motivation": "Želim najnovejši preklopni telefon in me zanima, kdaj pride na trg",
+   "occupation": "novinarka",
+   "persona": "Sem novinarka, stara 31 let, živim v Velenju. Spremljam nove tehnologije in želim kupiti Galaxy Z Flip9. Želim izvedeti, koliko stane, v katerih barvah je na voljo in ali je na zalogi.",
+   "sex": "ženska",
+   "state": "Velenje",
+   "uuid": "si-authored-07"
+  }
+ ]
+}

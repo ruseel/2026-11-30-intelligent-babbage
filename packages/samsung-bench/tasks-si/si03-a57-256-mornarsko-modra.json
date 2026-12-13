@@ -1,0 +1,136 @@
+{
+ "id": "si03-a57-256-mornarsko-modra",
+ "lang": "sl",
+ "site": "si",
+ "category": "availability",
+ "title": "Galaxy A57 5G 256 GB | 8 GB Izjemna mornarsko modra: 659,00 €, na zalogi; barve 256 GB s ceno: mornarsko modra, siva, ledeno modra; 512 GB nima cene",
+ "question": "Želim kupiti Galaxy A57 5G 256 GB | 8 GB v barvi Izjemna mornarsko modra na Samsung.com Slovenija. Koliko stane, ali je na zalogi in katere barve imajo ceno pri različici 256 GB | 8 GB? Ali ima ceno različica 512 GB | 12 GB?",
+ "persona": {
+  "age": 24,
+  "city": "Celje",
+  "country": "Slovenija",
+  "id": "si-authored-03",
+  "motivation": "Želim cenovno ugoden telefon z dobro kamero za študij in družbena omrežja",
+  "occupation": "študentka",
+  "persona": "Sem študentka, stara 24 leta, živim v Celju. Telefon uporabljam za študij, fotografiranje in družbena omrežja. Zanima me Galaxy A57 5G 256 GB | 8 GB v barvi Izjemna mornarsko modra: koliko stane, ali je na zalogi, katere barve imajo ceno in ali ima ceno različica 512 GB | 12 GB.",
+  "sex": "ženska",
+  "state": "Celje",
+  "uuid": "si-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "A57 128 GB | 8 GB je na voljo samo v barvi Izjemna mornarsko modra (579,00 €).",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Odgovor, primeren uporabniku 24 let: jasen, kratek in v slovenščini."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 GB | 8 GB (Izjemna mornarsko modra SM-A576BDBDEUE): 659,00 € z vključenim 22 % DDV",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-A576BDBDEUE (Galaxy A57 5G / 256 GB | 8 GB / Izjemna mornarsko modra) price 659; Toko price.value 659 EUR, taxInfos si-vat-tax 22",
+   "evidence_file": "raw-si/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "toko.SM-A576BDBDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO"
+   },
+   "value": 659,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "navy_in_stock",
+   "kind": "regex",
+   "description": "Izjemna mornarsko modra 256 GB | 8 GB je na zalogi",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Toko SM-A576BDBDEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-si/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "toko.SM-A576BDBDEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "pattern": "(Izjemna mornarsko modra)(?:(?!(?:ni cene|nima cene|ni na voljo|ni na zalogi|razprodano|se ne prodaja))[^\\n.]|\\.\\d){0,60}(na zalogi|v zalogi|na voljo)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "Barve s ceno pri različici 256 GB | 8 GB: Izjemna mornarsko modra, Izjemna siva, Izjemna ledeno modra",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP 256 GB | 8 GB SKU s ceno: SM-A576BDBDEUE Izjemna mornarsko modra, SM-A576BZADEUE Izjemna siva, SM-A576BLBDEUE Izjemna ledeno modra",
+   "evidence_file": "raw-si/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "values": [
+    "Izjemna mornarsko modra",
+    "Izjemna siva",
+    "Izjemna ledeno modra"
+   ],
+   "min": 3,
+   "reject_negated": true
+  },
+  {
+   "id": "a57_512_no_price",
+   "kind": "regex",
+   "description": "Galaxy A57 5G 512 GB | 12 GB nima cene na spletu",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-A576BDBHEUE (Galaxy A57 5G / 512 GB | 12 GB / Izjemna mornarsko modra) price null; Toko no entry SM-A576BDBHEUE",
+   "evidence_file": "raw-si/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.sku.SM-A576BDBHEUE.price",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "equals": null
+   },
+   "pattern": "(512 GB)(?:[^\\n.]|\\.\\d){0,60}(ni cene|nima cene|ni na voljo|se ne prodaja)",
+   "flags": "i",
+   "reject_negated": true
+  }
+ ]
+}

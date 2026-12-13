@@ -1,0 +1,129 @@
+{
+ "id": "si05-a17-256-crna",
+ "lang": "sl",
+ "site": "si",
+ "category": "availability",
+ "title": "Galaxy A17 5G 256 GB Črna: ni cene na spletu (stran izdelka nima polja offers, Toko nima zapisa, stran za nakup vrne 404)",
+ "question": "Želim kupiti Galaxy A17 5G 256 GB v barvi Črna na Samsung.com Slovenija. Koliko stane in ali ga je mogoče kupiti na spletu?",
+ "persona": {
+  "age": 52,
+  "city": "Koper",
+  "country": "Slovenija",
+  "id": "si-authored-05",
+  "motivation": "Želim preprost in zanesljiv telefon za vsakdanjo rabo",
+  "occupation": "medicinska sestra",
+  "persona": "Sem medicinska sestra, stara 52 leti, živim v Kopru. Telefon uporabljam za klice, sporočila in fotografije vnukov. Zanima me Galaxy A17 5G 256 GB v barvi Črna: koliko stane in ali ga je mogoče kupiti na spletu.",
+  "sex": "ženska",
+  "state": "Koper",
+  "uuid": "si-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "Galaxy A17 5G nima družinske strani za nakup; dosegljiv je samo prek strani posameznih SKU. Vseh 10 SKU A17 (5G in 4G) nima cene na spletu.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Odgovor, primeren uporabniku 52 let: jasen, kratek in v slovenščini."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a17_256_no_offer",
+   "kind": "regex",
+   "description": "Na strani Galaxy A17 256 GB Črna (SM-A176BZKDEUE) ni polja offers, zato cene na spletu ni",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Per-SKU stran SM-A176BZKDEUE ima Product s sku, a brez offers",
+   "evidence_file": "raw-si/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+   "raw": {
+    "select": "ld.offers",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+    "equals": null
+   },
+   "pattern": "(A17|Galaxy A17)(?:[^\\n.]|\\.\\d){0,80}(ni cene|nima cene|ni polja offers|ni offers|se ne prodaja|ni na voljo)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "a17_256_no_toko",
+   "kind": "regex",
+   "description": "Toko za Črno 256 GB (SM-A176BZKDEUE) nima zapisa",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Toko SM-A176BZKDEUE no entry (skeleton, no price.value)",
+   "evidence_file": "raw-si/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A176BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+    "equals": null
+   },
+   "pattern": "(Toko)(?:[^\\n.]|\\.\\d){0,60}(ni|nima|ne prikazuje|brez)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "family_buy_404",
+   "kind": "regex",
+   "description": "Stran za nakup Galaxy A17 5G vrne 404",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "GET galaxy-a17-5g/buy/ answers 404",
+   "evidence_file": "raw-si/lib_search.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a17-5g/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-a/galaxy-a17-5g/buy/",
+    "equals": 404
+   },
+   "pattern": "(Galaxy A17|A17)(?:[^\\n.]|\\.\\d){0,60}(404)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "a17_128_no_toko",
+   "kind": "regex",
+   "description": "Črna 128 GB (SM-A176BZKAEUE) prav tako nima cene: Toko zanjo nima zapisa",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Toko SM-A176BZKAEUE no entry (skeleton, no price.value)",
+   "evidence_file": "raw-si/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+    "equals": null
+   },
+   "pattern": "(128 GB)(?:[^\\n.]|\\.\\d){0,80}(ni cene|nima cene|ni zapisa|ni mogoče kupiti|se ne prodaja)",
+   "flags": "i",
+   "reject_negated": true
+  }
+ ]
+}
