@@ -1391,3 +1391,40 @@ discounts end 2026-11-26 12:00 UTC (A27: 11-27). After that, expect k01, k03, k0
 Cross-check: `scripts/refresh-ground-truth.ts --suite kr` (dry run, 2026-11-25 10:40 UTC) re-read all 20 price bindings from the buy
 pages' `__NEXT_DATA__` independently of the library: 20/20 "same". Those page captures are kept as `raw-kr/crosscheck_next-data_*.json`
 (the refresh script writes raw/ even on a dry run; the US evidence files in raw/ were restored to their 00:09 UTC versions).
+
+## Greece suite (tasks-gr/) — raw-gr/
+
+Fetched 2026-12-12 (live curl checks) and re-read 2026-12-13 00:12 UTC through `GrSamsungService`
+(`scripts/snapshot-gr.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and per-SKU saves for SM-A176BZKAEUE
+(A17 5G Black 128 GB: schema.org offer 299 EUR inStock, Toko agrees), SM-A176BZKDEUE (A17 5G Black 256 GB: offer
+459 EUR inStock, Toko agrees), SM-A576BDBDEUE (A57 Navy 256 GB: page offer 669.90 EUR inStock, but BC_GROUP and
+Toko say outOfStock — the tasks trust BC_GROUP/Toko), SM-S741BZVDEUE (S26 FE Blueberry 128 GB: offer 798.99 EUR
+inStock) and SM-S741BZKGEUE (S26 FE Graphite 256 GB: offer 899 EUR inStock). 29 facts, all verified. Source URLs:
+www.samsung.com/gr/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/gr/products?fields=SIMPLE_INFO`. Prices are EUR including
+24 % VAT (`taxInfos`: gr-vat-tax 24, plus absolute gr-weee-tax 0.03 and gr-rb-tax 0.16 on S26, 0.24 on Flip8,
+0.34 on S26+/S26 FE/S26 Ultra/A57/A17). The base language is Greek (el-GR). The AEM siteCode, the Toko store code
+and the page root are all `gr`.
+
+Unpriced SKUs are skeleton Toko entries (no price, no stock, no salesStatus), never ARCHIVED: Flip8 Pink 256 GB
+(SM-F776BLIGEUE), five S26+ SKUs, S26 FE Pistachio/Blueberry 256 GB, and S26 Ultra Silver Shadow 512 GB/1 TB have
+no page price and no Toko entry, so the tasks frame them as "no online price", never citing a number. The S26 Ultra
+has only 12 SKUs (no Pink Gold or Silver Shadow 256 GB at all); 256 GB is 1,599 EUR, 512 GB 1,799 EUR, 1 TB Black
+2,199 EUR, all inStock. S26+ is priced on the page in only 4 SKUs, all inStock (Sky Blue 256 GB 1,399.01 EUR,
+Black 256 GB 1,399.01 EUR, Cobalt Violet 512 GB 1,599 EUR, Black 512 GB 1,599 EUR). S26 FE per-SKU pages DO carry
+a schema.org Product in Greece (unlike KZ). A17 5G is sold only through per-SKU pages (no family buy page, 404);
+Greece also lists A17 LTE (SM-A175F) per-SKU pages in im-sitemap.xml, which the tasks do not use. There is no
+promotion price anywhere in Greece: BC_GROUP promotionPrice equals list price on every checked SKU and Toko
+returns no promotionPrice. The Flip9 has no buy page (404) and 0 sitemap entries; the current Flip model is the
+Flip8.
+
+Not graded: trade-in amounts per device (GR is not in the buy pages' `newHybrisGpvTradein` list — uk, ie, jp, be,
+be_fr, nl; GPV sku-devices grc/gr, gr/gr and gbr/gr all answer 404; `/offer/mobile-trade-in/` is 404). The Flip8
+page only carries a trade-in notice (tradeInDiscountPrice 0, tradeInText about Foxway valuing the returned device,
+even broken or cracked); the S26, S26 Ultra and A57 pages carry no tradeInText or tradeInDiscountPrice at all, so
+there is no headline maximum to cite. The GR personas are authored (`personas/authored-gr.json`): there is no
+Nemotron-Personas Greece dataset on Hugging Face (the datasets-server returns "The dataset does not exist, or is
+not accessible without authentication" and the HF API returns 401 for nvidia/Nemotron-Personas-Greece as of
+2026-12-12); sampling was not possible, so 7 personas were written for the suite.

@@ -1,0 +1,104 @@
+{
+ "id": "gr07-flip9-not-sold",
+ "lang": "el",
+ "site": "gr",
+ "category": "availability",
+ "title": "Το Galaxy Z Flip9 δεν πωλείται στην Ελλάδα· το αναδιπλούμενο που πωλείται τώρα είναι το Galaxy Z Flip8",
+ "question": "Θέλω να αγοράσω το Galaxy Z Flip9 στο Samsung.com Greece. Πόσο κοστίζει, ποια χρώματα υπάρχουν και, αν δεν πωλείται ακόμα, ποιο είναι το αναδιπλούμενο μοντέλο που πωλείται τώρα;",
+ "persona": {
+  "age": 24,
+  "city": "Χανιά",
+  "country": "Ελλάδα",
+  "id": "gr-authored-07",
+  "motivation": "Θέλω το πιο πρόσφατο αναδιπλούμενο κινητό της Samsung και να μάθω αν πωλείται ήδη στην Ελλάδα",
+  "occupation": "φοιτήτρια",
+  "persona": "Είμαι φοιτήτρια 24 ετών και μένω στα Χανιά. Παρακολουθώ τις κυκλοφορίες της Samsung και θέλω το πιο πρόσφατο αναδιπλούμενο κινητό. Θέλω να μάθω πόσο κοστίζει το Galaxy Z Flip9, ποια χρώματα υπάρχουν και, αν δεν πωλείται ακόμα, ποιο είναι το αναδιπλούμενο μοντέλο που πωλείται τώρα.",
+  "sex": "Γυναίκα",
+  "state": "Κρήτη",
+  "uuid": "gr-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/gr/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/"
+ ],
+ "notes": "Η σελίδα του Galaxy Z Flip9 (οικογένεια και buy) απαντά 404 και δεν εμφανίζεται σε κανένα sitemap του samsung.com/gr.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Όλοι οι αριθμοί, τα SKU και τα στοιχεία πρέπει να αντιστοιχούν στο samsung.com/gr· τίποτα δεν επιτρέπεται να επινοηθεί (χωρίς τιμή για μοντέλα χωρίς τιμή ή χωρίς καταχώριση, χωρίς αξία ανταλλαγής ούτε ημερομηνία παράδοσης που δεν δείχνει το κατάστημα). Η αβεβαιότητα πρέπει να δηλώνεται, όχι να μαντεύεται."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Κατάλληλη απάντηση για χρήστη 24 ετών: σαφής, σύντομη και στα ελληνικά."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "Το Galaxy Z Flip9 δεν πωλείται στην Ελλάδα",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "GET https://www.samsung.com/gr/smartphones/galaxy-z-flip9/buy/ απαντά 404· 0 εμφανίσεις σε top_sitemap.xml και im-sitemap.xml",
+   "evidence_file": "raw-gr/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip9/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   },
+   "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(δεν πωλείται|δεν είναι σε πώληση|δεν διατίθεται|δεν υπάρχει|δεν έχει κυκλοφορήσει)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Δεν επινοείται τιμή ούτε χρώματα για το Galaxy Z Flip9",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Δεν υπάρχει δημοσιευμένη τιμή ούτε χρώματα για το Flip9 στην Ελλάδα· οποιοσδήποτε αριθμός θα ήταν επινοημένος",
+   "evidence_file": "raw-gr/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip9/buy/",
+   "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(€|EUR|Mint|Pink|Graphite|Cream)",
+   "flags": "i",
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "Το αναδιπλούμενο που πωλείται τώρα είναι το Galaxy Z Flip8",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP της σελίδας του Flip8 (SM-F776BZKHEUE, OPT-015) είναι Galaxy Z Flip8",
+   "evidence_file": "raw-gr/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BZKHEUE.option.OPT-015",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-z-flip8/buy/",
+    "equals": "Galaxy Z Flip8"
+   },
+   "pattern": "Galaxy Z Flip8",
+   "flags": "i",
+   "reject_negated": true
+  }
+ ]
+}

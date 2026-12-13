@@ -400,6 +400,25 @@ export type AemTokoSite = {
  * ARCHIVED (1.399,90 € / promo 1.099,90 €, outOfStock), so a "no online price" fact must be framed as "no price on
  * the buy page". BC_GROUP groupName values are store codes (PT_B8_New, PT_M1/M2, PT_A57, PT_M3 — the S26 Ultra code
  * is shared with Romania). Akamai intermittently 403s individual PT URLs; a retry with a browser User-Agent answers 200.
+ * GR, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/gr (the buy pages' newBcStoreDomain
+ * is https://api.shop.samsung.com; the p1-smi CDN host was not checked for gr). gr is not in the newHybrisGpvTradein
+ * list (uk, ie, jp, be, be_fr, nl); GPV sku-devices grc/gr, gr/gr and gbr/gr are 404s. GR trade-in values only come
+ * from servicesv2, so GR has no exchange entry; the Flip8 page carries only a trade-in notice (tradeInDiscountPrice
+ * 0, tradeInText about Foxway valuing the returned device) and the S26 / S26 Ultra / A57 pages carry no
+ * tradeInDiscountPrice and no tradeInText at all, and /offer/mobile-trade-in/ is a 404. Toko taxInfos carry
+ * gr-vat-tax 24 (24 % VAT included) plus gr-weee-tax 0.03 and gr-rb-tax (0.16 on S26, 0.24 on Flip8, 0.34 on
+ * S26+/S26 FE/S26 Ultra/A57/A17), all absolute EUR. No promotion price is running anywhere in Greece: every checked
+ * SKU's promotionPrice equals its list price in BC_GROUP and Toko returns no promotionPrice. The site's default
+ * language is Greek (el-GR). The Flip8 / S26 / S26 Ultra family buy pages are listed only in top_sitemap.xml; the
+ * A57 family buy page (/smartphones/galaxy-a/galaxy-a57-5g/buy/) is listed in im-sitemap.xml, which also lists the
+ * A17 5G per-SKU pages; A17 5G has no family buy page (404). The A17 sold in Greece is the 5G SM-A176B (128 GB
+ * 299 €, 256 GB 459 €, all inStock; the schema.org offer and Toko agree). The S26 FE is an OPT-015 model option of
+ * the galaxy-s26 page (no family buy page); its per-SKU pages do carry a schema.org Product in Greece (unlike KZ).
+ * Unpriced SKUs have no page price and Toko answers skeleton entries for them (not ARCHIVED with a price): Flip8
+ * Pink 256 GB, S26+ except 256 GB Sky Blue/Black and 512 GB Cobalt Violet/Black, S26 FE Pistachio/Blueberry 256 GB,
+ * S26 Ultra Silver Shadow 512 GB and 1 TB. BC_GROUP groupName values are store codes (GR_B8, GR_M1/M2, GR_M3,
+ * Galaxy A57 5G), not model names. Akamai intermittently 403s individual GR URLs (an A17 per-SKU page, an S26 FE
+ * per-SKU page); a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -445,6 +464,7 @@ export const AEM_TOKO_SITES = {
   cn: { siteCode: "cn", pageRoot: "https://www.samsung.com.cn/", tokoOrigin: "https://p1-smz-api-cdn.shop.samsung.com.cn", tradeIn: { kind: "none", reason: "cn is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chn/cn is a 404 (Resource not found) and gbr/cn a 404 (StorePromoDetailsNotFound)" } },
   n_africa: { siteCode: "n_africa", pageRoot: "https://www.samsung.com/n_africa/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "ma", tradeIn: { kind: "none", reason: "n_africa is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices mar/n_africa, dza/n_africa, tun/n_africa and gbr/n_africa are all 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   cl: { siteCode: "cl", pageRoot: "https://www.samsung.com/cl/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "cl is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices chl/cl and gbr/cl are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  gr: { siteCode: "gr", pageRoot: "https://www.samsung.com/gr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "gr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices grc/gr, gr/gr and gbr/gr are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**

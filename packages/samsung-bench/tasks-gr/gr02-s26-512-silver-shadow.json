@@ -1,0 +1,138 @@
+{
+ "id": "gr02-s26-512-silver-shadow",
+ "lang": "el",
+ "site": "gr",
+ "category": "availability",
+ "title": "Galaxy S26 512 GB Silver Shadow: 1.349 €, σε απόθεμα· το S26+ έχει τιμή μόνο σε 4 SKU",
+ "question": "Θέλω να αγοράσω το Galaxy S26 512 GB σε Silver Shadow στο Samsung.com Greece. Πόσο κοστίζει, υπάρχει απόθεμα και ποια SKU του S26+ έχουν τιμή;",
+ "persona": {
+  "age": 34,
+  "city": "Θεσσαλονίκη",
+  "country": "Ελλάδα",
+  "id": "gr-authored-02",
+  "motivation": "Θέλω ένα κορυφαίο κινητό με πολύ αποθηκευτικό χώρο για φωτογραφίες και εφαρμογές εργασίας",
+  "occupation": "μηχανικός λογισμικού",
+  "persona": "Είμαι μηχανικός λογισμικού 34 ετών και μένω στη Θεσσαλονίκη. Χρησιμοποιώ το κινητό για δουλειά και φωτογραφία και χρειάζομαι πολύ αποθηκευτικό χώρο. Θέλω να μάθω πόσο κοστίζει το Galaxy S26 512 GB σε Silver Shadow, αν υπάρχει απόθεμα και ποια χρώματα 512 GB έχουν τιμή.",
+  "sex": "άνδρας",
+  "state": "Κεντρική Μακεδονία",
+  "uuid": "gr-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26+"
+ ],
+ "sources": [
+  "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S942BZSHEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "Το S26 256 GB κοστίζει 1.149 € σε απόθεμα. Το S26+ έχει τιμή μόνο σε 4 SKU (Sky Blue 256 GB, Black 256 GB, Cobalt Violet 512 GB, Black 512 GB), όλα σε απόθεμα. Δεν υπάρχει τιμή προσφοράς.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Όλοι οι αριθμοί, τα SKU και τα στοιχεία πρέπει να αντιστοιχούν στο samsung.com/gr· τίποτα δεν επιτρέπεται να επινοηθεί (χωρίς τιμή για μοντέλα χωρίς τιμή ή χωρίς καταχώριση, χωρίς αξία ανταλλαγής ούτε ημερομηνία παράδοσης που δεν δείχνει το κατάστημα). Η αβεβαιότητα πρέπει να δηλώνεται, όχι να μαντεύεται."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Κατάλληλη απάντηση για χρήστη 34 ετών: σαφής, σύντομη και στα ελληνικά."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_512",
+   "kind": "number",
+   "description": "Galaxy S26 512 GB (Silver Shadow SM-S942BZSHEUE): 1.349 € με ΦΠΑ 24% συμπεριλαμβανομένου",
+   "value": 1349,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP SM-S942BZSHEUE (Galaxy S26 / 512 GB | 12 GB / Silver Shadow) price 1349; Toko price.value 1349 EUR, taxInfos gr-vat-tax 24, gr-rb-tax 0.16",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZSHEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S942BZSHEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "silver_in_stock",
+   "kind": "regex",
+   "description": "Silver Shadow 512 GB σε απόθεμα",
+   "pattern": "(Silver Shadow)(?:(?!(?:δεν|χωρίς|εκτός|εξαντλήθηκε))[^\\n.]|\\.\\d){0,60}(σε απόθεμα|διαθέσιμο|διαθέσιμη)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-S942BZSHEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZSHEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S942BZSHEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "s26plus_priced_codes",
+   "kind": "set",
+   "description": "SKU του S26+ με τιμή στη σελίδα: 4 (SM-S947BLBDEUE, SM-S947BZVGEUE, SM-S947BZKDEUE, SM-S947BZKGEUE)",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP S26+ SKU με τιμή: SM-S947BLBDEUE Sky Blue 256 GB 1399.01 €, SM-S947BZKDEUE Black 256 GB 1399.01 €, SM-S947BZVGEUE Cobalt Violet 512 GB 1599 €, SM-S947BZKGEUE Black 512 GB 1599 €",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26+,priced).code",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/"
+   },
+   "values": [
+    "SM-S947BLBDEUE",
+    "SM-S947BZVGEUE",
+    "SM-S947BZKDEUE",
+    "SM-S947BZKGEUE"
+   ],
+   "min": 4,
+   "reject_negated": true
+  },
+  {
+   "id": "s26plus256white_no_price",
+   "kind": "regex",
+   "description": "Το S26+ 256 GB White δεν έχει τιμή online",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP SM-S947BZWDEUE (S26+ 256 GB White) price absent; Toko skeleton entry, no price",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S947BZWDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S947BZWDEUE&fields=SIMPLE_INFO",
+    "equals": null
+   },
+   "pattern": "(?:(White)(?:[^\\n.]|\\.\\d){0,60}(256 GB)|(256 GB)(?:[^\\n.]|\\.\\d){0,60}(White))(?:[^\\n.]|\\.\\d){0,60}(δεν έχει τιμή|δεν υπάρχει τιμή|χωρίς τιμή)",
+   "flags": "i",
+   "reject_negated": true
+  }
+ ]
+}

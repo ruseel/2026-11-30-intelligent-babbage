@@ -1120,6 +1120,29 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Greece suite (`--suite gr`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-gr/`, `site: "gr"`, not part of `--suite all`. The pi-durable
+adapter routes it to `GrSamsungService` + `createGrSamsungExtension()` (`samsung_gr_search`, `samsung_gr_get_product`,
+`samsung_gr_search_sku_pages`, `samsung_gr_get_sku_page`) with its own limiter and cache scope. Like ES/RO, GR is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `grc/gr`, `gr/gr` and `gbr/gr` answer 404.
+The judge prompt names samsung.com/gr and EUR including 24 % VAT.
+
+7 Greek tasks (`lang: "el"`), personas authored (`personas/authored-gr.json`: there is no Nemotron-Personas Greece dataset on
+Hugging Face as of 2026-12-12 — the datasets-server answers "The dataset does not exist"):
+- gr01: Galaxy Z Flip8 256 GB Mint is 1.349 € in stock; Pink 256 GB has no online price (no page price, no Toko entry).
+- gr02: Galaxy S26 512 GB Silver Shadow is 1.349 € in stock; S26+ is priced on the page in only 4 SKUs.
+- gr03: Galaxy A57 5G 256 GB Awesome Gray is 669,90 € in stock; there is no 512 GB in Greece.
+- gr04: S26 FE 256 GB Graphite is 899 € in stock; Pistachio and Blueberry 256 GB have no online price.
+- gr05: Galaxy A17 5G 128 GB Black is 299 € in stock; the 256 GB variants are 459 €.
+- gr06: trade-in for an old phone towards a Flip8: no quote and no headline maximum — the Flip8 page only carries a Foxway trade-in notice (tradeInDiscountPrice 0) and the other buy pages carry no trade-in text at all.
+- gr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Greek euro notation ("1.349,00 €") and Greek negations (δεν υπάρχει, δεν πωλείται, εκτός αποθέματος, εξαντλήθηκε).
+No promotion price is running anywhere in Greece, and the S26 Ultra has only 12 SKUs (no Pink Gold or Silver Shadow 256 GB at all).
+Fixtures: `test/fixtures/{reference,wrong}-answers-gr.json`; tests: `test/suites-gr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-gr.ts` (GET only), then `npm run validate -- --suite gr`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

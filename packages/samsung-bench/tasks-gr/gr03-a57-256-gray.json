@@ -1,0 +1,158 @@
+{
+ "id": "gr03-a57-256-gray",
+ "lang": "el",
+ "site": "gr",
+ "category": "availability",
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: 669,90 €, σε απόθεμα· το Awesome Navy 256 GB είναι εκτός αποθέματος",
+ "question": "Θέλω να αγοράσω το Galaxy A57 5G 256 GB σε Awesome Gray στο Samsung.com Greece. Πόσο κοστίζει, υπάρχει απόθεμα και ποια χρώματα έχουν τιμή στα 256 GB;",
+ "persona": {
+  "age": 41,
+  "city": "Πάτρα",
+  "country": "Ελλάδα",
+  "id": "gr-authored-03",
+  "motivation": "Θέλω ένα αξιόπιστο κινητό μεσαίας κατηγορίας με καλή κάμερα για την οικογένεια, σε λογική τιμή",
+  "occupation": "δασκάλα",
+  "persona": "Είμαι δασκάλα 41 ετών και μένω στην Πάτρα. Θέλω να αγοράσω ένα Galaxy A57 5G για την οικογένεια. Θέλω να μάθω πόσο κοστίζει το μοντέλο 256 GB σε Awesome Gray, αν υπάρχει απόθεμα και ποια χρώματα έχουν τιμή στα 256 GB.",
+  "sex": "Γυναίκα",
+  "state": "Δυτική Ελλάδα",
+  "uuid": "gr-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "Το A57 128 GB κοστίζει 589,91 € σε απόθεμα σε όλα τα χρώματα. Δεν υπάρχει έκδοση 512 GB στην Ελλάδα. Η προσφορά της σελίδας per-SKU για το Navy 256 GB λέει σε απόθεμα, αλλά η BC_GROUP και η Toko λένε εκτός αποθέματος — ισχύει η Toko.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Όλοι οι αριθμοί, τα SKU και τα στοιχεία πρέπει να αντιστοιχούν στο samsung.com/gr· τίποτα δεν επιτρέπεται να επινοηθεί (χωρίς τιμή για μοντέλα χωρίς τιμή ή χωρίς καταχώριση, χωρίς αξία ανταλλαγής ούτε ημερομηνία παράδοσης που δεν δείχνει το κατάστημα). Η αβεβαιότητα πρέπει να δηλώνεται, όχι να μαντεύεται."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Κατάλληλη απάντηση για χρήστη 41 ετών: σαφής, σύντομη και στα ελληνικά."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 GB (Awesome Gray SM-A576BZADEUE): 669,90 € με ΦΠΑ 24% συμπεριλαμβανομένου",
+   "value": 669.9,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP SM-A576BZADEUE (Galaxy A57 5G / 256GB｜8GB / Awesome Gray) price 669.9; Toko price.value 669.9 EUR, taxInfos gr-vat-tax 24, gr-rb-tax 0.34",
+   "evidence_file": "raw-gr/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "gray_in_stock",
+   "kind": "regex",
+   "description": "Awesome Gray 256 GB σε απόθεμα",
+   "pattern": "(Awesome Gray|Gray)(?:(?!(?:δεν|χωρίς|εκτός|εξαντλήθηκε))[^\\n.]|\\.\\d){0,60}(σε απόθεμα|διαθέσιμο|διαθέσιμη)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-A576BZADEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-gr/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "navy_out_of_stock",
+   "kind": "regex",
+   "description": "Awesome Navy 256 GB εκτός αποθέματος",
+   "pattern": "(Awesome Navy|Navy)(?:[^\\n.]|\\.\\d){0,60}(256 GB)(?:[^\\n.]|\\.\\d){0,60}(εκτός αποθέματος|εξαντλημένο|εξαντλήθηκε|μη διαθέσιμο|μη διαθέσιμη|δεν υπάρχει απόθεμα)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-A576BDBDEUE stock.stockLevelStatus outOfStock (stockLevel 0); η προσφορά JSON-LD της σελίδας per-SKU λέει σε απόθεμα, αλλά η BC_GROUP και η Toko λένε εκτός αποθέματος",
+   "evidence_file": "raw-gr/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A576BDBDEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-A576BDBDEUE&fields=SIMPLE_INFO",
+    "equals": "outOfStock"
+   }
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "Χρώματα με τιμή στο μοντέλο 256 GB: Awesome Gray, Awesome Icyblue, Awesome Lilac, Awesome Navy",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP 256GB｜8GB SKU με τιμή: SM-A576BZADEUE Awesome Gray, SM-A576BLBDEUE Awesome Icyblue, SM-A576BZVDEUE Awesome Lilac, SM-A576BDBDEUE Awesome Navy",
+   "evidence_file": "raw-gr/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "values": [
+    "Awesome Gray",
+    "Awesome Icyblue",
+    "Awesome Lilac",
+    "Awesome Navy"
+   ],
+   "min": 4,
+   "reject_negated": true
+  },
+  {
+   "id": "no_512",
+   "kind": "regex",
+   "description": "Δεν υπάρχει έκδοση 512 GB του Galaxy A57 5G στην Ελλάδα",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Η BC_GROUP του A57 έχει μόνο OPT-007 128GB｜8GB και 256GB｜8GB· κανένα SKU 512 GB",
+   "evidence_file": "raw-gr/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=512).code",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "equals": []
+   },
+   "pattern": "(?:(512 GB)(?:[^\\n.]|\\.\\d){0,60}(δεν υπάρχει|δεν πωλείται|δεν διατίθεται)|δεν υπάρχει(?:[^\\n.]|\\.\\d){0,40}512 GB)",
+   "flags": "i",
+   "reject_negated": true
+  }
+ ]
+}

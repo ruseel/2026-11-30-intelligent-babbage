@@ -1,0 +1,129 @@
+[
+ {
+  "code": "SM-A176BZKAEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 10,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 299.0,
+   "priceType": "BUY",
+   "formattedValue": "299,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "merchFlags": [],
+  "exVatPrice": {
+   "currencyIso": "EUR",
+   "value": 241.13,
+   "priceType": "BUY",
+   "formattedValue": "241,13 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": "241,13 "
+  },
+  "exVatRrp": {
+   "currencyIso": "EUR",
+   "value": 241.13,
+   "priceType": "BUY",
+   "formattedValue": "241,13 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0,
+   "formattedValueNoCurrency": "241,13 "
+  },
+  "exVatTieredPrices": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Trade In by Foxway",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   },
+   {
+    "serviceCategory": {
+     "code": "smc",
+     "name": "Samsung Protect",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "aemAdditionalInfoTypes": [],
+  "timeSalePromotion": false,
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "INSURANCE"
+  ],
+  "hasGiftSelection": false,
+  "showFinanceCalculator": false,
+  "lowestInstallmentAmount": "12.46",
+  "lowestInstallmentAmountTenure": 24,
+  "lowestInstallmentInterest": 0.0,
+  "tieredPrices": [],
+  "tieredDiscount": [],
+  "blockEddDisplay": "Y",
+  "vatEligible": false,
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "gr-weee-tax",
+    "value": 0.03,
+    "appliedValue": null,
+    "isocode": "EUR",
+    "absolute": true,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   },
+   {
+    "code": "gr-rb-tax",
+    "value": 0.34,
+    "appliedValue": null,
+    "isocode": "EUR",
+    "absolute": true,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   },
+   {
+    "code": "gr-vat-tax",
+    "value": 24.0,
+    "appliedValue": null,
+    "isocode": null,
+    "absolute": false,
+    "hasInsurance": false,
+    "hasSim": false,
+    "replacement": false,
+    "additionalFee": false
+   }
+  ],
+  "addedServices": [
+   "TRADE_IN",
+   "INSURANCE"
+  ],
+  "exchangeableQuantity": 0,
+  "minQuantityToPurchase": 1,
+  "isComingSoon": false,
+  "availableCoupons": [],
+  "omniChannelFlag": false,
+  "buyBackPrice": 0.0,
+  "isSecured": false,
+  "isCEProduct": false,
+  "isIMProduct": false,
+  "salesPitch": "",
+  "positionOrderFlag": false,
+  "isSmartThingsEnabled": false,
+  "freeMonths": 0,
+  "informativeTaxes": [],
+  "disablePriceRowSavingInfo": false
+ }
+]

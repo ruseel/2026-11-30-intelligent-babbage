@@ -374,6 +374,16 @@ src/markets/kz/        KzSamsungService, createKzSamsungExtension(): samsung_kz_
                        store code kz). No trade-in: KZ values only come from servicesv2; GPV sku-devices kaz/kz and gbr/kz are 404s;
                        the absence is declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport).
                        The Flip8 has no online price anywhere in Kazakhstan. The Flip9 is not sold. Export "pi-durable-samsung/kz".
+src/markets/gr/        GrSamsungService, createGrSamsungExtension(): samsung_gr_search / samsung_gr_get_product for family buy
+                       pages (BC_GROUP), samsung_gr_search_sku_pages / samsung_gr_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17 5G, SM-A176B: 128 GB 299 € / 256 GB 459 €, all inStock, offer and Toko
+                       agree; Galaxy S26 FE per-SKU pages do carry a schema.org Product in Greece, unlike KZ). EUR including
+                       24 % VAT (gr-vat-tax 24) plus absolute gr-weee-tax 0.03 and gr-rb-tax (0.16 S26, 0.24 Flip8, 0.34
+                       S26+/S26 FE/S26 Ultra/A57/A17). No promotion price anywhere in Greece. No trade-in: GPV sku-devices
+                       grc/gr, gr/gr and gbr/gr are 404s; the absence is declared as tradeIn { kind: "none", ... } on the
+                       site entry (see site.ts TradeInSupport). The Flip8 Pink 256 GB, most S26+ SKUs, S26 FE Pistachio/
+                       Blueberry 256 GB and S26 Ultra Silver Shadow 512 GB/1 TB have no online price (skeleton Toko entries).
+                       The Flip9 is not sold. Export "pi-durable-samsung/gr".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

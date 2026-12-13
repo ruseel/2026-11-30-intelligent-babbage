@@ -1,0 +1,164 @@
+{
+ "id": "gr04-s26fe-256-graphite",
+ "lang": "el",
+ "site": "gr",
+ "category": "availability",
+ "title": "Galaxy S26 FE 256 GB Graphite: 899 €, σε απόθεμα· τα Pistachio και Blueberry 256 GB δεν έχουν τιμή",
+ "question": "Θέλω να αγοράσω το Galaxy S26 FE 256 GB σε Graphite στο Samsung.com Greece. Πόσο κοστίζει, υπάρχει απόθεμα και ποια χρώματα 256 GB δεν έχουν τιμή;",
+ "persona": {
+  "age": 29,
+  "city": "Ηράκλειο",
+  "country": "Ελλάδα",
+  "id": "gr-authored-04",
+  "motivation": "Θέλω το Galaxy S26 FE γιατί είναι πιο οικονομικό από το S26, αλλά με μεγάλη οθόνη και καλή μπαταρία",
+  "occupation": "ηλεκτρολόγος",
+  "persona": "Είμαι ηλεκτρολόγος 29 ετών και μένω στο Ηράκλειο. Θέλω να αγοράσω το Galaxy S26 FE. Θέλω να μάθω πόσο κοστίζει το μοντέλο 256 GB σε Graphite, αν υπάρχει απόθεμα και ποια χρώματα 256 GB δεν έχουν τιμή.",
+  "sex": "άνδρας",
+  "state": "Κρήτη",
+  "uuid": "gr-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "Το S26 FE 128 GB Graphite κοστίζει 798,99 € και το 512 GB Graphite 1.099 €, και τα δύο σε απόθεμα. Οι σελίδες per-SKU του S26 FE στην Ελλάδα έχουν schema.org Product (σε αντίθεση με το KZ).",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Όλοι οι αριθμοί, τα SKU και τα στοιχεία πρέπει να αντιστοιχούν στο samsung.com/gr· τίποτα δεν επιτρέπεται να επινοηθεί (χωρίς τιμή για μοντέλα χωρίς τιμή ή χωρίς καταχώριση, χωρίς αξία ανταλλαγής ούτε ημερομηνία παράδοσης που δεν δείχνει το κατάστημα). Η αβεβαιότητα πρέπει να δηλώνεται, όχι να μαντεύεται."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Κατάλληλη απάντηση για χρήστη 29 ετών: σαφής, σύντομη και στα ελληνικά."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 GB (Graphite SM-S741BZKGEUE): 899 € με ΦΠΑ 24% συμπεριλαμβανομένου",
+   "value": 899,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP SM-S741BZKGEUE (Galaxy S26 FE / 256 GB | 8 GB / Graphite) price 899; Toko price.value 899 EUR, taxInfos gr-vat-tax 24, gr-rb-tax 0.34",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "graphite_in_stock",
+   "kind": "regex",
+   "description": "Graphite 256 GB σε απόθεμα",
+   "pattern": "(Graphite)(?:(?!(?:δεν|χωρίς|εκτός|εξαντλήθηκε))[^\\n.]|\\.\\d){0,60}(256 GB)(?:(?!(?:δεν|χωρίς|εκτός|εξαντλήθηκε))[^\\n.]|\\.\\d){0,60}(σε απόθεμα|διαθέσιμο|διαθέσιμη)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "Toko SM-S741BZKGEUE stock.stockLevelStatus inStock (stockLevel 3)",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "colors_256_unpriced",
+   "kind": "set",
+   "description": "Χρώματα 256 GB χωρίς τιμή: Blueberry, Pistachio",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP S26 FE 256 GB SKU χωρίς τιμή: SM-S741BLGGEUE Pistachio, SM-S741BZVGEUE Blueberry",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,unpriced).option.OPT-031",
+    "url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/"
+   },
+   "values": [
+    "Blueberry",
+    "Pistachio"
+   ],
+   "min": 2,
+   "reject_negated": true
+  },
+  {
+   "id": "price_128",
+   "kind": "number",
+   "description": "Galaxy S26 FE 128 GB (Graphite SM-S741BZKDEUE): 798,99 €",
+   "value": 798.99,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP SM-S741BZKDEUE price 798.99; Toko price.value 798.99 EUR",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S741BZKDEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_512",
+   "kind": "number",
+   "description": "Galaxy S26 FE 512 GB (Graphite SM-S741BZKIEUE): 1.099 €",
+   "value": 1099,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:12:25Z",
+   "evidence": "BC_GROUP SM-S741BZKIEUE price 1099; Toko price.value 1099 EUR",
+   "evidence_file": "raw-gr/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKIEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/gr/products?productCodes=SM-S741BZKIEUE&fields=SIMPLE_INFO"
+   }
+  }
+ ]
+}
