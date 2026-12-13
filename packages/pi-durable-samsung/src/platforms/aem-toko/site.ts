@@ -645,6 +645,20 @@ export type BrochureOnlySite = {
  * (Resource not found) and gbr/ba a 404 (StorePromoDetailsNotFound); ba is not in the newHybrisGpvTradein list.
  * Re-check before ever moving ba to AEM_TOKO_SITES: a store could open later.
  */
+/**
+ * LATIN_EN, checked 2026-12-12: samsung.com/latin_en answers 200 (en-419 "Samsung Caribbean", siteCode latin_en,
+ * countryCode PA, currency PAB) but sells nothing online. All four sitemaps (top 282, im 656, vd 698, assorted 180
+ * URLs — 1,816 in total) contain zero /buy/ pages: S26, S26 Ultra, Fold8, Fold8 Ultra and Flip8 have
+ * landing/compare/specs only, Flip9 and S26 FE landings are 404, and A57/A17 exist only as per-SKU product pages
+ * (the A57 family page is 404). Four fetched pages (home, S26, A57 SKU, A17 SKU) carry no priced amount at all:
+ * price "", hybrisApiJson empty, no BC_GROUP, no schema.org Offer, no Buy Now, no Add to cart (the only $ amounts
+ * are image-size params like $176_176_PNG$). The S26 "Buy now" is an outlink to shop.samsung.com/latin/car/ —
+ * the /latin/ (Spanish) site's Caribbean shop (USD), not a latin_en store: AEM declares PAB while the shop
+ * declares USD, and shop.samsung.com/latin_en is 403. Toko products for latin_en answers 503 (DNS failure),
+ * the p1-smi host redirects to the US shop app, GPV sku-devices is 503 and the exchange probes 404/403, VAT is
+ * never mentioned, and the home page has no store locator or where-to-buy. Re-check before ever moving latin_en
+ * to AEM_TOKO_SITES: the sitemaps were last updated 2026-12-12, so a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -670,6 +684,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  latin_en: {
+    siteCode: "latin_en",
+    pageRoot: "https://www.samsung.com/latin_en/",
+    reason: "Brochure site: no online prices, no Toko backend, no checkout; Buy now links out to the /latin/ shop (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -686,7 +706,8 @@ export type OnlineStore = AemTokoSite;
  * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"uz_uz">` is `never` — Uzbekistan (Uzbek edition)
  * has no online store (and `OnlineStoreFor<"africa_fr">` is `never` — Africa (French) has no online store,
  * and `OnlineStoreFor<"az">` is `never` — Azerbaijan has no online store,
- * and `OnlineStoreFor<"ba">` is `never` — Bosnia and Herzegovina has no online store),
+ * and `OnlineStoreFor<"ba">` is `never` — Bosnia and Herzegovina has no online store,
+ * and `OnlineStoreFor<"latin_en">` is `never` — Caribbean (English) has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
