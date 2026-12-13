@@ -108,6 +108,69 @@ export const AEM_TOKO_SITES = {
 } as const satisfies Record<string, AemTokoSite>;
 
 /**
+ * A Samsung.com AEM site that was checked and has no online store: a brochure site, not a storefront. It is listed
+ * here on purpose, so "checked and has no store" is a positive fact instead of looking the same as "not worked on
+ * yet" (a code absent from both maps). A site in this map must never gain a service, an extension or tools: there is
+ * nothing online to query, and a price must never be invented for it.
+ */
+export type BrochureOnlySite = {
+  siteCode: string;
+  /** Root of the AEM pages (sitemaps, home page, product pages). */
+  pageRoot: string;
+  /** What the live check found instead of a store, in one sentence. */
+  reason: string;
+  /** ISO date the check was made (YYYY-MM-DD). */
+  checked: string;
+};
+
+/**
+ * BD, checked 2026-12-12: samsung.com/bd answers 200 (en-BD, siteCode bd, currency ৳) but sells nothing online.
+ * top_sitemap.xml lists 7 /buy/ pages, all old models (Fold5, S23 Ultra, S22, Fold3 5G, Flip3/5 5G); Flip8, Flip9,
+ * A57, S26 FE, Fold7 and Flip7 are absent, Flip8 and A17 5G /buy/ pages are 404, and the S26 page is brochure-only
+ * (price ""). The A17 5G and S26 FE per-SKU /buy/ pages answer 200 but carry no priced amount at all (placeholders
+ * only); 9 fetched pages contain not one ৳ amount with a number, no Buy Now, no Add to cart and no shop.samsung.com
+ * mention. Toko products for bd answers 503 (DNS failure), the p1-smi host 400, GPV sku-devices 404, VAT is never
+ * mentioned, shop.samsung.com/bd is 503, and the home page only links a store locator: dealer sales, not an
+ * online store. Re-check before ever moving bd to AEM_TOKO_SITES: the per-SKU pages are still updated
+ * (latest lastmod 2026-12-02), so a store could open later.
+ */
+export const NO_ONLINE_STORE_SITES = {
+  bd: {
+    siteCode: "bd",
+    pageRoot: "https://www.samsung.com/bd/",
+    reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
+} as const satisfies Record<string, BrochureOnlySite>;
+
+/** A site code with an online store: a key of AEM_TOKO_SITES. */
+export type OnlineStoreSiteCode = keyof typeof AEM_TOKO_SITES;
+/** A site code checked to have no online store: a key of NO_ONLINE_STORE_SITES. */
+export type BrochureOnlySiteCode = keyof typeof NO_ONLINE_STORE_SITES;
+/** Every Samsung.com site code the library knows about, with a store or without one. */
+export type SamsungSiteCode = OnlineStoreSiteCode | BrochureOnlySiteCode;
+
+/** An online store, as a type: the AEM + Toko storefront of one market. */
+export type OnlineStore = AemTokoSite;
+/**
+ * The online store of a site, as a type. It is `AemTokoSite` for a storefront and `never` for a brochure-only
+ * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store,
+ * so no value of that type can exist and no service can be built for it. Prefer this over `AEM_TOKO_SITES[Code]`,
+ * which is a compile error for a missing code and cannot tell "no store" from "not added yet".
+ */
+export type OnlineStoreFor<Code extends string> = Code extends OnlineStoreSiteCode ? AemTokoSite : never;
+
+/** The online store of a site, at runtime: the AEM_TOKO_SITES entry, or `null` when the site has no online store. */
+export function onlineStoreFor(siteCode: string): AemTokoSite | null {
+  return (AEM_TOKO_SITES as Record<string, AemTokoSite | undefined>)[siteCode] ?? null;
+}
+
+/** Whether a site code is a checked brochure-only site (in NO_ONLINE_STORE_SITES). */
+export function isBrochureOnlySite(siteCode: string): siteCode is BrochureOnlySiteCode {
+  return siteCode in NO_ONLINE_STORE_SITES;
+}
+
+/**
  * URL prefixes a SamsungHttpClient for `site` may fetch: the AEM pages, Toko `products` only and the GPV sku-devices list.
  * Toko's robots.txt disallows /*\/servicesv2, carts and checkout, so nothing else on that host is reachable, and the
  * exchange API's POST endpoints are outside the sku-devices prefix.

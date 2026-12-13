@@ -25,6 +25,7 @@
     "./nl": "./src/markets/nl/index.ts",
     "./uk": "./src/markets/uk/index.ts",
     "./br": "./src/markets/br/index.ts",
+    "./bd": "./src/markets/bd/index.ts",
     "./vtex": "./src/platforms/vtex/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
   },
