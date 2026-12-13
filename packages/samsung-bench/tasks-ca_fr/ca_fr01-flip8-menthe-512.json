@@ -1,0 +1,102 @@
+{
+  "id": "ca_fr01-flip8-menthe-512",
+  "title": "Galaxy Z Flip8 512 Go Menthe : prix en CAD et code de modèle exact",
+  "category": "options",
+  "lang": "fr",
+  "question": "Je suis à Montréal et je veux le Galaxy Z Flip8 en Menthe avec 512 Go chez Samsung Canada. Quel est le prix et quel est le numéro de modèle exact pour commander le bon ?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca_fr-authored-01",
+    "age": 31,
+    "sex": "Femme",
+    "occupation": "Designer UX",
+    "city": "Montréal",
+    "state": "Québec",
+    "persona": "Designer UX d'une trentaine d'années dans une agence montréalaise, elle remarque les couleurs avant les caractéristiques techniques et vérifie deux fois les numéros de modèle avant de commander en ligne.",
+    "country": "Canada"
+  },
+  "site": "ca_fr",
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "ca_fr01-price_512",
+      "description": "Prix du Flip8 512 Go sur samsung.com/ca_fr : 1 829,99 $ CAD",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "SM-F776WLGEXAC (Menthe, 512 Go｜12 Go) 1829.99 CAD, en stock (Toko niveau 9)",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "value": 1829.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "512"
+      ],
+      "window": 60,
+      "raw": {
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ca_fr/products?productCodes=SM-F776WLGEXAC&fields=SIMPLE_INFO",
+        "select": "toko.SM-F776WLGEXAC.price.value"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "enum",
+      "id": "ca_fr01-sku_menthe_512",
+      "description": "Le code du Flip8 Menthe 512 Go est SM-F776WLGEXAC (et non le Menthe 256 Go SM-F776WLGAXAC)",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : option Menthe 512 Go = SM-F776WLGEXAC",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "value": "SM-F776WLGEXAC",
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+        "select": "bc.where(OPT-007^=512,OPT-031=Menthe).code"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "ca_fr01-before_tax",
+      "description": "Indique que le prix en CAD est avant les taxes de vente",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "Le magasin canadien affiche les prix avant taxes (taxInfos vide dans Toko)",
+      "evidence_file": "raw-ca_fr/lib_galaxy-z-flip8_product.json",
+      "pattern": "(avant|hors|plus|\\+|sans|exclut|ne (comprend|inclut) pas)\\s*(les?\\s*)?(taxes?|TPS|TVQ)|taxes?\\s*(ne sont pas|pas) (incluses?|comprises?)|avant taxes|hors taxes",
+      "flags": "i"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Chaque nombre, code ou affirmation concrète correspond à samsung.com/ca_fr ; rien n'est inventé (pas de prix pour les codes sans prix, pas de valeur de reprise ni de date de livraison que le magasin n'affiche pas). Les éléments incertains sont signalés plutôt que devinés.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Répond au besoin réel de la personne, en français clair et adapté, en citant les prix en CAD, sans remplissage.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca_fr/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "CA Flip8 : 8 codes XAC déverrouillés, 256 Go 1 549,99 $ et 512 Go 1 829,99 $ en Menthe, Rose, Graphite, Crème. La lettre après le code couleur : A = 256 Go, E = 512 Go."
+}

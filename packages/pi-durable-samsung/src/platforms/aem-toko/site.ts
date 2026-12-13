@@ -45,6 +45,20 @@ export type AemTokoSite = {
  * CA, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/ca; ca is not in the buying tool's
  * newHybrisGpvTradein list and sku-devices for can/ca is a 404 (TradeInDeviceNotFound). CA trade-in values only come
  * from servicesv2, which robots.txt disallows, so CA has no exchange entry.
+ * CA_FR, checked 2026-12-13: the French mirror of the same Canadian store as /ca/ (samsung.com/ca_fr/, lang fr-CA,
+ * siteCode ca_fr), not a separate store: the same model codes (all ...XAC), the same CAD prices and the same Toko
+ * data — Toko products/stockinfo answer on api.shop.samsung.com/…/v2/ca_fr identically to …/v2/ca for the same codes
+ * (Flip8 Menthe 256 GB 1,549.99 CAD, S26 256 GB 1,399.99 CAD, A57 Navy 128 GB 779.99 CAD, A17 Black 128 GB 379.99 CAD;
+ * only formattedValue and service names are localised), so no tokoSiteCode override is needed. Toko taxInfos are
+ * empty (prices are CAD before sales tax; tax depends on the province). ca_fr is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); GPV sku-devices can/ca_fr and gbr/ca_fr are 404s (StorePromoDetailsNotFound). The buy
+ * pages only carry headline maxima ("Éco. jusqu’à 738 $ sur le Galaxy Z Flip8", "Éco. jusqu’à 888$ sur le Galaxy
+ * S26+ (512 Go)", "Éco. jusqu’à 1 153.00 $ sur le Galaxy S26 Ultra") in the trade-in service, so ca_fr has no
+ * exchange entry. The Flip8 / S26 / S26 Ultra / Fold8 / Fold8 Ultra family buy pages are listed only in
+ * top_sitemap.xml; the A57 and A17 have no family buy page (404) and their per-SKU pages are listed in
+ * im-sitemap.xml; the S26 FE is an OPT-015 model option of the galaxy-s26 page. Option axes are Appareil/Stockage/
+ * Couleur (storage written "256 GB", not Go); colour names are French. Akamai intermittently 403s individual ca_fr
+ * URLs (home, Fold8 buy page, A57/A17/Flip9 buy pages); a retry with a browser User-Agent answers 200.
  * DE, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/de; de is not in the newHybrisGpvTradein list;
  * sku-devices deu/de is a 404 (TradeInDeviceNotFound) and gbr/de a 404 (StorePromoDetailsNotFound). DE trade-in values only
  * come from servicesv2, so DE has no exchange entry.
@@ -501,6 +515,7 @@ export type AemTokoSite = {
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
   ca: { siteCode: "ca", pageRoot: "https://www.samsung.com/ca/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ca is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices can/ca is a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  ca_fr: { siteCode: "ca_fr", pageRoot: "https://www.samsung.com/ca_fr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ca_fr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices can/ca_fr and gbr/ca_fr are 404s (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   de: { siteCode: "de", pageRoot: "https://www.samsung.com/de/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "de is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices deu/de is a 404 (TradeInDeviceNotFound) and gbr/de a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   fr: { siteCode: "fr", pageRoot: "https://www.samsung.com/fr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "fr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices fra/fr is a 404 (TradeInDeviceNotFound) and gbr/fr a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   il: { siteCode: "il", pageRoot: "https://www.samsung.com/il/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "il is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices isr/il is a 404 (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },

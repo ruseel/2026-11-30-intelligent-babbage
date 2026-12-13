@@ -53,6 +53,12 @@ src/markets/ca/        CaSamsungService, createCaSamsungExtension(): samsung_ca_
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_ca_search_sku_pages / samsung_ca_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A, S FE: schema.org Product offer + Toko live).
                        CAD before sales tax. No trade-in: CA values only come from servicesv2. Export "pi-durable-samsung/ca".
+src/markets/ca_fr/     CaFrSamsungService, createCaFrSamsungExtension(): samsung_ca_fr_search / samsung_ca_fr_get_product for family buy
+                       pages (BC_GROUP; families listed in top_sitemap.xml), samsung_ca_fr_search_sku_pages / samsung_ca_fr_get_sku_page
+                       for models sold from per-SKU pages only (Galaxy A57/A17 5G: schema.org Product offer + Toko live).
+                       French mirror of the same Canadian store as ca (same SKUs, CAD prices and stock; fr-CA, French colour names).
+                       CAD before sales tax. No trade-in: ca_fr is not in newHybrisGpvTradein, GPV can/ca_fr is 404.
+                       Export "pi-durable-samsung/ca_fr".
 src/markets/fr/        FrSamsungService, createFrSamsungExtension(): samsung_fr_search / samsung_fr_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_fr_search_sku_pages / samsung_fr_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, unlike DE).

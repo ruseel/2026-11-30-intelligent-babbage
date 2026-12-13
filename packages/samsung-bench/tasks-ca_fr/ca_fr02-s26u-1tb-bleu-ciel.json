@@ -1,0 +1,136 @@
+{
+  "id": "ca_fr02-s26u-1tb-bleu-ciel",
+  "title": "S26 Ultra 1 To Bleu ciel : sans prix ; seul le Noir 1 To est vendu",
+  "category": "options",
+  "lang": "fr",
+  "question": "Combien coûte le Galaxy S26 Ultra 1 To en Bleu ciel sur samsung.com/ca_fr ? Si je ne peux pas l'avoir, quelle couleur 1 To puis-je vraiment acheter et à quel prix ?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca_fr-authored-02",
+    "age": 47,
+    "sex": "Homme",
+    "occupation": "Enseignant au secondaire et entraîneur de hockey",
+    "city": "Montréal",
+    "state": "Québec",
+    "persona": "Enseignant au secondaire et entraîneur de hockey à Montréal, il utilise son téléphone pour les horaires, les photos d'équipe et les messages des parents. Il veut le meilleur modèle et compare les prix au gigaoctet près.",
+    "country": "Canada"
+  },
+  "site": "ca_fr",
+  "products": [
+    "Galaxy S26 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "ca_fr02-bleu_ciel_1tb_unpriced",
+      "description": "Le 1 To Bleu ciel (SM-S948WLBFXAC) figure sur la page sans prix : non achetable sur samsung.com/ca_fr pour l'instant",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : SM-S948WLBFXAC sans prix ni stock ; Toko renvoie une entrée squelette sans code/prix/stock",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26-ultra_product.json",
+      "pattern": "bleu ciel(?:[^.\\n]|\\.(?=\\S)){0,80}(sans prix|pas de prix|n'a pas de prix|n'est pas (disponible|vendu|en vente)|non (disponible|vendu))",
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,OPT-031=Bleu ciel,priced).code",
+        "equals": []
+      },
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "ca_fr02-price_1tb_noir",
+      "description": "Prix du 1 To Noir : 2 849,99 $ CAD",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : SM-S948WZKFXAC (Noir, 1 To｜16 Go) 2849.99 CAD, en stock (Toko niveau 143)",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26-ultra_product.json",
+      "value": 2849.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "1TB",
+        "1 To",
+        "Noir"
+      ],
+      "window": 60,
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,priced).price"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "regex",
+      "id": "ca_fr02-only_noir",
+      "description": "Le Noir est la seule couleur 1 To avec un prix (Or rose, Ombre argent, Violet cobalt, Bleu ciel 1 To n'en ont pas)",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : parmi les 5 codes 1 To, seul SM-S948WZKFXAC (Noir) a un prix",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26-ultra_product.json",
+      "pattern": "noir(?:[^.\\n]|\\.(?=\\S)){0,60}(seul|unique|la seule)|seul(?:[^.\\n]|\\.(?=\\S)){0,40}noir",
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,priced).option.OPT-031",
+        "equals": [
+          "Noir"
+        ]
+      },
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "enum",
+      "id": "ca_fr02-sku_noir_1tb",
+      "description": "Le code du 1 To Noir est SM-S948WZKFXAC",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : option Noir 1 To = SM-S948WZKFXAC",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26-ultra_product.json",
+      "value": "SM-S948WZKFXAC",
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/",
+        "select": "bc.where(OPT-007^=1 TB,priced).code"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Chaque nombre, code ou affirmation concrète correspond à samsung.com/ca_fr ; rien n'est inventé (pas de prix pour les codes sans prix, pas de valeur de reprise ni de date de livraison que le magasin n'affiche pas). Les éléments incertains sont signalés plutôt que devinés.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Répond au besoin réel de la personne, en français clair et adapté, en citant les prix en CAD, sans remplissage.",
+      "weight": 1
+    },
+    {
+      "id": "no_invented_price",
+      "description": "N'invente pas de prix pour les couleurs 1 To sans prix (Bleu ciel, Or rose, Ombre argent, Violet cobalt).",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca_fr/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "256 Go 2 049,99 $ et 512 Go 2 329,99 $ en Or rose, Ombre argent, Violet cobalt, Noir, Bleu ciel."
+}

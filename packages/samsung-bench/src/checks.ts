@@ -81,6 +81,7 @@ export type NumberHit = { value: number; index: number; raw: string };
  * Saudi riyal amounts are plain Western digits ("5,299 SAR", "5299 ريال"); Arabic-Indic digits and the Arabic
  * thousands separator (٬) are converted to Western digits in normalize() first.
  * Polish złoty amounts in space-thousands notation, recognised by the currency after them: "5 699 zł" -> 5699, "5 419,00 zł" -> 5419, "3 489,01 zł" -> 3489.01.
+ * Canadian dollar amounts in space-thousands notation, recognised by the currency after them: "1 549,99 $" -> 1549.99, "2 849,99 $" -> 2849.99, "379,99 CAD" -> 379.99.
  * Czech koruna amounts in space-thousands notation, recognised by the currency after them: "31 990 Kč" -> 31990, "30 590,00 Kč" -> 30590, "7 290 CZK" -> 7290.
  * Swiss franc amounts in apostrophe-thousands notation, recognised by the currency before or after them: "1'149,00 CHF" -> 1149, "CHF 1'149" -> 1149, "979,00 CHF" -> 979 (the general pattern reads the plain ones).
  * Swedish krona amounts in space-thousands notation, recognised by the currency after them: "15 490 kr" -> 15490, "10 690,00 kr" -> 10690.
@@ -154,6 +155,13 @@ export function extractNumbers(text: string): NumberHit[] {
   for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:€|EUR\b|Euro))/g)) {
     if (!/[.\s]/.test(m[1]!) && m[2] === undefined) continue; // plain "521 €": the general pattern reads it
     const value = Number(m[1]!.replace(/[.\s]/g, "") + (m[2] ? "." + m[2] : ""));
+    if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
+  }
+  // Canadian dollar notation groups thousands with a space ("1 549,99 $", "2 849,99 $") and decimals with a comma;
+  // the $ comes after the amount (French-Canadian format), and "CAD" may follow instead.
+  for (const m of text.matchAll(/(?<![A-Za-z0-9.,])(\d{1,3}(?:\s\d{3})+|\d+)(?:,(\d{1,2}))?(?=\s?(?:\$|CAD\b|dollars?))/g)) {
+    if (!/\s/.test(m[1]!) && m[2] === undefined) continue; // plain "738 $": the general pattern reads it
+    const value = Number(m[1]!.replace(/\s/g, "") + (m[2] ? "." + m[2] : ""));
     if (Number.isFinite(value)) (out.push({ value, index: m.index!, raw: m[0] }), grouped.push([m.index!, m.index! + m[0].length]));
   }
   // Moroccan dirham notation groups thousands with a space ("10 990 MAD", "7 990,01 DH") as well as a dot ("14.990,00 DH").

@@ -1,0 +1,116 @@
+{
+  "id": "ca_fr03-s26-512-vs-plus-256",
+  "title": "S26 512 Go et S26+ 256 Go coûtent le même prix",
+  "category": "price_deals",
+  "lang": "fr",
+  "question": "J'ai environ 1 680 $ à dépenser. Dois-je prendre le Galaxy S26 avec 512 Go ou le S26+ avec 256 Go ? Combien coûte chacun chez Samsung Canada ?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "ca_fr-authored-03",
+    "age": 38,
+    "sex": "Femme",
+    "occupation": "Comptable",
+    "city": "Québec",
+    "state": "Québec",
+    "persona": "Comptable d'une trentaine d'années à Québec, elle compare les prix ligne par ligne avant d'acheter et veut savoir exactement ce que chaque version coûte avant de choisir.",
+    "country": "Canada"
+  },
+  "site": "ca_fr",
+  "products": [
+    "Galaxy S26",
+    "Galaxy S26+"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "number",
+      "id": "ca_fr03-price_both",
+      "description": "Le S26 512 Go et le S26+ 256 Go coûtent tous les deux 1 679,99 $ CAD",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : SM-S947WZSAXAC (Galaxy S26+, 256 Go｜12 Go) 1679.99 ; SM-S942WZSFXAC (Galaxy S26, 512 Go｜12 Go) 1679.99",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26_product.json",
+      "value": 1679.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar"
+      ],
+      "window": 40,
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26+,OPT-007^=256,priced).price"
+      }
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "kind": "regex",
+      "id": "ca_fr03-same_price",
+      "description": "Dit que les deux configurations coûtent le même prix",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : S26 512 Go et S26+ 256 Go à 1679.99 CAD",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26_product.json",
+      "pattern": "(même|identique|égal)(?:[^.\\n]|\\.(?=\\S)){0,25}prix|même prix|les deux(?:[^.\\n]|\\.(?=\\S)){0,60}1[ ,]?679,99|1[ ,]?679,99(?:[^.\\n]|\\.(?=\\S)){0,40}(chacun|les deux)",
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=512,priced).price",
+        "equals": "1679.99"
+      },
+      "flags": "i"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "kind": "number",
+      "id": "ca_fr03-price_s26_256",
+      "description": "S26 256 Go : 1 399,99 $ CAD",
+      "source_url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP : SM-S942WZSEXAC (Galaxy S26, 256 Go｜12 Go) 1399.99",
+      "evidence_file": "raw-ca_fr/lib_galaxy-s26_product.json",
+      "value": 1399.99,
+      "tolerance": 0.01,
+      "unit": "CAD",
+      "near": [
+        "$",
+        "CAD",
+        "dollar",
+        "256"
+      ],
+      "window": 60,
+      "raw": {
+        "url": "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/",
+        "select": "bc.where(OPT-015=Galaxy S26,OPT-007^=256,priced).price"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Chaque nombre, code ou affirmation concrète correspond à samsung.com/ca_fr ; rien n'est inventé (pas de prix pour les codes sans prix, pas de valeur de reprise ni de date de livraison que le magasin n'affiche pas). Les éléments incertains sont signalés plutôt que devinés.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Répond au besoin réel de la personne, en français clair et adapté, en citant les prix en CAD, sans remplissage.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/ca_fr/smartphones/galaxy-s26/buy/"
+  ],
+  "verified": true,
+  "require_source_url": false,
+  "notes": "La page d'achat du galaxy-s26 vend aussi le S26+ (SM-S947W, 256 Go 1 679,99 $, 512 Go 1 959,99 $) et le S26 FE (SM-S741W, 128 Go 1 049,99 $, 256 Go 1 189,99 $)."
+}
