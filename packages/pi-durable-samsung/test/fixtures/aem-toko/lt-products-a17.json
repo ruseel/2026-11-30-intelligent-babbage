@@ -1,0 +1,36 @@
+[
+ {
+  "code": "SM-A176BZKAEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 2,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 299.0,
+   "priceType": "BUY",
+   "formattedValue": "299.00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 249.0,
+   "priceType": "BUY",
+   "formattedValue": "249.00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "lt-vat-tax",
+    "value": 21.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]
