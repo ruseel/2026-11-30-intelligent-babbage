@@ -990,6 +990,25 @@ export type BrochureOnlySite = {
  * GPV sku-devices mkd/mk is a 404 (Resource not found) and gbr/mk a 404 (StorePromoDetailsNotFound).
  * Re-check before ever moving mk to AEM_TOKO_SITES: a store could open later.
  */
+/**
+ * PS, checked 2026-12-12: samsung.com/ps answers 200 (ar-PS, RTL Arabic, siteCode ps) but sells nothing online.
+ * top_sitemap.xml lists 249 URLs with 14 /buy/ pages, all old models (S21 5G, S23, S23 Ultra, S24, S24 Ultra,
+ * Flip3/4/5/6 5G, Fold3/4/5/6, Tab S8); im-sitemap.xml lists 177 URLs with 5 /buy/ pages (S21 FE 5G, S25,
+ * S25 Ultra, Flip7, Fold7). The S26 and S26 Ultra family /buy/ pages exist live but are in neither sitemap, and
+ * A57 and A17 have no family /buy/ page at all. 7 family /buy/ pages (S26, S26 Ultra, S25, S25 Ultra, Flip7,
+ * Fold7, S24) and 3 per-SKU pages (A57 5G 256GB, A17 256GB, S26 FE 256GB) all answer 200, yet every one says
+ * useStore "N", hybrisApiJson is empty, priceCurrency is empty, tradeinUse "N" and eipUse "N" on the buy pages,
+ * the BC_GROUP products carry no price or stock key and no price-key value, and the 10 fetched pages contain
+ * not one numeric amount in any currency (0 occurrences of ₪/ILS/JOD amounts); the per-SKU JSON-LD is
+ * WebPage/Breadcrumb/FAQ only, with no Product offer, and VAT is never mentioned (0 occurrences). The CTA is
+ * Where-To-Buy (addToCartCtaType "WTB", wTBCtaText "أماكن الشراء", wtbUseYn "Y") — partner retailers, not a
+ * Samsung checkout. Toko products for ps answers 503 (DNS failure) on api.shop.samsung.com, 400
+ * (InvalidResourceError) on the p1-smi host, shop.samsung.com/ps is 503, and GPV sku-devices pse/ps is a 404
+ * (StorePromoDetailsNotFound) and gbr/ps a 404 (Resource not found); ps is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl). The S26 FE per-SKU page first answered 403 twice — an Akamai flake, retried to
+ * 200 with the same empty result. No currency can be claimed: no priced amount exists anywhere on the site.
+ * Re-check before ever moving ps to AEM_TOKO_SITES: a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -1087,6 +1106,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  ps: {
+    siteCode: "ps",
+    pageRoot: "https://www.samsung.com/ps/",
+    reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -1115,7 +1140,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"lb">` is `never` — Lebanon has no online store,
  * and `OnlineStoreFor<"al">` is `never` — Albania has no online store,
  * and `OnlineStoreFor<"mn">` is `never` — Mongolia has no online store,
- * and `OnlineStoreFor<"mk">` is `never` — North Macedonia has no online store),
+ * and `OnlineStoreFor<"mk">` is `never` — North Macedonia has no online store,
+ * and `OnlineStoreFor<"ps">` is `never` — Palestine has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
