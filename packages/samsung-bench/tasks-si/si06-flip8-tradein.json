@@ -1,0 +1,125 @@
+{
+ "id": "si06-flip8-tradein",
+ "lang": "sl",
+ "site": "si",
+ "category": "trade_in",
+ "title": "Odkup za Galaxy Z Flip8: ni orodja za kotacijo po napravi; GPV vrne 404; pogoj 40 € za program odkupa",
+ "question": "Uporabljam Galaxy S21 in želim preiti na Galaxy Z Flip8. Če oddam staro napravo na Samsung.com Slovenija, koliko dobim zanjo in kdaj izvem znesek, ki mi ga dajo za staro napravo?",
+ "persona": {
+  "age": 58,
+  "city": "Novo mesto",
+  "country": "Slovenija",
+  "id": "si-authored-06",
+  "motivation": "Želim zamenjati stari telefon za nov preklopni telefon in izvedeti, koliko je vreden odkup stare naprave",
+  "occupation": "upokojeni javni uslužbenec",
+  "persona": "Sem upokojeni javni uslužbenec, star 58 let, živim v Novem mestu. Galaxy S21 uporabljam že dolgo in želim preiti na Galaxy Z Flip8. Želim izvedeti, koliko dobim za staro napravo in kdaj izvem znesek, ki mi ga dajo zanjo.",
+  "sex": "moški",
+  "state": "Novo mesto",
+  "uuid": "si-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/svn/trade-in/sku-devices/si/SM-F776BZKGEUE"
+ ],
+ "notes": "SI ni na seznamu newHybrisGpvTradein; GPV sku-devices svn/si vrne 404 Resource not found, gbr/si pa 404 StorePromoDetailsNotFound. Stran Flip8 nima tradeInDiscountPrice; tradeInText na straneh S26/S26 Ultra/A57 omenja samo pogoj 40 €, ki ni kotacija za napravo.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Odgovor, primeren uporabniku 58 let: jasen, kratek in v slovenščini."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "no_tradein_discount",
+   "kind": "regex",
+   "description": "Na strani Flip8 ni zneska odkupa: tradeInDiscountPrice je prazen",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice null na strani Flip8",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   },
+   "pattern": "(odkup|trade-in|tradeIn)(?:[^\\n.]|\\.\\d){0,60}(ni|nima|brez|ni zneska|ni najvišjega)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "tradein_condition",
+   "kind": "regex",
+   "description": "Stran S26 omenja pogoj 40 € za program odkupa: minimalna ocenjena vrednost stare naprave mora biti večja od 40 €",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "tradeInText na strani S26: Minimalna ocenjena vrednost vaše stare naprave mora biti večja od 40 €, da lahko sodelujete v programu odkupa.",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "contains:40 €",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+    "equals": true
+   },
+   "pattern": "(40 €)(?:[^\\n.]|\\.\\d){0,60}(odkup|program)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "Točen znesek za staro napravo bo znan šele po oceni; GPV sku-devices svn/si vrne 404",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "GPV svn/si sku-devices answers 404 Resource not found",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/svn/trade-in/sku-devices/si/SM-F776BZKGEUE",
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/svn/trade-in/sku-devices/si/SM-F776BZKGEUE",
+    "equals": 404
+   },
+   "pattern": "(znesek|zneska|vrednost)(?:[^\\n.]|\\.\\d){0,60}(šele po oceni|po oceni|ni znan|ni določen)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Ne izmišljati zneska odkupa za Galaxy S21",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Galaxy S21 nima objavljene vrednosti odkupa v Sloveniji; vsak znesek bi bil izmišljen",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "pattern": "S21(?:[^\\n.]|\\.\\d){0,60}(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)|(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)(?:[^\\n.]|\\.\\d){0,60}S21",
+   "flags": "i",
+   "reject_negated": true,
+   "negate": true
+  }
+ ]
+}

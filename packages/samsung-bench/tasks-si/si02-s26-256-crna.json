@@ -1,0 +1,138 @@
+{
+ "id": "si02-s26-256-crna",
+ "lang": "sl",
+ "site": "si",
+ "category": "availability",
+ "title": "Galaxy S26 256 GB Črna: 1.099,00 €, na zalogi; S26 512 GB nima cene; S26+ 256 GB Bela 1.349,00 €",
+ "question": "Želim kupiti Galaxy S26 256 GB v barvi Črna na Samsung.com Slovenija. Koliko stane, ali je na zalogi, ali ima ceno različica 512 GB in koliko stane Galaxy S26+ 256 GB v barvi Bela?",
+ "persona": {
+  "age": 34,
+  "city": "Maribor",
+  "country": "Slovenija",
+  "id": "si-authored-02",
+  "motivation": "Želim nov paradni telefon z dobro kamero in dolgo življenjsko dobo baterije",
+  "occupation": "programski inženir",
+  "persona": "Sem programski inženir, star 34 leta, živim v Mariboru. Telefon uporabljam za delo in fotografiranje. Zanima me Galaxy S26 256 GB v barvi Črna: koliko stane, ali je na zalogi, ali ima ceno različica 512 GB in koliko stane Galaxy S26+ 256 GB v barvi Bela.",
+  "sex": "moški",
+  "state": "Maribor",
+  "uuid": "si-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26+"
+ ],
+ "sources": [
+  "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "S26+ 256 GB je na voljo samo v barvah Črna in Bela (1.349,00 €); Kobaltno vijolična in Nebesno modra nimata cene. S26 FE je na isti strani kot možnost modela OPT-015.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Odgovor, primeren uporabniku 34 let: jasen, kratek in v slovenščini."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy S26 256 GB (Črna SM-S942BZKGEUE): 1.099,00 € z vključenim 22 % DDV",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-S942BZKGEUE (Galaxy S26 / 256 GB｜12 GB / Črna) price 1099; Toko price.value 1099 EUR, taxInfos si-vat-tax 22",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "value": 1099,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "black_in_stock",
+   "kind": "regex",
+   "description": "Črna 256 GB je na zalogi",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Toko SM-S942BZKGEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "pattern": "(Črna)(?:(?!(?:ni cene|nima cene|ni na voljo|ni na zalogi|razprodano|se ne prodaja))[^\\n.]|\\.\\d){0,60}(na zalogi|v zalogi|na voljo)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "s26_512_no_price",
+   "kind": "regex",
+   "description": "Galaxy S26 512 GB nima cene na spletu: nobena barva 512 GB nima cene na strani za nakup",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-S942BZKHEUE (Galaxy S26 / 512 GB｜12 GB / Črna) price null; Toko no entry SM-S942BZKHEUE",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S942BZKHEUE.price",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+    "equals": null
+   },
+   "pattern": "(512 GB)(?:[^\\n.]|\\.\\d){0,60}(ni cene|nima cene|ni na voljo|se ne prodaja)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "s26plus_256_white",
+   "kind": "number",
+   "description": "Galaxy S26+ 256 GB (Bela SM-S947BZWDEUE): 1.349,00 € z vključenim 22 % DDV",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-S947BZWDEUE (Galaxy S26+ / 256 GB｜12 GB / Bela) price 1349; Toko price.value 1349 EUR inStock",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S947BZWDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S947BZWDEUE&fields=SIMPLE_INFO"
+   },
+   "value": 1349,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  }
+ ]
+}

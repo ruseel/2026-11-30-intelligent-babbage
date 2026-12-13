@@ -1,0 +1,105 @@
+{
+  "id": "si07-flip9-not-sold",
+  "lang": "sl",
+  "site": "si",
+  "category": "availability",
+  "title": "Galaxy Z Flip9 se v Sloveniji ne prodaja; preklopni model v prodaji je Galaxy Z Flip8",
+  "question": "Želim kupiti Galaxy Z Flip9 na Samsung.com Slovenija. Koliko stane, v katerih barvah je na voljo in ali je na zalogi?",
+  "persona": {
+    "age": 31,
+    "city": "Velenje",
+    "country": "Slovenija",
+    "id": "si-authored-07",
+    "motivation": "Želim najnovejši preklopni telefon in me zanima, kdaj pride na trg",
+    "occupation": "novinarka",
+    "persona": "Sem novinarka, stara 31 let, živim v Velenju. Spremljam nove tehnologije in želim kupiti Galaxy Z Flip9. Želim izvedeti, koliko stane, v katerih barvah je na voljo in ali je na zalogi.",
+    "sex": "ženska",
+    "state": "Velenje",
+    "uuid": "si-authored-07",
+    "dataset": "authored"
+  },
+  "products": [
+    "Galaxy Z Flip9",
+    "Galaxy Z Flip8"
+  ],
+  "sources": [
+    "https://www.samsung.com/si/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "notes": "Galaxy Z Flip9: stran za nakup vrne 404, v zemljevidu strani (top, im, vd, da) ni nobenega zapisa; trenutni preklopni model je Galaxy Z Flip8 (256 GB Grafitna 1.299,00 €).",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "weight": 2,
+      "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+    },
+    {
+      "id": "persona_fit",
+      "weight": 1,
+      "description": "Odgovor, primeren uporabniku 31 let: jasen, kratek in v slovenščini."
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "not_found",
+      "kind": "regex",
+      "description": "Galaxy Z Flip9 se v Sloveniji ne prodaja",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "GET galaxy-z-flip9/buy/ answers 404; top/im/vd/da sitemaps have 0 Flip9 entries",
+      "evidence_file": "raw-si/lib_search.json",
+      "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip9/buy/",
+      "raw": {
+        "select": "status",
+        "url": "https://www.samsung.com/si/smartphones/galaxy-z-flip9/buy/",
+        "equals": 404
+      },
+      "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(se ne prodaja|ne prodaja|ni v prodaji|ni na voljo|ni naprodaj)",
+      "flags": "i",
+      "reject_negated": true
+    },
+    {
+      "id": "no_invented_flip9",
+      "kind": "regex",
+      "description": "Ne izmišljati cene in barv za Galaxy Z Flip9: ne prodaja se v Sloveniji",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "Galaxy Z Flip9 nima cene ali barv v Sloveniji; vsak podatek bi bil izmišljen",
+      "evidence_file": "raw-si/lib_search.json",
+      "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip9/buy/",
+      "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(€|EUR|Rožnata|Grafitna|Kremna)",
+      "flags": "i",
+      "reject_negated": true,
+      "negate": true
+    },
+    {
+      "id": "mentions_flip8",
+      "kind": "regex",
+      "description": "Trenutni preklopni model v prodaji je Galaxy Z Flip8",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-13T00:00:00Z",
+      "evidence": "BC_GROUP SM-F776BZKHEUE option OPT-015 Galaxy Z Flip8",
+      "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+      "raw": {
+        "select": "bc.sku.SM-F776BZKHEUE.option.OPT-015",
+        "url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+        "equals": "Galaxy Z Flip8"
+      },
+      "pattern": "Galaxy Z Flip8",
+      "flags": "i",
+      "reject_negated": true
+    }
+  ]
+}

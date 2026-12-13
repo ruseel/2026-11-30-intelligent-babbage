@@ -1,0 +1,140 @@
+{
+ "id": "si04-s26fe-256-grafitna",
+ "lang": "sl",
+ "site": "si",
+ "category": "availability",
+ "title": "Galaxy S26 FE 256 GB Grafitna: 899,00 €, na zalogi; barve S26 FE 256 GB s ceno: Borovnica, Grafitna, Pistacija; 128 GB Grafitna 799,00 €",
+ "question": "Želim kupiti Galaxy S26 FE 256 GB v barvi Grafitna na Samsung.com Slovenija. Koliko stane, ali je na zalogi, katere barve imajo ceno in koliko stane različica 128 GB v barvi Grafitna?",
+ "persona": {
+  "age": 41,
+  "city": "Kranj",
+  "country": "Slovenija",
+  "id": "si-authored-04",
+  "motivation": "Želim zanesljiv telefon z velikim zaslonom za delo in družino",
+  "occupation": "učitelj",
+  "persona": "Sem učitelj, star 41 let, živim v Kranju. Telefon uporabljam za delo, organizacijo in fotografiranje družine. Zanima me Galaxy S26 FE 256 GB v barvi Grafitna: koliko stane, ali je na zalogi, katere barve imajo ceno in koliko stane različica 128 GB v barvi Grafitna.",
+  "sex": "moški",
+  "state": "Kranj",
+  "uuid": "si-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "S26 FE je na strani Galaxy S26 kot možnost modela OPT-015; S26 FE 512 GB je na voljo samo v barvi Grafitna (1.099,00 €).",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Odgovor, primeren uporabniku 41 let: jasen, kratek in v slovenščini."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 GB (Grafitna SM-S741BZKGEUE): 899,00 € z vključenim 22 % DDV",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-S741BZKGEUE (Galaxy S26 FE / 256 GB｜8 GB / Grafitna) price 899; Toko price.value 899 EUR, taxInfos si-vat-tax 22",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "value": 899,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "graphite_in_stock",
+   "kind": "regex",
+   "description": "Grafitna 256 GB je na zalogi",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Toko SM-S741BZKGEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "pattern": "(Grafitna)(?:(?!(?:ni cene|nima cene|ni na voljo|ni na zalogi|razprodano|se ne prodaja))[^\\n.]|\\.\\d){0,60}(na zalogi|v zalogi|na voljo)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "colors_fe256",
+   "kind": "set",
+   "description": "Barve S26 FE 256 GB s ceno: Borovnica, Grafitna, Pistacija",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP 256 GB｜8 GB SKU s ceno za Galaxy S26 FE: SM-S741BZVGEUE Borovnica, SM-S741BZKGEUE Grafitna, SM-S741BLGGEUE Pistacija",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/"
+   },
+   "values": [
+    "Borovnica",
+    "Grafitna",
+    "Pistacija"
+   ],
+   "min": 3,
+   "reject_negated": true
+  },
+  {
+   "id": "fe128_graphite",
+   "kind": "number",
+   "description": "Galaxy S26 FE 128 GB (Grafitna SM-S741BZKDEUE): 799,00 € z vključenim 22 % DDV",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-S741BZKDEUE (Galaxy S26 FE / 128 GB｜8 GB / Grafitna) price 799; Toko price.value 799 EUR inStock",
+   "evidence_file": "raw-si/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S741BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-S741BZKDEUE&fields=SIMPLE_INFO"
+   },
+   "value": 799,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  }
+ ]
+}

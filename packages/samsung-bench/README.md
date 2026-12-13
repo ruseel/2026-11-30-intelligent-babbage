@@ -1120,6 +1120,31 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Slovenia suite (`--suite si`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-si/`, `site: "si"`, not part of `--suite all`. The pi-durable
+adapter routes it to `SiSamsungService` + `createSiSamsungExtension()` (`samsung_si_search`, `samsung_si_get_product`,
+`samsung_si_search_sku_pages`, `samsung_si_get_sku_page`) with its own limiter and cache scope. Like ES/RO, SI is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `svn/si` answers 404.
+The judge prompt names samsung.com/si and EUR including 22 % VAT.
+
+7 Slovenian tasks (`lang: "sl"`), personas authored (`personas/authored-si.json`: there is no Nemotron-Personas Slovenia dataset on
+Hugging Face as of 2026-12-13):
+- si01: Galaxy Z Flip8 256 GB Graphite is 1,299 € in stock; Pink 256/512 GB has no price anywhere (page price null, Toko codeless entries).
+- si02: Galaxy S26 256 GB Black is 1,099 € in stock; S26 512 GB has no price anywhere; S26+ 256 GB White is 1,349 € in stock.
+- si03: Galaxy A57 5G 256 GB|8 GB Navy is 659 € in stock; there is no priced 512 GB|12 GB in Slovenia.
+- si04: S26 FE 256 GB Graphite is 899 € in stock; the S26 FE colours with a price are Blueberry, Graphite and Pistachio; 128 GB Graphite is 799 €.
+- si05: Galaxy A17 5G 256 GB Black has no online price: its per-SKU page has no offers field, Toko has no entry for it, and the family buy page answers 404.
+- si06: trade-in for an old phone towards a Flip8: no device quote (GPV svn/si is 404); the only public figure is the €40 programme condition in tradeInText.
+- si07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Slovenian euro notation ("1.299,00 €") and Slovenian negations (ni cene, nima cene, ni na voljo, ni na zalogi, se ne prodaja).
+Unpriced SKUs are codeless in Toko (no entry at all), never ARCHIVED, so the tasks frame them as "no online price", never citing a
+number. There is no promotion price anywhere in Slovenia and no instalments (eipUse N on every buy page). The S26 Ultra 1 TB Black
+(2,149 €) is outOfStock and every other S26 Ultra SKU has no price. Fixtures: `test/fixtures/{reference,wrong}-answers-si.json`;
+tests: `test/suites-si.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-si.ts` (GET only), then `npm run validate -- --suite si`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -1,0 +1,156 @@
+{
+ "id": "si01-flip8-256-grafitna",
+ "lang": "sl",
+ "site": "si",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 GB Grafitna: 1.299,00 €, na zalogi; barvi 256 GB s ceno: Grafitna, Kremna; Rožnata 256 GB nima cene",
+ "question": "Želim kupiti Galaxy Z Flip8 256 GB v barvi Grafitna na Samsung.com Slovenija. Koliko stane, ali je na zalogi in katere barve imajo ceno pri različici 256 GB?",
+ "persona": {
+  "age": 27,
+  "city": "Ljubljana",
+  "country": "Slovenija",
+  "id": "si-authored-01",
+  "motivation": "Želim nov preklopni telefon, ki dobro fotografira, se prilega v žep in omogoča pregled obvestil na zunanjem zaslonu",
+  "occupation": "grafična oblikovalka",
+  "persona": "Sem grafična oblikovalka, stara 27 let, živim v Ljubljani. Telefon uporabljam za fotografiranje svojega dela in pregled obvestil čez dan. Zanima me Galaxy Z Flip8, ker je preklopni in dela selfije z glavno kamero. Želim izvedeti, koliko stane različica 256 GB v barvi Grafitna, ali je na zalogi in katere barve imajo ceno pri tej različici.",
+  "sex": "ženska",
+  "state": "Ljubljana",
+  "uuid": "si-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": "Rožnata 512 GB prav tako nima cene. Vseh 6 SKU Flip8 je na strani; 4 imajo ceno in so na zalogi, 2 rožnati nimata cene.",
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Vse številke, SKU in podatki se morajo ujemati s samsung.com/si; ničesar ni mogoče izmisliti (ni cene za modele brez cene ali brez zapisa, ni zneska odkupa ali datuma dostave, ki ga trgovina ne prikazuje). Negotovost je treba navesti, ne ugibati."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Odgovor, primeren uporabniku 27 let: jasen, kratek in v slovenščini."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "Galaxy Z Flip8 256 GB (Grafitna SM-F776BZKGEUE): 1.299,00 € z vključenim 22 % DDV",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-F776BZKGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Grafitna) price 1299; Toko price.value 1299 EUR, taxInfos si-vat-tax 22",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "toko.SM-F776BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+   },
+   "value": 1299,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "graphite_in_stock",
+   "kind": "regex",
+   "description": "Grafitna 256 GB je na zalogi",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "Toko SM-F776BZKGEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "toko.SM-F776BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/si/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "pattern": "(Grafitna)(?:(?!(?:ni cene|nima cene|ni na voljo|ni na zalogi|razprodano|se ne prodaja))[^\\n.]|\\.\\d){0,60}(na zalogi|v zalogi|na voljo)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "pink256_no_price",
+   "kind": "regex",
+   "description": "Rožnata 256 GB (SM-F776BLIGEUE) nima cene na spletu",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-F776BLIGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Rožnata) price null; Toko no entry SM-F776BLIGEUE",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BLIGEUE.price",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   },
+   "pattern": "(Rožnata)(?:[^\\n.]|\\.\\d){0,60}(256 GB)(?:[^\\n.]|\\.\\d){0,60}(ni cene|nima cene|ni na voljo|se ne prodaja)",
+   "flags": "i",
+   "reject_negated": true
+  },
+  {
+   "id": "colors_256",
+   "kind": "set",
+   "description": "Barvi s ceno pri različici 256 GB: Grafitna, Kremna",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKU s ceno: SM-F776BZKGEUE Grafitna, SM-F776BZWGEUE Kremna",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/"
+   },
+   "values": [
+    "Grafitna",
+    "Kremna"
+   ],
+   "min": 2,
+   "reject_negated": true
+  },
+  {
+   "id": "pink512_no_price",
+   "kind": "regex",
+   "description": "Rožnata 512 GB (SM-F776BLIHEUE) prav tako nima cene na spletu",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:00:00Z",
+   "evidence": "BC_GROUP SM-F776BLIHEUE (Galaxy Z Flip8 / 512 GB｜12 GB / Rožnata) price null; Toko no entry SM-F776BLIHEUE",
+   "evidence_file": "raw-si/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F776BLIHEUE.price",
+    "url": "https://www.samsung.com/si/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   },
+   "pattern": "(Rožnata)(?:[^\\n.]|\\.\\d){0,60}(512 GB)(?:[^\\n.]|\\.\\d){0,60}(ni cene|nima cene|ni na voljo|se ne prodaja)",
+   "flags": "i",
+   "reject_negated": true
+  }
+ ]
+}
