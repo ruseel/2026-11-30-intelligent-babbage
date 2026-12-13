@@ -59,6 +59,7 @@ export const EG_ROOT = "https://www.samsung.com/eg/";
 export const CL_ROOT = "https://www.samsung.com/cl/";
 export const PT_ROOT = "https://www.samsung.com/pt/";
 export const KZ_ROOT = "https://www.samsung.com/kz_ru/";
+export const HU_ROOT = "https://www.samsung.com/hu/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -445,6 +446,30 @@ export const kzRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A175FZKOSKZ&fields=SIMPLE_INFO": [200, fixture("kz-products-a17.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?productCodes=SM-A576BZAFSKZ&fields=SIMPLE_INFO": [200, fixture("kz-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/kz/products?*": [200, fixture("kz-products-simple-info.json")],
+});
+
+export const huRoutes = (): Record<string, [number, string]> => ({
+  [`${HU_ROOT}sitemap.xml`]: [200, fixture("hu-sitemap.xml")],
+  [`${HU_ROOT}b2c-sitemap.xml`]: [200, fixture("hu-b2c-sitemap.xml")],
+  [`${HU_ROOT}top_sitemap.xml`]: [200, fixture("hu-top-sitemap.xml")],
+  [`${HU_ROOT}im-sitemap.xml`]: [200, fixture("hu-im-sitemap.xml")],
+  [HU_ROOT]: [200, fixture("hu-home.html")],
+  [`${HU_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("hu-buy-galaxy-z-flip8.html")],
+  [`${HU_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("hu-buy-galaxy-s26.html")],
+  [`${HU_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("hu-buy-galaxy-s26-ultra.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("hu-buy-galaxy-a57.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/`]: [200, fixture("hu-sku-sm-a176bzkaeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeue/buy/`]: [200, fixture("hu-sku-sm-a176bzkaeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/`]: [200, fixture("hu-sku-sm-a176bzkdeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/buy/`]: [200, fixture("hu-sku-sm-a176bzkdeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeue/`]: [200, fixture("hu-sku-sm-a176bzadeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzadeue/buy/`]: [200, fixture("hu-sku-sm-a176bzadeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeue/`]: [200, fixture("hu-sku-sm-a576bzadeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzadeue/buy/`]: [200, fixture("hu-sku-sm-a576bzadeue.html")],
+  [`${HU_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-128gb-sm-s741bzvdeue/`]: [200, fixture("hu-sku-sm-s741bzvdeue.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO": [200, fixture("hu-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO": [200, fixture("hu-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?*": [200, fixture("hu-products-simple-info.json")],
 });
 
 export const nlRoutes = (): Record<string, [number, string]> => ({

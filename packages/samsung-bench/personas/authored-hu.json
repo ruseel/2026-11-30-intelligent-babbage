@@ -1,0 +1,97 @@
+{
+ "dataset": "authored",
+ "note": "Authored for the Hungary suite (tasks-hu). As of 2026-12-13 there is no nvidia Nemotron-Personas-Hungary dataset on Hugging Face (the datasets-server returns \"Not Found\" and the catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany and Finance-Japan), so the personas were authored in Hungarian instead of sampled.",
+ "personas": [
+  {
+   "age": 27,
+   "city": "Budapest",
+   "country": "Magyarország",
+   "id": "hu-authored-01",
+   "motivation": "Összecsukható okostelefont szeretnék, amivel szépen lehet fotózni, kényelmes hordani, és gyorsan ellenőrizni az értesítéseket a külső kijelzőn",
+   "occupation": "grafikus",
+   "persona": "Grafikus vagyok, 27 éves, Budapesten élek, egész nap a telefonommal fotózom a munkáimat és ellenőrzöm az értesítéseket. A Galaxy Z Flip8 érdekel, mert összecsukható, és a fő kamerával lehet szelfizni. Szeretném megtudni, mennyibe kerül a 256 GB-os változat rózsaszín színben, van-e készleten, és milyen színekben kapható ez a változat",
+   "sex": "nő",
+   "state": "Budapest",
+   "uuid": "hu-authored-01",
+   "dataset": "authored"
+  },
+  {
+   "age": 38,
+   "city": "Debrecen",
+   "country": "Magyarország",
+   "id": "hu-authored-02",
+   "motivation": "Gyors telefont szeretnék jó kamerával, sok tárhellyel a fotóimnak és a tananyagaimnak",
+   "occupation": "tanár",
+   "persona": "Tanár vagyok, 38 éves, Debrecenben élek. A Galaxy S26 érdekel, mert gyors és jó a kamerája. Szeretném megtudni, mennyibe kerül az 512 GB-os változat fekete színben, van-e készleten, és a 256 GB-os fekete változatnak van-e ára online",
+   "sex": "férfi",
+   "state": "Hajdú-Bihar vármegye",
+   "uuid": "hu-authored-02",
+   "dataset": "authored"
+  },
+  {
+   "age": 31,
+   "city": "Szeged",
+   "country": "Magyarország",
+   "id": "hu-authored-03",
+   "motivation": "Jó ár-érték arányú telefont szeretnék, ami megbízható a mindennapokban és sokat bír egy töltéssel",
+   "occupation": "banki ügyintéző",
+   "persona": "Banki ügyintéző vagyok, 31 éves, Szegeden élek. A Galaxy A57 5G érdekel, mert jó ár-érték arányú. Szeretném megtudni, mennyibe kerül a 256 GB-os változat szürke színben, van-e akció, van-e készleten, és milyen színekben kapható",
+   "sex": "nő",
+   "state": "Csongrád-Csanád vármegye",
+   "uuid": "hu-authored-03",
+   "dataset": "authored"
+  },
+  {
+   "age": 29,
+   "city": "Győr",
+   "country": "Magyarország",
+   "id": "hu-authored-04",
+   "motivation": "A zászlóshajónál olcsóbb FE változatot szeretnék, jó kamerával, és a 256 GB-os változatot nézem, mert sokat fotózok az utazásaimon",
+   "occupation": "idegenvezető",
+   "persona": "Idegenvezető vagyok, 29 éves, Győrben élek, egész nap turistákat fotózok a telefonommal. A Galaxy S26 FE érdekel, mert olcsóbb a zászlóshajónál. Szeretném megtudni, mennyibe kerül a 256 GB-os változat grafit színben, van-e készleten, milyen színekben kapható, és mennyibe kerül a 128 GB-os változat",
+   "sex": "férfi",
+   "state": "Győr-Moson-Sopron vármegye",
+   "uuid": "hu-authored-04",
+   "dataset": "authored"
+  },
+  {
+   "age": 45,
+   "city": "Miskolc",
+   "country": "Magyarország",
+   "id": "hu-authored-05",
+   "motivation": "Megfizethető telefont szeretnék a gyerekemnek, ami bírja a mindennapi használatot",
+   "occupation": "étteremtulajdonos",
+   "persona": "Étteremtulajdonos vagyok, 45 éves, Miskolcon élek. A Galaxy A17 5G érdekel a gyerekemnek, mert megfizethető. Szeretném megtudni, mennyibe kerül a 256 GB-os változat fekete színben, van-e készleten, és meg lehet-e venni online a 128 GB-os változatot",
+   "sex": "nő",
+   "state": "Borsod-Abaúj-Zemplén vármegye",
+   "uuid": "hu-authored-05",
+   "dataset": "authored"
+  },
+  {
+   "age": 58,
+   "city": "Pécs",
+   "country": "Magyarország",
+   "id": "hu-authored-06",
+   "motivation": "Le szeretném cserélni a régi telefonomat, és tudni szeretném, mennyit ér a beszámítás, mielőtt döntök",
+   "occupation": "nyugdíjas, volt köztisztviselő",
+   "persona": "Nyugdíjas vagyok, 58 éves, Pécsett élek, korábban köztisztviselő voltam. A Galaxy Z Flip8 érdekel, és szeretném beszámíttatni a régi Galaxy S21-emet. Szeretném megtudni, mekkora kedvezményt ad a beszámítás, mikor derül ki a telefonom pontos értéke, és lehet-e részletre venni",
+   "sex": "férfi",
+   "state": "Baranya vármegye",
+   "uuid": "hu-authored-06",
+   "dataset": "authored"
+  },
+  {
+   "age": 26,
+   "city": "Nyíregyháza",
+   "country": "Magyarország",
+   "id": "hu-authored-07",
+   "motivation": "A legújabb összecsukható telefont szeretném azok közül, amelyek Magyarországon kaphatók, és ellenőrzöm, hogy megjelent-e újabb modell",
+   "occupation": "mesterképzéses hallgató",
+   "persona": "Mesterképzéses hallgató vagyok, 26 éves, Nyíregyházán élek, követem az összecsukható telefonok híreit. Szeretném megtudni, kapható-e Magyarországon a Galaxy Z Flip9, mennyibe kerül, és ha nem, melyik összecsukható modell kapható most",
+   "sex": "nő",
+   "state": "Szabolcs-Szatmár-Bereg vármegye",
+   "uuid": "hu-authored-07",
+   "dataset": "authored"
+  }
+ ]
+}

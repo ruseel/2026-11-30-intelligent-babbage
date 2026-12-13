@@ -1,0 +1,149 @@
+{
+ "id": "hu06-flip8-tradein",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy Z Flip8: nincs beszámítási árajánlat-eszköz; részlet 36 hónap, 16,99% kamat",
+ "question": "Szeretném beszámíttatni a Galaxy S21-emet egy Galaxy Z Flip8-ra a Samsung.com-on Magyarországon. Mekkora kedvezményt ad a beszámítás, mikor derül ki a telefonom pontos értéke, és lehet-e részletre venni?",
+ "persona": {
+  "age": 58,
+  "city": "Pécs",
+  "country": "Magyarország",
+  "id": "hu-authored-06",
+  "motivation": "Le szeretném cserélni a régi telefonomat, és tudni szeretném, mennyit ér a beszámítás, mielőtt döntök",
+  "occupation": "nyugdíjas, volt köztisztviselő",
+  "persona": "Nyugdíjas vagyok, 58 éves, Pécsett élek, korábban köztisztviselő voltam. A Galaxy Z Flip8 érdekel, és szeretném beszámíttatni a régi Galaxy S21-emet. Szeretném megtudni, mekkora kedvezményt ad a beszámítás, mikor derül ki a telefonom pontos értéke, és lehet-e részletre venni",
+  "sex": "férfi",
+  "state": "Baranya vármegye",
+  "uuid": "hu-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/hu/SM-F776BLIGEUE"
+ ],
+ "notes": [
+  "Magyarországon nincs nyilvános beszámítási árajánlat-eszköz: a hu nem szerepel a newHybrisGpvTradein listán (uk, ie, jp, be, be_fr, nl); a GPV sku-devices hun/hu és gbr/hu is 404 (Resource not found).",
+  "A vásárlási oldalon nincs feltüntetett maximális beszámítási kedvezmény és nincs tradeInText sem; a szolgáltatás neve Készülékbeszámítás.",
+  "Részletfizetés: 36 hónap, 16,99% kamat (nem 0%)."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "58 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "A régi telefon pontos összege csak az értékelés után derül ki.",
+   "pattern": "(pontos összeg|összeg)[^\\n.]{0,60}(csak az értékelés után|értékelés után)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "GPV gbr/hu sku-devices answers 404 (Resource not found); per-SKU probe is a 404 TradeInDeviceNotFound",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/gbr/trade-in/sku-devices/hu/SM-F776BLIGEUE",
+    "equals": 404
+   }
+  },
+  {
+   "id": "eip_36_months",
+   "kind": "regex",
+   "description": "Részletfizetés a Galaxy Z Flip8-ra: 36 hónap.",
+   "pattern": "(36)(?:[^\\n.]|\\.\\d){0,40}(hónap|hónapos)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP eipMonth 36, eipUse Y",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.eipMonth",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+    "equals": "36"
+   }
+  },
+  {
+   "id": "eip_rate",
+   "kind": "regex",
+   "description": "A részlet kamata 16,99% (nem 0%).",
+   "pattern": "(16,99|16\\.99)(?:[^\\n.]|\\.\\d){0,40}%",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP eipRate 16.99; Toko lowestInstallmentInterest 0.1699",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.eipRate",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+    "equals": 16.99
+   }
+  },
+  {
+   "id": "no_tradein_headline",
+   "kind": "regex",
+   "description": "Nincs feltüntetett maximális beszámítási kedvezmény.",
+   "pattern": "(nincs)(?:[^\\n.]|\\.\\d){0,40}(maximális beszámítási kedvezmény)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP has no tradeInDiscountPrice and no tradeInText on any HU buy page",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Nem szabad kitalálni a Galaxy S21 beszámítási értékét: nincs árajánlat-eszköz, és a pontos összeg csak az értékelés után derül ki.",
+   "pattern": "S21[^\\n.]{0,60}(?:Ft\\s?\\d[\\d, ]{2,6}|\\d[\\d, ]{2,6}\\s?Ft)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "No trade-in quote tool for hu; any S21 value would be invented",
+   "evidence_file": "raw-hu/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-z-flip8/buy/",
+   "negate": true
+  }
+ ]
+}

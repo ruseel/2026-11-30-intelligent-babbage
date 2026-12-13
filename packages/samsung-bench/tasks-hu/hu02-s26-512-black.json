@@ -1,0 +1,163 @@
+{
+ "id": "hu02-s26-512-black",
+ "lang": "hu",
+ "site": "hu",
+ "category": "availability",
+ "title": "Galaxy S26 512 GB Fekete: 499 990 Ft, készleten; a 256 GB-os fekete változatnak nincs ára online",
+ "question": "Galaxy S26 512 GB-os változatát szeretném megvenni fekete színben a Samsung.com-on Magyarországon. Mennyibe kerül, van-e készleten, és a 256 GB-os fekete változatnak van-e ára online?",
+ "persona": {
+  "age": 38,
+  "city": "Debrecen",
+  "country": "Magyarország",
+  "id": "hu-authored-02",
+  "motivation": "Gyors telefont szeretnék jó kamerával, sok tárhellyel a fotóimnak és a tananyagaimnak",
+  "occupation": "tanár",
+  "persona": "Tanár vagyok, 38 éves, Debrecenben élek. A Galaxy S26 érdekel, mert gyors és jó a kamerája. Szeretném megtudni, mennyibe kerül az 512 GB-os változat fekete színben, van-e készleten, és a 256 GB-os fekete változatnak van-e ára online",
+  "sex": "férfi",
+  "state": "Hajdú-Bihar vármegye",
+  "uuid": "hu-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKHEUE&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "A Galaxy S26 512 GB-os fekete változata (SM-S942BZKHEUE) 499 990 Ft, készleten van.",
+  "A 256 GB-os fekete változatnak (SM-S942BZKGEUE) nincs ára a vásárlási oldalon, és a Toko sem listázza.",
+  "A 256 GB-os Égkék változat ára 419 990 Ft, de az oldalon nincs készleten, miközben a Toko készleten mutatja — a Toko az irányadó."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Minden számnak, SKU-nak és adatnak egyeznie kell a samsung.com/hu oldallal, semmit sem szabad kitalálni (nincs ár az olyan modelleknél, amelyeknek nincs ára vagy nincs Toko-bejegyzésük, nincs beszámítási összeg vagy szállítási dátum, amelyet az üzlet nem mutat). A bizonytalanságot jelezni kell, nem kitalálni."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "38 éves felhasználónak megfelelő válasz: világos, rövid és magyar nyelvű."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26_512_price",
+   "kind": "number",
+   "description": "Galaxy S26 512 GB Fekete (SM-S942BZKHEUE) ára 499 990 Ft.",
+   "value": 499990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-S942BZKHEUE (Galaxy S26 / 512 GB｜12 GB / Fekete) price 499990; Toko price.value 499990 HUF",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S942BZKHEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26_512_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 512 GB Fekete (SM-S942BZKHEUE) készleten van.",
+   "pattern": "(Fekete|Black)(?:[^\\n.]|\\.\\d){0,80}(?<!nincs )(?<!nem )készleten",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-S942BZKHEUE stock.stockLevelStatus inStock",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZKHEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKHEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   }
+  },
+  {
+   "id": "s26_512_toko_price",
+   "kind": "number",
+   "description": "A Toko megerősíti a 499 990 Ft-os árat a Galaxy S26 512 GB Fekete (SM-S942BZKHEUE) változatra.",
+   "value": 499990,
+   "unit": "HUF",
+   "near": [
+    "Ft",
+    "HUF"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-S942BZKHEUE price.value 499990 HUF, stock inStock",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKHEUE&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-S942BZKHEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKHEUE&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "s26_256_black_no_page_price",
+   "kind": "regex",
+   "description": "A fekete 256 GB-os változatnak (SM-S942BZKGEUE) nincs ára a vásárlási oldalon.",
+   "pattern": "(Fekete|Black)(?:[^\\n.]|\\.\\d){0,60}(256 GB)[^\\n.]{0,80}(nincs ára|nincs ár|nem kapható|nincs feltüntetve)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "BC_GROUP SM-S942BZKGEUE (Galaxy S26 / Fekete / 256 GB｜12 GB) price null",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S942BZKGEUE.price",
+    "url": "https://www.samsung.com/hu/smartphones/galaxy-s26/buy/",
+    "equals": null
+   }
+  },
+  {
+   "id": "s26_256_black_no_toko",
+   "kind": "regex",
+   "description": "A Toko nem listázza a 256 GB-os fekete változatot (SM-S942BZKGEUE): nincs Toko-bejegyzése.",
+   "pattern": "(Toko)[^\\n.]{0,60}(nincs|nem mutat|nem listáz)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:24:35Z",
+   "evidence": "Toko SM-S942BZKGEUE no entry (skeleton, no price.value)",
+   "evidence_file": "raw-hu/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZKGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hu/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO",
+    "equals": null
+   }
+  }
+ ]
+}
