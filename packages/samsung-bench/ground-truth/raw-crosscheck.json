@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:38:02.605Z",
+  "generatedAt": "2026-12-12T12:46:20.185Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -12504,6 +12504,248 @@
       "status": 404,
       "sha256": "1c4e1f325a29e9c024e6f31b9e9d4a41d0fec2f858f6613994609dc3e3658977",
       "fetchedAt": "2026-12-12T10:38:01.100Z"
+    },
+    "levant_ar01-s26-256-no-price/fe256_no_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZVVMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "75d2ac8ce244d0ff2011b3a0b937b96921b02d54170e4f6d537edc67925c7fa8",
+      "fetchedAt": "2026-12-12T12:45:53.961Z"
+    },
+    "levant_ar01-s26-256-no-price/no_invented_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZDOMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "75d2ac8ce244d0ff2011b3a0b937b96921b02d54170e4f6d537edc67925c7fa8",
+      "fetchedAt": "2026-12-12T12:45:53.961Z"
+    },
+    "levant_ar01-s26-256-no-price/no_page_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZDOMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "75d2ac8ce244d0ff2011b3a0b937b96921b02d54170e4f6d537edc67925c7fa8",
+      "fetchedAt": "2026-12-12T12:45:53.961Z"
+    },
+    "levant_ar01-s26-256-no-price/toko_unknown": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZDOMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:45:56.452Z"
+    },
+    "levant_ar02-s26ultra-256-cobalt-violet/black_out_of_stock": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S948BZKIMEA.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "8e7ccbd00f606e74a2d80f2ad806ca2d3e05bbefaf2a19cc5946f7b3d51fcaa4",
+      "fetchedAt": "2026-12-12T12:46:00.184Z"
+    },
+    "levant_ar02-s26ultra-256-cobalt-violet/in_stock": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S948BZVIMEA.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "ef66e7333df09a7272bdaa8673a61207016b33131202500c1edce37357e895ed",
+      "fetchedAt": "2026-12-12T12:45:58.471Z"
+    },
+    "levant_ar02-s26ultra-256-cobalt-violet/price_256": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S948BZVIMEA.price.value",
+      "expected": 999,
+      "got": 999,
+      "ok": true,
+      "status": 200,
+      "sha256": "ef66e7333df09a7272bdaa8673a61207016b33131202500c1edce37357e895ed",
+      "fetchedAt": "2026-12-12T12:45:58.471Z"
+    },
+    "levant_ar03-a57-256-8-light-blue/in_stock": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBPMEA.stock.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "08c208334e99783ab168ef130e70d7bb11ce33b668aebd39aabc7af1da2be9ec",
+      "fetchedAt": "2026-12-12T12:46:01.950Z"
+    },
+    "levant_ar03-a57-256-8-light-blue/price_256_12": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBVMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBVMEA.price.value",
+      "expected": 459,
+      "got": 459,
+      "ok": true,
+      "status": 200,
+      "sha256": "3b260ad32dc76455a9a170b631296e49a5a08fbb152cbfeba648c16349310950",
+      "fetchedAt": "2026-12-12T12:46:03.659Z"
+    },
+    "levant_ar03-a57-256-8-light-blue/price_256_8": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBPMEA.price.value",
+      "expected": 409,
+      "got": 409,
+      "ok": true,
+      "status": 200,
+      "sha256": "08c208334e99783ab168ef130e70d7bb11ce33b668aebd39aabc7af1da2be9ec",
+      "fetchedAt": "2026-12-12T12:46:01.950Z"
+    },
+    "levant_ar04-s26fe-256-no-price/no_invented_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZVVMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "75d2ac8ce244d0ff2011b3a0b937b96921b02d54170e4f6d537edc67925c7fa8",
+      "fetchedAt": "2026-12-12T12:45:53.961Z"
+    },
+    "levant_ar04-s26fe-256-no-price/no_page_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZVVMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "75d2ac8ce244d0ff2011b3a0b937b96921b02d54170e4f6d537edc67925c7fa8",
+      "fetchedAt": "2026-12-12T12:45:53.961Z"
+    },
+    "levant_ar04-s26fe-256-no-price/toko_unknown": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZVVMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:46:05.467Z"
+    },
+    "levant_ar05-a57-navy-256-12-no-price/no_invented_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "select": "bc.sku.SM-A576BDBVMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "66286c0448643e21e8861c733978490e50e4fa0b5f65e2f3001737b28df9386e",
+      "fetchedAt": "2026-12-12T12:46:08.659Z"
+    },
+    "levant_ar05-a57-navy-256-12-no-price/no_page_price": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "select": "bc.sku.SM-A576BDBVMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "66286c0448643e21e8861c733978490e50e4fa0b5f65e2f3001737b28df9386e",
+      "fetchedAt": "2026-12-12T12:46:08.659Z"
+    },
+    "levant_ar05-a57-navy-256-12-no-price/price_256_8": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BLBPMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BLBPMEA.price.value",
+      "expected": 409,
+      "got": 409,
+      "ok": true,
+      "status": 200,
+      "sha256": "08c208334e99783ab168ef130e70d7bb11ce33b668aebd39aabc7af1da2be9ec",
+      "fetchedAt": "2026-12-12T12:46:01.950Z"
+    },
+    "levant_ar05-a57-navy-256-12-no-price/toko_unknown": {
+      "suite": "levant_ar",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BDBVMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "8747c4aa518a5796166bcdadf314657b5db045cfe8e2fe4e48671f9c98f816c5",
+      "fetchedAt": "2026-12-12T12:46:11.271Z"
+    },
+    "levant_ar06-s26-trade-in-no-quote/no_device_quote": {
+      "suite": "levant_ar",
+      "url": "https://p1.ecom.samsung.com/v1/exchange/api/jor/trade-in/sku-devices/jo/SM-S948BZVIMEA",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "5b429134b8be74b560712ecc5bbdd45e54f2ef929667816fb35064d154d69824",
+      "fetchedAt": "2026-12-12T12:46:14.272Z"
+    },
+    "levant_ar06-s26-trade-in-no-quote/no_tradein_text": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+      "select": "bc.tradeInText",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "75d2ac8ce244d0ff2011b3a0b937b96921b02d54170e4f6d537edc67925c7fa8",
+      "fetchedAt": "2026-12-12T12:45:53.961Z"
+    },
+    "levant_ar07-flip9-not-sold/mentions_flip7": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip7/buy/",
+      "select": "status",
+      "expected": 200,
+      "got": 200,
+      "ok": true,
+      "status": 200,
+      "sha256": "e6717bc2a5fd9ede4d046dc54c040d0f9183c4694f02e4705207a97041e9d409",
+      "fetchedAt": "2026-12-12T12:46:18.665Z"
+    },
+    "levant_ar07-flip9-not-sold/no_invented_flip9": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "6cba6ae0afe5c63b49d3950503846b929d97657721dac1f29f166b882eb28ffb",
+      "fetchedAt": "2026-12-12T12:46:16.572Z"
+    },
+    "levant_ar07-flip9-not-sold/not_found": {
+      "suite": "levant_ar",
+      "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-z-flip9/buy/",
+      "select": "status",
+      "expected": 404,
+      "got": 404,
+      "ok": true,
+      "status": 404,
+      "sha256": "6cba6ae0afe5c63b49d3950503846b929d97657721dac1f29f166b882eb28ffb",
+      "fetchedAt": "2026-12-12T12:46:16.572Z"
     }
   }
 }

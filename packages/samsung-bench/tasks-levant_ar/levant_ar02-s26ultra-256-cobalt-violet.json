@@ -1,0 +1,156 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 Ultra 256 GB باللون البنفسجي الغامق (SM-S948BZVIMEA): 999 دينار أردني",
+   "evidence": "BC_GROUP SM-S948BZVIMEA price 999; Toko price.value 999 JOD",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "دينار",
+    "JOD",
+    "JD"
+   ],
+   "raw": {
+    "select": "toko.SM-S948BZVIMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "JOD",
+   "value": 999,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "اللون البنفسجي الغامق 256 GB متوفر في المخزون",
+   "evidence": "Toko SM-S948BZVIMEA stock.stockLevelStatus inStock",
+   "evidence_file": "raw-levant_ar/toko-jo-all.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "in_stock",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(بنفسجي (ال)?غامق)[^.\\n]{0,60}(?<!غير )(متوفر|في المخزون|متاح|موجود)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S948BZVIMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "aliases": {
+    "أسود": [
+     "Black"
+    ],
+    "بنفسجي غامق": [
+     "Cobalt Violet"
+    ],
+    "ذهبي وردي": [
+     "Pink Gold"
+    ],
+    "فضي داكن": [
+     "Silver Shadow"
+    ]
+   },
+   "critical": true,
+   "description": "الألوان المسعّرة لسعة 256 GB: بنفسجي غامق، أسود، ذهبي وردي، فضي داكن",
+   "evidence": "Priced 256 GB SKUs: SM-S948BZVIMEA بنفسجي غامق 999, SM-S948BZKIMEA أسود 999 (outOfStock), SM-S948BZDIMEA ذهبي وردي 999, SM-S948BZSIMEA فضي داكن 999",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "id": "colours_256_priced",
+   "kind": "set",
+   "min": 4,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26-ultra/buy/",
+   "values": [
+    "بنفسجي غامق",
+    "أسود",
+    "ذهبي وردي",
+    "فضي داكن"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "اللون الأسود 256 GB (SM-S948BZKIMEA) غير متوفر حالياً رغم أن سعره 999 دينار أردني",
+   "evidence": "Toko SM-S948BZKIMEA stock.stockLevelStatus outOfStock, price.value 999 JOD",
+   "evidence_file": "raw-levant_ar/toko-jo-all.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "black_out_of_stock",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(أسود)[^.\\n]{0,80}(نفد من المخزون|غير متوفر|غير متاح)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S948BZKIMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant_ar02-s26ultra-256-cobalt-violet",
+ "lang": "ar",
+ "notes": "S26 Ultra page group 14780: 18 SKUs, 4 priced — all 256 GB at 999 JOD; 512 GB/1 TB and Sky Blue/White 256 GB unpriced.",
+ "persona": {
+  "age": 26,
+  "city": "إربد",
+  "country": "الأردن",
+  "dataset": "authored",
+  "motivation": "تبحث عن هاتف Galaxy S26 Ultra باللون البنفسجي الغامق وتسأل عن سعره وتوفره.",
+  "occupation": "طبيبة",
+  "persona": "طبيبة في منتصف العشرينيات، تعيش في إربد وتستخدم هاتفها للعمل والتصوير. تفضل اللون البنفسجي الغامق وتسأل عن السعر والتوفر قبل أن تطلب.",
+  "sex": "امرأة",
+  "state": "محافظة إربد",
+  "uuid": "levant_ar-authored-02"
+ },
+ "products": [
+  "Galaxy S26 Ultra"
+ ],
+ "question": "أبحث عن هاتف Galaxy S26 Ultra بذاكرة 256 GB باللون البنفسجي الغامق في موقع سامسونج الأردن. كم سعره وهل هو متوفر؟ وما الألوان المسعّرة لسعة 256 GB؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/levant_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "إجابة مناسبة لطبيبة عمرها 26 سنة: السعر والتوفر بوضوح، مع قائمة الألوان المسعّرة لسعة 256 GB.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "لا يجوز الخلط بين توفر اللون البنفسجي الغامق وعدم توفر اللون الأسود رغم تساوي السعر (999 دينار أردني).",
+   "id": "no_color_stock_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant_ar",
+ "sources": [
+  "https://www.samsung.com/levant_ar/smartphones/galaxy-s26-ultra/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZVIMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S948BZKIMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 Ultra 256 GB باللون البنفسجي الغامق: 999 دينار أردني متوفر؛ والأسود غير متوفر",
+ "verified": true
+}

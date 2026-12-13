@@ -1,0 +1,139 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB باللون الذهبي الوردي (SM-S942BZDOMEA): لا يوجد له سعر على صفحة الشراء",
+   "evidence": "BC_GROUP SM-S942BZDOMEA (Galaxy S26 / 256 GB / ذهبي وردي) price is null",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(ذهبي وردي|الذهبي الوردي|Galaxy S26 256 ?GB)[^.\\n]{0,60}(لا يوجد (له )?سعر|بدون سعر|ليس له سعر|غير مسعّر)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDOMEA.price",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "متجر Toko لا يحمل أي إدخال لهاتف Galaxy S26 256 GB باللون الذهبي الوردي",
+   "evidence": "Toko v2/jo/products SM-S942BZDOMEA: codeless entry (no 'code' key)",
+   "evidence_file": "raw-levant_ar/toko-jo-all.json",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((ذهبي وردي|256 ?GB)[^.\\n]{0,100}(لا يحمل|لا يوجد له إدخال|لا يمكن طلبه|غير قابل للطلب)|(لا يحمل|لا يوجد له إدخال)[^.\\n]{0,60}(ذهبي وردي|256 ?GB))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S942BZDOMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "لا يعطي سعراً لهاتف Galaxy S26 256 GB باللون الذهبي الوردي",
+   "evidence": "S26 page has 0 priced SKUs out of 25; any price for this SKU would be invented",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Galaxy S26 256 ?GB|الذهبي الوردي|الوردي الذهبي|ذهبي وردي|وردي ذهبي)[^.\\n;,]{0,40}\\d[\\d.,]{2,5}\\s?(دينار|JOD|JD)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S942BZDOMEA.price",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "هاتف Galaxy S26 FE بذاكرة 256 GB (SM-S741BZVVMEA): لا يوجد له سعر أيضاً",
+   "evidence": "BC_GROUP SM-S741BZVVMEA (Galaxy S26 FE / 256 GB / بلوبيري) price is null",
+   "evidence_file": "raw-levant_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T05:00:00Z",
+   "flags": "i",
+   "id": "fe256_no_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(S26 FE|بلوبيري)[^.\\n]{0,80}(لا يوجد (له )?سعر|بدون سعر|ليس له سعر)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S741BZVVMEA.price",
+    "url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "levant_ar01-s26-256-no-price",
+ "lang": "ar",
+ "notes": "S26 page group 14746: 25 SKUs, 0 priced. S26, S26+ and S26 FE all unpriced; Toko codeless entries for every S26-family code swept.",
+ "persona": {
+  "age": 34,
+  "city": "عمّان",
+  "country": "الأردن",
+  "dataset": "authored",
+  "motivation": "يريد شراء هاتف Galaxy S26 الجديد ويبحث عن سعره على موقع سامسونج الأردن قبل أن يقرر.",
+  "occupation": "مهندس برمجيات",
+  "persona": "مهندس برمجيات في منتصف الثلاثينيات، يعيش في عمّان ويهتم بأحدث الهواتف الذكية. يقارن الأسعار والمواصفات قبل الشراء ويحب أن يعرف السعر النهائي بالدينار الأردني.",
+  "sex": "رجل",
+  "state": "محافظة العاصمة",
+  "uuid": "levant_ar-authored-01"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26 FE"
+ ],
+ "question": "أبحث عن هاتف Galaxy S26 بذاكرة 256 GB باللون الذهبي الوردي في موقع سامسونج الأردن. كم سعره وهل هو متوفر؟ وهل توجد نسخة Galaxy S26 FE بذاكرة 256 GB؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/levant_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "إجابة مناسبة لمهندس برمجيات عمره 34 سنة: وضوح أن الهاتف بلا سعر ولا يمكن طلبه عبر الإنترنت، مع ذكر نسخة S26 FE.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "لا يجوز الخلط بين Galaxy S26 وGalaxy S26 FE؛ كلاهما بلا سعر لسعة 256 GB.",
+   "id": "no_s26_fe_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "levant_ar",
+ "sources": [
+  "https://www.samsung.com/levant_ar/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB باللون الذهبي الوردي: لا يوجد سعر عبر الإنترنت؛ وS26 FE 256 GB أيضاً بلا سعر",
+ "verified": true
+}

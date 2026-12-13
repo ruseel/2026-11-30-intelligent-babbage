@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, NL, BE, SE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, DE, FR, IN, IT, MX, ES, AU, TR, CH, ID, SA, UK, PL, NL, BE, SE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ and LEVANT_AR services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -59,6 +59,7 @@ export const EG_ROOT = "https://www.samsung.com/eg/";
 export const CL_ROOT = "https://www.samsung.com/cl/";
 export const PT_ROOT = "https://www.samsung.com/pt/";
 export const KZ_ROOT = "https://www.samsung.com/kz_ru/";
+export const LEVANT_AR_ROOT = "https://www.samsung.com/levant_ar/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -783,4 +784,21 @@ export const ptRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO": [200, fixture("pt-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?productCodes=SM-S741BZVGEUB&fields=SIMPLE_INFO": [200, fixture("pt-products-s26fe.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/pt/products?*": [200, fixture("pt-products-simple-info.json")],
+});
+
+export const levantArRoutes = (): Record<string, [number, string]> => ({
+  [`${LEVANT_AR_ROOT}sitemap.xml`]: [200, fixture("levant_ar-sitemap.xml")],
+  [`${LEVANT_AR_ROOT}b2c-sitemap.xml`]: [200, fixture("levant_ar-b2c-sitemap.xml")],
+  [`${LEVANT_AR_ROOT}top_sitemap.xml`]: [200, fixture("levant_ar-top-sitemap.xml")],
+  [`${LEVANT_AR_ROOT}im-sitemap.xml`]: [200, fixture("levant_ar-im-sitemap.xml")],
+  [LEVANT_AR_ROOT]: [200, fixture("levant_ar-home.html")],
+  [`${LEVANT_AR_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("levant_ar-buy-galaxy-s26.html")],
+  [`${LEVANT_AR_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("levant_ar-buy-galaxy-s26-ultra.html")],
+  [`${LEVANT_AR_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("levant_ar-buy-galaxy-a57-5g.html")],
+  [`${LEVANT_AR_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkgmea/`]: [200, fixture("levant_ar-sku-sm-a176bzkgmea.html")],
+  [`${LEVANT_AR_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbvmea/`]: [200, fixture("levant_ar-sku-sm-a576bdbvmea.html")],
+  [`${LEVANT_AR_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/`]: [200, fixture("levant_ar-sku-sm-s741bzvvmea.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A176BZKGMEA&fields=SIMPLE_INFO": [200, fixture("levant_ar-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO": [200, fixture("levant_ar-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/jo/products?*": [200, fixture("levant_ar-products-simple-info.json")],
 });

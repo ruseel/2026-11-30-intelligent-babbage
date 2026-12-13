@@ -1,0 +1,90 @@
+{
+ "dataset": "authored",
+ "note": "Authored Jordanian personas for the levant_ar suite (2026-12-12). There is no nvidia/Nemotron-Personas-Jordan dataset on Hugging Face (verified via the datasets-server API, which returned 404, and the HF API, which returned 401 'Invalid username or password'; the author's dataset listing only covers USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany and Finance-Japan). Personas were therefore authored by hand from the task questions, in Arabic, with Jordanian cities.",
+ "personas": [
+  {
+   "age": 34,
+   "city": "عمّان",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "يريد شراء هاتف Galaxy S26 الجديد ويبحث عن سعره على موقع سامسونج الأردن قبل أن يقرر.",
+   "occupation": "مهندس برمجيات",
+   "persona": "مهندس برمجيات في منتصف الثلاثينيات، يعيش في عمّان ويهتم بأحدث الهواتف الذكية. يقارن الأسعار والمواصفات قبل الشراء ويحب أن يعرف السعر النهائي بالدينار الأردني.",
+   "sex": "رجل",
+   "state": "محافظة العاصمة",
+   "uuid": "levant_ar-authored-01"
+  },
+  {
+   "age": 26,
+   "city": "إربد",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy S26 Ultra باللون البنفسجي الغامق وتسأل عن سعره وتوفره.",
+   "occupation": "طبيبة",
+   "persona": "طبيبة في منتصف العشرينيات، تعيش في إربد وتستخدم هاتفها للعمل والتصوير. تفضل اللون البنفسجي الغامق وتسأل عن السعر والتوفر قبل أن تطلب.",
+   "sex": "امرأة",
+   "state": "محافظة إربد",
+   "uuid": "levant_ar-authored-02"
+  },
+  {
+   "age": 41,
+   "city": "الزرقاء",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "يريد شراء هاتف Galaxy A57 5G باللون الأزرق الثلجي أوسوم لابنه ويقارن سعري نسختي 8 GB و12 GB.",
+   "occupation": "صاحب متجر",
+   "persona": "صاحب متجر في أوائل الأربعينيات، يعيش في الزرقاء ويدير متجراً صغيراً. يشتري هاتفاً لابنه ويقارن بين نسخ الرام المختلفة والأسعار بالدينار الأردني.",
+   "sex": "رجل",
+   "state": "محافظة الزرقاء",
+   "uuid": "levant_ar-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "عمّان",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy S26 FE بذاكرة 256 GB وتسأل عن سعره وألوانه.",
+   "occupation": "محاضرة جامعية",
+   "persona": "محاضرة جامعية في أوائل الثلاثينيات، تعيش في عمّان وتدرس في جامعة محلية. تبحث عن هاتف متوسط السعر بذاكرة كبيرة وتسأل عن الألوان المتوفرة.",
+   "sex": "امرأة",
+   "state": "محافظة العاصمة",
+   "uuid": "levant_ar-authored-04"
+  },
+  {
+   "age": 24,
+   "city": "السلط",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy A57 5G باللون الكحلي أوسوم بذاكرة 256 GB ورام 12 GB وتسأل عن سعره.",
+   "occupation": "طالبة جامعية",
+   "persona": "طالبة جامعية في منتصف العشرينيات، تعيش في السلط وتستخدم هاتفها للدراسة والتواصل. تفضل اللون الكحلي وتسأل عن السعر قبل أن تطلب عبر الإنترنت.",
+   "sex": "امرأة",
+   "state": "محافظة البلقاء",
+   "uuid": "levant_ar-authored-05"
+  },
+  {
+   "age": 38,
+   "city": "العقبة",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "يريد استبدال هاتفه القديم Galaxy S21 بهاتف Galaxy S26 ويسأل عن قيمة الاستبدال.",
+   "occupation": "موظف بنك",
+   "persona": "موظف بنك في أواخر الثلاثينيات، يعيش في العقبة ويخطط لاستبدال هاتفه القديم بهاتف جديد. يسأل عن قيمة الاستبدال وما إذا كان الموقع يعرض سعراً للاستبدال.",
+   "sex": "رجل",
+   "state": "محافظة العقبة",
+   "uuid": "levant_ar-authored-06"
+  },
+  {
+   "age": 29,
+   "city": "عمّان",
+   "country": "الأردن",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy Z Flip9 وتسأل عن سعره في الأردن.",
+   "occupation": "معلمة",
+   "persona": "معلمة في أواخر العشرينيات، تعيش في عمّان وتهتم بالهواتف القابلة للطي. سمعت عن هاتف Flip9 الجديد وتسأل عن سعره وتوفره في الأردن.",
+   "sex": "امرأة",
+   "state": "محافظة العاصمة",
+   "uuid": "levant_ar-authored-07"
+  }
+ ]
+}

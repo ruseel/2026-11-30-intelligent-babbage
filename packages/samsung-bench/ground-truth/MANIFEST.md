@@ -1350,9 +1350,31 @@ failure along the way (kz01 no_toko_mint256, Toko answering a single-code query 
 was transient Akamai flakiness and passed on re-run; the S26 flat page itself also 403'd once to a plain curl at
 ~10:40 UTC while the service fetched it fine, so Akamai intermittency on plain GETs is real on KZ even though it was
 not the cause of the 25/30.
-## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz) — raw-crosscheck.json
+## Jordan suite (tasks-levant_ar/) — raw-levant_ar/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT and KZ
+Fetched 2026-12-12 14:00–15:30 UTC (23:00–00:30 KST) with GET requests only, through `LevantArSamsungService`
+(`scripts/snapshot-levant_ar.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and per-SKU saves for SM-A176BZKGMEA
+(A17 5G Black 256 GB: schema.org Product with sku, no offers, no Toko entry), SM-A576BDBVMEA (A57 Navy 256 GB|12 GB:
+schema.org Product with sku, no offers, no Toko entry), SM-A576BLBPMEA (A57 Light Blue 256 GB|8 GB: 409 JOD inStock),
+SM-S741BZVVMEA (S26 FE Blueberry 256 GB: schema.org Product with sku, no offers, no Toko entry) and SM-S948BZVIMEA
+(S26 Ultra Cobalt Violet 256 GB: no per-SKU page, `unknown_sku`; sold from the family buy page at 999 JOD inStock).
+26 facts, all verified. Source URLs: www.samsung.com/levant_ar/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/jo/products?fields=SIMPLE_INFO` (store code jo, not levant_ar).
+Prices are JOD as listed; no VAT rate is evidenced on the live pages (Toko `taxInfos` [] on every priced SKU,
+`vatEligible` false; the pages carry no VAT/tax statement), so prices are NOT presented as VAT-inclusive and no VAT
+rate is stated. The base language is Arabic (ar-JO; the levant English mirror carries identical data in English and
+is not used; AEM siteCode levant_ar but Toko store code jo). The levant (en-JO) store is the same store in another
+language: same 25 S26 SKUs, same 4 priced S26 Ultra SKUs at 999 JOD with the same stock; only groupIds and language
+differ. No trade-in: levant_ar is not in the buy pages' `newHybrisGpvTradein` list, and GPV sku-devices jor/jo
+answers 404 (gbr/jo 403); the absence is declared as tradeIn { kind: "none", ... } on the site entry (see site.ts
+TradeInSupport). The Flip8 and Flip9 are not sold; the newest Flip with a buy page is the Flip7 (buy 200, all SKUs
+unpriced).
+
+## Raw cross-check (jp, cn, ca, de, fr, in, it, au, tr, ch, uk, br, es, nl, sa, mx, pl, be, se, ie, il, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, levant_ar) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, DE, FR, IN, IT, AU, TR, CH, UK, BR, ES, NL, SA, MX, PL, BE, SE, IE, IL, AE, AT, NO, SG, PH, VN, MY, HK, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ and LEVANT_AR
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
