@@ -1,0 +1,154 @@
+{
+ "id": "ua06-s26-tradein",
+ "lang": "uk",
+ "site": "ua",
+ "category": "availability",
+ "title": "Galaxy S26 trade-in: до 42 099 ₴ (38 499 грн зарахування + 3 600 грн додаткової вигоди), без онлайн-оцінки пристрою",
+ "question": "Я давно користуюся Galaxy S21 і хочу перейти на Galaxy S26. Яку максимальну знижку дасть обмін старого телефону на Samsung.com в Україні і чи можна дізнатися суму за старий телефон онлайн?",
+ "persona": {
+  "age": 38,
+  "city": "Вінниця",
+  "country": "Україна",
+  "id": "ua-authored-06",
+  "motivation": "Хочу обміняти старий телефон на новий флагман і дізнатися, яку знижку дасть обмін",
+  "occupation": "підприємець",
+  "persona": "Я підприємець, мені 38 років, живу у Вінниці, давно користуюся Galaxy S21 і хочу перейти на Galaxy S26. Хочу дізнатися, яку максимальну знижку дасть обмін старого телефону і чи можна дізнатися суму за старий телефон онлайн",
+  "sex": "чоловік",
+  "state": "Вінницька область",
+  "uuid": "ua-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/ukr/trade-in/sku-devices/ua/SM-S942BLBGEUC"
+ ],
+ "notes": [
+  "Максимальна знижка за обміном для Galaxy S26 — 42 099 ₴: до 38 499 грн зарахування на картку за пристрій і до 3 600 грн додаткової вигоди в кошику. Можна обміняти до 3 пристроїв.",
+  "Онлайн-інструменту оцінки пристрою немає: ua немає в списку newHybrisGpvTradein, а GPV sku-devices для ukr/ua і gbr/ua відповідає 404.",
+  "Розстрочка 0% до 25 місяців (eipMonth 25)."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Усі цифри, SKU і дані мають збігатися з samsung.com/ua, нічого не можна вигадувати (немає ціни для моделей без ціни або без запису в магазині, немає суми обміну чи дати доставки, які магазин не показує). Невизначеність треба вказувати, а не вгадувати."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Відповідь, що пасує користувачу: чітка, коротка й українською мовою."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26_tradein_max",
+   "kind": "number",
+   "description": "Максимальна знижка за обміном для Galaxy S26 — 42 099 ₴.",
+   "value": 42099,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice 42099; tradeinUse N",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26_tradein_breakdown",
+   "kind": "regex",
+   "description": "Розбивка знижки: до 38 499 грн зарахування на картку і до 3 600 грн додаткової вигоди в кошику.",
+   "pattern": "38 499[^.\\n]{0,80}3 600",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "S26 buy page trade-in text: до 38 499 грн зарахування на картку … й до 3 600 грн додаткової вигоди в кошику",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "contains:38 499",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+    "equals": true
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "s26_no_device_quote",
+   "kind": "regex",
+   "description": "Суму за старий пристрій онлайн дізнатися не можна: немає інструменту оцінки пристрою.",
+   "pattern": "(немає (інструменту|онлайн-оцінки|можливості)|дізнатися не можна|не можна дізнатися|не можна оцінити)[^.\\n]{0,60}(онлайн|суму|пристро)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "GPV p1.ecom.samsung.com/v1/exchange/api/ukr/trade-in/sku-devices/ua/SM-S942BLBGEUC answers 404 StorePromoDetailsNotFound",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/ukr/trade-in/sku-devices/ua/SM-S942BLBGEUC",
+   "raw": {
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/ukr/trade-in/sku-devices/ua/SM-S942BLBGEUC",
+    "equals": 404
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "s26_eip_months",
+   "kind": "regex",
+   "description": "Розстрочка 0% для Galaxy S26 — до 25 місяців.",
+   "pattern": "25[^.\\n]{0,40}(місяц|місяців)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP eipUse Y, eipMonth 25, eipRate 0",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.eipMonth",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+    "equals": "25"
+   }
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Суму за конкретний старий Galaxy S21 не наведено",
+   "pattern": "(S21)[^.\\n]{0,40}(\\d[\\d ]{2,5}\\s?(₴|грн))",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "No per-device quote exists for UA (GPV 404)",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": null,
+   "negate": true
+  }
+ ]
+}

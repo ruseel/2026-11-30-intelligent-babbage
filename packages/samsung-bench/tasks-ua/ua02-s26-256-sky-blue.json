@@ -1,0 +1,145 @@
+{
+ "id": "ua02-s26-256-sky-blue",
+ "lang": "uk",
+ "site": "ua",
+ "category": "availability",
+ "title": "Galaxy S26 256 ГБ Sky Blue: 50 599 ₴, за акцією 42 999 ₴, у наявності",
+ "question": "Я хочу купити Galaxy S26 256 ГБ у кольорі Sky Blue на Samsung.com в Україні. Скільки він коштує, чи є акція, чи є він у наявності і яка ціна у версії 512 ГБ у цьому кольорі?",
+ "persona": {
+  "age": 34,
+  "city": "Львів",
+  "country": "Україна",
+  "id": "ua-authored-02",
+  "motivation": "Хочу оновити телефон до флагмана з великим обсягом пам'яті для фото і відео, порівнявши звичайну ціну і ціну за акцією",
+  "occupation": "ІТ-інженер",
+  "persona": "Я ІТ-інженер, мені 34 роки, живу у Львові, багато фотографую і зберігаю робочі файли на телефоні. Мені цікавий Galaxy S26 256 ГБ у кольорі Sky Blue, бо потрібен великий обсяг пам'яті. Хочу дізнатися, скільки він коштує, чи є він у наявності і яка ціна у версії 512 ГБ у цьому кольорі",
+  "sex": "чоловік",
+  "state": "Львівська область",
+  "uuid": "ua-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S942BLBGEUC&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy S26 продається в Україні у версіях 256 ГБ (50 599 ₴, за акцією 42 999 ₴) і 512 ГБ (61 999 ₴, за акцією 52 699 ₴).",
+  "Кольори: Cobalt Violet, Black, Sky Blue, White; усі варіанти в наявності.",
+  "Ціни включають ПДВ 20%."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Усі цифри, SKU і дані мають збігатися з samsung.com/ua, нічого не можна вигадувати (немає ціни для моделей без ціни або без запису в магазині, немає суми обміну чи дати доставки, які магазин не показує). Невизначеність треба вказувати, а не вгадувати."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Відповідь, що пасує користувачу: чітка, коротка й українською мовою."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26_256_price",
+   "kind": "number",
+   "description": "Galaxy S26 256 ГБ Sky Blue (SM-S942BLBGEUC) коштує 50 599 ₴.",
+   "value": 50599,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP SM-S942BLBGEUC (Galaxy S26 / 256 ГБ / Sky Blue) price 50599; Toko price.value 50599 UAH, taxInfos ua-vat-tax 20",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S942BLBGEUC.price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/"
+   }
+  },
+  {
+   "id": "s26_256_promo_price",
+   "kind": "number",
+   "description": "Акційна ціна для Galaxy S26 256 ГБ Sky Blue (SM-S942BLBGEUC) — 42 999 ₴.",
+   "value": 42999,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP SM-S942BLBGEUC promotionPrice 42999; Toko promotionPrice.value 42999 UAH",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S942BLBGEUC&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-S942BLBGEUC.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S942BLBGEUC&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "s26_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 256 ГБ Sky Blue (SM-S942BLBGEUC) є в наявності.",
+   "pattern": "(Sky Blue|Блакитний)(?:[^\\n.]|\\.\\d){0,80}(?<!немає )(?<!не )(?<!нема)(в наявності|є в наявності|є на складі)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Toko SM-S942BLBGEUC stock.stockLevelStatus inStock",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "toko.SM-S942BLBGEUC.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-S942BLBGEUC&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "s26_512_price",
+   "kind": "number",
+   "description": "Galaxy S26 512 ГБ Sky Blue (SM-S942BLBHEUC) коштує 61 999 ₴.",
+   "value": 61999,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP SM-S942BLBHEUC (Galaxy S26 / 512 ГБ / Sky Blue) price 61999, promotionPrice 52699",
+   "evidence_file": "raw-ua/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/",
+   "raw": {
+    "select": "bc.sku.SM-S942BLBHEUC.price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-s26/buy/"
+   }
+  }
+ ]
+}

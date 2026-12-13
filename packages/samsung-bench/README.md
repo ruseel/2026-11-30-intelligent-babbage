@@ -1120,6 +1120,30 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Ukraine suite (`--suite ua`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ua/`, `site: "ua"`, not part of `--suite all`. The pi-durable
+adapter routes it to `UaSamsungService` + `createUaSamsungExtension()` (`samsung_ua_search`, `samsung_ua_get_product`,
+`samsung_ua_search_sku_pages`, `samsung_ua_get_sku_page`) with its own limiter and cache scope. Like ES/RO, UA is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `ukr/ua` answers 404.
+The judge prompt names samsung.com/ua and UAH including 20 % VAT.
+
+7 Ukrainian tasks (`lang: "uk"`), personas authored (`personas/authored-ua.json`: there is no Nemotron-Personas Ukraine dataset on
+Hugging Face as of 2026-12-12):
+- ua01: Galaxy Z Flip8 is not sold online in Ukraine (buy page 404, still listed in top_sitemap.xml; Toko skeleton entries); the current foldable is the Fold8 at 81,999 ₴.
+- ua02: Galaxy S26 256 GB Sky Blue is 50,599 ₴ in stock (promotion 42,999 ₴); the 512 GB is 61,999 ₴.
+- ua03: Galaxy A57 5G 256 GB Gray is 29,899 ₴ in stock (promotion 28,399 ₴); colours are Navy, Gray, Icyblue and Lilac.
+- ua04: S26 FE 128 GB Graphite is 34,999 ₴ in stock (promotion 31,499 ₴); Pistachio 128 GB has no promo and is out of stock.
+- ua05: Galaxy A17 128 GB Black has a per-SKU offer of 9,899 ₴ but is out of stock; there is no family buy page (404). Unlike KZ, the UA per-SKU pages do carry offers.
+- ua06: trade-in for an old phone towards a S26: only the buy page's headline maximum of 42,099 ₴ (38,499 грн credit + 3,600 грн extra), no device quote; 0% installments up to 25 months.
+- ua07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Ukrainian hryvnia notation ("50 599 ₴") and Ukrainian negations (немає ціни, не продається, немає в наявності, недоступно).
+The AEM siteCode, the Toko store code and the GPV Store_id are all `ua`, and the buy pages' `newBcStoreDomain` is
+`api.shop.samsung.com`; `p1-smi-api-cdn.shop.samsung.com` answers 400 for `/v2/ua`.
+Fixtures: `test/fixtures/{reference,wrong}-answers-ua.json`; tests: `test/suites-ua.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ua.ts` (GET only), then `npm run validate -- --suite ua`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

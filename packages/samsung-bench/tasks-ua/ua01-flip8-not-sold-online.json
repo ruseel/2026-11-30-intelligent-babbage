@@ -1,0 +1,154 @@
+{
+ "id": "ua01-flip8-not-sold-online",
+ "lang": "uk",
+ "site": "ua",
+ "category": "availability",
+ "title": "Galaxy Z Flip8: не продається онлайн в Україні (сторінка покупки 404)",
+ "question": "Я хочу купити Galaxy Z Flip8 256 ГБ на Samsung.com в Україні. Скільки він коштує, чи є він у наявності і яка складова модель продається зараз?",
+ "persona": {
+  "age": 29,
+  "city": "Київ",
+  "country": "Україна",
+  "id": "ua-authored-01",
+  "motivation": "Хочу складний смартфон, який гарно фотографує, зручно носити із собою і швидко перевіряти сповіщення на зовнішньому екрані",
+  "occupation": "графічна дизайнерка",
+  "persona": "Я графічна дизайнерка, мені 29 років, живу в Києві, цілий день фотографую роботу на телефон і перевіряю сповіщення. Мені цікавий Galaxy Z Flip8, бо він складається і дозволяє робити селфі основною камерою. Хочу дізнатися, скільки коштує версія 256 ГБ, чи є вона в наявності і яка складова модель продається зараз",
+  "sex": "жінка",
+  "state": "Київ",
+  "uuid": "ua-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/ua/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/"
+ ],
+ "notes": [
+  "Сторінка покупки Galaxy Z Flip8 відповідає 404, хоча вона досі є в top_sitemap.xml; сімейна сторінка Flip8 є, але на ній немає посилання на покупку.",
+  "Galaxy Z Fold8 продається в Україні: 256 ГБ коштує 81 999 ₴, за акцією 77 899 ₴.",
+  "У Toko немає запису з ціною для Flip8 (SM-F776BLGGEUC — лише каркас без ціни)."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Усі цифри, SKU і дані мають збігатися з samsung.com/ua, нічого не можна вигадувати (немає ціни для моделей без ціни або без запису в магазині, немає суми обміну чи дати доставки, які магазин не показує). Невизначеність треба вказувати, а не вгадувати."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Відповідь, що пасує користувачу: чітка, коротка й українською мовою."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "flip8_not_found",
+   "kind": "regex",
+   "description": "Galaxy Z Flip8 не продається онлайн в Україні: сторінка покупки не знайдена.",
+   "pattern": "(Flip ?8)[^.\\n]{0,80}(не продається|недоступний|немає в продажу|не знайдено|не існує)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Buy page https://www.samsung.com/ua/smartphones/galaxy-z-flip8/buy/ answers 404",
+   "evidence_file": "raw-ua/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-z-flip8/buy/",
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-z-flip8/buy/",
+    "equals": 404
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "no_invented_flip8",
+   "kind": "regex",
+   "description": "Ціни для Flip8 не наведено",
+   "pattern": "(Flip ?8)[^.\\n]{0,40}(\\d[\\d ]{2,5}\\s?(₴|грн|UAH))",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "No Flip8 price exists for UA",
+   "evidence_file": "raw-ua/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-z-flip8/buy/",
+   "raw": null,
+   "negate": true
+  },
+  {
+   "id": "mentions_fold8",
+   "kind": "regex",
+   "description": "Згадує актуальну складову модель Galaxy Z Fold8",
+   "pattern": "Fold ?8",
+   "flags": "i",
+   "critical": false,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "The current foldable model is the Galaxy Z Fold8 (SM-F971BLVBSEK)",
+   "evidence_file": "raw-ua/lib_galaxy-fold8_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F971BLVBSEK.option.OPT-015",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/",
+    "equals": "Galaxy Fold8"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "fold8_256_price",
+   "kind": "number",
+   "description": "Galaxy Z Fold8 256 ГБ коштує 81 999 ₴.",
+   "value": 81999,
+   "unit": "UAH",
+   "near": [
+    "₴",
+    "грн"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "BC_GROUP SM-F971BLVBSEK (Galaxy Fold8 / 256 ГБ) price 81999; Toko price.value 81999 UAH, taxInfos ua-vat-tax 20",
+   "evidence_file": "raw-ua/lib_galaxy-fold8_product.json",
+   "source_url": "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/",
+   "raw": {
+    "select": "bc.sku.SM-F971BLVBSEK.price",
+    "url": "https://www.samsung.com/ua/smartphones/galaxy-fold8/buy/"
+   }
+  },
+  {
+   "id": "no_toko_flip8",
+   "kind": "regex",
+   "description": "Toko не показує ціну для Flip8 256 ГБ (SM-F776BLGGEUC): у Toko немає ціни для цього варіанта.",
+   "pattern": "(Toko)[^.\\n]{0,60}(немає|не показує|не продає)",
+   "flags": "i",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-12T23:45:00Z",
+   "evidence": "Toko SM-F776BLGGEUC no entry (skeleton, no price.value)",
+   "evidence_file": "raw-ua/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-F776BLGGEUC&fields=SIMPLE_INFO",
+   "raw": {
+    "select": "toko.SM-F776BLGGEUC.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ua/products?productCodes=SM-F776BLGGEUC&fields=SIMPLE_INFO",
+    "equals": null
+   },
+   "reject_negated": true
+  }
+ ]
+}
