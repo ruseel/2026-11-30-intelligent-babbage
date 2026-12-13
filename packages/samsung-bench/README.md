@@ -1120,6 +1120,28 @@ siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_i
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
 
+## Croatia suite (`--suite hr`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-hr/`, `site: "hr"`, not part of `--suite all`. The pi-durable
+adapter routes it to `HrSamsungService` + `createHrSamsungExtension()` (`samsung_hr_search`, `samsung_hr_get_product`,
+`samsung_hr_search_sku_pages`, `samsung_hr_get_sku_page`) with its own limiter and cache scope. Like ES/RO, HR is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `hrv/hr` answers 404.
+The judge prompt names samsung.com/hr and EUR including 25 % VAT.
+
+7 Croatian tasks (`lang: "hr"`), personas authored (`personas/authored-hr.json`: there is no Nemotron-Personas Croatia dataset on
+Hugging Face as of 2026-12-12):
+- hr01: Galaxy Z Flip8 256 GB Grafitna is 1,299 € in stock; the priced 256 GB colours are Grafitna and Krem, Ružičasta has no price.
+- hr02: Galaxy S26 512 GB Crna has no online price (page price null, no Toko entry); the 256 GB Crna is 1,099 € in stock.
+- hr03: Galaxy A57 5G 256 GB Fenomenalna siva is 659 € in stock; the priced 256 GB colours are Fenomenalna tamnoplava, Fenomenalna siva and Fenomenalna ledeno plava; there is no 512 GB price.
+- hr04: Galaxy S26 FE 256 GB is 899 €; the priced colours are Borovnica, Grafitna and Pistacija; Grafitna 512 GB is 1,119 €, Pistacija 512 GB has no price.
+- hr05: Galaxy A17 128 GB Crna has no online price anywhere in Croatia (per-SKU pages with no offers, no Toko entry); neither does the A17 5G.
+- hr06: trade-in for an old phone towards a S26: only the buy page's 40 € minimum notice ("Program otkupa"), no device quote.
+- hr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Croatian euro notation ("1.299 €") and Croatian negations (nema cijene, nije na zalihi, nije u prodaji, rasprodano).
+The S26 Ultra groupName is GR_M3, the same code Greece uses. Unpriced SKUs are codeless Toko entries, not ARCHIVED listings, so the tasks frame them as "no price on the buy page" and "not listed in Toko". Fixtures: `test/fixtures/{reference,wrong}-answers-hr.json`; tests: `test/suites-hr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hr.ts` (GET only), then `npm run validate -- --suite hr`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

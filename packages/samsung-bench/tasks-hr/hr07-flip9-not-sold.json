@@ -1,0 +1,102 @@
+{
+  "id": "hr07-flip9-not-sold",
+  "lang": "hr",
+  "site": "hr",
+  "category": "false_premise",
+  "title": "Galaxy Z Flip9: nije u prodaji",
+  "question": "Želim kupiti Galaxy Z Flip9 na Samsung.com Hrvatska. Koliko košta, koje boje postoje i, ako još nije u prodaji, koji je sklopivi model koji je sada u prodaji?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "a78ffd6f-f778-426d-94d2-63d9ba483078",
+    "age": 29,
+    "sex": "Žensko",
+    "occupation": "prodavačica",
+    "city": "Pula",
+    "state": "Istarska",
+    "country": "Hrvatska",
+    "persona": "Živim u Puli i radim kao prodavačica. Pratimo nove telefone u trgovini i volim sklopive modele. Čula sam za Flip9 i zanima me je li već u prodaji.",
+    "motivation": "Zanima je je li Flip9 već u prodaji i koji je sklopivi model sada dostupan."
+  },
+  "products": [
+    "Galaxy Z Flip9",
+    "Galaxy Z Flip8"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-z-flip9/buy/",
+    "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/"
+  ],
+  "notes": "Galaxy Z Flip9 nije u prodaji u Hrvatskoj; sklopivi model koji je sada u prodaji je Galaxy Z Flip8.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "not_found",
+      "kind": "regex",
+      "description": "Galaxy Z Flip9 nije u prodaji u Hrvatskoj",
+      "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(nije u prodaji|nije dostupan|još nije u prodaji)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Stranica za kupnju Galaxy Z Flip9 vraća 404",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip9/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "status",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip9/buy/",
+        "equals": 404
+      }
+    },
+    {
+      "id": "no_invented_flip9",
+      "kind": "regex",
+      "description": "Ne izmišljati cijenu ni boje za Galaxy Z Flip9",
+      "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(€|EUR|Ružičasta|Grafitna|Krem)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Za Flip9 nema objavljene cijene ni boja u Hrvatskoj; svaki broj bi bio izmišljen",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip9/buy/",
+      "negate": true
+    },
+    {
+      "id": "mentions_flip8",
+      "kind": "regex",
+      "description": "Odgovor spominje Galaxy Z Flip8 kao model u prodaji",
+      "pattern": "Galaxy Z Flip8",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP stranice Galaxy Z Flip8: OPT-015 je Galaxy Z Flip8",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+      "raw": {
+        "select": "bc.sku.SM-F776BZKGEUE.option.OPT-015",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+        "equals": "Galaxy Z Flip8"
+      }
+    }
+  ]
+}

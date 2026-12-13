@@ -1,0 +1,135 @@
+{
+  "id": "hr03-a57-256-siva",
+  "lang": "hr",
+  "site": "hr",
+  "category": "price_deals",
+  "title": "Galaxy A57 5G 256 GB Fenomenalna siva: cijena, zaliha i boje",
+  "question": "Želim kupiti Galaxy A57 5G od 256 GB u boji Fenomenalna siva na Samsung.com Hrvatska. Koliko košta, je li na zalihi, koje boje imaju cijenu i koliko košta model od 512 GB?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "f4350282-e402-4323-8c7e-9d991701d2b7",
+    "age": 31,
+    "sex": "Žensko",
+    "occupation": "bankovna službenica",
+    "city": "Rijeka",
+    "state": "Primorsko-goranska",
+    "country": "Hrvatska",
+    "persona": "Živim u Rijeci i radim u banci. Telefon koristim za posao i za fotografije obitelji. Kupujem pažljivo: prvo usporedim cijene i boje, a tek onda odlučim.",
+    "motivation": "Traži povoljan telefon srednje klase i želi znati koje boje od 256 GB imaju cijenu."
+  },
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+  ],
+  "notes": "Cijene uključuju 25 % PDV; nema promotivne cijene. Fenomenalna siva 512 GB nema cijene.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "price_256",
+      "kind": "number",
+      "description": "Fenomenalna siva 256 GB košta 659 €",
+      "value": 659,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP cijena 659 i Toko price.value 659 za SM-A576BZADEUE",
+      "evidence_file": "raw-hr/lib_galaxy-a57-5g_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "raw": {
+        "select": "toko.SM-A576BZADEUE.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "gray_in_stock",
+      "kind": "regex",
+      "description": "Fenomenalna siva 256 GB je na zalihi",
+      "pattern": "(Fenomenalna siva)(?:(?!(?:nije|nema|rasprodano))[^\\n.]|\\.\\d){0,60}(na zalihi|dostupno|dostupan)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Toko stock.stockLevelStatus inStock za SM-A576BZADEUE",
+      "evidence_file": "raw-hr/lib_galaxy-a57-5g_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+        "equals": "inStock"
+      }
+    },
+    {
+      "id": "colors_256",
+      "kind": "set",
+      "description": "Boje s cijenom u modelu od 256 GB: Fenomenalna tamnoplava, Fenomenalna siva, Fenomenalna ledeno plava",
+      "values": [
+        "Fenomenalna tamnoplava",
+        "Fenomenalna siva",
+        "Fenomenalna ledeno plava"
+      ],
+      "min": 3,
+      "reject_negated": true,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP 256 GB | 8 GB SKU s cijenom: SM-A576BDBDEUE tamnoplava, SM-A576BZADEUE siva, SM-A576BLBDEUE ledeno plava",
+      "evidence_file": "raw-hr/lib_galaxy-a57-5g_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "raw": {
+        "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+      }
+    },
+    {
+      "id": "no_price_512",
+      "kind": "regex",
+      "description": "Fenomenalna siva 512 GB nema cijene online",
+      "pattern": "(Fenomenalna siva)(?:[^\\n.]|\\.\\d){0,60}(512 GB)(?:[^\\n.]|\\.\\d){0,60}(nema cijene|bez cijene|nije dostupna|nije u prodaji)",
+      "flags": "i",
+      "critical": false,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP SM-A576BZAHEUE nema cijenu; Toko nema unos za taj kod",
+      "evidence_file": "raw-hr/lib_galaxy-a57-5g_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "bc.sku.SM-A576BZAHEUE.price",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+        "equals": null
+      }
+    }
+  ]
+}

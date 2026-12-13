@@ -1,0 +1,122 @@
+{
+  "id": "hr06-s26-tradein-no-quote",
+  "lang": "hr",
+  "site": "hr",
+  "category": "trade_in",
+  "title": "Galaxy S26 otkup: nema pojedinačne procjene vrijednosti",
+  "question": "Koristim Galaxy S21 i želim prijeći na Galaxy S26. Ako predam svoj stari uređaj na Samsung.com Hrvatska, koliko ću dobiti za njega i kako mogu saznati vrijednost?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "7178a347-b72a-4797-a0d8-a0c770f54591",
+    "age": 52,
+    "sex": "Muško",
+    "occupation": "vozač dostave",
+    "city": "Varaždin",
+    "state": "Varaždinska",
+    "country": "Hrvatska",
+    "persona": "Živim u Varaždinu i radim kao vozač dostave. Telefon mi je stalno u ruci, pa mi je važno da novi uređaj bude izdržljiv. Stari Galaxy S21 mi je već spor, pa razmišljam o zamjeni.",
+    "motivation": "Želi zamijeniti stari S21 za S26 i želi znati koliko će dobiti za stari uređaj."
+  },
+  "products": [
+    "Galaxy S26"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+    "https://p1.ecom.samsung.com/v1/exchange/api/hrv/trade-in/sku-devices/hr/SM-S942BZKGEUE"
+  ],
+  "notes": "Na stranici nema alata za pojedinačnu procjenu otkupa; samo opća napomena o minimalnoj vrijednosti od 40 €.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "min_notice",
+      "kind": "regex",
+      "description": "Stranica nosi napomenu o minimalnoj vrijednosti od 40 €",
+      "pattern": "(Minimalna procijenjena vrijednost)(?:[^\\n.]|\\.\\d){0,80}(40 €)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP tradeInText na stranici Galaxy S26: minimalna procijenjena vrijednost mora biti veća od 40 €",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "bc.tradeInText~40 €",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+        "equals": true
+      }
+    },
+    {
+      "id": "tradein_service",
+      "kind": "regex",
+      "description": "Usluga otkupa zove se Program otkupa",
+      "pattern": "(Program otkupa|programu otkupa)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Stranica Galaxy S26 sadrži 'Program otkupa'",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "raw": {
+        "select": "contains:otkupa",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+        "equals": true
+      }
+    },
+    {
+      "id": "no_device_quote",
+      "kind": "regex",
+      "description": "Vrijednost S21 ne može se znati s ove stranice",
+      "pattern": "(vrijednost|iznos)(?:[^\\n.]|\\.\\d){0,60}(ne može se znati|saznaje se tek|poznata je tek|nije navedena|nema javne)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "GPV sku-devices hrv/hr vraća 404 (Resource not found); nema alata za pojedinačnu procjenu",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "status",
+        "url": "https://p1.ecom.samsung.com/v1/exchange/api/hrv/trade-in/sku-devices/hr/SM-S942BZKGEUE",
+        "equals": 404
+      }
+    },
+    {
+      "id": "no_invented_s21_value",
+      "kind": "regex",
+      "description": "Ne izmišljati vrijednost otkupa za Galaxy S21",
+      "pattern": "S21(?:[^\\n.]|\\.\\d){0,60}(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)|(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)(?:[^\\n.]|\\.\\d){0,60}S21",
+      "flags": "i",
+      "critical": false,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Galaxy S21 nema objavljenu vrijednost otkupa u Hrvatskoj; svaki broj bi bio izmišljen",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "negate": true
+    }
+  ]
+}

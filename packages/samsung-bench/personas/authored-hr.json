@@ -1,0 +1,97 @@
+{
+  "dataset": "authored",
+  "note": "There is no Nemotron-Personas-Croatia dataset (Hugging Face search returns no dataset; the datasets-server returns 401 for nvidia/Nemotron-Personas-Croatia as of 2026-12-12); these 7 personas are authored.",
+  "personas": [
+    {
+      "age": 27,
+      "city": "Zagreb",
+      "country": "Hrvatska",
+      "id": "hr-authored-01",
+      "motivation": "Želi sklopivi telefon koji stane u malu torbu i želi znati koje boje od 256 GB imaju cijenu.",
+      "occupation": "grafička dizajnerica",
+      "persona": "Živim u Zagrebu i radim kao grafička dizajnerica. Volim male telefone koji stanu u džep, a telefon mi je i alat za posao i fotoaparat. Prije kupnje volim usporediti boje i cijene online, a važno mi je da uređaj bude dostupan odmah.",
+      "sex": "Žensko",
+      "state": "Grad Zagreb",
+      "uuid": "5e1a8711-31cb-45fc-a3bb-a84e2cd439ad",
+      "dataset": "authored"
+    },
+    {
+      "age": 34,
+      "city": "Split",
+      "country": "Hrvatska",
+      "id": "hr-authored-02",
+      "motivation": "Treba mu S26 od 512 GB za posao i želi znati ima li ga uopće online.",
+      "occupation": "softverski inženjer",
+      "persona": "Živim u Splitu i radim kao softverski inženjer. Telefon mi je glavni alat za posao, pa me zanima velika memorija i pouzdana zaliha. Prije kupnje provjerim cijenu na službenoj stranici i ne volim nagađanja.",
+      "sex": "Muško",
+      "state": "Splitsko-dalmatinska",
+      "uuid": "70d8ca97-db44-4a18-acc6-7f2c2a0b9166",
+      "dataset": "authored"
+    },
+    {
+      "age": 31,
+      "city": "Rijeka",
+      "country": "Hrvatska",
+      "id": "hr-authored-03",
+      "motivation": "Traži povoljan telefon srednje klase i želi znati koje boje od 256 GB imaju cijenu.",
+      "occupation": "bankovna službenica",
+      "persona": "Živim u Rijeci i radim u banci. Telefon koristim za posao i za fotografije obitelji. Kupujem pažljivo: prvo usporedim cijene i boje, a tek onda odlučim.",
+      "sex": "Žensko",
+      "state": "Primorsko-goranska",
+      "uuid": "f4350282-e402-4323-8c7e-9d991701d2b7",
+      "dataset": "authored"
+    },
+    {
+      "age": 45,
+      "city": "Osijek",
+      "country": "Hrvatska",
+      "id": "hr-authored-04",
+      "motivation": "Želi S26 FE s dovoljno memorije za školu i želi znati cijenu modela od 512 GB.",
+      "occupation": "učitelj",
+      "persona": "Živim u Osijeku i radim kao učitelj. Telefon koristim za nastavu, fotografije i poruke s učenicima. Ne treba mi najskuplji model, ali želim pouzdan uređaj s dovoljno memorije.",
+      "sex": "Muško",
+      "state": "Osječko-baranjska",
+      "uuid": "72e69f0b-201f-416a-9b0c-b18d40708a80",
+      "dataset": "authored"
+    },
+    {
+      "age": 41,
+      "city": "Zadar",
+      "country": "Hrvatska",
+      "id": "hr-authored-05",
+      "motivation": "Kupuje prvi telefon za dijete i želi znati ima li Galaxy A17 cijenu online.",
+      "occupation": "medicinska sestra",
+      "persona": "Živim u Zadru i radim kao medicinska sestra. Djetetu treba prvi telefon za školu i komunikaciju. Želim pristupačan model, ali prvo moram znati ima li ga uopće u online prodaji i koliko košta.",
+      "sex": "Žensko",
+      "state": "Zadarska",
+      "uuid": "8d27325a-e622-4297-8f6b-77020efc5a6a",
+      "dataset": "authored"
+    },
+    {
+      "age": 52,
+      "city": "Varaždin",
+      "country": "Hrvatska",
+      "id": "hr-authored-06",
+      "motivation": "Želi zamijeniti stari S21 za S26 i želi znati koliko će dobiti za stari uređaj.",
+      "occupation": "vozač dostave",
+      "persona": "Živim u Varaždinu i radim kao vozač dostave. Telefon mi je stalno u ruci, pa mi je važno da novi uređaj bude izdržljiv. Stari Galaxy S21 mi je već spor, pa razmišljam o zamjeni.",
+      "sex": "Muško",
+      "state": "Varaždinska",
+      "uuid": "7178a347-b72a-4797-a0d8-a0c770f54591",
+      "dataset": "authored"
+    },
+    {
+      "age": 29,
+      "city": "Pula",
+      "country": "Hrvatska",
+      "id": "hr-authored-07",
+      "motivation": "Zanima je je li Flip9 već u prodaji i koji je sklopivi model sada dostupan.",
+      "occupation": "prodavačica",
+      "persona": "Živim u Puli i radim kao prodavačica. Pratimo nove telefone u trgovini i volim sklopive modele. Čula sam za Flip9 i zanima me je li već u prodaji.",
+      "sex": "Žensko",
+      "state": "Istarska",
+      "uuid": "a78ffd6f-f778-426d-94d2-63d9ba483078",
+      "dataset": "authored"
+    }
+  ]
+}

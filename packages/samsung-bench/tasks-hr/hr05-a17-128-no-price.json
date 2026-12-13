@@ -1,0 +1,131 @@
+{
+  "id": "hr05-a17-128-no-price",
+  "lang": "hr",
+  "site": "hr",
+  "category": "availability",
+  "title": "Galaxy A17 128 GB Crna: nema cijene online",
+  "question": "Želim kupiti Galaxy A17 od 128 GB u boji Crna za svoje dijete, na Samsung.com Hrvatska. Koliko košta online i ima li cijenu uopće?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "8d27325a-e622-4297-8f6b-77020efc5a6a",
+    "age": 41,
+    "sex": "Žensko",
+    "occupation": "medicinska sestra",
+    "city": "Zadar",
+    "state": "Zadarska",
+    "country": "Hrvatska",
+    "persona": "Živim u Zadru i radim kao medicinska sestra. Djetetu treba prvi telefon za školu i komunikaciju. Želim pristupačan model, ali prvo moram znati ima li ga uopće u online prodaji i koliko košta.",
+    "motivation": "Kupuje prvi telefon za dijete i želi znati ima li Galaxy A17 cijenu online."
+  },
+  "products": [
+    "Galaxy A17 5G",
+    "Galaxy A17"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-a17-5g/sm-a175fzkbeue/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A175FZKBEUE&fields=SIMPLE_INFO",
+    "https://www.samsung.com/hr/smartphones/galaxy-a17-5g/sm-a176bzkaeue/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+  ],
+  "notes": "Galaxy A17 nema stranicu za kupnju; samo stranice po modelu, bez ponude i bez unosa u Toku.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "black128_no_price",
+      "kind": "regex",
+      "description": "Crna 128 GB nema cijene online",
+      "pattern": "(Crna)(?:[^\\n.]|\\.\\d){0,60}(128 GB)(?:[^\\n.]|\\.\\d){0,60}(nema cijene|bez cijene|nije dostupna|nije u prodaji)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Stranica po modelu SM-A175FZKBEUE nema ponudu; Toko nema unos za taj kod",
+      "evidence_file": "raw-hr/lib_sku_SM-A175FZKBEUE.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a17-5g/sm-a175fzkbeue/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-A175FZKBEUE.code",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A175FZKBEUE&fields=SIMPLE_INFO",
+        "equals": null
+      }
+    },
+    {
+      "id": "toko_no_entry",
+      "kind": "regex",
+      "description": "Toko nema unos za Crna 128 GB",
+      "pattern": "(Toko)(?:[^\\n.]|\\.\\d){0,60}(nema (?:ulaz|unos|zapis)|nije navedeno|ne poznaje)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Toko vraća unos bez koda za SM-A175FZKBEUE (nema cijene ni zalihe)",
+      "evidence_file": "raw-hr/lib_sku_SM-A175FZKBEUE.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a17-5g/sm-a175fzkbeue/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-A175FZKBEUE.code",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A175FZKBEUE&fields=SIMPLE_INFO",
+        "equals": null
+      }
+    },
+    {
+      "id": "no_invented_price",
+      "kind": "regex",
+      "description": "Ne izmišljati cijenu za Galaxy A17",
+      "pattern": "(A17)(?:[^\\n.]|\\.\\d){0,60}(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)|(?:€\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?€)(?:[^\\n.]|\\.\\d){0,60}(A17)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "A17 nema cijene ni na stranici ni u Toku, pa bi svaka cijena bila izmišljena",
+      "evidence_file": "raw-hr/lib_sku_SM-A175FZKBEUE.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a17-5g/sm-a175fzkbeue/",
+      "negate": true,
+      "raw": {
+        "select": "toko.SM-A175FZKBEUE.code",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A175FZKBEUE&fields=SIMPLE_INFO",
+        "equals": null
+      }
+    },
+    {
+      "id": "a17_5g_no_price",
+      "kind": "regex",
+      "description": "Galaxy A17 5G također nema cijene online",
+      "pattern": "(Galaxy A17 5G)(?:[^\\n.]|\\.\\d){0,60}(nema cijene|bez cijene|nije dostupan|nije u prodaji)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Stranica po modelu SM-A176BZKAEUE nema ponudu; Toko nema unos za taj kod",
+      "evidence_file": "raw-hr/lib_sku_SM-A176BZKAEUE.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-a17-5g/sm-a176bzkaeue/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-A176BZKAEUE.code",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+        "equals": null
+      }
+    }
+  ]
+}
