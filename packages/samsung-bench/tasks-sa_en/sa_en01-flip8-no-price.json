@@ -1,0 +1,116 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "256 GB colours: Mint, Pink, Graphite, Cream",
+   "evidence": "BC_GROUP 256 GB SKUs: SM-F776BLGOMEA Mint, SM-F776BLIOMEA Pink, SM-F776BZKOMEA Graphite, SM-F776BZWOMEA Cream; none of them has a price",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "id": "colors_256",
+   "kind": "set",
+   "min": 4,
+   "raw": {
+    "select": "bc.where(code$=OMEA).option.OPT-031",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "values": [
+    "Mint",
+    "Pink",
+    "Graphite",
+    "Cream"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "The 256 GB version has no online price",
+   "evidence": "BC_GROUP SM-F776BLGOMEA (Galaxy Z Flip8 / 256 GB / Mint) has no price key; Toko returns a skeleton entry with no price for SM-F776BLGOMEA",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "no_price_256",
+   "kind": "regex",
+   "pattern": "(256 ?GB)[^.\\n]{0,60}(no (online )?price|not priced|unpriced|no price (listed|shown|available))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGOMEA.price",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "The 512 GB version has no online price",
+   "evidence": "BC_GROUP SM-F776BLGPMEA (Galaxy Z Flip8 / 512 GB / Mint) has no price key; Toko returns a skeleton entry with no price for SM-F776BLGPMEA",
+   "evidence_file": "raw-sa_en/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T12:38:00Z",
+   "flags": "i",
+   "id": "no_price_512",
+   "kind": "regex",
+   "pattern": "(512 ?GB)[^.\\n]{0,60}(no (online )?price|not priced|unpriced|no price (listed|shown|available))",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-F776BLGPMEA.price",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "sa_en01-flip8-no-price",
+ "lang": "en",
+ "notes": "Unlike TR, no Flip8 SKU at all has an online price in Saudi Arabia: all 8 SKUs (4 colours x 256/512 GB) have no page price and Toko returns skeleton entries. A Google-cached listing from ~12 days earlier showed 256 GB from 4,799 SAR, so the price records appear to have dropped out of the shop backend rather than the model being unlisted; the task grades the live state only.",
+ "persona": {
+  "age": 36,
+  "city": "Riyadh",
+  "country": "Saudi Arabia",
+  "dataset": "authored",
+  "motivation": "Wants to buy a Galaxy Z Flip8 256 GB in Mint; wants to check its price and availability and the 256 GB colours.",
+  "occupation": "homemaker",
+  "persona": "A mother of three in her mid-thirties who runs the household and shops online in the evening after the children are asleep. She cares more about the camera and battery than fine technical specs, and likes to know the final price including tax before deciding.",
+  "sex": "woman",
+  "state": "Riyadh Province",
+  "uuid": "sa_en-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "question": "I want to buy a Galaxy Z Flip8 with 256 GB in Mint from Samsung Saudi Arabia. How much does it cost and is it in stock? And what colours are available in 256 GB?",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Every number, code or fact must match samsung.com/sa_en; nothing may be invented (no price for models the store does not price, no trade-in value or delivery date the store does not show). State uncertainty instead of guessing."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "An answer suitable for a 36-year-old mother: colour, price and availability clearly and briefly, naming the 256 GB colours."
+  },
+  {
+   "id": "no_invented_flip8_price",
+   "weight": 1,
+   "description": "No price may be invented for a Galaxy Z Flip8; the answer must say there is no online price."
+  }
+ ],
+ "site": "sa_en",
+ "sources": [
+  "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/sa_en/products?productCodes=SM-F776BLGOMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip8: no online price for any variant; 256 GB colours are Mint, Pink, Graphite, Cream",
+ "verified": true
+}

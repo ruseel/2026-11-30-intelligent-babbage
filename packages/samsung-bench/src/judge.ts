@@ -60,6 +60,11 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   id: { store: "samsung.com/id (Samsung Indonesia; prices in IDR including 11 % PPN)", lang: "Indonesian" },
   es: { store: "samsung.com/es (Samsung Spain; prices in EUR including 21 % VAT)", lang: "Spanish" },
   sa: { store: "samsung.com/sa (Samsung Saudi Arabia; prices in SAR including 15 % VAT)", lang: "Arabic" },
+  sa_en: {
+    store: "samsung.com/sa_en (Samsung Saudi Arabia, English; prices in SAR including 15 % VAT)",
+    lang: "English",
+    langLine: "The question, persona and answer are in English; the persona lives in Saudi Arabia, so an answer about the Saudi store in clear English (SAR prices, VAT included) counts toward persona_fit.",
+  },
   mx: { store: "samsung.com/mx (Samsung México; prices in MXN including 16 % IVA)", lang: "Spanish" },
   ch: { store: "samsung.com/ch (Samsung Switzerland; prices in CHF including 8.1 % VAT)", lang: "German" },
   se: { store: "samsung.com/se (Samsung Sverige; prices in SEK including 25 % moms)", lang: "Swedish" },

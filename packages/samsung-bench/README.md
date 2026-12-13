@@ -455,6 +455,30 @@ The fact checks read SAR notation ("5,299 ريال", "5299 SAR") including Arabi
 Fixtures: `test/fixtures/{reference,wrong}-answers-sa.json`; tests: `test/suites-sa.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-sa.ts` (GET only), then `npm run validate -- --suite sa`.
 
+## Saudi Arabia (English) suite (`--suite sa_en`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au and tr: `tasks-sa_en/`, `site: "sa_en"`, not part of `--suite all`. The pi-durable
+adapter routes it to `SaEnSamsungService` + `createSaEnSamsungExtension()` (`samsung_sa_en_search`, `samsung_sa_en_get_product`,
+`samsung_sa_en_search_sku_pages`, `samsung_sa_en_get_sku_page`) with its own limiter and cache scope. There is no SA_EN trade-in tool:
+no public GET endpoint quotes a device (SA_EN is not in the buy pages' `newHybrisGpvTradein` list, GPV `sau/sa_en` answers 404).
+The judge prompt names samsung.com/sa_en and SAR including 15 % VAT. The site is the English mirror of the Saudi store at
+/sa_en/ (`lang="en-SA"`), with its own Toko store code sa_en serving the same catalog: a programmatic diff of all 75 buy-page SKUs
+between the two locales found 0 differences in code, price, promo, currency and stock.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-sa_en.json`: there is no Nemotron-Personas Saudi Arabia dataset on
+Hugging Face as of 2026-12-12, so these are English versions of the same 7 Saudi personas used by the sa suite):
+- sa_en01: Galaxy Z Flip8 has no online price at all (all 8 SKUs priceless on the page and in Toko); the 256 GB colours are Mint, Pink, Graphite, Cream.
+- sa_en02: Galaxy S26 512 GB Pink Gold is 5,299 SAR and in stock; S26 256 GB has no online price; S26+ 256 GB is 5,049 SAR.
+- sa_en03: Galaxy A57 5G Awesome Lilac 256 GB / 12 GB RAM is 2,349 SAR and in stock; the 128 GB version is 1,799 SAR. The priced 256 GB / 12 GB colours are Awesome Navy and Awesome Lilac (the 256 GB / 8 GB variant is 2,099 SAR — a different SKU).
+- sa_en04: S26 FE 256 GB list 3,199 SAR / promotion 2,949 SAR (the per-SKU page's JSON-LD offer is the promotion price); colours Pistachio, Graphite, Blueberry; 512 GB list 3,999 SAR. No same-day shipping fact: Toko shippingETA is null for SA_EN SKUs.
+- sa_en05: Galaxy A57 5G Awesome Navy 128 GB has no online price (SM-A576BDBMMEA): per-SKU page with a schema.org Product but no offer, and no Toko price.
+- sa_en06: trade-in for an S21: only the buy page's headline maximum of 3,085 SAR (tradeInDiscountPrice; the A57 page shows 2,945 SAR), no device quote (capability boundary).
+- sa_en07: Galaxy Z Flip9 is not sold.
+
+The fact checks read SAR notation ("5,299 SAR") and English negations (not in stock, out of stock, unavailable, no price, not priced).
+Fixtures: `test/fixtures/{reference,wrong}-answers-sa_en.json`; tests: `test/suites-sa_en.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-sa_en.ts` (GET only), then `npm run validate -- --suite sa_en`.
+
 ## Netherlands suite (`--suite nl`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-nl/`, `site: "nl"`, not part of `--suite all`. The pi-durable
