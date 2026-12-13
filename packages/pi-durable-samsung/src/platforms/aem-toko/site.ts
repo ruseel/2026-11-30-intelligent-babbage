@@ -448,6 +448,79 @@ export const AEM_TOKO_SITES = {
 } as const satisfies Record<string, AemTokoSite>;
 
 /**
+ * A Samsung.com AEM site that was checked and has no online store: a brochure site, not a storefront. It is listed
+ * here on purpose, so "checked and has no store" is a positive fact instead of looking the same as "not worked on
+ * yet" (a code absent from both maps). A site in this map must never gain a service, an extension or tools: there is
+ * nothing online to query, and a price must never be invented for it.
+ */
+export type BrochureOnlySite = {
+  siteCode: string;
+  /** Root of the AEM pages (sitemaps, home page, product pages). */
+  pageRoot: string;
+  /** What the live check found instead of a store, in one sentence. */
+  reason: string;
+  /** ISO date the check was made (YYYY-MM-DD). */
+  checked: string;
+};
+
+/**
+ * RS, checked 2026-12-13: samsung.com/rs answers 200 (sr-RS, siteCode rs, currency RSD) but sells nothing online.
+ * The S26 (25 SKUs), S26 Ultra (12), Flip8 (6), Fold8 (9), Fold8 Ultra (9), Flip7 (6), Fold7 (8), S25 (30) and
+ * S25 Ultra (18) family /buy/ pages answer 200, yet their BC_GROUP products carry no price, promotionPrice,
+ * priceCurrency or stockLevelStatus key at all (0 occurrences of "price" in the Flip8/S26 Ultra/S25/Flip7/Fold8
+ * pages); the only RSD amounts on the pages are gift values (Google AI Pro, 15.594 RSD) and a Google One
+ * subscription (2.599 RSD/month). The A57 family /buy/ page is a 404, the A17 has no family /buy/ page, and the
+ * Flip9 /buy/ page is a 404; top_sitemap.xml lists 18 /buy/ pages and no flip9/a57/a17 family entry. The A17 5G
+ * (SM-A176B) and A17 4G (SM-A175F) per-SKU pages answer 200 but have no BC_GROUP and no schema.org Product/Offer
+ * (only a gPriceCurrency RSD hidden field). The pages say useStore "N", hybrisApiJson is empty, tradeinUse "N",
+ * eipUse "N", no tradeInDiscountPrice and no tradeInText; the "Kupi odmah" (Buy now) CTA is Where-To-Buy
+ * (addToCartCtaType "WTB", wtbUseYn "Y", wtb-sitecode "rs") — partner retailers, not a Samsung checkout. The S26
+ * page's FAQ JSON-LD claims an S26 Ultra starting price of 175.000 RSD (512GB/1TB "oko" 200.000/235.000 RSD), but
+ * that is marketing FAQ copy, not a store price: no SKU, no stock, "oko" means approximately, and the S26 Ultra
+ * page itself carries no such price — it must not be cited as a price. Toko products for rs answers 503 (DNS
+ * failure, twice) on api.shop.samsung.com, the p1-smi host answers a 200 HTML page once then 403 Access Denied
+ * with no products JSON, shop.samsung.com/rs is 503, and GPV sku-devices srb/rs is a 503 (DNS failure) and
+ * gbr/rs a 403; rs is not in the newHybrisGpvTradein list. No VAT rate is asserted: with no prices anywhere, no
+ * VAT rate was observed. Re-check before ever moving rs to AEM_TOKO_SITES: a store could open later.
+ */
+export const NO_ONLINE_STORE_SITES = {
+  rs: {
+    siteCode: "rs",
+    pageRoot: "https://www.samsung.com/rs/",
+    reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-13).",
+    checked: "2026-12-13",
+  },
+} as const satisfies Record<string, BrochureOnlySite>;
+
+/** A site code with an online store: a key of AEM_TOKO_SITES. */
+export type OnlineStoreSiteCode = keyof typeof AEM_TOKO_SITES;
+/** A site code checked to have no online store: a key of NO_ONLINE_STORE_SITES. */
+export type BrochureOnlySiteCode = keyof typeof NO_ONLINE_STORE_SITES;
+/** Every Samsung.com site code the library knows about, with a store or without one. */
+export type SamsungSiteCode = OnlineStoreSiteCode | BrochureOnlySiteCode;
+
+/** An online store, as a type: the AEM + Toko storefront of one market. */
+export type OnlineStore = AemTokoSite;
+/**
+ * The online store of a site, as a type. It is `AemTokoSite` for a storefront and `never` for a brochure-only
+ * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"rs">` is `never` — Serbia has no
+ * online store, so no value of that type can exist and no service can be built for it. Prefer this over
+ * `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
+ * "not added yet".
+ */
+export type OnlineStoreFor<Code extends string> = Code extends OnlineStoreSiteCode ? AemTokoSite : never;
+
+/** The online store of a site, at runtime: the AEM_TOKO_SITES entry, or `null` when the site has no online store. */
+export function onlineStoreFor(siteCode: string): AemTokoSite | null {
+  return (AEM_TOKO_SITES as Record<string, AemTokoSite | undefined>)[siteCode] ?? null;
+}
+
+/** Whether a site code is a checked brochure-only site (in NO_ONLINE_STORE_SITES). */
+export function isBrochureOnlySite(siteCode: string): siteCode is BrochureOnlySiteCode {
+  return siteCode in NO_ONLINE_STORE_SITES;
+}
+
+/**
  * URL prefixes a SamsungHttpClient for `site` may fetch: the AEM pages, Toko `products` only and the GPV sku-devices list.
  * Toko's robots.txt disallows /*\/servicesv2, carts and checkout, so nothing else on that host is reachable, and the
  * exchange API's POST endpoints are outside the sku-devices prefix.
