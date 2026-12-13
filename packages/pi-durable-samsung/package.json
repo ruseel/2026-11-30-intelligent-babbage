@@ -56,6 +56,7 @@
     "./br": "./src/markets/br/index.ts",
     "./ar": "./src/markets/ar/index.ts",
     "./ie": "./src/markets/ie/index.ts",
+    "./latin_en": "./src/markets/latin_en/index.ts",
     "./vtex": "./src/platforms/vtex/index.ts",
     "./shop": "./src/platforms/shop/index.ts",
     "./http-cache": "./src/core/http-cache.ts"
