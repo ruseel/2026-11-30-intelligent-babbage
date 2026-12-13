@@ -693,6 +693,38 @@ The AE personas are authored (`personas/authored-ae.json`): there is no Nemotron
 Hugging Face (the sets cover USA, Korea, Japan, India, Brazil, Singapore, France, El Salvador, Vietnam, Belgium, UK and
 Germany as of 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
 
+## United Arab Emirates (Arabic) suite (tasks-ae_ar/) — raw-ae_ar/
+
+Fetched 2026-12-13 00:30 UTC (09:30 KST) with GET requests only, through `AeArSamsungService`
+(`scripts/snapshot-ae_ar.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAEMEA.json` (Galaxy A17 5G Gray 128 GB:
+page with a schema.org Product but no offer, no Toko entry), `lib_sku_SM-A576BDBMMEA.json` (Galaxy A57 5G Navy 128 GB:
+no sku in its JSON-LD Product, so `getSkuPage` answers `no_data`; the family buy page prices it at 1,919 AED),
+`lib_sku_SM-A576BDBVMEA.json` and `lib_sku_SM-A576BZAMMEA.json` (Galaxy A57 5G Navy 256 GB / 12 GB: 2,619 AED inStock;
+Gray 128 GB: no offer, no Toko entry), `lib_sku_SM-S741BZVVMEA.json` (Galaxy S26 FE Blueberry 256 GB: 3,059 AED
+inStock in Toko, but the Arabic per-SKU page carries a sku with no offer at all — unlike the English page, whose offer
+is the list price).
+25 facts, all verified. Source URLs: www.samsung.com/ae_ar/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?fields=SIMPLE_INFO`. Prices are AED including
+5 % VAT (`taxInfos`: ae-vat-tax 5).
+
+ae_ar is the Arabic mirror of the Gulf store at /ae/: a programmatic diff of (code, price, promotionPrice, currency,
+stock) across 69 SKUs on the Flip8 (group 15509; AE 15503), S26 (14763; AE 14736), S26 Ultra (14772; AE 14755) and A57
+(15176; AE 15174) buy pages found 0 differences; only the BC_GROUP groupIds and the Arabic option displayNames differ.
+Toko answers on its own store code v2/ae_ar (same prices/stock; formattedValue "5٬499.00 د.إ"). The S26 Ultra is priced
+only at 1 TB, 7,899 AED inStock (Sky Blue, Pink Gold, Cobalt Violet, White); like AE, the suite does not cover Ultra
+with fixtures or tasks. The A57 family buy page is listed in im-sitemap.xml; Flip8 and S26 are listed only in
+top_sitemap.xml. `search("galaxy s26 fe")` returns the Buds4 combo bundle family; the phone itself is a model option of
+the galaxy-s26 page. `search("galaxy a17")` returns no family hit (the im-sitemap lists 9 Galaxy A17 (4G) and 6 Galaxy
+A17 5G per-SKU pages).
+
+Not graded: trade-in amounts per device (AE_AR is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices are/ae_ar
+returns 404; the only public figure is the buy page's tradeInDiscountPrice, 1,630 AED on Flip8, with no tradeInText),
+installments and offers.
+The AE_AR personas are authored (`personas/authored-ae_ar.json`): there is no Nemotron-Personas United Arab Emirates dataset on
+Hugging Face (checked 2026-12-13: HF API 401, datasets-server 404); the same 7 UAE personas as the ae suite were written in Arabic.
+
 ## Austria suite (tasks-at/) — raw-at/
 
 Fetched 2026-12-12 05:35–06:02 UTC (14:35–15:02 KST) with GET requests only, through `AtSamsungService`

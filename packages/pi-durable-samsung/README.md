@@ -147,6 +147,15 @@ src/markets/ae/        AeSamsungService, createAeSamsungExtension(): samsung_ae_
                        5 % VAT. Flip8 512 GB Mint/Graphite/Cream 5,499 AED in stock; S26+ 512 GB (OMEA codes) 5,499 AED, S26 512 GB
                        (PMEA) only Silver Shadow priced, 4,799 AED out of stock. No trade-in: AE values only come from servicesv2.
                        Export "pi-durable-samsung/ae".
+src/markets/ae_ar/     AeArSamsungService, createAeArSamsungExtension(): the Arabic mirror of the Gulf store
+                       (samsung_ae_ar_search / samsung_ae_ar_get_product / samsung_ae_ar_search_sku_pages /
+                       samsung_ae_ar_get_sku_page). Same store, same prices and stock as AE — a programmatic diff of
+                       (code, price, promotionPrice, currency, stock) across 69 SKUs on the Flip8 / S26 / S26 Ultra /
+                       A57 buy pages found 0 differences; only BC_GROUP groupId and the Arabic option displayNames
+                       differ. Toko answers on its own store code v2/ae_ar (formattedValue "5٬499.00 د.إ"). One
+                       difference from AE: the Arabic S26 FE per-SKU page carries a sku but no offer at all (AE's
+                       carries the 3,059 AED offer), so the FE price comes from the buy page and Toko. AED including
+                       5 % VAT. No trade-in: AE_AR values only come from servicesv2. Export "pi-durable-samsung/ae_ar".
 src/markets/no/        NoSamsungService, createNoSamsungExtension(): samsung_no_search / samsung_no_get_product for family buy
                        pages (BC_GROUP; Flip8 / S26 / S26 Ultra listed in top_sitemap.xml), samsung_no_search_sku_pages /
                        samsung_no_get_sku_page for models sold from per-SKU pages only (Galaxy A57 5G: its buy page sits

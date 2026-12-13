@@ -33,6 +33,7 @@
  * baseline language, so the profile carries split nl_BE and total 300000.
  * (There is no Nemotron-Personas Sweden dataset; the se suite's personas are authored, see personas/authored-se.json.)
  * (There is no Nemotron-Personas United Arab Emirates dataset; the ae suite's personas are authored, see personas/authored-ae.json.)
+ * (There is no Nemotron-Personas United Arab Emirates dataset either for the Arabic mirror; the ae_ar suite's personas are authored Arabic versions of the same 7 UAE personas, see personas/authored-ae_ar.json.)
  * (There is no Nemotron-Personas Austria dataset; the at suite's personas are authored, see personas/authored-at.json.)
  * (There is no Nemotron-Personas Norway dataset; the no suite's personas are authored, see personas/authored-no.json.)
  * `--dataset sg` = nvidia/Nemotron-Personas-Singapore, default out personas/sampled-sg.json. Singapore has

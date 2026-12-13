@@ -1,0 +1,152 @@
+{
+  "id": "ae_ar03-a57-256-12-navy",
+  "site": "ae_ar",
+  "lang": "ar",
+  "category": "price",
+  "title": "Galaxy A57 5G باللون الكحلي أوسوم سعة 256 GB ورام 12 GB: 2,619 درهم متوفر؛ ونسخة 128 GB بـ 1,919 درهم",
+  "question": "كم سعر Galaxy A57 5G باللون الكحلي أوسوم سعة 256 GB ورام 12 GB؟ وهل هو متوفر؟ وكم تكلف نسخة 128 GB؟",
+  "products": [
+    "Galaxy A57 5G"
+  ],
+  "sources": [
+    "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-A576B&fields=SIMPLE_INFO"
+  ],
+  "notes": "نسخ A57 سعة 256 GB ورام 12 GB (VMEA) مسعّرة فقط باللون الكحلي أوسوم (2,619 درهم، متوفر). أما نسخ 128 GB ورام 8 GB (MMEA) فبـ 1,919 درهم ومتوفرة بالألوان الكحلي والأزرق الثلجي والليلكي؛ والرمادي 128 GB لا يوجد له سعر على الإنترنت.",
+  "persona": {
+    "age": 24,
+    "city": "الشارقة",
+    "country": "الإمارات العربية المتحدة",
+    "motivation": "تريد هاتف Galaxy A57 5G باللون الكحلي أوسوم سعة 256 GB ورام 12 GB وتسأل عن سعره وتوفره، وعن سعر نسخة 128 GB.",
+    "occupation": "طالبة جامعية",
+    "persona": "بريا ناير طالبة جامعية في الشارقة تريد هاتفاً متوسط السعر بذاكرة كبيرة لدراستها وصورها.",
+    "sex": "امرأة",
+    "state": "الشارقة",
+    "uuid": "ae_ar-authored-03",
+    "dataset": "authored"
+  },
+  "expected_facts": [
+    {
+      "id": "price_256_12_navy",
+      "kind": "number",
+      "description": "سعر A57 باللون الكحلي أوسوم سعة 256 GB ورام 12 GB هو 2,619 درهم شامل ضريبة القيمة المضافة",
+      "evidence": "Toko SM-A576BDBVMEA price.value 2619 (AED، شامل ضريبة القيمة المضافة)، stockLevelStatus inStock",
+      "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "value": 2619,
+      "unit": "AED",
+      "near": [
+        "د.إ",
+        "AED",
+        "درهم",
+        "كحلي أوسوم"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "raw": {
+        "equals": 2619,
+        "select": "toko.SM-A576BDBVMEA.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "navy_in_stock",
+      "kind": "regex",
+      "description": "هاتف A57 باللون الكحلي أوسوم سعة 256 GB ورام 12 GB متوفر في المخزون",
+      "evidence": "Toko SM-A576BDBVMEA stock.stockLevelStatus inStock",
+      "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "flags": "i",
+      "pattern": "((ال)?كحلي (ال)?أوسوم)[^.\\n]{0,90}(?<!غير )(متوفر|في المخزون|متاح|موجود)|(?<!غير )(متوفر|في المخزون|متاح|موجود)[^.\\n]{0,90}((ال)?كحلي (ال)?أوسوم)",
+      "raw": {
+        "equals": "inStock",
+        "select": "toko.SM-A576BDBVMEA.stock.stockLevelStatus",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-A576BDBVMEA&fields=SIMPLE_INFO"
+      },
+      "reject_negated": true
+    },
+    {
+      "id": "price_128",
+      "kind": "number",
+      "description": "سعر A57 سعة 128 GB هو 1,919 درهم شامل ضريبة القيمة المضافة",
+      "evidence": "Toko SM-A576BDBMMEA (الكحلي 128 GB ورام 8 GB) price.value 1919، stockLevelStatus inStock",
+      "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "value": 1919,
+      "unit": "AED",
+      "near": [
+        "د.إ",
+        "AED",
+        "درهم"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "raw": {
+        "equals": 1919,
+        "select": "toko.SM-A576BDBMMEA.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-A576BDBMMEA&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "colors_256_12",
+      "kind": "set",
+      "description": "اللون الوحيد الذي له سعر سعة 256 GB ورام 12 GB هو الكحلي أوسوم",
+      "evidence": "خيارات صفحة الشراء: خيار اللون الوحيد المسعّر بين نسخ 256 GB ورام 12 GB (VMEA) هو الكحلي",
+      "evidence_file": "raw-ae_ar/lib_galaxy-a57-5g_product.json",
+      "fetched_at": "2026-12-13T00:30:00Z",
+      "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": false,
+      "values": [
+        "كحلي أوسوم"
+      ],
+      "min": 1,
+      "raw": {
+        "select": "bc.where(code$=VMEA,priced).option.OPT-027",
+        "url": "https://www.samsung.com/ae_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+      },
+      "reject_negated": true,
+      "aliases": {
+        "كحلي أوسوم": [
+          "Awesome Navy"
+        ]
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "weight": 2,
+      "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+    },
+    {
+      "id": "persona_fit",
+      "weight": 1,
+      "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+    },
+    {
+      "id": "price",
+      "weight": 1,
+      "description": "يذكر سعر الكحلي 256 GB ورام 12 GB وسعر نسخة 128 GB، ولا يخترع أسعاراً لألوان 256 GB الأخرى."
+    }
+  ],
+  "verified": true,
+  "require_source_url": false
+}

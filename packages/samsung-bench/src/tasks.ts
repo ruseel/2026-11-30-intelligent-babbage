@@ -23,6 +23,7 @@ import type { Task } from "./types.ts";
  *   mx = tasks-mx/  (samsung.com/mx in Spanish, authored personas, samsung_mx_* tools)
  *   ch = tasks-ch/  (samsung.com/ch in German, authored personas, samsung_ch_* tools)
  *   ae = tasks-ae/  (samsung.com/ae in English, authored personas, samsung_ae_* tools)
+ *   ae_ar = tasks-ae_ar/  (samsung.com/ae_ar in Arabic, authored personas, samsung_ae_ar_* tools)
  *   no = tasks-no/  (samsung.com/no in Norwegian, authored personas, samsung_no_* tools)
  *   uk = tasks-uk/  (samsung.com/uk in English, Nemotron-Personas-UK, samsung_uk_* tools)
  *   br = tasks-br/  (shop.samsung.com/br in Portuguese, sampled personas (Nemotron-Personas-Brazil), samsung_br_* tools)
@@ -55,10 +56,10 @@ import type { Task } from "./types.ts";
  *   pt = tasks-pt/  (samsung.com/pt in Portuguese, authored personas, samsung_pt_* tools)
  *   kz = tasks-kz/  (samsung.com/kz_ru in Russian, authored personas, samsung_kz_* tools)
  */
-export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph", vn: "tasks-vn", my: "tasks-my", hk: "tasks-hk", za: "tasks-za", ro: "tasks-ro", pk: "tasks-pk", th: "tasks-th", co: "tasks-co", tw: "tasks-tw", ar: "tasks-ar", dk: "tasks-dk", fi: "tasks-fi", cz: "tasks-cz", pe: "tasks-pe", n_africa: "tasks-n_africa", eg: "tasks-eg", cl: "tasks-cl", pt: "tasks-pt", kz: "tasks-kz" } as const;
+export const SUITES = { us: "tasks", kr: "tasks-kr", jp: "tasks-jp", cn: "tasks-cn", ca: "tasks-ca", de: "tasks-de", fr: "tasks-fr", il: "tasks-il", in: "tasks-in", it: "tasks-it", mx: "tasks-mx", es: "tasks-es", au: "tasks-au", tr: "tasks-tr", ch: "tasks-ch", sa: "tasks-sa", uk: "tasks-uk", br: "tasks-br", id: "tasks-id", nl: "tasks-nl", pl: "tasks-pl", be: "tasks-be", se: "tasks-se", ie: "tasks-ie", ae: "tasks-ae", ae_ar: "tasks-ae_ar", at: "tasks-at", no: "tasks-no", sg: "tasks-sg", ph: "tasks-ph", vn: "tasks-vn", my: "tasks-my", hk: "tasks-hk", za: "tasks-za", ro: "tasks-ro", pk: "tasks-pk", th: "tasks-th", co: "tasks-co", tw: "tasks-tw", ar: "tasks-ar", dk: "tasks-dk", fi: "tasks-fi", cz: "tasks-cz", pe: "tasks-pe", n_africa: "tasks-n_africa", eg: "tasks-eg", cl: "tasks-cl", pt: "tasks-pt", kz: "tasks-kz" } as const;
 export type SuiteName = keyof typeof SUITES;
 export const SUITE_NAMES = Object.keys(SUITES) as SuiteName[];
-/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt and kz storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `at`, `no`, `sg`, `ph`, `vn`, `my`, `hk`, `za`, `ro`, `pk`, `th`, `co`, `tw`, `ar`, `dk`, `fi`, `cz`, `pe`, `n_africa`, `eg`, `cl`, `pt`, `kz`, or a list). */
+/** `--suite all`: the samsung.com/us baseline (us + kr). The jp, cn, ca, de, fr, il, in, it, mx, es, au, tr, ch, sa, uk, br, id, nl, pl, be, se, ie, ae, ae_ar, at, no, sg, ph, vn, my, hk, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt and kz storefront suites are run by name (`--suite jp`, `cn`, `ca`, `de`, `fr`, `il`, `in`, `it`, `mx`, `es`, `au`, `tr`, `ch`, `sa`, `uk`, `br`, `id`, `nl`, `pl`, `be`, `se`, `ie`, `ae`, `ae_ar`, `at`, `no`, `sg`, `ph`, `vn`, `my`, `hk`, `za`, `ro`, `pk`, `th`, `co`, `tw`, `ar`, `dk`, `fi`, `cz`, `pe`, `n_africa`, `eg`, `cl`, `pt`, `kz`, or a list). */
 export const ALL_SUITES: readonly SuiteName[] = ["us", "kr"];
 
 export function loadTasks(dir: string, filter?: string[]): Task[] {

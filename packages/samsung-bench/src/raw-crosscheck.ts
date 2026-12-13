@@ -290,9 +290,9 @@ const at = (v: unknown, path: string[]): unknown => path.reduce<unknown>((o, k) 
 const scalar = (v: unknown): RawValue => (typeof v === "string" || typeof v === "number" || typeof v === "boolean" ? v : null);
 
 const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'", nbsp: " " };
-/** Entities decoded twice, tags removed; `oneLine` also folds whitespace. */
+/** Entities decoded twice, tags removed; `oneLine` also folds whitespace. Bidi marks (U+200E/U+200F) are stripped: RTL pages prefix storage names with them, which would break prefix conditions like OPT-007^=512. */
 function text(html: string, oneLine = false): string {
-  let s = html;
+  let s = html.replace(/[\u200e\u200f]/g, "");
   for (let i = 0; i < 2; i++) s = s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => (e[0] === "#" ? String.fromCodePoint(e[1]?.toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e.toLowerCase()] ?? m)));
   s = s.replace(/<br\s*\/?>/gi, oneLine ? " " : "\n").replace(/<[^>]*>/g, "");
   return (oneLine ? s.replace(/\s+/g, " ").trim() : s).normalize("NFC"); // the S26 page writes "Xám" decomposed; canonicalize like checks.normalize

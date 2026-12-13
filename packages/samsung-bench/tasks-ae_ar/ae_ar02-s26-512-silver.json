@@ -1,0 +1,153 @@
+{
+ "id": "ae_ar02-s26-512-silver",
+ "site": "ae_ar",
+ "lang": "ar",
+ "category": "price",
+ "title": "Galaxy S26 سعة 512 GB باللون الفضي الداكن: 4,799 درهم، غير متوفر؛ ونسخة 256 GB بـ 3,999 درهم؛ وS26+ سعة 512 GB بـ 5,499 درهم",
+ "question": "كم سعر Galaxy S26 سعة 512 GB باللون الفضي الداكن، وهل هو متوفر؟ وكم تكلف نسخة 256 GB — وGalaxy S26+ سعة 512 GB؟",
+ "products": [
+  "Galaxy S26",
+  "Galaxy S26+"
+ ],
+ "sources": [
+  "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S942B,SM-S947B,SM-S741B&fields=SIMPLE_INFO"
+ ],
+ "notes": "نسخة S26 الوحيدة المسعّرة سعة 512 GB هي الفضي الداكن (4,799 درهم، غير متوفرة)؛ ونسخة 256 GB بـ 3,999 درهم ومتوفرة باستثناء الأسود الذي لا يوجد له سعر على الإنترنت. أما S26+ سعة 512 GB فبـ 5,499 درهم ومتوفر.",
+ "persona": {
+  "age": 41,
+  "city": "أبوظبي",
+  "country": "الإمارات العربية المتحدة",
+  "motivation": "يريد هاتف Galaxy S26 سعة 512 GB باللون الفضي الداكن ويسأل عن سعره وتوفره، وعن سعر نسخة 256 GB وهاتف S26+.",
+  "occupation": "مهندس مدني",
+  "persona": "أحمد المنصوري مهندس مدني في أبوظبي يحتاج هاتفاً موثوقاً لعمله في المواقع ويقارن بين S26 وS26+.",
+  "sex": "رجل",
+  "state": "أبوظبي",
+  "uuid": "ae_ar-authored-02",
+  "dataset": "authored"
+ },
+ "expected_facts": [
+  {
+   "id": "price_512_silver",
+   "kind": "number",
+   "description": "سعر S26 باللون الفضي الداكن سعة 512 GB هو 4,799 درهم شامل ضريبة القيمة المضافة",
+   "evidence": "Toko SM-S942BZSPMEA price.value 4799 (AED، شامل ضريبة القيمة المضافة)، stockLevelStatus outOfStock",
+   "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 4799,
+   "unit": "AED",
+   "near": [
+    "د.إ",
+    "AED",
+    "درهم",
+    "فضي داكن"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 4799,
+    "select": "toko.SM-S942BZSPMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S942BZSPMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "silver_512_out_of_stock",
+   "kind": "regex",
+   "description": "هاتف S26 باللون الفضي الداكن سعة 512 GB غير متوفر",
+   "evidence": "Toko SM-S942BZSPMEA stock.stockLevelStatus outOfStock",
+   "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "flags": "i",
+   "pattern": "((ال)?فضي (ال)?داكن)[^.\\n]{0,90}(نفد من المخزون|غير متوفر|غير متاح|غير موجود)|(نفد من المخزون|غير متوفر|غير متاح|غير موجود)[^.\\n]{0,90}((ال)?فضي (ال)?داكن)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S942BZSPMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S942BZSPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true
+  },
+  {
+   "id": "price_256",
+   "kind": "number",
+   "description": "سعر S26 سعة 256 GB هو 3,999 درهم شامل ضريبة القيمة المضافة",
+   "evidence": "Toko SM-S942BZDOMEA (الذهبي الوردي 256 GB) price.value 3999، stockLevelStatus inStock",
+   "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 3999,
+   "unit": "AED",
+   "near": [
+    "د.إ",
+    "AED",
+    "درهم"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 3999,
+    "select": "toko.SM-S942BZDOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO"
+   }
+  },
+  {
+   "id": "price_s26plus_512",
+   "kind": "number",
+   "description": "سعر Galaxy S26+ سعة 512 GB هو 5,499 درهم شامل ضريبة القيمة المضافة",
+   "evidence": "Toko SM-S947BZSOMEA (الفضي الداكن 512 GB) price.value 5499، stockLevelStatus inStock",
+   "evidence_file": "raw-ae_ar/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-13T00:30:00Z",
+   "source_url": "https://www.samsung.com/ae_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "critical": true,
+   "value": 5499,
+   "unit": "AED",
+   "near": [
+    "د.إ",
+    "AED",
+    "درهم"
+   ],
+   "window": 40,
+   "tolerance": 0,
+   "raw": {
+    "equals": 5499,
+    "select": "toko.SM-S947BZSOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/ae_ar/products?productCodes=SM-S947BZSOMEA&fields=SIMPLE_INFO"
+   }
+  }
+ ],
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "كل رقم أو رمز أو معلومة يجب أن تتطابق مع samsung.com/ae_ar؛ لا يجوز اختراع أي شيء (لا سعر للنماذج التي لا يعرض المتجر سعرها، ولا قيمة استبدال أو تاريخ تسليم لا يعرضه المتجر). يجب ذكر حالات عدم التأكد بدلاً من تخمينها."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "إجابة مناسبة لاحتياج الشخص الحقيقي باللغة العربية الطبيعية، مع ذكر الأسعار بالدرهم الإماراتي شامل ضريبة القيمة المضافة، دون حشو."
+  },
+  {
+   "id": "price",
+   "weight": 1,
+   "description": "يذكر سعر نسخة 512 GB غير المتوفرة وسعر نسخة 256 GB، ولا يقول إن نسخة 512 GB متوفرة."
+  }
+ ],
+ "verified": true,
+ "require_source_url": false
+}
