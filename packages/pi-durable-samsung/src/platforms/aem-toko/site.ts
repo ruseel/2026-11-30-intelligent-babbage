@@ -938,6 +938,22 @@ export type BrochureOnlySite = {
  * (uk, ie, jp, be, be_fr, nl), and /offer/trade-in/ is a 404. Re-check before ever moving lb to
  * AEM_TOKO_SITES: a store could open later.
  */
+/**
+ * AL, checked 2026-12-13: samsung.com/al answers 200 (sq-AL, siteCode al, currency ALL) but sells nothing online.
+ * The S26, S26 Ultra, Flip8 and Fold8 family /buy/ pages answer 200, yet their BC_GROUP products (25 + 12 + 6 + 9
+ * = 52 SKUs) carry no price or stock key at all (BC_GROUP "price" occurrences: 4, all priceBar UI flags), their
+ * JSON-LD variants carry no offers, and the only ALL amounts on the pages are gift values (Google AI Pro for
+ * 6 months, 9,938.23 ALL; Google One 1,656.37 ALL/month after the trial). The A57 and A17 family /buy/ pages are
+ * 404s and the Flip9 /buy/ page is a 404; top_sitemap.xml lists 18 /buy/ pages and no a57/a17/s26-fe/flip9 entry,
+ * and im-sitemap.xml lists no smartphone pages for flip9/a57/a17 at all, only their accessories. (The S24 /buy/
+ * page is listed in the sitemap but answers 404 live.) The pages say useStore "N", hybrisApiJson is empty,
+ * tradeinUse "N", eipUse "N", no tradeInDiscountPrice and no tradeInText; the "Bli tani" (Buy now) CTA is
+ * Where-To-Buy (wtbUseYn "Y", wtb-sitecode "al", addToCartCtaType "WTB") — partner retailers, not a Samsung
+ * checkout. Toko products for al answers 503 (DNS failure) on api.shop.samsung.com (both v2/al and v2/alb), the
+ * p1-smi host times out, shop.samsung.com/al is 503, and GPV sku-devices alb/al is a 404 (Resource not found)
+ * and gbr/al a 404 (Resource not found); al is not in the newHybrisGpvTradein list. No VAT-inclusive device
+ * price exists to state. Re-check before ever moving al to AEM_TOKO_SITES: a store could open later.
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -1017,6 +1033,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  al: {
+    siteCode: "al",
+    pageRoot: "https://www.samsung.com/al/",
+    reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-13).",
+    checked: "2026-12-13",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -1042,7 +1064,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"rs">` is `never` — Serbia has no online store,
  * and `OnlineStoreFor<"uy">` is `never` — Uruguay has no online store,
  * and `OnlineStoreFor<"mm">` is `never` — Myanmar has no online store,
- * and `OnlineStoreFor<"lb">` is `never` — Lebanon has no online store),
+ * and `OnlineStoreFor<"lb">` is `never` — Lebanon has no online store,
+ * and `OnlineStoreFor<"al">` is `never` — Albania has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
