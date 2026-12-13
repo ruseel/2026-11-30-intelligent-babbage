@@ -1,0 +1,134 @@
+{
+  "id": "hr01-flip8-256-grafitna",
+  "lang": "hr",
+  "site": "hr",
+  "category": "price_deals",
+  "title": "Galaxy Z Flip8 256 GB Grafitna: cijena, zaliha i boje",
+  "question": "Želim kupiti Galaxy Z Flip8 od 256 GB u boji Grafitna na Samsung.com Hrvatska. Koliko košta, je li na zalihi i koje boje imaju cijenu u modelu od 256 GB?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "5e1a8711-31cb-45fc-a3bb-a84e2cd439ad",
+    "age": 27,
+    "sex": "Žensko",
+    "occupation": "grafička dizajnerica",
+    "city": "Zagreb",
+    "state": "Grad Zagreb",
+    "country": "Hrvatska",
+    "persona": "Živim u Zagrebu i radim kao grafička dizajnerica. Volim male telefone koji stanu u džep, a telefon mi je i alat za posao i fotoaparat. Prije kupnje volim usporediti boje i cijene online, a važno mi je da uređaj bude dostupan odmah.",
+    "motivation": "Želi sklopivi telefon koji stane u malu torbu i želi znati koje boje od 256 GB imaju cijenu."
+  },
+  "products": [
+    "Galaxy Z Flip8"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+  ],
+  "notes": "Cijene uključuju 25 % PDV; nema promotivne cijene. Ružičasta 256 GB nema cijene ni na stranici ni u Toku.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "price_256",
+      "kind": "number",
+      "description": "Grafitna 256 GB košta 1.299 €",
+      "value": 1299,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP cijena 1299 i Toko price.value 1299 za SM-F776BZKGEUE",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+      "raw": {
+        "select": "toko.SM-F776BZKGEUE.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "grafitna_in_stock",
+      "kind": "regex",
+      "description": "Grafitna 256 GB je na zalihi",
+      "pattern": "(Grafitna)(?:(?!(?:nije|nema|rasprodano))[^\\n.]|\\.\\d){0,60}(na zalihi|dostupno|dostupan)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Toko stock.stockLevelStatus inStock za SM-F776BZKGEUE",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-F776BZKGEUE.stock.stockLevelStatus",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-F776BZKGEUE&fields=SIMPLE_INFO",
+        "equals": "inStock"
+      }
+    },
+    {
+      "id": "colors_256",
+      "kind": "set",
+      "description": "Boje s cijenom u modelu od 256 GB: Grafitna, Krem",
+      "values": [
+        "Grafitna",
+        "Krem"
+      ],
+      "min": 2,
+      "reject_negated": true,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP 256 GB｜12 GB SKU s cijenom: SM-F776BZKGEUE Grafitna, SM-F776BZWGEUE Krem",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+      "raw": {
+        "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/"
+      }
+    },
+    {
+      "id": "pink256_no_price",
+      "kind": "regex",
+      "description": "Ružičasta 256 GB nema cijene online",
+      "pattern": "(Ružičasta)(?:[^\\n.]|\\.\\d){0,60}(256 GB)(?:[^\\n.]|\\.\\d){0,60}(nema cijene|bez cijene|nije dostupna|nije u prodaji)",
+      "flags": "i",
+      "critical": false,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP SM-F776BLIGEUE nema cijenu; Toko nema unos za taj kod",
+      "evidence_file": "raw-hr/lib_galaxy-z-flip8_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "bc.sku.SM-F776BLIGEUE.price",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-z-flip8/buy/",
+        "equals": null
+      }
+    }
+  ]
+}

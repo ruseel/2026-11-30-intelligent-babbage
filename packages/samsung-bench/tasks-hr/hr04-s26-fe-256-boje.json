@@ -1,0 +1,140 @@
+{
+  "id": "hr04-s26-fe-256-boje",
+  "lang": "hr",
+  "site": "hr",
+  "category": "options",
+  "title": "Galaxy S26 FE 256 GB: cijena i boje",
+  "question": "Želim kupiti Galaxy S26 FE od 256 GB na Samsung.com Hrvatska. Koliko košta, koje boje imaju cijenu i koliko košta model od 512 GB u boji Grafitna?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "72e69f0b-201f-416a-9b0c-b18d40708a80",
+    "age": 45,
+    "sex": "Muško",
+    "occupation": "učitelj",
+    "city": "Osijek",
+    "state": "Osječko-baranjska",
+    "country": "Hrvatska",
+    "persona": "Živim u Osijeku i radim kao učitelj. Telefon koristim za nastavu, fotografije i poruke s učenicima. Ne treba mi najskuplji model, ali želim pouzdan uređaj s dovoljno memorije.",
+    "motivation": "Želi S26 FE s dovoljno memorije za školu i želi znati cijenu modela od 512 GB."
+  },
+  "products": [
+    "Galaxy S26 FE"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S741BZKIEUE&fields=SIMPLE_INFO"
+  ],
+  "notes": "S26 FE se prodaje kao opcija OPT-015 na stranici Galaxy S26; cijene uključuju 25 % PDV, nema promotivne cijene.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "price_256",
+      "kind": "number",
+      "description": "Galaxy S26 FE 256 GB košta 899 €",
+      "value": 899,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP cijena 899 i Toko price.value 899 za SM-S741BZKGEUE",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "raw": {
+        "select": "toko.SM-S741BZKGEUE.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "colors_fe",
+      "kind": "set",
+      "description": "Boje S26 FE s cijenom: Borovnica, Grafitna, Pistacija",
+      "values": [
+        "Borovnica",
+        "Grafitna",
+        "Pistacija"
+      ],
+      "min": 3,
+      "reject_negated": true,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP OPT-015=Galaxy S26 FE SKU s cijenom: SM-S741BZVGEUE Borovnica, SM-S741BZKGEUE Grafitna, SM-S741BLGGEUE Pistacija",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "raw": {
+        "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/"
+      }
+    },
+    {
+      "id": "graphite512_price",
+      "kind": "number",
+      "description": "Grafitna 512 GB košta 1.119 €",
+      "value": 1119,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP cijena 1119 i Toko price.value 1119 za SM-S741BZKIEUE",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "raw": {
+        "select": "toko.SM-S741BZKIEUE.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S741BZKIEUE&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "pistachio512_no_price",
+      "kind": "regex",
+      "description": "Pistacija 512 GB nema cijene online",
+      "pattern": "(Pistacija)(?:[^\\n.]|\\.\\d){0,60}(512 GB)(?:[^\\n.]|\\.\\d){0,60}(nema cijene|bez cijene|nije dostupna|nije u prodaji)",
+      "flags": "i",
+      "critical": false,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP SM-S741BLGIEUE nema cijenu; Toko nema unos za taj kod",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "bc.sku.SM-S741BLGIEUE.price",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+        "equals": null
+      }
+    }
+  ]
+}

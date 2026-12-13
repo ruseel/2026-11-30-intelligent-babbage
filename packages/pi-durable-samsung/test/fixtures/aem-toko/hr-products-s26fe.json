@@ -1,0 +1,45 @@
+[
+ {
+  "code": "SM-S741BZVGEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 899.0,
+   "priceType": "BUY",
+   "formattedValue": "899,00 €"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "hr-vat-tax",
+    "value": 25.0,
+    "absolute": false
+   }
+  ],
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [
+   {
+    "serviceCategory": {
+     "code": "tradein",
+     "name": "Program otkupa",
+     "order": "null",
+     "cxpCategoryDescription": null
+    },
+    "validity": false
+   }
+  ],
+  "supportedAvailableServices": [
+   "TRADE_IN",
+   "ACCESSORIES",
+   "BENEFIT"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

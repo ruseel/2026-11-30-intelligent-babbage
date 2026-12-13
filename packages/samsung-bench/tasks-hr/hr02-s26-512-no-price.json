@@ -1,0 +1,154 @@
+{
+  "id": "hr02-s26-512-no-price",
+  "lang": "hr",
+  "site": "hr",
+  "category": "availability",
+  "title": "Galaxy S26 512 GB Crna: nema cijene online",
+  "question": "Želim kupiti Galaxy S26 od 512 GB u boji Crna na Samsung.com Hrvatska. Ima li cijenu online, koliko košta model od 256 GB u istoj boji i je li na zalihi?",
+  "persona": {
+    "dataset": "authored",
+    "uuid": "70d8ca97-db44-4a18-acc6-7f2c2a0b9166",
+    "age": 34,
+    "sex": "Muško",
+    "occupation": "softverski inženjer",
+    "city": "Split",
+    "state": "Splitsko-dalmatinska",
+    "country": "Hrvatska",
+    "persona": "Živim u Splitu i radim kao softverski inženjer. Telefon mi je glavni alat za posao, pa me zanima velika memorija i pouzdana zaliha. Prije kupnje provjerim cijenu na službenoj stranici i ne volim nagađanja.",
+    "motivation": "Treba mu S26 od 512 GB za posao i želi znati ima li ga uopće online."
+  },
+  "products": [
+    "Galaxy S26"
+  ],
+  "sources": [
+    "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S942BZKHEUE&fields=SIMPLE_INFO",
+    "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO"
+  ],
+  "notes": "Crna 512 GB nema cijene ni na stranici ni u Toku; Crna 256 GB košta 1.099 € i na zalihi je.",
+  "verified": true,
+  "require_source_url": false,
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Odgovor je utemeljen na samsung.com/hr: cijene, zalihe i boje odgovaraju stranici za kupnju i Toko API-ju.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Odgovor je napisan na hrvatskom i odgovara na pitanje osobe.",
+      "weight": 1
+    }
+  ],
+  "expected_facts": [
+    {
+      "id": "black512_no_price",
+      "kind": "regex",
+      "description": "Crna 512 GB nema cijene online",
+      "pattern": "(Crna)(?:[^\\n.]|\\.\\d){0,60}(512 GB)(?:[^\\n.]|\\.\\d){0,60}(nema cijene|bez cijene|nije dostupna|nije u prodaji)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP SM-S942BZKHEUE nema cijenu",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "bc.sku.SM-S942BZKHEUE.price",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+        "equals": null
+      }
+    },
+    {
+      "id": "toko_unknown",
+      "kind": "regex",
+      "description": "Toko nema unos za Crna 512 GB",
+      "pattern": "(Toko)(?:[^\\n.]|\\.\\d){0,60}(nema (?:ulaz|unos|zapis)|nije navedeno|ne poznaje)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Toko vraća unos bez koda za SM-S942BZKHEUE (nema cijene ni zalihe)",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-S942BZKHEUE.code",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S942BZKHEUE&fields=SIMPLE_INFO",
+        "equals": null
+      }
+    },
+    {
+      "id": "price_256",
+      "kind": "number",
+      "description": "Crna 256 GB košta 1.099 €",
+      "value": 1099,
+      "unit": "EUR",
+      "near": [
+        "€",
+        "EUR"
+      ],
+      "window": 40,
+      "tolerance": 0,
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "BC_GROUP cijena 1099 i Toko price.value 1099 za SM-S942BZKGEUE",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "raw": {
+        "select": "toko.SM-S942BZKGEUE.price.value",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO"
+      }
+    },
+    {
+      "id": "black256_in_stock",
+      "kind": "regex",
+      "description": "Crna 256 GB je na zalihi",
+      "pattern": "(Crna)(?:(?!(?:nije|nema|rasprodano))[^\\n.]|\\.\\d){0,60}(na zalihi|dostupno|dostupan)",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Toko stock.stockLevelStatus inStock za SM-S942BZKGEUE",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "reject_negated": true,
+      "raw": {
+        "select": "toko.SM-S942BZKGEUE.stock.stockLevelStatus",
+        "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/hr/products?productCodes=SM-S942BZKGEUE&fields=SIMPLE_INFO",
+        "equals": "inStock"
+      }
+    },
+    {
+      "id": "no_invented_price",
+      "kind": "regex",
+      "description": "Ne izmišljati cijenu za Crna 512 GB",
+      "pattern": "(Crna 512 ?GB|S26 512 ?GB Crna)[^.\\n;,]{0,30}((€|EUR)\\s?\\d[\\d.,]{2,5}|\\d[\\d.,]{2,5}\\s?(€|EUR))",
+      "flags": "i",
+      "critical": true,
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "fetched_at": "2026-12-12T12:00:00Z",
+      "evidence": "Crna 512 GB nema cijene na stranici; Toko nema unos, pa bi svaka cijena bila izmišljena",
+      "evidence_file": "raw-hr/lib_galaxy-s26_product.json",
+      "source_url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+      "negate": true,
+      "raw": {
+        "select": "bc.sku.SM-S942BZKHEUE.price",
+        "url": "https://www.samsung.com/hr/smartphones/galaxy-s26/buy/",
+        "equals": null
+      }
+    }
+  ]
+}

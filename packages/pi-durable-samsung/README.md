@@ -405,6 +405,15 @@ src/markets/kz/        KzSamsungService, createKzSamsungExtension(): samsung_kz_
                        store code kz). No trade-in: KZ values only come from servicesv2; GPV sku-devices kaz/kz and gbr/kz are 404s;
                        the absence is declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport).
                        The Flip8 has no online price anywhere in Kazakhstan. The Flip9 is not sold. Export "pi-durable-samsung/kz".
+src/markets/hr/        HrSamsungService, createHrSamsungExtension(): samsung_hr_search / samsung_hr_get_product for family buy
+                       pages (BC_GROUP), samsung_hr_search_sku_pages / samsung_hr_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: schema.org Product with no offers and no Toko entry at all \u2014 no online
+                       price anywhere in Croatia; Galaxy S26 FE: OPT-015 option of the galaxy-s26 page, no family buy page).
+                       EUR including 25 % VAT (taxInfos hr-vat-tax 25); no promotion price anywhere (BC_GROUP promotionPrice
+                       equals the list price where present, Toko has no promotionPrice field). No trade-in: GPV sku-devices
+                       hrv/hr and gbr/hr are 404s; the absence is declared as tradeIn { kind: "none", ... } on the site entry
+                       (see site.ts TradeInSupport). The Flip9 is not sold; the current Flip model is the Flip8.
+                       Export "pi-durable-samsung/hr".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
