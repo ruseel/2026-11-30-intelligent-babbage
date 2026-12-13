@@ -670,6 +670,27 @@ export type BrochureOnlySite = {
  * online store. Re-check before ever moving bd to AEM_TOKO_SITES: the per-SKU pages are still updated
  * (latest lastmod 2026-12-02), so a store could open later.
  */
+/**
+ * Africa_en, checked 2026-12-12: samsung.com/africa_en answers 200 (en, siteCode africa_en, gPriceCurrency USD —
+ * not NGN) but sells nothing online. It is the shared English-language site for Nigeria and 19 other African
+ * countries (Angola, Botswana, Eritrea, Ethiopia, Gambia, Ghana, Kenya, Liberia, Malawi, Moçambique, Namibia,
+ * Rwanda, Sierra Leone, Swaziland, Tanzania, Uganda, Zambia, Zimbabwe), so none of them gets a separate market.
+ * top_sitemap.xml lists 3 /buy/ pages, all old (Galaxy S21 5G, S24, S24 Ultra); im-sitemap.xml lists 11 more
+ * (S25, S25 Ultra, S26, S26 Ultra, Flip7, Flip7 FE, Flip8, Fold7, Fold8, Fold8 Ultra, Tab S12) but no A57, no
+ * A17 and no S26 FE family buy page, and Flip9 appears nowhere. The S26, S26 Ultra and Flip8 family buy pages
+ * answer 200, but their BC_GROUP products carry no price or stock field at all, model_price and list_price are
+ * both "", tradeinUse is "N" and the call to action is "Where to buy" (WTB), not Add to cart. The A57, A17 5G,
+ * Flip9 and S26 FE family buy pages are 404. The A57, A17 5G, S26 FE and S26 per-SKU pages answer 200 but carry
+ * no priced amount at all (no ₦, no NGN, no JSON-LD offer, list_price ""). Across 9 fetched pages there is not
+ * one NGN amount, no Buy Now, no Add to cart and no VAT mention; the home page only links a store locator:
+ * dealer sales, not an online store. Toko products for africa_en answers 503 (DNS failure, retried), the p1-smi
+ * host 400, shop.samsung.com/africa_en 503, GPV sku-devices nga/africa_en is a 404 (Resource not found) and
+ * gbr/africa_en a 404 (StorePromoDetailsNotFound), and africa_en is not in the buy pages' newHybrisGpvTradein
+ * list (uk, ie, jp, be, be_fr, nl). Re-check before ever moving africa_en to AEM_TOKO_SITES: the per-SKU pages
+ * are still updated (S26 FE lastmod 2026-08-20, S26 buy 2026-09-11, Flip8 buy 2026-08-31), so a store could open
+ * later. (BD is a sibling brochure-only site, checked the same day; its entry lands from the market/bd branch —
+ * union-merge the two entries, do not drop either.)
+ */
 export const NO_ONLINE_STORE_SITES = {
   uz_uz: {
     siteCode: "uz_uz",
@@ -707,6 +728,12 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  africa_en: {
+    siteCode: "africa_en",
+    pageRoot: "https://www.samsung.com/africa_en/",
+    reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
@@ -725,7 +752,8 @@ export type OnlineStore = AemTokoSite;
  * and `OnlineStoreFor<"az">` is `never` — Azerbaijan has no online store,
  * and `OnlineStoreFor<"ba">` is `never` — Bosnia and Herzegovina has no online store,
  * and `OnlineStoreFor<"latin_en">` is `never` — Caribbean (English) has no online store,
- * and `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store),
+ * and `OnlineStoreFor<"bd">` is `never` — Bangladesh has no online store,
+ * and `OnlineStoreFor<"africa_en">` is `never` — Africa (English) has no online store),
  * so no value of that type can exist and no service can be built for it. Prefer this
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
