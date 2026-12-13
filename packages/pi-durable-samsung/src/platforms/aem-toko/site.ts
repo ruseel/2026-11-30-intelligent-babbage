@@ -448,6 +448,78 @@ export const AEM_TOKO_SITES = {
 } as const satisfies Record<string, AemTokoSite>;
 
 /**
+ * A Samsung.com AEM site that was checked and has no online store: a brochure site, not a storefront. It is listed
+ * here on purpose, so "checked and has no store" is a positive fact instead of looking the same as "not worked on
+ * yet" (a code absent from both maps). A site in this map must never gain a service, an extension or tools: there is
+ * nothing online to query, and a price must never be invented for it.
+ */
+export type BrochureOnlySite = {
+  siteCode: string;
+  /** Root of the AEM pages (sitemaps, home page, product pages). */
+  pageRoot: string;
+  /** What the live check found instead of a store, in one sentence. */
+  reason: string;
+  /** ISO date the check was made (YYYY-MM-DD). */
+  checked: string;
+};
+
+/**
+ * UZ_UZ, checked 2026-12-12: samsung.com/uz_uz answers 200 (uz-UZ, siteCode uz_uz, currency UZS in the hidden
+ * inputs only) but sells nothing online. The 7 fetched family buy pages (S26, S26 Ultra, S25, S25 Ultra,
+ * galaxy-a, Flip6, Fold6) carry no price field at all in BC_GROUP (0 "price" occurrences), no stock field,
+ * tradeinUse N, eipUse N, and the call to action is "Sotuv nuqtalari" (sales points, WTB), not Add to cart:
+ * no Buy Now, no Add to cart and no numeric UZS amount on any fetched page. Flip8, Flip9, Fold8, the A57
+ * family, the A17 family and the S26 FE family /buy/ pages are 404, and Flip8/Flip9 appear in no sitemap.
+ * The per-SKU pages (A57, A17, S26 FE) answer 200 but embed no schema.org Product at all, so no offer.
+ * The buy pages declare no Hybris store (newBcStoreDomain shop.samsung.com, bcNewHyvStoreDomain and
+ * gpvStoreDomain empty; uz_uz is not in the newHybrisGpvTradein list). Toko products for uz, uz_uz and uz_ru
+ * answer 503 (DNS failure), the p1-smi/p1-smn3 hosts 400, shop.samsung.com/uz_uz and /uz are 503, and GPV
+ * sku-devices uzb/uz, uzb/uz_uz, gbr/uz and gbr/uz_uz are 404s. VAT is never mentioned. The home page only
+ * links official stores ("Samsung rasmiy do'konlari") and sales points: dealer sales, not an online store.
+ * The Russian mirror samsung.com/uz_ru is the same store (identical model codes, identical priceless
+ * BC_GROUP), so it gets no separate market. Re-check before ever moving uz_uz to AEM_TOKO_SITES: the pages
+ * are still maintained (home S26 CTA data-update-date 20260915), so a store could open later.
+ * MERGE NOTE: the bd and africa_en branches add this same infrastructure with their own entries; merging
+ * must union NO_ONLINE_STORE_SITES (bd + africa_en + uz_uz), not take one branch's map.
+ */
+export const NO_ONLINE_STORE_SITES = {
+  uz_uz: {
+    siteCode: "uz_uz",
+    pageRoot: "https://www.samsung.com/uz_uz/",
+    reason: "Brochure + dealer site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
+    checked: "2026-12-12",
+  },
+} as const satisfies Record<string, BrochureOnlySite>;
+
+/** A site code with an online store: a key of AEM_TOKO_SITES. */
+export type OnlineStoreSiteCode = keyof typeof AEM_TOKO_SITES;
+/** A site code checked to have no online store: a key of NO_ONLINE_STORE_SITES. */
+export type BrochureOnlySiteCode = keyof typeof NO_ONLINE_STORE_SITES;
+/** Every Samsung.com site code the library knows about, with a store or without one. */
+export type SamsungSiteCode = OnlineStoreSiteCode | BrochureOnlySiteCode;
+
+/** An online store, as a type: the AEM + Toko storefront of one market. */
+export type OnlineStore = AemTokoSite;
+/**
+ * The online store of a site, as a type. It is `AemTokoSite` for a storefront and `never` for a brochure-only
+ * site: `OnlineStoreFor<"tr">` is a store, `OnlineStoreFor<"uz_uz">` is `never` — Uzbekistan (Uzbek edition)
+ * has no online store, so no value of that type can exist and no service can be built for it. Prefer this
+ * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
+ * "not added yet".
+ */
+export type OnlineStoreFor<Code extends string> = Code extends OnlineStoreSiteCode ? AemTokoSite : never;
+
+/** The online store of a site, at runtime: the AEM_TOKO_SITES entry, or `null` when the site has no online store. */
+export function onlineStoreFor(siteCode: string): AemTokoSite | null {
+  return (AEM_TOKO_SITES as Record<string, AemTokoSite | undefined>)[siteCode] ?? null;
+}
+
+/** Whether a site code is a checked brochure-only site (in NO_ONLINE_STORE_SITES). */
+export function isBrochureOnlySite(siteCode: string): siteCode is BrochureOnlySiteCode {
+  return siteCode in NO_ONLINE_STORE_SITES;
+}
+
+/**
  * URL prefixes a SamsungHttpClient for `site` may fetch: the AEM pages, Toko `products` only and the GPV sku-devices list.
  * Toko's robots.txt disallows /*\/servicesv2, carts and checkout, so nothing else on that host is reachable, and the
  * exchange API's POST endpoints are outside the sku-devices prefix.
