@@ -552,6 +552,7 @@ NL, BE is a GPV trade-in site: it is in the buy pages' `newHybrisGpvTradein` lis
 price map for a target SKU (discount_range min/max like UK, but `estimated_discount.exchange_discount` is a single amount, €0 for
 every device). The judge prompt names samsung.com/be and EUR including 21 % VAT. The storefront has two languages (nl-BE at
 samsung.com/be/, fr-BE at samsung.com/be_fr/); the baseline is Dutch (`lang: "nl"`, `acceptLanguage: "nl-BE,nl;q=0.9"`).
+The French storefront is its own suite (`--suite be_fr`, see below).
 
 7 Dutch tasks (`lang: "nl"`), personas sampled from `nvidia/Nemotron-Personas-Belgium` (nl_BE split, seed 20261212, 7 personas,
 0 skipped, `personas/sampled-be.json`):
@@ -566,6 +567,34 @@ samsung.com/be/, fr-BE at samsung.com/be_fr/); the baseline is Dutch (`lang: "nl
 The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch negations (niet op voorraad, niet beschikbaar, uitverkocht, niet te koop, geen prijs, geen online prijs, niet vermeld, niet leverbaar, niet in stock, niet in voorraad, niet verkrijgbaar, niet, geen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-be.json`; tests: `test/suites-be.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-be.ts` (GET only), then `npm run validate -- --suite be`.
+
+## Belgium French suite (`--suite be_fr`)
+
+A storefront suite like be: `tasks-be_fr/`, `site: "be_fr"`, not part of `--suite all`. The pi-durable
+adapter routes it to `BeFrSamsungService` + `createBeFrSamsungExtension()` (`samsung_be_fr_search`, `samsung_be_fr_get_product`,
+`samsung_be_fr_search_sku_pages`, `samsung_be_fr_get_sku_page`) with its own limiter and cache scope. This is the French
+storefront of the Belgian store (samsung.com/be_fr, `acceptLanguage: "fr-BE,fr;q=0.9,en;q=0.8"`); it sells the same SKUs at
+the same prices as the Dutch storefront, with French option labels ("256 Go｜12 Go RAM", "Capacité de stockage") and its own
+BC_GROUP group names (`BE_FR_B8`, `BE_FR_M1/M2`, `BE_FR_A57`). It is also the reference storefront for Luxembourg:
+samsung.com/lu is a 404, so there is no standalone Luxembourg site. There is no be_fr trade-in tool: the buy pages show a
+general reprise notice and list be_fr in `newHybrisGpvTradein`, but GPV `bel/be_fr` and `gbr/be_fr` both answer 404
+(`StorePromoDetailsNotFound`), so no per-device quote is served under be_fr — the Belgian price map served under `bel/be`
+belongs to the Dutch storefront and must never be quoted as a be_fr quote. The judge prompt names samsung.com/be_fr and
+EUR including 21 % VAT.
+
+7 French tasks (`lang: "fr"`), authored Luxembourg personas (no Nemotron-Personas-Luxembourg dataset exists — the
+datasets-server returns 401 as of 2026-12-12 — `personas/authored-be_fr.json`):
+- be_fr01: Flip8 256 Go Mint is 1 299 € and in stock; all four 256 Go colours (Mint, Pink, Graphite, Cream) have a price; the 512 Go version is 1 499 €.
+- be_fr02: Galaxy S26+ 256 Go has no price on the buy page (listed with no price; Toko lists it as ARCHIVED at 1 349 €, which is not a buyable price); the S26 256 Go is 1 099 €.
+- be_fr03: Galaxy A57 5G 256 Go Awesome Gray is 659 € and in stock; the 128 Go version is 579 €.
+- be_fr04: S26 FE 256 Go price and colours (sold as a model option on the galaxy-s26 buy page): 899 €, Blueberry, Graphite and Pistachio; the 128 Go version is 799 €. No shipping fact: Toko shippingETA is empty for the checked be_fr SKUs.
+- be_fr05: Galaxy A57 5G 512 Go Awesome Lilac has no price on the buy page (Toko lists it as ARCHIVED at 739 €, out of stock); the 256 Go version is 659 €.
+- be_fr06: trade-in for a Galaxy S21 towards a Flip8: no per-device amount is shown — the exact amount is only known inside the checkout reprise flow; no euro amount may be quoted for the S21.
+- be_fr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read French euro notation ("1 299 €", "1 299,00 €") and French negations (rupture de stock, épuisé, indisponible, non disponible, pas en stock, pas disponible, plus en stock, pas de prix, aucun prix).
+Fixtures: `test/fixtures/{reference,wrong}-answers-be_fr.json`; tests: `test/suites-be_fr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-be_fr.ts` (GET only), then `npm run validate -- --suite be_fr`.
 
 ## Sweden suite (`--suite se`)
 

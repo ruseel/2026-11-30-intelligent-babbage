@@ -572,6 +572,42 @@ Not graded: trade-in amounts per device beyond the iPhone 15 Pro 128GB quote in 
 The BE personas are sampled from `nvidia/Nemotron-Personas-Belgium` (nl_BE split, seed 20261212, 7 personas, 0 skipped,
 `personas/sampled-be.json`).
 
+## Belgium French suite (tasks-be_fr/) — raw-be_fr/
+
+Fetched 2026-12-12 12:25 UTC (21:25 KST) with GET requests only, through `BeFrSamsungService`
+(`scripts/snapshot-be_fr.ts`): `lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE),
+galaxy-a57-5g (buy page under the series path `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in im-sitemap.xml) and
+galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and `lib_sku_SM-A176BZAAEUB.json` (Galaxy A17 5G Gray 128 GB:
+page offer € 299, inStock), `lib_sku_SM-A576BDBBEUB.json` (Galaxy A57 5G Navy 128 GB: € 579, inStock),
+`lib_sku_SM-A576BZADEUB.json` (Galaxy A57 5G Gray 256 GB: € 659, inStock) and `lib_sku_SM-S741BZVGEUB.json`
+(Galaxy S26 FE Blueberry 256 GB: € 899, inStock). No trade-in snapshot: there is no be_fr trade-in tool.
+25 facts, all verified. Source URLs: www.samsung.com/be_fr/ buy and per-SKU pages and
+Toko `api.shop.samsung.com/tokocommercewebservices/v2/be_fr/products?fields=SIMPLE_INFO`. Prices are EUR including 21 % VAT
+(`taxInfos`: be-vat-tax 21, plus be-copy-tax 4.3, be-environmental-tax 0.12 and be-battery-tax 0.08/0.18 absolute).
+
+The French storefront sells the same SKUs at the same prices as the Dutch storefront, with French option labels
+("256 Go｜12 Go RAM", "Capacité de stockage") and its own BC_GROUP group names (`BE_FR_B8` id 15693, `BE_FR_M1/M2`
+id 14913, `BE_FR_A57` id 15192). It is also the reference storefront for Luxembourg: samsung.com/lu is a 404, so there
+is no standalone Luxembourg site. The buy pages show a general reprise notice ("Échangez votre ancien appareil et
+bénéficiez immédiatement d'une valeur de reprise directement déduite de votre panier.") and list be_fr in
+`newHybrisGpvTradein`, but GPV `bel/trade-in/sku-devices/be_fr/<code>` and `gbr/be_fr/<code>` both answer 404
+(`StorePromoDetailsNotFound`), so no per-device quote is served under be_fr and be_fr06 is a no-quote task; the
+Belgian price map served under `bel/be` belongs to the Dutch storefront and must never be quoted as a be_fr quote.
+
+The A17 5G DOES have online prices in be_fr (Gray/Blue/Black 128 GB, € 299 each, inStock), but it has no family buy
+page (404): it is sold only through per-SKU pages. The S26+ 256 GB SKUs and the S26+ 512 GB Pink Gold SKU and the A57 5G
+512 GB Awesome Lilac SKU have no price on the buy page, but Toko still lists them as ARCHIVED with a price (€ 1.349,
+€ 1.549 and € 739; outOfStock for the 256 GB Black and the 512 GB Lilac) — so the "no price" tasks are framed
+as "no price on the buy page", not "Toko does not list it". The Flip9 has no buy page (404) and no sitemap entry; the
+current Flip model is the Flip8. Toko shippingETA is empty for the checked be_fr SKUs, so no shipping fact is graded.
+Unlike be, the be_fr im-sitemap lists no S26+ per-SKU pages at all (and no S26 Silver Shadow/Pink Gold per-SKU pages).
+The home page returned 403 once (Akamai) and 200 on refetch; the A57 buy page returned a body with no BC_GROUP once
+during crosscheck and 200 with BC_GROUP on retry — both treated as flakes, re-run until the digest was all passing.
+
+Not graded: trade-in amounts per device (none is served), installments and offers.
+The be_fr personas are authored Luxembourg personas in French (`personas/authored-be_fr.json`): there is no
+Nemotron-Personas-Luxembourg dataset on Hugging Face (the datasets-server returns 401 as of 2026-12-12).
+
 ## Sweden suite (tasks-se/) — raw-se/
 
 Fetched 2026-12-12 06:05–06:06 UTC (15:05–15:06 KST) with GET requests only, through `SeSamsungService`

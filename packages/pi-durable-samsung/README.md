@@ -224,7 +224,9 @@ src/markets/be/        BeSamsungService, createBeSamsungExtension(): samsung_be_
                        every device). EUR including 21 % VAT (taxInfos: be-vat-tax 21, plus be-copy-tax 4.3, be-environmental-tax
                        0.12 and be-battery-tax 0.08/0.18 absolute entries). Toko lives on api.shop.samsung.com (the p1-smi CDN
                        host is a 400 for be). The storefront has two languages (nl-BE at samsung.com/be/, fr-BE at
-                       samsung.com/be_fr/); the baseline is Dutch. Export "pi-durable-samsung/be".
+                       samsung.com/be_fr/); the baseline is Dutch. The French storefront is its own suite (src/markets/be_fr/): same SKUs and
+                       prices, French labels, but no trade-in tool — GPV bel/be_fr and gbr/be_fr both answer 404, so the Dutch storefront's
+                       bel/be price map must never be quoted as a be_fr quote. Export "pi-durable-samsung/be" and "pi-durable-samsung/be_fr".
 src/platforms/shop/    Samsung Shop storefronts (ie) in the page's own field names: shop sitemap product list
                        (xmlsitemap/products<N>), per-variant product pages (schema.org Product JSON-LD for price,
                        currency, availability and SKU; the price block for Was/Save/Now, cashback and the trade-in

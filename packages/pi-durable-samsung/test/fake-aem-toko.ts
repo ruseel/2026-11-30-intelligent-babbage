@@ -39,6 +39,7 @@ export const UK_ROOT = "https://www.samsung.com/uk/";
 export const NL_ROOT = "https://www.samsung.com/nl/";
 export const PL_ROOT = "https://www.samsung.com/pl/";
 export const BE_ROOT = "https://www.samsung.com/be/";
+export const BE_FR_ROOT = "https://www.samsung.com/be_fr/";
 export const AT_ROOT = "https://www.samsung.com/at/";
 export const PH_ROOT = "https://www.samsung.com/ph/";
 export const VN_ROOT = "https://www.samsung.com/vn/";
@@ -501,6 +502,23 @@ export const beRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO": [200, fixture("be-products-a57.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/be/products?*": [200, fixture("be-products-simple-info.json")],
   "https://p1.ecom.samsung.com/v1/exchange/api/bel/trade-in/sku-devices/be/SM-F776BZKGEUB": [200, fixture("be-sku-devices-SM-F776BZKGEUB.json")],
+});
+
+export const beFrRoutes = (): Record<string, [number, string]> => ({
+  [`${BE_FR_ROOT}sitemap.xml`]: [200, fixture("be_fr-sitemap.xml")],
+  [`${BE_FR_ROOT}b2c-sitemap.xml`]: [200, fixture("be_fr-b2c-sitemap.xml")],
+  [`${BE_FR_ROOT}top_sitemap.xml`]: [200, fixture("be_fr-top-sitemap.xml")],
+  [`${BE_FR_ROOT}im-sitemap.xml`]: [200, fixture("be_fr-im-sitemap.xml")],
+  [BE_FR_ROOT]: [200, fixture("be_fr-home.html")],
+  [`${BE_FR_ROOT}smartphones/galaxy-z-flip8/buy/`]: [200, fixture("be_fr-buy-galaxy-z-flip8.html")],
+  [`${BE_FR_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("be_fr-buy-galaxy-s26.html")],
+  [`${BE_FR_ROOT}smartphones/galaxy-a/galaxy-a57-5g/buy/`]: [200, fixture("be_fr-buy-galaxy-a57-5g.html")],
+  [`${BE_FR_ROOT}smartphones/galaxy-a/galaxy-a17-5g-gray-128gb-sm-a176bzaaeub/`]: [200, fixture("be_fr-sku-sm-a176bzaaeub.html")],
+  [`${BE_FR_ROOT}smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbbeub/`]: [200, fixture("be_fr-sku-sm-a576bdbbeub.html")],
+  [`${BE_FR_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvgeub/`]: [200, fixture("be_fr-sku-sm-s741bzvgeub.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/be_fr/products?productCodes=SM-A176BZAAEUB&fields=SIMPLE_INFO": [200, fixture("be_fr-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/be_fr/products?productCodes=SM-A576BDBBEUB&fields=SIMPLE_INFO": [200, fixture("be_fr-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/be_fr/products?*": [200, fixture("be_fr-products-simple-info.json")],
 });
 
 export const atRoutes = (): Record<string, [number, string]> => ({

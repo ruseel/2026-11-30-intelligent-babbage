@@ -69,6 +69,7 @@ dumps/
 # Verification evidence (npm run verify); keep local, do not commit
 .verify/
 packages/samsung-bench/ground-truth/raw-be/
+packages/samsung-bench/ground-truth/raw-be_fr/
 packages/samsung-bench/ground-truth/raw-ph/
 packages/samsung-bench/ground-truth/raw-vn/
 packages/samsung-bench/ground-truth/raw-dk/
