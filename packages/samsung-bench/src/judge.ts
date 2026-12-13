@@ -67,6 +67,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   },
   mx: { store: "samsung.com/mx (Samsung México; prices in MXN including 16 % IVA)", lang: "Spanish" },
   ch: { store: "samsung.com/ch (Samsung Switzerland; prices in CHF including 8.1 % VAT)", lang: "German" },
+  ch_fr: { store: "samsung.com/ch_fr (Samsung Switzerland, French storefront; prices in CHF including 8.1 % VAT)", lang: "French" },
   se: { store: "samsung.com/se (Samsung Sverige; prices in SEK including 25 % moms)", lang: "Swedish" },
   ae: {
     store: "samsung.com/ae (Samsung United Arab Emirates; prices in AED including 5 % VAT)",

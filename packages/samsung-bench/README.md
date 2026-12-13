@@ -567,6 +567,31 @@ The fact checks read Swiss franc notation ("1'149,00 CHF", "CHF 1'149", "Fr. 1'1
 Fixtures: `test/fixtures/{reference,wrong}-answers-ch.json`; tests: `test/suites-ch.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ch.ts` (GET only), then `npm run validate -- --suite ch`.
 
+## Switzerland (French) suite (`--suite ch_fr`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ch_fr/`, `site: "ch_fr"`, not part of `--suite all`. The pi-durable
+adapter routes it to `ChFrSamsungService` + `createChFrSamsungExtension()` (`samsung_ch_fr_search`, `samsung_ch_fr_get_product`,
+`samsung_ch_fr_search_sku_pages`, `samsung_ch_fr_get_sku_page`) with its own limiter and cache scope. ch_fr is the French mirror of
+the SAME Swiss store as ch (identical model codes, CHF prices and Toko data; only the UI language differs), and the Toko site code
+is `ch_fr` directly (`v2/ch_fr/products` returns the same live data as `v2/ch`); no `tokoSiteCode` override. There is no ch_fr
+trade-in tool: no public GET endpoint quotes a device (ch_fr is not in the buy pages' `newHybrisGpvTradein` list, GPV `che/ch_fr`
+answers 404). The judge prompt names samsung.com/ch_fr and CHF including 8.1 % VAT. The site default is French (`lang="fr-CH"`,
+`acceptLanguage: "fr-CH,fr;q=0.9"`); the tasks are in French (`lang: "fr"`).
+
+7 French tasks (`lang: "fr"`), personas authored (`personas/authored-ch_fr.json`: there is no Nemotron-Personas Switzerland dataset on
+Hugging Face as of 2026-12-12 — the API and datasets-server both return 401):
+- ch_fr01: Galaxy Z Flip8 Mint has no online price at either storage; the 256 Go colours are Mint, Pink, Graphite, Cream. (Most other Flip8 SKUs are priced: 256 Go 1,149 CHF, 512 Go 1,299 CHF.)
+- ch_fr02: Galaxy S26 512 Go Pink Gold is 1'129 CHF and out of stock; S26 256 Go is 979 CHF; S26+ 256 Go is 1'159 CHF.
+- ch_fr03: Galaxy A57 5G Awesome Lilac 256 Go is 549 CHF, promotion 349 CHF, out of stock; the priced 256 Go colours are Awesome Navy, Awesome Icyblue, Awesome Lilac. (The A57 has no RAM axis in Switzerland; all 128 Go variants are unpriced.)
+- ch_fr04: S26 FE 256 Go list 729 CHF / promotion 629 CHF (the per-SKU page's JSON-LD offer is the promotion price); colours Pistachio, Graphite, Blueberry; 128 Go list 649 CHF.
+- ch_fr05: Galaxy A17 5G has no online price (SM-A176BZKAEUE): no family buy page, per-SKU pages carry a schema.org Product with no offer, and Toko returns skeletons for all 3 codes.
+- ch_fr06: trade-in for an S21: only the buy page's headline maximum of CHF 542 ("Jusqu’à CHF 542* de valeur de reprise !"), no device quote (capability boundary).
+- ch_fr07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Swiss franc notation ("1'149,00 CHF", "CHF 1'149", "Fr. 1'149.–" — apostrophe thousands separator, comma decimal) and French negations (pas de prix, en rupture de stock, épuisé, non disponible). One mirror difference from ch: the A57 colours raw select uses the French storage label ("256 Go | 8 Go", not "256 GB | 8 GB"), and no ch_fr page carries a BC_GROUP `tradeInDiscountPrice` field.
+Fixtures: `test/fixtures/{reference,wrong}-answers-ch_fr.json`; tests: `test/suites-ch_fr.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ch_fr.ts` (GET only), then `npm run validate -- --suite ch_fr`.
+
 ## Belgium suite (`--suite be`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr, br and nl: `tasks-be/`, `site: "be"`, not part of `--suite all`. The pi-durable

@@ -29,6 +29,7 @@
  * (There is no Nemotron-Personas Mexico dataset either — the datasets-server returns 401 for nvidia/Nemotron-Personas-Mexico as of 2026-12-12, while El Salvador returns 200; the mx suite's personas are authored, see personas/authored-mx.json.)
  * (There is no Nemotron-Personas Poland dataset; the pl suite's personas are authored, see personas/authored-pl.json.)
  * (There is no Nemotron-Personas Switzerland dataset; the ch suite's personas are authored, see personas/authored-ch.json.)
+ * (There is no Nemotron-Personas Switzerland dataset; the ch_fr suite's personas are authored, see personas/authored-ch_fr.json.)
  * `--dataset be` = nvidia/Nemotron-Personas-Belgium, default out personas/sampled-be.json. Belgium has four
  * splits (nl_BE, fr_BE, de_BE, en_BE, 300,000 rows each); the Dutch nl_BE split matches the samsung.com/be
  * baseline language, so the profile carries split nl_BE and total 300000.
