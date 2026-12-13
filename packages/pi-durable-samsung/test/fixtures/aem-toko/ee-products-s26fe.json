@@ -1,0 +1,36 @@
+[
+ {
+  "code": "SM-S741BZVDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 819.0,
+   "priceType": "BUY",
+   "formattedValue": "819.00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 719.0,
+   "priceType": "BUY",
+   "formattedValue": "719.00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "ee-vat-tax",
+    "value": 24.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

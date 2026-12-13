@@ -1888,9 +1888,52 @@ branches added twn/prt/kaz to fetch the same 404 proof, and the merges dropped t
 `lva` the same way, the digest entry persists). The first LV run had one stale Lithuanian `contains:` select in lv06
 (`galite sutaupyti iki 665 €`, fixed to `Iemaksas vērtība līdz 665 €` in the task); the second run had one transient
 Akamai 403 on the Flip9 buy page (404 on retry); the third run reached 34/34, all match.
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv) — raw-crosscheck.json
+## Estonia suite (tasks-ee/) — raw-ee/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT and LV
+Fetched 2026-12-12 with GET requests only, through `EeSamsungService`
+(`scripts/snapshot-ee.ts`, run 2026-12-13 00:09 UTC / 09:09 KST): `lib_<family>_product.json` for galaxy-flip8, galaxy-s26 (also sells S26+ and
+S26 FE as model options), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-flip9 (404 `unknown_family`), plus galaxy-a17-5g (404 `unknown_family`: A17 has no family buy
+page), `lib_search.json`, and per-SKU saves for SM-A176BZKAEUE (A17 5G Black 128 GB: schema.org offer 259 EUR, Toko
+309/259 EUR inStock), SM-A175FZKBEUE (A17 4G Black 128 GB: offer 219 EUR, Toko 259/219 EUR inStock),
+SM-A576BZADEUE (A57 Gray 256 GB: offer 589 EUR, Toko 679/589 EUR inStock), SM-A576BLBDEUE (A57 Icyblue 256 GB: offer
+679 EUR, Toko 679 EUR with no promotionPrice — the buy page promo equals the list price there) and SM-S741BZVDEUE
+(S26 FE Blueberry 128 GB: offer 719 EUR, Toko 819/719 EUR inStock).
+36 facts, all verified. Source URLs: www.samsung.com/ee/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/ee/products?fields=SIMPLE_INFO`. Prices are EUR including
+24 % VAT (`taxInfos`: ee-vat-tax 24). The base language is Estonian (et-EE). The buy pages' `bcNewHyvStoreDomain`
+host is `api.shop.samsung.com`; the `p1-smi`/`p1-smn3` CDN Toko hosts are asserted rejected in `ee.test.ts`.
+
+Unpriced colours are skeleton Toko entries (no code, price or stock), not ARCHIVED listings: S26 Pink Gold and Silver
+Shadow have no price in either size, S26+ Pink Gold has no price in either size, and S26 Ultra Pink Gold and Silver
+Shadow have no price in any size; the tasks frame them as "no online price", never citing a number. S26 Ultra White
+has no 1 TB SKU. A57 5G is sold only in 128 GB|8 GB (589/499 EUR) and 256 GB|8 GB (679/589 EUR, except Awesome Icyblue
+256 GB whose promo equals its 679 EUR list); there is no 512 GB and no 12 GB RAM in Estonia, and its colour axis is
+OPT-027 (other models use OPT-031). A17 is 128 GB only, with no 256 GB variant and no family buy page; it is sold only
+through per-SKU pages, whose schema.org offers carry the promo price (unlike KZ, where A17 per-SKU pages had no offers).
+S26 FE per-SKU pages also carry Product+offers (unlike KZ). The Flip9 has no buy page (404) and 0 sitemap entries; the
+current Flip model is the Flip8, whose slug is `galaxy-flip8` (`galaxy-z-flip8` 404s).
+
+Not graded: trade-in amounts per device (EE is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+est/ee and gbr/ee return 404 Resource not found; the only public figure is the buy pages' tradeInDiscountPrice
+headline — 805 EUR on Flip8, 885 EUR on S26 Ultra, 259 EUR on A57 — with tradeInText "Tagasiost kuni 655€" on
+Flip8/S26/S26 Ultra and "Säästa tagasiostuga koheselt kuni 259€." on A57), installments beyond the 24-month EIP fact, and offers.
+The EE personas are authored (`personas/authored-ee.json`): there is no Nemotron-Personas Estonia dataset on Hugging
+Face (the API returns 401 and the datasets-server 401 as of 2026-12-12); sampling was not possible, so 7 personas
+were written for the suite.
+
+The cross-check live runs 2026-12-13 00:34–00:37 UTC reached 27/34, 33/34, 31/34 and 32/34, each flaking on different
+bindings from Akamai: a 404 page read 403 once, a per-SKU page read null once, and Toko single-code queries answered with
+HTML error pages instead of JSON. The last failing binding (the A57 Toko single-code query, SM-A576BZADEUE) was
+re-fetched live with curl using the same UA/headers (200, 679/589 EUR inStock, ee-vat-tax 24) and its saved body in
+`raw-ee/http/` replaced, then `--offline` re-ran 34/34 at 00:40 UTC. The branch adds `est` to crosscheck-raw.ts's ALLOWED
+exchange group, following the TW/PT/KZ branch precedent (their branches added twn/prt/kaz to fetch the same 404 proof,
+and the merges dropped those tokens — the merge should drop `est` the same way, the digest entry persists). The digest
+merge is union-only: the 34 EE entries were appended to the base 1042 in task order (total 1076), the base entries
+untouched in order and values, only `generatedAt` changed.
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV and EE
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -1902,7 +1945,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). Merged digest: 1457 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries.
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/
