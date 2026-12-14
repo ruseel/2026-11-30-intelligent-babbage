@@ -20,12 +20,12 @@ Static samsung.com documents can be reused for 24 hours without a network. Live 
 
 Preconditions:
 
-- `npm run verify:doctor` exits 0.
+- `bun run verify:doctor` exits 0.
 - `PI_FAUX_CODE` and `PI_BASE_URL` are unset.
 
 - **HTTP cache policy.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/http-cache.test.ts packages/pi-durable-samsung/test/live-freshness.test.ts`. Exit 0. Static pages hit the cache; live price, stock, offer, and review URLs do not; a cached buy page keeps the time it was sent.
 - **Service timestamps and dedupe.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/cache-time.test.ts packages/pi-durable-samsung/test/dedupe.test.ts`. Exit 0. Cached FAQ, specs, and offers keep their fetch time; four parallel tools on one family fetch the buy page once; ecom-data is fetched again after a minute of fake time.
-- **Proof.** Run `npm run verify` and keep `.verify/last-run.txt`.
+- **Proof.** Run `bun run verify` and keep `.verify/last-run.txt`.
 
 ## Gotchas
 

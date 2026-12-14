@@ -399,7 +399,7 @@ export function gradeFacts(facts: ExpectedFact[], answer: string, opts: Determin
     }
     if (isStaleFact(fact, opts)) {
       const ageDays = (opts.now.getTime() - Date.parse(collectionTime(fact))) / 86_400_000;
-      results.push({ ...base, status: "skipped_stale", detail: `volatile fact is ${ageDays.toFixed(1)} days old (> ${opts.maxAgeDays}); run npm run refresh` });
+      results.push({ ...base, status: "skipped_stale", detail: `volatile fact is ${ageDays.toFixed(1)} days old (> ${opts.maxAgeDays}); run bun run refresh` });
       continue;
     }
     const r = checkFact(fact, answer);

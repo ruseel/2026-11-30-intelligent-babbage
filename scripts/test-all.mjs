@@ -2,8 +2,11 @@
 // package and exits non-zero if any failed. TEST_WORKERS=1 runs them one after another for debugging.
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const rootDir = dirname(fileURLToPath(new URL(".", import.meta.url)));
+const root = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
 const workspaces = root.workspaces;
 const serial = process.env.TEST_WORKERS === "1";
 const t0 = Date.now();
@@ -11,7 +14,7 @@ const t0 = Date.now();
 const run = (ws) =>
   new Promise((resolve) => {
     const started = Date.now();
-    const child = spawn("npm", ["test", "--silent", "--workspace", ws], { env: process.env });
+    const child = spawn("bun", ["run", "--cwd", join(rootDir, ws), "--silent", "test"], { env: process.env });
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));

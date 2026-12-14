@@ -12,20 +12,20 @@ samsung-bench can run and grade tasks without a network: mock adapters for the r
 
 ## How to get to it (user POV)
 
-- `npm run bench:mock` or `npm test` in `packages/samsung-bench`.
-- `npm run validate` for task-file sanity.
-- `npm run typecheck` / `npm run verify` for adapter compilation.
-- A live `npm run bench:us -- --adapter pi-durable` is a different path and is not this journey.
+- `bun run bench:mock` or `bun run test` in `packages/samsung-bench`.
+- `bun run validate` for task-file sanity.
+- `bun run typecheck` / `bun run verify` for adapter compilation.
+- A live `bun run bench:us -- --adapter pi-durable` is a different path and is not this journey.
 
 ## Driving it with the verify command
 
 Preconditions:
 
-- `npm run verify:doctor` exits 0.
+- `bun run verify:doctor` exits 0.
 - `PI_FAUX_CODE` and `PI_BASE_URL` are unset. `PI_PROVIDER` may be set by a test and is restored after.
 
 - **Runner and faux adapter.** Run `node --test --experimental-strip-types packages/samsung-bench/test/adapters.test.ts packages/samsung-bench/test/profile.test.ts`. Exit 0. No test is skipped. The faux adapter returns the canned answer, and the parallel-question profile test keeps each request on its own question.
-- **Task files and the full gate.** Run `npm run verify`. Exit 0. `.verify/last-run.txt` contains `typecheck exit 0`, both packages passing, and validate lines for `us:` and `kr:` ending in `ok`.
+- **Task files and the full gate.** Run `bun run verify`. Exit 0. `.verify/last-run.txt` contains `typecheck exit 0`, both packages passing, and validate lines for `us:` and `kr:` ending in `ok`.
 - **Proof.** Keep `.verify/last-run.txt`. A skipped faux test means the workspace library was not resolved; that is a failed drive, not a pass.
 
 ## Gotchas

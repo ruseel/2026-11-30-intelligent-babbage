@@ -20,13 +20,13 @@ A bad family or SKU comes back as a value `{ error: { code, message, didYouMean 
 
 Preconditions:
 
-- `npm run verify:doctor` exits 0.
+- `bun run verify:doctor` exits 0.
 - `PI_FAUX_CODE` and `PI_BASE_URL` are unset.
 
 - **Partial compare and wrong SKU.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/partial.test.ts`. Exit 0. A compare with one unknown family still lists the other products and records the failure; every product failing is an error.
 - **404 memory and tips.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/guessed-slug.test.ts packages/pi-durable-samsung/test/extension.test.ts`. Exit 0. A 404 is not requested again within the page TTL. The tips mention `p.url` (not `p.buyUrl`) and say to take slugs from search, and they mention `.error` or `allSettled`.
 - **Sibling calls in codemode.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/codemode-e2e.test.ts`. Exit 0. The test named for a failing tool in `Promise.all` still has the sibling SKU.
-- **Proof.** Run `npm run verify` after any change here and keep `.verify/last-run.txt`.
+- **Proof.** Run `bun run verify` after any change here and keep `.verify/last-run.txt`.
 
 ## Gotchas
 

@@ -81,7 +81,7 @@ dumps/
 *.sqlite-wal
 *.sqlite-shm
 
-# Verification evidence (npm run verify); keep local, do not commit
+# Verification evidence (bun run verify); keep local, do not commit
 .verify/
 packages/samsung-bench/ground-truth/raw-be/
 packages/samsung-bench/ground-truth/raw-be_fr/

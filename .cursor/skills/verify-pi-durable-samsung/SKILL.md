@@ -5,36 +5,36 @@ description: Verify the pi-durable-samsung monorepo (library tools plus samsung-
 
 # Verify pi-durable-samsung
 
-This repo is a library and a CLI, not a server. A user (or an agent) calls `samsung_*` tools / `SamsungService`, or runs `npm run ask` / `npm run bench:us`. Verification is offline: recorded fixtures, no samsung.com, no clock sleeps in the unit tests.
+This repo is a library and a CLI, not a server. A user (or an agent) calls `samsung_*` tools / `SamsungService`, or runs `bun run ask` / `bun run bench:us`. Verification is offline: recorded fixtures, no samsung.com, no clock sleeps in the unit tests.
 
-The one command that confirms a change is done is `npm run verify` from the repo root. It typechecks every workspace (including the core bench adapters `pi-durable.ts` and `pi-samsung-retrieval.ts`), runs both packages' unit tests, and validates the bench task files. If it exits 0, the change is done for the offline gate.
+The one command that confirms a change is done is `bun run verify` from the repo root. It typechecks every workspace (including the core bench adapters `pi-durable.ts` and `pi-samsung-retrieval.ts`), runs both packages' unit tests, and validates the bench task files. If it exits 0, the change is done for the offline gate.
 
 ## Launch
 
 There is no process to keep alive. From the repo root of this monorepo (`packages/pi-durable-samsung` and `packages/samsung-bench`):
 
 ```sh
-npm install
+bun install
 ```
 
-Ready means `npm install` exits 0 and `npm run verify:doctor` exits 0. Node must be `>= 22.6` (the repo's `engines` field; TypeScript is run with `--experimental-strip-types`). An empty data dir is not required. Do not start `npm run live`, `npm run ask`, or a real-model bench as part of launch; those hit samsung.com or a model API.
+Ready means `bun install` exits 0 and `bun run verify:doctor` exits 0. Node must be `>= 22.6` (the repo's `engines` field; TypeScript is run with `--experimental-strip-types`). An empty data dir is not required. Do not start `bun run live`, `bun run ask`, or a real-model bench as part of launch; those hit samsung.com or a model API.
 
 ## Doctor
 
 Read-only check that this checkout is worth driving:
 
 ```sh
-npm run verify:doctor
+bun run verify:doctor
 ```
 
-It confirms Node is new enough, the workspace packages resolve (`pi-durable-samsung`, `@earendil-works/pi-durable`, `@earendil-works/pi-schema`, `typescript`), and `packages/samsung-bench/tsconfig.json` does not exclude the core adapters. Exit 0 is healthy. If it fails, run `npm install` at the repo root and fix whatever it printed; do not typecheck or test a broken install.
+It confirms Node is new enough, the workspace packages resolve (`pi-durable-samsung`, `@earendil-works/pi-durable`, `@earendil-works/pi-schema`, `typescript`), and `packages/samsung-bench/tsconfig.json` does not exclude the core adapters. Exit 0 is healthy. If it fails, run `bun install` at the repo root and fix whatever it printed; do not typecheck or test a broken install.
 
 ## Drive
 
 Prefer the repo's own tests over ad-hoc scripts. From the repo root:
 
 ```sh
-npm run verify
+bun run verify
 ```
 
 For a tighter edit loop, run one file (still offline, still no sleep):
@@ -47,7 +47,7 @@ Use the feature files under `features/` for the exact file list and the observab
 
 ## Evidence
 
-`npm run verify` and `npm run verify:doctor` write `.verify/last-run.txt` at the repo root (gitignored). That file is the proof: command, Node version, each step's exit code, and the captured stdout/stderr. It must include `typecheck exit 0`, a test summary with 0 failed, and `validate` reporting `ok` for the us and kr suites.
+`bun run verify` and `bun run verify:doctor` write `.verify/last-run.txt` at the repo root (gitignored). That file is the proof: command, Node version, each step's exit code, and the captured stdout/stderr. It must include `typecheck exit 0`, a test summary with 0 failed, and `validate` reporting `ok` for the us and kr suites.
 
 Proof standards:
 
@@ -64,9 +64,9 @@ Nothing is started, so there is nothing to kill. Do not `killall node` or kill b
 
 ## Helpers
 
-- `npm run verify` — full gate (`scripts/verify.mjs`).
-- `npm run verify:doctor` — read-only doctor (`scripts/verify.mjs --doctor`).
+- `bun run verify` — full gate (`scripts/verify.mjs`).
+- `bun run verify:doctor` — read-only doctor (`scripts/verify.mjs --doctor`).
 
-Both are runnable as `node scripts/verify.mjs` and `node scripts/verify.mjs --doctor` from the repo root. The helper is executable, but `npm run` / `node` is the invocation to use.
+Both are runnable as `node scripts/verify.mjs` and `node scripts/verify.mjs --doctor` from the repo root. The helper is executable, but `bun run` / `node` is the invocation to use.
 
 After the map changes, run `/maintain-verification-skill` so the feature files stay honest.

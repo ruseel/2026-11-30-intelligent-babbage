@@ -23,43 +23,44 @@ packages/
 
 ## Quickstart
 
-Node >= 22.6 (TypeScript runs through `--experimental-strip-types`; no build step).
+Node >= 22.6 (TypeScript runs through `--experimental-strip-types`; no build step) and Bun 1.4.4
+(`packageManager` in the root `package.json`) for installs and scripts.
 
 ```sh
-npm install
-npm run verify         # typecheck (all workspaces, including core adapters) + offline tests + task validation
-npm run typecheck      # tsc only
-npm test               # offline unit tests only
-npm run validate       # benchmark task sanity checks (offline)
-npm run build          # alias of typecheck (nothing is emitted)
+bun install
+bun run verify         # typecheck (all workspaces, including core adapters) + offline tests + task validation
+bun run typecheck      # tsc only
+bun run test           # offline unit tests only
+bun run validate       # benchmark task sanity checks (offline)
+bun run build          # alias of typecheck (nothing is emitted)
 ```
 
 Live check of the library (3 requests to samsung.com; run sparingly):
 
 ```sh
-npm run live
+bun run live
 ```
 
 ## Running the benchmark
 
 ```sh
-npm run bench:mock                              # offline mock adapters, us + kr, end to end
-npm run bench:us -- --adapter pi-retrieval --concurrency 1   # library only, no LLM (network)
-npm run bench:kr -- --adapter pi-retrieval --concurrency 1 --no-judge
+bun run bench:mock                              # offline mock adapters, us + kr, end to end
+bun run bench:us -- --adapter pi-retrieval --concurrency 1   # library only, no LLM (network)
+bun run bench:kr -- --adapter pi-retrieval --concurrency 1 --no-judge
 cp .env.example .env                             # then export the variables for a real agent run:
 PI_PROVIDER=openai PI_MODEL_ID=<model> OPENAI_API_KEY=... \
-  npm run bench -w samsung-bench -- --suite all --adapter pi-durable --concurrency 1
+  bun run --filter samsung-bench bench -- --suite all --adapter pi-durable --concurrency 1
 cat packages/samsung-bench/results/report.md
 ```
 
 See `packages/samsung-bench/README.md` for the task format, grading, adapters and the Korean suite. Price, stock and delivery
-facts are volatile (the grader skips ones older than `GT_MAX_AGE_DAYS`); refresh them with `npm run refresh -- --write`.
+facts are volatile (the grader skips ones older than `GT_MAX_AGE_DAYS`); refresh them with `bun run refresh -- --write`.
 
 ## Not in this repo (regenerate locally)
 
 - Raw Samsung captures: `packages/pi-durable-samsung/research/{live,samples,raw,filtering,bundles*}` and
-  `packages/samsung-bench/ground-truth/{raw,raw-kr}`. `npm run validate` and the tests do not need them.
-  Regenerate ground truth with `npm run refresh -- --write` (us) or `npm run snapshot:kr -w samsung-bench` (kr).
+  `packages/samsung-bench/ground-truth/{raw,raw-kr}`. `bun run validate` and the tests do not need them.
+  Regenerate ground truth with `bun run refresh -- --write` (us) or `bun run --filter samsung-bench snapshot:kr` (kr).
 - Benchmark `runs/` outputs (transcripts); `results/` keeps summary reports.
 
 ## Data attribution

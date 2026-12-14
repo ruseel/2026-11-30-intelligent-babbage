@@ -2,9 +2,9 @@
  * Ask the live pi-durable agent one free-form question N times and print where each answer's time went.
  *
  *   source /workspace/up-env.sh   # PI_PROVIDER, PI_MODEL_ID, PI_BASE_URL, PI_API_KEY_ENV (the key itself stays in the env)
- *   npm run ask -- "갤럭시는 방수가 돼?"                      # answer + profile; writes only runs/ask-<time>/profile.json
+ *   bun run ask -- "갤럭시는 방수가 돼?"                      # answer + profile; writes only runs/ask-<time>/profile.json
  *   PI_MAX_TURNS=<n>                                          # tool-round cap (default 12, same as the bench)
- *   npm run ask -- "갤럭시 S26 지금 혜택 뭐야?" --n 3 --out runs/ask-s26-offers   # also saves answer-<i>.json (answer + trace)
+ *   bun run ask -- "갤럭시 S26 지금 혜택 뭐야?" --n 3 --out runs/ask-s26-offers   # also saves answer-<i>.json (answer + trace)
  *
  * profile.json holds numbers, tool names and samsung.com URLs only (src/profile.ts); the answer text is saved only with --out.
  * Runs one after another (not parallel) so the shared samsung.com limiter and the model API see a gentle load, and so the profile's

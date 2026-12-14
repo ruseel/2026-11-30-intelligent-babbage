@@ -1,7 +1,7 @@
 /**
  * Re-fetch ground truth from live samsung.com/us and compare it with the task catalog.
  *
- *   npm run refresh -- [--write] [--suite us|kr|all] [--pace-ms 1500]
+ *   bun run refresh -- [--write] [--suite us|kr|all] [--pace-ms 1500]
  *
  * Every fact with a `refresh` binding is re-derived. Bindings:
  *  - next_data: buy page __NEXT_DATA__ (currentPrice, msrpPrice, savings, stock, deliveryDate, colors, ...)
