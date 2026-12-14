@@ -76,7 +76,7 @@ samsung-bench/
 
 ## Quick start
 
-Node ≥ 22.6 (uses `--experimental-strip-types`; no build step). Runtime packages are the workspace `pi-durable-samsung` library and the `@earendil-works/pi-*` packages.
+Node ≥ 22.8 (uses `--experimental-strip-types`; no build step). Runtime packages are the workspace `pi-durable-samsung` library and the `@earendil-works/pi-*` packages.
 
 ```sh
 # from the repo root: bun install, then either `bun run --filter samsung-bench <script>` or cd packages/samsung-bench

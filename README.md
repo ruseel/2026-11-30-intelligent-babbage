@@ -23,7 +23,7 @@ packages/
 
 ## Quickstart
 
-Node >= 22.6 (TypeScript runs through `--experimental-strip-types`; no build step) and Bun 1.4.4
+Node >= 22.8 (TypeScript runs through `--experimental-strip-types`; no build step) and Bun 1.4.4
 (`packageManager` in the root `package.json`) for installs and scripts.
 
 ```sh
