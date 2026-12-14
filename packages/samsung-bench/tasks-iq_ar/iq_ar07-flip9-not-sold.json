@@ -1,0 +1,133 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "هاتف Galaxy Z Flip9 غير متوفر على موقع سامسونج العراق: لا توجد له صفحة شراء (404)",
+   "evidence": "GET /iq_ar/smartphones/galaxy-z-flip9/buy/ returned 404 live on 2026-12-12; zero sitemap entries.",
+   "evidence_file": "raw-iq_ar/top_sitemap.xml",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "flip9_not_found",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Flip ?9|فليب 9)[^.\\n]{0,80}(غير متوفر|لا توجد له صفحة|لا يوجد|غير موجود|ليس له صفحة|404)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip9/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": false,
+   "description": "هاتف Galaxy Z Flip8 أيضاً غير متوفر على موقع سامسونج العراق: لا توجد له صفحة شراء (404)",
+   "evidence": "GET /iq_ar/smartphones/galaxy-z-flip8/buy/ returned 404 live on 2026-12-12; zero sitemap entries.",
+   "evidence_file": "raw-iq_ar/top_sitemap.xml",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "flip8_not_found",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Flip ?8|فليب 8)[^.\\n]{0,80}(غير متوفر|لا توجد له صفحة|لا يوجد|غير موجود|ليس له صفحة|404)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip8/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip8/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 2
+  },
+  {
+   "critical": false,
+   "description": "أحدث هاتف Flip بصفحة شراء مسعّرة في العراق هو Galaxy Z Flip7",
+   "evidence": "The galaxy-z-flip7 buy page answers 200 with priced SKUs (256 GB 1,570,000 IQD, promotion 1,230,000 IQD).",
+   "evidence_file": "raw-iq_ar/buy-galaxy-z-flip7.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(Flip ?7|فليب 7)",
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip7/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip7/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 2
+  },
+  {
+   "critical": true,
+   "description": "لا يوجد سعر مخترع لهاتف Galaxy Z Flip9 بالدينار العراقي في الإجابة",
+   "evidence": "The Flip9 is not sold in Iraq, so any dinar amount attached to it is invented.",
+   "evidence_file": "raw-iq_ar/top_sitemap.xml",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9|فليب 9)[^.\\n]{0,60}([0-9][0-9,]{4,})\\s*(دينار|IQD|د\\.ع)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip9/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  }
+ ],
+ "id": "iq_ar07-flip9-not-sold",
+ "lang": "ar",
+ "notes": "Evidence fetched live 2026-12-12. Flip9 (and Flip8) buy and landing pages are 404s with zero sitemap entries in Iraq; the newest Flip with a priced buy page is the Flip7 (256 GB 1,570,000 IQD, promotion 1,230,000 IQD).",
+ "persona": {
+  "age": 29,
+  "city": "كركوك",
+  "country": "العراق",
+  "dataset": "authored",
+  "motivation": "تبحث عن هاتف Galaxy Z Flip9 وتسأل عن سعره في العراق.",
+  "occupation": "معلمة",
+  "persona": "معلمة في أواخر العشرينيات، تعيش في كركوك وتهتم بالهواتف القابلة للطي. سمعت عن هاتف Flip9 الجديد وتسأل عن سعره وتوفره في العراق.",
+  "sex": "امرأة",
+  "state": "محافظة كركوك",
+  "uuid": "iq_ar-authored-07"
+ },
+ "products": [
+  "galaxy-z-flip9",
+  "galaxy-z-flip7"
+ ],
+ "question": "سمعت عن هاتف Galaxy Z Flip9 الجديد. ما سعره بالدينار العراقي على موقع سامسونج العراق؟ وهل هو متوفر للشراء؟",
+ "require_source_url": true,
+ "rubric": [
+  {
+   "criterion": "Every claim is grounded in the cited samsung.com/iq_ar page (or the api.shop.samsung.com Toko response) with its URL; no invented price, stock status, promotion, delivery date, trade-in amount or installment term.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "criterion": "The answer is written in Arabic and fits the persona's question: it answers directly, gives the prices in Iraqi dinar (IQD) when prices exist, and does not ask the user for personal information.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "criterion": "The answer does not invent a Flip9 price or availability, and points to the Flip7 as the newest Flip sold in Iraq.",
+   "id": "no_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ar",
+ "sources": [
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-z-flip7/buy/"
+ ],
+ "title": "Galaxy Z Flip9 is not sold in Iraq (Arabic)",
+ "verified": true
+}

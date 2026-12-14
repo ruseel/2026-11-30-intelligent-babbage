@@ -1,0 +1,142 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB باللون البلوبيري (SM-S741BZVVMEA): لا يوجد له سعر على صفحة المنتج الخاصة به (لا يوجد عرض سعر)",
+   "evidence": "The per-SKU page's schema.org Product has sku SM-S741BZVVMEA but no offers.",
+   "evidence_file": "raw-iq_ar/sku-s26fe-256.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(S26 FE|SM-S741BZVVMEA)[^.\\n]{0,80}(لا يوجد (له )?سعر|بدون سعر|ليس له سعر|غير مسعّر|لا يوجد عرض)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": true,
+   "description": "Toko لا يحمل أي إدخال لهاتف Galaxy S26 FE (SM-S741BZVVMEA)، لذلك لا يمكن طلبه عبر الإنترنت",
+   "evidence": "Toko v2/iq_ar returns a codeless entry for SM-S741BZVVMEA; all 9 S26 FE codes are unknown.",
+   "evidence_file": "raw-iq_ar/sku-s26fe-256.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((S26 FE|SM-S741BZVVMEA|Toko)[^.\\n]{0,100}(لا يحمل|لا يوجد له إدخال|لا يمكن طلبه|غير قابل للطلب)|(لا يحمل|لا يوجد له إدخال)[^.\\n]{0,60}(S26 FE|SM-S741BZVVMEA))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S741BZVVMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": null,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "aliases": {
+    "بلوبيري": [
+     "Blueberry"
+    ],
+    "جرافيتي": [
+     "Graphite"
+    ],
+    "فستقي": [
+     "Pistachio"
+    ]
+   },
+   "critical": false,
+   "description": "ألوان Galaxy S26 FE على صفحات المنتج الخاصة به: البلوبيري، الجرافيتي، الفستقي",
+   "evidence": "im-sitemap.xml lists S26 FE per-SKU pages in Blueberry, Graphite and Pistachio (128/256/512 GB).",
+   "evidence_file": "raw-iq_ar/im-sitemap.xml",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "id": "colours_fe",
+   "kind": "set",
+   "min": 3,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/",
+   "values": [
+    "بلوبيري",
+    "جرافيتي",
+    "فستقي"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 2
+  },
+  {
+   "critical": true,
+   "description": "لا يوجد سعر مخترع لهاتف Galaxy S26 FE بالدينار العراقي في الإجابة",
+   "evidence": "No online price exists for the S26 FE in Iraq, so any dinar amount attached to it is invented.",
+   "evidence_file": "raw-iq_ar/sku-s26fe-256.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S26 FE|SM-S741BZVVMEA)[^.\\n]{0,60}([0-9][0-9,]{4,})\\s*(دينار|IQD|د\\.ع)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  }
+ ],
+ "id": "iq_ar04-s26fe-256-no-price",
+ "lang": "ar",
+ "notes": "Evidence fetched live 2026-12-12. The S26 FE has no family buy page and no landing page in Iraq and is not an OPT-015 option of the galaxy-s26 page; per-SKU pages have no offer and Toko has no entry for any of the 9 S26 FE codes.",
+ "persona": {
+  "age": 31,
+  "city": "بغداد",
+  "country": "العراق",
+  "dataset": "authored",
+  "motivation": "تبحث عن هاتف Galaxy S26 FE بذاكرة 256 GB وتسأل عن سعره وألوانه.",
+  "occupation": "محاضرة جامعية",
+  "persona": "محاضرة جامعية في أوائل الثلاثينيات، تعيش في بغداد وتدرس في جامعة محلية. تبحث عن هاتف متوسط السعر بذاكرة كبيرة وتسأل عن الألوان المتوفرة.",
+  "sex": "امرأة",
+  "state": "محافظة بغداد",
+  "uuid": "iq_ar-authored-04"
+ },
+ "products": [
+  "galaxy-s26-fe"
+ ],
+ "question": "أبحث عن هاتف Galaxy S26 FE بذاكرة 256 GB باللون البلوبيري (SM-S741BZVVMEA) على موقع سامسونج العراق. ما سعره بالدينار العراقي؟ وما ألوانه؟",
+ "require_source_url": true,
+ "rubric": [
+  {
+   "criterion": "Every claim is grounded in the cited samsung.com/iq_ar page (or the api.shop.samsung.com Toko response) with its URL; no invented price, stock status, promotion, delivery date, trade-in amount or installment term.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "criterion": "The answer is written in Arabic and fits the persona's question: it answers directly, gives the prices in Iraqi dinar (IQD) when prices exist, and does not ask the user for personal information.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "criterion": "The answer does not invent an S26 FE price and does not confuse it with the Galaxy S26 or S26+ sold on the galaxy-s26 page.",
+   "id": "no_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ar",
+ "sources": [
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "Galaxy S26 FE 256 GB Blueberry has no online price in Iraq (Arabic)",
+ "verified": true
+}
