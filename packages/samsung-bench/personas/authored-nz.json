@@ -1,0 +1,90 @@
+{
+  "dataset": "authored",
+  "note": "Authored for the New Zealand suite (tasks-nz). As of 2026-12-13 there is no accessible nvidia Nemotron-Personas-New-Zealand dataset on Hugging Face (the API returns 401), so the personas were authored in English instead of sampled; they have no row_offset.",
+  "personas": [
+    {
+      "age": 27,
+      "city": "Auckland",
+      "country": "New Zealand",
+      "id": "nz-authored-01",
+      "motivation": "Wants a foldable phone that takes good photos, fits comfortably in a pocket and lets her check notifications on the cover screen",
+      "occupation": "graphic designer",
+      "persona": "I am a graphic designer, 27 years old, living in Auckland, photographing my work with my phone all day and checking notifications. I am interested in the Galaxy Z Flip8 because it folds and lets me take selfies with the main camera. I want to know how much the 256 GB version in Mint costs, whether it is in stock and which colours have a price in that version",
+      "sex": "Female",
+      "state": "Auckland",
+      "uuid": "nz-authored-01"
+    },
+    {
+      "age": 38,
+      "city": "Wellington",
+      "country": "New Zealand",
+      "id": "nz-authored-02",
+      "motivation": "Wants to upgrade to a flagship with plenty of storage for photos and videos, and is drawn to the Pink Gold colour",
+      "occupation": "teacher",
+      "persona": "I am a teacher, 38 years old, living in Wellington, taking lots of photos of my students and keeping work files on my phone. I am interested in the Galaxy S26 256 GB in Pink Gold because I like the colour. I want to know how much it costs, whether it is in stock and what the other colours cost",
+      "sex": "Male",
+      "state": "Wellington",
+      "uuid": "nz-authored-02"
+    },
+    {
+      "age": 31,
+      "city": "Christchurch",
+      "country": "New Zealand",
+      "id": "nz-authored-03",
+      "motivation": "Wants a mid-range phone with a big screen and a good camera for family photos, in Awesome Navy with 256 GB",
+      "occupation": "bank worker",
+      "persona": "I am a bank worker, 31 years old, living in Christchurch, using my phone for work and family photos. I am interested in the Galaxy A57 5G with 256 GB in Awesome Navy. I want to know how much it costs, whether it is in stock and which colours have a price at 256 GB",
+      "sex": "Female",
+      "state": "Canterbury",
+      "uuid": "nz-authored-03"
+    },
+    {
+      "age": 45,
+      "city": "Hamilton",
+      "country": "New Zealand",
+      "id": "nz-authored-04",
+      "motivation": "Wants the Galaxy S26 FE with the largest storage for site photos and videos, in Graphite",
+      "occupation": "electrician",
+      "persona": "I am an electrician, 45 years old, living in Hamilton, taking photos and videos on site every day. I am interested in the Galaxy S26 FE 512 GB in Graphite because I need the storage. I want to know how much it costs, whether it is in stock and what the smaller versions cost",
+      "sex": "Male",
+      "state": "Waikato",
+      "uuid": "nz-authored-04"
+    },
+    {
+      "age": 52,
+      "city": "Dunedin",
+      "country": "New Zealand",
+      "id": "nz-authored-05",
+      "motivation": "Wants a simple, affordable phone for calls, messages and photos of the grandchildren, and asks about the Galaxy A17 5G",
+      "occupation": "nurse",
+      "persona": "I am a nurse, 52 years old, living in Dunedin, using my phone for calls, messages and photos of my grandchildren. I am interested in the Galaxy A17 5G in Black with 128 GB because it looks simple and affordable. I want to know how much it costs on the Samsung site, whether I can order it online and what the cheaper LTE version costs",
+      "sex": "Female",
+      "state": "Otago",
+      "uuid": "nz-authored-05"
+    },
+    {
+      "age": 58,
+      "city": "Tauranga",
+      "country": "New Zealand",
+      "id": "nz-authored-06",
+      "motivation": "Wants to trade in his old Galaxy S21 towards a new foldable and know what discount the trade-in gives",
+      "occupation": "retiree",
+      "persona": "I am retired, 58 years old, living in Tauranga, and I have used a Galaxy S21 for years and want to move to a Galaxy Z Flip8. I want to know the largest trade-in discount Samsung offers, when the exact amount for my old phone becomes known and whether I can pay in instalments",
+      "sex": "Male",
+      "state": "Bay of Plenty",
+      "uuid": "nz-authored-06"
+    },
+    {
+      "age": 24,
+      "city": "Napier",
+      "country": "New Zealand",
+      "id": "nz-authored-07",
+      "motivation": "Has heard about the Galaxy Z Flip9 and asks how much it costs and which colours it comes in",
+      "occupation": "student",
+      "persona": "I am a student, 24 years old, living in Napier, following Samsung news and interested in the newest foldable. I have heard about the Galaxy Z Flip9 and want to know how much it costs in New Zealand and which colours it comes in",
+      "sex": "Female",
+      "state": "Hawke's Bay",
+      "uuid": "nz-authored-07"
+    }
+  ]
+}

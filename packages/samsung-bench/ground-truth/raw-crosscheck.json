@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:29:30.079Z",
+  "generatedAt": "2026-12-14T07:43:24.804Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -17815,6 +17815,317 @@
       "status": 200,
       "sha256": "dc4ea7ac9cfaecd6a78c01bb02bfee378686acfd29c520dacbeec2d0924200f4",
       "fetchedAt": "2026-12-13T00:37:03.185Z"
+    },
+    "nz01-flip8-256-mint/colors_256": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+      "expected": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "got": [
+        "Cream",
+        "Graphite",
+        "Mint",
+        "Pink"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz01-flip8-256-mint/in_stock_mint": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGAXNZ.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz01-flip8-256-mint/price_256_mint": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGAXNZ.price",
+      "expected": 2299,
+      "got": "2299",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz01-flip8-256-mint/promo_256_mint": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGAXNZ.promotionPrice",
+      "expected": 1959,
+      "got": "1959",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz02-s26-256-pink-gold/in_stock_256": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZKCXNZ.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz02-s26-256-pink-gold/pink_gold_no_price": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZDQXNZ.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz02-s26-256-pink-gold/price_256_other": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZKCXNZ.price",
+      "expected": 1999,
+      "got": "1999",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz02-s26-256-pink-gold/price_512_black": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S942BZKQXNZ.price",
+      "expected": 2399,
+      "got": "2399",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz03-a57-256-navy/colors_256_priced": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a57/buy/",
+      "select": "bc.where(OPT-007=8 GB | 256 GB,priced).option.OPT-027",
+      "expected": [
+        "Awesome Navy"
+      ],
+      "got": [
+        "Awesome Navy"
+      ],
+      "ok": true,
+      "status": 200,
+      "sha256": "18b2634a2de2a9ec77e6598f2ca128ca74b2ef74071df61e33b8d7bfab9d8be8",
+      "fetchedAt": "2026-12-12T23:44:00Z"
+    },
+    "nz03-a57-256-navy/in_stock_navy": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a57/buy/",
+      "select": "bc.sku.SM-A576BDBSXNZ.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "18b2634a2de2a9ec77e6598f2ca128ca74b2ef74071df61e33b8d7bfab9d8be8",
+      "fetchedAt": "2026-12-12T23:44:00Z"
+    },
+    "nz03-a57-256-navy/lilac_256_no_price": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a57/buy/",
+      "select": "bc.sku.SM-A576BZVSXNZ.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "18b2634a2de2a9ec77e6598f2ca128ca74b2ef74071df61e33b8d7bfab9d8be8",
+      "fetchedAt": "2026-12-12T23:44:00Z"
+    },
+    "nz03-a57-256-navy/price_128_navy": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a57/buy/",
+      "select": "bc.sku.SM-A576BDBQXNZ.price",
+      "expected": 899,
+      "got": "899",
+      "ok": true,
+      "status": 200,
+      "sha256": "18b2634a2de2a9ec77e6598f2ca128ca74b2ef74071df61e33b8d7bfab9d8be8",
+      "fetchedAt": "2026-12-12T23:44:00Z"
+    },
+    "nz03-a57-256-navy/price_256_navy": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a57/buy/",
+      "select": "bc.sku.SM-A576BDBSXNZ.price",
+      "expected": 1199,
+      "got": "1199",
+      "ok": true,
+      "status": 200,
+      "sha256": "18b2634a2de2a9ec77e6598f2ca128ca74b2ef74071df61e33b8d7bfab9d8be8",
+      "fetchedAt": "2026-12-12T23:44:00Z"
+    },
+    "nz04-s26fe-512-graphite/in_stock_512": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZKHXNZ.stockLevelStatus",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz04-s26fe-512-graphite/price_128_graphite": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZKBXNZ.price",
+      "expected": 1349,
+      "got": "1349",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz04-s26fe-512-graphite/price_256_graphite": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZKCXNZ.price",
+      "expected": 1549,
+      "got": "1549",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz04-s26fe-512-graphite/price_512_graphite": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S741BZKHXNZ.price",
+      "expected": 1949,
+      "got": "1949",
+      "ok": true,
+      "status": 200,
+      "sha256": "14976a90eedb674584dcea1eb78b280a7b06d5c7597e370fc65c6430e08d83aa",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz05-a17-5g-black-128/a17_5g_in_stock": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkhxnz/",
+      "select": "ld.offers.availability",
+      "expected": "inStock",
+      "got": "inStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "83427bb5625e98f1d2df14e08570dc08f716db57af6e51fa482d22fbd48f64cf",
+      "fetchedAt": "2026-12-12T23:47:00Z"
+    },
+    "nz05-a17-5g-black-128/a17_5g_offer": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkhxnz/",
+      "select": "ld.offers.price",
+      "expected": 529,
+      "got": "529",
+      "ok": true,
+      "status": 200,
+      "sha256": "83427bb5625e98f1d2df14e08570dc08f716db57af6e51fa482d22fbd48f64cf",
+      "fetchedAt": "2026-12-12T23:47:00Z"
+    },
+    "nz05-a17-5g-black-128/a17_lte_light_blue_offer": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a/galaxy-a17-light-blue-128gb-sm-a175flbnxnz/",
+      "select": "ld.offers.price",
+      "expected": 279,
+      "got": "279",
+      "ok": true,
+      "status": 200,
+      "sha256": "cb60e32c199fa69daae75694e8d29638f881a781cd3215aad0bdfda82e98fafc",
+      "fetchedAt": "2026-12-12T23:48:00Z"
+    },
+    "nz05-a17-5g-black-128/a17_lte_light_blue_out_of_stock": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-a/galaxy-a17-light-blue-128gb-sm-a175flbnxnz/",
+      "select": "ld.offers.availability",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "cb60e32c199fa69daae75694e8d29638f881a781cd3215aad0bdfda82e98fafc",
+      "fetchedAt": "2026-12-12T23:48:00Z"
+    },
+    "nz05-a17-5g-black-128/a17_no_family_page": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/im-sitemap.xml",
+      "select": "contains:smartphones/galaxy-a17/buy/",
+      "expected": false,
+      "got": false,
+      "ok": true,
+      "status": 200,
+      "sha256": "1091eb7563466ca3984767ad536ded688972956afa3207cefd7038b3ccb60d72",
+      "fetchedAt": "2026-12-12T23:42:00Z"
+    },
+    "nz06-flip8-tradein/eip_36_months": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.eipMonth",
+      "expected": "36",
+      "got": "36",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz06-flip8-tradein/upto_1130": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.tradeInDiscountPrice",
+      "expected": "1130",
+      "got": "1130",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz07-flip9-not-sold/flip8_price": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGAXNZ.price",
+      "expected": 2299,
+      "got": "2299",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz07-flip9-not-sold/mentions_flip8": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/smartphones/galaxy-z-flip8/buy/",
+      "select": "bc.sku.SM-F776BLGAXNZ.option.OPT-015",
+      "expected": "Galaxy Z Flip8",
+      "got": "Galaxy Z Flip8",
+      "ok": true,
+      "status": 200,
+      "sha256": "4236c6cfb22aea19ea0faad22a6f93dab6de95915f1e41931cdacf9bcc51b819",
+      "fetchedAt": "2026-12-12T23:43:00Z"
+    },
+    "nz07-flip9-not-sold/not_found": {
+      "suite": "nz",
+      "url": "https://www.samsung.com/nz/top_sitemap.xml",
+      "select": "contains:galaxy-z-flip9",
+      "expected": false,
+      "got": false,
+      "ok": true,
+      "status": 200,
+      "sha256": "3e8bfbc446da1158ecc1864cb6e1388066b9c610746468c934a9afdd6de71e21",
+      "fetchedAt": "2026-12-12T23:42:00Z"
     }
   }
 }

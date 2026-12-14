@@ -1931,9 +1931,45 @@ exchange group, following the TW/PT/KZ branch precedent (their branches added tw
 and the merges dropped those tokens — the merge should drop `est` the same way, the digest entry persists). The digest
 merge is union-only: the 34 EE entries were appended to the base 1042 in task order (total 1076), the base entries
 untouched in order and values, only `generatedAt` changed.
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee) — raw-crosscheck.json
+## New Zealand suite (tasks-nz/) — raw-nz/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV and EE
+Captured live 2026-12-13 (2026-12-12 23:42 UTC onwards) with GET requests only: sitemap tree, the galaxy-z-flip8, galaxy-s26,
+galaxy-s26-ultra and galaxy-a57 buy pages, A17 and S26 FE per-SKU pages, and Toko `v2/nz` SIMPLE_INFO for all 63 buy-page
+SKUs plus the four A17 codes. On 2026-12-14 samsung.com (www, api.shop and p1.ecom alike) answered Akamai 403 to this VM on
+every retry, so `scripts/snapshot-nz.ts` could not be re-run live; the `lib_*.json` evidence files in `raw-nz/` were generated
+offline from the 2026-12-13 captures (the test fixtures) with the same service code, and the raw cross-check was re-run
+`--offline` over the saved 2026-12-13 bodies in `raw-nz/http/`. Re-run `scripts/snapshot-nz.ts` and a live
+`scripts/crosscheck-raw.ts --suite nz` when the block lifts.
+30 facts, all verified. Source URLs: www.samsung.com/nz/ buy and per-SKU pages, top_sitemap.xml and im-sitemap.xml.
+Prices are NZD including 15 % GST (`taxInfos`: nz-gst-tax 15). The base language is English (en-NZ). The buy pages'
+`newHyvStoreDomain` host is `api.shop.samsung.com` and `newBcStoreDomain` is `shop.samsung.com`.
+
+Unpriced colours are skeleton Toko entries (no code, price or stock), not ARCHIVED listings: Pink Gold on S26/S26+/S26 Ultra,
+S26+ 512 GB Sky Blue and White, S26 Ultra 1 TB Silver Shadow/Cobalt Violet/White, A57 256 GB Awesome Icyblue/Grey/Lilac and
+Flip8 512 GB Pink; the tasks frame them as "no online price", never citing a number. The Flip8 promotion price (256 GB
+2,299/1,959 NZD, 512 GB 2,699/2,299 NZD) exists only on the buy page (BC_GROUP `promotionPrice`); Toko carries no
+promotionPrice for any Flip8 SKU, so nz01 binds the promo to the page. A57 5G is 8 GB RAM only (8 GB | 128 GB 899 NZD,
+8 GB | 256 GB 1,199 NZD in Awesome Navy only); there is no 512 GB and no 12 GB RAM in New Zealand, and its colour axis is
+OPT-027 (other models use OPT-031). A17 has no family buy page (404); unlike AU its per-SKU pages embed schema.org offers
+(A17 5G 128 GB 529 NZD inStock, A17 LTE Black 128 GB 449 NZD inStock, A17 LTE Light Blue 128 GB 279 NZD outOfStock with no
+Toko entry — never presented as a Toko price). S26 FE per-SKU pages also carry Product+offers (Graphite 128 GB 1,349 NZD).
+The Flip9 has no buy page (404) and 0 sitemap entries; the current Flip model is the Galaxy Z Flip8.
+
+Not graded: trade-in amounts per device (NZ is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices nzl/nz
+answered 404 TradeInDeviceNotFound and gbr/nz 404 StorePromoDetailsNotFound on 2026-12-13; the only public figure is the
+buy pages' tradeInDiscountPrice headline — 1,130 NZD on Flip8, S26 and S26 Ultra, with no tradeInText), installments beyond
+the 36-month EIP fact, and offers. Because the 2026-12-14 Akamai 403 prevented re-fetching the GPV 404 body, nz06's
+`no_device_quote` fact carries no raw binding (it is a critical regex fact; raw bindings are required for critical number/enum
+facts) and no `nzl` token was added to crosscheck-raw.ts's ALLOWED exchange group. The NZ personas are authored
+(`personas/authored-nz.json`): there is no accessible Nemotron-Personas New Zealand dataset on Hugging Face (the API returns
+401 as of 2026-12-13); sampling was not possible, so 7 personas were written for the suite.
+
+The cross-check `--offline` run 2026-12-14 over the saved 2026-12-13 bodies reached 27/27, all match. The digest merge is
+union-only: the 27 NZ entries were appended to the base 1491 (total 1518), the base entries untouched, only `generatedAt`
+changed.
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee, nz) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV, EE and NZ
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -1945,7 +1981,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. NZ run 2026-12-14 (offline over the 2026-12-13 saved bodies; samsung.com answered Akamai 403 live that day): 27 bindings, all match; no nzl token was added to the ALLOWED exchange group and nz06/no_device_quote carries no raw binding. Merged digest: 1518 entries.
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/

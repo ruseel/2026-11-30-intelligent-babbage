@@ -532,6 +532,17 @@ src/markets/ee/        EeSamsungService, createEeSamsungExtension(): samsung_ee_
                        on the site entry (see site.ts TradeInSupport). The Flip8 family slug is galaxy-flip8 (not galaxy-z-flip8).
                        Pink Gold and Silver Shadow have no online price on S26/S26+/S26 Ultra. The Flip9 is not sold.
                        Export "pi-durable-samsung/ee".
+src/markets/nz/        NzSamsungService, createNzSamsungExtension(): samsung_nz_search / samsung_nz_get_product for family buy
+                       pages (BC_GROUP), samsung_nz_search_sku_pages / samsung_nz_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: no family buy page; unlike AU its per-SKU pages embed schema.org offers —
+                       A17 5G 128 GB 529 NZD inStock, A17 LTE 128 GB Black 449 NZD inStock, Light Blue 279 NZD outOfStock with
+                       no Toko entry; Galaxy S26 FE per-SKU pages embed offers too). NZD including 15 % GST (taxInfos
+                       nz-gst-tax 15). The site is in English (en-NZ). No trade-in: NZ values only come from servicesv2; GPV
+                       sku-devices nzl/nz and gbr/nz are 404s; the absence is declared as tradeIn { kind: "none", ... } on the
+                       site entry (see site.ts TradeInSupport). The A57 family buy page is flat (/smartphones/galaxy-a57/buy/,
+                       like AU) and its colour axis is OPT-027. The Flip8 promotion price is page-only (256 GB 2,299 NZD / promo
+                       1,959 NZD; Toko has no promotionPrice). Pink Gold has no online price on S26/S26+/S26 Ultra. The Flip9
+                       is not sold. Export "pi-durable-samsung/nz".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

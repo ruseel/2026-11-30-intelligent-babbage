@@ -1527,6 +1527,34 @@ OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion 
 Fixtures: `test/fixtures/{reference,wrong}-answers-ee.json`; tests: `test/suites-ee.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `bun run validate -- --suite ee`.
 
+## New Zealand suite (`--suite nz`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-nz/`, `site: "nz"`, not part of `--suite all`. The pi-durable
+adapter routes it to `NzSamsungService` + `createNzSamsungExtension()` (`samsung_nz_search`, `samsung_nz_get_product`,
+`samsung_nz_search_sku_pages`, `samsung_nz_get_sku_page`) with its own limiter and cache scope. Like AU, NZ is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `nzl/nz` answers 404.
+The judge prompt names samsung.com/nz and NZD including 15 % GST.
+
+7 English tasks (`lang: "en"`), personas authored (`personas/authored-nz.json`: there is no accessible Nemotron-Personas
+New Zealand dataset on Hugging Face as of 2026-12-13, the API returns 401):
+
+- nz01: Galaxy Z Flip8 Mint 256 GB is $2,299 NZD with a page-only promotion price of $1,959 NZD, in stock; all four 256 GB colours are priced.
+- nz02: Galaxy S26 Pink Gold 256 GB has no online price; the other 256 GB colours are $1,999 NZD and in stock.
+- nz03: Galaxy A57 5G Awesome Navy 256 GB is $1,199 NZD and in stock; it is the only 256 GB colour with a price.
+- nz04: Galaxy S26 FE Graphite 512 GB is $1,949 NZD and in stock (128 GB $1,349, 256 GB $1,549).
+- nz05: Galaxy A17 5G Black 128 GB is $529 NZD on its per-SKU page and in stock; there is no family buy page, and the A17 LTE Light Blue page offer ($279 NZD, outOfStock) has no Toko entry.
+- nz06: trade-in for an old phone towards a Flip8: only the buy page's headline maximum of $1,130 NZD, no device quote; instalments are 36 months.
+- nz07: Galaxy Z Flip9 is not sold.
+
+Unpriced colours (S26/S26+/S26 Ultra Pink Gold, A57 256 GB Awesome Icyblue/Grey/Lilac, Flip8 512 GB Pink) are skeleton Toko
+entries, not ARCHIVED listings. The A57 colour axis is OPT-027 (other models use OPT-031) and its storage options are named
+RAM-first ("8 GB | 256 GB"). The Flip8 promotion price exists only on the buy page (BC_GROUP); Toko carries no promotionPrice.
+Fixtures: `test/fixtures/{reference,wrong}-answers-nz.json`; tests: `test/suites-nz.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-nz.ts` (GET only), then `bun run validate -- --suite nz`.
+Note: the ground truth was captured live on 2026-12-13; on 2026-12-14 samsung.com answered Akamai 403 to the build VM, so the
+raw cross-check was re-run `--offline` over the saved 2026-12-13 bodies and the nz06 GPV 404 binding was not re-fetched (see
+`ground-truth/MANIFEST.md`).
+
 ## Adapters (the agent under test)
 
 | spec | what |

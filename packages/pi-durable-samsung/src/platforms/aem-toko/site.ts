@@ -629,6 +629,20 @@ export type AemTokoSite = {
  * buy page (404); both the A17 5G (SM-A176B, 128 GB, offer 259 €) and the A17 LTE (SM-A175F, 128 GB, offer 219 €)
  * per-SKU pages embed schema.org offers and Toko lists them PURCHASABLE inStock; there is no 256 GB A17. The Flip9 is
  * not sold: both /smartphones/galaxy-flip9/buy/ and /smartphones/galaxy-z-flip9/buy/ are 404s and it appears in no sitemap.
+ * NZ, checked 2026-12-13: products/stockinfo answer on api.shop.samsung.com/…/v2/nz (the buy pages' newBcStoreDomain
+ * is shop.samsung.com; newHyvStoreDomain is api.shop.samsung.com). nz is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); sku-devices nzl/nz is a 404 (TradeInDeviceNotFound; an Akamai 403 block page was
+ * observed once, 404 on retry) and gbr/nz a 404 (StorePromoDetailsNotFound). NZ trade-in values only come from
+ * servicesv2, so NZ has no exchange entry. Toko taxInfos carry nz-gst-tax 15 (15 % GST included). The site's default
+ * language is English (en-NZ). The Flip8 / S26 / S26 Ultra family buy pages are listed only in top_sitemap.xml; the
+ * A57 family buy page (/smartphones/galaxy-a57/buy/, not under the galaxy-a series, like AU) is listed in
+ * im-sitemap.xml, which also lists the A17 and S26 FE per-SKU pages; A17 has no family buy page (404). Unlike AU, the
+ * A17 per-SKU pages embed schema.org offers (A17 5G 128 GB 529 NZD inStock; A17 LTE 128 GB Black 449 NZD inStock,
+ * Light Blue 279 NZD outOfStock with no Toko entry) and the S26 FE per-SKU pages embed offers too (Graphite 128 GB
+ * 1,349 NZD inStock). The Flip8 carries a page-only promotion price (256 GB 2,299 NZD / promo 1,959 NZD; Toko has no
+ * promotionPrice). Pink Gold SKUs have no page price and Toko answers skeleton entries for them. The Flip9 is not
+ * sold (buy page 404, no sitemap entry). The b2c-sitemap.xml is a sitemap index (memory, assorted, im, da, vd) and
+ * answers 403 to a bare curl once, 200 on retry. Akamai intermittently 403s individual NZ URLs; a retry answers 200.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -690,6 +704,7 @@ export const AEM_TOKO_SITES = {
   gr: { siteCode: "gr", pageRoot: "https://www.samsung.com/gr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "gr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices grc/gr, gr/gr and gbr/gr are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   hu: { siteCode: "hu", pageRoot: "https://www.samsung.com/hu/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "hu is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices hun/hu is a 404 (Resource not found) and gbr/hu a 404 (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
   levant: { siteCode: "levant", pageRoot: "https://www.samsung.com/levant/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "jo", tradeIn: { kind: "none", reason: "levant is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices jor/jo is a 404 (UnknownResourceError) on one run and a 403 on another, gbr/jo a 403/404, and p1.ecom jor a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  nz: { siteCode: "nz", pageRoot: "https://www.samsung.com/nz/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "nz is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices nzl/nz is a 404 (TradeInDeviceNotFound; an Akamai 403 block page was observed once, 404 on retry) and gbr/nz a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**

@@ -145,6 +145,7 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   levant: { store: "samsung.com/levant (Samsung Jordan; prices in JOD, no VAT rate evidenced on the live pages)", lang: "English" },
   lv: { store: "samsung.com/lv (Samsung Latvia; prices in EUR including 21 % VAT)", lang: "Latvian" },
   ee: { store: "samsung.com/ee (Samsung Estonia; prices in EUR including 24 % VAT)", lang: "Estonian" },
+  nz: { store: "samsung.com/nz (Samsung New Zealand; prices in NZD including 15 % GST)", lang: "English" },
 };
 
 /** The judge's system prompt for a task's storefront. */
