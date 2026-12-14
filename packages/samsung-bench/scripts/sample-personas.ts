@@ -72,6 +72,7 @@
  * (There is no Nemotron-Personas Jordan dataset — the datasets-server returns 404 for nvidia/Nemotron-Personas-Jordan and the HF API returns 401; the levant suite's personas are authored, see personas/authored-levant.json.)
  * (There is no Nemotron-Personas Latvia dataset either — the API returns 401 and the datasets-server 401 as of 2026-12-12; the lv suite's personas are authored, see personas/authored-lv.json.)
  * (There is no Nemotron-Personas Estonia dataset either — the API returns 401 and the datasets-server 401 as of 2026-12-12; the ee suite's personas are authored, see personas/authored-ee.json.)
+ * (There is no Nemotron-Personas Slovakia dataset either — the API returns 401 as of 2026-12-14; the sk suite's personas are authored, see personas/authored-sk.json.)
  * Row offsets come from mulberry32(seed), so the same seed always yields the same uuids.
  * Eligibility: age >= MIN_AGE (default 18, phone buyers). Ineligible rows are logged in `skipped` and replaced by the
  * next offset from the same PRNG stream, so the selection stays deterministic.

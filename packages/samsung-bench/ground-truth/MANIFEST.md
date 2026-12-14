@@ -1931,9 +1931,68 @@ exchange group, following the TW/PT/KZ branch precedent (their branches added tw
 and the merges dropped those tokens — the merge should drop `est` the same way, the digest entry persists). The digest
 merge is union-only: the 34 EE entries were appended to the base 1042 in task order (total 1076), the base entries
 untouched in order and values, only `generatedAt` changed.
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee) — raw-crosscheck.json
+## Slovakia suite (tasks-sk/) — raw-sk/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV and EE
+Raw captures collected 2026-12-12 with GET requests (38 files preserved in the worktree's `raw-sk/`, backup at
+`~/workspace/sk-scratch/raw-sk-2026-12-12`): home, buy pages for galaxy-z-flip8, galaxy-s26 (also sells S26+ and S26 FE
+as model options), galaxy-s26-ultra, galaxy-z-fold8 and galaxy-a/galaxy-a57-5g, 404-template captures for the A57/A17
+family slugs, galaxy-s26-plus, galaxy-s26fe and galaxy-flip9/galaxy-z-flip9, per-SKU pages for A17 5G/LTE, A57 Awesome
+Navy 256/512 GB and S26 FE Blueberry 256 GB, a multi-code Toko response (`toko-products.json`, 82 entries in
+`toko-codes.txt` order, plus `toko-stockinfo.json`), a skeleton Toko entry, a p1-smi `InvalidResourceError` body, GPV
+`gpv-svk.json`/`gpv-gbr.json` (both 404 `Resource not found`), and sitemaps (sitemap index, b2c, top_sitemap,
+im-sitemap). Live re-check on 2026-12-14 was blocked: samsung.com/sk, its sitemap and buy pages, Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/sk` and p1-smi all answered Akamai 403 "Access Denied" to this VM, so
+no 2026-12-14 live price was verified and the live snapshot/cross-check re-run is still owed when Akamai clears. The
+403 was not used as evidence of "no store": the 2026-12-12 captures show a real AEM + Toko store.
+
+35 facts, all verified against the raw captures. Source URLs: www.samsung.com/sk/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/sk/products?fields=SIMPLE_INFO`. Prices are EUR including 23 % VAT
+(`taxInfos`: sk-vat-tax 23; A57 entries also carry sk-weee-tax 0.02). The base language is Slovak (sk-SK). The buy
+pages' store domain is `api.shop.samsung.com`; p1-smi answers `InvalidResourceError`, and the p1-smi/p1-smn3 CDN Toko
+hosts are asserted rejected in `sk.test.ts`. The Flip8 family slug is `galaxy-z-flip8` (with the Z); the A57 family buy
+page is `/smartphones/galaxy-a/galaxy-a57-5g/buy/` (im-sitemap, galaxy-a series). Colour names on the flagship/A57
+pages are English (Mint, Pink, Graphite, Cream, Black, Sky Blue, Cobalt Violet, White, Pink Gold, Silver Shadow,
+Pistachio, Blueberry, Awesome Navy/Gray/Icyblue/Lilac).
+
+Key prices/stock (2026-12-12): Galaxy Z Flip8 256 GB 1 329/1 249 EUR and 512 GB 1 539/1 469 EUR, all eight SKUs
+inStock. Galaxy S26 256 GB 1 129/1 069 EUR (Black inStock, Sky Blue/White outOfStock, Pink Gold/Silver
+Shadow/Cobalt Violet unpriced) and 512 GB 1 329/1 279 EUR in all six colours inStock. Galaxy S26+ 256 GB
+1 379/1 299 EUR (five colours outOfStock, Pink Gold unpriced) and 512 GB 1 589/1 509 EUR in all six colours inStock.
+Galaxy S26 FE 128 GB 799/759 EUR in Pistachio/Graphite/Blueberry inStock and 256 GB 899/854 EUR in
+Pistachio/Graphite inStock; Blueberry 256 GB is unpriced with no Toko entry and no per-SKU offer, and there is no
+512 GB S26 FE. Galaxy S26 Ultra 256 GB 1 589/1 499 EUR and 512 GB 1 789/1 699 EUR in all six colours inStock, 1 TB
+2 199/2 099 EUR in Black/Silver Shadow/Cobalt Violet/White inStock with Pink Gold/Sky Blue 1 TB unpriced. Galaxy A57
+5G 128 GB 589/559 EUR and 256 GB 679/645 EUR in all four colours; Awesome Navy/Gray inStock, Awesome
+Icyblue/Lilac outOfStock in Toko in both sizes (the Icyblue 256 GB buy page itself says inStock — page/Toko
+disagreement kept as found), Awesome Navy 512 GB unpriced; colour axis OPT-027. Galaxy A17 has no family buy page;
+A17 5G 128 GB Black per-SKU offer and Toko price are 309 EUR with no promotion, inStock/PURCHASABLE, Blue 309 EUR
+outOfStock, Gray no offer/no Toko entry; A17 LTE 128 GB pages embed no offer and Toko has no entry; no 256 GB A17.
+Galaxy Flip9 is not sold: both buy slugs are 404-template captures and it appears in no sitemap. One raw-page quirk:
+the S26 buy page's BC_GROUP storage mapping for the two S26 FE Graphite SKUs is swapped (SM-S741BZKGEUE, the 256 GB
+code by sitemap slug and 899 EUR price, maps to the 128 GB item and vice versa); tasks grade by model code and price.
+
+Not graded: trade-in amounts per device (SK is not in the buy pages' `newHybrisGpvTradein` list — uk, ie, jp, be,
+be_fr, nl — and GPV sku-devices svk/sk and gbr/sk return 404 Resource not found; the only public figure is the buy
+pages' tradeInDiscountPrice headline — 705 EUR on Flip8, S26, S26 Ultra and Fold8, none on A57 — with tradeInText
+"Odpredaj nám svoje staré zariadenie a ušetri" on Flip8/S26/S26 Ultra/Fold8 and "...ušetri!" on A57; tradeinUse is
+"Y" only on Flip8), installments beyond the 24-month 0 % EIP fact, and offers. No exchange code was added to
+crosscheck-raw.ts's ALLOWED group for SK (digest only, jor/hrv/ltu precedent); the sk06 no-device-quote binding's GPV
+URL is seeded offline from the preserved 404 JSON, so a live cross-check run would need the merge to decide on that
+token the same way earlier 404-GPV branches did. The SK personas are authored (`personas/authored-sk.json`): there is
+no Nemotron-Personas Slovakia dataset on Hugging Face (the API returns 401 as of 2026-12-14); sampling was not
+possible, so 7 personas were written for the suite.
+
+The cross-check for SK ran `--offline` against bodies seeded from the preserved 2026-12-12 captures into
+`raw-sk/http/` (gitignored): buy/per-SKU HTML as captured, the 404-template captures with status 404 for the A17
+family and Flip9 buy URLs (the HTTP status itself was not preserved in the raw file names; the bodies are the generic
+404 template, byte-identical in size to the other 404 captures), the GPV 404 JSON with status 404, and the preserved
+multi-code Toko response seeded under each task's canonical per-SKU Toko URL (the exact original multi-code request
+URL/fields parameter was not preserved; a live per-SKU re-fetch is owed and the selector reads the entry by code either
+way). The digest merge is union-only: the SK entries were added to the base 1,491, existing entries untouched.
+
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee, sk) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV, EE and SK
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of

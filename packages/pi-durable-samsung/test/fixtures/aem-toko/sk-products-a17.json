@@ -1,0 +1,28 @@
+[
+ {
+  "code": "SM-A176BZKAEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 3,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 309.0,
+   "priceType": "BUY",
+   "formattedValue": "309,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "sk-vat-tax",
+    "value": 23.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]

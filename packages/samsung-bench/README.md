@@ -1527,6 +1527,29 @@ OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion 
 Fixtures: `test/fixtures/{reference,wrong}-answers-ee.json`; tests: `test/suites-ee.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `bun run validate -- --suite ee`.
 
+## Slovakia suite (`--suite sk`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-sk/`, `site: "sk"`, not part of `--suite all`. The pi-durable
+adapter routes it to `SkSamsungService` + `createSkSamsungExtension()` (`samsung_sk_search`, `samsung_sk_get_product`,
+`samsung_sk_search_sku_pages`, `samsung_sk_get_sku_page`) with its own limiter and cache scope. Like ES/RO/EE, SK is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `svk/sk` and `gbr/sk` answer 404.
+The judge prompt names samsung.com/sk and EUR including 23 % VAT.
+
+7 Slovak tasks (`lang: "sk"`), personas authored (`personas/authored-sk.json`: there is no Nemotron-Personas Slovakia dataset on
+Hugging Face as of 2026-12-14): Galaxy Z Flip8 256 GB Mint 1 329 € / promo 1 249 € inStock, Galaxy S26 256 GB Black
+1 129 € / promo 1 069 € inStock (Pink Gold 256 GB unpriced), Galaxy A57 5G 256 GB Awesome Gray 679 € / promo 645 €
+inStock, Galaxy S26 FE 256 GB Graphite 899 € / promo 854 € inStock (no 512 GB FE; Blueberry 256 GB unpriced), Galaxy
+A17 5G 128 GB Black 309 € with no promotion inStock and no family buy page (LTE has no offer/no Toko entry), Flip8
+trade-in headline 705 € with no per-device quote tool and 24-month 0 % instalments, and Galaxy Flip9 not sold.
+
+The fact checks read Slovak euro notation ("1 329 €") and Slovak negations (nemá cenu, nepredáva sa, nie je na sklade,
+vypredané). Unpriced variants are skeleton Toko entries, not ARCHIVED listings. The A57 colour axis is OPT-027 (other
+models use OPT-031), and Awesome Icyblue/Lilac are outOfStock in Toko. Ground truth comes from raw captures collected
+2026-12-12; samsung.com answered Akamai 403 to this VM on 2026-12-14, so the live snapshot/cross-check re-run is still
+owed. Fixtures: `test/fixtures/{reference,wrong}-answers-sk.json`; tests: `test/suites-sk.test.ts`,
+`test/adapter-routing.test.ts`. Ground truth: `node --experimental-strip-types scripts/snapshot-sk.ts` (GET only), then
+`bun run validate -- --suite sk`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

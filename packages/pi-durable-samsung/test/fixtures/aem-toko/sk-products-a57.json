@@ -1,0 +1,41 @@
+[
+ {
+  "code": "SM-A576BDBDEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 34,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 679.0,
+   "priceType": "BUY",
+   "formattedValue": "679,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "promotionPrice": {
+   "currencyIso": "EUR",
+   "value": 645.0,
+   "priceType": "BUY",
+   "formattedValue": "645,00 €",
+   "additionalPriceCurrencies": [],
+   "conversion": 1.0
+  },
+  "salesStatus": "PURCHASABLE",
+  "taxInfos": [
+   {
+    "code": "sk-weee-tax",
+    "value": 0.02,
+    "absolute": true
+   },
+   {
+    "code": "sk-vat-tax",
+    "value": 23.0,
+    "absolute": false
+   }
+  ],
+  "timeSalePromotion": false,
+  "freeMonths": 0
+ }
+]
