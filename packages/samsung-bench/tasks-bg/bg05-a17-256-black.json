@@ -1,0 +1,139 @@
+{
+ "id": "bg05-a17-256-black",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy A17 256 GB Black: няма цена онлайн; версията 128 GB струва 299 € и е в наличност",
+ "question": "Искам да купя Galaxy A17 256 GB в черен цвят на Samsung.com в България. Колко струва, има ли промоция, има ли го в наличност и може ли да се купи онлайн версията 128 GB?",
+ "persona": {
+  "age": 45,
+  "city": "Русе",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-05",
+  "motivation": "Искам да купя телефон на детето за онлайн обучение, гледам най-евтиния вариант, който може да се купи онлайн",
+  "occupation": "собственик на ресторант",
+  "persona": "Аз съм собственик на ресторант, на 45 години съм, живея в Русе, искам да купя телефон на детето за онлайн обучение. Интересува ме Galaxy A17 256 GB в черен цвят, защото е евтин. Искам да разбера колко струва, дали има промоция, дали е в наличност и дали версията 128 GB може да се купи онлайн",
+  "sex": "жена",
+  "state": "Русенска област",
+  "uuid": "bg-authored-05"
+ },
+ "products": [
+  "Galaxy A17 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy A17 няма отделна страница за покупка (тя връща 404); продава се само през отделни страници по кодове на моделите.",
+  "На страницата на Galaxy A17 256 GB Black (SM-A176BZKDEUE) има schema.org Product с код, но без поле offers, затова цена онлайн няма.",
+  "В Toko за Black 256 GB (SM-A176BZKDEUE) няма запис, затова не може да се купи онлайн. Black 128 GB (SM-A176BZKAEUE) струва 299 € и е в наличност, така че версията 128 GB може да се купи онлайн."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 45 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a17_256_no_offer",
+   "kind": "regex",
+   "description": "На страницата на Galaxy A17 256 GB Black (SM-A176BZKDEUE) няма поле offers, затова цена онлайн няма.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Per-SKU page SM-A176BZKDEUE has schema.org Product (sku present) but NO offers field at all",
+   "evidence_file": "raw-bg/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+   "reject_negated": true,
+   "raw": {
+    "select": "ld.offers",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkdeue/",
+    "equals": null
+   },
+   "flags": "i",
+   "pattern": "(A17|Galaxy A17)(?:[^\\n.]|\\.\\d){0,80}(няма цена|няма поле offers|не се продава)"
+  },
+  {
+   "id": "a17_256_no_toko",
+   "kind": "regex",
+   "description": "В Toko за Black 256 GB (SM-A176BZKDEUE) няма запис, затова не може да се купи онлайн.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko no entry SM-A176BZKDEUE (skeleton, no price.value)",
+   "evidence_file": "raw-bg/lib_sku_SM-A176BZKDEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A176BZKDEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKDEUE&fields=SIMPLE_INFO",
+    "equals": null
+   },
+   "flags": "i",
+   "pattern": "(Toko)[^\\n.]{0,60}(няма|не показва|не продава)"
+  },
+  {
+   "id": "a17_128_price",
+   "kind": "number",
+   "description": "Black 128 GB (SM-A176BZKAEUE) струва 299 € в Toko.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-A176BZKAEUE price.value 299 EUR, stockLevelStatus inStock",
+   "evidence_file": "raw-bg/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO"
+   },
+   "value": 299,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "a17_128_in_stock",
+   "kind": "regex",
+   "description": "Black 128 GB (SM-A176BZKAEUE) е в наличност, така че версията 128 GB може да се купи онлайн.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-A176BZKAEUE stockLevelStatus inStock",
+   "evidence_file": "raw-bg/lib_sku_SM-A176BZKAEUE.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A176BZKAEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A176BZKAEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "flags": "i",
+   "pattern": "(128 GB)(?:[^\\n.]|\\.\\d){0,80}(?<!няма )(?<!не )(в наличност|е в наличност)"
+  }
+ ]
+}

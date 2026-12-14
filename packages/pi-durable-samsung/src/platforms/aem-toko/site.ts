@@ -148,6 +148,18 @@ export type AemTokoSite = {
  * not ARCHIVED), so a "no online price" fact must be framed as "no price on the buy page". The Flip9 is not sold in
  * Slovenia at all (landing and buy pages are 404s, no sitemap entry). One A57 per-SKU fetch 403'd once (Akamai flake);
  * a retry answered 200. * AU, checked 2026-12-12: products/stockinfo answer on api.shop.samsung.com/…/v2/au; au is not in the newHybrisGpvTradein list
+ * BG, checked 2026-12-13: products/stockinfo answer on api.shop.samsung.com/…/v2/bg (the buy pages' newBcStoreDomain is
+ * https://p1-smn3-api-cdn.shop.samsung.com, which answers Toko identically, while p1-smi-api-cdn.shop.samsung.com/…/v2/bg
+ * is a 403). The AEM siteCode and the Toko store code are both bg. bg is not in the newHybrisGpvTradein list
+ * (uk, ie, jp, be, be_fr, nl); sku-devices bgr/bg is a 404 (UnknownResourceError) and gbr/bg a 404
+ * (StorePromoDetailsNotFound). Toko taxInfos carry bg-vat-tax 20. The site's default language is Bulgarian (bg-BG).
+ * The Flip8 / S26 / S26 Ultra family buy pages are only in top_sitemap.xml; the A57 family buy page
+ * (/smartphones/galaxy-a/galaxy-a57-5g/buy/) is in im-sitemap.xml under the galaxy-a series. The Flip8 Mint 256 GB
+ * has no page price and no Toko entry; every other Flip8 SKU is priced. The S26 FE has no family buy page (404) and
+ * is sold as an OPT-015 model option of the galaxy-s26 page; its per-SKU pages carry a schema.org Product with an
+ * Offer. A17 has no family buy page (404) and is sold only through per-SKU pages; the 256 GB Black page has a
+ * schema.org Product with a sku but no offers, and Toko has no entry for it. Akamai intermittently 403s individual
+ * BG URLs (the S26/S26 Ultra buy pages, an A17 per-SKU page, one Toko chunk); a retry answers 200.
  * (uk, ie, jp, be, be_fr, nl); sku-devices aus/au is a 404 (TradeInDeviceNotFound) and gbr/au a 404
  * (StorePromoDetailsNotFound). AU trade-in values only come from servicesv2, so AU has no exchange entry. Toko taxInfos
  * carry au-gst-tax 10. The AU im-sitemap lists the A57 family buy page (/smartphones/galaxy-a57/buy/, not under the
@@ -722,6 +734,7 @@ export const AEM_TOKO_SITES = {
   lv: { siteCode: "lv", pageRoot: "https://www.samsung.com/lv/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "lv is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices lva/lv and gbr/lv are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
   ee: { siteCode: "ee", pageRoot: "https://www.samsung.com/ee/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "ee is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices est/ee and gbr/ee are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
   sk: { siteCode: "sk", pageRoot: "https://www.samsung.com/sk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "sk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices svk/sk and gbr/sk are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
+  bg: { siteCode: "bg", pageRoot: "https://www.samsung.com/bg/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "bg is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices bgr/bg is a 404 (UnknownResourceError) and gbr/bg a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
   pk: { siteCode: "pk", pageRoot: "https://www.samsung.com/pk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices pak/pk and gbr/pk are 404" }, extraSitemaps: ["top_sitemap.xml"] },
   dk: { siteCode: "dk", pageRoot: "https://www.samsung.com/dk/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "dk is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices dnk/dk and gbr/dk are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
   pe: { siteCode: "pe", pageRoot: "https://www.samsung.com/pe/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "pe is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices per/pe and gbr/pe are 404s (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
@@ -1179,14 +1192,46 @@ export const NO_ONLINE_STORE_SITES = {
     reason: "Brochure + Where-To-Buy site: no online prices, no Toko backend, no checkout (checked 2026-12-12).",
     checked: "2026-12-12",
   },
+  iran: {
+    siteCode: "iran",
+    pageRoot: "https://www.samsung.com/iran/",
+    reason: "Brochure + Where-To-Buy site: useStore N, no /buy/ pages in top/im sitemaps, per-SKU pages priceDisplayYN N / wtbUseYn Y with no offers, Toko v2/iran 503 (checked live 2026-12-15).",
+    checked: "2026-12-15",
+  },
 } as const satisfies Record<string, BrochureOnlySite>;
+
+/**
+ * A Samsung.com AEM site whose store shell still exists but is suspended: buy pages and a store flag remain,
+ * yet nothing is priced or saleable and the commerce backend does not answer. This is deliberately NOT
+ * BrochureOnlySite: asserting "no online store" (never) would be false, and building a service would invent
+ * prices. The status is explicit, with reason and check date, until a live re-check moves it either way.
+ */
+export type SuspendedSite = {
+  siteCode: string;
+  pageRoot: string;
+  status: "suspended";
+  reason: string;
+  checked: string;
+};
+
+export const SUSPENDED_SITES = {
+  ru: {
+    siteCode: "ru",
+    pageRoot: "https://www.samsung.com/ru/",
+    status: "suspended",
+    reason: "Store shell suspended: home useStore Y / RUB and 911 per-SKU /buy/ URLs remain, but family buy pages 404, per-SKU buy pages carry price \"\" / data-saleable=false / shopServiceYN N with no offers, and Toko v2/ru answers 403/400 (checked live 2026-12-15). Not confirmed brochure-only, so not never.",
+    checked: "2026-12-15",
+  },
+} as const satisfies Record<string, SuspendedSite>;
+
+export type SuspendedSiteCode = keyof typeof SUSPENDED_SITES;
 
 /** A site code with an online store: a key of AEM_TOKO_SITES. */
 export type OnlineStoreSiteCode = keyof typeof AEM_TOKO_SITES;
 /** A site code checked to have no online store: a key of NO_ONLINE_STORE_SITES. */
 export type BrochureOnlySiteCode = keyof typeof NO_ONLINE_STORE_SITES;
 /** Every Samsung.com site code the library knows about, with a store or without one. */
-export type SamsungSiteCode = OnlineStoreSiteCode | BrochureOnlySiteCode;
+export type SamsungSiteCode = OnlineStoreSiteCode | BrochureOnlySiteCode | SuspendedSiteCode;
 
 /** An online store, as a type: the AEM + Toko storefront of one market. */
 export type OnlineStore = AemTokoSite;
@@ -1213,7 +1258,11 @@ export type OnlineStore = AemTokoSite;
  * over `AEM_TOKO_SITES[Code]`, which is a compile error for a missing code and cannot tell "no store" from
  * "not added yet".
  */
-export type OnlineStoreFor<Code extends string> = Code extends OnlineStoreSiteCode ? AemTokoSite : never;
+export type OnlineStoreFor<Code extends string> = Code extends OnlineStoreSiteCode
+  ? AemTokoSite
+  : Code extends SuspendedSiteCode
+    ? SuspendedSite
+    : never;
 
 /** The online store of a site, at runtime: the AEM_TOKO_SITES entry, or `null` when the site has no online store. */
 export function onlineStoreFor(siteCode: string): AemTokoSite | null {
@@ -1223,6 +1272,11 @@ export function onlineStoreFor(siteCode: string): AemTokoSite | null {
 /** Whether a site code is a checked brochure-only site (in NO_ONLINE_STORE_SITES). */
 export function isBrochureOnlySite(siteCode: string): siteCode is BrochureOnlySiteCode {
   return siteCode in NO_ONLINE_STORE_SITES;
+}
+
+/** Whether a site code is a checked suspended store shell (in SUSPENDED_SITES). */
+export function isSuspendedSite(siteCode: string): siteCode is SuspendedSiteCode {
+  return siteCode in SUSPENDED_SITES;
 }
 
 /**

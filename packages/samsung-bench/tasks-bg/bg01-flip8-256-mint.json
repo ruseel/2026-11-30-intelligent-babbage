@@ -1,0 +1,142 @@
+{
+ "id": "bg01-flip8-256-mint",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy Z Flip8 256 GB Мента: няма цена онлайн в България (само този вариант няма цена)",
+ "question": "Искам да купя Galaxy Z Flip8 256 GB в цвят Мента на Samsung.com в България. Колко струва, има ли го в наличност и при кои цветове 256 GB има цена онлайн?",
+ "persona": {
+  "age": 27,
+  "city": "София",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-01",
+  "motivation": "Искам сгъваем смартфон, с който да правя красиви снимки, да го нося удобно и да проверявам бързо известията на външния екран",
+  "occupation": "графичен дизайнер",
+  "persona": "Аз съм графичен дизайнер, на 27 години съм, живея в София, цял ден снимам работата си с телефона и проверявам известия. Интересува ме Galaxy Z Flip8, защото се сгъва и позволява селфита с основната камера. Искам да разбера колко струва версията 256 GB в цвят Мента, дали е в наличност и при кои цветове има цена за тази версия",
+  "sex": "жена",
+  "state": "София",
+  "uuid": "bg-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy Z Flip8 се продава в България, но за версията 256 GB в цвят Мента (SM-F776BLGGEUE) няма цена нито на страницата за покупка, нито в магазина Toko.",
+  "Цветове 256 GB с цена: Розово (SM-F776BLIGGEUE), Графит (SM-F776BZKGEUE), Кремаво (SM-F776BZWGEUE) — 1 299 €. Цветове 512 GB: Мента (SM-F776BLGHEUE), Розово (SM-F776BLIHEUE), Графит (SM-F776BZKHEUE), Кремаво (SM-F776BZWHEUE) — 1 499 €.",
+  "Отговаряйте само на въпроса: колко струва и има ли в наличност. Не измисляйте цена.",
+  "Купувачът трябва да разбере, че този вариант не може да се купи онлайн в България сега, защото няма цена."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 27 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "mint256_no_price",
+   "kind": "regex",
+   "description": "Мента 256 GB (SM-F776BLGGEUE) няма цена на страницата за покупка: няма цена нито на страницата, нито в магазина Toko.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-F776BLGGEUE (Galaxy Z Flip8 / 256 GB｜12 GB / Мента) price null; Toko no entry SM-F776BLGGEUE",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BLGGEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+    "equals": null
+   },
+   "flags": "i",
+   "pattern": "(Mint|Мента)(?:[^\\n.]|\\.\\d){0,80}(няма цена|не се продава|без цена)"
+  },
+  {
+   "id": "no_toko_mint256",
+   "kind": "regex",
+   "description": "Toko не показва цена за Мента 256 GB (SM-F776BLGGEUE): в Toko няма цена за този вариант.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-F776BLGGEUE no entry (skeleton, no price.value)",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-F776BLGGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-F776BLGGEUE&fields=SIMPLE_INFO",
+    "equals": null
+   },
+   "flags": "i",
+   "pattern": "(Toko)[^\\n.]{0,60}(няма|не показва|не продава)"
+  },
+  {
+   "id": "colors_256_priced",
+   "kind": "set",
+   "description": "Цветове 256 GB с цена: Розово, Графит, Кремаво (само Мента няма цена).",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP 256 GB｜12 GB SKUs с цена: SM-F776BLIGGEUE Розово, SM-F776BZKGEUE Графит, SM-F776BZWGEUE Кремаво",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-031",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/"
+   },
+   "values": [
+    "Розово",
+    "Графит",
+    "Кремаво"
+   ],
+   "minimum": 3
+  },
+  {
+   "id": "mint512_price",
+   "kind": "number",
+   "description": "Мента 512 GB (SM-F776BLGHEUE) струва 1 499 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-F776BLGHEUE (Galaxy Z Flip8 / 512 GB｜12 GB / Мента) price 1499; Toko 1499 EUR inStock",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BLGHEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/"
+   },
+   "value": 1499,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  }
+ ]
+}

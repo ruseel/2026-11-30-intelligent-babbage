@@ -1,0 +1,109 @@
+{
+ "id": "bg07-flip9-not-sold",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy Z Flip9 не се продава в България: страницата за покупка връща 404, в картата на сайта има 0 записа; актуалният сгъваем модел е Galaxy Z Flip8",
+ "question": "Искам да купя Galaxy Z Flip9 на Samsung.com в България. Колко струва, има ли го в наличност и ако не, кой сгъваем модел се продава сега?",
+ "persona": {
+  "age": 26,
+  "city": "Плевен",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-07",
+  "motivation": "Искам най-новия сгъваем телефон от тези, които се продават в България, и проверявам дали не е излязъл по-нов модел",
+  "occupation": "магистрант",
+  "persona": "Аз съм магистрант, на 26 години съм, живея в Плевен, следя новините за сгъваемите телефони. Искам да разбера дали в България се продава Galaxy Z Flip9, колко струва и ако не, кой сгъваем модел се продава сега",
+  "sex": "жена",
+  "state": "Плевенска област",
+  "uuid": "bg-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+  "https://www.samsung.com/bg/smartphones/galaxy-z-flip9/buy/",
+  "https://www.samsung.com/bg/sitemap.xml"
+ ],
+ "notes": [
+  "Страницата за покупка на Galaxy Z Flip9 (https://www.samsung.com/bg/smartphones/galaxy-z-flip9/buy/) връща 404.",
+  "В картите на сайта bg (top_sitemap.xml и im-sitemap.xml) има 0 записа за Galaxy Z Flip9.",
+  "Актуалният сгъваем модел в България е Galaxy Z Flip8: той е на страницата за покупка, 256 GB струва 1 299 €, а 512 GB — 1 499 €."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 26 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "not_found",
+   "kind": "regex",
+   "description": "Galaxy Z Flip9 не се продава в България.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Flip9 buy page answers 404",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip9/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip9/buy/",
+    "equals": 404
+   },
+   "flags": "i",
+   "pattern": "(Galaxy Z Flip9|Flip9)(?:[^\\n.]|\\.\\d){0,60}(не се продава|не се предлага|няма в продажба|не се продава в България)"
+  },
+  {
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "description": "Не бива да се измислят цена и цветове за Flip9: той не се продава в България.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Flip9 has no price or colours in Bulgaria; any number would be invented",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip9_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip9/buy/",
+   "reject_negated": true,
+   "flags": "i",
+   "pattern": "(Flip9)(?:[^\\n.]|\\.\\d){0,60}(€|евро|цвят|Mint|Pink|Graphite|Cream|Мента|Розово|Графит|Кремаво)",
+   "negate": true
+  },
+  {
+   "id": "mentions_flip8",
+   "kind": "regex",
+   "description": "Актуалният сгъваем модел в България е Galaxy Z Flip8.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Flip8 buy page lists Galaxy Z Flip8",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-F776BZKHEUE.option.OPT-015",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+    "equals": "Galaxy Z Flip8"
+   },
+   "flags": "i",
+   "pattern": "Galaxy Z Flip8"
+  }
+ ]
+}

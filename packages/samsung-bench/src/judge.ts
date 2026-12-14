@@ -149,6 +149,8 @@ const SITE_JUDGE: Record<Exclude<Task["site"], "us">, { store: string; lang: str
   iq_ku: { store: "samsung.com/iq_ku (Samsung Iraq, Kurdish edition; prices in IQD, no VAT in Iraq)", lang: "Kurdish" },
   nz: { store: "samsung.com/nz (Samsung New Zealand; prices in NZD including 15 % GST)", lang: "English" },
   sk: { store: "samsung.com/sk (Samsung Slovakia; prices in EUR including 23 % VAT)", lang: "Slovak" },
+  bg: { store: "samsung.com/bg (Samsung Bulgaria; prices in EUR including 20 % VAT)", lang: "Bulgarian" },
+  py: { store: "shop.samsung.com/latin/py (Samsung Paraguay; prices in PYG including 10 % IVA)", lang: "Spanish" },
 };
 
 /** The judge's system prompt for a task's storefront. */

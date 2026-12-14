@@ -1,0 +1,176 @@
+{
+ "id": "bg02-s26-256-cobalt-violet",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy S26 256 GB Cobalt Violet: 1 099 €, в наличност; S26+ 256 GB е 1 349 €, промоция няма",
+ "question": "Искам да купя Galaxy S26 256 GB в цвят Cobalt Violet на Samsung.com в България. Колко струва, има ли го в наличност, има ли промоция и колко струва версията на S26+ 256 GB в същия цвят?",
+ "persona": {
+  "age": 38,
+  "city": "Пловдив",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-02",
+  "motivation": "Искам да обновя телефона си до флагман с повече памет за снимки и видеа, като сравня редовната цена и цената с промоция",
+  "occupation": "учител",
+  "persona": "Аз съм учител, на 38 години съм, живея в Пловдив, снимам много учениците си и съхранявам работни файлове на телефона. Интересува ме Galaxy S26 256 GB в цвят Cobalt Violet, защото ми трябва повече памет. Искам да разбера колко струва, дали е в наличност и колко струва версията 512 GB в същия цвят",
+  "sex": "мъж",
+  "state": "Пловдивска област",
+  "uuid": "bg-authored-02"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S942BZVGEUE&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S947BZVDEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Страницата за покупка на Galaxy S26 продава и Galaxy S26+ и Galaxy S26 FE като варианти на модела.",
+  "Galaxy S26 256 GB струва 1 099 € във всички 6 цвята: Cobalt Violet (SM-S942BZVGEUE, в наличност), Черно (SM-S942BZKGEUE, в наличност), Небесносиньо (SM-S942BLBGEUE, в наличност), Бяло (SM-S942BZWGEUE, в наличност), Розово злато (SM-S942BZDGEUE, в наличност) и Сребристо (SM-S942BZSGEUE, в наличност).",
+  "Galaxy S26+ 256 GB в цвят Cobalt Violet (SM-S947BZVDEUE) струва 1 349 € и е в наличност.",
+  "Промоция няма: промоционалната цена е равна на редовната цена."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 38 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26_256_price",
+   "kind": "number",
+   "description": "Galaxy S26 256 GB Cobalt Violet (SM-S942BZVGEUE) струва 1 099 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-S942BZVGEUE (Galaxy S26 / 256 GB｜12 GB / Cobalt Violet) price 1099",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S942BZVGEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/"
+   },
+   "value": 1099,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "s26_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 256 GB Cobalt Violet (SM-S942BZVGEUE) е в наличност.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-S942BZVGEUE stockLevelStatus inStock",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZVGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S942BZVGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "flags": "i",
+   "pattern": "(Cobalt Violet|Кобалтово виолетово)(?:[^\\n.]|\\.\\d){0,80}(?<!няма )(?<!не )(в наличност|е в наличност|наличен)"
+  },
+  {
+   "id": "s26_256_toko_price",
+   "kind": "number",
+   "description": "Toko потвърждава цената 1 099 € за Galaxy S26 256 GB Cobalt Violet (SM-S942BZVGEUE).",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-S942BZVGEUE price.value 1099 EUR",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S942BZVGEUE&fields=SIMPLE_INFO",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S942BZVGEUE.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S942BZVGEUE&fields=SIMPLE_INFO"
+   },
+   "value": 1099,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "s26plus_256_price",
+   "kind": "number",
+   "description": "Galaxy S26+ 256 GB Cobalt Violet (SM-S947BZVDEUE) струва 1 349 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-S947BZVDEUE (Galaxy S26+ / 256 GB｜12 GB / Cobalt Violet) price 1349; Toko 1349 EUR inStock",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S947BZVDEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/"
+   },
+   "value": 1349,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "s26_256_promo_price",
+   "kind": "number",
+   "description": "Промоционалната цена за Galaxy S26 256 GB Cobalt Violet (SM-S942BZVGEUE) е 1 099 €, равна на редовната — няма промоция.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-S942BZVGEUE promotionPrice 1099 (equals list price 1099); Toko returns no promotionPrice field at all",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S942BZVGEUE.promotionPrice",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/"
+   },
+   "value": 1099,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  }
+ ]
+}

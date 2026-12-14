@@ -1,0 +1,132 @@
+{
+ "id": "py02",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Galaxy S25 Ultra 5G 256 GB: precio en Paraguay",
+ "question": "¿Cuánto cuesta el Galaxy S25 Ultra 5G de 256 GB en la tienda de Samsung Paraguay y cuál es su precio habitual?",
+ "persona": {
+  "age": 41,
+  "city": "Ciudad del Este",
+  "motivation": "Quiere el Galaxy S25 Ultra de 256 GB; quiere saber su precio final y el habitual.",
+  "occupation": "ingeniero de software",
+  "persona": "Martín trabaja como ingeniero de software en Ciudad del Este y compara precios antes de comprar.",
+  "sex": "Hombre",
+  "state": "Alto Paraná",
+  "uuid": "py-authored-02",
+  "id": "py-authored-02",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S25 Ultra 5G 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html"
+ ],
+ "notes": [
+  "El Galaxy S25 Ultra 5G de 256 GB (SM-S938BZBJLTY) cuesta Gs. 9.900.000 (habitual Gs. 11.445.999,4), IVA incluido, Sin Stock. Colores: Titanium Black, Titanium Gray, Titanium Silverblue y Titanium Whitesilver."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_ultra_256",
+   "kind": "number",
+   "description": "Precio final del S25 Ultra 256 GB: Gs. 9.900.000.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 9900000,
+   "evidence": "PDP finalPrice 9900000",
+   "evidence_file": "raw-py/lib_galaxy-s25-ultra-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S938BZBJLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+    "equals": 9900000
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "list_ultra_256",
+   "kind": "number",
+   "description": "Precio habitual del S25 Ultra 256 GB: Gs. 11.445.999,4.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 11445999.4,
+   "evidence": "PDP oldPrice 11445999.4",
+   "evidence_file": "raw-py/lib_galaxy-s25-ultra-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S938BZBJLTY.old",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+    "equals": 11445999.4
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "sin_stock_ultra",
+   "kind": "regex",
+   "description": "El S25 Ultra 256 GB está Sin Stock.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "Sin Stock",
+   "flags": "i",
+   "evidence": "PDP muestra 'Sin Stock'",
+   "evidence_file": "raw-py/lib_galaxy-s25-ultra-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Sin Stock",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "colors_ultra",
+   "kind": "set",
+   "description": "Colores: Titanium Black, Titanium Gray, Titanium Silverblue, Titanium Whitesilver.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "values": [
+    "Titanium Black",
+    "Titanium Gray",
+    "Titanium Silverblue",
+    "Titanium Whitesilver"
+   ],
+   "evidence": "AEC.SUPER color options",
+   "evidence_file": "raw-py/lib_galaxy-s25-ultra-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S938BZBJLTY.colors",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-ultra-5g-256gb-py.html"
+   }
+  }
+ ]
+}

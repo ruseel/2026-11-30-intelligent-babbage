@@ -1,0 +1,111 @@
+{
+ "id": "py07",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Galaxy A36 5G 8/256: precio y colores en Paraguay",
+ "question": "¿Cuánto cuesta el Galaxy A36 5G de 8 GB y 256 GB en la tienda de Samsung Paraguay y qué colores hay?",
+ "persona": {
+  "age": 24,
+  "city": "Capiatá",
+  "motivation": "Quiere el Galaxy A36 5G de 8 GB y 256 GB; quiere saber su precio y colores.",
+  "occupation": "diseñador web",
+  "persona": "Andrés es diseñador web en Capiatá y busca un Galaxy A36 económico.",
+  "sex": "Hombre",
+  "state": "Central",
+  "uuid": "py-authored-07",
+  "id": "py-authored-07",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A36 5G 8GB 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html"
+ ],
+ "notes": [
+  "El Galaxy A36 5G 8/256 cuesta Gs. 2.880.999, IVA incluido, Sin Stock; colores Awesome Lavender, Awesome Lime, Awesome White, Awesome Black. Colores: Awesome Lavender, Awesome Lime, Awesome White y Awesome Black."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_a36",
+   "kind": "number",
+   "description": "Precio del A36 8/256: Gs. 2.880.999.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 2880999,
+   "evidence": "PDP finalPrice 2880999",
+   "evidence_file": "raw-py/lib_galaxy-a36-5g-8gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A366EZKGLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html",
+    "equals": 2880999
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "sin_stock_a36",
+   "kind": "regex",
+   "description": "El A36 está Sin Stock.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "Sin Stock",
+   "flags": "i",
+   "evidence": "PDP muestra 'Sin Stock'",
+   "evidence_file": "raw-py/lib_galaxy-a36-5g-8gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Sin Stock",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "colors_a36",
+   "kind": "set",
+   "description": "Colores: Awesome Lavender, Awesome Lime, Awesome White, Awesome Black.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "values": [
+    "Awesome Lavender",
+    "Awesome Lime",
+    "Awesome White",
+    "Awesome Black"
+   ],
+   "evidence": "AEC.SUPER color options",
+   "evidence_file": "raw-py/lib_galaxy-a36-5g-8gb-256gb_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A366EZKGLTY.colors",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a36-5g-8gb-256gb.html"
+   }
+  }
+ ]
+}

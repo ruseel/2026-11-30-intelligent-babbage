@@ -1,0 +1,109 @@
+{
+ "id": "py06",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Trade-in en Paraguay: entregar un S24 por un S25",
+ "question": "Quiero comprar el Galaxy S25 en la tienda de Samsung Paraguay entregando mi Galaxy S24 como trade-in. ¿Cuánto me dan por el S24?",
+ "persona": {
+  "age": 38,
+  "city": "Fernando de la Mora",
+  "motivation": "Quiere saber si puede entregar su Galaxy S24 como trade-in al comprar un S25 y cuánto le darían.",
+  "occupation": "comerciante",
+  "persona": "Jorge es comerciante en Fernando de la Mora y quiere entregar su celular viejo como parte de pago.",
+  "sex": "Hombre",
+  "state": "Central",
+  "uuid": "py-authored-06",
+  "id": "py-authored-06",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S25 5G 256GB",
+  "Galaxy S24"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html"
+ ],
+ "notes": [
+  "La tienda de Paraguay no tiene programa de trade-in (las páginas declaran trade-in_no, sin tabla ni Eco Canje): no hay un monto que dar por el S24. El S25 256 GB cuesta Gs. 6.625.999,6 y está Sin Stock."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "no_tradein",
+   "kind": "regex",
+   "description": "No hay programa de trade-in en la tienda de Paraguay.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "no hay|no tiene|no existe|sin programa|trade-in_no",
+   "flags": "i",
+   "evidence": "PDP addServiceFlag trade-in_no",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:trade-in_no",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "price_s25_tradein",
+   "kind": "number",
+   "description": "El S25 256 GB cuesta Gs. 6.625.999,6.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 6625999.6,
+   "evidence": "PDP finalPrice 6625999.6",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S931BDBKLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": 6625999.6
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "sin_stock_s25_tradein",
+   "kind": "regex",
+   "description": "El S25 está Sin Stock.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "Sin Stock",
+   "flags": "i",
+   "evidence": "PDP muestra 'Sin Stock'",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Sin Stock",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": true
+   }
+  }
+ ]
+}

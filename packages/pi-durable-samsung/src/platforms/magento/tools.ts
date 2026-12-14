@@ -26,7 +26,7 @@ export async function runTool<T>(service: MagentoService, tool: string, ctx: { a
 const open = { open: true } as const;
 
 /** Namespace instruction lines every Magento market shares, parameterized by market (Ecuador's Eco Canje). */
-export const magentoGuidance = (opts: { currency: "USD"; paymentLine: string; tradeInLine: string }): string =>
+export const magentoGuidance = (opts: { currency: "USD" | "PYG"; paymentLine: string; tradeInLine: string }): string =>
   [
     "get_product takes sku or color to return only the SKU asked about (smaller output).",
     "One product is one storage variant (galaxy-s26-5g-512gb-ec is 512 GB, galaxy-s26-5g-512gb is the S26+ 512 GB): search lists both; pick the linkText whose storage and model match the question.",
@@ -120,16 +120,17 @@ export const magentoSkuPageSchema = obj({
   fetchedAt: str(),
 }, open);
 
-const familyParam = str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: "Product linkText from search hits[].linkText, e.g. galaxy-s26-5g-512gb-ec" });
+const familyParamFor = (example: string) => str({ pattern: "^[a-z0-9][a-z0-9-]*$", description: `Product linkText from search hits[].linkText, e.g. ${example}` });
 
 /** samsung_<market>_search, samsung_<market>_get_product, samsung_<market>_get_trade_in and samsung_<market>_get_sku_page. `opts` localizes the currency/payment/trade-in wording (defaults: Latin America). */
-export function magentoTools(service: MagentoService, prefix: string, label: string, opts: { currency?: "USD"; paymentLine?: string; tradeInLine?: string } = {}) {
+export function magentoTools(service: MagentoService, prefix: string, label: string, opts: { currency?: "USD" | "PYG"; paymentLine?: string; tradeInLine?: string; includeTradeIn?: boolean; familyExample?: string } = {}) {
   const currency = opts.currency ?? "USD";
   const paymentLine =
     opts.paymentLine ??
     "installments.count/value is the longest interest-free card plan.";
   const tradeInLine =
     opts.tradeInLine ?? "tradeIn, when present, is the PDP's Rapicart trade-in table; use get_trade_in for a specific old device, never state a value for a device not in the table.";
+  const familyParam = familyParamFor(opts.familyExample ?? "galaxy-s26-5g-512gb-ec");
   return [
     defineTool({
       name: `${prefix}_search`,
@@ -166,7 +167,7 @@ export function magentoTools(service: MagentoService, prefix: string, label: str
           ),
         ),
     }),
-    defineTool({
+    ...(opts.includeTradeIn === false ? [] : [defineTool({
       name: `${prefix}_get_trade_in`,
       description: [
         `Trade-in quote for one old device towards one new ${label} phone, from the new phone PDP's Rapicart trade-in table: priceTradeIn is the old device's value in ${currency}, uniqueBonus the extra bonus for this new phone.`,
@@ -180,7 +181,7 @@ export function magentoTools(service: MagentoService, prefix: string, label: str
       replay: "safe",
       execute: async (a, _api, ctx) =>
         runTool(service, `${prefix}_get_trade_in`, ctx, () => service.getTradeIn({ family: a.family, device: a.device }, { ...(ctx.abortSignal ? { signal: ctx.abortSignal } : {}) })),
-    }),
+    })]),
     defineTool({
       name: `${prefix}_get_sku_page`,
       description: `One model code's PDP on ${label}: the live ${currency} price and stock for that SKU, plus the colour list. Use it to confirm a price for a specific model code (SM-S942BZKUGTO…).`,

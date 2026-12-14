@@ -1,0 +1,132 @@
+{
+ "id": "py04",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Galaxy A56 5G 8/256: precio y stock en Paraguay",
+ "question": "¿Cuánto cuesta el Galaxy A56 5G de 8 GB y 256 GB en la tienda de Samsung Paraguay y hay stock?",
+ "persona": {
+  "age": 35,
+  "city": "Luque",
+  "motivation": "Quiere el Galaxy A56 5G de 256 GB; quiere saber su precio y si hay stock.",
+  "occupation": "contador",
+  "persona": "Diego es contador en Luque y busca un gama media con buena batería.",
+  "sex": "Hombre",
+  "state": "Central",
+  "uuid": "py-authored-04",
+  "id": "py-authored-04",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy A56 5G 8GB 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html"
+ ],
+ "notes": [
+  "El Galaxy A56 5G 8/256 cuesta Gs. 3.559.000,5 (habitual Gs. 3.964.999,5), IVA incluido, Sin Stock. Colores: Awesome Pink, Awesome Olive, Awesome Graphite y Awesome Lightgray."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_a56",
+   "kind": "number",
+   "description": "Precio final del A56 8/256: Gs. 3.559.000,5.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 3559000.5,
+   "evidence": "PDP finalPrice 3559000.5",
+   "evidence_file": "raw-py/lib_galaxy-a56-5g-8gb-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A566EZKCLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+    "equals": 3559000.5
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "list_a56",
+   "kind": "number",
+   "description": "Precio habitual del A56 8/256: Gs. 3.964.999,5.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 3964999.5,
+   "evidence": "PDP oldPrice 3964999.5",
+   "evidence_file": "raw-py/lib_galaxy-a56-5g-8gb-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A566EZKCLTY.old",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+    "equals": 3964999.5
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "sin_stock_a56",
+   "kind": "regex",
+   "description": "El A56 está Sin Stock.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "Sin Stock",
+   "flags": "i",
+   "evidence": "PDP muestra 'Sin Stock'",
+   "evidence_file": "raw-py/lib_galaxy-a56-5g-8gb-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Sin Stock",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "colors_a56",
+   "kind": "set",
+   "description": "Colores: Awesome Pink, Awesome Olive, Awesome Graphite, Awesome Lightgray.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "values": [
+    "Awesome Pink",
+    "Awesome Olive",
+    "Awesome Graphite",
+    "Awesome Lightgray"
+   ],
+   "evidence": "AEC.SUPER color options (store spells two with a trailing space)",
+   "evidence_file": "raw-py/lib_galaxy-a56-5g-8gb-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-A566EZKCLTY.colors",
+    "url": "https://shop.samsung.com/latin/py/galaxy-a56-5g-8gb-256gb-py.html"
+   }
+  }
+ ]
+}

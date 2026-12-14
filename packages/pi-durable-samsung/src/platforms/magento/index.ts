@@ -1,4 +1,4 @@
-export { MAGENTO_SITES, magentoAllowList, type MagentoSite, type MagentoTradeIn } from "./site.ts";
+export { MAGENTO_SITES, magentoAllowList, type MagentoSite, type MagentoSiteCode, type MagentoTradeIn } from "./site.ts";
 export { MagentoService, type MagentoMarket, type MagentoProduct, type MagentoServiceOptions, type MagentoSku, type MagentoSkuFilter, type MagentoSkuPage, type MagentoProductTradeIn, type MagentoTradeInQuote } from "./service.ts";
 export { magentoTools, magentoGuidance, MAGENTO_LATIN_GUIDANCE, magentoProductSchema, magentoSkuPageSchema, magentoTradeInSchema, productHitSchema, productSearchSchema, runTool, withError } from "./tools.ts";
 export { parseListingItems, parsePdp, parseTradeIn, findTradeIn, productIndex, productPageUrl, searchProducts, storageOf, type MagentoPdp, type MagentoProductHit, type MagentoProductIndex, type MagentoProductRef, type MagentoSearch, type TradeInEntry } from "./products.ts";
