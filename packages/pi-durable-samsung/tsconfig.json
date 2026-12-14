@@ -10,7 +10,9 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "target": "ES2022",
-    "types": ["@cloudflare/workers-types"]
+    "types": ["@cloudflare/workers-types"],
+    "incremental": true,
+    "tsBuildInfoFile": "../../.verify/tsc/pi-durable-samsung.tsbuildinfo"
   },
   "include": ["src/**/*.ts", "examples/**/*.ts"],
   "exclude": ["src/core/http-cache.ts"]

@@ -112,11 +112,10 @@ test("a redirecting buy page is fully cached: the second fetch makes no network 
 });
 
 test("after the TTL a conditional request is sent and a 304 revalidation reuses the body", async () => {
-  await withCache(1, async (c, server) => {
+  await withCache(0, async (c, server) => { // TTL 0: stored but already stale, so the next fetch revalidates without sleeping
     const first = await c.fetch(server.url("/land-expire"));
     const body1 = await first.text();
     assert.equal(getHttpCacheOutcome(first), "miss");
-    await new Promise((r) => setTimeout(r, 1200));
     const second = await c.fetch(server.url("/land-expire"));
     assert.equal(await second.text(), body1);
     assert.equal(second.status, 200);
@@ -155,12 +154,11 @@ test("the client reports an HTTP cache hit, does not count it as a request, and 
 });
 
 test("the client reports a 304 revalidation as a cache event and one request with status 304", async () => {
-  await withCache(1, async (c, server) => {
+  await withCache(0, async (c, server) => { // TTL 0: stored but already stale, so the next fetch revalidates without sleeping
     const events: SamsungEvent[] = [];
     const api = throughClient(c, server.port, (e) => void events.push(e));
     const land = "https://www.samsung.com/us/smartphones/galaxy-s26/expire/";
     const body = await api.text(land, undefined, "text/html");
-    await new Promise((r) => setTimeout(r, 1200));
     assert.equal(await api.text(land, undefined, "text/html"), body);
     const http = events.filter((e) => e.type === "cache" && e.layer === "http");
     assert.equal(http[1]?.type === "cache" && http[1].hit && http[1].revalidated, true);

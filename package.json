@@ -4,7 +4,7 @@
   "private": true,
   "description": "pi-durable codemode library for Samsung US product data, plus a persona-grounded QA benchmark for it",
   "type": "module",
-  "engines": { "node": ">=22.6" },
+  "engines": { "node": ">=22.8" },
   "packageManager": "bun@1.4.4",
   "workspaces": ["packages/pi-durable-samsung", "packages/samsung-bench"],
   "scripts": {

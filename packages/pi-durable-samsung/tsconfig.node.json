@@ -10,7 +10,9 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "target": "ES2022",
-    "types": ["node"]
+    "types": ["node"],
+    "incremental": true,
+    "tsBuildInfoFile": "../../.verify/tsc/pi-durable-samsung-node.tsbuildinfo"
   },
   "include": ["src/core/http-cache.ts", "src/core/http-cache-outcome.ts"]
 }

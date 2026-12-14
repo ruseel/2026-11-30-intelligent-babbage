@@ -101,7 +101,7 @@
   ],
   "scripts": {
     "check": "tsc -p . && tsc -p tsconfig.node.json",
-    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "test": "node --test --experimental-strip-types --experimental-test-isolation=none test/*.test.ts",
     "fixtures": "python3 scripts/make-fixtures.py",
     "declarations": "node --experimental-strip-types scripts/declarations.ts",
     "live": "node --experimental-strip-types scripts/live-check.ts",

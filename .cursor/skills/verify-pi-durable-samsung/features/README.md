@@ -5,7 +5,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 ## Baseline preconditions
 
 - Work from the monorepo root (the directory with `packages/pi-durable-samsung` and `packages/samsung-bench`).
-- Node `>= 22.6` and a completed `bun install`.
+- Node `>= 22.8` and a completed `bun install`.
 - `bun run verify:doctor` exits 0.
 - Do not drive a live samsung.com or model-API session as verification. The offline fixtures in `packages/pi-durable-samsung/test/fixtures` are the source of truth for these journeys.
 - Leave `PI_FAUX_CODE` and `PI_BASE_URL` unset so adapter tests cannot reach the network.

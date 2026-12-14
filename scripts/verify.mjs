@@ -33,7 +33,7 @@ function doctor() {
   const issues = [];
   const majorMinor = (v) => v.replace(/^v/, "").split(".").slice(0, 2).map(Number);
   const [maj, min] = majorMinor(process.version);
-  if (maj < 22 || (maj === 22 && min < 6)) issues.push(`Node ${process.version} is too old (need >= 22.6)`);
+  if (maj < 22 || (maj === 22 && min < 8)) issues.push(`Node ${process.version} is too old (need >= 22.8)`);
   const rootPkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   if (!Array.isArray(rootPkg.workspaces) || rootPkg.workspaces.length === 0) issues.push("root package.json has no workspaces");
   const pkgJson = (id) => join(root, "node_modules", ...id.split("/"), "package.json");

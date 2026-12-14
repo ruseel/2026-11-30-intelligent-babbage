@@ -17,7 +17,7 @@ There is no process to keep alive. From the repo root of this monorepo (`package
 bun install
 ```
 
-Ready means `bun install` exits 0 and `bun run verify:doctor` exits 0. Node must be `>= 22.6` (the repo's `engines` field; TypeScript is run with `--experimental-strip-types`). An empty data dir is not required. Do not start `bun run live`, `bun run ask`, or a real-model bench as part of launch; those hit samsung.com or a model API.
+Ready means `bun install` exits 0 and `bun run verify:doctor` exits 0. Node must be `>= 22.8` (the repo's `engines` field; TypeScript is run with `--experimental-strip-types`). An empty data dir is not required. Do not start `bun run live`, `bun run ask`, or a real-model bench as part of launch; those hit samsung.com or a model API.
 
 ## Doctor
 

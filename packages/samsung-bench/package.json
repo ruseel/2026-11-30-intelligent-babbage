@@ -5,7 +5,7 @@
   "description": "Persona-grounded QA benchmark for agents that answer questions about Samsung US Galaxy products (samsung.com/us).",
   "type": "module",
   "engines": {
-    "node": ">=22.6"
+    "node": ">=22.8"
   },
   "scripts": {
     "bench": "node --experimental-strip-types src/cli.ts all",
@@ -19,7 +19,7 @@
     "validate": "node --experimental-strip-types scripts/validate-tasks.ts",
     "refresh": "node --experimental-strip-types scripts/refresh-ground-truth.ts",
     "personas": "node --experimental-strip-types scripts/sample-personas.ts",
-    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "test": "node --test --experimental-strip-types --experimental-test-isolation=none test/*.test.ts",
     "check": "tsc -p .",
     "bench:kr": "node --experimental-strip-types src/cli.ts all --suite kr",
     "bench:kr:mock": "node --experimental-strip-types src/cli.ts all --suite kr --adapter mock:oracle --run-id kr-mock-oracle && node --experimental-strip-types src/cli.ts all --suite kr --adapter mock:naive --run-id kr-mock-naive",
