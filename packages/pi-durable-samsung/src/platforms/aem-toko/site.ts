@@ -629,6 +629,32 @@ export type AemTokoSite = {
  * buy page (404); both the A17 5G (SM-A176B, 128 GB, offer 259 €) and the A17 LTE (SM-A175F, 128 GB, offer 219 €)
  * per-SKU pages embed schema.org offers and Toko lists them PURCHASABLE inStock; there is no 256 GB A17. The Flip9 is
  * not sold: both /smartphones/galaxy-flip9/buy/ and /smartphones/galaxy-z-flip9/buy/ are 404s and it appears in no sitemap.
+ * IQ_KU, checked 2026-12-13: the Kurdish (Sorani) edition of the Iraq store (samsung.com/iq_ku/, ku-IQ, RTL).
+ * products/stockinfo answer on api.shop.samsung.com/…/v2/iq_ku, its own store code (the sa_en/ae_ar precedent, not
+ * the levant_ar/jo pattern); the buy pages' newBcStoreDomain is p1-smi-api-cdn.shop.samsung.com, which 403s for
+ * iq_ku. iq_ku is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices irq/iq_ku is a
+ * 404 (Resource not found) and gbr/iq_ku a 404 (StorePromoDetailsNotFound). Toko taxInfos carry iq-vat-tax 0 on
+ * every priced SKU (Iraq has no VAT). The Arabic mirror at /iq_ar/ is the same store: the same codes return the
+ * same prices, promotion prices and stock on /v2/iq_ar/ as on /v2/iq_ku/ (checked on S26, S26+, S26 Ultra and
+ * Flip7 codes; S26 FE and A57 codes are codeless on both), so the service reads only the Kurdish pages. The S26 /
+ * S26 Ultra / Flip7 family buy pages are listed only in top_sitemap.xml (19 /buy/ URLs); per-SKU pages are in
+ * im-sitemap.xml. The S26 page (group 14782, 22 SKUs) sells S26 and S26+ as OPT-015 options: S26 256 GB is
+ * 1,885,000 IQD, all six colours outOfStock; S26 512 GB Black / Silver Shadow / Pink Gold is 2,000,000 IQD with
+ * promotion 1,435,000 IQD inStock (Sky Blue / Cobalt Violet / White unpriced); S26+ 256 GB has no price at all
+ * (four colours, Toko codeless); S26+ 512 GB Pink Gold / Silver Shadow / Cobalt Violet / Black is 2,220,000 IQD
+ * inStock (Sky Blue / White unpriced). The S26 Ultra (group 14789, 16 SKUs) prices 512 GB at 2,494,000 IQD with
+ * promotion 1,880,000 IQD (Black outOfStock, the other five colours inStock) and 1 TB Pink Gold / Silver Shadow /
+ * Cobalt Violet / Black at 3,010,000 IQD inStock (Sky Blue / White unpriced); 256 GB has no price at all. The
+ * Flip7 (group 13789, 8 SKUs) prices 256 GB Blue Shadow / Jetblack at 1,570,000 IQD with promotion 1,230,000 IQD
+ * and 512 GB Blue Shadow / Jetblack / Mint at 1,804,000 IQD with promotion 1,333,000 IQD, all inStock; Coralred
+ * is unpriced at both storages and Mint 256 GB is unpriced. The S26 FE, A57 5G and A17 5G / A17 have no family buy
+ * page at all (404): their per-SKU pages embed a schema.org Product with no offer (the A57 per-SKU /buy/ URL
+ * 301-redirects to samsung.com/us/), and Toko carries no entry for any of their codes, so none of them has an
+ * online price. The Flip8 and Flip9 are not sold in Iraq at all: family and buy pages are 404 and they have zero
+ * sitemap entries; the newest Flip with a buy page is the Flip7. eipUse is N on the checked pages and Toko
+ * carries no lowestInstallmentAmount. Since 2026-12-13 Akamai broadly 403s this VM's IP on samsung.com and
+ * api.shop.samsung.com, so the iq_ku snapshot and raw cross-check were built offline from the 2026-12-13 raw
+ * capture; a live re-check is still owed when the block lifts.
  */
 export const AEM_TOKO_SITES = {
   jp: { siteCode: "jp", pageRoot: "https://www.samsung.com/jp/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "gpv", origin: "https://p1.ecom.samsung.com", country: "jpn" } },
@@ -690,6 +716,7 @@ export const AEM_TOKO_SITES = {
   gr: { siteCode: "gr", pageRoot: "https://www.samsung.com/gr/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "gr is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices grc/gr, gr/gr and gbr/gr are 404s" }, extraSitemaps: ["top_sitemap.xml"] },
   hu: { siteCode: "hu", pageRoot: "https://www.samsung.com/hu/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "hu is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices hun/hu is a 404 (Resource not found) and gbr/hu a 404 (Resource not found)" }, extraSitemaps: ["top_sitemap.xml"] },
   levant: { siteCode: "levant", pageRoot: "https://www.samsung.com/levant/", tokoOrigin: "https://api.shop.samsung.com", tokoSiteCode: "jo", tradeIn: { kind: "none", reason: "levant is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices jor/jo is a 404 (UnknownResourceError) on one run and a 403 on another, gbr/jo a 403/404, and p1.ecom jor a 404 (TradeInDeviceNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
+  iq_ku: { siteCode: "iq_ku", pageRoot: "https://www.samsung.com/iq_ku/", tokoOrigin: "https://api.shop.samsung.com", tradeIn: { kind: "none", reason: "iq_ku is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); GPV sku-devices irq/iq_ku is a 404 (Resource not found) and gbr/iq_ku a 404 (StorePromoDetailsNotFound)" }, extraSitemaps: ["top_sitemap.xml"] },
 } as const satisfies Record<string, AemTokoSite>;
 
 /**

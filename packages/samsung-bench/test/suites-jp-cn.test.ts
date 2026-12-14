@@ -18,7 +18,7 @@ const SUITE = {
 } as const;
 
 test("jp and cn are separate suites: their own dirs, not in us, kr or all", () => {
-  assert.deepEqual(SUITE_NAMES, ["us", "kr", "jp", "cn", "ca", "ca_fr", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "ch_fr", "sa", "sa_en", "uk", "br", "id", "nl", "pl", "be", "be_fr", "se", "ie", "ae", "ae_ar", "at", "no", "sg", "ph", "vn", "my", "hk", "hk_en", "za", "ro", "pk", "th", "co", "tw", "ar", "dk", "fi", "cz", "pe", "n_africa", "eg", "cl", "pt", "kz", "hr", "lt", "levant_ar", "gr", "hu", "ua", "latin", "si", "levant", "lv", "ee"]);
+  assert.deepEqual(SUITE_NAMES, ["us", "kr", "jp", "cn", "ca", "ca_fr", "de", "fr", "il", "in", "it", "mx", "es", "au", "tr", "ch", "ch_fr", "sa", "sa_en", "uk", "br", "id", "nl", "pl", "be", "be_fr", "se", "ie", "ae", "ae_ar", "at", "no", "sg", "ph", "vn", "my", "hk", "hk_en", "za", "ro", "pk", "th", "co", "tw", "ar", "dk", "fi", "cz", "pe", "n_africa", "eg", "cl", "pt", "kz", "hr", "lt", "levant_ar", "gr", "hu", "ua", "latin", "si", "levant", "lv", "ee", "iq_ku"]);
   assert.equal(loadSuite(ROOT, "jp").length, 7);
   assert.equal(loadSuite(ROOT, "cn").length, 7);
   assert.equal(loadSuite(ROOT, "all").length, 81, "all stays the us + kr baseline");

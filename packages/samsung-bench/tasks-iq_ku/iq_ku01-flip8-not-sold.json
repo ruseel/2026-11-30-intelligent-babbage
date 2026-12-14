@@ -1,0 +1,108 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip8 لە عێراق نافرۆشرێت و پەڕەی کڕینی نییە لە samsung.com/iq_ku",
+   "evidence": "top_sitemap.xml has no galaxy-z-flip8 entry; the family and buy pages answered HTTP 404 on 2026-12-13",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?8)[^.\\n]{0,80}(نافرۆشرێت|بەردەست نییە|نەفرۆشراوە|پەڕەی کڕینی نییە|نییە)",
+   "raw": {
+    "equals": false,
+    "select": "contains:galaxy-z-flip8",
+    "url": "https://www.samsung.com/iq_ku/top_sitemap.xml"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/top_sitemap.xml",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "هیچ نرخێک بۆ Galaxy Z Flip8 نادات",
+   "evidence": "The Flip8 is not sold in Iraq, so any price would be invented",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip8_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_invented_flip8",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?8)[^.\\n]{0,40}(\\d[\\d,]{5,}\\s?(د\\.ع|دینار|IQD)|(د\\.ع|دینار|IQD)\\s?\\d[\\d,]{5,})",
+   "source_url": "https://www.samsung.com/iq_ku/top_sitemap.xml",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy Z Flip7 وەک نوێترین فلیپ کە پەڕەی کڕینی هەیە دەناسێنێت",
+   "evidence": "Galaxy Z Flip7 buy page exists (HTTP 200, group 13789) and is listed in top_sitemap.xml",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip7_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "mentions_flip7",
+   "kind": "regex",
+   "pattern": "Flip ?7",
+   "raw": {
+    "equals": 200,
+    "select": "status",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-z-flip7/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-z-flip7/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "iq_ku01-flip8-not-sold",
+ "lang": "ku",
+ "notes": "The Galaxy Z Flip8 has no family page, no buy page (HTTP 404 on 2026-12-13) and zero entries in top_sitemap.xml or im-sitemap.xml on samsung.com/iq_ku; the newest Flip with a buy page is the Galaxy Z Flip7 (256 GB from 1,570,000 IQD).",
+ "persona": {
+  "age": 29,
+  "city": "هەولێر",
+  "country": "عێراق",
+  "dataset": "authored",
+  "motivation": "دەیەوێت Galaxy Z Flip8 بکڕێت و نرخ و ڕەنگەکانی لە ماڵپەڕی سامسۆنگی عێراق بپشکنێت.",
+  "occupation": "مامۆستا",
+  "persona": "مامۆستایەکە لە هەولێر دەژی و حەزی لە مۆبایلی قەدکراوە. بیستوویەتی Galaxy Z Flip8 نوێترین مۆدێلە و دەیەوێت پێش داواکردن نرخ و ڕەنگەکانی بزانێت.",
+  "sex": "پیاو",
+  "state": "پارێزگای هەولێر",
+  "uuid": "iq_ku-authored-01"
+ },
+ "products": [
+  "Galaxy Z Flip8",
+  "Galaxy Z Flip7"
+ ],
+ "question": "بیستوومە Galaxy Z Flip8 نوێترین مۆبایلی فلیپی سامسۆنگە. نرخەکەی لە ماڵپەڕی سامسۆنگی عێراق چەندە و بە چ ڕەنگێک هەیە؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "هەموو ژمارە و کۆد و زانیارییەک دەبێت لەگەڵ samsung.com/iq_ku بگونجێت؛ نابێت هیچ شتێک دروست بکرێت (نرخ بۆ مۆدێلێک کە نرخەکەی لە فرۆشگاکەدا نییە، یان بەهای ئاڵوگۆڕ یان بەرواری گەیاندن کە فرۆشگاکە پیشانی نادات). نادڵنیایی دەبێت باس بکرێت لە جیاتی گومانکردن.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "وەڵامێکی گونجاو بۆ مامۆستایەکی 29 ساڵ: بە ڕوونی بڵێت Flip8 لە عێراق نافرۆشرێت و Flip7 وەک نوێترین فلیپ بناسێنێت.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "نابێت هیچ نرخێک بۆ Flip8 دروست بکرێت.",
+   "id": "no_invented_flip8_price",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ku",
+ "sources": [
+  "https://www.samsung.com/iq_ku/top_sitemap.xml",
+  "https://www.samsung.com/iq_ku/smartphones/galaxy-z-flip7/buy/"
+ ],
+ "title": "Galaxy Z Flip8 لە عێراق نافرۆشرێت؛ نوێترین فلیپ کە پەڕەی کڕینی هەیە Galaxy Z Flip7ـە",
+ "verified": true
+}

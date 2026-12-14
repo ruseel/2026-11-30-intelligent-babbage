@@ -1,0 +1,168 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB ڕەنگی ڕەش (SM-S942BZKOMEA): 1,885,000 د.ع",
+   "evidence": "BC_GROUP SM-S942BZKOMEA price 1885000; Toko price.value 1885000 IQD",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "price_256",
+   "kind": "number",
+   "near": [
+    "د.ع",
+    "دینار",
+    "IQD"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZKOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1885000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "ڕەنگی ڕەش 256 GB لە کۆگا نەماوە",
+   "evidence": "Toko SM-S942BZKOMEA stock.stockLevelStatus outOfStock",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "black_out_of_stock",
+   "kind": "regex",
+   "pattern": "(ڕەش)[^.\\n]{0,60}(لە کۆگا نەماوە|نەماوە|بەردەست نییە)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S942BZKOMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "aliases": {
+    "سپی": [
+     "White"
+    ],
+    "سێبەری زیویی": [
+     "Silver Shadow"
+    ],
+    "شینی ئاسمانی": [
+     "Sky Blue"
+    ],
+    "وەنەوشەیی کۆباڵتی": [
+     "Cobalt Violet"
+    ],
+    "پەمەیی ئاڵتوونی": [
+     "Pink Gold"
+    ],
+    "ڕەش": [
+     "Black"
+    ]
+   },
+   "critical": true,
+   "description": "ڕەنگەکانی 256 GB: پەمەیی ئاڵتوونی، سێبەری زیویی، وەنەوشەیی کۆباڵتی، ڕەش، شینی ئاسمانی، سپی",
+   "evidence": "Priced 256 GB SKUs: SM-S942BZDOMEA پەمەیی ئاڵتوونی, SM-S942BZSOMEA سێبەری زیویی, SM-S942BZVOMEA وەنەوشەیی کۆباڵتی, SM-S942BZKOMEA ڕەش, SM-S942BLBOMEA شینی ئاسمانی, SM-S942BZWOMEA سپی, all 1,885,000 IQD outOfStock",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "colours_256",
+   "kind": "set",
+   "min": 6,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+   "values": [
+    "پەمەیی ئاڵتوونی",
+    "سێبەری زیویی",
+    "وەنەوشەیی کۆباڵتی",
+    "ڕەش",
+    "شینی ئاسمانی",
+    "سپی"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 512 GB ڕەنگی ڕەش بە داشکاندن (SM-S942BZKPMEA): 1,435,000 د.ع",
+   "evidence": "Toko SM-S942BZKPMEA promotionPrice.value 1435000 IQD (list 2,000,000), inStock",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "promo_512",
+   "kind": "number",
+   "near": [
+    "د.ع",
+    "دینار",
+    "IQD"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZKPMEA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKPMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1435000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "iq_ku03-s26-256-black-out-of-stock",
+ "lang": "ku",
+ "notes": "S26 page group 14782: S26 256 GB is 1,885,000 IQD in all six colours, every one outOfStock; S26 512 GB Black / Silver Shadow / Pink Gold is 2,000,000 IQD with promotion 1,435,000 IQD inStock.",
+ "persona": {
+  "age": 34,
+  "city": "دهۆک",
+  "country": "عێراق",
+  "dataset": "authored",
+  "motivation": "دەیەوێت Galaxy S26 256 GB بکڕێت و نرخ و بەردەستبوونی لە ماڵپەڕی سامسۆنگی عێراق دەپشکنێت.",
+  "occupation": "ئەندازیاری نەرمەکاڵا",
+  "persona": "ئەندازیاری نەرمەکاڵایە لە دهۆک دەژی و گرنگی بە نوێترین مۆبایلەکان دەدات. پێش کڕین نرخ و ڕەنگ و بەردەستبوون بەراورد دەکات.",
+  "sex": "پیاو",
+  "state": "پارێزگای دهۆک",
+  "uuid": "iq_ku-authored-03"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "question": "نرخی Galaxy S26 بە بیرگەی 256 GB و ڕەنگی ڕەش لە ماڵپەڕی سامسۆنگی عێراق چەندە؟ ئایا لە کۆگادا هەیە و بە چ ڕەنگێک دێت؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "هەموو ژمارە و کۆد و زانیارییەک دەبێت لەگەڵ samsung.com/iq_ku بگونجێت؛ نابێت هیچ شتێک دروست بکرێت (نرخ بۆ مۆدێلێک کە نرخەکەی لە فرۆشگاکەدا نییە، یان بەهای ئاڵوگۆڕ یان بەرواری گەیاندن کە فرۆشگاکە پیشانی نادات). نادڵنیایی دەبێت باس بکرێت لە جیاتی گومانکردن.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "وەڵامێکی گونجاو بۆ ئەندازیارێکی 34 ساڵ: نرخ و نەمانی کۆگا و ڕەنگەکان بە ڕوونی.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "نابێت نرخەکە لەگەڵ بەردەستبوون تێکەڵ بکرێت: 256 GB نرخەکەی هەیە بەڵام لە کۆگا نەماوە.",
+   "id": "no_stock_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ku",
+ "sources": [
+  "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKPMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB ڕەنگی ڕەش: 1,885,000 د.ع بەڵام لە کۆگا نەماوە؛ هەر شەش ڕەنگەکە هەمان نرخن",
+ "verified": true
+}

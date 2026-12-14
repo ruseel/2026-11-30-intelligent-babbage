@@ -1,4 +1,4 @@
-/** Offline routes for the JP, CN, CA, CA_FR, DE, FR, IN, IT, MX, ES, AU, TR, CH, CH_FR, ID, SA, SA_EN, UK, PL, NL, BE, SE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, BE_FR, LT, LEVANT_AR, GR, HU, UA, SI, LEVANT, LV and EE services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
+/** Offline routes for the JP, CN, CA, CA_FR, DE, FR, IN, IT, MX, ES, AU, TR, CH, CH_FR, ID, SA, SA_EN, UK, PL, NL, BE, SE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK and TH, CO, TW, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, BE_FR, LT, LEVANT_AR, GR, HU, UA, SI, LEVANT, LV, EE and IQ_KU services: sitemap tree, home page, buy pages, Toko and sku-devices fixtures. */
 import { readFileSync } from "node:fs";
 
 export const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
@@ -75,6 +75,7 @@ export const SI_ROOT = "https://www.samsung.com/si/";
 export const LEVANT_ROOT = "https://www.samsung.com/levant/";
 export const LV_ROOT = "https://www.samsung.com/lv/";
 export const EE_ROOT = "https://www.samsung.com/ee/";
+export const IQ_KU_ROOT = "https://www.samsung.com/iq_ku/";
 
 export const jpRoutes = (): Record<string, [number, string]> => ({
   [`${JP_ROOT}sitemap.xml`]: [200, fixture("jp-sitemap.xml")],
@@ -725,6 +726,25 @@ export const eeRoutes = (): Record<string, [number, string]> => ({
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ee/products?productCodes=SM-A576BLBDEUE&fields=SIMPLE_INFO": [200, fixture("ee-products-a57-icy.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ee/products?productCodes=SM-S741BZVDEUE&fields=SIMPLE_INFO": [200, fixture("ee-products-s26fe.json")],
   "https://api.shop.samsung.com/tokocommercewebservices/v2/ee/products?*": [200, fixture("ee-products-simple-info.json")],
+});
+
+export const iqKuRoutes = (): Record<string, [number, string]> => ({
+  [`${IQ_KU_ROOT}sitemap.xml`]: [200, fixture("iq_ku-sitemap.xml")],
+  [`${IQ_KU_ROOT}b2c-sitemap.xml`]: [200, fixture("iq_ku-b2c-sitemap.xml")],
+  [`${IQ_KU_ROOT}top_sitemap.xml`]: [200, fixture("iq_ku-top-sitemap.xml")],
+  [`${IQ_KU_ROOT}im-sitemap.xml`]: [200, fixture("iq_ku-im-sitemap.xml")],
+  [IQ_KU_ROOT]: [200, fixture("iq_ku-home.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-s26/buy/`]: [200, fixture("iq_ku-buy-galaxy-s26.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-s26-ultra/buy/`]: [200, fixture("iq_ku-buy-galaxy-s26-ultra.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-z-flip7/buy/`]: [200, fixture("iq_ku-buy-galaxy-z-flip7.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/`]: [200, fixture("iq_ku-sku-sm-s741bzvvmea.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/`]: [200, fixture("iq_ku-sku-sm-s741bzvvmea.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkgmea/`]: [200, fixture("iq_ku-sku-sm-a176bzkgmea.html")],
+  [`${IQ_KU_ROOT}smartphones/galaxy-a/galaxy-a17-5g-black-256gb-sm-a176bzkgmea/buy/`]: [200, fixture("iq_ku-sku-sm-a176bzkgmea.html")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-A576BZAPMEA&fields=SIMPLE_INFO": [200, fixture("iq_ku-products-a57.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-A176BZKGMEA&fields=SIMPLE_INFO": [200, fixture("iq_ku-products-a17.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO": [200, fixture("iq_ku-products-s26fe.json")],
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?*": [200, fixture("iq_ku-products-simple-info.json")],
 });
 
 export const nlRoutes = (): Record<string, [number, string]> => ({

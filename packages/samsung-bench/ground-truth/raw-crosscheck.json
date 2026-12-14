@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:29:30.079Z",
+  "generatedAt": "2026-12-14T07:45:45.392Z",
   "entries": {
     "au01-flip8-mint-256-low-stock/colors_256_priced": {
       "suite": "au",
@@ -17815,6 +17815,226 @@
       "status": 200,
       "sha256": "dc4ea7ac9cfaecd6a78c01bb02bfee378686acfd29c520dacbeec2d0924200f4",
       "fetchedAt": "2026-12-13T00:37:03.185Z"
+    },
+    "iq_ku01-flip8-not-sold/mentions_flip7": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-z-flip7/buy/",
+      "select": "status",
+      "expected": 200,
+      "got": 200,
+      "ok": true,
+      "status": 200,
+      "sha256": "1bd2ee89834b854acb129e7fccdadcb17e60379b672fe4a1fcdef2f1a6fa63ff",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku01-flip8-not-sold/not_found": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/top_sitemap.xml",
+      "select": "contains:galaxy-z-flip8",
+      "expected": false,
+      "got": false,
+      "ok": true,
+      "status": 200,
+      "sha256": "f7c6f622954f0a53df5ddd0693c5ac58908d87aa7b580606750cf432fe45feee",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku02-s26plus-256-cobalt-violet-no-price/no_invented_price": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S947BZVIMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "0fe42478c6e3ac23a99ab00b1823dcf10ff603a0112d3a7145429ea9a63fe57d",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku02-s26plus-256-cobalt-violet-no-price/no_page_price": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+      "select": "bc.sku.SM-S947BZVIMEA.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "0fe42478c6e3ac23a99ab00b1823dcf10ff603a0112d3a7145429ea9a63fe57d",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku02-s26plus-256-cobalt-violet-no-price/price_512": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZDOMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S947BZDOMEA.price.value",
+      "expected": 2220000,
+      "got": 2220000,
+      "ok": true,
+      "status": 200,
+      "sha256": "202978b83cd44d3dc4cc8104b4d3c99d24c925147dd45d2a20e800be8e3d3edc",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku02-s26plus-256-cobalt-violet-no-price/toko_unknown": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZVIMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S947BZVIMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "202978b83cd44d3dc4cc8104b4d3c99d24c925147dd45d2a20e800be8e3d3edc",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku03-s26-256-black-out-of-stock/black_out_of_stock": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZKOMEA.stock.stockLevelStatus",
+      "expected": "outOfStock",
+      "got": "outOfStock",
+      "ok": true,
+      "status": 200,
+      "sha256": "4a910e77d578bb547c99211a9b5dd65b0f25a51442a55fd3259f80433f8771b8",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku03-s26-256-black-out-of-stock/price_256": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKOMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZKOMEA.price.value",
+      "expected": 1885000,
+      "got": 1885000,
+      "ok": true,
+      "status": 200,
+      "sha256": "4a910e77d578bb547c99211a9b5dd65b0f25a51442a55fd3259f80433f8771b8",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku03-s26-256-black-out-of-stock/promo_512": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S942BZKPMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S942BZKPMEA.promotionPrice.value",
+      "expected": 1435000,
+      "got": 1435000,
+      "ok": true,
+      "status": 200,
+      "sha256": "4a910e77d578bb547c99211a9b5dd65b0f25a51442a55fd3259f80433f8771b8",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku04-s26fe-256-no-price/no_invented_price": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/",
+      "select": "ld.offers.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "e45dbc18b5184b28604ddb8ac67766bea45add3f5478403b9ec3abe3ae18d97e",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku04-s26fe-256-no-price/no_page_price": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/",
+      "select": "ld.offers.price",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "e45dbc18b5184b28604ddb8ac67766bea45add3f5478403b9ec3abe3ae18d97e",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku04-s26fe-256-no-price/toko_unknown": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-S741BZVVMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "2ecb2a6bfbbef3f24c345a6ce60bec3a5f9517f0b3abb2cf909874ba4e6daca9",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku05-a57-256-no-price/no_invented_price": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-A576BZAPMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZAPMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "fb05b7b406feeb3dc98b71e1be8b32a2251b3d38652d85aa320493bc0ee97e1a",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku05-a57-256-no-price/no_price": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-A576BZAPMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-A576BZAPMEA.code",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "fb05b7b406feeb3dc98b71e1be8b32a2251b3d38652d85aa320493bc0ee97e1a",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku05-a57-256-no-price/sku_pages_exist": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/im-sitemap.xml",
+      "select": "contains:galaxy-a57-5g-awesome-gray-256gb-sm-a576bzapmea",
+      "expected": true,
+      "got": true,
+      "ok": true,
+      "status": 200,
+      "sha256": "a3891ff57b77990d9077d75b97efa9dd1fe97432f3ebb9fecf0750f610a14f27",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku06-s26-trade-in-no-quote/no_tradein_text": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+      "select": "bc.tradeInText",
+      "expected": null,
+      "got": null,
+      "ok": true,
+      "status": 200,
+      "sha256": "0fe42478c6e3ac23a99ab00b1823dcf10ff603a0112d3a7145429ea9a63fe57d",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku06-s26-trade-in-no-quote/tradein_off": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+      "select": "bc.tradeinUse",
+      "expected": "N",
+      "got": "N",
+      "ok": true,
+      "status": 200,
+      "sha256": "0fe42478c6e3ac23a99ab00b1823dcf10ff603a0112d3a7145429ea9a63fe57d",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku07-flip9-not-sold/flip7_price": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-F766BZKAMEA.price.value",
+      "expected": 1570000,
+      "got": 1570000,
+      "ok": true,
+      "status": 200,
+      "sha256": "261ea87ef5139e14323046debc65f1a5e6c7674635dce710605c027aec82f2b1",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku07-flip9-not-sold/flip7_promo": {
+      "suite": "iq_ku",
+      "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO",
+      "select": "toko.SM-F766BZKAMEA.promotionPrice.value",
+      "expected": 1230000,
+      "got": 1230000,
+      "ok": true,
+      "status": 200,
+      "sha256": "261ea87ef5139e14323046debc65f1a5e6c7674635dce710605c027aec82f2b1",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
+    },
+    "iq_ku07-flip9-not-sold/not_found": {
+      "suite": "iq_ku",
+      "url": "https://www.samsung.com/iq_ku/top_sitemap.xml",
+      "select": "contains:galaxy-z-flip9",
+      "expected": false,
+      "got": false,
+      "ok": true,
+      "status": 200,
+      "sha256": "f7c6f622954f0a53df5ddd0693c5ac58908d87aa7b580606750cf432fe45feee",
+      "fetchedAt": "2026-12-12T23:47:00.000Z"
     }
   }
 }

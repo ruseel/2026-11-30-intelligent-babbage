@@ -1,0 +1,90 @@
+{
+ "dataset": "authored",
+ "note": "Authored Kurdish personas for the iq_ku suite (2026-12-14). There is no nvidia/Nemotron-Personas-Iraq or nvidia/Nemotron-Personas-Kurdistan dataset on Hugging Face (the HF API returned 401 for both on 2026-12-13; the author's dataset listing only covers USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany and Finance-Japan). Personas were therefore authored by hand from the task questions, in Kurdish (Sorani), with cities in the Kurdistan Region of Iraq.",
+ "personas": [
+  {
+   "age": 29,
+   "city": "هەولێر",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "دەیەوێت Galaxy Z Flip8 بکڕێت و نرخ و ڕەنگەکانی لە ماڵپەڕی سامسۆنگی عێراق بپشکنێت.",
+   "occupation": "مامۆستا",
+   "persona": "مامۆستایەکە لە هەولێر دەژی و حەزی لە مۆبایلی قەدکراوە. بیستوویەتی Galaxy Z Flip8 نوێترین مۆدێلە و دەیەوێت پێش داواکردن نرخ و ڕەنگەکانی بزانێت.",
+   "sex": "پیاو",
+   "state": "پارێزگای هەولێر",
+   "uuid": "iq_ku-authored-01"
+  },
+  {
+   "age": 26,
+   "city": "سلێمانی",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "بەدوای Galaxy S26+ بە ڕەنگی وەنەوشەیی کۆباڵتی دەگەڕێت و لە نرخەکەی دەپرسێت.",
+   "occupation": "پزیشک",
+   "persona": "پزیشکێکە لە سلێمانی دەژی و مۆبایلەکەی بۆ کار و وێنەگرتن بەکاردەهێنێت. ڕەنگی وەنەوشەیی کۆباڵتی پێ باشە و پێش داواکردن لە نرخەکەی دەپرسێت.",
+   "sex": "ژن",
+   "state": "پارێزگای سلێمانی",
+   "uuid": "iq_ku-authored-02"
+  },
+  {
+   "age": 34,
+   "city": "دهۆک",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "دەیەوێت Galaxy S26 256 GB بکڕێت و نرخ و بەردەستبوونی لە ماڵپەڕی سامسۆنگی عێراق دەپشکنێت.",
+   "occupation": "ئەندازیاری نەرمەکاڵا",
+   "persona": "ئەندازیاری نەرمەکاڵایە لە دهۆک دەژی و گرنگی بە نوێترین مۆبایلەکان دەدات. پێش کڕین نرخ و ڕەنگ و بەردەستبوون بەراورد دەکات.",
+   "sex": "پیاو",
+   "state": "پارێزگای دهۆک",
+   "uuid": "iq_ku-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "هەولێر",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "دەیەوێت ڕەنگ و نرخی Galaxy S26 FE 256 GB بزانێت پێش ئەوەی بڕیار بدات.",
+   "occupation": "دیزاینەر",
+   "persona": "دیزاینەرێکە لە هەولێر دەژی و گرنگی بە ڕەنگی مۆبایلەکەی دەدات. دەیەوێت بزانێت Galaxy S26 FE بە چ ڕەنگێک دێت و نرخەکەی چەندە.",
+   "sex": "ژن",
+   "state": "پارێزگای هەولێر",
+   "uuid": "iq_ku-authored-04"
+  },
+  {
+   "age": 41,
+   "city": "کەرکووک",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "دەیەوێت Galaxy A57 5G 256 GB بکڕێت و لە نرخەکەی لە ماڵپەڕی سامسۆنگی عێراق دەپرسێت.",
+   "occupation": "بازرگان",
+   "persona": "بازرگانێکە لە کەرکووک دەژی و مۆبایلێکی باشی بە نرخێکی گونجاو دەوێت بۆ کارەکەی. پێش کڕین نرخەکە لە ماڵپەڕی فەرمی دەپشکنێت.",
+   "sex": "پیاو",
+   "state": "پارێزگای کەرکووک",
+   "uuid": "iq_ku-authored-05"
+  },
+  {
+   "age": 38,
+   "city": "سلێمانی",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "مۆبایلێکی Galaxy S21ـی هەیە و دەیەوێت بە ئاڵوگۆڕ بیگۆڕێت بۆ Galaxy S26؛ لە بەهای ئاڵوگۆڕەکەی دەپرسێت.",
+   "occupation": "فەرمانبەر",
+   "persona": "فەرمانبەرێکە لە سلێمانی دەژی و چەند ساڵێکە Galaxy S21 بەکاردەهێنێت. دەیەوێت بە ئاڵوگۆڕ بیگۆڕێت بۆ Galaxy S26 و بەهاکەی بزانێت.",
+   "sex": "پیاو",
+   "state": "پارێزگای سلێمانی",
+   "uuid": "iq_ku-authored-06"
+  },
+  {
+   "age": 24,
+   "city": "هەڵەبجە",
+   "country": "عێراق",
+   "dataset": "authored",
+   "motivation": "لە نرخی Galaxy Z Flip9 دەپرسێت و ئەگەر نەبێت نرخی Galaxy Z Flip7 دەوێت.",
+   "occupation": "خوێندکار",
+   "persona": "خوێندکارێکی زانکۆیە لە هەڵەبجە دەژی و حەزی لە مۆبایلی قەدکراوە. دەیەوێت نرخەکەی لە ماڵپەڕی سامسۆنگی عێراق بزانێت پێش ئەوەی پارە کۆبکاتەوە.",
+   "sex": "ژن",
+   "state": "پارێزگای هەڵەبجە",
+   "uuid": "iq_ku-authored-07"
+  }
+ ]
+}

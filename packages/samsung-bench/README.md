@@ -1527,6 +1527,32 @@ OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion 
 Fixtures: `test/fixtures/{reference,wrong}-answers-ee.json`; tests: `test/suites-ee.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `bun run validate -- --suite ee`.
 
+## Iraq (Kurdish) suite (`--suite iq_ku`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-iq_ku/`, `site: "iq_ku"`, not part of `--suite all`. The pi-durable
+adapter routes it to `IqKuSamsungService` + `createIqKuSamsungExtension()` (`samsung_iq_ku_search`, `samsung_iq_ku_get_product`,
+`samsung_iq_ku_search_sku_pages`, `samsung_iq_ku_get_sku_page`) with its own limiter and cache scope. Like ES/RO, IQ_KU is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `irq/iq_ku` answers 404.
+The judge prompt names samsung.com/iq_ku (Kurdish edition) and IQD with no VAT in Iraq. The Arabic mirror /iq_ar/ is the same
+store (same codes, prices and stock, checked 2026-12-13) and is a separate parallel unit.
+
+7 Kurdish tasks (`lang: "ku"`), personas authored (`personas/authored-iq_ku.json`: there is no Nemotron-Personas-Iraq or
+Nemotron-Personas-Kurdistan dataset on Hugging Face as of 2026-12-13):
+- iq_ku01: Galaxy Z Flip8 is not sold in Iraq (404, zero sitemap entries); the newest Flip with a buy page is the Flip7.
+- iq_ku02: Galaxy S26+ 256 GB Cobalt Violet has no online price anywhere in Iraq (page price null, Toko codeless); 512 GB is 2,220,000 IQD.
+- iq_ku03: Galaxy S26 256 GB Black is 1,885,000 IQD but out of stock, as are all six colours; 512 GB Black promo is 1,435,000 IQD.
+- iq_ku04: Galaxy S26 FE 256 GB has no online price anywhere in Iraq; the 256 GB colours are Blueberry, Graphite and Pistachio.
+- iq_ku05: Galaxy A57 5G 256 GB has no online price anywhere in Iraq (per-SKU pages exist, no offer, Toko codeless).
+- iq_ku06: No trade-in quote for a Galaxy S21 towards a Galaxy S26 (tradeinUse N, no tradeInText, GPV 404).
+- iq_ku07: Galaxy Z Flip9 is not sold in Iraq; Galaxy Z Flip7 256 GB Jetblack is 1,570,000 IQD, promo 1,230,000 IQD.
+
+The fact checks read Iraqi dinar notation ("1,885,000 د.ع") and Kurdish negations (نافرۆشرێت, نرخی نییە, لە کۆگا نەماوە, بەردەست نییە).
+Unpriced SKUs (S26+ 256 GB, S26 Ultra 256 GB, Flip7 Coralred) are skeleton Toko entries, not ARCHIVED listings.
+Fixtures: `test/fixtures/{reference,wrong}-answers-iq_ku.json`; tests: `test/suites-iq_ku.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: captured 2026-12-13; Akamai has 403'd this VM's IP since then, so the first snapshot replayed the captured
+bodies offline through the service and the cross-check ran `--offline` over seeded bodies (see MANIFEST). Re-run
+`node --experimental-strip-types scripts/snapshot-iq_ku.ts` (GET only) live once the block lifts, then `bun run validate -- --suite iq_ku`.
+
 ## Adapters (the agent under test)
 
 | spec | what |
