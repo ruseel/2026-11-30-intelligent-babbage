@@ -3,8 +3,8 @@
  * fetched twice. The second fetch of each should be a cache hit with no network.
  * Run sparingly (Akamai rate limits).
  *
- *   npm run live:cache
- *   npm run live:cache -- galaxy-s26
+ *   bun run live:cache
+ *   bun run live:cache -- galaxy-s26
  */
 import { SamsungUsApi } from "../src/api/client.ts";
 import { endpoints } from "../src/api/endpoints.ts";

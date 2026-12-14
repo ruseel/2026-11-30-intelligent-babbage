@@ -52,8 +52,8 @@ samsung-bench/
   ground-truth/raw-br/           NOT COMMITTED (Samsung content): BR service snapshots; scripts/snapshot-br.ts
   ground-truth/raw-es/           NOT COMMITTED (Samsung content): ES service snapshots; scripts/snapshot-es.ts
   ground-truth/raw-ie/           NOT COMMITTED (Samsung content): IE service snapshots; scripts/snapshot-ie.ts
-  ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `npm run snapshot:kr`
-  ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `npm run refresh -- --write`
+  ground-truth/raw-kr/           NOT COMMITTED (Samsung content): SamsungService snapshots for the kr ground truth; `bun run snapshot:kr`
+  ground-truth/raw/              NOT COMMITTED (Samsung content): fetched evidence; `bun run refresh -- --write`
   ground-truth/MANIFEST.md       sources, fetch times, cross-checks, unverified + volatile facts
   ground-truth/raw-crosscheck.json  jp/cn/ca/de/fr/in/it/mx/au/tr/uk/br/es/ie fact values re-read from plain GETs, without the tool under test; scripts/crosscheck-raw.ts
   src/types.ts                   task / fact / transcript / result types
@@ -79,12 +79,12 @@ samsung-bench/
 Node ≥ 22.6 (uses `--experimental-strip-types`; no build step). Runtime packages are the workspace `pi-durable-samsung` library and the `@earendil-works/pi-*` packages.
 
 ```sh
-# from the repo root: npm install, then either `npm run <script> -w samsung-bench` or cd packages/samsung-bench
+# from the repo root: bun install, then either `bun run --filter samsung-bench <script>` or cd packages/samsung-bench
 cd packages/samsung-bench
-npm run validate && npm test     # task sanity + unit tests (offline)
-npm run bench:mock               # oracle + naive mocks end to end (offline)
+bun run validate && bun run test     # task sanity + unit tests (offline)
+bun run bench:mock               # oracle + naive mocks end to end (offline)
 node --experimental-strip-types src/cli.ts all --adapter pi-retrieval --concurrency 1   # library, no LLM (network)
-# the real agent (default model: Fireworks DeepSeek V4.1 Flash). Or from the repo root: npm run eval -- --suite kr
+# the real agent (default model: Fireworks DeepSeek V4.1 Flash). Or from the repo root: bun run eval -- --suite kr
 FIREWORKS_API_KEY=... node --experimental-strip-types src/cli.ts eval --suite all --concurrency 4
 cat results/report.md
 ```
@@ -133,10 +133,10 @@ Every question the `pi-durable` adapter answers gets a profile, recorded in the 
 
 ```bash
 source /workspace/up-env.sh                     # model settings; the API key stays in the environment
-npm run ask -- "갤럭시는 방수가 돼?"            # from the repo root: the answer, then its profile
-npm run bench:us -- --adapter pi-durable        # a table with one row per question plus the totals
-npm run profile -- --run-id <id>                # print a run's profile again
-npm run profile -- --a <before> --b <after>     # before/after aggregates
+bun run ask -- "갤럭시는 방수가 돼?"            # from the repo root: the answer, then its profile
+bun run bench:us -- --adapter pi-durable        # a table with one row per question plus the totals
+bun run profile -- --run-id <id>                # print a run's profile again
+bun run profile -- --a <before> --b <after>     # before/after aggregates
 ```
 
 A profile has:
@@ -161,21 +161,21 @@ measure a samsung-side change with no model key and no model variance.
 
 30 tasks (`tasks-kr/k01…k30`), one per persona sampled from **nvidia/Nemotron-Personas-Korea** (1,000,000 synthetic Korean
 personas, CC BY 4.0, NVIDIA's Korean counterpart of the USA set; fields `district`/`province` instead of city/state; stored as
-`persona.city`/`persona.state` + `country: "대한민국"`). Same sampler and seed: `npm run personas:kr` (mulberry32(20261125), adults
+`persona.city`/`persona.state` + `country: "대한민국"`). Same sampler and seed: `bun run personas:kr` (mulberry32(20261125), adults
 only; no minors were drawn). Questions are written in Korean the way a Korean user would type them (Korean product names like
 "갤럭시 S26 울트라", "Z 폴드8"); every answer is grounded on **samsung.com/us** (buying for family in the US, a US trip, or asking
 about the US store), because the library only covers the US store. `lang: "ko"` on every task.
 
 ```sh
-npm run validate                                   # both suites (or --suite kr)
+bun run validate                                   # both suites (or --suite kr)
 node --experimental-strip-types src/cli.ts all --suite kr --adapter mock:oracle --run-id kr-mock-oracle
 node --experimental-strip-types src/cli.ts all --suite kr --adapter pi-retrieval --run-id kr-pi-retrieval --concurrency 1 --no-judge
 node --experimental-strip-types src/cli.ts all --suite all --adapter pi-durable --concurrency 1   # both suites, real agent
 ```
 
 `--suite us` (default, unchanged behaviour), `kr`, or `all`; `grade` finds tasks in every suite; the report lists every task and a
-suite column. Ground truth: `npm run snapshot:kr` (≈75 paced requests, 2.5 s apart) then `npm run build:kr` (asserts every value
-it writes against the snapshot) then `npm run validate && npm test`. Price facts carry `next_data` refresh bindings, so
+suite column. Ground truth: `bun run snapshot:kr` (≈75 paced requests, 2.5 s apart) then `bun run build:kr` (asserts every value
+it writes against the snapshot) then `bun run validate && bun run test`. Price facts carry `next_data` refresh bindings, so
 `scripts/refresh-ground-truth.ts --suite kr` works too. Matching is language-neutral: `src/checks.ts` normalizes Korean units
 ("256기가"→256GB, "1테라"→1TB, "2억 화소"→200MP, "5천만 화소"→50MP, "5천mAh"→5000mAh), ignores digits in Hangul model names
 ("폴드8", "플립 8"), and accepts Korean spellings of set/enum/contains values and `near` words ("Silver Shadow"≈"실버 섀도우",
@@ -191,7 +191,7 @@ that market's library: jp → `JpSamsungService` + `createJpSamsungExtension()` 
 us/kr tasks → `SamsungService` + `createSamsungExtension()` as before. Each market has its own request limiter and service cache
 scope; a task only sees its own market's tools. The judge's system prompt names the task's storefront and currency.
 
-- **jp** (7 tasks, `lang: "ja"`): personas from nvidia/Nemotron-Personas-Japan (`npm run personas -- --dataset jp --n 7 --seed 20261212`).
+- **jp** (7 tasks, `lang: "ja"`): personas from nvidia/Nemotron-Personas-Japan (`bun run personas -- --dataset jp --n 7 --seed 20261212`).
   SKU facts where the SKU matters: Samsung.com sells SIM-free `…SJP` models next to carrier SKUs (`DCM` docomo, `KDI` au, `SBM`
   SoftBank, `RKT` Rakuten) that it does not price. j01 grades the exact SIM-free SKU and fails the same-colour other-storage SKU;
   j03 compares SIM-free with docomo; j05 grades trade-in tiers (`upto` is the maximum, then good / fair).
@@ -203,7 +203,7 @@ scope; a task only sees its own market's tools. The judge's system prompt names 
 `src/checks.ts` reads 万 amounts (19万2,680円, 1.06万元), ignores digits in フォールド/フリップ/折叠 model names and finds
 samsung.com.cn URLs. Fixtures: `test/fixtures/{reference,wrong}-answers-{jp,cn}.json`; tests: `test/suites-jp-cn.test.ts` and
 `test/adapter-routing.test.ts` (faux model, no network). Ground truth: `node --experimental-strip-types scripts/snapshot-jp-cn.ts`
-(GET only), then `npm run validate -- --suite jp,cn`.
+(GET only), then `bun run validate -- --suite jp,cn`.
 
 ## Canada suite (`--suite ca`)
 
@@ -223,7 +223,7 @@ samsung.com/ca and CAD before sales tax.
 
 Every Canadian phone SKU is an unlocked `…XAC` model; there are no carrier SKUs to compare. Fixtures:
 `test/fixtures/{reference,wrong}-answers-ca.json`; tests: `test/suites-ca.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ca.ts` (GET only), then `npm run validate -- --suite ca`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ca.ts` (GET only), then `bun run validate -- --suite ca`.
 
 ## Canada French suite (`--suite ca_fr`)
 
@@ -251,7 +251,7 @@ The fact checks read Canadian dollar notation ("1 549,99 $", "379,99 CAD" — sp
 $ or CAD) and French negations (pas de prix, en rupture de stock, non disponible). Unlike ch_fr, the Flip8 Menthe is priced in
 Canada and the A17 5G has an online price (Black 128 Go, 379,99 $). Fixtures:
 `test/fixtures/{reference,wrong}-answers-ca_fr.json`; tests: `test/suites-ca_fr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ca_fr.ts` (GET only), then `npm run validate -- --suite ca_fr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ca_fr.ts` (GET only), then `bun run validate -- --suite ca_fr`.
 
 ## Germany suite (`--suite de`)
 
@@ -273,7 +273,7 @@ prompt names samsung.com/de and EUR including 19 % VAT.
 
 The fact checks read German euro notation ("1.499 €", "521,00 €") and German negations (nicht, kein, ausverkauft, vergriffen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-de.json`; tests: `test/suites-de.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-de.ts` (GET only), then `npm run validate -- --suite de`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-de.ts` (GET only), then `bun run validate -- --suite de`.
 
 ## France suite (`--suite fr`)
 
@@ -295,7 +295,7 @@ prompt names samsung.com/fr and EUR including 20 % VAT.
 
 The fact checks read French euro notation ("1 499 €", "509,00 €") and French negations (pas, non, épuisé, indisponible, rupture de stock).
 Fixtures: `test/fixtures/{reference,wrong}-answers-fr.json`; tests: `test/suites-fr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-fr.ts` (GET only), then `npm run validate -- --suite fr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-fr.ts` (GET only), then `bun run validate -- --suite fr`.
 ## United Kingdom suite (`--suite uk`)
 
 A sixth storefront suite, separate like jp, cn, ca, de and fr: `tasks-uk/`, `site: "uk"`, not part of `--suite all`. The pi-durable
@@ -317,7 +317,7 @@ Prices are GBP including 20 % VAT. The judge prompt names samsung.com/uk and GBP
 The fact checks read UK pound notation ("£1,319", "£219") and a negated price pattern that also matches the symbol-first
 "£1,299" form. Fixtures: `test/fixtures/{reference,wrong}-answers-uk.json`; tests: `test/suites-uk.test.ts`,
 `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-uk.ts` (GET only), then `npm run validate -- --suite uk`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-uk.ts` (GET only), then `bun run validate -- --suite uk`.
 
 ## Italy suite (`--suite it`)
 
@@ -340,7 +340,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Italian euro notation ("1.579 €", "599,90 €") and Italian negations (non, non è disponibile, esaurito, nemmeno).
 Fixtures: `test/fixtures/{reference,wrong}-answers-it.json`; tests: `test/suites-it.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-it.ts` (GET only), then `npm run validate -- --suite it`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-it.ts` (GET only), then `bun run validate -- --suite it`.
 
 ## Australia suite (`--suite au`)
 
@@ -366,7 +366,7 @@ options are RAM-first ("8 GB | 128 GB"); the Flip8 has a single priced SKU; the 
 not-found fact is bound to the sitemap (`contains:galaxy-z-flip9` is false) rather than a 404, because a plain curl once got a 200 error
 page for the Flip9 buy URL. The fact checks read Australian dollar notation ("$1,949", "1,949 AUD") in both orders.
 Fixtures: `test/fixtures/{reference,wrong}-answers-au.json`; tests: `test/suites-au.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-au.ts` (GET only), then `npm run validate -- --suite au`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-au.ts` (GET only), then `bun run validate -- --suite au`.
 
 ## Singapore suite (`--suite sg`)
 
@@ -391,7 +391,7 @@ Singapore deviations from the AU pattern: the A17 5G has online prices; the S26 
 options are storage-first ("128 GB｜8 GB"), not RAM-first; the Flip8 Mint 256GB is out of stock rather than low in stock. The fact checks read
 Singapore dollar notation ("$1,678.00", "$1,017.99") in both orders.
 Fixtures: `test/fixtures/{reference,wrong}-answers-sg.json`; tests: `test/suites-sg.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-sg.ts` (GET only), then `npm run validate -- --suite sg`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-sg.ts` (GET only), then `bun run validate -- --suite sg`.
 
 ## Turkey suite (`--suite tr`)
 
@@ -414,7 +414,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Turkish lira notation ("115.999 TL", "54.999,00 TL") and Turkish negations (stokta yok, mevcut değil, bulunmuyor, satılmıyor, değil, yok, hiç).
 Fixtures: `test/fixtures/{reference,wrong}-answers-tr.json`; tests: `test/suites-tr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `npm run validate -- --suite tr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-tr.ts` (GET only), then `bun run validate -- --suite tr`.
 ## Spain suite (`--suite es`)
 
 A ninth storefront suite, separate like jp, cn, ca, de, fr, in, it and uk: `tasks-es/`, `site: "es"`, not part of `--suite all`. The pi-durable
@@ -436,7 +436,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Spanish euro notation ("1.499 €", "899,01 €") and Spanish negations (agotado, sin stock, no está disponible, tampoco, sin precio).
 Fixtures: `test/fixtures/{reference,wrong}-answers-es.json`; tests: `test/suites-es.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-es.ts` (GET only), then `npm run validate -- --suite es`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-es.ts` (GET only), then `bun run validate -- --suite es`.
 
 ## Indonesia suite (`--suite id`)
 
@@ -459,7 +459,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Indonesian rupiah notation ("Rp23.999.000") and Indonesian negations (tidak tersedia, tidak ada, habis, tidak dijual, belum tersedia, tidak, bukan, belum).
 Fixtures: `test/fixtures/{reference,wrong}-answers-id.json`; tests: `test/suites-id.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-id.ts` (GET only), then `npm run validate -- --suite id`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-id.ts` (GET only), then `bun run validate -- --suite id`.
 ## Saudi Arabia suite (`--suite sa`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au and tr: `tasks-sa/`, `site: "sa"`, not part of `--suite all`. The pi-durable
@@ -481,7 +481,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read SAR notation ("5,299 ريال", "5299 SAR") including Arabic-Indic digits and the Arabic thousands separator (٥٬٢٩٩ → 5,299), and Arabic negations (غير متوفر، غير متاح، غير موجود، لا يوجد، لا يتوفر، نفد من المخزون، ليس).
 Fixtures: `test/fixtures/{reference,wrong}-answers-sa.json`; tests: `test/suites-sa.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-sa.ts` (GET only), then `npm run validate -- --suite sa`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-sa.ts` (GET only), then `bun run validate -- --suite sa`.
 
 ## Saudi Arabia (English) suite (`--suite sa_en`)
 
@@ -505,7 +505,7 @@ Hugging Face as of 2026-12-12, so these are English versions of the same 7 Saudi
 
 The fact checks read SAR notation ("5,299 SAR") and English negations (not in stock, out of stock, unavailable, no price, not priced).
 Fixtures: `test/fixtures/{reference,wrong}-answers-sa_en.json`; tests: `test/suites-sa_en.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-sa_en.ts` (GET only), then `npm run validate -- --suite sa_en`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-sa_en.ts` (GET only), then `bun run validate -- --suite sa_en`.
 
 ## Netherlands suite (`--suite nl`)
 
@@ -528,7 +528,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch negations (niet op voorraad, niet beschikbaar, uitverkocht, niet te koop, geen prijs, geen online prijs, niet vermeld, niet leverbaar, niet in stock, niet in voorraad, niet verkrijgbaar, niet, geen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-nl.json`; tests: `test/suites-nl.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `npm run validate -- --suite nl`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-nl.ts` (GET only), then `bun run validate -- --suite nl`.
 ## Mexico suite (`--suite mx`)
 A seventh storefront suite, separate like jp, cn, ca, de, fr and it: `tasks-mx/`, `site: "mx"`, not part of `--suite all`. The pi-durable
 adapter routes it to `MxSamsungService` + `createMxSamsungExtension()` (`samsung_mx_search`, `samsung_mx_get_product`,
@@ -546,7 +546,7 @@ Hugging Face as of 2026-12-12 — the datasets-server returns 401 for nvidia/Nem
 - mx07: Galaxy Z Flip9 is not sold.
 The fact checks read Mexican peso notation ("$32,999.00", "$4,599.01") and Spanish negations (no, no está disponible, agotado, sin precio, tampoco).
 Fixtures: `test/fixtures/{reference,wrong}-answers-mx.json`; tests: `test/suites-mx.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-mx.ts` (GET only), then `npm run validate -- --suite mx`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-mx.ts` (GET only), then `bun run validate -- --suite mx`.
 
 ## Poland suite (`--suite pl`)
 
@@ -570,7 +570,7 @@ Hugging Face as of 2026-12-12):
 Unlike TR, every checked PL SKU has a promotion price below its list price, so the tasks grade list and promotion prices separately.
 The fact checks read Polish zloty notation ("5 699 zł", "5 419,00 zł", "3 489,01 zł") and Polish negations (niedostępny, brak w magazynie, wyprzedany, nie jest sprzedawany, brak ceny, nie ma ceny).
 Fixtures: `test/fixtures/{reference,wrong}-answers-pl.json`; tests: `test/suites-pl.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-pl.ts` (GET only), then `npm run validate -- --suite pl`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pl.ts` (GET only), then `bun run validate -- --suite pl`.
 
 ## Switzerland suite (`--suite ch`)
 
@@ -593,7 +593,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Swiss franc notation ("1'149,00 CHF", "CHF 1'149", "Fr. 1'149.–" — apostrophe thousands separator, comma decimal) and German negations (nicht, kein, ausverkauft, vergriffen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ch.json`; tests: `test/suites-ch.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ch.ts` (GET only), then `npm run validate -- --suite ch`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ch.ts` (GET only), then `bun run validate -- --suite ch`.
 
 ## Switzerland (French) suite (`--suite ch_fr`)
 
@@ -618,7 +618,7 @@ Hugging Face as of 2026-12-12 — the API and datasets-server both return 401):
 
 The fact checks read Swiss franc notation ("1'149,00 CHF", "CHF 1'149", "Fr. 1'149.–" — apostrophe thousands separator, comma decimal) and French negations (pas de prix, en rupture de stock, épuisé, non disponible). One mirror difference from ch: the A57 colours raw select uses the French storage label ("256 Go | 8 Go", not "256 GB | 8 GB"), and no ch_fr page carries a BC_GROUP `tradeInDiscountPrice` field.
 Fixtures: `test/fixtures/{reference,wrong}-answers-ch_fr.json`; tests: `test/suites-ch_fr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ch_fr.ts` (GET only), then `npm run validate -- --suite ch_fr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ch_fr.ts` (GET only), then `bun run validate -- --suite ch_fr`.
 
 ## Belgium suite (`--suite be`)
 
@@ -643,7 +643,7 @@ The French storefront is its own suite (`--suite be_fr`, see below).
 
 The fact checks read Dutch euro notation ("€ 1.299", "€ 1.299,00") and Dutch negations (niet op voorraad, niet beschikbaar, uitverkocht, niet te koop, geen prijs, geen online prijs, niet vermeld, niet leverbaar, niet in stock, niet in voorraad, niet verkrijgbaar, niet, geen).
 Fixtures: `test/fixtures/{reference,wrong}-answers-be.json`; tests: `test/suites-be.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-be.ts` (GET only), then `npm run validate -- --suite be`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-be.ts` (GET only), then `bun run validate -- --suite be`.
 
 ## Belgium French suite (`--suite be_fr`)
 
@@ -671,7 +671,7 @@ datasets-server returns 401 as of 2026-12-12 — `personas/authored-be_fr.json`)
 
 The fact checks read French euro notation ("1 299 €", "1 299,00 €") and French negations (rupture de stock, épuisé, indisponible, non disponible, pas en stock, pas disponible, plus en stock, pas de prix, aucun prix).
 Fixtures: `test/fixtures/{reference,wrong}-answers-be_fr.json`; tests: `test/suites-be_fr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-be_fr.ts` (GET only), then `npm run validate -- --suite be_fr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-be_fr.ts` (GET only), then `bun run validate -- --suite be_fr`.
 
 ## Sweden suite (`--suite se`)
 
@@ -694,7 +694,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Swedish krona notation ("15 490 kr", "10 690,00 kr") and Swedish negations (finns inte, finns ej, ej i lager, inte i lager, slut i lager, utsåld, saknas, inte tillgänglig, säljs inte, inte till salu, inget pris, inte, ingen, inga, inget, ej, utan, saknar).
 Fixtures: `test/fixtures/{reference,wrong}-answers-se.json`; tests: `test/suites-se.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-se.ts` (GET only), then `npm run validate -- --suite se`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-se.ts` (GET only), then `bun run validate -- --suite se`.
 
 ## Israel suite (`--suite il`)
 
@@ -717,7 +717,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Israeli shekel notation ("3,999 ₪", "1,749.00 ₪") and Hebrew negations (אין במלאי, לא במלאי, אזל מהמלאי, לא זמין, לא נמכר, אין מחיר, לא קיים, אין, לא, ללא). The in-stock patterns carry a lookbehind so "לא במלאי" / "אין במלאי" fail the stock fact instead of matching "במלאי" inside the negation.
 Fixtures: `test/fixtures/{reference,wrong}-answers-il.json`; tests: `test/suites-il.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-il.ts` (GET only), then `npm run validate -- --suite il`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-il.ts` (GET only), then `bun run validate -- --suite il`.
 
 ## United Arab Emirates suite (`--suite ae`)
 
@@ -740,7 +740,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read AED notation ("5,499 AED") and English negations (no, not, not available, out of stock, not sold).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ae.json`; tests: `test/suites-ae.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ae.ts` (GET only), then `npm run validate -- --suite ae`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ae.ts` (GET only), then `bun run validate -- --suite ae`.
 
 ## United Arab Emirates (Arabic) suite (`--suite ae_ar`)
 
@@ -765,7 +765,7 @@ Hugging Face as of 2026-12-13, so the same 7 UAE personas as the ae suite were w
 
 The fact checks read AED notation ("5,499 د.إ", "5,499 AED") and Arabic negations (غير متوفر, لا يوجد, ليس له سعر, لا سعر, بدون سعر). The in-stock patterns carry a `(?<!غير )` lookbehind so "غير متوفر" fails the stock fact instead of matching "متوفر" inside the negation, and colour matching is definite-article-optional per word (الأخضر الفاتح states أخضر فاتح).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ae_ar.json`; tests: `test/suites-ae_ar.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ae_ar.ts` (GET only), then `npm run validate -- --suite ae_ar`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ae_ar.ts` (GET only), then `bun run validate -- --suite ae_ar`.
 
 ## Austria suite (`--suite at`)
 
@@ -788,7 +788,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read German euro notation ("1.299 €", "1.299,00 €") and German negations (nicht auf Lager, nicht verfügbar, ausverkauft, vergriffen, nicht bestellbar, kein Preis, keinen Preis, kein Online-Preis, nicht, kein).
 Fixtures: `test/fixtures/{reference,wrong}-answers-at.json`; tests: `test/suites-at.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-at.ts` (GET only), then `npm run validate -- --suite at`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-at.ts` (GET only), then `bun run validate -- --suite at`.
 
 ## Norway suite (`--suite no`)
 
@@ -811,7 +811,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Norwegian krone notation ("15 490 kr", "10 690,00 kr") and Norwegian negations (ikke, ingen, utsolgt, utgått, ikke på lager, ikke tilgjengelig, ikke i salg).
 Fixtures: `test/fixtures/{reference,wrong}-answers-no.json`; tests: `test/suites-no.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-no.ts` (GET only), then `npm run validate -- --suite no`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-no.ts` (GET only), then `bun run validate -- --suite no`.
 
 ## Denmark suite (`--suite dk`)
 
@@ -834,7 +834,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Danish krone notation ("10 499 kr", "6 999,00 kr") and Danish negations (ikke, ingen, udsolgt, uden pris, ikke på lager, ikke tilgængelig, ikke i salg).
 Fixtures: `test/fixtures/{reference,wrong}-answers-dk.json`; tests: `test/suites-dk.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-dk.ts` (GET only), then `npm run validate -- --suite dk`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-dk.ts` (GET only), then `bun run validate -- --suite dk`.
 
 ## Philippines suite (`--suite ph`)
 
@@ -856,7 +856,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Philippine peso notation ("₱77,990", "₱19,889.99") and English negations (not in stock, out of stock, not available, sold out, no price, no online price, not listed, not sold, not available online).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ph.json`; tests: `test/suites-ph.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ph.ts` (GET only), then `npm run validate -- --suite ph`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ph.ts` (GET only), then `bun run validate -- --suite ph`.
 
 ## Vietnam suite (`--suite vn`)
 
@@ -879,7 +879,7 @@ dataset has `zone`/`region` instead of city/state, so task personas map region t
 
 The fact checks read Vietnamese đồng notation ("31.990.000 ₫", "12.990.000 đồng", "5.189.000 VND") and Vietnamese negations (hết hàng, không còn hàng, không có hàng, không bán, chưa bán, không có giá, không có sẵn, ngừng bán, không tồn tại, không được bán, không, chưa). The S26 page writes one colour name with a decomposed accent ("Xám" as a + combining acute), so `normalize` and the raw cross-check canonicalize Unicode to NFC.
 Fixtures: `test/fixtures/{reference,wrong}-answers-vn.json`; tests: `test/suites-vn.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-vn.ts` (GET only), then `npm run validate -- --suite vn`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-vn.ts` (GET only), then `bun run validate -- --suite vn`.
 
 ## Malaysia suite (`--suite my`)
 
@@ -901,7 +901,7 @@ Hugging Face as of 2026-12-12):
 
 Malaysia deviations from the SG pattern: the A17 5G has no online price; the S26 is priced in White only (two SKUs); the Flip8 Mint 256GB has no price (not out of stock); the A57 has nine SKUs and no 128GB version; the S26 FE Blueberry 256GB per-SKU page has no schema.org Product at all (`getSkuPage` returns `no_data`). The fact checks read Malaysian ringgit notation ("RM 6,199", "RM 5,699") in both orders.
 Fixtures: `test/fixtures/{reference,wrong}-answers-my.json`; tests: `test/suites-my.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-my.ts` (GET only), then `npm run validate -- --suite my`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-my.ts` (GET only), then `bun run validate -- --suite my`.
 
 ## Hong Kong suite (`--suite hk`)
 
@@ -923,7 +923,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read HKD notation ("HK$11,098", "港幣$9,398") and Traditional Chinese / Cantonese negations (沒有, 無貨, 缺貨, 暫無, 尚未, 未有, 不設, 未發售, 尚未發售, 不出售, 已售罄, 售完, 冇, 並無, 尚無).
 Fixtures: `test/fixtures/{reference,wrong}-answers-hk.json`; tests: `test/suites-hk.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-hk.ts` (GET only), then `npm run validate -- --suite hk`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hk.ts` (GET only), then `bun run validate -- --suite hk`.
 
 ## Hong Kong (English) suite (`--suite hk_en`)
 
@@ -949,7 +949,7 @@ Two regex patterns were tightened after the first mock-oracle run (5/7): `skyblu
 (the oracle answers from the fact description), and `no_invented_flip9` now requires a currency marker (MY/EG/PK convention) so the
 404 evidence ("flip9/buy/ is 404") cannot match it as an invented price. Mock-oracle is 7/7 after the fix.
 Fixtures: `test/fixtures/{reference,wrong}-answers-hk_en.json`; tests: `test/suites-hk_en.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-hk_en.ts` (GET only), then `npm run validate -- --suite hk_en`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hk_en.ts` (GET only), then `bun run validate -- --suite hk_en`.
 
 ## South Africa suite (`--suite za`)
 
@@ -971,7 +971,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read ZAR notation ("R 24,999", "R 26 999,00") and English negations (not in stock, no price, not sold, not listed, not available, out of stock).
 Fixtures: `test/fixtures/{reference,wrong}-answers-za.json`; tests: `test/suites-za.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-za.ts` (GET only), then `npm run validate -- --suite za`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-za.ts` (GET only), then `bun run validate -- --suite za`.
 
 ## Romania suite (`--suite ro`)
 
@@ -994,7 +994,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Romanian lei notation ("6.849,00 lei", "4.748,63 lei") and Romanian negations (nu este în stoc, indisponibil, epuizat, nu se vinde, fără preț, nu are preț, nu este disponibil, nu se află în stoc, nu este în vânzare, nu, fără).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ro.json`; tests: `test/suites-ro.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ro.ts` (GET only), then `npm run validate -- --suite ro`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ro.ts` (GET only), then `bun run validate -- --suite ro`.
 
 ## Pakistan suite (`--suite pk`)
 
@@ -1018,7 +1018,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Pakistani rupee notation ("Rs. 182,999", "PKR 333,999") and English negations (not in stock, out of stock, no price, not available, not sold).
 Fixtures: `test/fixtures/{reference,wrong}-answers-pk.json`; tests: `test/suites-pk.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `npm run validate -- --suite pk`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pk.ts` (GET only), then `bun run validate -- --suite pk`.
 
 ## Colombia suite (`--suite co`)
 
@@ -1040,7 +1040,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Colombian peso notation ("$4.679.900", "$2.561.200") and Spanish negations (agotado, sin stock, no está disponible, sin precio, no tiene precio, no se vende, no se puede comprar, no está a la venta, tampoco).
 Fixtures: `test/fixtures/{reference,wrong}-answers-co.json`; tests: `test/suites-co.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-co.ts` (GET only), then `npm run validate -- --suite co`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-co.ts` (GET only), then `bun run validate -- --suite co`.
 ## Taiwan suite (`--suite tw`)
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-tw/`, `site: "tw"`, not part of `--suite all`. The pi-durable
 adapter routes it to `TwSamsungService` + `createTwSamsungExtension()` (`samsung_tw_search`, `samsung_tw_get_product`,
@@ -1060,7 +1060,7 @@ Hugging Face as of 2026-12-12; a check of nvidia/Nemotron-Personas-Taiwan return
 - tw07: Galaxy Z Flip9 is not sold.
 The fact checks read New Taiwan dollar notation ("NT$44,900", "台幣$39,900") and Traditional Chinese negations (沒有, 無貨, 缺貨, 暫無, 尚未, 未有, 不設, 未發售, 尚未發售, 不出售, 已售罄, 售完, 並無, 尚無).
 Fixtures: `test/fixtures/{reference,wrong}-answers-tw.json`; tests: `test/suites-tw.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-tw.ts` (GET only), then `npm run validate -- --suite tw`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-tw.ts` (GET only), then `bun run validate -- --suite tw`.
 
 ## Argentina suite (`--suite ar`)
 A storefront suite like br: `tasks-ar/`, `site: "ar"`, not part of `--suite all`. The pi-durable
@@ -1083,7 +1083,7 @@ Hugging Face as of 2026-12-12; a check of nvidia/Nemotron-Personas-Argentina ret
 - ar07: Galaxy Z Flip9 is not sold.
 The fact checks read Argentine peso notation ("$2.399.999") and Spanish negations (agotado, sin stock, no está disponible, sin precio, no tiene precio, no se vende).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ar.json`; tests: `test/suites-ar.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ar.ts` (GET only), then `npm run validate -- --suite ar`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ar.ts` (GET only), then `bun run validate -- --suite ar`.
 
 ## Finland suite (`--suite fi`)
 
@@ -1106,7 +1106,7 @@ Hugging Face as of 2026-12-12; the datasets-server answers 404 for Nemotron-Pers
 
 The fact checks read euro notation ("1 369 €", "679,01 €") and Finnish negations (ei myynnissä, ei saatavilla, ei hintaa, ei varastossa, ei myydä, loppu, loppunut, varastosta loppu, ei ole, ei verkossa, ei verkossa myynnissä).
 Fixtures: `test/fixtures/{reference,wrong}-answers-fi.json`; tests: `test/suites-fi.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-fi.ts` (GET only), then `npm run validate -- --suite fi`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-fi.ts` (GET only), then `bun run validate -- --suite fi`.
 ## Czechia suite (`--suite cz`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-cz/`, `site: "cz"`, not part of `--suite all`. The pi-durable
@@ -1129,7 +1129,7 @@ Hugging Face as of 2026-12-12 — the datasets-server returns 401):
 
 The fact checks read Czech koruna notation ("31 990 Kč", "30 590,00 Kč", "7 290 CZK") and Czech negations (není skladem, nejsou skladem, není k dispozici, není v prodeji, neprodává, vyprodáno, nemá cenu, není na prodej, není, nejsou, nemá).
 Fixtures: `test/fixtures/{reference,wrong}-answers-cz.json`; tests: `test/suites-cz.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-cz.ts` (GET only), then `npm run validate -- --suite cz`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-cz.ts` (GET only), then `bun run validate -- --suite cz`.
 ## Peru suite (`--suite pe`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-pe/`, `site: "pe"`, not part of `--suite all`. The pi-durable
@@ -1152,7 +1152,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Peruvian sol notation ("S/ 5,599.01", "PEN 1,149", "S/ 3,180") and Spanish negations (no está en stock, agotado, sin stock, no disponible, sin precio, no tiene precio, no se vende, no existe, no hay).
 Fixtures: `test/fixtures/{reference,wrong}-answers-pe.json`; tests: `test/suites-pe.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-pe.ts` (GET only), then `npm run validate -- --suite pe`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pe.ts` (GET only), then `bun run validate -- --suite pe`.
 ## North Africa suite (`--suite n_africa`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-n_africa/`, `site: "n_africa"`, not part of `--suite all`. The pi-durable
@@ -1179,7 +1179,7 @@ Tunisia/North-Africa dataset on Hugging Face as of 2026-12-12):
 
 The fact checks read Moroccan dirham notation ("10 990 MAD", "7 990,01 DH", "7990.01 MAD") and French negations (pas de prix, pas en stock, rupture de stock, n'est pas vendu).
 Fixtures: `test/fixtures/{reference,wrong}-answers-n_africa.json`; tests: `test/suites-n_africa.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-n_africa.ts` (GET only), then `npm run validate -- --suite n_africa`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-n_africa.ts` (GET only), then `bun run validate -- --suite n_africa`.
 ## Egypt suite (`--suite eg`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-eg/`, `site: "eg"`, not part of `--suite all`. The pi-durable
@@ -1203,7 +1203,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Egyptian pound notation ("EGP 35,060", "EGP 57,700") and English negations (not in stock, out of stock, no price, not available, not sold).
 Fixtures: `test/fixtures/{reference,wrong}-answers-eg.json`; tests: `test/suites-eg.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-eg.ts` (GET only), then `npm run validate -- --suite eg`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-eg.ts` (GET only), then `bun run validate -- --suite eg`.
 
 ## Chile suite (`--suite cl`)
 
@@ -1227,7 +1227,7 @@ The fact checks read Chilean peso notation ("$1.209.990") and Spanish negations 
 no disponible). The `$`-prefixed dot-thousands peso loop was restored in this branch (it had been lost in a merge between the CO and TH
 bases); the Colombian loop on main already had the grouped-span guard, so the restored loop is the same code with a Chile+Colombia comment.
 Fixtures: `test/fixtures/{reference,wrong}-answers-cl.json`; tests: `test/suites-cl.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-cl.ts` (GET only), then `npm run validate -- --suite cl`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-cl.ts` (GET only), then `bun run validate -- --suite cl`.
 
 ## Portugal suite (`--suite pt`)
 
@@ -1250,7 +1250,7 @@ Hugging Face as of 2026-12-12):
 The fact checks read Portuguese euro notation ("1.349,90 €") and Portuguese negations (esgotado, sem stock, não disponível, sem preço,
 indisponível). The S26 Ultra groupName is PT_M3, the same code RO noted. Fixtures: `test/fixtures/{reference,wrong}-answers-pt.json`;
 tests: `test/suites-pt.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-pt.ts` (GET only), then `npm run validate -- --suite pt`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-pt.ts` (GET only), then `bun run validate -- --suite pt`.
 
 ## Kazakhstan suite (`--suite kz`)
 
@@ -1275,7 +1275,7 @@ The S26 Ultra 1 TB (1,179,990 ₸) SKUs are preOrder or outOfStock, and there is
 siteCode in the page JSON is `kz_ru` but the Toko store code and the GPV Store_id are `kz`, and both `.../v2/kz/products` and
 `.../v2/kz_ru/products` answer identically, so the service uses siteCode `kz` with pageRoot `https://www.samsung.com/kz_ru/`.
 Fixtures: `test/fixtures/{reference,wrong}-answers-kz.json`; tests: `test/suites-kz.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `npm run validate -- --suite kz`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-kz.ts` (GET only), then `bun run validate -- --suite kz`.
 
 ## Croatia suite (`--suite hr`)
 
@@ -1297,7 +1297,7 @@ Hugging Face as of 2026-12-12):
 
 The fact checks read Croatian euro notation ("1.299 €") and Croatian negations (nema cijene, nije na zalihi, nije u prodaji, rasprodano).
 The S26 Ultra groupName is GR_M3, the same code Greece uses. Unpriced SKUs are codeless Toko entries, not ARCHIVED listings, so the tasks frame them as "no price on the buy page" and "not listed in Toko". Fixtures: `test/fixtures/{reference,wrong}-answers-hr.json`; tests: `test/suites-hr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-hr.ts` (GET only), then `npm run validate -- --suite hr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hr.ts` (GET only), then `bun run validate -- --suite hr`.
 ## Lithuania suite (`--suite lt`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-lt/`, `site: "lt"`, not part of `--suite all`. The pi-durable
@@ -1320,7 +1320,7 @@ The fact checks read Lithuanian euro notation ("1 309 €") and Lithuanian negat
 Unpriced colours (S26/S26+/S26 Ultra Pink Gold and Silver Shadow) are skeleton Toko entries, not ARCHIVED listings. The A57 colour axis is
 OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion price (its promo equals its 659 € list).
 Fixtures: `test/fixtures/{reference,wrong}-answers-lt.json`; tests: `test/suites-lt.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-lt.ts` (GET only), then `npm run validate -- --suite lt`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-lt.ts` (GET only), then `bun run validate -- --suite lt`.
 ## Jordan suite (`--suite levant_ar`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-levant_ar/`, `site: "levant_ar"`, not part of `--suite all`. The pi-durable
@@ -1345,7 +1345,7 @@ while `.../v2/levant_ar/products` is a DNS failure, so the service uses tokoSite
 The levant (English) store is the same store in another language with the same prices and stock. Toko `taxInfos` is `[]` on every priced
 SKU, so prices are JOD as listed with no VAT rate stated.
 Fixtures: `test/fixtures/{reference,wrong}-answers-levant_ar.json`; tests: `test/suites-levant_ar.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-levant_ar.ts` (GET only), then `npm run validate -- --suite levant_ar`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-levant_ar.ts` (GET only), then `bun run validate -- --suite levant_ar`.
 ## Greece suite (`--suite gr`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-gr/`, `site: "gr"`, not part of `--suite all`. The pi-durable
@@ -1367,7 +1367,7 @@ Hugging Face as of 2026-12-12 — the datasets-server answers "The dataset does 
 The fact checks read Greek euro notation ("1.349,00 €") and Greek negations (δεν υπάρχει, δεν πωλείται, εκτός αποθέματος, εξαντλήθηκε).
 No promotion price is running anywhere in Greece, and the S26 Ultra has only 12 SKUs (no Pink Gold or Silver Shadow 256 GB at all).
 Fixtures: `test/fixtures/{reference,wrong}-answers-gr.json`; tests: `test/suites-gr.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-gr.ts` (GET only), then `npm run validate -- --suite gr`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-gr.ts` (GET only), then `bun run validate -- --suite gr`.
 ## Hungary suite (`--suite hu`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-hu/`, `site: "hu"`, not part of `--suite all`. The pi-durable
@@ -1389,7 +1389,7 @@ Hugging Face as of 2026-12-13):
 The fact checks read Hungarian forint notation ("499 990 Ft", "16,99%") and Hungarian negations (nincs készleten, nem kapható, nem érhető el, nincs ára). The S26 256 GB Sky Blue SKU is outOfStock on the buy page but inStock in Toko (2 units): the page stock and the live stock disagree, so the tasks cite Toko as the authority and note the discrepancy. The AEM
 siteCode and the Toko store code are both `hu`, with pageRoot `https://www.samsung.com/hu/`.
 Fixtures: `test/fixtures/{reference,wrong}-answers-hu.json`; tests: `test/suites-hu.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-hu.ts` (GET only), then `npm run validate -- --suite hu`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-hu.ts` (GET only), then `bun run validate -- --suite hu`.
 ## Ukraine suite (`--suite ua`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ua/`, `site: "ua"`, not part of `--suite all`. The pi-durable
@@ -1412,7 +1412,7 @@ The fact checks read Ukrainian hryvnia notation ("50 599 ₴") and Ukrainian neg
 The AEM siteCode, the Toko store code and the GPV Store_id are all `ua`, and the buy pages' `newBcStoreDomain` is
 `api.shop.samsung.com`; `p1-smi-api-cdn.shop.samsung.com` answers 400 for `/v2/ua`.
 Fixtures: `test/fixtures/{reference,wrong}-answers-ua.json`; tests: `test/suites-ua.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ua.ts` (GET only), then `npm run validate -- --suite ua`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ua.ts` (GET only), then `bun run validate -- --suite ua`.
 ## Latin America suite (`--suite latin`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-latin/`, `site: "latin"`, not part of `--suite all`. The pi-durable
@@ -1437,7 +1437,7 @@ Hugging Face as of 2026-12-13 — the datasets-server returns 401):
 The fact checks read USD notation ("US$ 1,089.99") and Spanish negations (no se vende, no está disponible, tampoco). The S26 and S26+
 slugs differ only by the `-ec` suffix; search disambiguates by the raw query. Prices differ by country view (Panamá S26 512 GB is
 $895), so every task says Ecuador. Fixtures: `test/fixtures/{reference,wrong}-answers-latin.json`; tests: `test/suites-latin.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-latin.ts` (GET only), then `npm run validate -- --suite latin`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-latin.ts` (GET only), then `bun run validate -- --suite latin`.
 ## Slovenia suite (`--suite si`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-si/`, `site: "si"`, not part of `--suite all`. The pi-durable
@@ -1461,7 +1461,7 @@ Unpriced SKUs are codeless in Toko (no entry at all), never ARCHIVED, so the tas
 number. There is no promotion price anywhere in Slovenia and no instalments (eipUse N on every buy page). The S26 Ultra 1 TB Black
 (2,149 €) is outOfStock and every other S26 Ultra SKU has no price. Fixtures: `test/fixtures/{reference,wrong}-answers-si.json`;
 tests: `test/suites-si.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-si.ts` (GET only), then `npm run validate -- --suite si`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-si.ts` (GET only), then `bun run validate -- --suite si`.
 ## Jordan suite (`--suite levant`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-levant/`, `site: "levant"`, not part of `--suite all`. The pi-durable
@@ -1486,7 +1486,7 @@ while `.../v2/levant/products` is a DNS failure, so the service uses tokoSiteCod
 The levant (English) store is the same store in another language with the same prices and stock. Toko `taxInfos` is `[]` on every priced
 SKU, so prices are JOD as listed with no VAT rate stated.
 Fixtures: `test/fixtures/{reference,wrong}-answers-levant.json`; tests: `test/suites-levant.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-levant.ts` (GET only), then `npm run validate -- --suite levant`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-levant.ts` (GET only), then `bun run validate -- --suite levant`.
 ## Latvia suite (`--suite lv`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-lv/`, `site: "lv"`, not part of `--suite all`. The pi-durable
@@ -1509,7 +1509,7 @@ The fact checks read Latvian euro notation ("1 309 €") and Latvian negations (
 Unpriced colours (S26/S26+/S26 Ultra Pink Gold and Silver Shadow) are skeleton Toko entries, not ARCHIVED listings. The A57 colour axis is
 OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion price (its promo equals its 659 € list).
 Fixtures: `test/fixtures/{reference,wrong}-answers-lv.json`; tests: `test/suites-lv.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-lv.ts` (GET only), then `npm run validate -- --suite lv`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-lv.ts` (GET only), then `bun run validate -- --suite lv`.
 ## Estonia suite (`--suite ee`)
 
 A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-ee/`, `site: "ee"`, not part of `--suite all`. The pi-durable
@@ -1525,7 +1525,7 @@ The fact checks read Estonian euro notation ("1 339 €") and Estonian negations
 Unpriced colours (S26/S26+/S26 Ultra Pink Gold and Silver Shadow) are skeleton Toko entries, not ARCHIVED listings. The A57 colour axis is
 OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion price (its promo equals its 679 € list).
 Fixtures: `test/fixtures/{reference,wrong}-answers-ee.json`; tests: `test/suites-ee.test.ts`, `test/adapter-routing.test.ts`.
-Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `npm run validate -- --suite ee`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `bun run validate -- --suite ee`.
 
 ## Adapters (the agent under test)
 
@@ -1644,17 +1644,17 @@ near "trade"), `set` (all / `min` of `values`, with `aliases`), `enum` (value, o
 6. **Report**: `results/report.md` (leaderboard across all runs, per-task matrix, ground-truth status), `results/<runId>.md`
    (per-fact results, judge reasons, fail reasons), `results/results.json` (machine-readable).
 
-Grader self-tests: `npm test` runs every reference answer (natural prose) through every check (all must pass) and every
+Grader self-tests: `bun run test` runs every reference answer (natural prose) through every check (all must pass) and every
 wrong answer (old model numbers, wrong prices, invented S Pen support) (all critical facts must fail), plus judge parsing
 against a fake OpenAI server, runner timeout/error handling, the CLI adapter, and the pi-durable faux wiring.
 
 ## Refreshing the ground truth
 
 ```sh
-npm run refresh -- --suite kr                 # dry run: per-fact same / CHANGED / EVIDENCE MISSING
-npm run refresh -- --write --suite kr         # update values, collectedAt, fetched_at, evidence, raw files
-npm run refresh -- --write --suite all --pace-ms 1500
-npm run validate && npm test
+bun run refresh -- --suite kr                 # dry run: per-fact same / CHANGED / EVIDENCE MISSING
+bun run refresh -- --write --suite kr         # update values, collectedAt, fetched_at, evidence, raw files
+bun run refresh -- --write --suite all --pace-ms 1500
+bun run validate && bun run test
 ```
 
 Facts with a `refresh` binding are re-derived:
@@ -1677,7 +1677,7 @@ Network: samsung.com is behind Akamai. From this box it tarpitted all `*.samsung
 (also seen by the pi-durable-samsung author); the refresh makes ~8 requests with retries. Use `--concurrency 1` for live
 adapters. `robots.txt` disallows `/us/api/` and `/*/search/`; nothing here uses them.
 
-To re-sample personas: `npm run personas -- --seed <n> --n 10` (then rewrite questions; the validator checks every task's
+To re-sample personas: `bun run personas -- --seed <n> --n 10` (then rewrite questions; the validator checks every task's
 persona uuid is in `personas/sampled.json` and that no persona is reused).
 
 ## Results so far (2026-11-25)
@@ -1698,9 +1698,9 @@ data: price gaps (k10, k25), picking the cheapest of four (k14), and inferring "
 
 ## Repository notes
 
-- `ground-truth/raw/`, `raw-kr/`, `raw-jp/`, `raw-cn/`, `raw-ca/` and `raw-de/` are git-ignored because they are verbatim Samsung page content. `npm run validate`
-  skips the `evidence_file` existence check when they are absent. Regenerate them with `npm run refresh -- --write` (us) and
-  `npm run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
+- `ground-truth/raw/`, `raw-kr/`, `raw-jp/`, `raw-cn/`, `raw-ca/` and `raw-de/` are git-ignored because they are verbatim Samsung page content. `bun run validate`
+  skips the `evidence_file` existence check when they are absent. Regenerate them with `bun run refresh -- --write` (us) and
+  `bun run snapshot:kr` (kr; about 75 paced requests). The `evidence` quotes in the task files stay in the repo.
 - `runs/` is git-ignored; `results/` keeps the summary reports from the runs made while building the benchmark.
 - `PI_SAMSUNG_DIR` can point the `pi-retrieval` / `pi-durable` adapters at another checkout of the library; by default they import the workspace package `pi-durable-samsung`.
 

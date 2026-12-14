@@ -5,12 +5,12 @@ Lets a [pi-durable](https://www.npmjs.com/package/@earendil-works/pi-durable) ag
 **codemode** scripts (`await tools.samsung_search(...)`).
 
 Built on the JSON endpoints the samsung.com/us buy pages actually call. They were captured with headless Chrome and traced
-through the buy-spa bundles; see `research/ANALYSIS.md`. Type-checks and all tests pass offline (`npm run check && npm test`).
-A plain-fetch live check passed on 2026-11-25 (`npm run live`).
+through the buy-spa bundles; see `research/ANALYSIS.md`. Type-checks and all tests pass offline (`bun run check && bun run test`).
+A plain-fetch live check passed on 2026-11-25 (`bun run live`).
 
 ## How pi-durable / codemode loads "libraries" (verified in source)
 
-Source: `packages/durable`, `packages/codemode` in https://github.com/badlogic/pi-mono (npm: `@earendil-works/pi-durable@1.6.0`).
+Source: `packages/durable`, `packages/codemode` in https://github.com/badlogic/pi-mono (npm registry: `@earendil-works/pi-durable@1.6.0`).
 Note `earendil-works/pi-durable` itself is not a public repo (404); the package docs link to `earendil-works/pi`.
 
 - A codemode script runs in QuickJS. Per `packages/codemode/README.md`: *"Nothing else: no timers, fetch, process, require,
@@ -615,7 +615,7 @@ katakana (JP), Chinese (CN) or a model-code prefix; model codes resolve only thr
 
 ## What a script sees
 
-The rendered declarations are in `research/codemode-declarations.md` (`npm run declarations`). Example script:
+The rendered declarations are in `research/codemode-declarations.md` (`bun run declarations`). Example script:
 
 ```js
 const hits = await tools.samsung_search({ query: "galaxy s26 ultra", limit: 1 });
@@ -639,7 +639,7 @@ const raw = await new SamsungUsApi().getEcomData("584883");        // raw typed 
 On Node, wrap `fetch` with `createHttpCache` / `createHttpCacheFetch` from `pi-durable-samsung/http-cache` so GET responses
 are kept for 24 hours (configurable `ttlSeconds`, or `SAMSUNG_HTTP_CACHE_TTL`) regardless of the origin `cache-control`.
 The default store is in memory (room for several 4 MB landing pages); `SAMSUNG_HTTP_CACHE=<path>` (or `path`) uses SQLite.
-Workers should keep passing their own `fetch` and must not import that module. `npm run live:cache` is a two-page live check.
+Workers should keep passing their own `fetch` and must not import that module. `bun run live:cache` is a two-page live check.
 
 ## Caveats
 
@@ -661,7 +661,7 @@ Workers should keep passing their own `fetch` and must not import that module. `
   reviews, compare and the error path, plus the filter behavior (availability rule, exclusive color, footnotes, offer gates
   and drops, badge window, reviews gate, Compare JSON, FAQ, trade-in page; what-if cases rewrite the real fixtures), all
   against `test/fixtures/`. These are trimmed real responses (S26 Ultra 579584, Z Flip8 600309, Fold8 Ultra 600251, A57
-  584976, Compare JSON, Fold8 Ultra landing FAQ, trade-in page), produced by `npm run fixtures` (`scripts/make-fixtures.py`) from local captures of those pages (not committed).
+  584976, Compare JSON, Fold8 Ultra landing FAQ, trade-in page), produced by `bun run fixtures` (`scripts/make-fixtures.py`) from local captures of those pages (not committed).
   The BazaarVoice fixtures are archived samples.
 - `test/jp.test.ts`, `test/cn.test.ts`, `test/ca.test.ts`: family discovery (small sitemap and home-page fixtures), search in English, katakana,
   Chinese and model codes, the BC_GROUP + Toko merge, JP trade-in, the allow-list, and the market tools (CN and CA have no trade-in tool), CA per-SKU pages,
@@ -673,8 +673,8 @@ Workers should keep passing their own `fetch` and must not import that module. `
 
 - `research/ANALYSIS.md`: endpoint catalog and UI mapping.
 - `research/FILTERING.md`: which filters samsung.com's own code applies to the same data.
-- `research/codemode-declarations.md`: the rendered codemode declarations (`npm run declarations`).
+- `research/codemode-declarations.md`: the rendered codemode declarations (`bun run declarations`).
 
 The original captures (`research/live`, `research/samples`, `research/raw`, `research/filtering`, buy-spa bundles, `robots.txt`)
-are Samsung content and are not committed. `npm run fixtures` needs them; the trimmed `test/fixtures/` that the tests use are
+are Samsung content and are not committed. `bun run fixtures` needs them; the trimmed `test/fixtures/` that the tests use are
 committed, so tests run offline without them.

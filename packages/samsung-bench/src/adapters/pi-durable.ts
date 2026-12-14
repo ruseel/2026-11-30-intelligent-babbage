@@ -2,7 +2,7 @@
  * The real agent: a pi-durable Harness with the codemode extension (QuickJS sandbox) and pi-durable-samsung's
  * Samsung extension, driven by a real model. One fresh in-memory harness per question.
  *
- *   PI_PROVIDER=openai PI_MODEL_ID=<model id> OPENAI_API_KEY=... npm run bench -- --adapter pi-durable
+ *   PI_PROVIDER=openai PI_MODEL_ID=<model id> OPENAI_API_KEY=... bun run bench -- --adapter pi-durable
  *   PI_PROVIDER=faux  (offline wiring check: the model just replies PI_FAUX_TEXT, no tools; with PI_FAUX_CODE=<codemode script> it
  *                      first runs that script against live samsung.com, a model-free way to profile the samsung side)
  *

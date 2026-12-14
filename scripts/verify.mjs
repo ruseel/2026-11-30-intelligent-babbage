@@ -38,7 +38,7 @@ function doctor() {
   if (!Array.isArray(rootPkg.workspaces) || rootPkg.workspaces.length === 0) issues.push("root package.json has no workspaces");
   const pkgJson = (id) => join(root, "node_modules", ...id.split("/"), "package.json");
   for (const id of ["pi-durable-samsung", "@earendil-works/pi-durable", "@earendil-works/pi-schema", "typescript"]) {
-    if (!existsSync(pkgJson(id))) issues.push(`${id} is not installed (run npm install at the repo root)`);
+    if (!existsSync(pkgJson(id))) issues.push(`${id} is not installed (run bun install at the repo root)`);
   }
   const benchTs = readFileSync(join(root, "packages/samsung-bench/tsconfig.json"), "utf8");
   if (benchTs.includes("pi-durable.ts") && benchTs.includes("exclude")) {
@@ -70,9 +70,9 @@ if (doctorOnly) {
 }
 
 const steps = [
-  ["typecheck", "npm", ["run", "typecheck"]],
-  ["test", "npm", ["test"]],
-  ["validate", "npm", ["run", "validate"]],
+  ["typecheck", "bun", ["run", "typecheck"]],
+  ["test", "bun", ["run", "test"]],
+  ["validate", "bun", ["run", "validate"]],
 ];
 let failed = false;
 for (const [name, cmd, args] of steps) {

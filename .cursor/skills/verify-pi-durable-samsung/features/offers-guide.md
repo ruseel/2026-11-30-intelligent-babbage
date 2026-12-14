@@ -14,18 +14,18 @@
 
 - An agent script calls `tools.samsung_get_offers({ family, sku })` and prints `o.asOf`, `o.summary`, and `o.groups`.
 - A program calls `SamsungService.getOfferGuide`.
-- A person asks a benefit question through `npm run ask` (live; not this offline journey).
+- A person asks a benefit question through `bun run ask` (live; not this offline journey).
 
 ## Driving it with the verify command
 
 Preconditions:
 
-- `npm run verify:doctor` exits 0.
+- `bun run verify:doctor` exits 0.
 - `PI_FAUX_CODE` and `PI_BASE_URL` are unset.
 
 - **Curated guide.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/offers.test.ts`. Exit 0. Tests pass for ranked groups, no invented amounts, trade-in as "up to", gated offers last, and `detail:true` adding the raw list.
 - **Codemode print path.** Run `node --test --experimental-strip-types packages/pi-durable-samsung/test/codemode-e2e.test.ts`. Exit 0. The offers test prints a guide whose `kinds` start with `instant_discount` and include `conditional`.
-- **Proof.** For a change that also touches types or tips, run `npm run verify` and keep `.verify/last-run.txt`.
+- **Proof.** For a change that also touches types or tips, run `bun run verify` and keep `.verify/last-run.txt`.
 
 ## Gotchas
 
