@@ -1,0 +1,90 @@
+{
+ "dataset": "authored",
+ "note": "Authored Iraqi personas for the iq_ar suite (2026-12-14). There is no nvidia/Nemotron-Personas-Iraq dataset on Hugging Face (verified 2026-12-14: the HF API search for Nemotron-Personas-Iraq returned [] and the dataset API returned 401). Personas were therefore authored by hand from the task questions, in Arabic, with Iraqi cities.",
+ "personas": [
+  {
+   "age": 34,
+   "city": "بغداد",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "يريد شراء هاتف Galaxy S26 الجديد باللون الذهبي الوردي ويبحث عن سعره وتوفره على موقع سامسونج العراق.",
+   "occupation": "مهندس برمجيات",
+   "persona": "مهندس برمجيات في منتصف الثلاثينيات، يعيش في بغداد ويهتم بأحدث الهواتف الذكية. يقارن الأسعار والمواصفات قبل الشراء ويحب أن يعرف السعر النهائي بالدينار العراقي.",
+   "sex": "رجل",
+   "state": "محافظة بغداد",
+   "uuid": "iq_ar-authored-01"
+  },
+  {
+   "age": 26,
+   "city": "أربيل",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy S26 Ultra باللون البنفسجي الغامق وتسأل عن سعره وتوفره.",
+   "occupation": "طبيبة",
+   "persona": "طبيبة في منتصف العشرينيات، تعيش في أربيل وتستخدم هاتفها للعمل والتصوير. تفضل اللون البنفسجي الغامق وتسأل عن السعر والتوفر قبل أن تطلب.",
+   "sex": "امرأة",
+   "state": "محافظة أربيل",
+   "uuid": "iq_ar-authored-02"
+  },
+  {
+   "age": 41,
+   "city": "البصرة",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "يريد شراء هاتف Galaxy A57 5G باللون الرمادي لابنه ويبحث عن سعره على موقع سامسونج العراق.",
+   "occupation": "صاحب متجر",
+   "persona": "صاحب متجر في أوائل الأربعينيات، يعيش في البصرة ويدير متجراً صغيراً. يشتري هاتفاً لابنه ويقارن الأسعار بالدينار العراقي قبل أن يطلب.",
+   "sex": "رجل",
+   "state": "محافظة البصرة",
+   "uuid": "iq_ar-authored-03"
+  },
+  {
+   "age": 31,
+   "city": "بغداد",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy S26 FE بذاكرة 256 GB وتسأل عن سعره وألوانه.",
+   "occupation": "محاضرة جامعية",
+   "persona": "محاضرة جامعية في أوائل الثلاثينيات، تعيش في بغداد وتدرس في جامعة محلية. تبحث عن هاتف متوسط السعر بذاكرة كبيرة وتسأل عن الألوان المتوفرة.",
+   "sex": "امرأة",
+   "state": "محافظة بغداد",
+   "uuid": "iq_ar-authored-04"
+  },
+  {
+   "age": 24,
+   "city": "الموصل",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy A17 5G باللون الأسود بذاكرة 256 GB وتسأل عن سعره.",
+   "occupation": "طالبة جامعية",
+   "persona": "طالبة جامعية في منتصف العشرينيات، تعيش في الموصل وتستخدم هاتفها للدراسة والتواصل. تفضل اللون الأسود وتسأل عن السعر قبل أن تطلب عبر الإنترنت.",
+   "sex": "امرأة",
+   "state": "محافظة نينوى",
+   "uuid": "iq_ar-authored-05"
+  },
+  {
+   "age": 38,
+   "city": "النجف",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "يريد استبدال هاتفه القديم Galaxy S21 بهاتف Galaxy S26 ويسأل عن قيمة الاستبدال.",
+   "occupation": "موظف بنك",
+   "persona": "موظف بنك في أواخر الثلاثينيات، يعيش في النجف ويخطط لاستبدال هاتفه القديم بهاتف جديد. يسأل عن قيمة الاستبدال وما إذا كان الموقع يعرض سعراً للاستبدال.",
+   "sex": "رجل",
+   "state": "محافظة النجف",
+   "uuid": "iq_ar-authored-06"
+  },
+  {
+   "age": 29,
+   "city": "كركوك",
+   "country": "العراق",
+   "dataset": "authored",
+   "motivation": "تبحث عن هاتف Galaxy Z Flip9 وتسأل عن سعره في العراق.",
+   "occupation": "معلمة",
+   "persona": "معلمة في أواخر العشرينيات، تعيش في كركوك وتهتم بالهواتف القابلة للطي. سمعت عن هاتف Flip9 الجديد وتسأل عن سعره وتوفره في العراق.",
+   "sex": "امرأة",
+   "state": "محافظة كركوك",
+   "uuid": "iq_ar-authored-07"
+  }
+ ]
+}

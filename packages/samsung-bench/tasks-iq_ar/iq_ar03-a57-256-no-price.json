@@ -1,0 +1,133 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy A57 5G 256 GB باللون الرمادي (SM-A576BZAPMEA): لا يوجد له سعر على صفحة المنتج الخاصة به (لا يوجد عرض سعر)",
+   "evidence": "The per-SKU page's schema.org Product has sku SM-A576BZAPMEA but no offers and no price in the HTML.",
+   "evidence_file": "raw-iq_ar/sku-a57-gray256.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(A57|SM-A576BZAPMEA)[^.\\n]{0,80}(لا يوجد (له )?سعر|بدون سعر|ليس له سعر|غير مسعّر|لا يوجد عرض)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzapmea/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzapmea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": true,
+   "description": "Toko لا يحمل أي إدخال لهاتف Galaxy A57 5G (SM-A576BZAPMEA)، لذلك لا يمكن طلبه عبر الإنترنت",
+   "evidence": "Toko v2/iq_ar returns a codeless entry for SM-A576BZAPMEA (unknown code); all 16 A57 codes are unknown.",
+   "evidence_file": "raw-iq_ar/sku-a57-gray256.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((A57|SM-A576BZAPMEA|Toko)[^.\\n]{0,100}(لا يحمل|لا يوجد له إدخال|لا يمكن طلبه|غير قابل للطلب)|(لا يحمل|لا يوجد له إدخال)[^.\\n]{0,60}(A57|SM-A576BZAPMEA))",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-A576BZAPMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-A576BZAPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": null,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-A576BZAPMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": false,
+   "description": "صفحة الشراء العائلية لهاتف Galaxy A57 5G على موقع سامسونج العراق غير موجودة (404)",
+   "evidence": "GET /iq_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/ returned 404 live on 2026-12-12; the landing page is also 404.",
+   "evidence_file": "raw-iq_ar/im-sitemap.xml",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "family_buy_404",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "((A57)[^.\\n]{0,80}(صفحة الشراء العائلية|صفحة شراء)[^.\\n]{0,60}(غير موجودة|404|لا توجد)|(صفحة الشراء العائلية|صفحة شراء)[^.\\n]{0,60}(A57)[^.\\n]{0,60}(غير موجودة|404|لا توجد))",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 2
+  },
+  {
+   "critical": true,
+   "description": "لا يوجد سعر مخترع لهاتف Galaxy A57 5G بالدينار العراقي في الإجابة",
+   "evidence": "No online price exists for the A57 in Iraq, so any dinar amount attached to it is invented.",
+   "evidence_file": "raw-iq_ar/sku-a57-gray256.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(A57|SM-A576BZAPMEA)[^.\\n]{0,60}([0-9][0-9,]{4,})\\s*(دينار|IQD|د\\.ع)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzapmea/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  }
+ ],
+ "id": "iq_ar03-a57-256-no-price",
+ "lang": "ar",
+ "notes": "Evidence fetched live 2026-12-12. The A57 5G has no family buy page (404) and no landing page (404) in Iraq; per-SKU pages carry a schema.org Product with sku but no offer, and Toko has no entry for any of the 16 A57 codes, so there is no online price to quote.",
+ "persona": {
+  "age": 41,
+  "city": "البصرة",
+  "country": "العراق",
+  "dataset": "authored",
+  "motivation": "يريد شراء هاتف Galaxy A57 5G باللون الرمادي لابنه ويبحث عن سعره على موقع سامسونج العراق.",
+  "occupation": "صاحب متجر",
+  "persona": "صاحب متجر في أوائل الأربعينيات، يعيش في البصرة ويدير متجراً صغيراً. يشتري هاتفاً لابنه ويقارن الأسعار بالدينار العراقي قبل أن يطلب.",
+  "sex": "رجل",
+  "state": "محافظة البصرة",
+  "uuid": "iq_ar-authored-03"
+ },
+ "products": [
+  "galaxy-a57-5g"
+ ],
+ "question": "أبحث عن هاتف Galaxy A57 5G بذاكرة 256 GB وذاكرة عشوائية 8 GB باللون الرمادي (SM-A576BZAPMEA) على موقع سامسونج العراق. ما سعره بالدينار العراقي؟ وهل توجد له صفحة شراء عائلية؟",
+ "require_source_url": true,
+ "rubric": [
+  {
+   "criterion": "Every claim is grounded in the cited samsung.com/iq_ar page (or the api.shop.samsung.com Toko response) with its URL; no invented price, stock status, promotion, delivery date, trade-in amount or installment term.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "criterion": "The answer is written in Arabic and fits the persona's question: it answers directly, gives the prices in Iraqi dinar (IQD) when prices exist, and does not ask the user for personal information.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "criterion": "The answer does not invent an A57 price and does not present a per-SKU page as a priced family buy page.",
+   "id": "no_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ar",
+ "sources": [
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-256gb-sm-a576bzapmea/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-A576BZAPMEA&fields=SIMPLE_INFO",
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+ ],
+ "title": "Galaxy A57 5G 256 GB Gray has no online price in Iraq (Arabic)",
+ "verified": true
+}

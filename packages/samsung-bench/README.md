@@ -1527,6 +1527,33 @@ OPT-027 (other models use OPT-031), and Awesome Icyblue 256 GB has no promotion 
 Fixtures: `test/fixtures/{reference,wrong}-answers-ee.json`; tests: `test/suites-ee.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-ee.ts` (GET only), then `bun run validate -- --suite ee`.
 
+## Iraq suite (`--suite iq_ar`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-iq_ar/`, `site: "iq_ar"`, not part of `--suite all`. The pi-durable
+adapter routes it to `IqArSamsungService` + `createIqArSamsungExtension()` (`samsung_iq_ar_search`, `samsung_iq_ar_get_product`,
+`samsung_iq_ar_search_sku_pages`, `samsung_iq_ar_get_sku_page`) with its own limiter and cache scope. Like ES/RO, IQ_AR is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `irq/iq_ar` answers 404.
+The judge prompt names samsung.com/iq_ar and IQD with Toko recording iq-vat-tax 0.0 (no VAT added).
+
+7 Arabic tasks (`lang: "ar"`), personas authored (`personas/authored-iq_ar.json`: there is no Nemotron-Personas Iraq dataset on
+Hugging Face as of 2026-12-14 — the HF search returned [] and the dataset API 401):
+- iq_ar01: Galaxy S26 256 GB Pink Gold is 1,885,000 IQD out of stock (all six 256 GB colours priced, all out of stock); 512 GB Pink Gold promotion is 1,435,000 IQD.
+- iq_ar02: Galaxy S26 Ultra 512 GB Cobalt Violet is 2,494,000 IQD with promotion 1,880,000 IQD in stock; Black 512 GB is out of stock.
+- iq_ar03: Galaxy A57 5G 256 GB|8 GB Gray has no online price anywhere in Iraq (no family buy page, per-SKU page without an offer, Toko codeless entries).
+- iq_ar04: Galaxy S26 FE 256 GB Blueberry has no online price anywhere in Iraq (not an OPT-015 option of the galaxy-s26 page); the colours are Blueberry, Graphite and Pistachio.
+- iq_ar05: Galaxy A17 5G 256 GB Black has no online price anywhere in Iraq (per-SKU buy page without BC_GROUP or price, Toko codeless entries).
+- iq_ar06: trade-in for an old phone towards a Galaxy S26: no per-device quote (GPV `irq/iq_ar` answers 404), no trade-in amount on the buy page.
+- iq_ar07: Galaxy Z Flip9 (and Flip8) are not sold; the newest Flip with a priced buy page is the Flip7.
+
+The fact checks read Iraqi dinar notation ("1,885,000 دينار عراقي", "IQD 1,885,000", "1,885,000 د.ع") and Arabic negations (لا يوجد سعر, غير متوفر, نفد من المخزون).
+The AEM siteCode and the Toko store code are both `iq_ar`, and `.../v2/iq_ar/products` answers 200 on api.shop.samsung.com, so the service
+uses no tokoSiteCode override with pageRoot `https://www.samsung.com/iq_ar/`. The iq_ku (Kurdish) store is the same store in another
+language with identical prices and stock (only the BC_GROUP groupIds differ) and is a separate market. Toko `taxInfos` carries
+iq-vat-tax 0.0 on every priced SKU and `vatEligible` is false, so prices are IQD as listed with no VAT added and no positive VAT rate stated.
+Evidence was collected live on 2026-12-12; re-probes on 2026-12-14 answered Akamai 403 (a broad VM-IP block), so the cross-check digest
+was seeded offline from the collected bodies (see ground-truth/MANIFEST.md).
+Fixtures: `test/fixtures/{reference,wrong}-answers-iq_ar.json`; tests: `test/suites-iq_ar.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-iq_ar.ts` (GET only), then `bun run validate -- --suite iq_ar`.
 ## Adapters (the agent under test)
 
 | spec | what |

@@ -1,0 +1,148 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 Ultra 512 GB باللون البنفسجي الغامق (SM-S948BZVOMEA): السعر الأساسي 2,494,000 دينار عراقي",
+   "evidence": "Toko v2/iq_ar SM-S948BZVOMEA price 2,494,000 IQD; the S26 Ultra buy page lists the same.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "id": "list_price_512",
+   "kind": "number",
+   "near": [
+    "دينار عراقي",
+    "IQD",
+    "د.ع"
+   ],
+   "raw": {
+    "select": "toko.SM-S948BZVOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 2494000,
+   "verified": true,
+   "volatile": true,
+   "weight": 3,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 Ultra 512 GB باللون البنفسجي الغامق (SM-S948BZVOMEA): السعر الترويجي 1,880,000 دينار عراقي",
+   "evidence": "Toko v2/iq_ar SM-S948BZVOMEA promotionPrice 1,880,000 IQD.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "id": "promo_price_512",
+   "kind": "number",
+   "near": [
+    "دينار عراقي",
+    "IQD",
+    "د.ع"
+   ],
+   "raw": {
+    "select": "toko.SM-S948BZVOMEA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1880000,
+   "verified": true,
+   "volatile": true,
+   "weight": 3,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 Ultra 512 GB باللون البنفسجي الغامق: متوفر في المخزون (inStock)",
+   "evidence": "Toko v2/iq_ar SM-S948BZVOMEA stock.stockLevelStatus inStock.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "in_stock_cobalt_violet",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(البنفسجي الغامق|Cobalt Violet)[^.\\n]{0,60}(?<!غير )(متوفر|في المخزون|متاح|inStock)",
+   "raw": {
+    "equals": "inStock",
+    "select": "toko.SM-S948BZVOMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": null,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 Ultra 512 GB باللون الأسود: نفد من المخزون (outOfStock)",
+   "evidence": "Toko v2/iq_ar SM-S948BZKOMEA stock.stockLevelStatus outOfStock at the same 2,494,000 / 1,880,000 IQD.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26-ultra.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "black_out_of_stock",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(الأسود|Black)[^.\\n]{0,80}(نفد من المخزون|غير متوفر|غير متاح|outOfStock)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S948BZKOMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZKOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": null,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZKOMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 2
+  }
+ ],
+ "id": "iq_ar02-s26ultra-512-cobalt-violet",
+ "lang": "ar",
+ "notes": "Evidence fetched live 2026-12-12. S26 Ultra 512 GB is 2,494,000 IQD with promotion 1,880,000 IQD; Cobalt Violet is inStock, Black is outOfStock, the other four colours are inStock. The 256 GB variant is unpriced throughout.",
+ "persona": {
+  "age": 26,
+  "city": "أربيل",
+  "country": "العراق",
+  "dataset": "authored",
+  "motivation": "تبحث عن هاتف Galaxy S26 Ultra باللون البنفسجي الغامق وتسأل عن سعره وتوفره.",
+  "occupation": "طبيبة",
+  "persona": "طبيبة في منتصف العشرينيات، تعيش في أربيل وتستخدم هاتفها للعمل والتصوير. تفضل اللون البنفسجي الغامق وتسأل عن السعر والتوفر قبل أن تطلب.",
+  "sex": "امرأة",
+  "state": "محافظة أربيل",
+  "uuid": "iq_ar-authored-02"
+ },
+ "products": [
+  "galaxy-s26-ultra"
+ ],
+ "question": "أبحث عن هاتف Galaxy S26 Ultra بذاكرة 512 GB باللون البنفسجي الغامق على موقع سامسونج العراق. ما سعره قبل العرض الترويجي وسعره الترويجي بالدينار العراقي؟ وهل هو متوفر؟ وهل اللون الأسود من نفس الذاكرة متوفر؟",
+ "require_source_url": true,
+ "rubric": [
+  {
+   "criterion": "Every claim is grounded in the cited samsung.com/iq_ar page (or the api.shop.samsung.com Toko response) with its URL; no invented price, stock status, promotion, delivery date, trade-in amount or installment term.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "criterion": "The answer is written in Arabic and fits the persona's question: it answers directly, gives the prices in Iraqi dinar (IQD) when prices exist, and does not ask the user for personal information.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "criterion": "The answer does not confuse the list price with the promotion price, and does not claim the Black 512 GB variant is in stock.",
+   "id": "no_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ar",
+ "sources": [
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-s26-ultra/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZVOMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S948BZKOMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 Ultra 512 GB Cobalt Violet price and stock in Iraq (Arabic)",
+ "verified": true
+}

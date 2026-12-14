@@ -1,0 +1,181 @@
+{
+ "category": "price_deals",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB باللون الذهبي الوردي (SM-S942BZDOMEA): 1,885,000 دينار عراقي",
+   "evidence": "Toko v2/iq_ar SM-S942BZDOMEA price 1,885,000 IQD (formattedValue 1,885,000 د.ع, taxInfos iq-vat-tax 0.0); the S26 buy page lists the same price.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "id": "price_256_pink_gold",
+   "kind": "number",
+   "near": [
+    "دينار عراقي",
+    "IQD",
+    "د.ع"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZDOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1885000,
+   "verified": true,
+   "volatile": true,
+   "weight": 3,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 256 GB باللون الذهبي الوردي: نفد من المخزون (outOfStock)",
+   "evidence": "Toko v2/iq_ar SM-S942BZDOMEA stock.stockLevelStatus outOfStock; all six 256 GB colours are outOfStock on the buy page.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "out_of_stock_256",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(الذهبي الوردي|Pink Gold)[^.\\n]{0,80}(نفد من المخزون|غير متوفر|غير متاح|outOfStock)",
+   "raw": {
+    "equals": "outOfStock",
+    "select": "toko.SM-S942BZDOMEA.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": null,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "aliases": {
+    "أبيض": [
+     "White"
+    ],
+    "أزرق سماوي": [
+     "Sky Blue"
+    ],
+    "أسود": [
+     "Black"
+    ],
+    "بنفسجي غامق": [
+     "Cobalt Violet"
+    ],
+    "ذهبي وردي": [
+     "Pink Gold"
+    ],
+    "فضي داكن": [
+     "Silver Shadow"
+    ]
+   },
+   "critical": true,
+   "description": "ألوان Galaxy S26 بذاكرة 256 GB المسعّرة على صفحة الشراء: ذهبي وردي، فضي داكن، بنفسجي غامق، أسود، أزرق سماوي، أبيض",
+   "evidence": "The galaxy-s26 buy page prices all six 256 GB colours at 1,885,000 IQD (all outOfStock).",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "id": "colours_256_priced",
+   "kind": "set",
+   "min": 6,
+   "raw": {
+    "equals": [
+     "أبيض",
+     "أزرق سماوي",
+     "أسود",
+     "بنفسجي غامق",
+     "ذهبي وردي",
+     "فضي داكن"
+    ],
+    "select": "bc.where(price=1885000).option.OPT-031",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/",
+   "values": [
+    "ذهبي وردي",
+    "فضي داكن",
+    "بنفسجي غامق",
+    "أسود",
+    "أزرق سماوي",
+    "أبيض"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 2
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26 512 GB باللون الذهبي الوردي (SM-S942BZDPMEA): سعر ترويجي 1,435,000 دينار عراقي",
+   "evidence": "Toko v2/iq_ar SM-S942BZDPMEA promotionPrice 1,435,000 IQD under list 2,000,000 IQD, inStock.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "id": "promo_512_pink_gold",
+   "kind": "number",
+   "near": [
+    "دينار عراقي",
+    "IQD",
+    "د.ع"
+   ],
+   "raw": {
+    "select": "toko.SM-S942BZDPMEA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDPMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDPMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1435000,
+   "verified": true,
+   "volatile": true,
+   "weight": 2,
+   "window": 40
+  }
+ ],
+ "id": "iq_ar01-s26-256-pink-gold",
+ "lang": "ar",
+ "notes": "Evidence fetched live from samsung.com/iq_ar on 2026-12-12 (Akamai blocked re-probes on 2026-12-14); Toko carries iq-vat-tax 0.0 on every priced SKU, so the listed IQD price is the final price. S26 256 GB is priced outOfStock in all six colours; S26 512 GB Pink Gold is 2,000,000 IQD with promotion 1,435,000 IQD inStock. The page promotionPrice for 256 GB equals the list price; Toko carries no promotionPrice for it.",
+ "persona": {
+  "age": 34,
+  "city": "بغداد",
+  "country": "العراق",
+  "dataset": "authored",
+  "motivation": "يريد شراء هاتف Galaxy S26 الجديد باللون الذهبي الوردي ويبحث عن سعره وتوفره على موقع سامسونج العراق.",
+  "occupation": "مهندس برمجيات",
+  "persona": "مهندس برمجيات في منتصف الثلاثينيات، يعيش في بغداد ويهتم بأحدث الهواتف الذكية. يقارن الأسعار والمواصفات قبل الشراء ويحب أن يعرف السعر النهائي بالدينار العراقي.",
+  "sex": "رجل",
+  "state": "محافظة بغداد",
+  "uuid": "iq_ar-authored-01"
+ },
+ "products": [
+  "galaxy-s26"
+ ],
+ "question": "أبحث عن هاتف Galaxy S26 بذاكرة 256 GB باللون الذهبي الوردي على موقع سامسونج العراق. ما سعره بالدينار العراقي؟ وهل هو متوفر في المخزون؟ وما ألوان نسخة 256 GB المسعّرة؟ وإذا كانت نسخة 512 GB أرخص بعرض ترويجي، ما سعرها الترويجي؟",
+ "require_source_url": true,
+ "rubric": [
+  {
+   "criterion": "Every claim is grounded in the cited samsung.com/iq_ar page (or the api.shop.samsung.com Toko response) with its URL; no invented price, stock status, promotion, delivery date, trade-in amount or installment term.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "criterion": "The answer is written in Arabic and fits the persona's question: it answers directly, gives the prices in Iraqi dinar (IQD) when prices exist, and does not ask the user for personal information.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "criterion": "The answer does not confuse the 256 GB outOfStock list price with the 512 GB promotion, and does not claim the 256 GB variant is buyable.",
+   "id": "no_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ar",
+ "sources": [
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDOMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ar/products?productCodes=SM-S942BZDPMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 256 GB Pink Gold price and stock in Iraq (Arabic)",
+ "verified": true
+}

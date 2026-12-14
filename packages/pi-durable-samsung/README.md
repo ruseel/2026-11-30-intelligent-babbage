@@ -532,6 +532,18 @@ src/markets/ee/        EeSamsungService, createEeSamsungExtension(): samsung_ee_
                        on the site entry (see site.ts TradeInSupport). The Flip8 family slug is galaxy-flip8 (not galaxy-z-flip8).
                        Pink Gold and Silver Shadow have no online price on S26/S26+/S26 Ultra. The Flip9 is not sold.
                        Export "pi-durable-samsung/ee".
+src/markets/iq_ar/     IqArSamsungService, createIqArSamsungExtension(): samsung_iq_ar_search / samsung_iq_ar_get_product for family buy
+                       pages (BC_GROUP), samsung_iq_ar_search_sku_pages / samsung_iq_ar_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A57 5G, Galaxy S26 FE and Galaxy A17 5G: no family buy page (404),
+                       schema.org Product with a sku but no offer, Toko has no entry for their codes, so no online price;
+                       the S26 FE is not an OPT-015 option of the galaxy-s26 page). IQD as listed; Toko taxInfos carries
+                       iq-vat-tax 0.0 on every priced SKU and vatEligible is false, so no VAT is added (priceTaxIncluded
+                       true). The site is in Arabic (ar-IQ, pages under /iq_ar/; the /iq_ku/ Kurdish mirror carries
+                       identical prices and stock and is a separate market; AEM siteCode and Toko store code are both
+                       iq_ar, no override). No trade-in: GPV sku-devices irq/iq_ar and gbr/iq_ar are 404s; the absence is
+                       declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The
+                       Flip8, Flip9 and Fold8 are not sold; the newest Flip with a priced buy page is the Flip7.
+                       Export "pi-durable-samsung/iq_ar".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

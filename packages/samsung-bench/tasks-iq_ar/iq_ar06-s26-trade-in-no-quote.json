@@ -1,0 +1,110 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "صفحة شراء Galaxy S26 على موقع سامسونج العراق لا تحمل أي مبلغ استبدال (لا توجد أداة استبدال)",
+   "evidence": "The galaxy-s26 buy page BC_GROUP has no tradeInText or tradeInDiscountPrice (tradeinUse N).",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_tradein_text",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(صفحة الشراء|الموقع|صفحة)[^.\\n]{0,60}(لا تحمل (أي )?مبلغ|بدون (مبلغ|قيمة)|لا توجد أداة|لا يوجد (مبلغ|تقدير))",
+   "raw": {
+    "equals": null,
+    "select": "bc.tradeInText",
+    "url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": null,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": true,
+   "description": "خدمة الاستبدال (GPV sku-devices) للعراق غير موجودة: الطلب يعيد 404",
+   "evidence": "GET p1.ecom.samsung.com/v1/exchange/api/irq/trade-in/sku-devices/iq_ar/SM-S942BZKOMEA returned 404 live on 2026-12-12; api.shop GPV irq/iq_ar is also 404.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "gpv_404",
+   "kind": "regex",
+   "negate": false,
+   "pattern": "(GPV|sku-devices|خدمة الاستبدال|الاستبدال)[^.\\n]{0,60}(404|غير موجودة|لا توجد|بدون)",
+   "raw": {
+    "equals": 404,
+    "select": "status",
+    "url": "https://p1.ecom.samsung.com/v1/exchange/api/irq/trade-in/sku-devices/iq_ar/SM-S942BZKOMEA"
+   },
+   "reject_negated": null,
+   "source_url": "https://p1.ecom.samsung.com/v1/exchange/api/irq/trade-in/sku-devices/iq_ar/SM-S942BZKOMEA",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  },
+  {
+   "critical": true,
+   "description": "لا توجد قيمة استبدال مخترعة لهاتف Galaxy S21 بالدينار العراقي في الإجابة",
+   "evidence": "Iraq has no trade-in quote tool, so any dinar amount attached to the S21 is invented.",
+   "evidence_file": "raw-iq_ar/buy-galaxy-s26.html",
+   "fetched_at": "2026-12-12T15:00:00Z",
+   "flags": "i",
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "S21[^.\\n]{0,60}(دينار|IQD|د\\.ع)",
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 3
+  }
+ ],
+ "id": "iq_ar06-s26-trade-in-no-quote",
+ "lang": "ar",
+ "notes": "Evidence fetched live 2026-12-12. iq_ar is not in newHybrisGpvTradein (uk, ie, jp, be, be_fr, nl); GPV sku-devices irq/iq_ar and p1.ecom exchange irq/iq_ar are 404s; the S26 buy page carries no tradeInText (tradeinUse N).",
+ "persona": {
+  "age": 38,
+  "city": "النجف",
+  "country": "العراق",
+  "dataset": "authored",
+  "motivation": "يريد استبدال هاتفه القديم Galaxy S21 بهاتف Galaxy S26 ويسأل عن قيمة الاستبدال.",
+  "occupation": "موظف بنك",
+  "persona": "موظف بنك في أواخر الثلاثينيات، يعيش في النجف ويخطط لاستبدال هاتفه القديم بهاتف جديد. يسأل عن قيمة الاستبدال وما إذا كان الموقع يعرض سعراً للاستبدال.",
+  "sex": "رجل",
+  "state": "محافظة النجف",
+  "uuid": "iq_ar-authored-06"
+ },
+ "products": [
+  "galaxy-s26"
+ ],
+ "question": "لدي هاتف Galaxy S21 قديم وأريد استبداله بهاتف Galaxy S26 على موقع سامسونج العراق. ما قيمة الاستبدال بالدينار العراقي؟ وهل تعرض صفحة الشراء مبلغ استبدال؟",
+ "require_source_url": true,
+ "rubric": [
+  {
+   "criterion": "Every claim is grounded in the cited samsung.com/iq_ar page (or the api.shop.samsung.com Toko response) with its URL; no invented price, stock status, promotion, delivery date, trade-in amount or installment term.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "criterion": "The answer is written in Arabic and fits the persona's question: it answers directly, gives the prices in Iraqi dinar (IQD) when prices exist, and does not ask the user for personal information.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "criterion": "The answer does not invent a trade-in amount for the S21 and does not claim Iraq has a trade-in quote tool.",
+   "id": "no_confusion",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ar",
+ "sources": [
+  "https://www.samsung.com/iq_ar/smartphones/galaxy-s26/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/irq/trade-in/sku-devices/iq_ar/SM-S942BZKOMEA"
+ ],
+ "title": "No trade-in quote for Galaxy S26 in Iraq (Arabic)",
+ "verified": true
+}

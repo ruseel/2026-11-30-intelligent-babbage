@@ -63,7 +63,7 @@
  * (There is no Nemotron-Personas Croatia dataset; the hr suite's personas are authored, see personas/authored-hr.json.)
  * (There is no Nemotron-Personas Luxembourg dataset — the datasets-server returns 401 for nvidia/Nemotron-Personas-Luxembourg as of 2026-12-12; the be_fr suite's personas are authored, see personas/authored-be_fr.json.)
  * (There is no Nemotron-Personas Lithuania dataset either — the API returns 401 and the datasets-server 404/401 as of 2026-12-12; the lt suite's personas are authored, see personas/authored-lt.json.)
- * (There is no Nemotron-Personas Jordan dataset — the datasets-server returns 404 for nvidia/Nemotron-Personas-Jordan and the HF API returns 401; the levant_ar suite's personas are authored, see personas/authored-levant_ar.json.)
+ * (There is no Nemotron-Personas Jordan dataset — the datasets-server returns 404 for nvidia/Nemotron-Personas-Jordan and the HF API returns 401; the levant_ar suite's personas are authored, see personas/authored-levant_ar.json. There is likewise no Nemotron-Personas-Iraq dataset — the HF API search returned [] and the dataset API 401 on 2026-12-14; the iq_ar suite's personas are authored, see personas/authored-iq_ar.json.)
  * (There is no Nemotron-Personas Greece dataset; the gr suite's personas are authored, see personas/authored-gr.json.)
  * (There is no Nemotron-Personas Hungary dataset; the hu suite's personas are authored, see personas/authored-hu.json.)
  * (There is no Nemotron-Personas Ukraine dataset; the ua suite's personas are authored, see personas/authored-ua.json.)
