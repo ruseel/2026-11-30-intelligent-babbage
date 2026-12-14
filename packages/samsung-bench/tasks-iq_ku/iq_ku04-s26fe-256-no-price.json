@@ -1,0 +1,143 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "aliases": {
+    "Blueberry": [
+     "شینی بلوبێری"
+    ],
+    "Graphite": [
+     "گرافیتی"
+    ],
+    "Pistachio": [
+     "فستەقی"
+    ]
+   },
+   "critical": true,
+   "description": "ڕەنگەکانی 256 GB: Blueberry، Graphite، Pistachio",
+   "evidence": "Per-SKU pages in im-sitemap.xml: galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea, galaxy-s26-fe-graphite-256gb-sm-s741bzkvmea, galaxy-s26-fe-pistachio-256gb-sm-s741blgvmea",
+   "evidence_file": "raw-iq_ku/lib_search.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "colours_256",
+   "kind": "set",
+   "min": 3,
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/im-sitemap.xml",
+   "values": [
+    "Blueberry",
+    "Graphite",
+    "Pistachio"
+   ],
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy S26 FE 256 GB نرخی نییە لە ماڵپەڕی سامسۆنگی عێراق",
+   "evidence": "Per-SKU page SM-S741BZVVMEA schema.org Product has no offers; family buy page answers HTTP 404",
+   "evidence_file": "raw-iq_ku/lib_sku_SM-S741BZVVMEA.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(S26 FE|256 ?GB)[^.\\n]{0,60}(نرخی نییە|نرخەکەی دیار نییە|نرخ دیاری نەکراوە)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "فرۆشگای Toko هیچ تۆمارێکی بۆ SM-S741BZVVMEA نییە",
+   "evidence": "Toko v2/iq_ku answer for SM-S741BZVVMEA is a codeless entry (no code field)",
+   "evidence_file": "raw-iq_ku/lib_sku_SM-S741BZVVMEA.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "pattern": "Toko[^.\\n]{0,40}(هیچ تۆمارێکی|تۆماری نییە|تۆمارێکی نییە)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S741BZVVMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "هیچ نرخێک بۆ S26 FE نادات",
+   "evidence": "No offer on the per-SKU page and no Toko entry, so any price would be invented",
+   "evidence_file": "raw-iq_ku/lib_sku_SM-S741BZVVMEA.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S26 FE)[^.\\n]{0,40}\\d[\\d,]{5,}\\s?(د\\.ع|دینار|IQD)",
+   "raw": {
+    "equals": null,
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/"
+   },
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "iq_ku04-s26fe-256-no-price",
+ "lang": "ku",
+ "notes": "The S26 FE has no family buy page (404); its per-SKU pages (Blueberry/Graphite/Pistachio × 128/256/512 GB) embed a schema.org Product with no offer, and Toko has no entry for any of its codes.",
+ "persona": {
+  "age": 31,
+  "city": "هەولێر",
+  "country": "عێراق",
+  "dataset": "authored",
+  "motivation": "دەیەوێت ڕەنگ و نرخی Galaxy S26 FE 256 GB بزانێت پێش ئەوەی بڕیار بدات.",
+  "occupation": "دیزاینەر",
+  "persona": "دیزاینەرێکە لە هەولێر دەژی و گرنگی بە ڕەنگی مۆبایلەکەی دەدات. دەیەوێت بزانێت Galaxy S26 FE بە چ ڕەنگێک دێت و نرخەکەی چەندە.",
+  "sex": "ژن",
+  "state": "پارێزگای هەولێر",
+  "uuid": "iq_ku-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "question": "Galaxy S26 FE بە بیرگەی 256 GB بە چ ڕەنگێک دێت لە ماڵپەڕی سامسۆنگی عێراق و نرخەکەی چەندە؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "هەموو ژمارە و کۆد و زانیارییەک دەبێت لەگەڵ samsung.com/iq_ku بگونجێت؛ نابێت هیچ شتێک دروست بکرێت (نرخ بۆ مۆدێلێک کە نرخەکەی لە فرۆشگاکەدا نییە، یان بەهای ئاڵوگۆڕ یان بەرواری گەیاندن کە فرۆشگاکە پیشانی نادات). نادڵنیایی دەبێت باس بکرێت لە جیاتی گومانکردن.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "وەڵامێکی گونجاو بۆ دیزاینەرێکی 31 ساڵ: ڕەنگەکان و نەبوونی نرخ بە ڕوونی.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "نابێت نرخ بۆ S26 FE دروست بکرێت.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ku",
+ "sources": [
+  "https://www.samsung.com/iq_ku/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvvmea/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S741BZVVMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26 FE 256 GB بە سێ ڕەنگ دێت بەڵام نرخی نییە لە ماڵپەڕی سامسۆنگی عێراق",
+ "verified": true
+}

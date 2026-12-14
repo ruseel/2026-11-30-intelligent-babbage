@@ -544,6 +544,20 @@ src/markets/iq_ar/     IqArSamsungService, createIqArSamsungExtension(): samsung
                        declared as tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). The
                        Flip8, Flip9 and Fold8 are not sold; the newest Flip with a priced buy page is the Flip7.
                        Export "pi-durable-samsung/iq_ar".
+
+src/markets/iq_ku/     IqKuSamsungService, createIqKuSamsungExtension(): samsung_iq_ku_search / samsung_iq_ku_get_product for family
+                       buy pages (BC_GROUP), samsung_iq_ku_search_sku_pages / samsung_iq_ku_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy S26 FE, A57 5G and A17: no family buy page, per-SKU Product with no offer and
+                       no Toko entry, so no online price). IQD as listed (taxInfos iq-vat-tax 0: Iraq has no VAT). The site is in
+                       Kurdish Sorani (ku-IQ, RTL); the Arabic mirror /iq_ar/ is the same store (same codes, prices and stock on
+                       v2/iq_ar as on v2/iq_ku, checked 2026-12-13) and is a separate market. The Toko store code is "iq_ku"
+                       itself. Family buy pages are listed only in top_sitemap.xml. No trade-in: iq_ku is not in the buy pages'
+                       newHybrisGpvTradein list; GPV sku-devices irq/iq_ku and gbr/iq_ku are 404s; the absence is declared as
+                       tradeIn { kind: "none", ... } on the site entry (see site.ts TradeInSupport). S26 256 GB is priced but
+                       outOfStock in all six colours; S26+ 256 GB and S26 Ultra 256 GB have no price. The Flip8 and Flip9 are
+                       not sold (404, zero sitemap entries); the newest Flip is the Flip7. Facts are from the 2026-12-13 raw
+                       capture; Akamai has 403'd this VM's IP since then, so a live re-check is owed.
+                       Export "pi-durable-samsung/iq_ku".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

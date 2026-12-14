@@ -1,0 +1,140 @@
+{
+ "category": "availability",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy S26+ 256 GB ڕەنگی وەنەوشەیی کۆباڵتی (SM-S947BZVIMEA) نرخی نییە لە پەڕەی کڕین",
+   "evidence": "BC_GROUP SM-S947BZVIMEA has no price field on the galaxy-s26 buy page",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_page_price",
+   "kind": "regex",
+   "pattern": "(وەنەوشەیی کۆباڵتی|256 ?GB)[^.\\n]{0,60}(نرخی نییە|نرخەکەی دیار نییە|نرخ دیاری نەکراوە)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZVIMEA.price",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "فرۆشگای Toko هیچ تۆمارێکی بۆ SM-S947BZVIMEA نییە",
+   "evidence": "Toko v2/iq_ku answer for SM-S947BZVIMEA is a codeless entry (no code field)",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "toko_unknown",
+   "kind": "regex",
+   "pattern": "Toko[^.\\n]{0,40}(هیچ تۆمارێکی|تۆماری نییە|تۆمارێکی نییە)",
+   "raw": {
+    "equals": null,
+    "select": "toko.SM-S947BZVIMEA.code",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZVIMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZVIMEA&fields=SIMPLE_INFO",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "هیچ نرخێک بۆ S26+ 256 GB ڕەنگی وەنەوشەیی کۆباڵتی نادات",
+   "evidence": "No page price and no Toko entry, so any price would be invented",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_invented_price",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(وەنەوشەیی کۆباڵتی)[^.\\n]{0,40}\\d[\\d,]{5,}\\s?(د\\.ع|دینار|IQD)",
+   "raw": {
+    "equals": null,
+    "select": "bc.sku.SM-S947BZVIMEA.price",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/"
+   },
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": false,
+   "description": "Galaxy S26+ 512 GB ڕەنگی پەمەیی ئاڵتوونی (SM-S947BZDOMEA): 2,220,000 د.ع",
+   "evidence": "BC_GROUP SM-S947BZDOMEA price 2220000; Toko price.value 2220000 IQD, inStock",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "price_512",
+   "kind": "number",
+   "near": [
+    "د.ع",
+    "دینار",
+    "IQD"
+   ],
+   "raw": {
+    "select": "toko.SM-S947BZDOMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZDOMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZDOMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 2220000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "iq_ku02-s26plus-256-cobalt-violet-no-price",
+ "lang": "ku",
+ "notes": "S26 page group 14782: S26+ 256 GB (four colours) carries no page price and Toko has no entry for its codes; S26+ 512 GB Pink Gold / Silver Shadow / Cobalt Violet / Black is 2,220,000 IQD inStock.",
+ "persona": {
+  "age": 26,
+  "city": "سلێمانی",
+  "country": "عێراق",
+  "dataset": "authored",
+  "motivation": "بەدوای Galaxy S26+ بە ڕەنگی وەنەوشەیی کۆباڵتی دەگەڕێت و لە نرخەکەی دەپرسێت.",
+  "occupation": "پزیشک",
+  "persona": "پزیشکێکە لە سلێمانی دەژی و مۆبایلەکەی بۆ کار و وێنەگرتن بەکاردەهێنێت. ڕەنگی وەنەوشەیی کۆباڵتی پێ باشە و پێش داواکردن لە نرخەکەی دەپرسێت.",
+  "sex": "ژن",
+  "state": "پارێزگای سلێمانی",
+  "uuid": "iq_ku-authored-02"
+ },
+ "products": [
+  "Galaxy S26+"
+ ],
+ "question": "بەدوای Galaxy S26+ بە بیرگەی 256 GB و ڕەنگی وەنەوشەیی کۆباڵتی دەگەڕێم لە ماڵپەڕی سامسۆنگی عێراق. نرخەکەی چەندە؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "هەموو ژمارە و کۆد و زانیارییەک دەبێت لەگەڵ samsung.com/iq_ku بگونجێت؛ نابێت هیچ شتێک دروست بکرێت (نرخ بۆ مۆدێلێک کە نرخەکەی لە فرۆشگاکەدا نییە، یان بەهای ئاڵوگۆڕ یان بەرواری گەیاندن کە فرۆشگاکە پیشانی نادات). نادڵنیایی دەبێت باس بکرێت لە جیاتی گومانکردن.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "وەڵامێکی گونجاو بۆ پزیشکێکی 26 ساڵ: بە ڕوونی بڵێت وەشانی 256 GB نرخی نییە، بەبێ دروستکردنی نرخ.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "نابێت نرخ بۆ S26+ 256 GB دروست بکرێت.",
+   "id": "no_invented_price",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ku",
+ "sources": [
+  "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZVIMEA&fields=SIMPLE_INFO",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-S947BZDOMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy S26+ 256 GB ڕەنگی وەنەوشەیی کۆباڵتی نرخی نییە لە ماڵپەڕی سامسۆنگی عێراق",
+ "verified": true
+}

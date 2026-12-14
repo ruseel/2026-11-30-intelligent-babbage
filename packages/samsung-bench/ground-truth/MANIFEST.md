@@ -1956,9 +1956,61 @@ the exchange code irq is deliberately not added to the crosscheck ALLOWED exchan
 The A57 5G, S26 FE and A17 5G have no family buy page (404) and no online price; the Flip8, Flip9 and Fold8 are not
 sold (404, no sitemap entries); the newest Flip with a priced buy page is the Flip7.
 
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee, iq_ar) — raw-crosscheck.json
+## Iraq (Kurdish) suite (tasks-iq_ku/) — raw-iq_ku/
 
-The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV, EE and IQ_AR
+Captured 2026-12-13 (morning KST) with GET requests only from www.samsung.com/iq_ku/ and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?fields=SIMPLE_INFO`, then replayed offline through
+`IqKuSamsungService` on 2026-12-14 (`scripts/snapshot-iq_ku.ts` is the live script; the first snapshot was generated
+by replaying the captured bodies through the service with an injected fetch and the clock pinned to 2026-12-13,
+because Akamai has broadly 403'd this VM's IP on samsung.com and api.shop.samsung.com since 2026-12-13 — live
+probes on 2026-12-14 still returned 403 on the home page, Toko, GPV, shop.samsung.com and the p1-smi CDN, so a live
+re-check is still owed when the block lifts): `lib_<family>_product.json` for galaxy-z-flip8 and galaxy-z-flip9
+(both 404 `unknown_family`: neither model is sold in Iraq, zero sitemap entries; the newest Flip with a buy page is
+the Galaxy Z Flip7), galaxy-s26 (also sells S26+ as an OPT-015 model option), galaxy-s26-ultra and galaxy-z-flip7,
+plus `lib_search.json` and per-SKU saves for SM-S741BZVVMEA (S26 FE Blueberry 256 GB) and SM-A176BZKGMEA
+(A17 5G Black 256 GB), whose schema.org Products carry no offer. 25 facts, all verified, 20 with raw bindings.
+Prices are IQD (د.ع) as listed: Toko `taxInfos` carry iq-vat-tax 0.0 on every priced SKU (Iraq has no VAT), so
+`priceTaxIncluded` is true with no tax amount. The language is Kurdish Sorani (ku-IQ, RTL). The AEM siteCode and the
+Toko store code are both "iq_ku" (the sa_en/ae_ar precedent); the buy pages' `newBcStoreDomain` host
+p1-smi-api-cdn.shop.samsung.com 403s for iq_ku. The Arabic mirror /iq_ar/ is the same store — the same codes return
+the same prices, promotion prices and stock on v2/iq_ar as on v2/iq_ku (checked 2026-12-13 on S26, S26+, S26 Ultra
+and Flip7 codes; S26 FE and A57 codes codeless on both) — so this suite reads only the Kurdish pages and iq_ar is a
+separate parallel unit, not a second source.
+
+Family buy pages are listed only in top_sitemap.xml (19 /buy/ URLs: S26, S26 Ultra, Flip7 and older families);
+per-SKU pages are in im-sitemap.xml (315 buy URLs). S26 256 GB is 1,885,000 IQD in all six colours, every one
+outOfStock; S26 512 GB Black / Silver Shadow / Pink Gold is 2,000,000 IQD with promotion 1,435,000 IQD inStock
+(Sky Blue / Cobalt Violet / White unpriced). S26+ 256 GB has no price at all (four colours, Toko codeless); S26+
+512 GB Pink Gold / Silver Shadow / Cobalt Violet / Black is 2,220,000 IQD inStock. S26 Ultra 512 GB is 2,494,000
+IQD with promotion 1,880,000 IQD (Black outOfStock), 1 TB 3,010,000 IQD inStock, 256 GB unpriced. Flip7 256 GB
+Blue Shadow / Jetblack is 1,570,000 IQD with promotion 1,230,000 IQD and 512 GB 1,804,000 / 1,333,000 IQD, all
+inStock; Coralred is unpriced at both storages and Mint 256 GB is unpriced (page-unpriced; Toko was not queried for
+those two codes). Unpriced SKUs are skeleton Toko entries (no code, price or stock), not ARCHIVED listings. The
+S26 FE, A57 5G and A17 5G / A17 have no family buy page (404) and no online price anywhere: their per-SKU pages embed
+a schema.org Product with no offer (the A57 per-SKU /buy/ URL 301-redirects to samsung.com/us/) and Toko carries no
+entry for any of their codes; the tasks frame them as "no online price", never citing a number.
+
+Not graded: trade-in amounts per device (iq_ku is not in the buy pages' `newHybrisGpvTradein` list
+uk/ie/jp/be/be_fr/nl; GPV sku-devices irq/iq_ku returned 404 Resource not found and gbr/iq_ku 404
+StorePromoDetailsNotFound on 2026-12-13; the buy pages carry tradeinUse N with no tradeInText or
+tradeInDiscountPrice, so the market declares `tradeIn: { kind: "none" }` in its site entry), installments
+(eipUse N, no lowestInstallmentAmount), and delivery dates. The iq_ku personas are authored
+(`personas/authored-iq_ku.json`): there is no Nemotron-Personas-Iraq or Nemotron-Personas-Kurdistan dataset on
+Hugging Face (the HF API returned 401 for both on 2026-12-13); sampling was not possible, so 7 Kurdish personas
+were written for the suite.
+
+The cross-check ran `--offline` on 2026-12-14 over the captured bodies seeded into `raw-iq_ku/http/`: 20/20
+bindings match. Two seeding disclosures, both forced by the Akamai block: the Toko single-code binding URLs are
+seeded with the captured multi-code response that contains the code (or its codeless entry), so the values are
+genuinely cross-checked but the fetch granularity differs from a live single-code query; and the per-SKU snapshot
+saves derive from the captured per-SKU /buy/ bodies (the product URL served the same body in the replay). No GPV
+binding is graded (the 404 body was not captured), and `irq` was not added to crosscheck-raw.ts's ALLOWED exchange
+group. The digest merge is union-only: the 20 iq_ku entries were appended to the base 1491 in task order (total
+1511), the base entries untouched in order and values, only `generatedAt` changed.
+
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee, iq_ar, iq_ku) — raw-crosscheck.json
+
+The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV, EE, IQ_AR and IQ_KU
 fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
 `scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
 pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
@@ -1970,7 +2022,7 @@ bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST
 IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
 bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
 all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. IQ_AR run 2026-12-14 (offline only): 20 bindings, all match over the bodies collected live on 2026-12-12; live re-probes on 2026-12-14 answered Akamai 403 (broad VM-IP block), so no live pass is claimed, and the exchange code irq was not added to the ALLOWED exchange group. The 20 iq_ar entries were appended to the base 1491 in task order (total 1511), the base entries untouched in order and values, only `generatedAt` changed.
+(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. IQ_AR run 2026-12-14 (offline only): 20 bindings, all match over the bodies collected live on 2026-12-12; live re-probes on 2026-12-14 answered Akamai 403 (broad VM-IP block), so no live pass is claimed, and the exchange code irq was not added to the ALLOWED exchange group. The 20 iq_ar entries were appended to the base 1491 in task order (total 1511), the base entries untouched in order and values, only `generatedAt` changed. (the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. IQ_KU run 2026-12-14 --offline over the 2026-12-13 captured bodies (Akamai 403s this VM's IP since 2026-12-13; Toko single-code URLs seeded with the captured multi-code responses): 20 bindings, all match. Merged digest: 1531 entries.
 j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/

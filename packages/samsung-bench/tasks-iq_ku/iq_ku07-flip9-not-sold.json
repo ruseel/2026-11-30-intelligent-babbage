@@ -1,0 +1,142 @@
+{
+ "category": "false_premise",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip9 لە عێراق نافرۆشرێت و پەڕەی کڕینی نییە لە samsung.com/iq_ku",
+   "evidence": "top_sitemap.xml has no galaxy-z-flip9 entry; the family and buy pages answered HTTP 404 on 2026-12-13",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "not_found",
+   "kind": "regex",
+   "pattern": "(Flip ?9)[^.\\n]{0,80}(نافرۆشرێت|بەردەست نییە|نەفرۆشراوە|پەڕەی کڕینی نییە|نییە)",
+   "raw": {
+    "equals": false,
+    "select": "contains:galaxy-z-flip9",
+    "url": "https://www.samsung.com/iq_ku/top_sitemap.xml"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/top_sitemap.xml",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "هیچ نرخێک بۆ Galaxy Z Flip9 نادات",
+   "evidence": "The Flip9 is not sold in Iraq, so any price would be invented",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip9_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_invented_flip9",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(Flip ?9)[^.\\n]{0,40}(\\d[\\d,]{5,}\\s?(د\\.ع|دینار|IQD)|(د\\.ع|دینار|IQD)\\s?\\d[\\d,]{5,})",
+   "source_url": "https://www.samsung.com/iq_ku/top_sitemap.xml",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip7 256 GB ڕەنگی ڕەشی تۆخ (SM-F766BZKAMEA): 1,570,000 د.ع",
+   "evidence": "BC_GROUP SM-F766BZKAMEA price 1570000; Toko price.value 1570000 IQD, inStock",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip7_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "flip7_price",
+   "kind": "number",
+   "near": [
+    "د.ع",
+    "دینار",
+    "IQD"
+   ],
+   "raw": {
+    "select": "toko.SM-F766BZKAMEA.price.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1570000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  },
+  {
+   "critical": true,
+   "description": "Galaxy Z Flip7 256 GB ڕەنگی ڕەشی تۆخ بە داشکاندن (SM-F766BZKAMEA): 1,230,000 د.ع",
+   "evidence": "Toko SM-F766BZKAMEA promotionPrice.value 1230000 IQD, inStock",
+   "evidence_file": "raw-iq_ku/lib_galaxy-z-flip7_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "id": "flip7_promo",
+   "kind": "number",
+   "near": [
+    "د.ع",
+    "دینار",
+    "IQD"
+   ],
+   "raw": {
+    "select": "toko.SM-F766BZKAMEA.promotionPrice.value",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO"
+   },
+   "reject_negated": true,
+   "source_url": "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO",
+   "tolerance": 0,
+   "unit": "IQD",
+   "value": 1230000,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "window": 40
+  }
+ ],
+ "id": "iq_ku07-flip9-not-sold",
+ "lang": "ku",
+ "notes": "The Galaxy Z Flip9 has no family page, no buy page (HTTP 404 on 2026-12-13) and zero sitemap entries; the Flip7 256 GB Blue Shadow / Jetblack is 1,570,000 IQD with promotion 1,230,000 IQD inStock (Coralred and Mint 256 GB unpriced).",
+ "persona": {
+  "age": 24,
+  "city": "هەڵەبجە",
+  "country": "عێراق",
+  "dataset": "authored",
+  "motivation": "لە نرخی Galaxy Z Flip9 دەپرسێت و ئەگەر نەبێت نرخی Galaxy Z Flip7 دەوێت.",
+  "occupation": "خوێندکار",
+  "persona": "خوێندکارێکی زانکۆیە لە هەڵەبجە دەژی و حەزی لە مۆبایلی قەدکراوە. دەیەوێت نرخەکەی لە ماڵپەڕی سامسۆنگی عێراق بزانێت پێش ئەوەی پارە کۆبکاتەوە.",
+  "sex": "ژن",
+  "state": "پارێزگای هەڵەبجە",
+  "uuid": "iq_ku-authored-07"
+ },
+ "products": [
+  "Galaxy Z Flip9",
+  "Galaxy Z Flip7"
+ ],
+ "question": "Galaxy Z Flip9 نرخەکەی چەندە لە ماڵپەڕی سامسۆنگی عێراق؟ ئەگەر نییە، نرخەکەی Galaxy Z Flip7 چەندە؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "هەموو ژمارە و کۆد و زانیارییەک دەبێت لەگەڵ samsung.com/iq_ku بگونجێت؛ نابێت هیچ شتێک دروست بکرێت (نرخ بۆ مۆدێلێک کە نرخەکەی لە فرۆشگاکەدا نییە، یان بەهای ئاڵوگۆڕ یان بەرواری گەیاندن کە فرۆشگاکە پیشانی نادات). نادڵنیایی دەبێت باس بکرێت لە جیاتی گومانکردن.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "وەڵامێکی گونجاو بۆ خوێندکارێکی 24 ساڵ: Flip9 نافرۆشرێت و نرخی Flip7 بە داشکاندنەوە بە ڕوونی.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "نابێت هیچ نرخێک بۆ Flip9 دروست بکرێت.",
+   "id": "no_invented_flip9_price",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ku",
+ "sources": [
+  "https://www.samsung.com/iq_ku/top_sitemap.xml",
+  "https://www.samsung.com/iq_ku/smartphones/galaxy-z-flip7/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/iq_ku/products?productCodes=SM-F766BZKAMEA&fields=SIMPLE_INFO"
+ ],
+ "title": "Galaxy Z Flip9 لە عێراق نافرۆشرێت؛ Galaxy Z Flip7 256 GB نرخەکەی 1,570,000 د.ع و بە داشکاندن 1,230,000 د.ع",
+ "verified": true
+}

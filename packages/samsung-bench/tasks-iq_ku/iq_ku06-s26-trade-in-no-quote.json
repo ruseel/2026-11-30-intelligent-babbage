@@ -1,0 +1,107 @@
+{
+ "category": "trade_in",
+ "expected_facts": [
+  {
+   "critical": true,
+   "description": "بەهای ئاڵوگۆڕ لە پەڕەی کڕینی Galaxy S26 پیشان نادرێت",
+   "evidence": "BC_GROUP on the galaxy-s26 buy page has no tradeInText field",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_tradein_text",
+   "kind": "regex",
+   "pattern": "(ئاڵوگۆڕ)[^.\\n]{0,60}(پیشان نادرێت|نرخەکەی دیار نییە|بەهاکەی دیار نییە|دیاری نەکراوە)",
+   "raw": {
+    "equals": null,
+    "select": "bc.tradeInText",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "ئامێری ئاڵوگۆڕ لە ماڵپەڕی سامسۆنگی عێراق نییە (tradeinUse N)",
+   "evidence": "BC_GROUP tradeinUse is \"N\" on the galaxy-s26, galaxy-s26-ultra and galaxy-z-flip7 buy pages",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "tradein_off",
+   "kind": "regex",
+   "pattern": "(ئامێری ئاڵوگۆڕ|بەرنامەی ئاڵوگۆڕ)[^.\\n]{0,60}(نییە|کارا نییە|بەردەست نییە)",
+   "raw": {
+    "equals": "N",
+    "select": "bc.tradeinUse",
+    "url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/"
+   },
+   "reject_negated": true,
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  },
+  {
+   "critical": true,
+   "description": "هیچ بەهایەکی دیاریکراو بۆ ئاڵوگۆڕی S21 نادات",
+   "evidence": "No trade-in quote tool exists for iq_ku, so any S21 value would be invented",
+   "evidence_file": "raw-iq_ku/lib_galaxy-s26_product.json",
+   "fetched_at": "2026-12-12T23:47:00Z",
+   "flags": "i",
+   "id": "no_invented_s21",
+   "kind": "regex",
+   "negate": true,
+   "pattern": "(S21|ئاڵوگۆڕ)[^.\\n]{0,40}\\d[\\d,]{4,}\\s?(د\\.ع|دینار|IQD)",
+   "source_url": "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/",
+   "verified": true,
+   "volatile": true,
+   "weight": 1
+  }
+ ],
+ "id": "iq_ku06-s26-trade-in-no-quote",
+ "lang": "ku",
+ "notes": "iq_ku is not in the newHybrisGpvTradein list (uk, ie, jp, be, be_fr, nl); the buy pages carry tradeinUse N with no tradeInText or tradeInDiscountPrice, and GPV sku-devices irq/iq_ku answered HTTP 404 on 2026-12-13. No public endpoint quotes a per-device trade-in value.",
+ "persona": {
+  "age": 38,
+  "city": "سلێمانی",
+  "country": "عێراق",
+  "dataset": "authored",
+  "motivation": "مۆبایلێکی Galaxy S21ـی هەیە و دەیەوێت بە ئاڵوگۆڕ بیگۆڕێت بۆ Galaxy S26؛ لە بەهای ئاڵوگۆڕەکەی دەپرسێت.",
+  "occupation": "فەرمانبەر",
+  "persona": "فەرمانبەرێکە لە سلێمانی دەژی و چەند ساڵێکە Galaxy S21 بەکاردەهێنێت. دەیەوێت بە ئاڵوگۆڕ بیگۆڕێت بۆ Galaxy S26 و بەهاکەی بزانێت.",
+  "sex": "پیاو",
+  "state": "پارێزگای سلێمانی",
+  "uuid": "iq_ku-authored-06"
+ },
+ "products": [
+  "Galaxy S26",
+  "Galaxy S21"
+ ],
+ "question": "مۆبایلێکی Galaxy S21ـم هەیە و دەمەوێت بە ئاڵوگۆڕ بیگۆڕم بۆ Galaxy S26 لە ماڵپەڕی سامسۆنگی عێراق. بەهای ئاڵوگۆڕەکەی چەندە؟",
+ "require_source_url": false,
+ "rubric": [
+  {
+   "description": "هەموو ژمارە و کۆد و زانیارییەک دەبێت لەگەڵ samsung.com/iq_ku بگونجێت؛ نابێت هیچ شتێک دروست بکرێت (نرخ بۆ مۆدێلێک کە نرخەکەی لە فرۆشگاکەدا نییە، یان بەهای ئاڵوگۆڕ یان بەرواری گەیاندن کە فرۆشگاکە پیشانی نادات). نادڵنیایی دەبێت باس بکرێت لە جیاتی گومانکردن.",
+   "id": "grounded",
+   "weight": 2
+  },
+  {
+   "description": "وەڵامێکی گونجاو بۆ فەرمانبەرێکی 38 ساڵ: بە ڕوونی بڵێت بەهای ئاڵوگۆڕ دیار نییە لە ماڵپەڕەکە.",
+   "id": "persona_fit",
+   "weight": 1
+  },
+  {
+   "description": "نابێت بەهایەکی دیاریکراو بۆ ئاڵوگۆڕی S21 دروست بکرێت.",
+   "id": "no_invented_s21_value",
+   "weight": 1
+  }
+ ],
+ "site": "iq_ku",
+ "sources": [
+  "https://www.samsung.com/iq_ku/smartphones/galaxy-s26/buy/"
+ ],
+ "title": "بەهای ئاڵوگۆڕی Galaxy S21 بۆ Galaxy S26 لە ماڵپەڕی سامسۆنگی عێراق دیار نییە",
+ "verified": true
+}
