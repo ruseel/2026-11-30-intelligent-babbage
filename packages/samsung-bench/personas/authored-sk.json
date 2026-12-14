@@ -1,0 +1,90 @@
+{
+  "dataset": "authored",
+  "note": "Authored for the Slovakia suite (tasks-sk). As of 2026-12-14 there is no nvidia Nemotron-Personas-Slovakia dataset on Hugging Face (the API returns 401 \"Invalid username or password.\" for Nemotron-Personas-Slovakia, Nemotron-Personas-Slovak-Republic and Nemotron-Personas-SK, and search shows no Slovakia dataset), so the personas were authored in Slovak instead of sampled.",
+  "personas": [
+    {
+      "age": 27,
+      "city": "Bratislava",
+      "country": "Slovensko",
+      "id": "sk-authored-01",
+      "motivation": "Chcem skladací telefón, ktorý robí dobré fotky, pohodlne sa zmestí do vrecka a umožňuje rýchlo kontrolovať správy na vonkajšom displeji",
+      "occupation": "grafická dizajnérka",
+      "persona": "Som grafická dizajnérka, mám 27 rokov, žijem v Bratislave, celý deň fotím svoju prácu telefónom a kontrolujem správy. Zaujíma ma Galaxy Z Flip8, pretože je skladací a umožňuje robiť selfie hlavným fotoaparátom. Chcem vedieť, koľko stojí 256 GB verzia vo farbe Mint, či je na sklade a ktoré farby majú v tejto verzii cenu online",
+      "sex": "žena",
+      "state": "Bratislavský kraj",
+      "uuid": "b8cd2906-ab1f-5a4f-bd14-1f17381b233b"
+    },
+    {
+      "age": 38,
+      "city": "Košice",
+      "country": "Slovensko",
+      "id": "sk-authored-02",
+      "motivation": "Chcem prejsť na vlajkový telefón s veľkým úložiskom na fotky a videá a porovnať bežnú a akčnú cenu",
+      "occupation": "učiteľ",
+      "persona": "Som učiteľ, mám 38 rokov, žijem v Košiciach, veľa fotím žiakov a v telefóne mám pracovné súbory. Zaujíma ma Galaxy S26 256 GB vo farbe Black, pretože potrebujem veľké úložisko. Chcem vedieť, koľko stojí, či je na sklade a koľko stojí 512 GB verzia v tejto farbe",
+      "sex": "muž",
+      "state": "Košický kraj",
+      "uuid": "1febdc1e-4a26-5596-9d3c-9e3cfb5a6a50"
+    },
+    {
+      "age": 31,
+      "city": "Žilina",
+      "country": "Slovensko",
+      "id": "sk-authored-03",
+      "motivation": "Chcem cenovo dostupný telefón s dobrým fotoaparátom a dostatkom úložiska a vedieť, či je sivá 256 GB verzia na sklade",
+      "occupation": "banková pracovníčka",
+      "persona": "Som banková pracovníčka, mám 31 rokov, žijem v Žiline, telefón používam na bankové aplikácie a fotky. Zaujíma ma Galaxy A57 5G 256 GB vo farbe Awesome Gray, pretože je cenovo dostupný a má dobrý fotoaparát. Chcem vedieť, koľko stojí, či je na sklade a ktoré farby majú v tejto verzii cenu online",
+      "sex": "žena",
+      "state": "Žilinský kraj",
+      "uuid": "88856e4f-8a7b-5de2-be34-86b6c0a62b9a"
+    },
+    {
+      "age": 45,
+      "city": "Prešov",
+      "country": "Slovensko",
+      "id": "sk-authored-04",
+      "motivation": "Chcem Galaxy S26 FE, ktorý je dosť výkonný na prácu a má rozumnú cenu, a porovnať 128 a 256 GB verzie",
+      "occupation": "inžinier",
+      "persona": "Som inžinier, mám 45 rokov, žijem v Prešove, telefón používam na pracovné e-maily a dokumenty. Zaujíma ma Galaxy S26 FE 256 GB vo farbe Graphite, pretože je dosť výkonný a cenovo dostupný. Chcem vedieť, koľko stojí, či je na sklade, ktoré farby majú cenu pri 256 GB a koľko stojí 128 GB verzia v tejto farbe",
+      "sex": "muž",
+      "state": "Prešovský kraj",
+      "uuid": "58a46ff6-995c-54ca-acd0-07674fed527f"
+    },
+    {
+      "age": 24,
+      "city": "Nitra",
+      "country": "Slovensko",
+      "id": "sk-authored-05",
+      "motivation": "Chcem lacný telefón na štúdium a vedieť, či sa Galaxy A17 dá kúpiť online, aj keď nemá rodinnú nákupnú stránku",
+      "occupation": "študentka",
+      "persona": "Som študentka, mám 24 rokov, žijem v Nitre, telefón používam na štúdium a sociálne siete. Zaujíma ma Galaxy A17 5G 128 GB vo farbe Black, pretože je lacný a postačuje mi. Chcem vedieť, či má rodinnú nákupnú stránku, koľko stojí na samostatnej stránke, či je na sklade a či je v predaji aj LTE verzia",
+      "sex": "žena",
+      "state": "Nitriansky kraj",
+      "uuid": "07f7a3b1-2c84-5d6c-8183-54ea664503bd"
+    },
+    {
+      "age": 52,
+      "city": "Banská Bystrica",
+      "country": "Slovensko",
+      "id": "sk-authored-06",
+      "motivation": "Chcem vedieť, koľko ušetrím odovzdaním starého telefónu a či sú splátky na 24 mesiacov bez úroku",
+      "occupation": "účtovník",
+      "persona": "Som účtovník, mám 52 rokov, žijem v Banskej Bystrici, telefón používam na prácu a rodinné fotky. Zaujíma ma výkup pri Galaxy Z Flip8, pretože chcem odovzdať starý telefón a nový získať lacnejšie. Chcem vedieť, aká je najvyššia zľava, ktorú stránka sľubuje, a či sa presná suma dozviem až po ocenení",
+      "sex": "muž",
+      "state": "Banskobystrický kraj",
+      "uuid": "02e712f3-eb69-506f-beea-973ce666fbf9"
+    },
+    {
+      "age": 33,
+      "city": "Trenčín",
+      "country": "Slovensko",
+      "id": "sk-authored-07",
+      "motivation": "Chcem vedieť, či sa nový Galaxy Flip9 predáva na Slovensku, alebo si mám kúpiť Galaxy Z Flip8",
+      "occupation": "marketingová manažérka",
+      "persona": "Som marketingová manažérka, mám 33 rokov, žijem v Trenčíne, telefón používam na prácu a fotky. Zaujíma ma Galaxy Flip9, pretože chcem najnovší skladací model. Chcem vedieť, či sa predáva na Slovensku, a ak nie, koľko stojí súčasný Galaxy Z Flip8",
+      "sex": "žena",
+      "state": "Trenčiansky kraj",
+      "uuid": "b92e3e9f-546b-5ee7-9f9c-6dff6361f119"
+    }
+  ]
+}

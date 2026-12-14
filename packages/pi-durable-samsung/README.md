@@ -570,6 +570,22 @@ src/markets/nz/        NzSamsungService, createNzSamsungExtension(): samsung_nz_
                        like AU) and its colour axis is OPT-027. The Flip8 promotion price is page-only (256 GB 2,299 NZD / promo
                        1,959 NZD; Toko has no promotionPrice). Pink Gold has no online price on S26/S26+/S26 Ultra. The Flip9
                        is not sold. Export "pi-durable-samsung/nz".
+
+src/markets/sk/        SkSamsungService, createSkSamsungExtension(): samsung_sk_search / samsung_sk_get_product for family buy
+                       pages (BC_GROUP), samsung_sk_search_sku_pages / samsung_sk_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17: no family buy page; the A17 5G SM-A176B 128 GB Black per-SKU offer
+                       and Toko price are 309 € with no promotion, inStock, Blue 309 € outOfStock, Gray no offer/no Toko
+                       entry; the A17 LTE SM-A175F 128 GB pages embed no offer and Toko has no entry; there is no 256 GB
+                       A17; Galaxy A57 5G and Galaxy S26 FE: per-SKU offer price is the promotion price). EUR including
+                       23 % VAT (taxInfos sk-vat-tax 23; A57 also sk-weee-tax 0.02). The site is in Slovak (sk-SK). No
+                       trade-in: SK values only come from the buy page's interactive flow; GPV sku-devices svk/sk and
+                       gbr/sk are 404s; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
+                       site.ts TradeInSupport). The Flip8 family slug is galaxy-z-flip8 (with the Z). Unpriced variants
+                       (S26 256 GB Pink Gold/Silver Shadow/Cobalt Violet, S26+ 256 GB Pink Gold, S26 Ultra 1 TB Pink
+                       Gold/Sky Blue, S26 FE Blueberry 256 GB, A57 Awesome Navy 512 GB) are skeleton Toko entries. The
+                       Flip9 is not sold. Checked from raw captures collected 2026-12-12; samsung.com answered Akamai 403
+                       to this VM on 2026-12-14, so the live re-check is still owed.
+                       Export "pi-durable-samsung/sk".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree
