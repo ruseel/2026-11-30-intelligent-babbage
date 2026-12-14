@@ -1,0 +1,109 @@
+{
+ "id": "py03",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Galaxy Z Flip7 5G 512 GB: precio y colores en Paraguay",
+ "question": "Quiero el Galaxy Z Flip7 5G de 512 GB en la tienda de Samsung Paraguay. ¿Cuánto cuesta y qué colores hay?",
+ "persona": {
+  "age": 26,
+  "city": "Encarnación",
+  "motivation": "Quiere el Galaxy Z Flip7 de 512 GB; quiere saber su precio y sus colores.",
+  "occupation": "estudiante de medicina",
+  "persona": "Camila estudia medicina en Encarnación y busca un plegable con buena cámara.",
+  "sex": "Mujer",
+  "state": "Itapúa",
+  "uuid": "py-authored-03",
+  "id": "py-authored-03",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy Z Flip7 5G 512GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html"
+ ],
+ "notes": [
+  "El Galaxy Z Flip7 5G de 512 GB (SM-F766BDBKLTY) cuesta Gs. 9.644.999,1 sin precio habitual distinto, Sin Stock, colores Jet black y Blue shadow."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_flip7_512",
+   "kind": "number",
+   "description": "Precio del Z Flip7 512 GB: Gs. 9.644.999,1.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 9644999.1,
+   "evidence": "PDP finalPrice 9644999.1, no oldPrice",
+   "evidence_file": "raw-py/lib_galaxy-z-flip7-5g-512gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F766BDBKLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html",
+    "equals": 9644999.1
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "sin_stock_flip7",
+   "kind": "regex",
+   "description": "El Z Flip7 512 GB está Sin Stock.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "Sin Stock",
+   "flags": "i",
+   "evidence": "PDP muestra 'Sin Stock'",
+   "evidence_file": "raw-py/lib_galaxy-z-flip7-5g-512gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Sin Stock",
+    "url": "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "colors_flip7",
+   "kind": "set",
+   "description": "Colores del Z Flip7: Jet black, Blue shadow.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "values": [
+    "Jet black",
+    "Blue shadow"
+   ],
+   "evidence": "AEC.SUPER color options",
+   "evidence_file": "raw-py/lib_galaxy-z-flip7-5g-512gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-F766BDBKLTY.colors",
+    "url": "https://shop.samsung.com/latin/py/galaxy-z-flip7-5g-512gb-py.html"
+   }
+  }
+ ]
+}

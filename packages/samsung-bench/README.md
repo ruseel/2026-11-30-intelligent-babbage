@@ -1632,6 +1632,53 @@ owed. Fixtures: `test/fixtures/{reference,wrong}-answers-sk.json`; tests: `test/
 `test/adapter-routing.test.ts`. Ground truth: `node --experimental-strip-types scripts/snapshot-sk.ts` (GET only), then
 `bun run validate -- --suite sk`.
 
+## Bulgaria suite (`--suite bg`)
+
+A storefront suite like jp, cn, ca, de, fr, in, it, au, tr and br: `tasks-bg/`, `site: "bg"`, not part of `--suite all`. The pi-durable
+adapter routes it to `BgSamsungService` + `createBgSamsungExtension()` (`samsung_bg_search`, `samsung_bg_get_product`,
+`samsung_bg_search_sku_pages`, `samsung_bg_get_sku_page`) with its own limiter and cache scope. Like ES/RO, BG is not a
+GPV trade-in site: it is not in the buy pages' `newHybrisGpvTradein` list, and GPV `bgr/bg` answers 404.
+The judge prompt names samsung.com/bg and EUR including 20 % VAT.
+
+7 Bulgarian tasks (`lang: "bg"`), personas authored (`personas/authored-bg.json`: there is no Nemotron-Personas Bulgaria dataset on
+Hugging Face as of 2026-12-13):
+- bg01: Galaxy Z Flip8 256 GB Mint has no online price in Bulgaria (page price null, no Toko entry); the other 256 GB colours are 1,299 €, Mint 512 GB is 1,499 €.
+- bg02: Galaxy S26 256 GB Cobalt Violet is 1,099 € in stock, no promotion; S26+ 256 GB in the same colour is 1,349 €.
+- bg03: Galaxy A57 5G 256 GB Gray is 659 € in stock, no promotion; 128 GB is 579 €, 512 GB is 899 €.
+- bg04: S26 FE 256 GB Graphite is 899 € in stock; the per-SKU page offer is also 899 €; 128 GB is 799 €.
+- bg05: Galaxy A17 256 GB Black has no page offer and no Toko entry; the 128 GB Black is 299 € in stock and can be bought online.
+- bg06: trade-in for an old phone towards a Flip8: only the buy page's headline maximum of 386 €, no device quote.
+- bg07: Galaxy Z Flip9 is not sold.
+
+The fact checks read Bulgarian euro notation ("1 299 €") and Bulgarian negations (няма цена, не се продава, няма в наличност, не е наличен).
+The S26 page also sells S26+ and S26 FE as model options; S26 FE has no family buy page of its own (404). A17 has no family buy page
+(404) and is sold only through per-SKU pages. The Flip9 has no buy page (404) and 0 sitemap entries; the current Flip model is the Flip8.
+Fixtures: `test/fixtures/{reference,wrong}-answers-bg.json`; tests: `test/suites-bg.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-bg.ts` (GET only), then `npm run validate -- --suite bg`.
+
+## Paraguay suite (`--suite py`)
+
+A storefront suite like latin: `tasks-py/`, `site: "py"`, not part of `--suite all`. The pi-durable
+adapter routes it to `PySamsungService` + `createPySamsungExtension()` (`samsung_py_search`, `samsung_py_get_product`,
+`samsung_py_get_sku_page` — no trade-in tool) with its own limiter and cache scope. It is the second Magento
+storefront: samsung.com/py is an AEM brochure/Where-To-Buy site (no prices, Toko answers 503) and the store is
+shop.samsung.com/latin/py ("Tienda Samsung Paraguay", PYG including 10 % IVA). The shop home page is the product
+index (category pages are JS shells); PDPs carry data-product-sku, AEC.SUPER colours and `trade-in_no` — there is
+no trade-in program and no cuotas line. The judge prompt names shop.samsung.com/latin/py and PYG including IVA.
+
+7 Spanish tasks (`lang: "es"`), personas authored (`personas/authored-py.json`):
+- py01: Galaxy S25 5G 256 GB is Gs. 6.625.999,6 (list 7.939.999,1), Sin Stock; colours Icy Blue, Silver Shadow, Mint, Navy.
+- py02: Galaxy S25 Ultra 5G 256 GB is Gs. 9.900.000 (list 11.445.999,4), Sin Stock.
+- py03: Galaxy Z Flip7 5G 512 GB is Gs. 9.644.999,1, Sin Stock; colours Jet black, Blue shadow.
+- py04: Galaxy A56 5G 8/256 is Gs. 3.559.000,5 (list 3.964.999,5), Sin Stock.
+- py05: the Galaxy S26 is not sold in Paraguay (PDP slug 404); the current model is the S25.
+- py06: no trade-in program (trade-in_no): no amount for an old S24 towards an S25.
+- py07: Galaxy A36 5G 8/256 is Gs. 2.880.999, Sin Stock.
+
+The fact checks read Paraguayan guaraní notation ("Gs. 6.625.999,6", "Gs. 9,900,000").
+Fixtures: `test/fixtures/{reference,wrong}-answers-py.json`; tests: `test/suites-py.test.ts`, `test/adapter-routing.test.ts`.
+Ground truth: `node --experimental-strip-types scripts/snapshot-py.ts` (GET only), then `bun run validate -- --suite py`.
+
 ## Adapters (the agent under test)
 
 | spec | what |

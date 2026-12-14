@@ -1,0 +1,173 @@
+{
+ "id": "bg03-a57-256-gray",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy A57 5G 256 GB Awesome Gray: 659 €, в наличност, промоция няма",
+ "question": "Искам да купя Galaxy A57 5G версия 8 GB 256 GB в цвят Awesome Gray на Samsung.com в България. Колко струва, има ли промоция, има ли го в наличност и какви цветове има?",
+ "persona": {
+  "age": 31,
+  "city": "Варна",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-03",
+  "motivation": "Искам смартфон от среден клас с добра камера и издръжлива батерия на достъпна цена, гледам най-вече версията 256 GB",
+  "occupation": "банков служител",
+  "persona": "Аз съм банков служител, на 31 години съм, живея във Варна, ползвам телефона за работа и снимам семейството си. Интересува ме Galaxy A57 5G версия 8 GB 256 GB в цвят Awesome Gray, защото цената е подходяща. Искам да разбера колко струва, дали има промоция, дали е в наличност и какви цветове има",
+  "sex": "жена",
+  "state": "Варненска област",
+  "uuid": "bg-authored-03"
+ },
+ "products": [
+  "Galaxy A57 5G"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy A57 5G се продава в България във версии 128 GB|8 GB (579 €), 256 GB|8 GB (659 €) и 512 GB|12 GB (899 €).",
+  "Цветове: Awesome Navy (Морскосиньо), Awesome Gray (Светлосиво), Awesome Lilac (Светлолилаво), Awesome Icyblue (Светлосиньо).",
+  "В наличност: Gray 256 GB (SM-A576BZADEUE) е в наличност; всички останали варианти 256 GB също са в наличност."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 31 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "a57_256_price",
+   "kind": "number",
+   "description": "Galaxy A57 5G 256 GB Gray (SM-A576BZADEUE) струва 659 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-A576BZADEUE (Galaxy A57 5G / 256 GB｜8 GB / Awesome Gray) price 659",
+   "evidence_file": "raw-bg/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-A576BZADEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "value": 659,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "a57_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy A57 5G 256 GB Gray (SM-A576BZADEUE) е в наличност.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-A576BZADEUE stockLevelStatus inStock",
+   "evidence_file": "raw-bg/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-A576BZADEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-A576BZADEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "flags": "i",
+   "pattern": "(Gray|Сиво)(?:[^\\n.]|\\.\\d){0,80}(?<!няма )(?<!не )(в наличност|е в наличност|наличен)"
+  },
+  {
+   "id": "a57_colors",
+   "kind": "set",
+   "description": "Цветове на A57 5G: Awesome Navy (Морскосиньо), Awesome Gray (Светлосиво), Awesome Lilac (Светлолилаво), Awesome Icyblue (Светлосиньо).",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP 256 GB｜8 GB SKUs: SM-A576BDBDEUE Navy, SM-A576BZADEUE Gray, SM-A576BZVDEUE Lilac, SM-A576BLBDEUE Icyblue",
+   "evidence_file": "raw-bg/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.where(OPT-007^=256,priced).option.OPT-027",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "values": [
+    "Морскосиньо",
+    "Светлосиво",
+    "Светлолилаво",
+    "Светлосиньо"
+   ],
+   "minimum": 4
+  },
+  {
+   "id": "a57_128_price",
+   "kind": "number",
+   "description": "Galaxy A57 5G 128 GB струва 579 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-A576BZABEUE (Galaxy A57 5G / 128 GB｜8 GB / Awesome Gray) price 579",
+   "evidence_file": "raw-bg/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-A576BZABEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "value": 579,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "a57_512_price",
+   "kind": "number",
+   "description": "Galaxy A57 5G 512 GB струва 899 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-A576BZAHEUE (Galaxy A57 5G / 512 GB｜12 GB / Awesome Gray) price 899",
+   "evidence_file": "raw-bg/lib_galaxy-a57-5g_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-A576BZAHEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-a/galaxy-a57-5g/buy/"
+   },
+   "value": 899,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  }
+ ]
+}

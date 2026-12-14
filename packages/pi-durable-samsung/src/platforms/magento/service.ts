@@ -15,12 +15,12 @@ import { parseListingItems, parsePdp, parseTradeIn, findTradeIn, productIndex, p
 export type MagentoMarket = {
   site: MagentoSite;
   /** Currency of the storefront's prices (USD in Latin America). */
-  currency: "USD";
+  currency: "USD" | "PYG";
   /** Prices are consumer prices with local taxes embedded (IVA included at the current rate, per the shop's
    *  condiciones-de-compra). Always true for Magento. */
   priceTaxIncluded: true;
   /** The trade-in program whose general notice the shop carries (Eco Canje in Latin America). */
-  tradeInProgram: "Eco Canje";
+  tradeInProgram: "Eco Canje" | null;
   acceptLanguage: string;
   /** Local model words mapped to slug words, e.g. plus → 512gb (the S26+ slug has no 'plus' word). */
   aliases: Readonly<Record<string, string>>;
@@ -59,7 +59,7 @@ export type MagentoSku = {
 };
 
 /** The shop's Eco Canje trade-in table on a PDP: the program name and how many devices the table lists. */
-export type MagentoProductTradeIn = { program: "Eco Canje"; deviceCount?: number };
+export type MagentoProductTradeIn = { program: string; deviceCount?: number };
 
 /** One old device's trade-in quote for one new phone, from the PDP's Rapicart table. */
 export type MagentoTradeInQuote = {
@@ -74,7 +74,7 @@ export type MagentoTradeInQuote = {
   priceTradeIn: number;
   /** The extra bonus for this new phone in USD (varies by new phone and old-device tier). */
   uniqueBonus: number;
-  currency: "USD";
+  currency: "USD" | "PYG";
   fetchedAt: string;
 };
 
@@ -85,7 +85,7 @@ export type MagentoProduct = {
   productId: string;
   name: string;
   url: string;
-  currency: "USD";
+  currency: "USD" | "PYG";
   /** Whether prices include tax: true, IVA is embedded in the price. */
   priceTaxIncluded: true;
   products: MagentoSku[];
@@ -117,7 +117,7 @@ export type MagentoSkuPage = {
   url: string;
   name: string;
   colors: string[];
-  offers: { price: number; priceCurrency: "USD"; availability: "InStock" | "OutOfStock" };
+  offers: { price: number; priceCurrency: "USD" | "PYG"; availability: "InStock" | "OutOfStock" };
   installments?: { count: number; value: number };
   fetchedAt: string;
 };
@@ -153,12 +153,13 @@ export class MagentoService {
     return value;
   }
 
-  /** The Ecuador smartphones category (the whole phone catalog: 10 phones, no pagination). */
+  /** The shop's listing page (Ecuador smartphones category; Paraguay shop home, phones only). */
   products(signal?: AbortSignal): Promise<MagentoProductIndex> {
     return this.cached("sitemap", "products", "products", async () => {
-      const url = `${this.site.shopRoot}shop/smartphones.html`;
+      const url = `${this.site.shopRoot}${this.site.indexPath}`;
       const { value } = await this.http.fetched(url, signal, "text/html,application/xhtml+xml");
-      return productIndex(parseListingItems(value, this.site));
+      const items = parseListingItems(value, this.site);
+      return productIndex(this.site.indexPhonesOnly ? items.filter((p) => /^galaxy-(?:s\d|z-?|a\d)/.test(p.linkText)) : items);
     }, signal);
   }
 
@@ -222,7 +223,7 @@ export class MagentoService {
       products,
       colors: page.value.colors,
       ...(products.length < all.length ? { skuCount: all.length } : {}),
-      tradeIn: { program: this.market.tradeInProgram, ...(page.tradeIn ? { deviceCount: page.tradeIn.length } : {}) },
+      ...(this.market.tradeInProgram ? { tradeIn: { program: this.market.tradeInProgram, ...(page.tradeIn ? { deviceCount: page.tradeIn.length } : {}) } } : {}),
       fetchedAt: new Date(page.fetchedAt).toISOString(),
       catalogFetchedAt: new Date(page.fetchedAt).toISOString(),
     };
@@ -241,6 +242,7 @@ export class MagentoService {
    * the closest listed models to retry with.
    */
   async getTradeIn(ref: { family: string; device: string }, opts: { signal?: AbortSignal } = {}): Promise<MagentoTradeInQuote> {
+    if (this.site.tradeIn.kind === "none") throw new SamsungLookupError("no_data", `The ${this.site.shopRoot} store has no trade-in program: ${this.site.tradeIn.reason}`, []);
     const family = ref.family;
     const index = await this.products(opts.signal);
     const listed = index.products.find((p) => p.linkText === family);
@@ -292,7 +294,7 @@ export class MagentoService {
       url: ref.url,
       name: page.value.name,
       colors: page.value.colors,
-      offers: { price: page.value.price, priceCurrency: "USD", availability: page.value.isAvailable ? "InStock" : "OutOfStock" },
+      offers: { price: page.value.price, priceCurrency: this.market.currency, availability: page.value.isAvailable ? "InStock" : "OutOfStock" },
       ...(page.value.installments ? { installments: page.value.installments } : {}),
       fetchedAt: new Date(page.fetchedAt).toISOString(),
     };

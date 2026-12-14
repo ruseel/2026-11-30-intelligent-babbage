@@ -70,6 +70,7 @@
     "./iq_ar": "./src/markets/iq_ar/index.ts",
     "./iq_ku": "./src/markets/iq_ku/index.ts",
     "./sk": "./src/markets/sk/index.ts",
+    "./bg": "./src/markets/bg/index.ts",
     "./uk": "./src/markets/uk/index.ts",
     "./hk": "./src/markets/hk/index.ts",
     "./hk_en": "./src/markets/hk_en/index.ts",
@@ -89,6 +90,7 @@
     "./africa_fr": "./src/markets/africa_fr/index.ts",
     "./africa_en": "./src/markets/africa_en/index.ts",
     "./latin": "./src/markets/latin/index.ts",
+    "./py": "./src/markets/py/index.ts",
     "./ie": "./src/markets/ie/index.ts",
     "./az": "./src/markets/az/index.ts",
     "./latin_en": "./src/markets/latin_en/index.ts",
@@ -97,7 +99,9 @@
     "./vtex": "./src/platforms/vtex/index.ts",
     "./magento": "./src/platforms/magento/index.ts",
     "./shop": "./src/platforms/shop/index.ts",
-    "./http-cache": "./src/core/http-cache.ts"
+    "./http-cache": "./src/core/http-cache.ts",
+    "./iran": "./src/markets/iran/index.ts",
+    "./ru": "./src/markets/ru/index.ts"
   },
   "files": [
     "src",

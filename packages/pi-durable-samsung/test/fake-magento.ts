@@ -1,4 +1,4 @@
-/** Offline routes for the LATIN service: shop category page, PDP pages and catalogsearch fixtures. */
+/** Offline routes for the LATIN and PY services: listing pages, PDP pages and catalogsearch fixtures. */
 import { readFileSync } from "node:fs";
 import { routedFetch } from "./fake-aem-toko.ts";
 
@@ -25,4 +25,23 @@ export const latinRoutes = (): Record<string, [number, string]> => ({
   [`${EC_SHOP}catalogsearch/result/?q=SM-S947BZKKGTO`]: [200, fixture("latin-search-s26plus.html")],
   // Any other catalogsearch query (e.g. an unknown model code) answers an empty list, as the shop does.
   [`${EC_SHOP}catalogsearch/result/?q=*`]: [200, fixture("latin-search-empty.html")],
+});
+
+export const PY_SHOP = "https://shop.samsung.com/latin/py/";
+export const PY_ROOT = "https://www.samsung.com/py/";
+
+const PY_PDP = (link: string): [string, [number, string]] => [`${PY_SHOP}${link}.html`, [200, fixture(`py-pdp-${link}.html`)]];
+
+/** Offline routes for the PY service: the shop home page lists phones plus non-phones (filtered out);
+ *  PDPs carry PYG prices, AEC.SUPER colours and "Sin Stock"; catalogsearch answers empty. */
+export const pyRoutes = (): Record<string, [number, string]> => ({
+  [PY_SHOP]: [200, fixture("py-home.html")],
+  ...Object.fromEntries([
+    PY_PDP("galaxy-s25-5g-256gb-py"),
+    PY_PDP("galaxy-s25-ultra-5g-256gb-py"),
+    PY_PDP("galaxy-z-flip7-5g-512gb-py"),
+    PY_PDP("galaxy-a56-5g-8gb-256gb-py"),
+    PY_PDP("galaxy-a36-5g-8gb-256gb"),
+  ]),
+  [`${PY_SHOP}catalogsearch/result/?q=*`]: [200, fixture("py-search-empty.html")],
 });

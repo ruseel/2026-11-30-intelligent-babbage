@@ -1,0 +1,168 @@
+{
+ "id": "bg04-s26fe-256-graphite",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy S26 FE 256 GB Graphite: 899 €, в наличност; страницата на модела също показва 899 €",
+ "question": "Искам да купя Galaxy S26 FE 256 GB в цвят Graphite на Samsung.com в България. Колко струва, има ли промоция, има ли го в наличност, какви цветове има и колко струва версията 128 GB?",
+ "persona": {
+  "age": 29,
+  "city": "Бургас",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-04",
+  "motivation": "Искам версия FE, по-евтина от флагмана, но с добра камера, гледам версията 256 GB, защото снимам много при пътувания",
+  "occupation": "екскурзовод",
+  "persona": "Аз съм екскурзовод, на 29 години съм, живея в Бургас, цял ден снимам туристи с телефона. Интересува ме Galaxy S26 FE 256 GB, защото е по-евтин от флагмана. Искам да разбера колко струва, какви цветове има и колко струва версията 128 GB",
+  "sex": "мъж",
+  "state": "Бургаска област",
+  "uuid": "bg-authored-04"
+ },
+ "products": [
+  "Galaxy S26 FE"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+  "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO"
+ ],
+ "notes": [
+  "Galaxy S26 FE се продава като вариант на модела на страницата за покупка на Galaxy S26.",
+  "Graphite 128 GB (SM-S741BZKDEUE) струва 799 €, в наличност. Graphite 256 GB (SM-S741BZKGEUE) струва 899 €, в наличност. Graphite 512 GB (SM-S741BZKHEUE) струва 1 099 €, в наличност.",
+  "Цветове на S26 FE: Пистачо, Графит и Боровинка — всички в наличност и в трите размера.",
+  "Отделна страница за покупка на Galaxy S26 FE няма: страницата ѝ връща 404."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 29 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26fe_256_price",
+   "kind": "number",
+   "description": "Galaxy S26 FE 256 GB Graphite (SM-S741BZKGEUE) струва 899 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-S741BZKGEUE (Galaxy S26 FE / 256 GB｜12 GB / Graphite) price 899",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S741BZKGEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/"
+   },
+   "value": 899,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  },
+  {
+   "id": "s26fe_256_in_stock",
+   "kind": "regex",
+   "description": "Galaxy S26 FE 256 GB Graphite (SM-S741BZKGEUE) е в наличност.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Toko SM-S741BZKGEUE stockLevelStatus inStock",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "toko.SM-S741BZKGEUE.stock.stockLevelStatus",
+    "url": "https://api.shop.samsung.com/tokocommercewebservices/v2/bg/products?productCodes=SM-S741BZKGEUE&fields=SIMPLE_INFO",
+    "equals": "inStock"
+   },
+   "flags": "i",
+   "pattern": "(Graphite|Графит)(?:[^\\n.]|\\.\\d){0,80}(?<!няма )(?<!не )(в наличност|е в наличност|наличен)"
+  },
+  {
+   "id": "s26fe_256_offer",
+   "kind": "regex",
+   "description": "Страницата на Galaxy S26 FE 256 GB Graphite (SM-S741BZKGEUE) показва оферта от 899 € и че е в наличност.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Per-SKU page SM-S741BZKGEUE schema.org Product Offer price 899 EUR, availability inStock",
+   "evidence_file": "raw-bg/lib_sku_SM-S741BZKGEUE.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s/galaxy-s26-fe-graphite-256gb-sm-s741bzkgeue/",
+   "reject_negated": true,
+   "raw": {
+    "select": "ld.offers.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s/galaxy-s26-fe-graphite-256gb-sm-s741bzkgeue/",
+    "equals": "899"
+   },
+   "flags": "i",
+   "pattern": "(899)(?:[^\\n.]|\\.\\d){0,40}(€|евро)"
+  },
+  {
+   "id": "s26fe_colors",
+   "kind": "set",
+   "description": "Цветове на S26 FE: Пистачо, Графит, Боровинка.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP S26 FE SKUs с цена: Pistachio, Graphite, Blueberry във всички размери",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.where(OPT-015=Galaxy S26 FE,priced).option.OPT-031",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/"
+   },
+   "values": [
+    "Пистачо",
+    "Графит",
+    "Боровинка"
+   ],
+   "minimum": 3
+  },
+  {
+   "id": "s26fe_128_price",
+   "kind": "number",
+   "description": "Galaxy S26 FE 128 GB Graphite (SM-S741BZKDEUE) струва 799 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP SM-S741BZKDEUE (Galaxy S26 FE / 128 GB｜12 GB / Graphite) price 799",
+   "evidence_file": "raw-bg/lib_galaxy-s26_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.sku.SM-S741BZKDEUE.price",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/"
+   },
+   "value": 799,
+   "unit": "EUR",
+   "near": [
+    "€",
+    "EUR"
+   ],
+   "window": 40,
+   "tolerance": 0
+  }
+ ]
+}

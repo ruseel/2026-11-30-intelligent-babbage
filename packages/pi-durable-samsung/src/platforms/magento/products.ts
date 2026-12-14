@@ -23,14 +23,14 @@ export function productPageUrl(site: MagentoSite, linkText: string): string {
 /** Listing items: the `<li>` carries data-modelcode/name/display/price; the PDP link is the first shop link after it. */
 export function parseListingItems(html: string, site: MagentoSite): MagentoProductRef[] {
   const items: MagentoProductRef[] = [];
-  const re = /<li class="item product product-item"[^>]*data-modelcode="([^"]+)"[^>]*data-modeldisplay="([^"]+)"[^>]*data-modelprice="([\d.]+)"/g;
+  const re = /<(?:li|div) class="item product product-item[^"]*"[^>]*data-modelcode="([^"]+)"[^>]*data-modeldisplay="([^"]+)"[^>]*data-modelprice="([\d.]+)"/g;
   for (const m of html.matchAll(re)) {
-    const url = /href="(https:\/\/shop\.samsung\.com\/latin\/[^"]+\.html)"/.exec(html.slice(m.index, m.index + 3000))?.[1];
-    if (!url) continue;
+    const url = /href="(https:\/\/shop\.samsung\.com\/[^"]+\.html)"/.exec(html.slice(m.index, m.index + 3000))?.[1];
+    if (!url || !url.startsWith(site.shopRoot)) continue;
     const linkText = url.slice(site.shopRoot.length, -".html".length);
     const price = Number(m[3]);
     if (!Number.isFinite(price)) continue;
-    items.push({ linkText, name: m[2]!.trim(), url, modelCode: m[1]!, price });
+    items.push({ linkText, name: m[2]!.trim(), url, modelCode: m[1]!.trim(), price });
   }
   return items;
 }
@@ -59,21 +59,29 @@ export type MagentoPdp = {
 };
 
 export function parsePdp(html: string, displayName: string): MagentoPdp {
-  const code = /data-modelcode="([^"]+)"/.exec(html)?.[1];
+  // Latin PDPs carry data-modelcode; Paraguay PDPs carry data-product-sku="SM-…-PY-1" instead.
+  const code = /data-modelcode="([^"]+)"/.exec(html)?.[1]?.trim() ?? /data-product-sku="([^"]+)"/.exec(html)?.[1]?.trim().replace(/-[A-Z]{2}-\d+$/, "").replace(/-\d+$/, "");
   if (!code) throw new Error("Magento PDP has no data-modelcode");
   const final = /data-price-amount="([\d.]+)"\s+data-price-type="finalPrice"/.exec(html);
   const old = /data-price-amount="([\d.]+)"\s+data-price-type="oldPrice"/.exec(html);
-  if (!final || !old) throw new Error(`Magento PDP ${code} has no final/old price`);
-  const inst = /Hasta (\d+) cuotas sin intereses de <span[^>]*><big>US\$ ([\d.]+)<\/big>/.exec(html);
-  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1]?.replace(/^Comprar /, "").replace(/ \| Tienda Samsung Ecuador$/, "").trim();
+  if (!final) throw new Error(`Magento PDP ${code} has no final price`);
+  const inst = /Hasta (\d+) cuotas sin intereses de <span[^>]*><big>(?:US\$|Gs\.) ([\d.]+)<\/big>/.exec(html);
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1]?.replace(/^Comprar /, "").replace(/ \| Tienda Samsung (?:Ecuador|Paraguay)$/, "").trim();
   const colors: string[] = [];
   // The swatch renderer's jsonConfig colour attribute (its options carry the colour labels); the slice stops at
   // jsonSwatchConfig so AEC.CONFIGURABLE_SIMPLES' value_index labels ("280", …) never leak in.
   const cfgAt = html.indexOf('"jsonConfig"');
   const swatchAt = cfgAt >= 0 ? html.indexOf('"jsonSwatchConfig"', cfgAt) : -1;
-  const colorBlock = cfgAt >= 0 && swatchAt > cfgAt ? html.slice(cfgAt, swatchAt) : html.slice(Math.max(0, html.indexOf('"code":"color"')), html.indexOf('"code":"color"') + 3000);
+  // Paraguay PDPs have no jsonConfig; their colour options live in AEC.SUPER ("code":"color" … "options":[…]).
+  const superAt = html.indexOf('"code":"color"');
+  const colorBlock =
+    cfgAt >= 0 && swatchAt > cfgAt
+      ? html.slice(cfgAt, swatchAt)
+      : superAt >= 0
+        ? html.slice(superAt, html.indexOf("]", superAt) + 1)
+        : "";
   for (const m of colorBlock.matchAll(/"label":"([^"]+)"/g)) {
-    const label = m[1]!;
+    const label = m[1]!.trim();
     if (label !== "Color" && !colors.includes(label)) colors.push(label);
   }
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -82,11 +90,11 @@ export function parsePdp(html: string, displayName: string): MagentoPdp {
     modelCode: code,
     name: title ?? displayName,
     price: Number(final[1]),
-    listPrice: Number(old[1]),
+    listPrice: Number(old?.[1] ?? final[1]),
     colors,
     ...(defaultColor ? { defaultColor } : {}),
     ...(inst ? { installments: { count: Number(inst[1]), value: Number(inst[2]) } } : {}),
-    isAvailable: html.includes("Disponible") && !html.includes("Agotado"),
+    isAvailable: !html.includes("Sin Stock") && !html.includes("Agotado") && html.includes("Disponible"),
   };
 }
 
@@ -170,6 +178,8 @@ export async function searchProducts(
   const limit = opts.limit ?? 8;
   const code = modelCodeQuery(query);
   if (code) {
+    const inIndex = index.products.find((p) => p.modelCode === code);
+    if (inIndex) return { hits: [{ ...inIndex, score: 100, modelCodes: [code] }] };
     if (opts.lookupModelCode) {
       const found = await opts.lookupModelCode(code);
       if (found) {

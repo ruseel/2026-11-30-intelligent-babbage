@@ -2103,22 +2103,62 @@ multi-code Toko response seeded under each task's canonical per-SKU Toko URL (th
 URL/fields parameter was not preserved; a live per-SKU re-fetch is owed and the selector reads the entry by code either
 way). The digest merge is union-only: the SK entries were added to the base 1,491, existing entries untouched.
 
-## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee, iq_ar, iq_ku, nz, sk) — raw-crosscheck.json
+## Bulgaria suite (tasks-bg/) — raw-bg/
+
+Fetched 2026-12-15 (08:00 KST) through `BgSamsungService` (`scripts/snapshot-bg.ts`; the Akamai block that stopped the 2026-12-13 attempt had lifted):
+`lib_<family>_product.json` for galaxy-z-flip8, galaxy-s26 (also sells S26+ and
+S26 FE), galaxy-s26-ultra, galaxy-a57-5g (buy page at `/smartphones/galaxy-a/galaxy-a57-5g/buy/`, listed in
+im-sitemap.xml) and galaxy-z-flip9 (404 `unknown_family`), `lib_search.json`, and per-SKU saves for SM-A176BZKDEUE
+(A17 5G Black 256 GB: schema.org Product with sku, no offers, no Toko entry), SM-A176BZKAEUE (A17 5G Black 128 GB:
+page offer 299 EUR inStock), SM-A576BZADEUE (A57 Gray 256 GB: 659 EUR inStock) and SM-S741BZKGEUE (S26 FE Graphite
+256 GB: page offer 899 EUR inStock).
+30 facts, all schema-verified (validate: 7 tasks, 30 facts, 30 verified, 0 unverified). The live raw cross-check ran 2026-12-15: 27 bindings, all match; bg06/no_device_quote carries no raw binding (GPV answers 404 for BG and no bgr token was added to the ALLOWED exchange group, the nz pattern). Merged digest: 1618 entries. Source URLs: www.samsung.com/bg/ buy and per-SKU pages and Toko
+`api.shop.samsung.com/tokocommercewebservices/v2/bg/products?fields=SIMPLE_INFO`. Prices are EUR including
+20 % VAT (`taxInfos`: bg-vat-tax 20). The base language is Bulgarian (bg-BG). The AEM siteCode and the Toko store
+code are both `bg`. The buy pages' `bcNewHyvStoreDomain` host `p1-smn3-api-cdn.shop.samsung.com`
+answers Toko identically (200) but is not in the service allow-list, and `p1-smi-api-cdn.shop.samsung.com` answers 403
+for `/v2/bg`; both are asserted rejected in `bg.test.ts`.
+
+The S26 page sells S26, S26+ and S26 FE as model options (OPT-015). S26 256 GB is 1,099 EUR in all six colours
+(Cobalt Violet, Black, Sky Blue, White, Pink Gold, Silver Shadow); S26+ 256 GB is 1,349 EUR; S26 FE is 799/899/1,099 EUR
+at 128/256/512 GB in Pistachio, Graphite and Blueberry. S26 Ultra is 1,549/1,749/2,149 EUR at 256 GB/512 GB/1 TB in the
+same six colours. A57 5G is sold in 128 GB|8 GB (579 EUR), 256 GB|8 GB (659 EUR) and 512 GB|12 GB (899 EUR); its colour
+axis is OPT-027, not OPT-031. Flip8 is 1,299 EUR at 256 GB and 1,499 EUR at 512 GB, except Mint 256 GB
+(SM-F776BLGGEUE), which has no page price and no Toko entry. There is no promotion discount anywhere on BG: the buy pages' promotionPrice equals the list price on every
+priced SKU, and Toko returns no promotionPrice field at all. The Flip9 has no buy page (404) and 0 sitemap entries; the current Flip model is the Flip8.
+
+Not graded: trade-in amounts per device (BG is not in the buy pages' `newHybrisGpvTradein` list; GPV sku-devices
+bgr/bg returns 404 UnknownResourceError and gbr/bg returns 404 StorePromoDetailsNotFound; the only public
+figures are the buy pages' tradeInDiscountPrice headlines — 386 EUR on Flip8, 655 EUR on Fold8/Fold8 Ultra, 565 EUR on
+S26/S26 Ultra, 162 EUR on A57 — with tradeInText "Вземи незабавна отстъпка, когато върнеш стария си смартфон, таблет
+или часовник." on Flip8 and "Вземи незабавна отстъпка с Trade-In." on S26/S26 Ultra), installments (eipUse is N on
+every buy page) and offers. The BG personas are authored (`personas/authored-bg.json`): there is no Nemotron-Personas
+Bulgaria dataset on Hugging Face (the datasets-server returns "Not Found" for nvidia/Nemotron-Personas-Bulgaria; the
+catalog lists only USA, Korea, India, Brazil, Japan, Singapore, France, El Salvador, Vietnam, Belgium, UK, Germany and
+Finance-Japan as of 2026-12-13); sampling was not possible, so 7 personas were written for the suite.
+
+History: live snapshot / cross-check was BLOCKED on 2026-12-13 (Akamai 403 for this VM's IP; snapshot-bg.ts wrote only 403 error objects, deleted). On 2026-12-15 samsung.com/bg answered again (sitemap/home/Toko 200) and both snapshot and cross-check completed live with the Dec 12/13 facts unchanged.
+
+## Paraguay suite (tasks-py/) — raw-py/
+
+Fetched 2026-12-15 through `PySamsungService` (`scripts/snapshot-py.ts`): `lib_<family>_product.json` for
+galaxy-s25-5g-256gb-py, galaxy-s25-ultra-5g-256gb-py, galaxy-z-flip7-5g-512gb-py, galaxy-a56-5g-8gb-256gb-py,
+galaxy-a36-5g-8gb-256gb and galaxy-s26-5g-256gb-py (unknown_family: the S26 is not sold), `lib_search.json`,
+and per-SKU saves for SM-S931BDBKLTY, SM-S938BZBJLTY and SM-F766BDBKLTY.
+23 facts, all schema-verified (validate: 7 tasks, 23 facts, 23 verified, 0 unverified). The live raw
+cross-check ran 2026-12-15: 23 bindings, all match. Source URLs: shop.samsung.com/latin/py/ PDPs.
+Prices are PYG including 10 % IVA. The store is Magento ("Tienda Samsung Paraguay"); samsung.com/py is an
+AEM brochure/Where-To-Buy site (priceDisplayYN N, Toko v2/py 503), so py is not an AEM_TOKO_SITES entry and
+must never be typed as no-store. The shop home page server-renders the catalog (46 items, phones filtered
+to 14); category pages are JS shells. PDPs carry data-product-sku="SM-…-PY-1", final/old prices and
+AEC.SUPER colours; every sampled PDP said "Sin Stock". No trade-in program (addServiceFlag trade-in_no,
+no Rapicart table, no Eco Canje) and no cuotas line: declared tradeIn { kind: "none" }.
+S25 256 GB Gs. 6,625,999.6 / 7,939,999.1; S25 Ultra 256 GB 9,900,000 / 11,445,999.4; Z Flip7 512 GB
+9,644,999.1; A56 8/256 3,559,000.5 / 3,964,999.5; A36 8/256 2,880,999.
+
+## Raw cross-check (jp, cn, ca, ca_fr, de, fr, in, it, au, tr, ch, ch_fr, uk, br, es, nl, sa, sa_en, mx, pl, be, be_fr, se, ie, il, ae, ae_ar, at, no, sg, ph, vn, my, hk, hk_en, za, ro, pk, th, co, tw, ar, dk, fi, cz, pe, n_africa, eg, cl, pt, kz, hr, lt, levant_ar, gr, hu, ua, latin, si, levant, lv, ee, iq_ar, iq_ku, nz, sk, bg, py) — raw-crosscheck.json
 
 The snapshots above come through the services under test, so a parser bug there would agree with itself. Each JP, CN, CA, CA_FR, DE, FR, IN, IT, AU, TR, CH, CH_FR, UK, BR, ES, NL, SA, SA_EN, MX, PL, BE, BE_FR, SE, IE, IL, AE, AE_AR, AT, NO, SG, PH, VN, MY, HK, HK_EN, ZA, RO, PK, TH, CO, TW, AR, DK, FI, CZ, PE, N_AFRICA, EG, CL, PT, KZ, HR, LT, LEVANT_AR, GR, HU, UA, LATIN, SI, LEVANT, LV, EE, IQ_AR, IQ_KU, NZ and SK
-fact that a raw response can confirm carries a `raw` binding (`{url, select, equals?}`, grammar in `src/raw-crosscheck.ts`), and
-`scripts/crosscheck-raw.ts` re-reads it from a plain GET (redirects not followed, 1.5 s pacing, no servicesv2) without
-pi-durable-samsung. It writes `ground-truth/raw-crosscheck.json` (committed: URL, selector, expected and found values, sha256 of
-the body) and saves the bodies under `ground-truth/raw-<suite>/http/` (not committed); `--offline` re-runs the selectors on them.
-`validate-tasks` checks the digest offline: every critical number or enum fact is bound, every bound fact has a passing entry
-with the same selector, and the fact's value has not changed since. Run 2026-12-11 23:23:46–23:24:49 UTC (2026-12-12
-08:23–08:24 KST): 55 bindings, all match. DE run 2026-12-11 23:43:43–23:44:11 UTC (2026-12-12 08:43–08:44 KST): 18
-bindings, all match; 73 in the digest. FR run 2026-12-12 00:51:05 UTC (09:51 KST): 19 bindings, all match; 92 in the digest.
-IN run 2026-12-12 01:52:18–01:52:34 UTC (2026-12-12 10:52 KST): 19 bindings, all match. UK run 2026-12-12 01:04:38 UTC (10:04 KST): 20
-bindings, all match. Merged digest: 131 entries. AU run 2026-12-12 04:45:41–04:46:06 UTC (13:45–13:46 KST): 19 bindings,
-all match. Merged digest: 169 entries. BR run added 18 bindings (digest 187). TR run 2026-12-12 04:56:46 UTC (13:56 KST): 21 bindings, all match. Merged digest: 208 entries. ES runs 2026-12-12 04:40–04:43 UTC (13:40–13:43 KST): 21 bindings, all match
-(the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. IQ_AR run 2026-12-14 (offline only): 20 bindings, all match over the bodies collected live on 2026-12-12; live re-probes on 2026-12-14 answered Akamai 403 (broad VM-IP block), so no live pass is claimed, and the exchange code irq was not added to the ALLOWED exchange group. The 20 iq_ar entries were appended to the base 1491 in task order (total 1511), the base entries untouched in order and values, only `generatedAt` changed. (the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. IQ_KU run 2026-12-14 --offline over the 2026-12-13 captured bodies (Akamai 403s this VM's IP since 2026-12-13; Toko single-code URLs seeded with the captured multi-code responses): 20 bindings, all match. Merged digest: 1531 entries. (the first run had one transient Toko 403 on es02/no_toko_entry, matched on retry). LEVANT run 2026-12-13 00:35 UTC (09:35 KST): 22 bindings, all match (one GPV binding first read 403 from Akamai; the 404 was confirmed by curl refetch and the run re-done --offline over the refetched body). LV run 2026-12-13 00:50–00:51 UTC (09:50–09:51 KST): 34 bindings, all match (first run had one stale Lithuanian contains-select in lv06, fixed in the task and re-run; second run had one transient Akamai 403 on the Flip9 buy page, 404 on retry; the merge drops the branch's lva token from the ALLOWED exchange group). EE run 2026-12-13 00:34–00:40 UTC (09:34–09:40 KST): 34 bindings, all match (four live runs flaked on different bindings from Akamai 403s; the last one, the A57 Toko single-code query, was re-fetched live with curl and re-evaluated --offline from the good body; the GPV est token was added to the branch's ALLOWED exchange group per the TW/PT/KZ precedent and the merge should drop it). Merged digest: 1491 entries. NZ run 2026-12-14 (offline over the 2026-12-13 saved bodies; samsung.com answered Akamai 403 live that day): 27 bindings, all match; no nzl token was added to the ALLOWED exchange group and nz06/no_device_quote carries no raw binding. Merged digest: 1558 entries. SK run 2026-12-14 --offline over bodies seeded from the preserved 2026-12-12 captures (Akamai 403 live; the GPV 404 JSON seeded offline and no svk token added to the ALLOWED exchange group): 33 bindings, all match. Merged digest: 1591 entries.
-j04 also grades the buy page's `deliveryMsg` (no shipping on weekends, holidays or over the year end) as `no_weekend_shipping`.
 
 ## Korean suite (tasks-kr/) — raw-kr/
 

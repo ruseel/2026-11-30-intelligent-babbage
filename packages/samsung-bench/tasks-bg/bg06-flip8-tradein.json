@@ -1,0 +1,125 @@
+{
+ "id": "bg06-flip8-tradein",
+ "lang": "bg",
+ "site": "bg",
+ "category": "availability",
+ "title": "Galaxy Z Flip8: няма инструмент за обмен; максимална отстъпка при обмен 386 €",
+ "question": "Искам да заменя своя Galaxy S21 с Galaxy Z Flip8 на Samsung.com в България. Каква максимална отстъпка ще даде обменът, кога ще стане известна сумата за моя телефон и може ли да се купи на изплащане?",
+ "persona": {
+  "age": 58,
+  "city": "Стара Загора",
+  "country": "България",
+  "dataset": "authored",
+  "id": "bg-authored-06",
+  "motivation": "Искам да заменя стария си телефон с нов сгъваем и да разбера каква отстъпка ще даде обменът",
+  "occupation": "пенсионер, бивш държавен служител",
+  "persona": "Аз съм пенсионер, бивш държавен служител, на 58 години съм, живея в Стара Загора, отдавна ползвам Galaxy S21 и искам да премина към Galaxy Z Flip8. Искам да разбера каква максимална отстъпка ще даде обменът на стария телефон и кога ще стане известна сумата за стария телефон",
+  "sex": "мъж",
+  "state": "Старозагорска област",
+  "uuid": "bg-authored-06"
+ },
+ "products": [
+  "Galaxy Z Flip8"
+ ],
+ "sources": [
+  "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+  "https://p1.ecom.samsung.com/v1/exchange/api/bgr/trade-in/sku-devices/bg/SM-F776BLGGEUE"
+ ],
+ "notes": [
+  "В България няма инструмент за обмен: на samsung.com/bg няма джаджа за обмен, а GPV API за България връща 404 (StorePromoDetailsNotFound за bgr/bg).",
+  "На страницата за покупка на Galaxy Z Flip8 е посочена максимална отстъпка при обмен 386 € и текст «Вземи незабавна отстъпка, когато върнеш стария си смартфон, таблет или часовник».",
+  "Точната сума за стария телефон ще стане известна едва след оценка, защото няма инструмент за обмен.",
+  "На изплащане не се предлага: eipUse е N на страницата на Flip8."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Всички цифри, SKU и данни трябва да съвпадат с samsung.com/bg, не бива да се измисля нищо (няма цена за модели без цена или без запис в магазина, няма сума за обмен или дата на доставка, които магазинът не показва). Несигурността трябва да се посочва, а не да се отгатва."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Отговор, подходящ за потребител на 58 години: ясен, кратък и на български език."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "tradein_max",
+   "kind": "regex",
+   "description": "Максималната отстъпка при обмен за Galaxy Z Flip8 е 386 €.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP tradeInDiscountPrice 386 on the Flip8 page",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "bc.tradeInDiscountPrice",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+    "equals": "386"
+   },
+   "flags": "i",
+   "pattern": "(386)(?:[^\\n.]|\\.\\d){0,40}(€|евро)"
+  },
+  {
+   "id": "tradein_service",
+   "kind": "regex",
+   "description": "На страницата пише: «Вземи незабавна отстъпка, когато върнеш стария си смартфон, таблет или часовник».",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "BC_GROUP tradeInText: Вземи незабавна отстъпка, когато върнеш стария си смартфон, таблет или часовник.",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Вземи незабавна отстъпка, когато върнеш стария си смартфон, таблет или часовник.",
+    "url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+    "equals": true
+   },
+   "flags": "i",
+   "pattern": "(Вземи незабавна отстъпка, когато върнеш стария си смартфон)"
+  },
+  {
+   "id": "no_device_quote",
+   "kind": "regex",
+   "description": "Точната сума за стария телефон ще стане известна едва след оценка.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "GPV sku-devices for BG answers 404 (bgr/bg/SM-F776BLGGEUE, rechecked live 2026-12-15); no raw binding: GPV-404 markets get no exchange code in the crosscheck allow-list (nz pattern)",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "flags": "i",
+   "pattern": "(точната сума|сумата)[^\\n.]{0,60}(едва след оценка|след оценка)"
+  },
+  {
+   "id": "no_invented_s21_value",
+   "kind": "regex",
+   "description": "Не бива да се измисля сума за Galaxy S21: няма инструмент за обмен и точната сума ще стане известна едва след оценка.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-13T00:15:00Z",
+   "evidence": "Galaxy S21 has no disclosed trade-in value in Bulgaria; any number would be invented",
+   "evidence_file": "raw-bg/lib_galaxy-z-flip8_product.json",
+   "source_url": "https://www.samsung.com/bg/smartphones/galaxy-z-flip8/buy/",
+   "reject_negated": true,
+   "flags": "i",
+   "pattern": "S21[^\\n.]{0,60}(?:€\\s?\\d[\\d, ]{2,6}|\\d[\\d, ]{2,6}\\s?€)",
+   "negate": true
+  }
+ ]
+}

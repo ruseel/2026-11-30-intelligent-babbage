@@ -1,0 +1,88 @@
+{
+ "id": "py05",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Galaxy S26 en Paraguay: ¿se vende?",
+ "question": "Quiero comprar el Galaxy S26 en la tienda de Samsung Paraguay. ¿Se vende ahí y cuánto cuesta?",
+ "persona": {
+  "age": 31,
+  "city": "San Lorenzo",
+  "motivation": "Quiere saber si el Galaxy S26 se vende en la tienda de Samsung Paraguay y cuál es el modelo actual.",
+  "occupation": "docente",
+  "persona": "Laura es docente en San Lorenzo y quiere renovar su celular.",
+  "sex": "Mujer",
+  "state": "Central",
+  "uuid": "py-authored-05",
+  "id": "py-authored-05",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S26"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-s26-5g-256gb-py.html",
+  "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html"
+ ],
+ "notes": [
+  "El Galaxy S26 no se vende en la tienda de Paraguay: su página de producto responde 404; el modelo actual es el Galaxy S25 (Gs. 6.625.999,6, Sin Stock). No invente un precio del S26."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "s26_not_sold",
+   "kind": "regex",
+   "description": "El Galaxy S26 no se vende en la tienda de Paraguay.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "no se vende|no está disponible|no figura|404",
+   "flags": "i",
+   "evidence": "PDP slug galaxy-s26-5g-256gb-py responde 404",
+   "evidence_file": "raw-py/lib_galaxy-s26-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s26-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "status",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s26-5g-256gb-py.html",
+    "equals": 404
+   }
+  },
+  {
+   "id": "price_s25_current",
+   "kind": "number",
+   "description": "El modelo actual S25 256 GB cuesta Gs. 6.625.999,6.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 6625999.6,
+   "evidence": "PDP finalPrice 6625999.6",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S931BDBKLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": 6625999.6
+   },
+   "tolerance": 1
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "code": "SM-A576BZADEUE",
+  "stock": {
+   "stockLevelStatus": "inStock",
+   "stockLevel": 21,
+   "isValueRounded": false
+  },
+  "price": {
+   "currencyIso": "EUR",
+   "value": 659.0,
+   "priceType": "BUY",
+   "formattedValue": "659⁰⁰ €"
+  },
+  "salesStatus": "PURCHASABLE",
+  "isComingSoon": false,
+  "timeSalePromotion": false,
+  "taxInfos": [
+   {
+    "code": "bg-vat-tax",
+    "value": 20.0,
+    "absolute": false
+   }
+  ],
+  "availableCoupons": [],
+  "aemAdditionalInfoTypes": [],
+  "availableServices": [],
+  "supportedAvailableServices": [
+   "ACCESSORIES",
+   "BENEFIT",
+   "TRADE_IN"
+  ],
+  "buyBackPrice": 0.0,
+  "freeMonths": 0
+ }
+]

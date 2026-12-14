@@ -157,7 +157,7 @@ function selectMg(body: string, path: string): RawValue {
   // A PDP select answers only for its own product: a PDP body naming another model code is a wrong URL, not a
   // value. The category listing names many products, so the price select skips this guard.
   if (item[2] !== "price") {
-    const bodyCode = /data-modelcode="([^"]+)"/.exec(body)?.[1];
+    const bodyCode = /data-modelcode="([^"]+)"/.exec(body)?.[1]?.trim() ?? /data-product-sku="([^"]+)"/.exec(body)?.[1]?.trim().replace(/-[A-Z]{2}-\d+$/, "").replace(/-\d+$/, "");
     if (bodyCode && bodyCode !== code) return null;
   }
   switch (item[2]) {
@@ -184,9 +184,10 @@ function selectMg(body: string, path: string): RawValue {
     case "colors": {
       const cfgAt = body.indexOf('"jsonConfig"');
       const swatchAt = cfgAt >= 0 ? body.indexOf('"jsonSwatchConfig"', cfgAt) : -1;
-      const block = cfgAt >= 0 && swatchAt > cfgAt ? body.slice(cfgAt, swatchAt) : "";
+      const superAt = body.indexOf('"code":"color"');
+      const block = cfgAt >= 0 && swatchAt > cfgAt ? body.slice(cfgAt, swatchAt) : superAt >= 0 ? body.slice(superAt, body.indexOf("]", superAt) + 1) : "";
       const names = new Set<string>();
-      for (const m of block.matchAll(/"label":"([^"]+)"/g)) if (m[1] !== "Color") names.add(m[1]!);
+      for (const m of block.matchAll(/"label":"([^"]+)"/g)) if (m[1]!.trim() !== "Color") names.add(m[1]!.trim());
       return [...names].sort();
     }
     case "defaultColor": {

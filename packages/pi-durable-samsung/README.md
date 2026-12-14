@@ -239,7 +239,7 @@ src/markets/ar/        ArSamsungService, createArSamsungExtension(): samsung_ar_
                        PDP). BRL consumer prices with Brazilian taxes embedded (no VAT breakdown); Pix at sight is 10 %
                        below the card price. No trade-in tool: only the PDP's general Troca Smart maximum is public.
                        Export "pi-durable-samsung/br".
-src/platforms/magento/ Magento storefronts (latin) in the shop's own field names: the category page's data-model* listing
+src/platforms/magento/ Magento storefronts (latin, py) in the shop's own field names: the category page's data-model* listing
                        attributes, PDP data-price-amount final/old prices (the newline between amount and type), the
                        jsonConfig swatch colours (store spelling, some with a trailing dot) and the AEC.CONFIGURABLE_SIMPLES
                        per-SKU names, the catalogsearch result page for model-code lookups. Export "pi-durable-samsung/magento".
@@ -252,6 +252,21 @@ src/markets/latin/     LatinSamsungService, createLatinSamsungExtension(): samsu
                        Trade-in quotes from the PDP's Rapicart trade-in table (price_trade_in + unique_bonus per old device;
                        164 devices on the S26/S26+/S26 Ultra/A57/A37 PDPs, none on Flip8/Fold8/Fold8 Ultra/A27). The S26 FE,
                        Galaxy Z Flip9 and Galaxy A17 are not sold in the Ecuador store. Export "pi-durable-samsung/latin".
+src/markets/py/        PySamsungService, createPySamsungExtension(): samsung_py_search / samsung_py_get_product /
+                       samsung_py_get_sku_page (Magento, shop.samsung.com/latin/py, "Tienda Samsung Paraguay";
+                       samsung.com/py is an AEM brochure/Where-To-Buy site with no prices and Toko answers 503).
+                       The shop home page is the index (category pages are JS shells; non-phones filtered out);
+                       PDPs carry data-product-sku="SM-…-PY-1", AEC.SUPER colours and PYG prices including
+                       10 % IVA. No trade-in tool and no cuotas: PDPs declare trade-in_no, declared as
+                       tradeIn { kind: "none" } in MAGENTO_SITES.py. The Galaxy S26 is not sold (PDP 404);
+                       every sampled PDP said "Sin Stock" on 2026-12-15. Export "pi-durable-samsung/py".
+src/markets/iran/      Type-only: confirmed brochure-only (checked live 2026-12-15), IranOnlineStore = never.
+                       Export "pi-durable-samsung/iran".
+src/markets/ru/        Type-only: suspended store shell (checked live 2026-12-15), RuOnlineStore = SuspendedSite,
+                       RuSamsungService = never. Export "pi-durable-samsung/ru".
+src/visit-locations.ts All 91 Samsung Visit Locations codes (read live 2026-12-15), each mapped exactly once to a
+                       storefront platform, brochure-only (18) or suspended (ru); Record<VisitLocationCode, …>
+                       completeness is compile-time. Exported from the package root.
 src/markets/nl/        NlSamsungService, createNlSamsungExtension(): samsung_nl_search / samsung_nl_get_product for family buy
                        pages (BC_GROUP; families listed in top_sitemap.xml), samsung_nl_search_sku_pages / samsung_nl_get_sku_page
                        for models sold from per-SKU pages only (Galaxy A17 5G: schema.org Product offer + Toko live, like FR;
@@ -586,6 +601,16 @@ src/markets/sk/        SkSamsungService, createSkSamsungExtension(): samsung_sk_
                        Flip9 is not sold. Checked from raw captures collected 2026-12-12; samsung.com answered Akamai 403
                        to this VM on 2026-12-14, so the live re-check is still owed.
                        Export "pi-durable-samsung/sk".
+src/markets/bg/        BgSamsungService, createBgSamsungExtension(): samsung_bg_search / samsung_bg_get_product for family buy
+                       pages (BC_GROUP), samsung_bg_search_sku_pages / samsung_bg_get_sku_page for models sold from
+                       per-SKU pages only (Galaxy A17 5G: schema.org Product with a sku but no offers for 256 GB; Toko has no
+                       entry for the 256 GB codes, while the 128 GB codes are 299 EUR inStock; Galaxy S26 FE per-SKU pages carry
+                       a schema.org Product with an Offer, 899 EUR for Graphite 256 GB). EUR including 20 % VAT (taxInfos
+                       bg-vat-tax 20). The site is in Bulgarian (bg-BG, pages under /bg/; AEM siteCode bg and Toko store code bg).
+                       No trade-in: BG values only come from the buy pages' tradeInDiscountPrice headline; GPV sku-devices bgr/bg
+                       and gbr/bg are 404s; the absence is declared as tradeIn { kind: "none", ... } on the site entry (see
+                       site.ts TradeInSupport). The Flip8 Mint 256 GB has no online price; every other Flip8 SKU is priced. The
+                       Flip9 is not sold. Export "pi-durable-samsung/bg".
 src/api/client.ts      SamsungUsApi: the US endpoints on SamsungHttpClient (US allow-list, bot-wall detection)
 src/core/http-cache.ts Node-only undici RFC 9111 HTTP cache (24 h TTL); pass createHttpCacheFetch() as options.fetch
 src/catalog.ts         family discovery from the sitemap tree

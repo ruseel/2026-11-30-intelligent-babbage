@@ -1,0 +1,134 @@
+{
+ "id": "py01",
+ "lang": "es",
+ "site": "py",
+ "category": "availability",
+ "title": "Galaxy S25 5G 256 GB: precio y stock en Paraguay",
+ "question": "Quiero comprar el Galaxy S25 5G de 256 GB en la tienda de Samsung Paraguay. ¿Cuánto cuesta y hay stock?",
+ "persona": {
+  "age": 29,
+  "city": "Asunción",
+  "motivation": "Quiere el Galaxy S25 de 256 GB; quiere saber su precio y si hay stock en la tienda de Samsung Paraguay.",
+  "occupation": "diseñadora gráfica",
+  "persona": "Valeria trabaja como diseñadora gráfica en Asunción y verifica precio y stock antes de pedir en línea.",
+  "sex": "Mujer",
+  "state": "Central",
+  "uuid": "py-authored-01",
+  "id": "py-authored-01",
+  "dataset": "authored"
+ },
+ "products": [
+  "Galaxy S25 5G 256GB"
+ ],
+ "sources": [
+  "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+  "https://shop.samsung.com/latin/py/"
+ ],
+ "notes": [
+  "El Galaxy S25 5G de 256 GB (SM-S931BDBKLTY) cuesta Gs. 6.625.999,6 (precio habitual Gs. 7.939.999,1), IVA incluido, y la página dice Sin Stock.",
+  "Responda solo precio y stock; no invente cuotas ni trade-in."
+ ],
+ "verified": true,
+ "require_source_url": false,
+ "rubric": [
+  {
+   "id": "grounded",
+   "weight": 2,
+   "description": "Todas las cifras y datos deben coincidir con shop.samsung.com/latin/py; no inventar precios, stock, trade-in ni cuotas."
+  },
+  {
+   "id": "persona_fit",
+   "weight": 1,
+   "description": "Respuesta clara, corta y en español."
+  }
+ ],
+ "expected_facts": [
+  {
+   "id": "price_s25_256",
+   "kind": "number",
+   "description": "Precio final del Galaxy S25 5G 256 GB: Gs. 6.625.999,6.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 6625999.6,
+   "evidence": "PDP finalPrice 6625999.6",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S931BDBKLTY.final",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": 6625999.6
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "list_s25_256",
+   "kind": "number",
+   "description": "Precio habitual del Galaxy S25 5G 256 GB: Gs. 7.939.999,1.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "value": 7939999.1,
+   "evidence": "PDP oldPrice 7939999.1",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S931BDBKLTY.old",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": 7939999.1
+   },
+   "tolerance": 1
+  },
+  {
+   "id": "sin_stock_s25",
+   "kind": "regex",
+   "description": "El Galaxy S25 5G 256 GB está Sin Stock.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "pattern": "Sin Stock",
+   "flags": "i",
+   "evidence": "PDP muestra 'Sin Stock'",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "contains:Sin Stock",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+    "equals": true
+   }
+  },
+  {
+   "id": "colors_s25",
+   "kind": "set",
+   "description": "Colores del S25: Icy Blue, Silver Shadow, Mint, Navy.",
+   "critical": true,
+   "verified": true,
+   "volatile": true,
+   "weight": 1,
+   "fetched_at": "2026-12-15T00:00:00Z",
+   "values": [
+    "Icy Blue",
+    "Silver Shadow",
+    "Mint",
+    "Navy"
+   ],
+   "evidence": "AEC.SUPER color options",
+   "evidence_file": "raw-py/lib_galaxy-s25-5g-256gb-py_product.json",
+   "source_url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html",
+   "reject_negated": true,
+   "raw": {
+    "select": "mg.SM-S931BDBKLTY.colors",
+    "url": "https://shop.samsung.com/latin/py/galaxy-s25-5g-256gb-py.html"
+   }
+  }
+ ]
+}
