@@ -5,6 +5,7 @@
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, int, num, obj, opt, str } from "@earendil-works/pi-schema";
 import { AEM_TOKO_GUIDANCE, aemSkuPageTools, aemTokoTools, runTool, withError } from "../../platforms/aem-toko/tools.ts";
+import { rangeExchangeDeviceSchema } from "../../platforms/aem-toko/exchange-api.ts";
 import { UkSamsungService, type UkSamsungServiceOptions } from "./service.ts";
 
 export const SAMSUNG_UK_NAMESPACE = {
@@ -29,23 +30,7 @@ export const SAMSUNG_UK_CODEMODE_TIPS = [
   "A failed call resolves to { error: { code, message, didYouMean } }; check r.error.",
 ].join("\n");
 
-const tradeInAmount = obj({ amount: num(), currency: str() });
-const ukRange = obj({ min: tradeInAmount, max: tradeInAmount });
-const gpvDeviceSchema = obj(
-  {
-    id: str(),
-    category: str(),
-    brand: str(),
-    name: str(),
-    memory: str(),
-    model: str(),
-    estimated_discount: obj({ exchange_value: tradeInAmount, exchange_discount: ukRange, total: tradeInAmount }, { open: true }),
-    discount_range: ukRange,
-    tenant_id: str(),
-  },
-  { open: true },
-);
-export const ukTradeInSchema = obj({ siteCode: str(), sku: str(), fetchedAt: str(), total: num(), matched: num(), brands: arr(str()), devices: arr(gpvDeviceSchema) });
+export const ukTradeInSchema = obj({ siteCode: str(), sku: str(), fetchedAt: str(), total: num(), matched: num(), brands: arr(str()), devices: arr(rangeExchangeDeviceSchema) });
 
 export function createUkSamsungTools(service: UkSamsungService) {
   return [

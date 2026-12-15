@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createCzSamsungExtension, createCzSamsungTools, CzSamsungService, SAMSUNG_CZ_NAMESPACE } from "../src/markets/cz/index.ts";
 import { familyIndex } from "../src/platforms/aem-toko/families.ts";
 import { AEM_TOKO_SITES, aemTokoAllowList } from "../src/platforms/aem-toko/site.ts";
-import { isGpvSite, skuDevicesUrl } from "../src/platforms/aem-toko/gpv-exchange.ts";
+import { isExchangeSite, skuDevicesUrl } from "../src/platforms/aem-toko/exchange-api.ts";
 import { CZ_ROOT, czRoutes, routedFetch } from "./fake-aem-toko.ts";
 
 function service(routes = czRoutes()) {
@@ -189,9 +189,9 @@ test("cz extension: four replay-safe tools, no trade-in; servicesv2, cart, check
 
 test("cz trade-in absence is a type: the CZ site declares tradeIn none, so the GPV helpers refuse it at runtime and the allow-list has no sku-devices prefix", () => {
   assert.equal(AEM_TOKO_SITES.cz.tradeIn.kind, "none");
-  assert.equal(isGpvSite(AEM_TOKO_SITES.cz), false);
-  assert.equal(isGpvSite(AEM_TOKO_SITES.uk), true);
-  assert.throws(() => skuDevicesUrl(AEM_TOKO_SITES.cz, "SM-S942BZVGEUE"), (e: { code?: string; message?: string }) => e.code === "no_data" && /has no GPV trade-in exchange/.test(e.message ?? ""));
+  assert.equal(isExchangeSite(AEM_TOKO_SITES.cz), false);
+  assert.equal(isExchangeSite(AEM_TOKO_SITES.uk), true);
+  assert.throws(() => skuDevicesUrl(AEM_TOKO_SITES.cz, "SM-S942BZVGEUE"), (e: { code?: string; message?: string }) => e.code === "no_data" && /has no ExchangeAPI trade-in exchange/.test(e.message ?? ""));
   assert.ok(!aemTokoAllowList(AEM_TOKO_SITES.cz).some((p) => p.includes("sku-devices")));
   assert.ok(aemTokoAllowList(AEM_TOKO_SITES.uk).some((p) => p.includes("sku-devices")));
 });

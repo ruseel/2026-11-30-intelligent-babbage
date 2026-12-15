@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createLevantSamsungExtension, createLevantSamsungTools, LevantSamsungService, SAMSUNG_LEVANT_NAMESPACE } from "../src/markets/levant/index.ts";
 import { familyIndex } from "../src/platforms/aem-toko/families.ts";
 import { AEM_TOKO_SITES, aemTokoAllowList } from "../src/platforms/aem-toko/site.ts";
-import { isGpvSite, skuDevicesUrl } from "../src/platforms/aem-toko/gpv-exchange.ts";
+import { isExchangeSite, skuDevicesUrl } from "../src/platforms/aem-toko/exchange-api.ts";
 import { LEVANT_ROOT, levantRoutes, routedFetch } from "./fake-aem-toko.ts";
 
 function service(routes = levantRoutes()) {
@@ -184,9 +184,9 @@ test("levant extension: four replay-safe tools, no trade-in; servicesv2, cart, c
 test("levant trade-in absence is a type: the LEVANT site declares tradeIn none, so the GPV helpers refuse it at runtime and the allow-list has no sku-devices prefix", () => {
   assert.equal(AEM_TOKO_SITES.levant.tradeIn.kind, "none");
   assert.equal(AEM_TOKO_SITES.levant.tokoSiteCode, "jo");
-  assert.equal(isGpvSite(AEM_TOKO_SITES.levant), false);
-  assert.equal(isGpvSite(AEM_TOKO_SITES.uk), true);
-  assert.throws(() => skuDevicesUrl(AEM_TOKO_SITES.levant, "SM-S948BZVIMEA"), (e: { code?: string; message?: string }) => e.code === "no_data" && /has no GPV trade-in exchange/.test(e.message ?? ""));
+  assert.equal(isExchangeSite(AEM_TOKO_SITES.levant), false);
+  assert.equal(isExchangeSite(AEM_TOKO_SITES.uk), true);
+  assert.throws(() => skuDevicesUrl(AEM_TOKO_SITES.levant, "SM-S948BZVIMEA"), (e: { code?: string; message?: string }) => e.code === "no_data" && /has no ExchangeAPI trade-in exchange/.test(e.message ?? ""));
   assert.ok(!aemTokoAllowList(AEM_TOKO_SITES.levant).some((p) => p.includes("sku-devices")));
   assert.ok(aemTokoAllowList(AEM_TOKO_SITES.uk).some((p) => p.includes("sku-devices")));
   assert.ok(aemTokoAllowList(AEM_TOKO_SITES.levant).some((p) => p.includes("/v2/jo/products?")));

@@ -38,10 +38,11 @@ src/api/types.ts       response models from real samples (optional/uncertain fie
 src/core/              market-neutral infrastructure: http.ts SamsungHttpClient (URL allow-list, timeout, retry, limiter, optional cache),
                        ttl-cache, errors, limiter, observe
 src/platforms/aem-toko/ AEM + Toko Commerce storefronts (jp, cn, ca) in the APIs' own field names: parseBcGroup (buy page
-                       BC_GROUP), Toko products SIMPLE_INFO / stockinfo, GPV trade-in sku-devices. Export "pi-durable-samsung/aem-toko".
-                       site.ts: TradeInSupport is a discriminated union ({ kind: "gpv", origin, country } | { kind: "none", reason })
+                       BC_GROUP), Toko products SIMPLE_INFO / stockinfo, ExchangeAPI trade-in sku-devices. Export "pi-durable-samsung/aem-toko".
+                       site.ts: TradeInSupport is a discriminated union ({ kind: "exchange-api", origin, country } | { kind: "none", reason })
                        and AemTokoSite.tradeIn is required, so every market declares whether it has a trade-in quote tool (a missing
-                       declaration is a compile error); getSkuDevices only accepts a narrowed GpvSite.
+                       declaration is a compile error); ExchangeAPI only accepts a narrowed ExchangeSite. JP/UK/BE/NL services
+                       compose ExchangeAPI with a response schema and their live cache; device types derive from those schemas.
                        Fixtures: scripts/make-aem-toko-fixtures.py. families.ts: sitemap.xml → b2c-sitemap.xml → im-sitemap.xml
                        plus the home page links (the JP/CN im-sitemaps leave out Z Flip8, Z Fold8 and S26); service.ts:
                        AemTokoService (search, getProduct = BC_GROUP + live Toko fields on Samsung.com SKUs); tools.ts.

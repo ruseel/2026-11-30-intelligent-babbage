@@ -4,7 +4,11 @@ import { readFileSync } from "node:fs";
 import { SamsungApiError, SamsungHttpClient } from "../src/core/http.ts";
 import { SamsungLookupError } from "../src/core/errors.ts";
 import { isLiveData } from "../src/core/http-cache.ts";
-import { AEM_TOKO_SITES, aemTokoAllowList, getSkuDevices, getTokoProducts, getTokoStockInfo, parseBcGroup, type AemTokoSite } from "../src/platforms/aem-toko/index.ts";
+import { AEM_TOKO_SITES, aemTokoAllowList, ExchangeAPI, conditionExchangeDeviceSchema, skuDevicesUrl, getTokoProducts, getTokoStockInfo, parseBcGroup, type AemTokoSite } from "../src/platforms/aem-toko/index.ts";
+import { JpSamsungService } from "../src/markets/jp/service.ts";
+import { UkSamsungService } from "../src/markets/uk/service.ts";
+import { BeSamsungService } from "../src/markets/be/service.ts";
+import { NlSamsungService } from "../src/markets/nl/service.ts";
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/aem-toko/${name}`, import.meta.url), "utf8");
 const JP = AEM_TOKO_SITES.jp;
@@ -127,7 +131,8 @@ test("aem-toko client: only the AEM pages, Toko products and sku-devices are rea
 test("gpv sku-devices: JP trade-in price map with condition ranges", async () => {
   const url = "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/SM-F776QLGASJP";
   const jp = client(JP, { [url]: [200, fixture("jp-sku-devices-SM-F776QLGASJP.json")] });
-  const { value } = await getSkuDevices(jp.http, JP, "SM-F776QLGASJP");
+  const exchange = new ExchangeAPI({ http: jp.http, site: JP, deviceSchema: conditionExchangeDeviceSchema, aliases: {}, cached: (_key, load) => load() });
+  const { value } = await exchange.getSkuDevices("SM-F776QLGASJP");
   assert.deepEqual(jp.asked, [url]);
   assert.deepEqual(value.map((d) => [d.brand, d.category]), [["Samsung", "Smartphone"], ["Apple", "Smartphone"], ["Samsung", "Watch"]]);
   for (const d of value) {
@@ -143,9 +148,34 @@ test("gpv sku-devices: 404 TradeInDeviceNotFound is no_data; CN has no exchange 
   const url = "https://p1.ecom.samsung.com/v1/exchange/api/jpn/trade-in/sku-devices/jp/NOPE";
   const body = '{"statusCode":404,"error":"TradeInDeviceNotFound","message":"Trade in devices not found for SKU: NOPE, Store_id: jp"}';
   const jp = client(JP, { [url]: [404, body] });
-  await assert.rejects(getSkuDevices(jp.http, JP, "NOPE"), (e) => e instanceof SamsungLookupError && e.code === "no_data");
+  const exchange = new ExchangeAPI({ http: jp.http, site: JP, deviceSchema: conditionExchangeDeviceSchema, aliases: {}, cached: (_key, load) => load() });
+  await assert.rejects(exchange.getSkuDevices("NOPE"), (e) => e instanceof SamsungLookupError && e.code === "no_data");
   assert.equal(jp.asked.length, 1, "a 404 is an answer, not retried");
   const cn = client(CN, {});
-  await assert.rejects(getSkuDevices(cn.http, CN, "SM-F7760LIACHC"), (e) => e instanceof SamsungLookupError && e.code === "no_data");
+  assert.throws(() => skuDevicesUrl(CN, "SM-F7760LIACHC"), (e) => e instanceof SamsungLookupError && e.code === "no_data");
   assert.deepEqual(cn.asked, []);
+});
+
+test("ExchangeAPI: each country keeps its response shape and drops incompatible or malformed devices", async () => {
+  const jp = JSON.parse(fixture("jp-sku-devices-SM-F776QLGASJP.json"))[0];
+  const uk = JSON.parse(fixture("uk-sku-devices-SM-F776BZKGEUB.json"))[0];
+  const be = JSON.parse(fixture("be-sku-devices-SM-F776BZKGEUB.json"))[0];
+  const nl = JSON.parse(fixture("nl-sku-devices-SM-F776BZKGEUB.json"))[0];
+  for (const [Service, site, sku, valid, wrong] of [
+    [JpSamsungService, JP, "SM-F776QLGASJP", jp, [uk, be]],
+    [UkSamsungService, AEM_TOKO_SITES.uk, "SM-F776BZKGEUB", uk, [jp, be]],
+    [BeSamsungService, AEM_TOKO_SITES.be, "SM-F776BZKGEUB", be, [jp, uk]],
+    [NlSamsungService, AEM_TOKO_SITES.nl, "SM-F776BZKGEUB", nl, [jp, uk]],
+  ] as const) {
+    const url = `https://p1.ecom.samsung.com/v1/exchange/api/${site.tradeIn.country}/trade-in/sku-devices/${site.siteCode}/${sku}`;
+    const missingCurrency = { ...valid, estimated_discount: { ...valid.estimated_discount, total: { amount: 100 } } };
+    const missingMemory = { ...valid, memory: null };
+    const kept = { ...valid, upstream_extra: "preserved" };
+    const c = client(site, { [url]: [200, JSON.stringify([kept, ...wrong, missingCurrency, missingMemory, null])] });
+    const result = await new Service({ http: c.http }).getTradeInDevices(sku);
+    assert.equal(result.siteCode, site.siteCode);
+    assert.equal(result.total, 1, site.siteCode);
+    assert.deepEqual(result.devices, [kept], site.siteCode);
+    assert.deepEqual(c.asked, [url]);
+  }
 });

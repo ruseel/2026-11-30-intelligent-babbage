@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHrSamsungExtension, createHrSamsungTools, HrSamsungService, SAMSUNG_HR_NAMESPACE } from "../src/markets/hr/index.ts";
 import { familyIndex } from "../src/platforms/aem-toko/families.ts";
 import { AEM_TOKO_SITES, aemTokoAllowList } from "../src/platforms/aem-toko/site.ts";
-import { isGpvSite } from "../src/platforms/aem-toko/gpv-exchange.ts";
+import { isExchangeSite } from "../src/platforms/aem-toko/exchange-api.ts";
 import { HR_ROOT, hrRoutes, routedFetch } from "./fake-aem-toko.ts";
 
 function service(routes = hrRoutes()) {
@@ -223,8 +223,8 @@ test("hr extension: four replay-safe tools, no trade-in; servicesv2, cart, check
   const out = await tools[1].execute({ family: "galaxy-z-flip8" }, undefined as never, {} as never);
   assert.deepEqual((out.structuredOutput as { products: { modelCode: string }[] }).products.length, 6);
   assert.equal(AEM_TOKO_SITES.hr.tradeIn.kind, "none", "the HR site declares tradeIn none, so the GPV helpers refuse it");
-  assert.equal(isGpvSite(AEM_TOKO_SITES.hr), false);
-  assert.equal(isGpvSite(AEM_TOKO_SITES.uk), true);
+  assert.equal(isExchangeSite(AEM_TOKO_SITES.hr), false);
+  assert.equal(isExchangeSite(AEM_TOKO_SITES.uk), true);
   assert.ok(!aemTokoAllowList(AEM_TOKO_SITES.hr).some((p) => p.includes("sku-devices")));
   assert.ok(aemTokoAllowList(AEM_TOKO_SITES.uk).some((p) => p.includes("sku-devices")));
   for (const url of [

@@ -14,6 +14,7 @@
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, int, num, obj, opt, str } from "@earendil-works/pi-schema";
 import { AEM_TOKO_GUIDANCE, aemSkuPageTools, aemTokoTools, runTool, withError } from "../../platforms/aem-toko/tools.ts";
+import { fixedExchangeDeviceSchema } from "../../platforms/aem-toko/exchange-api.ts";
 import { NlSamsungService, type NlSamsungServiceOptions } from "./service.ts";
 
 export const SAMSUNG_NL_NAMESPACE = {
@@ -38,23 +39,7 @@ export const SAMSUNG_NL_CODEMODE_TIPS = [
   "A failed call resolves to { error: { code, message, didYouMean } }; check r.error.",
 ].join("\n");
 
-const tradeInAmount = obj({ amount: num(), currency: str() });
-const nlRange = obj({ min: tradeInAmount, max: tradeInAmount });
-const gpvDeviceSchema = obj(
-  {
-    id: str(),
-    category: str(),
-    brand: str(),
-    name: str(),
-    memory: str(),
-    model: str(),
-    estimated_discount: obj({ exchange_value: tradeInAmount, exchange_discount: tradeInAmount, total: tradeInAmount }, { open: true }),
-    discount_range: nlRange,
-    tenant_id: str(),
-  },
-  { open: true },
-);
-export const nlTradeInSchema = obj({ siteCode: str(), sku: str(), fetchedAt: str(), total: num(), matched: num(), brands: arr(str()), devices: arr(gpvDeviceSchema) });
+export const nlTradeInSchema = obj({ siteCode: str(), sku: str(), fetchedAt: str(), total: num(), matched: num(), brands: arr(str()), devices: arr(fixedExchangeDeviceSchema) });
 
 export function createNlSamsungTools(service: NlSamsungService) {
   return [

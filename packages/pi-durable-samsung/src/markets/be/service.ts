@@ -18,10 +18,8 @@
  * {min, max}. BC_GROUP groupName values are store codes (BE_B8, BE_M1/M2, BE_A57), not model names. The BE
  * im-sitemap lists no plain-S26 per-SKU pages; the S26+ ones use galaxy-s26-plus slugs.
  */
-import { SamsungLookupError } from "../../core/errors.ts";
 import { AemTokoService, type AemSkuPageHit, type AemSkuPageProduct, type AemTokoMarket, type AemTokoServiceOptions } from "../../platforms/aem-toko/service.ts";
-import { queryTokens } from "../../platforms/aem-toko/families.ts";
-import { getSkuDevices, isGpvSite, type GpvSkuDevice } from "../../platforms/aem-toko/gpv-exchange.ts";
+import { ExchangeAPI, fixedExchangeDeviceSchema, type FixedExchangeDevice, type ExchangeDevices, type ExchangeQuery } from "../../platforms/aem-toko/exchange-api.ts";
 import { AEM_TOKO_SITES } from "../../platforms/aem-toko/site.ts";
 
 /** Dutch query words mapped to slug words. */
@@ -34,21 +32,7 @@ export const BE_ALIASES: Readonly<Record<string, string>> = {
 
 export const BE_MARKET: AemTokoMarket = { site: AEM_TOKO_SITES.be, priceTaxIncluded: true, acceptLanguage: "nl-BE,nl;q=0.9", aliases: BE_ALIASES, timeoutMs: 60_000 };
 
-export type BeTradeInDevices = {
-  siteCode: string;
-  /** The Samsung.com SKU (…EUB) the credit applies to. */
-  sku: string;
-  /** When the exchange API answered (ISO). */
-  fetchedAt: string;
-  /** Devices in the whole price map. */
-  total: number;
-  /** Devices matching `query` (all of them when there is none). */
-  matched: number;
-  /** Brands in the price map, to retry a query that matched nothing. */
-  brands: string[];
-  /** Best match first (shortest model name, so "iPhone 15 Pro" ranks Pro before Pro Max), or highest credit first without a query; at most `limit`. */
-  devices: GpvSkuDevice[];
-};
+export type BeTradeInDevices = ExchangeDevices<FixedExchangeDevice>;
 
 export type BeSamsungServiceOptions = AemTokoServiceOptions;
 /** Per-SKU page search hit (AemTokoService.searchSkuPages). */
@@ -57,8 +41,14 @@ export type BeSkuPageHit = AemSkuPageHit;
 export type BeSkuPage = AemSkuPageProduct;
 
 export class BeSamsungService extends AemTokoService {
+  readonly #exchange: ExchangeAPI<FixedExchangeDevice>;
+
   constructor(options: BeSamsungServiceOptions = {}) {
     super(BE_MARKET, options);
+    this.#exchange = new ExchangeAPI({
+      http: this.http, site: AEM_TOKO_SITES.be, deviceSchema: fixedExchangeDeviceSchema, aliases: BE_ALIASES,
+      cached: (key, load, signal) => this.cached("live", key, "live", load, signal),
+    });
   }
 
   /**
@@ -68,28 +58,7 @@ export class BeSamsungService extends AemTokoService {
    * check €0 for every device), not the UK's {min, max} range. The map has no per-condition tiers: do not quote
    * good / fair figures.
    */
-  async getTradeInDevices(sku: string, opts: { query?: string; limit?: number; signal?: AbortSignal } = {}): Promise<BeTradeInDevices> {
-    const code = sku.trim().toUpperCase();
-    const site = this.site;
-    if (!isGpvSite(site)) throw new SamsungLookupError("no_data", `${site.siteCode} has no GPV trade-in exchange`);
-    const { value: all, fetchedAt } = await this.cached("live", `sku-devices:${code}`, "live", () => getSkuDevices(this.http, site, code), opts.signal);
-    const tokens = opts.query ? queryTokens(opts.query, BE_ALIASES) : [];
-    if (opts.query && !tokens.length) throw new SamsungLookupError("no_data", `Query "${opts.query}" has no device words`);
-    const compact = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, "");
-    const matches = tokens.length
-      ? all.filter((d) => tokens.every((t) => compact(`${d.brand} ${d.name} ${d.memory}`).includes(t))).sort((a, b) => extraLength(a) - extraLength(b) || b.estimated_discount.total.amount - a.estimated_discount.total.amount)
-      : [...all].sort((a, b) => b.estimated_discount.total.amount - a.estimated_discount.total.amount);
-    return {
-      siteCode: this.site.siteCode,
-      sku: code,
-      fetchedAt: new Date(fetchedAt).toISOString(),
-      total: all.length,
-      matched: matches.length,
-      brands: [...new Set(all.map((d) => d.brand))],
-      devices: matches.slice(0, opts.limit ?? 20),
-    };
+  getTradeInDevices(sku: string, opts: ExchangeQuery = {}): Promise<BeTradeInDevices> {
+    return this.#exchange.getTradeInDevices(sku, opts);
   }
 }
-
-/** Name length without the storage size, so 128GB and 256GB variants of one model tie. */
-const extraLength = (d: GpvSkuDevice) => d.name.replace(d.memory, "").trim().length;

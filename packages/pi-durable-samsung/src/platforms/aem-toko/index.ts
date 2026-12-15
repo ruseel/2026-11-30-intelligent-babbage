@@ -14,7 +14,7 @@ export {
   type TokoStockInfo,
   type TokoTaxInfo,
 } from "./toko.ts";
-export { getSkuDevices, parseSkuDevices, skuDevicesUrl, type GpvAmount, type GpvSkuDevice } from "./gpv-exchange.ts";
+export { ExchangeAPI, isExchangeSite, parseSkuDevices, skuDevicesUrl, conditionExchangeDeviceSchema, rangeExchangeDeviceSchema, fixedExchangeDeviceSchema, type ExchangeAmount, type ExchangeSkuDevice, type ExchangeDevices, type ExchangeQuery, type ExchangeSite, type ConditionExchangeDevice, type RangeExchangeDevice, type FixedExchangeDevice } from "./exchange-api.ts";
 export { parseSkuPage, type SkuPageOffer, type SkuPageProduct } from "./sku-page.ts";
 export {
   AEM_TOKO_SITES,

@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
+import { compile } from "@earendil-works/pi-schema";
 import { SamsungApiError, SamsungHttpClient } from "../src/core/http.ts";
 import { createHttpCache } from "../src/core/http-cache.ts";
 import { TtlCache } from "../src/core/ttl-cache.ts";
 import { SamsungLookupError } from "../src/core/errors.ts";
-import { parseBcGroup, parseSkuDevices, parseTokoLookup, searchFamilies, familyIndex, AEM_TOKO_SITES } from "../src/platforms/aem-toko/index.ts";
+import { parseBcGroup, parseSkuDevices, conditionExchangeDeviceSchema, parseTokoLookup, searchFamilies, familyIndex, AEM_TOKO_SITES } from "../src/platforms/aem-toko/index.ts";
 import { JpSamsungService } from "../src/markets/jp/index.ts";
 import { fixture, JP_ROOT, jpRoutes, routedFetch } from "./fake-aem-toko.ts";
 
@@ -109,6 +110,43 @@ test("TtlCache: one waiter aborting does not abort the shared load for the other
   assert.equal(await cache.get("k", 1000, load).value, "page", "the finished load is cached for later callers");
 });
 
+test("JP ExchangeAPI shares the live cache: cancellation, normalized SKU, TTL and cached no_data", async () => {
+  let now = 1000;
+  let requests = 0;
+  const pending = Promise.withResolvers<Response>();
+  const body = fixture("jp-sku-devices-SM-F776QLGASJP.json");
+  const service = new JpSamsungService({
+    now: () => new Date(now), liveTtlMs: 10, retry: { retries: 0 },
+    fetch: async (input) => {
+      requests++;
+      if (requests === 1) return pending.promise;
+      return new Response(body, { status: String(input).endsWith("/NOPE") ? 404 : 200 });
+    },
+  });
+  const controller = new AbortController();
+  const first = service.getTradeInDevices(" sm-f776qlgasjp ", { signal: controller.signal });
+  const second = service.getTradeInDevices("SM-F776QLGASJP", { limit: 1 });
+  controller.abort(new DOMException("gone", "AbortError"));
+  await assert.rejects(first, { name: "AbortError" });
+  pending.resolve(new Response(body));
+  const result = await second;
+  assert.equal(result.sku, "SM-F776QLGASJP");
+  assert.equal(result.devices.length, 1);
+  assert.equal(result.total, 3);
+  now = 1009;
+  assert.equal((await service.getTradeInDevices("SM-F776QLGASJP")).fetchedAt, result.fetchedAt);
+  assert.equal(requests, 1);
+  now = 1010;
+  assert.notEqual((await service.getTradeInDevices("SM-F776QLGASJP")).fetchedAt, result.fetchedAt);
+  assert.equal(requests, 2);
+  await assert.rejects(service.getTradeInDevices("NOPE"), { code: "no_data" });
+  await assert.rejects(service.getTradeInDevices("nope"), { code: "no_data" });
+  assert.equal(requests, 3);
+  now = 1020;
+  await assert.rejects(service.getTradeInDevices("NOPE"), { code: "no_data" });
+  assert.equal(requests, 4);
+});
+
 test("TtlCache: past maxEntries the least recently used settled entries are evicted", async () => {
   let t = 0;
   const cache = new TtlCache(() => t, { maxEntries: 2 });
@@ -129,9 +167,10 @@ test("TtlCache: past maxEntries the least recently used settled entries are evic
 
 test("parsers: unexpected bodies are upstream faults (SamsungApiError), malformed entries are dropped", () => {
   assert.throws(() => parseTokoLookup({ error: "x" }, ["SM-1"], "u"), (e) => e instanceof SamsungApiError && /not a product list/.test(e.message));
-  assert.throws(() => parseSkuDevices(null, "u"), SamsungApiError);
+  const isDevice = compile(conditionExchangeDeviceSchema).check;
+  assert.throws(() => parseSkuDevices(null, isDevice, "u"), SamsungApiError);
   const devices = JSON.parse(fixture("jp-sku-devices-SM-F776QLGASJP.json"));
-  assert.equal(parseSkuDevices([...devices, { id: "x" }, { name: "y", estimated_discount: {} }]).length, devices.length);
+  assert.equal(parseSkuDevices([...devices, { id: "x" }, { name: "y", estimated_discount: {} }], isDevice).length, devices.length);
   const g = parseBcGroup('var BC_GROUP = {"groupId":"1","groupName":"G","buyingOptions":[{"typeCode":"OPT-031","optionItems":[{"itemId":"1"},{"itemId":"2","displayName":"Black"}]}],"products":{"A":{"modelCode":"A","modelName":"A"},"B":{"price":"1"}}};');
   assert.deepEqual(Object.keys(g.products), ["A"]);
   assert.deepEqual(g.products.A?.optionMappings, []);

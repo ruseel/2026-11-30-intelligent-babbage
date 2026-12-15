@@ -2,6 +2,7 @@
 import { defineExtension, defineTool, section, type Extension, type ToolRegistration } from "@earendil-works/pi-durable";
 import { arr, int, num, obj, opt, str } from "@earendil-works/pi-schema";
 import { AEM_TOKO_GUIDANCE, aemTokoTools, runTool, withError } from "../../platforms/aem-toko/tools.ts";
+import { conditionExchangeDeviceSchema } from "../../platforms/aem-toko/exchange-api.ts";
 import { JpSamsungService, type JpSamsungServiceOptions } from "./service.ts";
 
 export const SAMSUNG_JP_NAMESPACE = {
@@ -25,22 +26,7 @@ export const SAMSUNG_JP_CODEMODE_TIPS = [
   "A failed call resolves to { error: { code, message, didYouMean } }; check r.error.",
 ].join("\n");
 
-const tradeInAmount = obj({ amount: num(), currency: str() });
-const gpvDeviceSchema = obj(
-  {
-    id: str(),
-    category: str(),
-    brand: str(),
-    name: str(),
-    memory: str(),
-    model: str(),
-    estimated_discount: obj({ exchange_value: tradeInAmount, exchange_discount: tradeInAmount, total: tradeInAmount }, { open: true }),
-    discount_range: obj({ recycle: tradeInAmount, fair: tradeInAmount, good: tradeInAmount, upto: tradeInAmount }, { open: true }),
-    tenant_id: str(),
-  },
-  { open: true },
-);
-export const jpTradeInSchema = obj({ siteCode: str(), sku: str(), fetchedAt: str(), total: num(), matched: num(), brands: arr(str()), devices: arr(gpvDeviceSchema) });
+export const jpTradeInSchema = obj({ siteCode: str(), sku: str(), fetchedAt: str(), total: num(), matched: num(), brands: arr(str()), devices: arr(conditionExchangeDeviceSchema) });
 
 export function createJpSamsungTools(service: JpSamsungService) {
   return [
