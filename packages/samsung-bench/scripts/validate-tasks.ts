@@ -65,6 +65,9 @@
  *   iq_ku: tasks-iq_ku/ has exactly 7 tasks, personas in personas/authored-iq_ku.json (authored: the Nemotron-Personas-Iraq and -Kurdistan sets answer 401), Kurdish questions, samsung.com/iq_ku sources
  *   bg: tasks-bg/ has exactly 7 tasks, personas in personas/authored-bg.json (authored: no Nemotron Bulgaria set), Bulgarian questions, samsung.com/bg sources
  *   py: tasks-py/ has exactly 7 tasks, personas in personas/authored-py.json (authored), Spanish questions, shop.samsung.com/latin/py sources
+ *   spec: tasks-spec/ has exactly 7 tasks, personas in personas/sampled-spec.json (Nemotron-Personas-USA, seed 20261218),
+ *        English spec-threshold filtering questions on samsung.com/us (site "us", like kr), each with a codemode
+ *        requirement and a codemode_filter rubric criterion; exact-set facts carry forbidden (non-qualifying) models
  *  Every suite: unique task ids and personas, regexes compile, every verified fact has a source URL on its storefront (us/kr: samsung.com/us or Samsung's US order-help articles), fetch
  *  time and evidence, the verified flag matches the critical facts, and the reference fixtures pass every verified fact.
  *  jp/cn/ca/ca_fr/de/fr/il/in/it/mx/es/au/tr/ch/ch_fr/sa/sa_en/uk/br/id/nl/pl/be/be_fr/se/ie/ae/at/no/sg/ph/vn/my/hk/hk_en/za/ro/pk/th/co/tw/ar/dk/fi/cz/pe/n_africa/eg/cl/pt/kz/hr/lt/levant_ar/gr/hu/ua/latin/si/levant/lv/ee/iq_ar/iq_ku/nz/sk/bg/py: every critical number or enum fact carries a raw binding, and ground-truth/raw-crosscheck.json (written by scripts/crosscheck-raw.ts
@@ -232,6 +235,8 @@ const SPEC: Record<SuiteName, Spec> = {
   bg: { count: 7, personas: "authored-bg.json", dataset: "authored", fixtures: "reference-answers-bg.json", lang: "bg", source: /^https:\/\/(?:www\.samsung\.com\/bg\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/bg\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/bgr\/)/ },
   // shop.samsung.com/latin/py PDPs and home listing, plus the samsung.com/py brochure site (no prices)
   py: { count: 7, personas: "authored-py.json", dataset: "authored", fixtures: "reference-answers-py.json", lang: "es", source: /^https:\/\/(?:shop\.samsung\.com\/latin\/py\/|www\.samsung\.com\/py\/)/ },
+  // spec-filter suite: samsung.com/us sources like us/kr; not a storefront, so no raw bindings
+  spec: { count: 7, personas: "sampled-spec.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers-spec.json", lang: "en", source: US_SOURCE },
 };
 /** Each non-English suite's questions must be written in its language (kana for Japanese, Hanzi for Chinese, German function words for German, French function words for French, Hebrew script for Hebrew, Italian function words for Italian, Spanish function words for Spanish, Portuguese function words for Portuguese, Turkish function words for Turkish, Norwegian function words for Norwegian, Danish function words for Danish, Arabic script for Arabic, Indonesian function words for Indonesian, Dutch function words for Dutch, Swedish function words for Swedish, Vietnamese function words for Vietnamese, Romanian function words for Romanian, Croatian function words for Croatian). */
 const SCRIPT: Partial<Record<Spec["lang"], { re: RegExp; name: string }>> = {
@@ -302,10 +307,16 @@ for (const suite of suites) {
     const script = SCRIPT[spec.lang];
     if (script && !script.re.test(t.question)) errors.push(`${t.id}: ${suite} suite question has no ${script.name} text`);
     if (script && t.lang !== spec.lang) errors.push(`${t.id}: ${suite} suite task needs lang "${spec.lang}"`);
-    if (suite !== "us" && t.site !== (suite === "kr" ? "us" : suite)) errors.push(`${t.id}: ${suite} suite task has site "${t.site}"`);
+    if (suite !== "us" && t.site !== (suite === "kr" || suite === "spec" ? "us" : suite)) errors.push(`${t.id}: ${suite} suite task has site "${t.site}"`);
     if (!t.rubric?.length) errors.push(`${t.id}: empty rubric`);
     if (!t.rubric?.some((r) => r.id === "persona_fit")) errors.push(`${t.id}: rubric lacks persona_fit`);
     if (!t.rubric?.some((r) => r.id === "grounded")) errors.push(`${t.id}: rubric lacks grounded`);
+    if (t.codemode) {
+      if (!t.rubric?.some((r) => r.id === "codemode_filter")) errors.push(`${t.id}: codemode task lacks codemode_filter rubric criterion`);
+      if (!t.codemode.toolsAny?.length) errors.push(`${t.id}: codemode.toolsAny empty`);
+      if (!t.codemode.thresholds?.length || t.codemode.thresholds.some((x) => !Number.isFinite(x))) errors.push(`${t.id}: codemode.thresholds must be finite numbers`);
+    }
+    if (suite === "spec" && !t.codemode) errors.push(`${t.id}: spec suite task without a codemode requirement`);
     if (suite !== "us" && typeof ref[t.id] !== "string") errors.push(`${t.id}: no reference answer in test/fixtures/${spec.fixtures}`);
     const fids = new Set<string>();
     for (const f of t.expected_facts) {
@@ -321,6 +332,7 @@ for (const suite of suites) {
         }
       }
       if (f.kind === "regex") try { new RegExp(f.pattern, f.flags); } catch (e) { errors.push(`${t.id}/${f.id}: bad regex ${e}`); }
+      if (f.kind === "set" && f.forbidden?.some((v) => f.values.includes(v))) errors.push(`${t.id}/${f.id}: forbidden value also in values`);
       if (f.verified) {
         if (!spec.source.test(f.source_url)) errors.push(`${t.id}/${f.id}: source_url not on the ${suite} storefront`);
         if (Number.isNaN(Date.parse(f.fetched_at))) errors.push(`${t.id}/${f.id}: bad fetched_at`);

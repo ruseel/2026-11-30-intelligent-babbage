@@ -11,6 +11,8 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 ```
 samsung-bench/
   personas/sampled.json          46 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
+  personas/sampled-spec.json     7 personas from nvidia/Nemotron-Personas-USA (seed 20261218)
+  tasks-spec/spec01…spec07-*.json suite "spec": spec-threshold filtering on samsung.com/us, exact-set + codemode-trace grading
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
   tasks/q01…q46-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
@@ -1678,6 +1680,48 @@ no trade-in program and no cuotas line. The judge prompt names shop.samsung.com/
 The fact checks read Paraguayan guaraní notation ("Gs. 6.625.999,6", "Gs. 9,900,000").
 Fixtures: `test/fixtures/{reference,wrong}-answers-py.json`; tests: `test/suites-py.test.ts`, `test/adapter-routing.test.ts`.
 Ground truth: `node --experimental-strip-types scripts/snapshot-py.ts` (GET only), then `bun run validate -- --suite py`.
+
+## Spec-filter suite (`--suite spec`)
+
+Not a storefront: `tasks-spec/`, `site: "us"` (like kr), English questions, not part of `--suite all`.
+Each question names an explicit candidate list of Galaxy phones and a spec threshold — main (unfolded)
+display size in the full rectangle, typical battery capacity, or both, once combined with an unlocked
+price cap — and asks which candidates qualify, with the boundary stated in words (strictly over vs at
+least). The candidate list is explicit so the qualifying set is determinate; an open "current lineup"
+question would drift with stock and buy-page leftovers.
+
+Grading is exact-set plus codemode trace:
+
+- The qualifying set is a `set` fact with `forbidden` non-qualifying models: a boundary model presented
+  as qualifying fails the critical fact, while naming it to explain its exclusion is fine. Name matching
+  is boundary-aware, so "Galaxy S26" is not counted inside "Galaxy S26+"/"Galaxy S26 Ultra"/"Galaxy S26 FE".
+  Each qualifying model's value is its own critical regex fact.
+- Every task declares `codemode: { toolsAny, toolsAll?, thresholds }`. The pi-durable adapter records the
+  full codemode scripts in the transcript trace (`{type: "codemode_script", code}`), and the grader
+  deterministically checks the shape of the work (`src/codemode.ts`): a script exists, calls the Samsung
+  data tools, and compares gathered values against each threshold inside a filter/loop. Printing every
+  spec and filtering in prose fails the task even with a correct answer. The judge also receives the
+  script and scores the `codemode_filter` rubric criterion semantically (right field — main display
+  full-rectangle inches, not cover/sub display or rounded corners; typical battery mAh, not rated —
+  and the boundary operator the question states). Mock adapters carry no script by construction and are
+  skipped, not failed; the criterion is then excluded from the judge score.
+
+7 English tasks, personas sampled from Nemotron-Personas-USA (`personas/sampled-spec.json`, seed 20261218):
+- spec01: main display strictly over 6.7" among S26/S26+/A57 5G/S26 Ultra/Z Flip8/Z Fold8/Z Fold8 Ultra → Ultra, Flip8, Fold8, Fold8 Ultra (exactly-6.7 S26+ and A57 excluded).
+- spec02: main display at most 6.7" among S26/S26 FE/S26+/A17 5G/A57 5G/S26 Ultra/Z Flip8 → the first five (boundary included; Flip8 judged unfolded).
+- spec03: battery at least 4,900 mAh among eight phones → A27 5G, S26 FE, S26+, S26 Ultra, Z Fold8 Ultra (Z Fold8 at 4,800 is the near miss).
+- spec04: battery strictly under 4,800 mAh among seven phones → S26 and Z Flip8 only (Z Fold8 at exactly 4,800 excluded).
+- spec05: main display at least 6.7" AND battery at least 5,000 mAh among eight phones → A17 5G, A57 5G, S26 Ultra, Z Fold8 Ultra.
+- spec06: battery at least 4,900 mAh AND stated unlocked price at most $850 among A57 5G 128GB/S26 FE 256GB/S26 256GB/S26+ 256GB → A57 5G and S26 FE (prices volatile, collected 2026-12-03).
+- spec07: battery at least 5,100 mAh among seven phones → none; largest in the list is 5,000 mAh (A57 5G, S26 Ultra, Z Fold8 Ultra). Empty qualifying set by design.
+
+Ground truth: Samsung US support comparison articles for the A series (ANS10010489), S26 series
+(ANS10010342) and Z series (ANS10013171), the US Z Fold8 compare page for the Flip8 main display
+(6.9" full rectangle; ANS10013171's 6.7-inch line contradicts the compare page and the buy-page spec
+sheet, and the tasks follow the spec sheet the tools return), and 2026-12-03 buy-page prices for spec06.
+A live library re-check on 2026-12-18 was Akamai-403 blocked; see `ground-truth/MANIFEST.md`.
+Fixtures: `test/fixtures/{reference,wrong}-answers-spec.json`; tests: `test/suites-spec.test.ts`.
+Run: `bun run validate -- --suite spec`, then e.g. `node --experimental-strip-types src/cli.ts all --suite spec --adapter pi-durable`.
 
 ## Adapters (the agent under test)
 

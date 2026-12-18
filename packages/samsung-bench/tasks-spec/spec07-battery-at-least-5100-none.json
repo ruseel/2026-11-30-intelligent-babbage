@@ -1,0 +1,163 @@
+{
+  "id": "spec07-battery-at-least-5100-none",
+  "title": "No phone reaches 5,100 mAh battery (empty qualifying set)",
+  "category": "spec_comparison",
+  "question": "I'm holding out for a really big battery. From these phones on samsung.com/us — Galaxy A57 5G, Galaxy S26 Ultra, Galaxy Z Fold8 Ultra, Galaxy S26, Galaxy Z Flip8, Galaxy Z Fold8, Galaxy S26 FE — which ones have a battery capacity of at least 5,100 mAh? Use the typical battery capacity in mAh that Samsung lists, not the rated/minimum capacity. If none of them reach 5,100 mAh, say so plainly and tell me the largest typical battery capacity in the list and which models have it. Please cite a samsung.com/us source.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "45375bc279ad4ba99c22284cfd92b26d",
+    "row_offset": 28504,
+    "age": 22,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Naples",
+    "state": "ID",
+    "persona": "Javier Perez, a 22‑year‑old planner‑by‑nature who thrives on structured community events, competitive gaming, and salsa rhythms, balances a calm, skeptical mindset with a talkative charm, yet secretly hoards loyalty points and forgets to water his model‑airplane collection on rainy days.",
+    "motivation": "22-year-old in Naples ID holding out for at least 5,100 mAh from a seven-phone shortlist whose largest battery is 5,000 mAh."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A57 5G",
+    "Galaxy S26 Ultra",
+    "Galaxy Z Fold8 Ultra",
+    "Galaxy S26",
+    "Galaxy Z Flip8",
+    "Galaxy Z Fold8",
+    "Galaxy S26 FE"
+  ],
+  "expected_facts": [
+    {
+      "id": "none_qualify",
+      "kind": "regex",
+      "critical": true,
+      "verified": true,
+      "volatile": false,
+      "weight": 2,
+      "pattern": "(?:none|no (?:phone|model|galaxy)[^.\\n]{0,80}(?:qualif|reach|has|have|at least|5,?100)|not (?:a single|one)[^.\\n]{0,60}qualif)",
+      "flags": "i",
+      "description": "No phone in the list has a typical battery capacity of at least 5,100 mAh",
+      "evidence": "Largest typical battery capacity in the list is 5,000 mAh, below 5,100 mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "largest_battery",
+      "kind": "number",
+      "value": 5000,
+      "tolerance": 0,
+      "unit": "mAh",
+      "near": [
+        "largest",
+        "maximum",
+        "highest",
+        "biggest",
+        "most"
+      ],
+      "window": 60,
+      "critical": true,
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "description": "Largest typical battery capacity in the list is 5,000 mAh",
+      "evidence": "Galaxy A57: 5,000mAh; Galaxy S26 Ultra: 5,000mAh battery; Galaxy Z Fold8 Ultra battery: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "largest_models",
+      "kind": "set",
+      "values": [
+        "Galaxy A57 5G",
+        "Galaxy S26 Ultra",
+        "Galaxy Z Fold8 Ultra"
+      ],
+      "aliases": {
+        "Galaxy A57 5G": [
+          "Galaxy A57",
+          "A57 5G",
+          "A57"
+        ],
+        "Galaxy S26 Ultra": [
+          "S26 Ultra"
+        ],
+        "Galaxy Z Fold8 Ultra": [
+          "Z Fold8 Ultra",
+          "Fold8 Ultra"
+        ]
+      },
+      "forbidden": [
+        "Galaxy S26",
+        "Galaxy Z Flip8",
+        "Galaxy Z Fold8",
+        "Galaxy S26 FE"
+      ],
+      "forbidden_aliases": {
+        "Galaxy S26": [
+          "S26"
+        ],
+        "Galaxy Z Flip8": [
+          "Z Flip8",
+          "Flip8"
+        ],
+        "Galaxy Z Fold8": [
+          "Z Fold8",
+          "Fold8"
+        ],
+        "Galaxy S26 FE": [
+          "S26 FE"
+        ]
+      },
+      "verified": true,
+      "volatile": false,
+      "weight": 2,
+      "critical": true,
+      "description": "The models with the largest typical battery capacity (5,000 mAh) are exactly: Galaxy A57 5G, Galaxy S26 Ultra, Galaxy Z Fold8 Ultra",
+      "evidence": "Largest typical battery capacity (5,000 mAh): Galaxy A57 5G, Galaxy S26 Ultra, Galaxy Z Fold8 Ultra",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. The qualifying list is exact: no missing model, no non-qualifying model presented as qualifying.",
+      "weight": 2
+    },
+    {
+      "id": "codemode_filter",
+      "description": "2 = the codemode script gathers the candidates' spec values with the Samsung tools and filters them in code against the stated threshold(s), parsing the right field (main/unfolded full-rectangle display inches, not cover/sub display or rounded corners; typical battery mAh, not rated/minimum) with the boundary operator the question states. 1 = filtering in code with a minor slip. 0 = no codemode filtering, specs merely printed and filtered in prose, hard-coded answer set, or the wrong field/operator compared.",
+      "weight": 2
+    },
+    {
+      "id": "boundary_handling",
+      "description": "The correct answer is an empty qualifying set: no model reaches 5,100 mAh, the largest typical capacity in the list is 5,000 mAh, and the answer must not round 5,000 up or present the 5,000 mAh models as qualifying.",
+      "weight": 1
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need in plain language suited to them, listing only the qualifying models with their values (near misses only as clearly excluded), without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/support/answer/ANS10010489",
+    "https://www.samsung.com/us/support/answer/ANS10010342",
+    "https://www.samsung.com/us/support/answer/ANS10013171"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "codemode": {
+    "toolsAny": [
+      "samsung_get_specs",
+      "samsung_compare",
+      "samsung_get_device_facts"
+    ],
+    "thresholds": [
+      5100
+    ]
+  },
+  "notes": "Candidate main-display/battery values: Galaxy A57 5G 6.7\"/5,000mAh; Galaxy S26 Ultra 6.9\"/5,000mAh; Galaxy Z Fold8 Ultra 8.0\"/5,000mAh; Galaxy S26 6.3\"/4,300mAh; Galaxy Z Flip8 6.9\"/4,300mAh; Galaxy Z Fold8 7.6\"/4,800mAh; Galaxy S26 FE 6.7\"/4,900mAh. Empty-set task: the qualifying set is empty by design."
+}

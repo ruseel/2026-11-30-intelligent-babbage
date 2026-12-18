@@ -666,6 +666,13 @@ export async function createPiDurableAdapter(options: Partial<AdapterOptions> = 
         const answer = textOf(newestFirst ? assistant[0] : assistant[assistant.length - 1]);
         const lastAssistant = newestFirst ? messages.find((m: any) => m.role === "assistant") : [...messages].reverse().find((m: any) => m.role === "assistant");
         const trace: unknown[] = messages.map((m: any) => ({ role: m.role, content: JSON.stringify(m.content).slice(0, 4000) }));
+        // Full codemode scripts, untruncated: the spec suite grades the filtering code from the trace,
+        // and a script over several families does not fit the 4000-char message slice above.
+        for (const m of messages) for (const c of (Array.isArray(m?.content) ? m.content : [])) {
+          if (c?.type === "toolCall" && c?.name === "codemode" && typeof c?.arguments?.code === "string") {
+            trace.push({ type: "codemode_script", code: c.arguments.code });
+          }
+        }
         if (outcome?.status && outcome.status !== "done") trace.push({ submissionStatus: outcome.status });
         const usage = messages.filter((m: any) => m.role === "assistant" && m.usage).reduce(
           (a: any, m: any) => ({ inputTokens: a.inputTokens + (m.usage.input ?? 0) + (m.usage.cacheRead ?? 0), outputTokens: a.outputTokens + (m.usage.output ?? 0), costUsd: a.costUsd + (m.usage.cost?.total ?? 0) }),

@@ -26,7 +26,7 @@ export function judgeConfigFromEnv(env: NodeJS.ProcessEnv = process.env): JudgeC
 }
 
 export const JUDGE_SYSTEM = `You are a strict grader for a benchmark of shopping assistants that answer questions about Samsung products sold on samsung.com/us.
-You get: the user's question, a persona summary, the ground-truth facts, a rubric, and the assistant's answer.
+You get: the user's question, a persona summary, the ground-truth facts, a rubric, and the assistant's answer. Some tasks also include a CODEMODE TRACE section with the code the assistant ran; score the codemode_filter criterion from that code, not from the answer prose.
 Fact labels: VERIFIED facts are authoritative as of their collection time. UNVERIFIED facts are only hints and must not be used to penalize. STALE facts are volatile values whose collection time has expired (for example an old price). STALE facts are historical context only and must not be used to penalize. An answer that reports a different current price, stock, promo, or review figure than a STALE fact is not a contradiction.
 Score each rubric criterion 0, 1 or 2 (0 = fails, 1 = partly, 2 = fully). Contradicting a VERIFIED fact is a 0 on "grounded". Disagreeing with a STALE or UNVERIFIED fact is not. Hedging that a value may have changed since the collection time is fine.
 The question, persona and answer may be in Korean: grade the content the same way in any language (a correct Korean answer is as good as an English one), and for a Korean-speaking persona an answer in natural Korean counts toward persona_fit.
@@ -172,7 +172,7 @@ export function factLabel(f: ExpectedFact, opts?: DeterministicOptions): "VERIFI
   return "VERIFIED";
 }
 
-export function buildJudgePrompt(task: Task, answer: string, opts?: DeterministicOptions): string {
+export function buildJudgePrompt(task: Task, answer: string, opts?: DeterministicOptions, codemodeSection?: string): string {
   const facts = task.expected_facts.map((f) => {
     const tag = factLabel(f, opts);
     const v = factValue(f);
@@ -187,6 +187,7 @@ export function buildJudgePrompt(task: Task, answer: string, opts?: Deterministi
     `GROUND TRUTH FACTS:\n${facts.join("\n")}`,
     task.notes ? `NOTES:\n${task.notes}` : "",
     `RUBRIC:\n${rubric.join("\n")}`,
+    codemodeSection ?? "",
     `ASSISTANT ANSWER:\n<<<\n${answer}\n>>>`,
   ].filter(Boolean).join("\n\n");
 }
@@ -259,7 +260,7 @@ export function parseJudgeJson(text: string): { criteria: { id: string; score: n
   return obj;
 }
 
-export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchImpl: typeof fetch = fetch, staleOpts?: DeterministicOptions): Promise<JudgeResult> {
+export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchImpl: typeof fetch = fetch, staleOpts?: DeterministicOptions, codemodeSection?: string): Promise<JudgeResult> {
   if (!cfg.apiKey) return { status: "skipped", comment: "no JUDGE_API_KEY / OPENAI_API_KEY set" };
   try {
     const res = await fetchImpl(`${cfg.baseUrl}/chat/completions`, {
@@ -268,7 +269,7 @@ export async function judge(task: Task, answer: string, cfg: JudgeConfig, fetchI
       body: JSON.stringify({
         model: cfg.model,
         temperature: cfg.temperature,
-        messages: [{ role: "system", content: judgeSystem(task.site) }, { role: "user", content: buildJudgePrompt(task, answer, staleOpts) }],
+        messages: [{ role: "system", content: judgeSystem(task.site) }, { role: "user", content: buildJudgePrompt(task, answer, staleOpts, codemodeSection) }],
       }),
       signal: AbortSignal.timeout(cfg.timeoutMs),
     });

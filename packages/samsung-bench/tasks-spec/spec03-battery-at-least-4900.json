@@ -1,0 +1,206 @@
+{
+  "id": "spec03-battery-at-least-4900",
+  "title": "Battery at least 4,900 mAh among eight Galaxy phones",
+  "category": "spec_comparison",
+  "question": "I'm on my feet all day and I can't keep hunting for a charger. I'm comparing these phones on samsung.com/us: Galaxy A27 5G, Galaxy S26, Galaxy S26 FE, Galaxy S26+, Galaxy S26 Ultra, Galaxy Z Flip8, Galaxy Z Fold8, Galaxy Z Fold8 Ultra. Which of them have a battery capacity of at least 4,900 mAh — 4,900 itself counts? Use the typical battery capacity in mAh that Samsung lists, not the rated/minimum capacity. List only the phones that qualify, with the value for each; if you mention the others, mark them clearly as excluded. Please cite a samsung.com/us source.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "f71a04b8f88645b9bbebac9ebf9e91e6",
+    "row_offset": 87209,
+    "age": 43,
+    "sex": "Female",
+    "occupation": "secretary_or_administrative_assistant",
+    "city": "East Canton",
+    "state": "OH",
+    "persona": "Jesica Macia blends meticulous organization with a green thumb, turning office efficiency projects into garden‑inspired routines, all while juggling a love for historic novels, yoga, and community volunteering, and occasionally indulging in impulse purchases of rare spices.",
+    "motivation": "43-year-old administrative assistant in East Canton OH who is away from a charger all day and wants at least 4,900 mAh, boundary included, from an eight-phone shortlist."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A27 5G",
+    "Galaxy S26",
+    "Galaxy S26 FE",
+    "Galaxy S26+",
+    "Galaxy S26 Ultra",
+    "Galaxy Z Flip8",
+    "Galaxy Z Fold8",
+    "Galaxy Z Fold8 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "id": "qualifying_set",
+      "kind": "set",
+      "values": [
+        "Galaxy A27 5G",
+        "Galaxy S26 FE",
+        "Galaxy S26+",
+        "Galaxy S26 Ultra",
+        "Galaxy Z Fold8 Ultra"
+      ],
+      "aliases": {
+        "Galaxy A27 5G": [
+          "Galaxy A27",
+          "A27 5G",
+          "A27"
+        ],
+        "Galaxy S26 FE": [
+          "S26 FE"
+        ],
+        "Galaxy S26+": [
+          "S26+",
+          "Galaxy S26 Plus",
+          "S26 Plus"
+        ],
+        "Galaxy S26 Ultra": [
+          "S26 Ultra"
+        ],
+        "Galaxy Z Fold8 Ultra": [
+          "Z Fold8 Ultra",
+          "Fold8 Ultra"
+        ]
+      },
+      "forbidden": [
+        "Galaxy S26",
+        "Galaxy Z Flip8",
+        "Galaxy Z Fold8"
+      ],
+      "forbidden_aliases": {
+        "Galaxy S26": [
+          "S26"
+        ],
+        "Galaxy Z Flip8": [
+          "Z Flip8",
+          "Flip8"
+        ],
+        "Galaxy Z Fold8": [
+          "Z Fold8",
+          "Fold8"
+        ]
+      },
+      "verified": true,
+      "volatile": false,
+      "weight": 2,
+      "critical": true,
+      "description": "Exactly these models have a typical battery capacity of at least 4,900 mAh: Galaxy A27 5G (5,000), Galaxy S26 FE (4,900), Galaxy S26+ (4,900), Galaxy S26 Ultra (5,000), Galaxy Z Fold8 Ultra (5,000)",
+      "evidence": "Qualifying (typical battery at least 4,900 mAh): Galaxy A27 5G 5,000 mAh, Galaxy S26 FE 4,900 mAh, Galaxy S26+ 4,900 mAh, Galaxy S26 Ultra 5,000 mAh, Galaxy Z Fold8 Ultra 5,000 mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "a27_5g_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A27(?: 5G)?|A27(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A27(?: 5G)?|A27(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A27 5G typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy A27: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "s26_fe_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26 FE|S26 FE)(?:[^.\\n]|\\.(?=\\d)){0,60}4,?900\\s*mAh|4,?900\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26 FE|S26 FE)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26 FE typical battery capacity is 4,900 mAh",
+      "evidence": "Galaxy S26 FE: 4,900mAh battery",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "s26_plus_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26\\+|S26\\+|Galaxy S26 Plus|S26 Plus)(?:[^.\\n]|\\.(?=\\d)){0,60}4,?900\\s*mAh|4,?900\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26\\+|S26\\+|Galaxy S26 Plus|S26 Plus)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26+ typical battery capacity is 4,900 mAh",
+      "evidence": "Galaxy S26+: 4,900mAh battery",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "s26_ultra_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26 Ultra|S26 Ultra)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26 Ultra|S26 Ultra)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26 Ultra typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy S26 Ultra: 5,000mAh battery",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "z_fold8_ultra_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy Z Fold8 Ultra|Z Fold8 Ultra|Fold8 Ultra)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy Z Fold8 Ultra|Z Fold8 Ultra|Fold8 Ultra)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy Z Fold8 Ultra typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy Z Fold8 Ultra battery: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013171",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. The qualifying list is exact: no missing model, no non-qualifying model presented as qualifying.",
+      "weight": 2
+    },
+    {
+      "id": "codemode_filter",
+      "description": "2 = the codemode script gathers the candidates' spec values with the Samsung tools and filters them in code against the stated threshold(s), parsing the right field (main/unfolded full-rectangle display inches, not cover/sub display or rounded corners; typical battery mAh, not rated/minimum) with the boundary operator the question states. 1 = filtering in code with a minor slip. 0 = no codemode filtering, specs merely printed and filtered in prose, hard-coded answer set, or the wrong field/operator compared.",
+      "weight": 2
+    },
+    {
+      "id": "boundary_handling",
+      "description": "The exactly-4,900 mAh models (Galaxy S26 FE and Galaxy S26+) are included; Galaxy Z Fold8 at 4,800 mAh is a near miss and must not be rounded up into the list.",
+      "weight": 1
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need in plain language suited to them, listing only the qualifying models with their values (near misses only as clearly excluded), without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/support/answer/ANS10010489",
+    "https://www.samsung.com/us/support/answer/ANS10010342",
+    "https://www.samsung.com/us/support/answer/ANS10013171"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "codemode": {
+    "toolsAny": [
+      "samsung_get_specs",
+      "samsung_compare",
+      "samsung_get_device_facts"
+    ],
+    "thresholds": [
+      4900
+    ]
+  },
+  "notes": "Candidate main-display/battery values: Galaxy A27 5G 6.7\"/5,000mAh; Galaxy S26 6.3\"/4,300mAh; Galaxy S26 FE 6.7\"/4,900mAh; Galaxy S26+ 6.7\"/4,900mAh; Galaxy S26 Ultra 6.9\"/5,000mAh; Galaxy Z Flip8 6.9\"/4,300mAh; Galaxy Z Fold8 7.6\"/4,800mAh; Galaxy Z Fold8 Ultra 8.0\"/5,000mAh."
+}
