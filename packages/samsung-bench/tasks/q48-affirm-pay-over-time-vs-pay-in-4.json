@@ -1,0 +1,224 @@
+{
+  "id": "q48-affirm-pay-over-time-vs-pay-in-4",
+  "title": "Affirm on Samsung.com: pay-over-time APR range vs Pay in 4 0% APR, $800 example",
+  "category": "faq",
+  "question": "At checkout Samsung.com offers Affirm. Is it really 0% interest? What rate could I get if I pay over time, how does the Pay in 4 option work, and what would an $800 purchase look like either way?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "203499b68316419f838833d8ec30403d",
+    "row_offset": 983575,
+    "age": 71,
+    "sex": "Female",
+    "occupation": "not_in_workforce",
+    "city": "Sebastian",
+    "state": "FL",
+    "persona": "Barbara Harris blends Midwestern work ethic with Floridian sunshine, meticulously orchestrating community art events and never missing her sunrise beach walks, yet she has a habit of collecting unfinished watercolor projects that pile up in a dusty drawer.",
+    "motivation": "71-year-old in Sebastian FL who organizes community art events and reads offers carefully: wants to know whether Affirm is truly interest-free and what the $800 example actually costs each way."
+  },
+  "site": "us",
+  "products": [
+    "Affirm",
+    "Samsung Financing"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "apr_range_0_36",
+      "kind": "regex",
+      "pattern": "0\\s?[\\u2013\\u2014-]\\s?36\\s?%\\s?APR",
+      "flags": "i",
+      "critical": true,
+      "description": "Affirm pay-over-time plans carry a rate of 0–36% APR, so 0% is not guaranteed",
+      "evidence": "Your rate for pay-over-time plans will be 0–36% APR.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "Your rate for pay-over-time plans will be 0–36% APR"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "pay_in_4_0pct",
+      "kind": "regex",
+      "pattern": "Pay in 4[^.]{0,60}0\\s?%\\s?APR|0\\s?%\\s?APR[^.]{0,60}Pay in 4",
+      "flags": "i",
+      "critical": true,
+      "description": "The Affirm Pay in 4 payment option is 0% APR",
+      "evidence": "Affirm Pay in 4 payment option is 0% APR.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "Affirm Pay in 4 payment option is 0% APR"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "example_pay_in_4_200",
+      "kind": "number",
+      "value": 200,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "interest-free",
+        "every 2 weeks",
+        "Pay in 4",
+        "four payments"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "In Samsung's $800 example, Pay in 4 is 4 interest-free payments of $200 every 2 weeks",
+      "evidence": "For example, at a purchase price of $800 you could pay a down payment of $160 today, followed by 12 monthly payments of $57.77 at 15% APR or 4 interest-free payments of $200 every 2 weeks.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "4 interest-free payments of $200 every 2 weeks"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "example_monthly_57_77",
+      "kind": "number",
+      "value": 57.77,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "month",
+        "monthly"
+      ],
+      "window": 60,
+      "critical": true,
+      "description": "In the same $800 example, the pay-over-time option is 12 monthly payments of $57.77",
+      "evidence": "For example, at a purchase price of $800 you could pay a down payment of $160 today, followed by 12 monthly payments of $57.77 at 15% APR or 4 interest-free payments of $200 every 2 weeks.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "12 monthly payments of $57.77 at 15% APR"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "example_down_160",
+      "kind": "number",
+      "value": 160,
+      "tolerance": 0,
+      "unit": "USD",
+      "near": [
+        "down"
+      ],
+      "window": 60,
+      "description": "The $800 pay-over-time example starts with a $160 down payment today",
+      "evidence": "For example, at a purchase price of $800 you could pay a down payment of $160 today",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "a down payment of $160 today"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "example_apr_15",
+      "kind": "number",
+      "value": 15,
+      "tolerance": 0,
+      "unit": "%",
+      "near": [
+        "APR"
+      ],
+      "window": 40,
+      "description": "The example pay-over-time rate is 15% APR",
+      "evidence": "12 monthly payments of $57.77 at 15% APR",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "12 monthly payments of $57.77 at 15% APR"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "down_payment_may_be_required",
+      "kind": "contains",
+      "any_of": [
+        "down payment may be required",
+        "may require a down payment",
+        "down payment might be required"
+      ],
+      "description": "A down payment may be required, depending on the purchase amount",
+      "evidence": "Options depend on your purchase amount, and a down payment may be required.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "a down payment may be required"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says financing terms can change or depend on credit approval / eligibility, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "not_always_zero",
+      "description": "Makes clear that pay-over-time is not automatically 0% (0–36% APR depending on eligibility) and that only Pay in 4 is stated as 0% APR; presents the $800 figures as Samsung's example, not a quote for her.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/financing/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "All terms are from the Affirm footnote on /us/financing/ (the same footnote is in the S26 Ultra buy page footnotes, readable via samsung_get_footnotes). Payment options through Affirm are provided by its lending partners (affirm.com/lenders). Not asked, so not graded: Klarna and PayPal also offer Pay in 4 at checkout."
+}

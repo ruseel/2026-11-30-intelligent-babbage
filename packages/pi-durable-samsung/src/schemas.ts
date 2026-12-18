@@ -297,6 +297,70 @@ export const galaxyCardSchema = obj({
   faq: arr(obj({ question: str(), answer: str(), source: str({ description: "Support answer URL" }) })),
 });
 
+export const financingSchema = obj({
+  url: str({ description: "Financing landing page (samsung.com/us/financing/)" }),
+  buyPageUrl: str({ description: "Buy page the payment plans and TD Bank disclaimers were read from (terms are select-products)" }),
+  fetchedAt: str(),
+  howItWorks: obj({
+    steps: arr(str({ description: "Apply/checkout sentences from the landing page, verbatim" })),
+    advertisedTermsUpToMonths: opt(num({ description: "Landing page headline term; buy pages may show longer Affirm plans" })),
+    chooseAtCheckout: bool(),
+    applyInSeconds: bool(),
+    monthlyStatements: bool(),
+  }),
+  affirm: obj({
+    payOverTimeAprMinPct: opt(num({ description: "Affirm pay-over-time APR range, low end, percent (0% is not guaranteed)" })),
+    payOverTimeAprMaxPct: opt(num({ description: "high end, percent" })),
+    payIn4AprPct: opt(num({ description: "Affirm Pay in 4 APR, percent" })),
+    eligibilityCheck: bool(),
+    mayNotBeAvailableEverywhere: bool(),
+    downPaymentMayBeRequired: bool(),
+    example: opt(
+      obj({
+        purchasePrice: num({ description: "USD, Samsung's worked example, not a personal quote" }),
+        downPayment: num({ description: "USD due today in the example" }),
+        monthlyPayments: num(),
+        monthlyAmount: num({ description: "USD per month in the example" }),
+        aprPct: num(),
+        payIn4Payments: num(),
+        payIn4Amount: num({ description: "USD per Pay in 4 payment in the example" }),
+        payIn4EveryWeeks: num(),
+      }),
+    ),
+    terms: arr(str({ description: "Affirm footnote sentences, verbatim" })),
+  }),
+  samsungFinancingAccount: opt(
+    obj({
+      issuer: opt(str({ description: "Account issuer, e.g. TD Bank, N.A." })),
+      subjectToCreditApproval: bool(),
+      standardPurchaseAprPct: opt(num({ description: "Percent; applies when a deferred-interest offer is not paid in full in time" })),
+      minimumInterestCharge: opt(num({ description: "USD" })),
+      equalPayments: arr(
+        obj({
+          aprPct: num(),
+          termsMonths: arr(num()),
+          repaymentFactors: arr(obj({ months: num(), factor: num({ description: "Monthly payment = purchase amount x factor" }) })),
+          text: str({ description: "Disclaimer text, verbatim" }),
+        }),
+      ),
+      deferredInterest: arr(obj({ termsMonths: arr(num()), text: str({ description: "Disclaimer text, verbatim" }) })),
+    }),
+  ),
+  plans: arr(
+    obj({
+      group: str({ description: "Payment group, e.g. Samsung Financing (Pay Monthly) or Pay in 4" }),
+      label: opt(str()),
+      planId: opt(str()),
+      paymentModeCode: opt(str()),
+      termMonths: opt(num()),
+      aprPct: opt(num()),
+      text: opt(str({ description: "Plan copy template, e.g. {monthlyPrice}/mo for {terms} mos at 0% APR" })),
+    }),
+  ),
+  payIn4: arr(obj({ provider: str(), excludedStates: arr(str()), text: opt(str()) })),
+  terms: arr(str({ description: "Legal disclaimer texts from the buy page and landing page, verbatim" })),
+});
+
 export const policySectionSchema = obj({ heading: str(), text: str({ description: "Section text; table rows as 'cell | cell' lines" }) });
 
 export const policyPageSchema = obj({

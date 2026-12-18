@@ -1,0 +1,185 @@
+{
+  "id": "q49-samsung-financing-apply-eligibility",
+  "title": "Samsung Financing: how to apply at checkout, credit approval, eligibility and state limits",
+  "category": "faq",
+  "question": "I've never financed a phone before. How do I actually apply for Samsung Financing on Samsung.com, how long does applying take, is approval guaranteed, and are there places or payment options where it isn't available?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "5d45dea98adc404e85261786c2a78185",
+    "row_offset": 890116,
+    "age": 64,
+    "sex": "Male",
+    "occupation": "shipping_receiving_or_inventory_clerk",
+    "city": "Delaware",
+    "state": "OH",
+    "persona": "Kenneth Zadeits is a compassionate, anxiety‑prone logistics veteran who transforms nervous energy into meticulous garden rows, community bowling triumphs, and a relentless quest for the perfect vintage truck restoration, even if they sometimes forget to take their medication.",
+    "motivation": "64-year-old shipping/receiving clerk and logistics veteran in Delaware OH: wants the application steps, whether approval is guaranteed, and where financing is not available, before committing."
+  },
+  "site": "us",
+  "products": [
+    "Samsung Financing",
+    "Affirm",
+    "Klarna"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "choose_at_checkout",
+      "kind": "contains",
+      "any_of": [
+        "choose Samsung Financing during checkout",
+        "select Samsung Financing at checkout",
+        "choose Samsung Financing at checkout",
+        "during checkout"
+      ],
+      "critical": true,
+      "description": "You apply by choosing Samsung Financing during checkout",
+      "evidence": "Apply for financing. Choose Samsung Financing during checkout.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "Choose Samsung Financing during checkout"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "id": "apply_in_seconds",
+      "kind": "regex",
+      "pattern": "apply in seconds|applying takes seconds|seconds to apply",
+      "flags": "i",
+      "critical": true,
+      "description": "Samsung says you can apply in seconds",
+      "evidence": "Choose Samsung Financing during checkout. Apply in seconds.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "Apply in seconds"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "credit_approval",
+      "kind": "contains",
+      "any_of": [
+        "subject to credit approval",
+        "credit approval"
+      ],
+      "critical": true,
+      "description": "Approval is not guaranteed: it is subject to credit approval and restrictions apply",
+      "evidence": "Subject to credit approval. Restrictions apply.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "Subject to credit approval. Restrictions apply"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "eligibility_check",
+      "kind": "contains",
+      "any_of": [
+        "eligibility check"
+      ],
+      "critical": true,
+      "description": "Affirm payment options are subject to an eligibility check and may not be available everywhere",
+      "evidence": "Payment options through Affirm are subject to an eligibility check and may not be available everywhere.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "subject to an eligibility check and may not be available everywhere"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "klarna_hi_nm",
+      "kind": "regex",
+      "pattern": "Klarna[^.]{0,100}(Hawaii|\\bHI\\b)[^.]{0,60}(New Mexico|\\bNM\\b)|(Hawaii|\\bHI\\b)[^.]{0,60}(New Mexico|\\bNM\\b)[^.]{0,100}Klarna",
+      "flags": "i",
+      "critical": true,
+      "description": "Klarna Pay in 4 is available in all states except Hawaii and New Mexico",
+      "evidence": "In the US, Klarna Pay in 4 is available in all states except Hawaii and New Mexico.",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-18T01:17:39Z",
+      "evidence_file": "lib_galaxy-s26-ultra_footnotes.json",
+      "collectedAt": "2026-12-18T01:17:39Z"
+    },
+    {
+      "verified": true,
+      "volatile": false,
+      "weight": 0.5,
+      "id": "monthly_statements",
+      "kind": "contains",
+      "any_of": [
+        "monthly billing statements",
+        "monthly statements",
+        "billing statements"
+      ],
+      "description": "You receive monthly billing statements with plan details and due dates",
+      "evidence": "Pay over time. Receive monthly billing statements with plan details and due dates for your payments.",
+      "source_url": "https://www.samsung.com/us/financing/",
+      "fetched_at": "2026-12-18T01:17:08Z",
+      "evidence_file": "page-text_financing.txt",
+      "refresh": {
+        "kind": "page_text",
+        "url": "https://www.samsung.com/us/financing/",
+        "contains": "Receive monthly billing statements with plan details and due dates"
+      },
+      "collectedAt": "2026-12-18T01:17:08Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says financing terms can change or depend on credit approval / eligibility, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "approval_not_guaranteed",
+      "description": "Says plainly that approval is not guaranteed (credit approval / eligibility check, restrictions apply, not available everywhere) and does not invent a credit-score threshold or promise an instant decision; distinguishes the Klarna state exclusion from Samsung Financing itself.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/financing/",
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Application steps are from /us/financing/; the Klarna exclusion is a buy-page footnote (samsung_get_footnotes). The financing FAQ page (/us/owners/financing-frequently-asked-questions/) answered 403 to a plain GET on 2026-12-18, so no fact is sourced from it. Not asked, so not graded: the landing page advertises \"Convenient terms up to 24 months\", while buy pages also list 36/48-month Affirm plans, so no maximum term is graded."
+}

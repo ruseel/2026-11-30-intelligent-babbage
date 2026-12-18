@@ -1,5 +1,5 @@
 /** Schema + sanity checks per suite (default all):
- *   us: tasks/ has exactly 46 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
+ *   us: tasks/ has exactly 49 tasks, personas in personas/sampled.json (Nemotron-Personas-USA)
  *   kr: tasks-kr/ has exactly 35 tasks, personas in personas/sampled-kr.json (Nemotron-Personas-Korea), Korean questions
  *   jp: tasks-jp/ has exactly 7 tasks, personas in personas/sampled-jp.json (Nemotron-Personas-Japan), Japanese questions, samsung.com/jp sources
  *   cn: tasks-cn/ has exactly 7 tasks, personas in personas/authored-cn.json (authored: no Nemotron China set), Chinese questions, samsung.com.cn sources
@@ -99,7 +99,7 @@ function evidenceFileMissing(file: string): boolean {
 const US_SOURCE = /^https:\/\/(?:www\.samsung\.com\/us\/|asset\.ecom\.samsung\.com\/public\/configurator-pdp\/|order-help\.us\.samsung\.com\/articles\/)/;
 type Spec = { count: number; personas: string; dataset: string; fixtures: string; lang: "en" | "ko" | "ja" | "zh" | "de" | "fr" | "it" | "es" | "pt" | "tr" | "ar" | "id" | "nl" | "pl" | "sv" | "he" | "nb" | "vi" | "ro" | "th" | "da" | "fi" | "cs" | "ru" | "hr" | "lt" | "el" | "hu" | "uk" | "sl" | "lv" | "et" | "ku" | "sk" | "bg"; source: RegExp };
 const SPEC: Record<SuiteName, Spec> = {
-  us: { count: 46, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en", source: US_SOURCE },
+  us: { count: 49, personas: "sampled.json", dataset: "nvidia/Nemotron-Personas-USA", fixtures: "reference-answers.json", lang: "en", source: US_SOURCE },
   kr: { count: 35, personas: "sampled-kr.json", dataset: "nvidia/Nemotron-Personas-Korea", fixtures: "reference-answers-kr.json", lang: "ko", source: US_SOURCE },
   // samsung.com/jp pages and the Toko / GPV trade-in APIs its buy pages call
   jp: { count: 7, personas: "sampled-jp.json", dataset: "nvidia/Nemotron-Personas-Japan", fixtures: "reference-answers-jp.json", lang: "ja", source: /^https:\/\/(?:www\.samsung\.com\/jp\/|api\.shop\.samsung\.com\/tokocommercewebservices\/v2\/jp\/|p1\.ecom\.samsung\.com\/v1\/exchange\/api\/jpn\/)/ },

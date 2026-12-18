@@ -9,6 +9,7 @@ q20–q30 (question directions beyond specs/prices) were collected on 2026-12-05
 q31–q35 (trade-in questions) were collected on 2026-12-07T02:26–02:33Z (11:26–11:33 KST).
 q36–q42 (carrier-dependent trade-in questions) were collected on 2026-12-07T09:13–09:15Z (18:13–18:15 KST), the bound facts by `npm run refresh -- --write`.
 q43–q46 (iPhone SE trade-in toward an AT&T Galaxy Z Fold8) were collected on 2026-12-07T13:30–13:40Z (22:30–22:40 KST), the bound facts by `npm run refresh -- --write`.
+q47–q49 (0% financing: S26 Ultra monthly plan, Affirm pay-over-time vs Pay in 4, applying/eligibility) were collected on 2026-12-18T01:17Z (10:17 KST) from /us/financing/, the S26 Ultra buy page and pi-durable-samsung `getProduct`/`getFootnotes`; personas are the next three from the same mulberry32 stream (sampled.json extended 46 → 49, earlier personas unchanged). The financing FAQ page (/us/owners/financing-frequently-asked-questions/) answered 403 to a plain GET, so no fact is sourced from it; the TD Bank Samsung Financing account disclaimers on the buy page (0% APR equal payments, deferred-interest "No Interest if Paid in Full", standard purchase APR 29.99%) are exposed by the new `samsung_get_financing` tool (pi-durable-samsung `getFinancing`: /us/financing/ + a buy page's payment plans/disclaimers) and recorded in q47's notes, not graded.
 Note: q10's Black Friday facts (`bf_350`, `promo_end`) no longer appear on the trade-in page (it now shows a $300 Fold8 promo, 12/01/26 – 12/13/26) and are reported as EVIDENCE MISSING by `npm run refresh`.
 Nothing is invented: every verified fact in `tasks/*.json` has `source_url`, `fetched_at` (UTC), a verbatim `evidence`
 string and an `evidence_file` in `raw/`.
@@ -52,6 +53,10 @@ string and an `evidence_file` in `raw/`.
 | `lib_galaxy-{s26-ultra,z-fold8-ultra}_<sku>_offers.json` | `getOffers` for one carrier SKU (AT&T, Verizon, T-Mobile): `maxInstantTradeInCredit` and `carrierCredits` (q36–q40) | pi-durable-samsung | 2026-12-07T09:14Z |
 | `next-data_galaxy-{s26-ultra,z-flip8}_buy.json` (refetched) | buy page product lists: colours and purchase options per Carrier (q41, q42) | fetch + `__NEXT_DATA__` | 2026-12-07T09:14Z |
 | `lib_policy_tv_trade_in.json` | TV trade-in terms as sections | `getPolicy('tv_trade_in')` | 2026-12-07T02:27Z |
+| `page-text_financing.txt` | /us/financing/ (Affirm footnote, apply-at-checkout steps; q47–q49) | Node fetch, tags stripped | 2026-12-18T01:17Z |
+| `lib_galaxy-s26-ultra_product.json` | /us/smartphones/galaxy-s26-ultra/buy/ variant prices, monthlyPrice/installmentTerm (`getProduct`; q47) | pi-durable-samsung | 2026-12-18T01:17Z |
+| `lib_galaxy-s26-ultra_footnotes.json` | the same buy page's legal footnotes (`getFootnotes`: Affirm/Klarna terms; q48–q49) | pi-durable-samsung | 2026-12-18T01:17Z |
+| `next-data_galaxy-s26-ultra_buy.json` (refetched) | buy page payment plans (Affirm 12/24/36/48-month 0% APR plans; q47) | fetch + `__NEXT_DATA__` | 2026-12-18T01:17Z |
 | `webfetch_*` | the same pages, first pass | WebFetch (rendered markdown) while the box could not reach samsung.com | 2026-11-24T23:54–23:56Z |
 | `next-data_galaxy-s26-ultra_buy_subset.json` | S26 Ultra buy page | copied read-only from `the library's local research/raw/ capture` (Sunny's capture) | 2026-11-24T23:48Z |
 

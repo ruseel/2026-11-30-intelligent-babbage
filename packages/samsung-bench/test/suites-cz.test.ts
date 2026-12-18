@@ -17,7 +17,7 @@ const fact = (task: string, id: string) => tasks.find((t) => t.id.startsWith(tas
 
 test("cz is its own suite: tasks-cz/, not in all; ids cz* infer to cz", () => {
   assert.equal(loadSuite(ROOT, "cz").length, 7);
-  assert.equal(loadSuite(ROOT, "all").length, 81, "all stays us + kr");
+  assert.equal(loadSuite(ROOT, "all").length, 84, "all stays us + kr");
   assert.ok(!loadSuite(ROOT, "all").some((t) => t.site === "cz"));
   assert.ok(loadSuite(ROOT, "jp,cn,ca,de,fr").every((t) => t.site !== "cz"));
   assert.match(taskFile(ROOT, "cz07-flip9-not-sold") ?? "", /tasks-cz\/cz07-flip9-not-sold\.json$/);

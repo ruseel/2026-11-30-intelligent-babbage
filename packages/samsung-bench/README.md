@@ -10,11 +10,11 @@ saves transcripts, a grader (deterministic checks first, LLM judge second), and 
 
 ```
 samsung-bench/
-  personas/sampled.json          46 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
+  personas/sampled.json          49 personas from nvidia/Nemotron-Personas-USA (seed 20261125) + skipped minors
   personas/sampled-spec.json     7 personas from nvidia/Nemotron-Personas-USA (seed 20261218)
   tasks-spec/spec01…spec07-*.json suite "spec": spec-threshold filtering on samsung.com/us, exact-set + codemode-trace grading
   personas/sampled-kr.json       30 personas from nvidia/Nemotron-Personas-Korea (seed 20261125)
-  tasks/q01…q46-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
+  tasks/q01…q49-*.json           suite "us": question, persona, typed expected_facts, rubric, sources, verified flag
   tasks-kr/k01…k30-*.json        suite "kr": Korean questions from Korean personas, ground truth on samsung.com/us
   personas/sampled-jp.json       7 personas from nvidia/Nemotron-Personas-Japan (seed 20261212)
   personas/authored-cn.json      7 authored Chinese personas (no Nemotron China set exists)
@@ -1743,8 +1743,8 @@ Run: `bun run validate -- --suite spec`, then e.g. `node --experimental-strip-ty
 ## Personas and questions
 
 `scripts/sample-personas.ts` draws row offsets from the 1,000,000-row train split with mulberry32(seed 20261125) via the
-Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 20 for the first 46 adults; each extension keeps earlier personas unchanged), and stores
-uuid, offset and the relevant fields. Each sampled persona (46 in the us suite, in sampling order q01…q46) got exactly one question written for its situation
+Hugging Face datasets-server `/rows` API, keeps rows with age ≥ 18 (minors are skipped and logged; 20 skipped in total for the first 49 adults; each extension keeps earlier personas unchanged), and stores
+uuid, offset and the relevant fields. Each sampled persona (49 in the us suite, in sampling order q01…q49) got exactly one question written for its situation
 (occupation, hobbies, location, temperament); the task records the uuid, the dataset persona text and a one-line
 `motivation`. The persona summary is sent to the agent, so it can tailor the answer; the rubric checks that it did.
 
@@ -1791,6 +1791,9 @@ uuid, offset and the relevant fields. Each sampled persona (46 in the us suite, 
 | q44 | 49, food-preparation worker, Hanford CA (535bff5e) | trade_in | Explain both AT&T's $1,900 / 36-month Premium 2.0 bill credit and Samsung's instant credit (SE is $22 / $13, not the $800 max); they cannot be combined |
 | q45 | 58, mathematical scientist, Portland OR (c9e1681e) | trade_in | Which AT&T plan and term qualify for the Fold8 bill credit: Premium 2.0 or higher, 36 monthly bill credits, not every plan |
 | q46 | 42, physical therapist, Hyattsville MD (12abbd19) | trade_in | Does an iPhone SE get AT&T's $1,900 Fold8 credit? 2nd and 3rd gen are not on the list; the original SE is not in the catalog |
+| q47 | 61, meticulous budgeter, Pekin IL (59ea1f8e) | faq | S26 Ultra unlocked 256GB 0% APR financing: $47.92/mo for 24 months vs $1,149.99 pay-in-full |
+| q48 | 71, community art organizer, Sebastian FL (203499b6) | faq | Affirm: pay-over-time 0–36% APR vs Pay in 4 0% APR; $800 example ($160 down + 12 × $57.77 at 15%, or 4 × $200) |
+| q49 | 64, shipping/receiving clerk, Delaware OH (5d45dea9) | faq | Samsung Financing: choose at checkout, apply in seconds, credit approval / eligibility check, Klarna Pay in 4 except HI/NM |
 
 Models are the current lineup on samsung.com/us in November 2026 (S26 series, Z Fold8 / Fold8 Ultra / Flip8, A57 5G).
 

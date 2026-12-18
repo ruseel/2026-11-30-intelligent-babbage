@@ -1,5 +1,5 @@
 /**
- * pi-durable integration: one Extension, eleven tools, a `samsung` code-mode namespace.
+ * pi-durable integration: one Extension, twelve tools, a `samsung` code-mode namespace.
  * Codemode scripts cannot import modules or fetch (packages/codemode/README.md), so the library is exposed as host-side
  * tools with `structuredOutputSchema`; scripts call `await tools.samsung_get_specs({...})` and get typed objects.
  */
@@ -15,6 +15,7 @@ import {
   faqSheetSchema,
   featureSheetSchema,
   footnoteSheetSchema,
+  financingSchema,
   galaxyCardSchema,
   policyPageSchema,
   groupInfoSchema,
@@ -30,7 +31,7 @@ import {
 
 export const SAMSUNG_NAMESPACE = {
   name: "samsung",
-  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare, the Samsung Galaxy Card, return policy and Samsung Care+.",
+  description: "Samsung US (samsung.com/us) products: search families, variants & live prices, full specs, offers, reviews, compare, the Samsung Galaxy Card, Samsung Financing, return policy and Samsung Care+.",
   instructions: [
     "Hierarchy: groupId (BuySpaId) = one /buy/ page bundle; some groups host multiple models (e.g. S26 + S26+ + S26 FE share one groupId), while others are single-model (S26 Ultra, Z Fold8, Z Fold8 Ultra, Z Flip8 each have their own groupId). family = one model slug; sku (modelCode) = one exact variant (model + storage + color + carrier).",
     "Products are identified by { family, category?, sku? }: family = URL slug like 'galaxy-s26-ultra', category defaults to 'smartphones'.",
@@ -43,6 +44,7 @@ export const SAMSUNG_NAMESPACE = {
     "samsung_get_trade_in: max instant credit, promo windows and the 15-day ship-back / charge-back rules. Offers' maxInstantTradeInCredit is Samsung's instant credit for that SKU (all carriers, applied at checkout); carrierCredits are separate gated monthly bill credits (carrier, plan, months, needs a trade-in or not) that the instant credit cannot be combined with. samsung_get_trade_in_quote({ family, query }) looks up one named old device in that SKU's instant and carrier price maps: instantCredit is that device's credit, not the SKU max; a carrier quote with listed:false is not eligible for that offer's maximum.",
     "Audio (soundbars, Music Frame, Wi-Fi speakers): category is the two-level path audio-devices/soundbar (or audio-devices/music-frame, …). samsung_search finds series pages (s-series-soundbars) and model slugs; there is no /buy/ URL. samsung_get_faq returns the series FAQ and listedProducts (model name + url) — use that to see which models include a subwoofer versus all-in-one.",
     "samsung_get_galaxy_card: Samsung Galaxy Card (Barclays Visa credit card): cash-reward rates (5% Samsung / 3% Samsung Wallet / 2% streaming / 1% other), sign-up bonus, $0 annual fee, APR and fees, how rewards are redeemed, VIP Advantage perk, application FAQ.",
+    "samsung_get_financing: Samsung Financing / 0% APR financing (samsung.com/us/financing/ + a buy page): how to apply at checkout, Affirm pay-over-time APR range (0% not guaranteed) vs Pay in 4 0% APR with Samsung's $800 example, buy-page monthly plans (term/APR), Pay in 4 providers and excluded states, and the separate TD Bank Samsung Financing account offers (0% APR equal payments, deferred-interest 'No Interest if Paid in Full', standard APR). Optional { family, category } picks the buy page (default galaxy-s26-ultra).",
     "TVs, refrigerators, washers have a product page per SKU and no /buy/ page: samsung_lookup_sku({ sku }) then samsung_get_specs({ family, category, sku }) (dimensions, VESA, weight, energy kWh/yr, ENERGY STAR, warranty, accessibility rows).",
     "samsung_get_policy({ topic: 'returns' | 'care_plus' | 'tv_trade_in', query? }): Samsung's return policy (return window, restocking fee by category, damage reporting), Samsung Care+ (plans, cracked-screen fee, theft/loss deductible, when you can buy it) and the TV trade-in haul-away terms (old TV pickup at delivery).",
     "A variant with selectable=false is shown as 'Out of Stock' on samsung.com (not hidden): report it as unavailable, do not drop it. inStock is stricter than selectable.",
@@ -228,6 +230,15 @@ export function createSamsungTools(service: SamsungService) {
       structuredOutputSchema: withError(galaxyCardSchema),
       replay: "safe",
       execute: async (_a, _api, ctx) => run(service, "samsung_get_galaxy_card", ctx, () => service.getGalaxyCard(ctx.abortSignal)),
+    }),
+    defineTool({
+      name: "samsung_get_financing",
+      description: "Samsung Financing and 0% APR financing terms (samsung.com/us/financing/ plus one buy page's payment plans and legal disclaimers): how to apply (choose Samsung Financing during checkout, apply in seconds, monthly statements), Affirm pay-over-time APR range vs Pay in 4 APR with Samsung's worked $800 example, eligibility/down-payment conditions, the buy page's monthly financing plans (term months, APR), Pay in 4 providers with excluded states, and the separate TD Bank Samsung Financing account offers (0% APR equal payments with repayment factors, deferred-interest 'No Interest if Paid in Full' terms, standard purchase APR). Optional family/category selects the buy page (default galaxy-s26-ultra); terms are select-products.",
+      parameters: obj({ family: opt(str({ description: "Buy-page family slug, e.g. galaxy-s26-ultra (default)" })), category: opt(str({ description: "URL category, default smartphones" })) }),
+      structuredOutputSchema: withError(financingSchema),
+      replay: "safe",
+      execute: async (a, _api, ctx) =>
+        run(service, "samsung_get_financing", ctx, () => service.getFinancing({ family: a.family ?? "galaxy-s26-ultra", ...(a.category ? { category: a.category } : {}) }, ctx.abortSignal)),
     }),
     defineTool({
       name: "samsung_compare",
