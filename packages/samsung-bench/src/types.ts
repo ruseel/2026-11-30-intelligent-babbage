@@ -79,12 +79,19 @@ export type NumberFact = FactBase & {
   forbidden?: number[];
 };
 
-/** Each value (or one of its aliases) must appear in the answer. `min` = how many must appear (default all). */
+/**
+ * Each value (or one of its aliases) must appear in the answer. `min` = how many must appear (default all).
+ * With `forbidden`, the set is exact: a forbidden value stated as qualifying fails the fact (naming it only to
+ * explain that it is excluded / does not qualify is fine), and value matching becomes boundary-aware so that
+ * e.g. "Galaxy S26" is not counted inside "Galaxy S26+" / "Galaxy S26 Ultra" / "Galaxy S26 FE".
+ */
 export type SetFact = FactBase & {
   kind: "set";
   values: string[];
   aliases?: Record<string, string[]>;
   min?: number;
+  forbidden?: string[];
+  forbidden_aliases?: Record<string, string[]>;
 };
 
 /** One value must be stated; optional `forbidden` values must not appear (catches wrong picks). */
@@ -163,6 +170,13 @@ export type Task = {
   require_source_url?: boolean;
   /** Free-form notes (promo windows etc.). */
   notes?: string;
+  /**
+   * Codemode filtering requirement (spec suite): the agent's trace must contain a codemode script that calls
+   * one of `toolsAny` (and every tool in `toolsAll`, when set) and compares gathered values against each of
+   * `thresholds` inside a filter/loop. Graded deterministically from the trace (src/codemode.ts) and by the
+   * judge's `codemode_filter` rubric criterion, which receives the script. Mock adapters are exempt (skipped).
+   */
+  codemode?: { toolsAny: string[]; toolsAll?: string[]; thresholds: number[] };
 };
 
 /** What the runner sends to an agent under test. */
@@ -265,12 +279,26 @@ export type TaskResult = {
   deterministic: { score: number | null; passed: number; graded: number; facts: FactResult[] };
   citation: { required: boolean; found: string[]; ok: boolean };
   judge: JudgeResult;
+  /** Codemode trace assessment, when the task declares a codemode requirement (spec suite). */
+  codemode?: CodemodeAssessment;
   /** Combined 0..1 score; see README "Scoring". */
   score: number;
   pass: boolean;
   failReasons: string[];
   /** Content-free profile numbers when the adapter recorded them (pi-durable). */
   profile?: TaskProfileMetrics;
+};
+
+/** Deterministic assessment of the codemode scripts in a transcript trace (src/codemode.ts). */
+export type CodemodeAssessment = {
+  status: "pass" | "fail" | "skipped";
+  /** How many codemode scripts the trace carried. */
+  scripts: number;
+  /** Samsung tools the scripts called (tools.samsung_* names found in the code). */
+  toolsUsed: string[];
+  /** Required thresholds found in a comparison in the code. */
+  thresholdsFound: number[];
+  detail: string;
 };
 
 /** Profile numbers attached to a graded task so a report can be compared without re-reading profile.json. */

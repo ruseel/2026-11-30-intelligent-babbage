@@ -5,6 +5,7 @@
  *   node scripts/sample-personas.ts [--dataset usa|kr|<hf id>] [--seed 20261125] [--n 10] [--out personas/sampled.json]
  *
  * Defaults reproduce the original US sample (nvidia/Nemotron-Personas-USA, seed 20261125, n 10, personas/sampled.json).
+ * The spec suite reuses the USA dataset with its own draw: --dataset usa --seed 20261218 --n 7 --out personas/sampled-spec.json.
  * `--dataset kr` = nvidia/Nemotron-Personas-Korea, default out personas/sampled-kr.json.
  * `--dataset jp` = nvidia/Nemotron-Personas-Japan, default out personas/sampled-jp.json.
  * `--dataset de` = nvidia/Nemotron-Personas-Germany, default out personas/sampled-de.json.

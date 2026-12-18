@@ -1,6 +1,7 @@
 /** Grades transcripts: deterministic fact checks first, then the optional LLM judge, then the combined score. */
 import { findSamsungUrls, gradeFacts } from "./checks.ts";
-import { judge, type JudgeConfig } from "./judge.ts";
+import { assessCodemode, codemodeJudgeSection } from "./codemode.ts";
+import { judge, weightedCriteriaScore, type JudgeConfig } from "./judge.ts";
 import type { JudgeResult, Task, TaskResult, Transcript } from "./types.ts";
 
 export type GradeOptions = {
@@ -25,9 +26,16 @@ export async function gradeTranscript(task: Task, t: Transcript, o: GradeOptions
   const found = findSamsungUrls(answer, t.response?.citations ?? []);
   const citation = { required: task.require_source_url === true, found, ok: task.require_source_url !== true || found.length > 0 };
 
+  const codemode = assessCodemode(task, t.response?.trace, t.adapter);
   let jr: JudgeResult = { status: "skipped", comment: "judge disabled" };
   if (t.status !== "ok") jr = { status: "skipped", comment: `agent ${t.status}` };
-  else if (o.judge) jr = await judge(task, answer, o.judge, o.fetchImpl, { maxAgeDays: o.maxAgeDays, strictStale: o.strictStale, now: o.now });
+  else if (o.judge) jr = await judge(task, answer, o.judge, o.fetchImpl, { maxAgeDays: o.maxAgeDays, strictStale: o.strictStale, now: o.now },
+    task.codemode ? codemodeJudgeSection(task, t.response?.trace, t.adapter) : undefined);
+  // No script to judge (mock self-test): codemode_filter is excluded from the judge score, like stale criteria.
+  if (codemode?.status === "skipped" && jr.status === "ok" && jr.criteria?.some((c) => c.id === "codemode_filter")) {
+    const keep = new Set(jr.criteria.map((c) => c.id).filter((id) => id !== "codemode_filter"));
+    jr = { ...jr, rawScore: jr.rawScore ?? jr.score, score: weightedCriteriaScore(task.rubric, jr.criteria, keep) ?? jr.score };
+  }
   else if (o.judge === null) jr = { status: "skipped", comment: "judge disabled (--no-judge or no key)" };
 
   let score: number;
@@ -39,7 +47,8 @@ export async function gradeTranscript(task: Task, t: Transcript, o: GradeOptions
 
   const criticalFails = det.facts.filter((f) => f.critical && f.status === "fail");
   for (const f of criticalFails) failReasons.push(`critical fact failed: ${f.id}`);
+  if (codemode?.status === "fail") failReasons.push(`codemode filtering failed: ${codemode.detail}`);
   if (score < o.passThreshold) failReasons.push(`score ${score.toFixed(2)} < ${o.passThreshold}`);
-  const pass = t.status === "ok" && criticalFails.length === 0 && score >= o.passThreshold && citation.ok;
-  return { taskId: task.id, category: task.category, status: t.status, latencyMs: t.latencyMs, deterministic: det, citation, judge: jr, score, pass, failReasons: pass ? [] : failReasons };
+  const pass = t.status === "ok" && criticalFails.length === 0 && codemode?.status !== "fail" && score >= o.passThreshold && citation.ok;
+  return { taskId: task.id, category: task.category, status: t.status, latencyMs: t.latencyMs, deterministic: det, citation, judge: jr, ...(codemode ? { codemode } : {}), score, pass, failReasons: pass ? [] : failReasons };
 }

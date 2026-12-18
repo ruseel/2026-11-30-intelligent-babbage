@@ -2220,3 +2220,31 @@ there is no headline maximum to cite. The GR personas are authored (`personas/au
 Nemotron-Personas Greece dataset on Hugging Face (the datasets-server returns "The dataset does not exist, or is
 not accessible without authentication" and the HF API returns 401 for nvidia/Nemotron-Personas-Greece as of
 2026-12-12); sampling was not possible, so 7 personas were written for the suite.
+
+## Spec-filter suite (tasks-spec/) — samsung.com/us, no raw snapshot
+
+Added 2026-12-18. Seven spec-threshold filtering tasks over explicit candidate lists, `site: "us"`,
+personas sampled from nvidia/Nemotron-Personas-USA (`personas/sampled-spec.json`, seed 20261218,
+`scripts/sample-personas.ts --dataset usa --seed 20261218 --n 7`). 37 facts, all verified, 3 volatile
+(the spec06 set fact and its two price facts). No raw bindings and no raw-crosscheck entries: like us/kr,
+the sources are samsung.com/us pages, and the price facts carry next_data refresh bindings.
+
+Candidate values (main display full-rectangle inches / typical battery mAh): Galaxy A17 5G 6.7/5,000,
+A27 5G 6.7/5,000, A37 5G 6.7/5,000, A57 5G 6.7/5,000 (US support ANS10010489, read 2026-12-18);
+Galaxy S26 6.3/4,300, S26 FE 6.7/4,900, S26+ 6.7/4,900, S26 Ultra 6.9/5,000 (US support ANS10010342,
+read 2026-12-18); Galaxy Z Flip8 6.9/4,300, Z Fold8 7.6/4,800, Z Fold8 Ultra 8.0/5,000 (US support
+ANS10013171 for batteries and Fold displays, read 2026-12-18).
+
+Disagreement found: ANS10013171 calls the Flip8 main display 6.7-inch, but the US Z Fold8 compare page
+(`samsung.com/us/smartphones/galaxy-z-fold8/compare/`, read 2026-12-18) says the Flip8 Main Screen is
+6.9" in the full rectangle / 6.8" rounded corners, and the buy-page spec sheet the library returns says
+`174.1mm (6.9" full rectangle) / 171.5mm (6.8" rounded corners)` for SM-F776U. Ground truth uses 6.9",
+the value codemode actually sees; spec01/spec02 state the full-rectangle main-display definition in the
+question so the boundary is unambiguous.
+
+spec06 unlocked prices are the 2026-12-03 buy-page values already recorded for kr tasks (A57 5G 128GB
+$599.99, S26 FE 256GB $799.99, S26 256GB $999.99, S26+ 256GB $1,199.99), kept at their original
+collection time. A live SamsungService re-check of all eleven candidate families on 2026-12-18 returned
+Akamai HTTP 403 for every family, so no fresh live values were collected for this suite; the support
+articles above were read the same day through the browser. Re-run `bun run refresh` when Akamai allows
+to re-derive the spec06 prices.

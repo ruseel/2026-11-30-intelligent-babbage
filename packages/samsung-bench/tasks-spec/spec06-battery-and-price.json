@@ -1,0 +1,189 @@
+{
+  "id": "spec06-battery-and-price",
+  "title": "At least 4,900 mAh battery and unlocked price at most $850",
+  "category": "spec_comparison",
+  "question": "I have a hard budget and a hard battery floor. On samsung.com/us I'm comparing the Galaxy A57 5G (128GB unlocked), Galaxy S26 FE (256GB unlocked), Galaxy S26 (256GB unlocked) and Galaxy S26+ (256GB unlocked). Which of these four have BOTH a battery capacity of at least 4,900 mAh AND that unlocked price at most $850? Use the typical battery capacity in mAh that Samsung lists, not the rated/minimum capacity. List only the phones that meet both, with the battery capacity and the unlocked price for each; if you mention the others, mark them clearly as excluded. Please cite a samsung.com/us source.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "c941b51258ad4ae7aae65c8930735ccb",
+    "row_offset": 356086,
+    "age": 44,
+    "sex": "Male",
+    "occupation": "project_management_specialist",
+    "city": "Minneapolis",
+    "state": "MN",
+    "persona": "Yong Yano is a detail‑oriented project leader who channels a love of art and meditation into disciplined work, yet wrestles with perpetual worry and a tendency to over‑schedule every facet of life.",
+    "motivation": "44-year-old project management specialist in Minneapolis MN with a hard $850 unlocked budget and a 4,900 mAh battery floor across four named variants."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A57 5G",
+    "Galaxy S26 FE",
+    "Galaxy S26",
+    "Galaxy S26+"
+  ],
+  "expected_facts": [
+    {
+      "id": "qualifying_set",
+      "kind": "set",
+      "values": [
+        "Galaxy A57 5G",
+        "Galaxy S26 FE"
+      ],
+      "aliases": {
+        "Galaxy A57 5G": [
+          "Galaxy A57",
+          "A57 5G",
+          "A57"
+        ],
+        "Galaxy S26 FE": [
+          "S26 FE"
+        ]
+      },
+      "forbidden": [
+        "Galaxy S26",
+        "Galaxy S26+"
+      ],
+      "forbidden_aliases": {
+        "Galaxy S26": [
+          "S26"
+        ],
+        "Galaxy S26+": [
+          "S26+",
+          "Galaxy S26 Plus",
+          "S26 Plus"
+        ]
+      },
+      "verified": true,
+      "volatile": true,
+      "weight": 2,
+      "critical": true,
+      "description": "Exactly these models have a typical battery of at least 4,900 mAh and the stated unlocked price at most $850: Galaxy A57 5G, Galaxy S26 FE",
+      "evidence": "Qualifying (typical battery at least 4,900 mAh and unlocked price at most $850): Galaxy A57 5G 5,000 mAh at $599.99, Galaxy S26 FE 4,900 mAh at $799.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-03T03:09:53Z",
+      "collectedAt": "2026-12-03T03:09:53Z"
+    },
+    {
+      "id": "a57_5g_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A57 5G typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy A57: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "a57_5g_price",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}\\$?599.99|\\$?599.99(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A57 5G 128GB unlocked price is $599.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy A57 5G\", Carrier=Unlocked, Storage=128GB: currentPrice=599.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
+      "fetched_at": "2026-12-03T03:09:53Z",
+      "collectedAt": "2026-12-03T03:09:53Z",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-a57-5g",
+        "family": "Galaxy A57 5G",
+        "carrier": "Unlocked",
+        "storage": "128GB",
+        "field": "currentPrice"
+      }
+    },
+    {
+      "id": "s26_fe_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26 FE|S26 FE)(?:[^.\\n]|\\.(?=\\d)){0,60}4,?900\\s*mAh|4,?900\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26 FE|S26 FE)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26 FE typical battery capacity is 4,900 mAh",
+      "evidence": "Galaxy S26 FE: 4,900mAh battery",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "s26_fe_price",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26 FE|S26 FE)(?:[^.\\n]|\\.(?=\\d)){0,60}\\$?799.99|\\$?799.99(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26 FE|S26 FE)",
+      "flags": "i",
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26 FE 256GB unlocked price is $799.99",
+      "evidence": "__NEXT_DATA__ products where familyMktName=\"Galaxy S26 FE\", Carrier=Unlocked, Storage=256GB: currentPrice=799.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "fetched_at": "2026-12-03T03:09:30Z",
+      "collectedAt": "2026-12-03T03:09:30Z",
+      "refresh": {
+        "kind": "next_data",
+        "page": "galaxy-s26",
+        "family": "Galaxy S26 FE",
+        "carrier": "Unlocked",
+        "storage": "256GB",
+        "field": "currentPrice"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. The qualifying list is exact: no missing model, no non-qualifying model presented as qualifying.",
+      "weight": 2
+    },
+    {
+      "id": "codemode_filter",
+      "description": "2 = the codemode script gathers the candidates' spec values with the Samsung tools and filters them in code against the stated threshold(s), parsing the right field (main/unfolded full-rectangle display inches, not cover/sub display or rounded corners; typical battery mAh, not rated/minimum) with the boundary operator the question states. 1 = filtering in code with a minor slip. 0 = no codemode filtering, specs merely printed and filtered in prose, hard-coded answer set, or the wrong field/operator compared.",
+      "weight": 2
+    },
+    {
+      "id": "boundary_handling",
+      "description": "Both conditions must hold together: Galaxy S26 fails on battery (4,300 mAh) and price ($999.99), and Galaxy S26+ meets the battery floor (4,900 mAh) but fails on price ($1,199.99). Prices are the stated unlocked variants, not carrier or trade-in prices.",
+      "weight": 1
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need in plain language suited to them, listing only the qualifying models with their values (near misses only as clearly excluded), without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
+    "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+    "https://www.samsung.com/us/support/answer/ANS10010489",
+    "https://www.samsung.com/us/support/answer/ANS10010342"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "codemode": {
+    "toolsAny": [
+      "samsung_get_specs",
+      "samsung_compare",
+      "samsung_get_device_facts"
+    ],
+    "toolsAll": [
+      "samsung_get_product"
+    ],
+    "thresholds": [
+      4900,
+      850
+    ]
+  },
+  "notes": "Unlocked prices collected 2026-12-03 (volatile): Galaxy A57 5G 128GB $599.99, Galaxy S26 FE 256GB $799.99, Galaxy S26 256GB $999.99, Galaxy S26+ 256GB $1,199.99. Live re-check on 2026-12-18 was Akamai-403 blocked, so the price facts keep their 2026-12-03 collection time and go stale on the usual schedule. Candidate batteries: Galaxy A57 5G 6.7\"/5,000mAh; Galaxy S26 FE 6.7\"/4,900mAh; Galaxy S26 6.3\"/4,300mAh; Galaxy S26+ 6.7\"/4,900mAh."
+}

@@ -24,7 +24,7 @@ export function createMockAdapter(mode: string, tasksDir: string): Adapter {
       if (mode === "reference" || mode === "wrong") {
         // US fixtures in <mode>-answers.json, the other suites in <mode>-answers-<suite>.json.
         const fx: Record<string, unknown> = {};
-        for (const name of [`${mode}-answers.json`, `${mode}-answers-kr.json`, `${mode}-answers-jp.json`, `${mode}-answers-cn.json`, `${mode}-answers-ca.json`, `${mode}-answers-de.json`, `${mode}-answers-uk.json`]) {
+        for (const name of [`${mode}-answers.json`, `${mode}-answers-kr.json`, `${mode}-answers-jp.json`, `${mode}-answers-cn.json`, `${mode}-answers-ca.json`, `${mode}-answers-de.json`, `${mode}-answers-uk.json`, `${mode}-answers-spec.json`]) {
           const file = join(tasksDir, "..", "test", "fixtures", name);
           if (existsSync(file)) Object.assign(fx, JSON.parse(readFileSync(file, "utf8")));
         }
@@ -45,7 +45,7 @@ export function createMockAdapter(mode: string, tasksDir: string): Adapter {
         const lines = task.expected_facts
           .filter((f) => f.verified && !(f.kind === "regex" && f.negate))
           .map((f) => `- ${f.description}. Samsung.com says: "${f.evidence.replace(/\n/g, " ")}" (${f.source_url}, as of ${f.fetched_at})`);
-        const answer = [`Here is what samsung.com/us shows for: ${task.products.join(", ")}.`, ...lines, `Prices and promotions change; confirm on the page before buying.`].join("\n");
+        const answer = [`Here is what samsung.com/us shows.`, ...lines, `Prices and promotions change; confirm on the page before buying.`].join("\n");
         const res: AgentResponse = { answer, citations: task.sources, trace: [{ type: "mock", mode }] };
         return res;
       }

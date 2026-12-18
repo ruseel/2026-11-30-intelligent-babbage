@@ -294,6 +294,51 @@ function occurrences(hay: string, needle: string): number[] {
 const states = (hay: string, needle: string, affirmed: boolean | undefined) =>
   affirmed ? occurrences(hay, needle).some((i) => !negatedAt(hay, i, normalize(needle).length)) : has(hay, needle);
 
+
+/**
+ * Boundary-aware occurrences for exact set facts (values + forbidden): "Galaxy S26" must not match inside
+ * "Galaxy S26+", "Galaxy S26 FE" or "Galaxy S26 Ultra", and "Galaxy Z Fold8" not inside "Galaxy Z Fold8 Ultra".
+ */
+function exactOccurrences(hay: string, needle: string): number[] {
+  const n = normalize(needle).toLowerCase();
+  return occurrences(hay, needle).filter((i) => {
+    const before = i > 0 ? hay[i - 1]! : "";
+    const after = hay.slice(i + n.length);
+    if (/[A-Za-z0-9]/.test(before)) return false;
+    if (/^[A-Za-z0-9+]/.test(after)) return false;
+    const cont = /^\s+(FE|Ultra|Plus)\b/i.exec(after);
+    if (cont && !new RegExp(`\\b${cont[1]}$`, "i").test(n)) return false;
+    return true;
+  });
+}
+
+/** Wording that marks a named model as excluded rather than qualifying ("the S26+ is exactly 6.7, so it doesn't qualify"). */
+const EXCLUSION = /exclud|doesn'?t qualify|does not qualify|don'?t qualify|do not qualify|not qualifying|fails?\b|failed\b|near miss|left out|ruled out|misses\b|just miss|short of|not enough|too (?:small|big|large|expensive)|below (?:the|that|your)|under (?:the|that|your)|over (?:the|that|your)|above (?:the|that|your)|are all over|all over\b|only \d|exactly \d[^.\n]{0,40}(?:so|therefore|which means)/i;
+
+/** The sentence around [index, index+length): bounded by . ! ? or a line break (a decimal point is not a boundary). */
+function segmentAround(text: string, index: number, length: number): [number, number] {
+  let lo = 0;
+  for (const m of text.slice(0, index).matchAll(/(?:\.(?!\d)|[!?\n])/g)) lo = m.index! + 1;
+  const end = text.slice(index + length).search(/(?:\.(?!\d)|[!?\n])/);
+  return [lo, end < 0 ? text.length : index + length + end];
+}
+
+/** True when the occurrence at [index, index+length) is named only to explain its exclusion. */
+function excludedAt(text: string, index: number, length: number): boolean {
+  if (negatedAt(text, index, length)) return true;
+  const [lo, hi] = segmentAround(text, index, length);
+  const segment = text.slice(lo, hi);
+  if (EXCLUSION.test(segment)) return true;
+  const before = text.slice(lo, index);
+  return /(?:excluded|not qualifying|near misses|left out|ruled out)\s*:/i.test(before);
+}
+
+/** True when a qualifying value is named only under an exclusion header ("Excluded: Galaxy S26+"). */
+function underExclusionHeader(text: string, index: number): boolean {
+  const [lo] = segmentAround(text, index, 0);
+  return /(?:excluded|not qualifying|near misses|left out|ruled out)\s*:/i.test(text.slice(lo, index));
+}
+
 /** The clause around [index, index+length): from the last clause end before it to the first one after it. */
 function clauseAround(text: string, index: number, length: number): [number, number] {
   let lo = 0;
@@ -345,6 +390,18 @@ export function checkFact(fact: ExpectedFact, answerRaw: string): { pass: boolea
       return { pass: false, detail: `no number within tolerance of ${fact.value}${fact.unit ? " " + fact.unit : ""}` };
     }
     case "set": {
+      if (fact.forbidden?.length) {
+        // Exact set (spec filtering): boundary-aware names, and a forbidden name stated as qualifying fails.
+        const stated = (v: string, aliases?: string[]) =>
+          spellings(v, aliases).some((a) => exactOccurrences(answer, a).some((i) => !excludedAt(answer, i, normalize(a).length)));
+        const found = fact.values.filter((v) => spellings(v, fact.aliases?.[v]).some((a) =>
+          exactOccurrences(answer, a).some((i) => !negatedAt(answer, i, normalize(a).length) && !underExclusionHeader(answer, i))));
+        const need = fact.min ?? fact.values.length;
+        const missing = fact.values.filter((v) => !found.includes(v));
+        const bad = fact.forbidden.filter((v) => stated(v, fact.forbidden_aliases?.[v]));
+        const detail = `${found.length}/${fact.values.length} found (need ${need})${missing.length ? `; missing: ${missing.join(", ")}` : ""}${bad.length ? `; wrongly included: ${bad.join(", ")}` : ""}`;
+        return { pass: found.length >= need && bad.length === 0, detail };
+      }
       const found = fact.values.filter((v) => spellings(v, fact.aliases?.[v]).some((a) => states(answer, a, fact.reject_negated)));
       const need = fact.min ?? fact.values.length;
       const missing = fact.values.filter((v) => !found.includes(v));

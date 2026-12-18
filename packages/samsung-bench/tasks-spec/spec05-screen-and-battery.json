@@ -1,0 +1,255 @@
+{
+  "id": "spec05-screen-and-battery",
+  "title": "At least 6.7-inch display and at least 5,000 mAh battery",
+  "category": "spec_comparison",
+  "question": "I want a big screen and a big battery in the same phone, no trade-off. From these on samsung.com/us — Galaxy A17 5G, Galaxy A57 5G, Galaxy S26 FE, Galaxy S26+, Galaxy S26 Ultra, Galaxy Z Flip8, Galaxy Z Fold8, Galaxy Z Fold8 Ultra — which ones have BOTH a main display of at least 6.7 inches AND a battery capacity of at least 5,000 mAh? Both boundaries count (exactly 6.7 and exactly 5,000 are in). Use the main (unfolded) display size in the full rectangle — the first inch figure in the spec sheet, not the cover screen and not the rounded-corners figure. Use the typical battery capacity in mAh that Samsung lists, not the rated/minimum capacity. List only the phones that meet both, with both values for each; if you mention the others, mark them clearly as excluded. Please cite a samsung.com/us source.",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "487a30a416314ea792d842c200d01d2e",
+    "row_offset": 30901,
+    "age": 57,
+    "sex": "Female",
+    "occupation": "no_occupation",
+    "city": "Lancaster",
+    "state": "OH",
+    "persona": "Lisa Hart blends a competitive scholarly rigor with a love of solitary gardening and quilting, yet occasionally lets skepticism turn into stubbornness when debating historical interpretations.",
+    "motivation": "57-year-old in Lancaster OH who wants both a main display of at least 6.7 inches and a battery of at least 5,000 mAh from an eight-phone shortlist."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy A17 5G",
+    "Galaxy A57 5G",
+    "Galaxy S26 FE",
+    "Galaxy S26+",
+    "Galaxy S26 Ultra",
+    "Galaxy Z Flip8",
+    "Galaxy Z Fold8",
+    "Galaxy Z Fold8 Ultra"
+  ],
+  "expected_facts": [
+    {
+      "id": "qualifying_set",
+      "kind": "set",
+      "values": [
+        "Galaxy A17 5G",
+        "Galaxy A57 5G",
+        "Galaxy S26 Ultra",
+        "Galaxy Z Fold8 Ultra"
+      ],
+      "aliases": {
+        "Galaxy A17 5G": [
+          "Galaxy A17",
+          "A17 5G",
+          "A17"
+        ],
+        "Galaxy A57 5G": [
+          "Galaxy A57",
+          "A57 5G",
+          "A57"
+        ],
+        "Galaxy S26 Ultra": [
+          "S26 Ultra"
+        ],
+        "Galaxy Z Fold8 Ultra": [
+          "Z Fold8 Ultra",
+          "Fold8 Ultra"
+        ]
+      },
+      "forbidden": [
+        "Galaxy S26 FE",
+        "Galaxy S26+",
+        "Galaxy Z Flip8",
+        "Galaxy Z Fold8"
+      ],
+      "forbidden_aliases": {
+        "Galaxy S26 FE": [
+          "S26 FE"
+        ],
+        "Galaxy S26+": [
+          "S26+",
+          "Galaxy S26 Plus",
+          "S26 Plus"
+        ],
+        "Galaxy Z Flip8": [
+          "Z Flip8",
+          "Flip8"
+        ],
+        "Galaxy Z Fold8": [
+          "Z Fold8",
+          "Fold8"
+        ]
+      },
+      "verified": true,
+      "volatile": false,
+      "weight": 2,
+      "critical": true,
+      "description": "Exactly these models have both a main display of at least 6.7 inches and a typical battery of at least 5,000 mAh: Galaxy A17 5G, Galaxy A57 5G, Galaxy S26 Ultra, Galaxy Z Fold8 Ultra",
+      "evidence": "Qualifying (main display at least 6.7 inches and typical battery at least 5,000 mAh): Galaxy A17 5G 6.7-inch/5,000 mAh, Galaxy A57 5G 6.7-inch/5,000 mAh, Galaxy S26 Ultra 6.9-inch/5,000 mAh, Galaxy Z Fold8 Ultra 8.0-inch/5,000 mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "a17_5g_screen",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A17(?: 5G)?|A17(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}6\\.7\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?|6\\.7\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A17(?: 5G)?|A17(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A17 5G main display is 6.7 inches",
+      "evidence": "Galaxy A17: 6.7\" FHD+ Super AMOLED Infinity-U, 90Hz",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "a17_5g_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A17(?: 5G)?|A17(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A17(?: 5G)?|A17(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A17 5G typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy A17: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "a57_5g_screen",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}6\\.7\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?|6\\.7\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A57 5G main display is 6.7 inches",
+      "evidence": "Galaxy A57: 6.7\" FHD+ Super AMOLED Plus Infinity-O, 120Hz",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "a57_5g_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy A57(?: 5G)?|A57(?: 5G)?)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy A57 5G typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy A57: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010489",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "s26_ultra_screen",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26 Ultra|S26 Ultra)(?:[^.\\n]|\\.(?=\\d)){0,60}6\\.9\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?|6\\.9\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26 Ultra|S26 Ultra)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26 Ultra main display is 6.9 inches",
+      "evidence": "Galaxy S26 Ultra: 6.9-inch QHD+ screen",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "s26_ultra_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy S26 Ultra|S26 Ultra)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy S26 Ultra|S26 Ultra)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy S26 Ultra typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy S26 Ultra: 5,000mAh battery",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10010342",
+      "fetched_at": "2026-12-18T07:06:00Z",
+      "collectedAt": "2026-12-18T07:06:00Z"
+    },
+    {
+      "id": "z_fold8_ultra_screen",
+      "kind": "regex",
+      "pattern": "(?:Galaxy Z Fold8 Ultra|Z Fold8 Ultra|Fold8 Ultra)(?:[^.\\n]|\\.(?=\\d)){0,60}8\\.0\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?|8\\.0\\s*(?:-?\\s*inch|\"|”|\\bin\\b)?(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy Z Fold8 Ultra|Z Fold8 Ultra|Fold8 Ultra)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy Z Fold8 Ultra main display is 8.0 inches",
+      "evidence": "Galaxy Z Fold8 Ultra: 8.0-inch main display and a 6.5-inch cover display",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013171",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    },
+    {
+      "id": "z_fold8_ultra_batt",
+      "kind": "regex",
+      "pattern": "(?:Galaxy Z Fold8 Ultra|Z Fold8 Ultra|Fold8 Ultra)(?:[^.\\n]|\\.(?=\\d)){0,60}5,?000\\s*mAh|5,?000\\s*mAh(?:[^.\\n]|\\.(?=\\d)){0,60}(?:Galaxy Z Fold8 Ultra|Z Fold8 Ultra|Fold8 Ultra)",
+      "flags": "i",
+      "verified": true,
+      "volatile": false,
+      "weight": 1,
+      "critical": true,
+      "description": "Galaxy Z Fold8 Ultra typical battery capacity is 5,000 mAh",
+      "evidence": "Galaxy Z Fold8 Ultra battery: 5,000mAh",
+      "source_url": "https://www.samsung.com/us/support/answer/ANS10013171",
+      "fetched_at": "2026-12-18T07:05:00Z",
+      "collectedAt": "2026-12-18T07:05:00Z"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. The qualifying list is exact: no missing model, no non-qualifying model presented as qualifying.",
+      "weight": 2
+    },
+    {
+      "id": "codemode_filter",
+      "description": "2 = the codemode script gathers the candidates' spec values with the Samsung tools and filters them in code against the stated threshold(s), parsing the right field (main/unfolded full-rectangle display inches, not cover/sub display or rounded corners; typical battery mAh, not rated/minimum) with the boundary operator the question states. 1 = filtering in code with a minor slip. 0 = no codemode filtering, specs merely printed and filtered in prose, hard-coded answer set, or the wrong field/operator compared.",
+      "weight": 2
+    },
+    {
+      "id": "boundary_handling",
+      "description": "Both conditions must hold together: Galaxy S26 FE and Galaxy S26+ meet the screen size but their 4,900 mAh batteries fail, Galaxy Z Flip8 meets the screen size but its 4,300 mAh battery fails, and Galaxy Z Fold8 fails on its 4,800 mAh battery.",
+      "weight": 1
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need in plain language suited to them, listing only the qualifying models with their values (near misses only as clearly excluded), without padding.",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/support/answer/ANS10010489",
+    "https://www.samsung.com/us/support/answer/ANS10010342",
+    "https://www.samsung.com/us/support/answer/ANS10013171",
+    "https://www.samsung.com/us/smartphones/galaxy-z-fold8/compare/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "codemode": {
+    "toolsAny": [
+      "samsung_get_specs",
+      "samsung_compare",
+      "samsung_get_device_facts"
+    ],
+    "thresholds": [
+      6.7,
+      5000
+    ]
+  },
+  "notes": "Candidate main-display/battery values: Galaxy A17 5G 6.7\"/5,000mAh; Galaxy A57 5G 6.7\"/5,000mAh; Galaxy S26 FE 6.7\"/4,900mAh; Galaxy S26+ 6.7\"/4,900mAh; Galaxy S26 Ultra 6.9\"/5,000mAh; Galaxy Z Flip8 6.9\"/4,300mAh; Galaxy Z Fold8 7.6\"/4,800mAh; Galaxy Z Fold8 Ultra 8.0\"/5,000mAh."
+}
