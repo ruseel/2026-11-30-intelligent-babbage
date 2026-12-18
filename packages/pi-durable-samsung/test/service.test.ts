@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { SamsungService } from "../src/service.ts";
+import { parseFinancing } from "../src/parse.ts";
 import { endpoints } from "../src/api/endpoints.ts";
 import { fakeFetch, requested } from "./fake-samsung.ts";
 
@@ -316,6 +317,76 @@ test("galaxy card: rewards, bonus, fees/APR, redemption table and FAQ come from 
 test("galaxy card: a failing support page is an error, not a half-empty card", async () => {
   const flaky: typeof fetch = async (input, init) => (String(input instanceof Request ? input.url : input).includes("ANS10013111") ? new Response("nope", { status: 500 }) : fakeFetch(input, init));
   await assert.rejects(() => new SamsungService({ fetch: flaky, now, retry: { retries: 0 } }).getGalaxyCard());
+});
+
+test("financing: landing page gives how-to-apply and the Affirm footnote (pay-over-time range vs Pay in 4, $800 example)", async () => {
+  const f = await svc().getFinancing();
+  assert.equal(f.url, "https://www.samsung.com/us/financing/");
+  assert.equal(f.buyPageUrl, "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/");
+  assert.deepEqual([f.howItWorks.chooseAtCheckout, f.howItWorks.applyInSeconds, f.howItWorks.monthlyStatements, f.howItWorks.advertisedTermsUpToMonths], [true, true, true, 24]);
+  assert.deepEqual([f.affirm.payOverTimeAprMinPct, f.affirm.payOverTimeAprMaxPct, f.affirm.payIn4AprPct], [0, 36, 0]);
+  assert.deepEqual([f.affirm.eligibilityCheck, f.affirm.mayNotBeAvailableEverywhere, f.affirm.downPaymentMayBeRequired], [true, true, true]);
+  assert.deepEqual(f.affirm.example, { purchasePrice: 800, downPayment: 160, monthlyPayments: 12, monthlyAmount: 57.77, aprPct: 15, payIn4Payments: 4, payIn4Amount: 200, payIn4EveryWeeks: 2 });
+  assert.equal(f.fetchedAt, "2026-11-25T00:00:00.000Z");
+});
+
+test("financing: buy-page plans, Pay in 4 providers and TD Bank account offers are parsed apart from Affirm", () => {
+  const buyPage = {
+    props: {
+      pageProps: {
+        staticData: {
+          paymentsInfo: {
+            paymentGroupInfo: [
+              {
+                groupName: "Samsung Financing (Pay Monthly)",
+                label: "Samsung Financing (Pay Monthly)",
+                plansDetails: [
+                  { plan_id: "us-affirmFinancingPaymentMode_12_MONTHLY", paymentModeCode: "affirmFinancingPaymentMode", title: "{monthlyPrice}/mo for {terms} mos at 0% APR" },
+                  { plan_id: "us-affirmFinancingPaymentMode_24_MONTHLY", paymentModeCode: "affirmFinancingPaymentMode", title: "{monthlyPrice}/mo for {terms} mos at 0% APR" },
+                  { plan_id: "us-affirmFinancingPaymentMode_48_MONTHLY", paymentModeCode: "affirmFinancingPaymentMode", title: "{monthlyPrice}/mo for {terms} mos at 0% APR" },
+                ],
+              },
+              {
+                groupName: "Pay in 4",
+                label: "Pay in 4",
+                plansDetails: [
+                  { plan_id: "us-klarnaPayIn4", paymentModeCode: "klarna" },
+                  { plan_id: "us-affirmPayIn4", paymentModeCode: "affirm" },
+                  { plan_id: "us-paypalPayIn4", paymentModeCode: "paypal" },
+                ],
+              },
+            ],
+          },
+          redemption_pages: [
+            {
+              data: {
+                disclaimer: [
+                  "0% APR with equal payments for 24, 36 or 48 months on select products charged to a Samsung Financing account. The monthly payment will be the purchase amount multiplied by a repayment factor of .04167 for 24 months, a repayment factor of .02778 for 36 months, and a repayment factor of .02083 for 48 months. Subject to credit approval. The Samsung Financing account is issued by TD Bank, N.A.",
+                  "No Interest if Paid in Full within 6, 12, 18 or 24 Months on select products charged to a Samsung Financing account. If the purchase balance is not paid in full within the promotional period, interest will be charged from the purchase date at the standard Purchase APR of 29.99%. Minimum interest charge is $1. The Samsung Financing account is issued by TD Bank, N.A.",
+                ],
+              },
+            },
+          ],
+          taxonomyLevelData: [{ contentFragment: { items: [{ _variation: "master", disclaimer: { description: { plaintext: "In the US, Klarna Pay in 4 is available in all states except Hawaii and New Mexico. Payment options are offered by Affirm, are subject to an eligibility check, and may not be available in all states." } } }] } }],
+        },
+      },
+    },
+  };
+  const landing = readFileSync(new URL("./fixtures/financing.html", import.meta.url), "utf8");
+  const f = parseFinancing({ landing, buyPage }, { landing: "https://www.samsung.com/us/financing/", buyPage: "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/" }, "2026-12-18T01:17:00.000Z");
+  assert.deepEqual(f.plans.filter((p) => p.termMonths).map((p) => [p.termMonths, p.aprPct]), [[12, 0], [24, 0], [48, 0]]);
+  assert.deepEqual(f.payIn4.map((p) => p.provider), ["Affirm", "Klarna", "PayPal"]);
+  assert.deepEqual(f.payIn4.find((p) => p.provider === "Klarna")?.excludedStates, ["Hawaii", "New Mexico"]);
+  const acct = f.samsungFinancingAccount!;
+  assert.deepEqual([acct.issuer, acct.subjectToCreditApproval, acct.standardPurchaseAprPct, acct.minimumInterestCharge], ["TD Bank, N.A.", true, 29.99, 1]);
+  assert.deepEqual(acct.equalPayments[0]?.termsMonths, [24, 36, 48]);
+  assert.deepEqual(acct.equalPayments[0]?.repaymentFactors, [
+    { months: 24, factor: 0.04167 },
+    { months: 36, factor: 0.02778 },
+    { months: 48, factor: 0.02083 },
+  ]);
+  assert.deepEqual(acct.deferredInterest[0]?.termsMonths, [6, 12, 18, 24]);
+  assert.ok(f.terms.some((t) => /TD Bank/.test(t)));
 });
 
 test("reviews follow the page's gate (stock flag, pre-order flag, disableReviews)", async () => {

@@ -4,7 +4,7 @@
  */
 import type { CompareDevice, CompareFeatures, ContentFragmentItem, StaticData } from "./api/types.ts";
 import { decodeEntities, htmlLines, htmlToText, stripHtml } from "./text.ts";
-import type { DeviceFacts, Footnote, GalaxyCard, PolicySection, TradeInInfo, WaterResistance } from "./views.ts";
+import type { DeviceFacts, Financing, Footnote, GalaxyCard, PolicySection, TradeInInfo, WaterResistance } from "./views.ts";
 
 // ───────────────────────────── Time ─────────────────────────────
 
@@ -284,6 +284,154 @@ export function parseGalaxyCard(pages: { landing: string; benefits: string; appl
   for (const [pageHtml, url] of [[pages.benefits, urls.benefits], [pages.apply, urls.apply]] as const)
     for (const q of parseSupportAnswers(pageHtml).items) out.faq.push({ question: q.question, answer: q.answer, source: url });
   return out;
+}
+
+// ───────────────────────────── Samsung Financing ─────────────────────────────
+
+/** Every string in a parsed __NEXT_DATA__ tree (bounded), so payment copy is found wherever the page nests it. */
+function collectStrings(node: unknown, out: string[] = [], depth = 0): string[] {
+  if (depth > 14 || out.length > 4000) return out;
+  if (typeof node === "string") {
+    if (node.length > 40) out.push(node);
+  } else if (Array.isArray(node)) for (const x of node) collectStrings(x, out, depth + 1);
+  else if (node && typeof node === "object") for (const x of Object.values(node)) collectStrings(x, out, depth + 1);
+  return out;
+}
+
+type RawPlan = { group: string; label?: string; planId?: string; paymentModeCode?: string; text?: string };
+
+/** Payment-plan entries (`plan_id` / `paymentModeCode`) anywhere in the buy-page state, with their group's name/label. */
+function collectPlans(node: unknown, group: { name?: string; label?: string }, out: RawPlan[] = [], depth = 0): RawPlan[] {
+  if (depth > 14 || !node || typeof node !== "object") return out;
+  if (Array.isArray(node)) {
+    for (const x of node) collectPlans(x, group, out, depth + 1);
+    return out;
+  }
+  const o = node as Record<string, unknown>;
+  const here = {
+    name: typeof o.groupName === "string" ? o.groupName : group.name,
+    label: typeof o.label === "string" ? stripHtml(o.label) : group.label,
+  };
+  const planId = typeof o.plan_id === "string" ? o.plan_id : typeof o.planId === "string" ? o.planId : undefined;
+  const code = typeof o.paymentModeCode === "string" ? o.paymentModeCode : undefined;
+  if (planId || code) {
+    const text = [o.title, o.description, o.text, o.label].find((x): x is string => typeof x === "string" && /APR|per month|\/mo/i.test(x));
+    out.push({ group: here.name ?? here.label ?? "payment", ...(here.label ? { label: here.label } : {}), ...(planId ? { planId } : {}), ...(code ? { paymentModeCode: code } : {}), ...(text ? { text: stripHtml(text) } : {}) });
+  }
+  for (const x of Object.values(o)) collectPlans(x, here, out, depth + 1);
+  return out;
+}
+
+const cleanText = (s: string) => htmlToText(s).replace(/[\u200b\ufeff]/g, "").replace(/\s+/g, " ").trim();
+const monthsIn = (s: string) => {
+  const out = new Set([...s.matchAll(/(\d{1,2})\s*(?:-|–)?\s*(?:months?|mos?\b)/gi)].map((m) => Number(m[1])));
+  for (const m of s.matchAll(/((?:\d{1,2}\s*,\s*)+\d{1,2}\s*(?:or|and)\s*\d{1,2})\s*(?:months?|mos?\b)/gi)) for (const n of m[1]!.matchAll(/\d{1,2}/g)) out.add(Number(n[0]));
+  return [...out].sort((a, b) => a - b);
+};
+
+/**
+ * Samsung Financing from the /us/financing/ landing page (how to apply, Affirm footnote) plus one buy page's
+ * payment plans and legal disclaimers (Affirm 0% APR monthly plans, Pay in 4 providers, and the TD Bank Samsung
+ * Financing account terms: 0% APR equal payments and deferred-interest "No Interest if Paid in Full" offers).
+ * The two are different products — Affirm powers the buy-page monthly plans; the TD Bank account is separate —
+ * and the output keeps them apart. Every field is optional when its sentence is missing; `terms` always
+ * carries the disclaimer text.
+ */
+export function parseFinancing(pages: { landing: string; buyPage: unknown }, urls: { landing: string; buyPage: string }, fetchedAt: string): Financing {
+  const landingText = cleanText(pages.landing);
+  const buyStrings = [...new Set(collectStrings(pages.buyPage).map(cleanText).filter(Boolean))];
+  const disclaimers = buyStrings.filter((s) => /TD Bank|Samsung Financing account|No Interest if Paid|equal payments/i.test(s));
+  const footnoteText = buyStrings.filter((s) => /Affirm|Klarna|Pay in 4/i.test(s)).join(" ");
+  const allText = `${landingText} ${footnoteText} ${disclaimers.join(" ")}`;
+
+  const stepPatterns = [/Choose Samsung Financing during checkout\.?/i, /Apply in seconds\.?/i, /Receive monthly billing statements[^.]*\.?/i, /Convenient terms up to \d+ months\.?/i];
+  const steps = stepPatterns.map((re) => re.exec(landingText)?.[0]).filter((x): x is string => !!x);
+  const upTo = /terms up to (\d+) months/i.exec(landingText);
+
+  const range = /pay-over-time plans will be ([\d.]+)[–-]([\d.]+)% APR/i.exec(allText);
+  const payIn4Apr = /Pay in 4[^.]{0,60}?([\d.]+)% APR/i.exec(allText);
+  const example = /purchase price of \$([\d,]+(?:\.\d+)?) you could pay a down payment of \$([\d,]+(?:\.\d+)?) today, followed by (\d+) monthly payments of \$([\d,]+(?:\.\d+)?) at ([\d.]+)% APR or (\d+) interest-free payments of \$([\d,]+(?:\.\d+)?) every (\d+) weeks/i.exec(allText);
+  const affirmTerms = [...new Set(allText.split(/(?<=[.!])\s+/).filter((s) => /Affirm/.test(s) && /APR|eligibility|down payment/i.test(s)))].slice(0, 8);
+
+  const plans = collectPlans(pages.buyPage, {}).map((p) => {
+    const term = /(\d{1,2})_MONTHLY/i.exec(p.planId ?? "") ?? /(\d{1,2})\s*(?:months?|mos?\b)/i.exec(p.text ?? "");
+    const apr = /([\d.]+)% APR/i.exec(p.text ?? "");
+    return { ...p, ...(term ? { termMonths: Number(term[1]) } : {}), ...(apr ? { aprPct: Number(apr[1]) } : {}) };
+  });
+
+  const payIn4: Financing["payIn4"] = [];
+  for (const provider of ["Affirm", "Klarna", "PayPal"]) {
+    const inPlans = plans.some((p) => /pay in 4/i.test(`${p.group} ${p.label ?? ""}`) && new RegExp(provider, "i").test(`${p.planId ?? ""} ${p.paymentModeCode ?? ""}`));
+    const stateText = new RegExp(`${provider} Pay in 4 is available in all states except ([^.]+)\\.`, "i").exec(allText);
+    if (!inPlans && !stateText) continue;
+    const excludedStates = stateText ? stateText[1]!.split(/,| and /).map((s) => s.trim()).filter(Boolean) : [];
+    payIn4.push({ provider, excludedStates, ...(stateText ? { text: stateText[0] } : {}) });
+  }
+
+  const issuer = /issued by (TD Bank(?:, N\.A\.)?)/i.exec(allText);
+  const standardApr = /standard Purchase APR (?:is |of )?([\d.]+)%/i.exec(allText);
+  const minInterest = /minimum interest charge (?:is |of )?\$([\d.]+)/i.exec(allText);
+  const equalPayments = disclaimers
+    .filter((s) => /equal payments/i.test(s) && /0% APR/.test(s))
+    .map((text) => {
+      const termsMonths = monthsIn(text);
+      const factors = [...text.matchAll(/factor of (\.\d+|\d\.\d+)/gi)].map((m) => Number(m[1]));
+      const repaymentFactors = factors.length === termsMonths.length ? termsMonths.map((months, i) => ({ months, factor: factors[i]! })) : [];
+      return { aprPct: 0, termsMonths, repaymentFactors, text };
+    });
+  const deferredInterest = disclaimers
+    .filter((s) => /No Interest if Paid in Full/i.test(s))
+    .map((text) => ({ termsMonths: monthsIn(/No Interest if Paid in Full within ([^.]*)/i.exec(text)?.[1] ?? text), text }));
+
+  return {
+    url: urls.landing,
+    buyPageUrl: urls.buyPage,
+    fetchedAt,
+    howItWorks: {
+      steps,
+      ...(upTo ? { advertisedTermsUpToMonths: Number(upTo[1]) } : {}),
+      chooseAtCheckout: /Choose Samsung Financing during checkout/i.test(landingText),
+      applyInSeconds: /Apply in seconds/i.test(landingText),
+      monthlyStatements: /monthly billing statements/i.test(landingText),
+    },
+    affirm: {
+      ...(range ? { payOverTimeAprMinPct: Number(range[1]), payOverTimeAprMaxPct: Number(range[2]) } : {}),
+      ...(payIn4Apr ? { payIn4AprPct: Number(payIn4Apr[1]) } : {}),
+      eligibilityCheck: /subject to an eligibility check/i.test(allText),
+      mayNotBeAvailableEverywhere: /may not be available (everywhere|in all states)/i.test(allText),
+      downPaymentMayBeRequired: /a down payment may be required/i.test(allText),
+      ...(example
+        ? {
+            example: {
+              purchasePrice: num(example[1]!),
+              downPayment: num(example[2]!),
+              monthlyPayments: Number(example[3]),
+              monthlyAmount: num(example[4]!),
+              aprPct: Number(example[5]),
+              payIn4Payments: Number(example[6]),
+              payIn4Amount: num(example[7]!),
+              payIn4EveryWeeks: Number(example[8]),
+            },
+          }
+        : {}),
+      terms: affirmTerms,
+    },
+    ...(disclaimers.length
+      ? {
+          samsungFinancingAccount: {
+            ...(issuer ? { issuer: issuer[1]!.trim() } : {}),
+            subjectToCreditApproval: /subject to credit approval/i.test(allText),
+            ...(standardApr ? { standardPurchaseAprPct: Number(standardApr[1]) } : {}),
+            ...(minInterest ? { minimumInterestCharge: Number(minInterest[1]) } : {}),
+            equalPayments,
+            deferredInterest,
+          },
+        }
+      : {}),
+    plans,
+    payIn4,
+    terms: [...new Set([...disclaimers, ...affirmTerms])],
+  };
 }
 
 // ───────────────────────────── Policy pages ─────────────────────────────

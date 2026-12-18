@@ -10,13 +10,13 @@ import { endpoints, ORIGIN } from "./api/endpoints.ts";
 import type { BuyPageProps, CompareFeatures, EcomDataResponse, EcomSku, NextData, Offer, OfferExchangeResponse, RelationOption, SsrProduct } from "./api/types.ts";
 import { Catalog } from "./catalog.ts";
 import { BuySpaCatalog } from "./buyspa.ts";
-import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parsePolicySections, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
+import { compareFacts, contentFragmentFor, findCompareDevice, parseFaqJsonLd, parseFinancing, parseFootnotes, parseGalaxyCard, parseItemListJsonLd, parsePolicySections, parseSamsungTime, parseTradeInPage, waterResistanceFromFootnotes } from "./parse.ts";
 import { addonPrices, buildOfferGuide, carrierCredits, maxInstantTradeIn, skuNames, tradeInMax } from "./offers.ts";
 import { tradeInQuote } from "./trade-in-quote.ts";
 import { stripHtml } from "./text.ts";
 import { TtlCache, type Fetched } from "./core/ttl-cache.ts";
 import { SamsungLookupError, toToolError } from "./core/errors.ts";
-import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, PolicyPage, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, TradeInQuote, Variant } from "./views.ts";
+import type { Comparison, DeliveryOptions, DeviceFacts, FamilyHit, FaqSheet, FeatureSheet, Footnote, FootnoteSheet, Financing, GalaxyCard, GroupInfo, OfferGate, OfferGuide, OfferSummary, PolicyPage, ProductOverview, ReviewSummary, SkuDeliveryOption, SkuInfo, SpecSheet, TradeInInfo, TradeInQuote, Variant } from "./views.ts";
 
 const GALAXY_CARD_BENEFITS_ANSWER = "ANS10013111";
 const GALAXY_CARD_APPLY_ANSWER = "ANS10013094";
@@ -478,6 +478,23 @@ export class SamsungService {
       return { value: parseGalaxyCard({ landing: landing.value, benefits: benefits.value, apply: apply.value }, urls, new Date(fetchedAt).toISOString()), fetchedAt };
     };
     return (await this.#doc("galaxy-card", load, signal)).value;
+  }
+
+  /**
+   * Samsung Financing terms (samsung.com/us/financing/ + one buy page's payment plans/disclaimers): how to apply at
+   * checkout, Affirm pay-over-time APR range vs Pay in 4, the buy-page monthly plans, and the separate TD Bank
+   * Samsung Financing account offers (0% APR equal payments, deferred interest). `ref` picks the buy page the plans
+   * and disclaimers are read from (default Galaxy S26 Ultra); terms are select-products. Not live data: cached.
+   */
+  async getFinancing(ref: ProductRef = { family: "galaxy-s26-ultra" }, signal?: AbortSignal): Promise<Financing> {
+    const category = ref.category ?? "smartphones";
+    const load = async () => {
+      const [landing, buy] = await Promise.all([this.api.getFinancingPage(), this.api.getBuyPage(category, ref.family)]);
+      const fetchedAt = Math.min(landing.fetchedAt, buy.fetchedAt);
+      const urls = { landing: endpoints.financingPage(), buyPage: endpoints.buyPage(category, ref.family) };
+      return { value: parseFinancing({ landing: landing.value, buyPage: buy.value }, urls, new Date(fetchedAt).toISOString()), fetchedAt };
+    };
+    return (await this.#doc(`financing:${category}/${ref.family}`, load, signal)).value;
   }
 
   /**

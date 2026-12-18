@@ -16,7 +16,7 @@ const personas = new Map((json("../personas/authored-ca.json").personas as { uui
 
 test("ca is its own suite: tasks-ca/, not in all, us or kr; ids ca* infer to ca, not cn", () => {
   assert.equal(loadSuite(ROOT, "ca").length, 7);
-  assert.equal(loadSuite(ROOT, "all").length, 81, "all stays us + kr");
+  assert.equal(loadSuite(ROOT, "all").length, 84, "all stays us + kr");
   assert.ok(!loadSuite(ROOT, "all").some((t) => t.site === "ca"));
   assert.ok(loadSuite(ROOT, "jp,cn").every((t) => t.site !== "ca"));
   assert.match(taskFile(ROOT, "ca01-flip8-mint-512") ?? "", /tasks-ca\/ca01-flip8-mint-512\.json$/);

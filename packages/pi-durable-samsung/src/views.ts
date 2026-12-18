@@ -10,6 +10,7 @@ import {
   featureSheetSchema,
   footnoteSchema,
   footnoteSheetSchema,
+  financingSchema,
   galaxyCardSchema,
   policyPageSchema,
   policySectionSchema,
@@ -84,6 +85,9 @@ export type TradeInDeviceQuote = Static<typeof tradeInDeviceQuoteSchema>;
 
 /** `samsung_get_galaxy_card` output: Samsung Galaxy Card (Barclays Visa) rewards, bonus, fees/APR, redemption and FAQ. */
 export type GalaxyCard = Static<typeof galaxyCardSchema>;
+
+/** `samsung_get_financing` output: Samsung Financing / Affirm / Pay in 4 terms, TD Bank account disclaimers and buy-page payment plans. */
+export type Financing = Static<typeof financingSchema>;
 
 /** `samsung_lookup_sku` output: product info, groupId (BuySpaId), and sibling SKUs from the cached BuySpaIds table. */
 export type SkuInfo = Static<typeof skuInfoSchema>;

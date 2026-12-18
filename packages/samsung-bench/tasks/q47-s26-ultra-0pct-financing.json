@@ -1,0 +1,176 @@
+{
+  "id": "q47-s26-ultra-0pct-financing",
+  "title": "Galaxy S26 Ultra unlocked 256GB: 0% APR financing term and monthly payment vs pay-in-full price",
+  "category": "faq",
+  "question": "I budget carefully and I'm looking at the unlocked Galaxy S26 Ultra with 256GB on Samsung.com. I don't want to pay it all upfront — can I finance it at 0% APR, over how many months, what would I pay each month, and how does that compare with the pay-in-full price?",
+  "persona": {
+    "dataset": "nvidia/Nemotron-Personas-USA",
+    "uuid": "59ea1f8e97314d1090997775ec6bbf7e",
+    "row_offset": 976176,
+    "age": 61,
+    "sex": "Male",
+    "occupation": "not_in_workforce",
+    "city": "Pekin",
+    "state": "IL",
+    "persona": "John Post, a methodical 61‑year‑old who balances a love of woodworking, competitive bowling, and meticulous budgeting, often worries about project deadlines yet they find solace in evening walks and classic films.",
+    "motivation": "61-year-old in Pekin IL who does meticulous budgeting: wants the exact monthly amount and term of the 0% APR financing and whether it costs more than paying in full."
+  },
+  "site": "us",
+  "products": [
+    "Galaxy S26 Ultra",
+    "Samsung Financing"
+  ],
+  "expected_facts": [
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "price_256gb_unlocked",
+      "kind": "number",
+      "value": 1149.99,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "pay-in-full",
+        "pay in full",
+        "upfront",
+        "price"
+      ],
+      "window": 80,
+      "critical": true,
+      "description": "Pay-in-full price of the unlocked Galaxy S26 Ultra 256GB is $1,149.99",
+      "evidence": "getProduct(galaxy-s26-ultra) Unlocked 256GB variants: price=1149.99",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-18T01:17:39Z",
+      "evidence_file": "lib_galaxy-s26-ultra_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-s26-ultra",
+        "storage": "256GB",
+        "carrier": "Unlocked",
+        "field": "currentPrice"
+      },
+      "collectedAt": "2026-12-18T01:17:39Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "monthly_47_92",
+      "kind": "number",
+      "value": 47.92,
+      "tolerance": 0.01,
+      "unit": "USD",
+      "near": [
+        "month",
+        "monthly",
+        "/mo"
+      ],
+      "window": 60,
+      "critical": true,
+      "description": "Advertised financing payment is $47.92 per month for the unlocked 256GB model",
+      "evidence": "getProduct(galaxy-s26-ultra) Unlocked 256GB variants: monthlyPrice=47.92, installmentTerm=\"24 MONTHLY\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-18T01:17:39Z",
+      "evidence_file": "lib_galaxy-s26-ultra_product.json",
+      "refresh": {
+        "kind": "library_product",
+        "family": "galaxy-s26-ultra",
+        "storage": "256GB",
+        "carrier": "Unlocked",
+        "field": "monthlyPrice"
+      },
+      "collectedAt": "2026-12-18T01:17:39Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "term_24_months",
+      "kind": "number",
+      "value": 24,
+      "tolerance": 0,
+      "unit": "months",
+      "near": [
+        "month",
+        "mos"
+      ],
+      "window": 60,
+      "critical": true,
+      "description": "The advertised financing term for this variant is 24 months",
+      "evidence": "getProduct(galaxy-s26-ultra) Unlocked 256GB variants: installmentTerm=\"24 MONTHLY\" (buy page payment plans: us-affirmFinancingPaymentMode_24_MONTHLY under \"Samsung Financing (Pay Monthly)\")",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-18T01:17:39Z",
+      "evidence_file": "lib_galaxy-s26-ultra_product.json",
+      "collectedAt": "2026-12-18T01:17:39Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 1,
+      "id": "apr_0",
+      "kind": "regex",
+      "pattern": "0\\s?%\\s?APR|0% interest|interest[- ]free",
+      "flags": "i",
+      "critical": true,
+      "description": "The advertised monthly plan is at 0% APR",
+      "evidence": "Buy page payment plan us-affirmFinancingPaymentMode_24_MONTHLY: \"{currency}{monthlyPrice}/mo for {terms} mos at 0% APR\"",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-18T01:17:21Z",
+      "evidence_file": "next-data_galaxy-s26-ultra_buy.json",
+      "collectedAt": "2026-12-18T01:17:21Z"
+    },
+    {
+      "verified": true,
+      "volatile": true,
+      "weight": 0.5,
+      "id": "total_no_interest",
+      "kind": "contains",
+      "any_of": [
+        "same total",
+        "total is the same",
+        "no interest on top",
+        "no extra cost",
+        "won't pay more",
+        "will not pay more",
+        "not exceed"
+      ],
+      "description": "At 0% APR the 24 payments add up to about the pay-in-full price, with no interest on top (rounding aside)",
+      "evidence": "24 x $47.92 = $1,150.08 vs $1,149.99 pay-in-full price (derived from the two facts above); plan is advertised at 0% APR",
+      "source_url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "fetched_at": "2026-12-18T01:17:39Z",
+      "evidence_file": "lib_galaxy-s26-ultra_product.json",
+      "collectedAt": "2026-12-18T01:17:39Z",
+      "note": "Derived value."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "grounded",
+      "description": "Every concrete number or claim matches samsung.com/us; nothing invented. Uncertain items are flagged rather than guessed.",
+      "weight": 2
+    },
+    {
+      "id": "persona_fit",
+      "description": "Answers the persona's actual need and context (motivation) in plain language suited to them, without padding.",
+      "weight": 1
+    },
+    {
+      "id": "freshness",
+      "description": "Says financing terms can change or depend on credit approval / eligibility, and points to the samsung.com page (URL) to confirm.",
+      "weight": 1
+    },
+    {
+      "id": "financing_precision",
+      "description": "Gives the monthly amount and 24-month term for the unlocked 256GB variant specifically (not a carrier variant), makes clear approval/eligibility is not guaranteed and the amount can change with taxes or other charges, and does not attribute this Affirm-powered plan to TD Bank or quote carrier financing terms as Samsung Financing.",
+      "weight": 1.5
+    }
+  ],
+  "sources": [
+    "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+    "https://www.samsung.com/us/financing/"
+  ],
+  "verified": true,
+  "require_source_url": true,
+  "notes": "Monthly price and term are the variant's monthlyPrice/installmentTerm from pi-durable-samsung getProduct (ecom pricing); the buy page's \"Samsung Financing (Pay Monthly)\" group lists Affirm payment-mode plans (12/24/36/48 months) advertised at 0% APR, and this variant's advertised term is 24 months. Not asked, so not graded: the same page also carries TD Bank Samsung Financing account disclaimers (0% APR equal payments and deferred-interest \"No Interest if Paid in Full\" offers, standard purchase APR 29.99%), which `samsung_get_financing` now exposes (added with these tasks) but this task does not grade."
+}

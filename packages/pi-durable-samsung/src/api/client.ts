@@ -70,6 +70,9 @@ export class SamsungUsApi extends SamsungHttpClient {
   getGalaxyCardPage(signal?: AbortSignal) {
     return this.fetched(endpoints.galaxyCardPage(), signal, "text/html,application/xhtml+xml");
   }
+  getFinancingPage(signal?: AbortSignal) {
+    return this.fetched(endpoints.financingPage(), signal, "text/html,application/xhtml+xml");
+  }
   getPolicyPage(url: string, signal?: AbortSignal) {
     return this.fetched(url, signal, "text/html,application/xhtml+xml");
   }

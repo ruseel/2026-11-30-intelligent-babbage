@@ -35,6 +35,8 @@ export const endpoints = {
   tradeInPage: () => `${ORIGIN}/us/trade-in/`,
   /** Samsung Galaxy Card landing page (AEM HTML): fees/APR footnotes, VIP Advantage perk, pre-qualify link. Barclays is the issuer. */
   galaxyCardPage: () => `${ORIGIN}/us/samsung-card/`,
+  /** Samsung Financing landing page: how to apply at checkout, Affirm pay-over-time / Pay in 4 footnote. */
+  financingPage: () => `${ORIGIN}/us/financing/`,
   /** Samsung Galaxy Card support answers (AEM accordion pages): ANS10013111 = Benefits & Cash Rewards, ANS10013094 = Application & Issuance. */
   /** Order Help article "What is Samsung's return policy?" (return window, restocking fees by category, damage reporting). */
   returnPolicy: () => `${HELP_ORIGIN}/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406`,
